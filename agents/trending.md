@@ -1,13 +1,63 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-11-28 — pase 20 (ningún agente LLM toca la programación hidrotérmica: la consulta `agent hydropower reservoir LLM` devuelve cero y los MCP de energía que existen son todos domésticos)
+
+**Plano: programación hidrotérmica bajo incertidumbre.** La capa de optimización está madura
+(`SDDP.jl` 362★, `neuralhydrology` 598★, `PREP-SHOT` 586★, `Wflow.jl` 168★) y **la capa agéntica
+encima no existe.** Esto se midió, no se supuso.
+
+### Las cuatro consultas de la capa agéntica
+
+| Consulta | `total_count` | Qué devolvió |
+|---|---|---|
+| `agent hydropower reservoir LLM` | **0** | nada |
+| `julia JuMP LLM agent optimization model` | **0** | nada |
+| `LLM agent power system optimization` | >0 | **ningún resultado es de sistemas de potencia**: generación de blogs, postulación a empleos, VMware, ruteo de flotas |
+| `MCP server energy grid` | >0 | todos **MIT** y todos **domésticos / retail**, ninguno de operación de sistema |
+
+La segunda fila es la importante: la consulta nombra el dominio y **el corpus no tiene el
+dominio**, así que el buscador devuelve cualquier cosa con las palabras «agent» y «optimization».
+Eso no es un hallazgo de agentes de potencia; es ruido con forma de hallazgo.
+
+### Lo adyacente que sí existe y está verificado (MIT los cuatro, licencia leída en bytes)
+
+| Pieza | Licencia | ★ | Push | Rama | Qué hace — y por qué **no** es del plano |
+|---|---|---|---|---|---|
+| [lubosstrejcek/victron-tcp](https://github.com/lubosstrejcek/victron-tcp) | MIT (1.070 B) | 7 | 2026-11-02 | `main` | MCP para equipos Victron GX: solar, batería, red en tiempo real. Es **un hogar**, no un parque |
+| [azmartone67/dchub-mcp-server](https://github.com/azmartone67/dchub-mcp-server) | MIT (1.076 B) | 3 | 2026-11-28 | `main` | Orquestación de inteligencia para data centers y energía: dónde conseguir potencia |
+| [kasathur/energyatit-mcp-server](https://github.com/kasathur/energyatit-mcp-server) | MIT (1.066 B) | 1 | 2026-02-14 | `main` | Despacha baterías y verifica carbono — el más cercano a operación, y sigue siendo detrás del medidor |
+| [AiAgentKarl/energy-grid-mcp-server](https://github.com/AiAgentKarl/energy-grid-mcp-server) | MIT (1.067 B) | 0 | 2026-04-03 | `master` | Intensidad de CO2, mix de generación, precios |
+
+**Ninguno de los cuatro es un agente de programación hidrotérmica y no se presenta como tal.**
+Se listan porque definen la frontera: la capa agéntica de energía que el mercado abrió es la
+**doméstica y de mercado spot**, con ticket bajo y riesgo bajo. La de operación de sistema, con
+ticket alto y riesgo regulatorio, está vacía.
+
+### El hueco, dicho como hueco y con condición de falsación
+
+**Cero agentes LLM permisivos operan sobre una API de programación hidrotérmica.** Ni sobre
+`SDDP.jl`, ni sobre `IARA.jl`, ni sobre `HydroPowerModels.jl`, ni sobre el ecosistema Sienna.
+Tampoco hay un *MCP server* que exponga un modelo multietapa como herramienta.
+
+**Predicción falsable (N-hidro-1):** hasta el cierre de 2027 no aparecerá un repo permisivo con
+más de 100★ que exponga un modelo de programación hidrotérmica multietapa como herramienta
+agéntica. Si aparece —y el candidato más probable es que lo publique **PSR, CCEE o LAMPS/PUC-Rio**,
+porque son los únicos que tienen a la vez el modelo, el dato y el mandato de auditabilidad—
+**táchese esta predicción** y revísese la lectura de T85 que este pase refuerza.
+
+Esto fija la forma del *engagement* y es la misma conclusión que automotive alcanzó en el plano de
+cockpit y education en el de depósito documental: **la plataforma se adopta, el agente se
+construye.** La decisión de plataforma no es diferenciadora porque ya está tomada por el sector;
+lo diferenciador es la capa que todavía nadie publicó.
 
 ## 2026-11-24 — pase 19 (el inventario estaba sesgado por *forja*, no por vocabulario: 0 de 618 direcciones en GitLab; y un veredicto `other` de la API no es un hallazgo de licencia en ninguna de las dos direcciones)
 

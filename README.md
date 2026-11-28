@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 # ⚡ Energy KB
@@ -27,24 +27,40 @@ energy-kb/
 2. **Proponer solución AI**: `agents/top.md` + `compose/patterns.md`
 3. **Mantenerse al día**: correr `ingest/update.sh` semanalmente
 
-## Estado (pase 19 — 2026-11-24)
+## Estado (pase 20 — 2026-11-28)
 
-- **636 direcciones** inventariadas, licencia leída byte a byte, estrellas/forks/push medidos.
-  **Cobertura por forja, medida por primera vez en el pase 19:** 625 `github.com`, 9 `gitlab.com`,
-  1 `sourceforge.net`, 1 PyPI.
-- Último pase: **el plano de forja**. El inventario estaba sesgado por **forja**, no por
-  vocabulario: `grep -o "gitlab.com/..."` sobre 618 direcciones devolvía **0**. Detrás había 9
-  proyectos verificados —7 permisivos— de **DLR**, **DIW Berlin** y **OFFIS**: `AMIRIS`, `REMix`,
-  la familia `FAME`, `DIETERpy`, y `mosaik`, el par europeo de `HELICS` que llevaba 18 pases
-  ausente.
-- **Lectura obligatoria antes de aceptar un veredicto de licencia:** `intel/trends.md` **T84** — un
-  `other` / `NOASSERTION` de una API **no informa en ninguna de las dos direcciones**. En un mismo
-  barrido, uno resolvió a Apache-2.0 y otro a LGPL-3.0-only.
-- **Antes de declarar que algo no existe:** `compose/patterns.md` **Receta 66** (auditoría de forja)
-  y `intel/trends.md` **T88** — cuatro sondas de hueco en inglés contra esta KB en español
-  produjeron **cuatro falsos huecos**.
-- **Trampa de categoría:** `AMIRIS` y `FAME` son modelos **basados en agentes** (agentes económicos),
-  **no agentes LLM**. Ver `agents/top.md`.
+- **674 direcciones** inventariadas, licencia leída byte a byte. **Cobertura por forja, con regex
+  consciente de subgrupos:** 663 `github.com`, 9 `gitlab.com`, 1 `sourceforge.net`, 1 PyPI.
+  Direcciones nuevas de este pase: **37**, medidas por `comm` contra `HEAD`, no por aritmética.
+- Último pase: **la capa de programación hidrotérmica estocástica** — el plano virgen que
+  13 términos de control confirmaron ausente (`SDDP`, `hydrothermal`, `NEWAVE`, `DECOMP`,
+  `embalse`, `caudal`, `inflow`… = 0) mientras `Sienna` ya aparecía 24 veces. **El motor es
+  MPL-2.0, los modelos son MIT y las instituciones son brasileñas:** `odow/SDDP.jl` (362★),
+  `psrenergy/IARA.jl` (PSR **+ CCEE**, la cámara que liquida el mercado brasileño),
+  `LAMPSPUC/HydroPowerModels.jl` (PUC-Rio), `openDESSEM`, más `neuralhydrology` (598★) y
+  `Deltares/Wflow.jl` del lado de las afluencias.
+- **La capa agéntica de este plano está vacía y el cero está medido en cuatro consultas:**
+  `agent hydropower reservoir LLM` = 0. Ver `agents/top.md` (pase 20) y la predicción falsable
+  **N-hidro-1**. Forma del engagement: **la plataforma se adopta, el agente se construye.**
+- **Lectura obligatoria antes de aceptar un veredicto de licencia:** `intel/trends.md` **T89** —
+  `NOASSERTION` fue falso **3 de 3** en este plano, siempre por **una frase de preámbulo
+  institucional sobre el texto canónico**; y **T84**, que un `other`/`NOASSERTION` no informa en
+  ninguna de las dos direcciones.
+- **Antes de rechazar un archivo de licencia por su tamaño:** `intel/trends.md` **T90** — la
+  longitud se descompone en **tres** causas (reflujo de Markdown, texto canónico, preámbulo de
+  titular). La «puerta de longitud» de automotive habría rechazado **cuatro concesiones MIT
+  válidas** de este pase. El rango MIT medido acá es **1.059–1.176 B** sobre 14 repos.
+- **Antes de declarar que algo no existe:** `compose/patterns.md` **Receta 69** (tres llamadas,
+  cinco trampas), **T91** (el renombre `NREL-Sienna`→`Sienna-Platform` devuelve `total=1` **sin
+  error**) y **T88** (las sondas en inglés contra una KB en español dan falsos huecos).
+  Regla de consulta corta, cuarta confirmación: `user:SINTEF hydro power scheduling` = **0**,
+  `hydropower` = **830**.
+- **Trampa de subcadena, cuarto pase consecutivo:** `ONS` devuelve **981** coincidencias en esta KB
+  y son casi todas *cons*umo / resp*ons*e / c*ons*ulta, **no** el operador brasileño. `pipeline`
+  devuelve 33 y son *data pipelines*. **Inspeccionar las coincidencias, nunca el contador.**
+- **Contraste regional del pase (T92):** Brasil **abre** (CCEE co-publica con licencia permisiva
+  lo que debe poder auditar) y Noruega **cierra** (SINTEF vende SHOP como servicio a ~25
+  productores que generan ~80 % de la electricidad noruega). **Una sola ley explica los dos lados.**
 
 ---
 *Red de KBs Globant AI Studios → [globant-kb](../globant-kb/)*

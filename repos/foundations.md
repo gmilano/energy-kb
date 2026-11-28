@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -1733,3 +1733,82 @@ eléctrico europeo, LGPLv2.1) aparece listado como abierto en el wiki de la open
 su acceso es *«on application»*: no hay repositorio descargable. Un modelo con licencia libre y
 acceso bajo solicitud **no es una base sobre la que presupuestar**. ⚠️ Dato de `WebSearch`, sin
 verificar contra fuente primaria (el wiki de openmod no es alcanzable desde esta sesión).
+
+## Pase 20 (2026-11-28) — la capa de programación hidrotérmica estocástica: el motor es MPL, los modelos son MIT y las instituciones son brasileñas
+
+> Plano virgen por grep de control sobre **13 términos independientes** (`SDDP`, `hydrothermal`,
+> `NEWAVE`, `DECOMP`, `embalse`, `predespacho`, `caudal`, `streamflow`, `inflow`, `msppy`, `pywr`,
+> `InfrastructureSystems`, `stochastic dual dynamic` = 0) aunque `Sienna` ya aparecía 24 veces.
+> **Todas las licencias de esta sección se leyeron en bytes** desde `raw.githubusercontent.com`
+> sobre la rama por defecto resuelta con `git ls-remote --symref`, nunca desde el campo de la API.
+
+### Por qué este plano importa comercialmente
+
+Un sistema hidrotérmico decide **cuánta agua guardar**. Guardar de más desperdicia energía barata;
+guardar de menos obliga a encender térmico caro o a racionar. La decisión se toma hoy con
+información incompleta sobre la lluvia de los próximos meses, así que **no es un problema de
+pronóstico sino de valoración de incertidumbre**: el resultado útil no es «va a llover X» sino
+«el agua almacenada vale Y». Ese valor del agua es lo que entra en el despacho, en la oferta al
+mercado y en el expediente ante el regulador. Es el único entregable del plano que un gerente de
+operaciones puede defender ante su regulador y ante su CFO con el mismo documento.
+
+### Capa 1 — Motor de optimización multietapa
+
+| Repo | Licencia (bytes / sha256_12) | ★ | Push | Rama | Descripción |
+|---|---|---|---|---|---|
+| [odow/SDDP.jl](https://github.com/odow/SDDP.jl) | **MPL-2.0** (15.682 B / `41a786ff701a`) | 362 | 2026-11-21 | `master` | Extensión de JuMP para *Stochastic Dual Dynamic Programming*. **La referencia del plano.** La API decía `NOASSERTION` |
+| [JuliaStochOpt/StructDualDynProg.jl](https://github.com/JuliaStochOpt/StructDualDynProg.jl) | **MIT** (1.176 B / `077575d87260`) | 23 | 2026-11-23 | `master` | SDDP sobre StructJuMP. Segunda implementación viva = la interfaz se está estabilizando |
+| [leoschleier/sddip](https://github.com/leoschleier/sddip) | **MIT** (1.068 B / `944e9d1a1c47`) | 25 | 2026-05-11 | `main` | SDDiP: la variante **entera**, que es la que admite arranque/parada de unidades |
+| [LearningToOptimize/DecisionRules.jl](https://github.com/LearningToOptimize/DecisionRules.jl) | **MIT** (1.072 B / `f75b13ca7e1d`) | 6 | 2026-11-27 | `main` | Reglas de decisión para programación estocástica multietapa |
+| [psrenergy/LightBenders.jl](https://github.com/psrenergy/LightBenders.jl) | **MPL-2.0** (16.724 B / `4b89d4518bd1`) | 5 | 2026-09-08 | `master` | Descomposición de Benders de PSR — el ladrillo de abajo del método |
+
+### Capa 2 — Modelos hidrotérmicos y de red
+
+| Repo | Licencia (bytes / sha256_12) | ★ | Push | Rama | Descripción |
+|---|---|---|---|---|---|
+| [PREP-NexT/PREP-SHOT](https://github.com/PREP-NexT/PREP-SHOT) | GPL-3.0 (35.148 B / `8b1ba204bb69`) | 586 | 2026-10-14 | `main` | **NUS Singapur.** Expansión de capacidad y transmisión acoplada a operación hidro de corto plazo. **GPL: referencia y validador, no cimiento** |
+| [LAMPSPUC/HydroPowerModels.jl](https://github.com/LAMPSPUC/HydroPowerModels.jl) | **MIT** (1.085 B / `fae8f80743ac`) | 13 | **2026-11-28** | `main` | **PUC-Rio.** Optimización hidrotérmica multietapa sobre red de potencia. El repo mantenido |
+| [Sienna-Platform/HydroPowerSimulations.jl](https://github.com/Sienna-Platform/HydroPowerSimulations.jl) | **BSD-3-Clause** (1.535 B / `501cc6710f68`) | 14 | 2026-11-07 | `main` | Extensión de `PowerSimulations.jl` para dispositivos hidráulicos. **El eslabón que faltaba en el inventario de Sienna** |
+| [Sienna-Platform/PowerSimulations.jl](https://github.com/Sienna-Platform/PowerSimulations.jl) | **BSD-3-Clause** (1.588 B / `605ca9ab8b34`) | 319 | 2026-11-20 | `main` | *Unit commitment* y despacho secuencial. **Ya inventariado**; acá se le añade el `sha256_12` de su `LICENSE` |
+| [Sienna-Platform/PowerSystems.jl](https://github.com/Sienna-Platform/PowerSystems.jl) | **BSD-3-Clause** (1.588 B / `605ca9ab8b34`) | 373 | 2026-11-18 | `main` | Modelo de datos del ecosistema. **Ya inventariado.** Su `LICENSE` es **byte-idéntico** al anterior |
+| [psrenergy/IARA.jl](https://github.com/psrenergy/IARA.jl) | **MPL-2.0** (16.874 B / `fa0df820fdbb`) | 11 | 2026-11-18 | `main` | **PSR + CCEE.** Análisis de opciones de **diseño de mercado** eléctrico |
+| [Bittencourt/openDESSEM](https://github.com/Bittencourt/openDESSEM) | **MIT** (1.083 B / `0f3604aacd56`) | 2 | 2026-07-14 | `master` | Implementación abierta de **DESSEM**, el modelo oficial de corto plazo del despacho brasileño |
+| [rjmalves/sddp-lab](https://github.com/rjmalves/sddp-lab) | **MIT** (1.069 B / `b7dff904de93`) | 1 | 2026-11-19 | `main` | Laboratorio de metodologías SDDP a pequeña escala |
+| [OpenSimHub/OpenHPL](https://github.com/OpenSimHub/OpenHPL) | **MPL-2.0** (16.724 B / `4b89d4518bd1`) | 39 | 2026-11-10 | `master` | Librería Modelica de central hidroeléctrica: dinámica de tubería y golpe de ariete |
+| [SOLARIS-JHU/DFL-UPHES](https://github.com/SOLARIS-JHU/DFL-UPHES) | **MIT** (1.067 B / `5b0fa6e178a7`) | 8 | 2026-09-16 | `main` | *Decision-focused learning* para bombeo hidráulico subterráneo day-ahead |
+| [Fraktal-Norge-AS/HydroRL](https://github.com/Fraktal-Norge-AS/HydroRL) | **MIT** (1.072 B / `6d3caa1df41f`) | 2 | 2023-06-05 | `main` | RL para programación hidroeléctrica (Noruega). **~41 meses sin push** |
+| [josiasritter/nechi-reservoir-network](https://github.com/josiasritter/nechi-reservoir-network) | **MIT** (1.068 B / `a00aee3f56fc`) | 7 | 2023-08-18 | `master` | Modelo operativo de la red de embalses del **Nechí, Colombia** |
+
+### Capa 3 — Afluencias: hidrología física y aprendida
+
+| Repo | Licencia (bytes / sha256_12) | ★ | Push | Rama | Descripción |
+|---|---|---|---|---|---|
+| [neuralhydrology/neuralhydrology](https://github.com/neuralhydrology/neuralhydrology) | **BSD-3-Clause** (1.522 B / `24f55e857ae6`) | 598 | 2026-11-26 | `master` | LSTM lluvia-escurrimiento. **El artefacto permisivo más estrellado del plano** |
+| [Deltares/Wflow.jl](https://github.com/Deltares/Wflow.jl) | **MIT** (1.081 B / `c86f059ee60a`) | 168 | 2026-11-26 | `master` | Modelo hidrológico distribuido: la afluencia **física**, no aprendida |
+| [Deltares/Ribasim](https://github.com/Deltares/Ribasim) | **MIT** (1.069 B / `9e716300e281`) | 64 | 2026-11-27 | `main` | Asignación de recursos hídricos: el agua como restricción **multiuso** (riego, consumo, ecología) |
+| [Deltares/Ribasim-NL](https://github.com/Deltares/Ribasim-NL) | **MIT** (API) | 8 | 2026-11-28 | `main` | La instancia nacional neerlandesa: el ejemplo de cómo se parametriza un país |
+| [energy-modelling-toolkit/hydro-power-database](https://github.com/energy-modelling-toolkit/hydro-power-database) | CC-BY-4.0 (18.649 B / `95df2e956486`) | 70 | 2026-01-19 | `master` | Base JRC de centrales hidroeléctricas. **Es dato: CC-BY sobre datos es la convención correcta, no un riesgo** |
+
+### Capa 4 — Escenarios y series de tiempo (lo que alimenta la incertidumbre)
+
+| Repo | Licencia (bytes / sha256_12) | ★ | Push | Rama | Descripción |
+|---|---|---|---|---|---|
+| [LAMPSPUC/StateSpaceModels.jl](https://github.com/LAMPSPUC/StateSpaceModels.jl) | **MIT** (1.129 B / `07c60bcbfd72`) | 295 | 2026-08-24 | `master` | Modelos de espacio de estados. **El repo más estrellado de LAMPS/PUC-Rio** |
+| [kirui93/ScenTrees.jl](https://github.com/kirui93/ScenTrees.jl) | **MIT** (1.087 B / `3785d08dbd51`) | 27 | 2024-02-19 | `master` | Generación de **árboles y retículas de escenarios** — la estructura que consume SDDP |
+| [LAMPSPUC/StateSpaceLearning.jl](https://github.com/LAMPSPUC/StateSpaceLearning.jl) | **MIT** (API) | 21 | 2026-09-22 | `main` | Espacio de estados por regularización |
+| [LAMPSPUC/Sarimax.jl](https://github.com/LAMPSPUC/Sarimax.jl) | **MIT** (API) | 19 | 2026-11-01 | `main` | SARIMA formulado como problema de optimización en JuMP |
+| [LAMPSPUC/NonParametricNORTA.jl](https://github.com/LAMPSPUC/NonParametricNORTA.jl) | **MIT** (1.108 B / `4ee25ecc19d5`) | 5 | 2024-08-28 | `main` | NORTA: correlaciona escenarios preservando marginales no paramétricas |
+| [LAMPSPUC/ApplicationDrivenLearning.jl](https://github.com/LAMPSPUC/ApplicationDrivenLearning.jl) | **MIT** (API) | 5 | 2026-09-13 | `main` | Entrena el predictor contra el costo de la **decisión**, no contra el error |
+| [LAMPSPUC/PWF.jl](https://github.com/LAMPSPUC/PWF.jl) | **MIT** (1.117 B / `3e3422ac2f8d`) | 20 | 2023-08-17 | `master` | Lee el formato `.pwf` del sistema eléctrico brasileño. **Activo de localización, ~39 meses sin push** |
+| [psrenergy/PSRClassesInterface.jl](https://github.com/psrenergy/PSRClassesInterface.jl) | **MPL-2.0** (16.724 B / `4b89d4518bd1`) | 9 | 2025-10-17 | `master` | Interfaz a las estructuras de datos de PSR |
+| [psrenergy/Quiver.jl](https://github.com/psrenergy/Quiver.jl) | **MIT** (1.059 B / `fc54599a2d1a`) | 6 | 2026-11-11 | `master` | Formato de series temporales de PSR |
+
+### La frase que hay que llevarse de este inventario
+
+**El motor es MPL-2.0, los modelos son MIT y las instituciones son brasileñas.** `SDDP.jl`
+—la pieza sobre la que se apoya todo— es **copyleft débil por archivo**: se puede combinar con
+código propietario en archivos separados, pero **las modificaciones al propio `SDDP.jl` deben
+publicarse**. Eso no lo descalifica; obliga a una decisión de arquitectura explícita y temprana:
+**extender por composición, nunca por *fork* editado.** Dicho al revés, y es la buena noticia:
+toda la capa que el cliente va a querer propia —modelos, escenarios, reglas de negocio, agente—
+es MIT o BSD. La frontera de licencia coincide con la frontera de diferenciación.

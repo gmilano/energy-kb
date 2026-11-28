@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -2748,3 +2748,111 @@ afirmar «no existe base abierta para esto».
 **Entregable.** Una tabla de **cobertura por forja** junto a la de cobertura por región. Esta KB
 tuvo durante dieciocho pases una cobertura regional excelente y una cobertura de forja del 100 % en
 una sola forja, **sin saberlo**, porque nunca lo midió.
+
+## Receta 67 — Valor del agua auditable: la cadena completa, con la compuerta determinista antes del modelo
+
+**Para quién:** operador de sistema, generador hidrotérmico o regulador en Brasil, Colombia, Perú,
+Ecuador, Chile, Noruega o Canadá. **Gatillo comercial inmediato:** la NOAA reporta el pico de
+El Niño 2026-2027 entre **noviembre-2026 y enero-2027**, y la hidroelectricidad supera el **60 %**
+de la generación en Brasil, Colombia, Perú y Ecuador.
+
+**Qué entrega:** una **curva de valor del agua** por embalse y por etapa, reproducible, versionada
+y con trazabilidad de datos — no un pronóstico de lluvia.
+
+**Cómo se arma, pieza por pieza:**
+
+1. **Afluencias.** [`Deltares/Wflow.jl`](https://github.com/Deltares/Wflow.jl) (MIT) para la
+   afluencia **física** por cuenca y [`neuralhydrology`](https://github.com/neuralhydrology/neuralhydrology)
+   (BSD-3-Clause) para la **aprendida** por LSTM. **Las dos, no una**: el desacuerdo entre ambas es
+   la medida honesta de la incertidumbre estructural, y es lo que se lleva al comité.
+2. **Escenarios.** [`LAMPSPUC/NonParametricNORTA.jl`](https://github.com/LAMPSPUC/NonParametricNORTA.jl)
+   (MIT) para correlacionar cuencas preservando marginales no paramétricas, y
+   [`kirui93/ScenTrees.jl`](https://github.com/kirui93/ScenTrees.jl) (MIT) para convertir las
+   trayectorias en el **árbol o retícula** que SDDP consume. Serie base con
+   [`LAMPSPUC/StateSpaceModels.jl`](https://github.com/LAMPSPUC/StateSpaceModels.jl) (MIT, 295★).
+3. **Motor.** [`odow/SDDP.jl`](https://github.com/odow/SDDP.jl) (**MPL-2.0**, 362★). **Extender por
+   composición, nunca por *fork* editado** — ver la nota de licencia abajo.
+4. **Modelo del sistema.** [`LAMPSPUC/HydroPowerModels.jl`](https://github.com/LAMPSPUC/HydroPowerModels.jl)
+   (MIT) si el caso es hidrotérmico sobre red; el trío
+   [`Sienna-Platform`](https://github.com/Sienna-Platform/HydroPowerSimulations.jl) (BSD-3-Clause)
+   si el cliente ya vive en Sienna. En Brasil, [`LAMPSPUC/PWF.jl`](https://github.com/LAMPSPUC/PWF.jl)
+   (MIT) lee el formato `.pwf` nativo — **y hay que cotizar su riesgo de mantenedor: ~39 meses sin push.**
+5. **Compuerta determinista, ANTES de cualquier modelo.** Balance hídrico cerrado por embalse,
+   límites de cota, caudal ecológico mínimo, restricciones de uso concurrente (riego, consumo
+   humano, navegación) vía [`Deltares/Ribasim`](https://github.com/Deltares/Ribasim) (MIT).
+   **Un escenario que viola el balance no entra al optimizador.** Esta es la misma forma de
+   compuerta que la Receta 49 (SHACL) y la 65 (validación de esquema `fameio`): la compuerta es
+   determinista y el modelo va **encima**, nunca dentro.
+6. **Validación cruzada.** Correr el mismo caso contra
+   [`PREP-NexT/PREP-SHOT`](https://github.com/PREP-NexT/PREP-SHOT) (**GPL-3.0**) como
+   *benchmark* externo. **Se compara contra él, no se construye sobre él** — y eso es legítimo y
+   limpio: ejecutar y comparar no crea obra derivada.
+
+**La nota de licencia que decide la arquitectura, y va en la primera página de la propuesta:**
+`SDDP.jl` es **MPL-2.0, copyleft débil por archivo**. Se puede combinar con código propietario en
+archivos separados; **las modificaciones al propio `SDDP.jl` deben publicarse.** Toda la capa que
+el cliente querrá propia —modelo, escenarios, reglas, agente— es **MIT o BSD**. Por eso la regla
+es composición y no *fork*: así la frontera de licencia coincide con la frontera de
+diferenciación, y el cliente conserva lo suyo sin discutir con nadie.
+
+**Lo que NO va:** `gtopt` (AGPL-3.0) ni `pywr` (GPL-3.0) como base de un servicio alojado;
+`VICResOpt` (sin licencia); `andrewrosemberg/HydroPowerModels.jl` (archivado, 46★ — el vivo tiene 13★).
+
+## Receta 68 — El agente que no existe: expediente hidrotérmico asistido, construido **contra** el cero medido
+
+**Construida contra un hueco medido en cuatro consultas:** cero agentes LLM permisivos operan
+sobre una API de programación hidrotérmica (ver `agents/top.md`, pase 20). Esto no es un copiloto
+de chat: es el **expediente** que acompaña una decisión de despacho ante el regulador.
+
+**Arquitectura, con la división de trabajo explícita:**
+
+- **Determinista primero, y el modelo nunca lo sustituye.** La cadena de la Receta 67 produce la
+  curva de valor del agua. El LLM **no optimiza, no pronostica y no decide.**
+- **Servidor MCP sobre el modelo, no sobre la base de datos.** Exponer como *tools*:
+  `correr_caso(escenarios, politica) → curva`, `comparar_casos(a, b) → delta`,
+  `trazar_supuesto(id) → procedencia`. El agente **compone corridas**; no escribe la formulación.
+- **Lo que el agente sí hace, y es donde está el valor facturable:** redactar el expediente
+  (supuestos, datos, versiones, resultados, sensibilidades), **explicar por qué esta política
+  difiere de la del mes pasado**, y preparar la respuesta a las preguntas del regulador.
+- **`needs_review` obligatorio y no negociable** en: caudal ecológico, cota mínima y de seguridad,
+  cualquier supuesto hidrológico, y **toda cifra que vaya a una presentación regulatoria**. En NA
+  esto es especialmente importante por la razón contraria a la habitual: a **agosto de 2026 ninguna
+  PUC estatal se había pronunciado sobre el uso de IA operacional por las utilities**, así que
+  **no hay un estándar externo que te cubra** — el expediente **es** el estándar.
+- **Alineado con NERC, quinta confirmación:** la IA es **soporte de decisión**, no control
+  autónomo. Un agente que propone y documenta cabe; uno que despacha, no.
+
+**La prueba de aceptación se publica, como exigió el pase de automotive:** un conjunto fijo de
+casos históricos (años secos y húmedos conocidos) con el acierto del expediente medido contra la
+decisión que el operador tomó realmente, y **la tasa de supuestos que el revisor humano corrigió**.
+Si no se puede publicar ese número, el agente no está listo.
+
+## Receta 69 — Verificar identidad de artefacto antes de adoptarlo (receta de método, tres llamadas)
+
+Este pase encontró **cinco** maneras distintas de adoptar el repo equivocado creyendo haberlo
+verificado. La receta es el antídoto y cuesta tres llamadas por candidato.
+
+| Llamada | Comando | Qué responde | Qué atrapa |
+|---|---|---|---|
+| 1 | `git ls-remote --symref <url> HEAD` | liveness + rama por defecto + **renombre** | El renombre `NREL-Sienna`→`Sienna-Platform`, invisible para la búsqueda (**T91**) |
+| 2 | `curl -sf raw.githubusercontent.com/<repo>/<rama-real>/LICENSE` | la concesión **en bytes** | `NOASSERTION` falso 3 de 3 por preámbulo institucional (**T89**) |
+| 3 | `search/repositories` con consulta **de 1-2 términos** | estrellas, push, descripción completa | El cero falso de la consulta larga; y el `archived` en la descripción (**T93**) |
+
+**Las cinco trampas, con su caso real de este pase:**
+
+1. **Renombre de organización.** `user:NREL-Sienna` → `total_count = 1` **sin error**;
+   `user:Sienna-Platform` → 33. HEAD byte-idéntico en ambos nombres. *(Llamada 1.)*
+2. **`NOASSERTION` por preámbulo.** `SDDP.jl` es MPL-2.0; `IARA.jl` es MPL-2.0;
+   `StructDualDynProg.jl` es MIT. Las tres decían `NOASSERTION`. *(Llamada 2.)*
+3. **Rama por defecto distinta de `main`.** `openDESSEM`, `LightBenders.jl`, `Quiver.jl`, `gtopt` y
+   `VICResOpt` tienen la licencia en **`master`**: leer `main` devuelve «sin licencia» para cuatro
+   repos que **sí** la tienen. *(Llamada 1 antes de la 2 — el orden importa.)*
+4. **Consulta larga que produce un cero falso.** `user:SINTEF hydro power scheduling` = **0**;
+   `hydropower` = **830**. Cuatro celdas en cero, las cuatro falsas. *(Llamada 3, en corto.)*
+5. **Predecesor archivado con más estrellas.** 46★ archivado vs 13★ vivo, **mismo `LICENSE` byte
+   por byte**. Sólo la descripción y `pushed_at` lo distinguen. *(Llamada 3, leyendo todo el campo.)*
+
+**Y la trampa que no es de red sino de lectura, cuarto pase consecutivo:** `ONS` devuelve **981**
+coincidencias insensibles a mayúsculas en esta KB y son casi todas la subcadena dentro de
+*cons*umo, resp*ons*e y c*ons*ulta — **no el operador nacional brasileño**. `pipeline` devuelve 33
+y son *data pipelines*, no ductos. **Inspeccionar las coincidencias, nunca el contador.**

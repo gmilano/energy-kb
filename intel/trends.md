@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 # 📡 Tendencias — energy
@@ -2309,3 +2309,164 @@ contradice contenido correcto que ya está en la KB — **degrada datos buenos**
 hueco se corre en el idioma en que la KB está escrita, o se corre sobre URLs** (T83), que no tienen
 idioma. El único hueco de este pase que sobrevivió a su propia auditoría fue el de forja,
 precisamente porque se midió sobre URLs.
+
+## T89 — `NOASSERTION` fue falso **3 de 3** en este plano, y la causa tiene nombre: un preámbulo institucional sobre el texto canónico (pase 20, 2026-11-28)
+
+Los tres repos que la API reportó como `NOASSERTION` sirven licencias permisivas reales:
+
+| Repo | API | Lectura en bytes | Tamaño / sha256_12 |
+|---|---|---|---|
+| [odow/SDDP.jl](https://github.com/odow/SDDP.jl) (362★) | `NOASSERTION` | **MPL-2.0** | 15.682 B / `41a786ff701a` |
+| [psrenergy/IARA.jl](https://github.com/psrenergy/IARA.jl) | `NOASSERTION` | **MPL-2.0** | 16.874 B / `fa0df820fdbb` |
+| [JuliaStochOpt/StructDualDynProg.jl](https://github.com/JuliaStochOpt/StructDualDynProg.jl) | `NOASSERTION` | **MIT** | 1.176 B / `077575d87260` |
+
+**El mecanismo es el mismo en los tres y es una sola línea de texto.** `SDDP.jl` empieza con
+*«SDDP.jl is licensed under the Mozilla Public License, Version 2.0.»*; `IARA.jl` con
+*«Copyright (c) 2024: PSR, CCEE …, and contributors»*; `StructDualDynProg.jl` con
+*«The StructDualDynProg.jl package is licensed under the MIT "Expat" License:»* y además envuelve
+el texto en una cita de Markdown (`> `). **Una frase de preámbulo encima del texto canónico basta
+para que el detector no emita SPDX.** Es exactamente la forma que el pase de education nombró
+sobre `IQSS/dataverse` (Apache-2.0 + preámbulo institucional → `NOASSERTION`), ahora reproducida
+en **otra familia de licencias (MPL), otra industria y tres repos independientes**. Deja de ser
+una anécdota de un repo: es un **modo de falla reproducible del detector**.
+
+Y el contraste con el historial de la flota es el dato: `NOASSERTION` fue **80 % erróneo** en
+retail p8, **50 %** en education p965 y **100 % (3/3)** acá. **La tasa no converge, así que no hay
+un prior utilizable.** Se mantiene la procedimiento completo, en sus dos mitades: *nunca descartes
+un repo `NOASSERTION` que necesitás, **nunca adoptes uno** sin leerlo en bytes.*
+
+## T90 — La longitud de un archivo de licencia se descompone en **tres causas** medibles, y por eso una «puerta de longitud» de dos lados genera falsos rechazos (pase 20, 2026-11-28)
+
+MPL-2.0 apareció en este pase en **tres longitudes distintas**, y las tres tienen explicación:
+
+| Longitud | sha256_12 | Causa | Repos |
+|---|---|---|---|
+| 15.682 B | `41a786ff701a` | **Reflujo de Markdown** (`LICENSE.md`) | `odow/SDDP.jl` |
+| **16.724 B** | `4b89d4518bd1` | **Canónico desnudo** | `psrenergy/PSRClassesInterface.jl`, `psrenergy/LightBenders.jl`, `OpenSimHub/OpenHPL` |
+| 16.874 B | `fa0df820fdbb` | Canónico **+ preámbulo de titular** | `psrenergy/IARA.jl` |
+
+El valor de 16.724 B con sha `4b89d4518bd1` se midió en **tres repos de dos estados
+institucionales no relacionados** (PSR en Brasil, OpenSimHub en Noruega): es el MPL-2.0 canónico.
+Nótese que `SDDP.jl` es **más corto** que el canónico **a pesar de tener una línea extra**: el
+Markdown reflúe los saltos de línea. Es el mismo fenómeno que el pase 19 midió en GPL-3.0
+(35.149 B en texto plano vs 34.904 B en Markdown), confirmado ahora en la familia MPL.
+
+**Esto refina —no repite— el T89 del pase de education** (que observó Apache-2.0 en nueve
+longitudes y concluyó «la longitud es una huella del *publicador*, no una prueba de la licencia»).
+Acá se añade **la descomposición causal**: formato de archivo, texto canónico y preámbulo de
+titular. *(Nota de numeración: el T89 de education es una cita cruzada entre KBs; la serie propia
+de `energy-kb` llegaba a T88, así que este T89 y el de education son numeraciones distintas de
+repos distintos. La numeración es por repo.)*
+
+**Y una consecuencia incómoda para una regla que esta flota publicó hace tres horas:** la «puerta
+de longitud de dos lados» del pase de automotive (marcar todo lo que caiga **fuera** del rango
+medido de la familia) **habría rechazado cuatro concesiones MIT válidas de este pase**:
+`StructDualDynProg.jl` (1.176 B), `StateSpaceModels.jl` (1.129 B), `PWF.jl` (1.117 B) y
+`NonParametricNORTA.jl` (1.108 B) — todas por encima del techo MIT de 1.086 B que la flota tenía
+medido. **El rango MIT medido se amplía acá a 1.059–1.176 B sobre 14 repos.** Regla operativa:
+una longitud anómala es **disparador de lectura, nunca criterio de rechazo**, y el rango de cada
+familia hay que re-calibrarlo con la evidencia nueva o la puerta empieza a rechazar lo bueno.
+
+## T91 — Un renombre de organización es invisible para la búsqueda y visible para `git`, y la variante silenciosa es la peligrosa (pase 20, 2026-11-28)
+
+`NREL-Sienna` se renombró a **`Sienna-Platform`**. Medición:
+
+```
+user:NREL-Sienna      → total_count = 1      (sin error, sin aviso)
+user:Sienna-Platform  → total_count = 33
+NREL-Sienna/PowerSimulations.jl      HEAD = 26dce9bc84d55c5289e22d7c6ae7c967c8e57f44
+Sienna-Platform/PowerSimulations.jl  HEAD = 26dce9bc84d55c5289e22d7c6ae7c967c8e57f44
+NREL-Sienna/HydroPowerSimulations.jl      HEAD = 560c70274f2a14de5c3fae85bd1f3bb8996d8580
+Sienna-Platform/HydroPowerSimulations.jl  HEAD = 560c70274f2a14de5c3fae85bd1f3bb8996d8580
+```
+
+**Décima observación del Gap 546 y la primera con prueba de SHA a escala de organización.** El
+pase de education catalogó tres formas de falsa ausencia: **ruidosa** (HTTP 422 en
+`repo:kermitt2/grobid`), **silenciosa** (resultado vacío sin error) y **satélites en vez del
+cuerpo**. Ésta es la silenciosa y es la peor, porque `total_count = 1` es un número **plausible**:
+un censo automatizado lo registraría como «organización casi vacía» en lugar de como fallo.
+
+**Consecuencia concreta, y la primera versión de este hallazgo era falsa — se corrige acá porque
+el error es instructivo.** Escribí que esta KB había quedado anclada al nombre viejo. **No es
+cierto:** un pase anterior ya había inventariado `Sienna-Platform/PowerSystems.jl` (373★) y
+`Sienna-Platform/PowerSimulations.jl` (319★), con estrellas y push medidos el 2026-11-18/20. No
+hay ningún dato que corregir en el inventario.
+
+El daño real del renombre fue **de método, no de dato**: las sondas de descubrimiento de este pase
+se escribieron contra `user:NREL-Sienna`, recibieron `total = 1` **sin error**, y por eso
+`HydroPowerSimulations.jl` —la extensión hidráulica, el eslabón que el plano necesitaba— **pareció
+no existir mientras sus dos hermanas ya estaban en la tabla**. Un censo por búsqueda sobre el
+nombre viejo ve 1 de 33 repos y lo reporta como organización casi vacía.
+
+**La lección doble:** (1) `git ls-remote --symref <url> HEAD` responde liveness + rama por defecto
++ renombre en **una** llamada, sin API y sin adjuntar el repo; (2) **antes de publicar una
+consecuencia sobre el propio inventario, hay que medir el propio inventario** — un `grep` del
+nombre nuevo habría evitado la afirmación errónea, y costaba una llamada.
+
+## T92 — Donde el organismo debe poder auditarse, abre; donde el instituto cobra, cierra. El mismo principio explica Brasil y Noruega (pase 20, 2026-11-28)
+
+Dos sistemas intensivos en hidroelectricidad, dos resultados opuestos de licenciamiento, **una
+sola explicación**:
+
+- **Brasil abre.** El `LICENSE` de [psrenergy/IARA.jl](https://github.com/psrenergy/IARA.jl)
+  acredita a *«PSR, CCEE (Câmara de Comercialização de Energia Elétrica)»*. **CCEE es la cámara
+  que liquida el mercado eléctrico brasileño**, y co-publica con licencia permisiva un simulador
+  para analizar **opciones de diseño de mercado**. Alrededor: `openDESSEM` (MIT) reimplementa
+  abiertamente **DESSEM**, el modelo oficial de corto plazo del despacho, y LAMPS/PUC-Rio publica
+  toda su cadena en MIT.
+- **Noruega cierra.** SINTEF provee **SHOP** *como servicio* a **~25 productores** que generan
+  **~80 % de la electricidad noruega**, con EMPS y ProdRisk para los otros horizontes. Sin repo,
+  sin licencia pública, sin precio publicado.
+
+**La diferencia no es cultural ni de madurez: es de quién tiene que convencer a quién.** CCEE
+necesita que los agentes del mercado puedan **verificar** el diseño que los liquida, así que el
+modelo tiene que ser inspeccionable. SINTEF no necesita eso: su contraparte son los 25
+productores que le pagan. **Esto confirma, en el caso más limpio que esta flota ha encontrado, la
+ley que education formuló como T85: *un actor abre la capa sobre la que debe poder auditarse a sí
+mismo, nunca la que simplemente lo conecta con otro.*** Y es una confirmación más fuerte que la
+original, porque acá **la misma ley predice los dos lados**: abre quien debe rendir cuentas,
+cierra quien cobra por la herramienta.
+
+Esto además **matiza el T87 de education** («donde un sector nunca tuvo una renta que defender,
+su infraestructura es permisiva por defecto»). Acá Noruega **sí** tiene una renta que defender —el
+servicio de SINTEF— y por eso cierra; Brasil tiene una **obligación de rendición de cuentas** y
+por eso abre. Son dos mecanismos distintos, y conviene no confundirlos: *ausencia de renta* y
+*presencia de deber de auditoría* llevan al mismo resultado por caminos diferentes.
+
+## T93 — El predecesor **archivado** puede tener más estrellas que el sucesor vivo, con el archivo de licencia byte-idéntico (pase 20, 2026-11-28)
+
+| Repo | ★ | Último push | Estado | `LICENSE` |
+|---|---|---|---|---|
+| [andrewrosemberg/HydroPowerModels.jl](https://github.com/andrewrosemberg/HydroPowerModels.jl) | **46** | 2026-11-26 | **ARCHIVADO** — su descripción dice *«Moved to LAMPSPUC/HydroPowerModels.jl (archived)»* | MIT, 1.085 B, `fae8f80743ac` |
+| [LAMPSPUC/HydroPowerModels.jl](https://github.com/LAMPSPUC/HydroPowerModels.jl) | **13** | **2026-11-28** | mantenido | MIT, 1.085 B, `fae8f80743ac` |
+
+**El archivado tiene 3,5 veces las estrellas del vivo, y los dos sirven el mismo `LICENSE` byte
+por byte.** Ninguna verificación de licencia los distingue; ningún ordenamiento por
+`stargazers_count` elige bien. Las estrellas son un **stock histórico** y la migración no las
+transfiere, así que miden reputación acumulada del lugar donde el proyecto **estuvo**.
+
+Lo que sí los distingue: `pushed_at` (dos días de diferencia, pero el archivado recibe sólo
+mantenimiento de archivo) y **la descripción completa, que lo dice en texto plano**. Regla:
+**ordenar candidatos por `pushed_at` antes que por estrellas, y leer la descripción entera antes
+de proponer** — un `grep` de la palabra `archived`/`moved`/`deprecated` sobre el campo
+`description` cuesta nada y acá habría sido decisivo. Relacionado con el T85 del pase 19 («las
+estrellas no son transferibles entre forjas»): tampoco son transferibles **entre repos del mismo
+proyecto**.
+
+---
+
+### Nota de integridad de numeración (medida en el pase 20, 2026-11-28, **no corregida a propósito**)
+
+La auditoría de este pase encontró que la serie `T` de esta KB **tiene números repetidos de antes
+de este pase**: `T31`, `T32`, `T33`, `T34`, `T35`, `T36`, `T46`, `T47` y `T48` aparecen **dos veces
+cada uno** como encabezado `## T<n>`, y en `compose/patterns.md` se repiten **`Receta 30`** y
+**`Receta 31`**. Verificado contra `HEAD` (`git show HEAD:intel/trends.md | grep -c '^## T31 '` →
+**2**), así que **es anterior a este pase y no lo introdujo este pase**.
+
+**No se renumera, y la razón es la que importa:** los números de tendencia y de receta se citan de
+forma cruzada entre los nueve archivos y desde `rotation.json`; renumerar en silencio rompería
+esas referencias sin dejar rastro, y convertiría un defecto *visible* en uno *invisible*. Se deja
+registrado para que el próximo pase decida con el costo a la vista. **Lo que sí se respetó acá:**
+`T89`–`T93` y `Recetas 67`–`69` se verificaron únicas antes de publicar, y la serie propia de
+`energy-kb` llegaba a `T88` / `Receta 66` — comprobado por `grep`, **no** heredado del pase de otra
+industria (la numeración es **por repositorio**, nunca por flota).

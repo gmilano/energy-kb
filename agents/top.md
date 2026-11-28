@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 # 🎯 Agentes AI — energy
@@ -1266,3 +1266,58 @@ económicos que pujan bajo reglas regulatorias, sin LLM en el lazo. Se inventar�
 `repos/foundations.md`, no aquí, y se proponen como **motor de escenario de mercado** —el papel que
 `assume-framework/assume` ya cumple en esta KB— nunca como «agente de IA». La novedad verificable
 del pase es que vivían en `gitlab.com` y por eso faltaban: ver **T83** y la tabla del plano de forja.
+
+## Pase 20 (2026-11-28): la capa de optimización hidrotérmica está madura y **no tiene un solo agente**, y el cero está medido en cuatro consultas
+
+> Plano del pase: programación hidrotérmica bajo incertidumbre. Motores: `SDDP.jl` 362★,
+> `neuralhydrology` 598★, `PREP-SHOT` 586★, `Wflow.jl` 168★. **Agentes LLM sobre ellos: ninguno.**
+
+### Las cuatro consultas, con lo que devolvieron
+
+| Consulta | `total_count` | Resultado |
+|---|---|---|
+| `agent hydropower reservoir LLM` | **0** | vacío |
+| `julia JuMP LLM agent optimization model` | **0** | vacío |
+| `LLM agent power system optimization` | >0 | generación de blogs, postulación a empleos, optimización de VMware, ruteo de flotas — **cero de sistemas de potencia** |
+| `MCP server energy grid` | >0 | ocho servidores, **todos MIT**, **todos domésticos o de mercado spot** |
+
+La tercera fila es la trampa: la consulta nombra el dominio, el corpus **no tiene** el dominio, y
+el buscador devuelve cualquier repo que contenga «agent» y «optimization». Un cero honesto es más
+útil que esa lista. **Inspeccionar las coincidencias, nunca el contador** — cuarta vez consecutiva
+que esta regla evita publicar ruido como hallazgo.
+
+### Lo adyacente verificado, y por qué **no** son filas de este plano
+
+| Pieza | Licencia (bytes) | ★ | Push | Rama | Qué hace |
+|---|---|---|---|---|---|
+| [lubosstrejcek/victron-tcp](https://github.com/lubosstrejcek/victron-tcp) | MIT (1.070 B) | 7 | 2026-11-02 | `main` | MCP para equipos Victron GX: solar, batería e inversor en tiempo real |
+| [azmartone67/dchub-mcp-server](https://github.com/azmartone67/dchub-mcp-server) | MIT (1.076 B) | 3 | 2026-11-28 | `main` | Capa de orquestación para data centers: dónde hay potencia disponible |
+| [kasathur/energyatit-mcp-server](https://github.com/kasathur/energyatit-mcp-server) | MIT (1.066 B) | 1 | 2026-02-14 | `main` | Despacho de baterías y verificación de carbono |
+| [AiAgentKarl/energy-grid-mcp-server](https://github.com/AiAgentKarl/energy-grid-mcp-server) | MIT (1.067 B) | 0 | 2026-04-03 | `master` | Intensidad de CO2, mix de generación y precios |
+
+**Los cuatro están detrás del medidor o del lado del mercado.** Se listan para marcar la
+frontera, no para inflar la tabla: la capa agéntica que el mercado abrió es la **doméstica**, de
+ticket bajo y riesgo bajo. La de **operación de sistema** —ticket alto, riesgo regulatorio,
+decisión irreversible sobre el agua— está vacía. Ese contraste es el hallazgo.
+
+### El cero, con su condición de falsación
+
+**Ningún repo permisivo expone un modelo de programación hidrotérmica multietapa como herramienta
+agéntica.** No existe sobre `SDDP.jl`, ni sobre `IARA.jl`, ni sobre `HydroPowerModels.jl`, ni
+sobre el ecosistema Sienna, ni como servidor MCP.
+
+**Predicción falsable (N-hidro-1):** hasta el cierre de 2027 no aparecerá un repo permisivo
+con >100★ que haga eso. El candidato más probable es **PSR, CCEE o LAMPS/PUC-Rio**, porque son los
+únicos que tienen simultáneamente el modelo, el dato y el mandato de auditabilidad. Si aparece,
+**táchese** y revísese la lectura de T85 que este pase refuerza.
+
+### La consecuencia sobre la forma del *engagement*
+
+Tercer plano consecutivo de esta flota con la misma conclusión —cockpit en automotive, depósito
+documental en education, programación hidrotérmica acá—: **la plataforma se adopta, el agente se
+construye.** La decisión de plataforma no es diferenciadora porque el sector ya la tomó; lo
+diferenciador es la capa que nadie publicó. Y acá hay un matiz propio del plano que **mejora** la
+posición: el motor es MPL-2.0 (copyleft por archivo) mientras **todo lo que el cliente querrá
+propio —modelo, escenarios, reglas, agente— es MIT o BSD.** La frontera de licencia coincide con
+la frontera de diferenciación, así que la arquitectura correcta y la arquitectura vendible son la
+misma. Ver Recetas 67, 68 y 69.

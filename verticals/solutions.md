@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -1101,3 +1101,56 @@ el README.
 ⚠️ **Madurez desigual dentro de la misma familia.** `FAME-Gui` lleva un año sin *push* (2025-11-29)
 mientras `FAME-Core` y `FAME-Io` se mueven cada semana. La interfaz gráfica **no** entra en una
 propuesta; el núcleo sí. Mismo criterio que esta KB aplicó a `solarforecastarbiter-dashboard`.
+
+## Pase 20 (2026-11-28) — la cadena de programación hidrotérmica como vertical, y la **octava** confirmación de que no hay ERP de utility abierto
+
+> Las plataformas reales de este plano no son aplicaciones con pantallas: son **cadenas de
+> modelos** que una utility hidrotérmica ya opera (o compra). Eso cambia la forma del entregable:
+> no se implanta un producto, se **ensambla y se audita una cadena**.
+
+### Octava confirmación del hueco de ERP/CRM de utility
+
+La pata obligatoria del pase (`open source platform energy ERP CRM MIT Apache`) devolvió, otra
+vez, **cero ERP de utility abierto**. Lo que apareció es genérico y ya inventariado: Apache OFBiz
+(Apache-2.0), Epesi y Krayin (MIT), Huly (Apache-2.0), Odoo y ERPNext (GPL-3.0). El único hilo
+sectorial fue **opentaps**, que *dejó* de ser ERP: su propio sitio declara la transición «From ERP
+to Smart Energy» en agosto de 2019 para construir aplicaciones sobre datos de energía, **y los
+resultados no declaran su licencia**. Se registra como **no verificado**, no como opción.
+**Octava confirmación consecutiva: el CIS/ERP de utility sigue siendo territorio propietario.**
+
+### Las verticales abiertas del plano, por lo que reemplazan
+
+| Cadena / plataforma | Licencia | Reemplaza o compite con | Qué se customiza encima |
+|---|---|---|---|
+| **Sienna** ([PowerSystems.jl](https://github.com/Sienna-Platform/PowerSystems.jl) + [PowerSimulations.jl](https://github.com/Sienna-Platform/PowerSimulations.jl) + [HydroPowerSimulations.jl](https://github.com/Sienna-Platform/HydroPowerSimulations.jl)) | **BSD-3-Clause** | Suites propietarias de simulación de operación | Modelo de datos del sistema, formulaciones, dispositivos hidráulicos |
+| **PSR abierto** ([IARA.jl](https://github.com/psrenergy/IARA.jl) + [PSRClassesInterface.jl](https://github.com/psrenergy/PSRClassesInterface.jl) + [Quiver.jl](https://github.com/psrenergy/Quiver.jl) + [LightBenders.jl](https://github.com/psrenergy/LightBenders.jl)) | **MPL-2.0 / MIT mezclados** | Estudios de diseño de mercado de consultora | Reglas de mercado, productos, liquidación |
+| **LAMPS/PUC-Rio** ([HydroPowerModels.jl](https://github.com/LAMPSPUC/HydroPowerModels.jl) + [StateSpaceModels.jl](https://github.com/LAMPSPUC/StateSpaceModels.jl) + [PWF.jl](https://github.com/LAMPSPUC/PWF.jl)) | **MIT** | Modelos internos no documentados | Política operativa, escenarios, lectura del formato brasileño |
+| **Deltares** ([Wflow.jl](https://github.com/Deltares/Wflow.jl) + [Ribasim](https://github.com/Deltares/Ribasim)) | **MIT** | Modelos hidrológicos licenciados | Parametrización de cuenca, usos concurrentes del agua |
+| [neuralhydrology](https://github.com/neuralhydrology/neuralhydrology) | **BSD-3-Clause** | Pronóstico estadístico interno | Entrenamiento por cuenca, transferencia a cuencas sin aforo |
+| [OpenHPL](https://github.com/OpenSimHub/OpenHPL) | **MPL-2.0** | Modelos Modelica comerciales de central | Hidráulica de conducción, control de unidad |
+
+### La vertical cerrada que hay que nombrar en toda propuesta EMEA
+
+**SINTEF SHOP / EMPS / ProdRisk.** SHOP lo usan **~25 productores hidroeléctricos**, entre ellos
+los noruegos que generan **~80 % de la electricidad de Noruega**; SINTEF lo ofrece **como servicio
+de soporte de decisión**, con EMPS para largo plazo y ProdRisk para gestión estacional de
+embalses. **No se localizó repositorio, licencia ni precio 2026.** Es la vertical de referencia
+del plano en EMEA y **es comercial**: cualquier propuesta que presente el stack abierto en Europa
+tiene que decir contra qué compite, porque el cliente ya lo sabe. El argumento honesto no es que
+el stack abierto sea mejor, es que **~25 productores tienen acceso al estado del arte regional y
+el resto no tiene ruta de adopción abierta** — y que SINTEF mismo publicó en 2026 el proyecto
+**InterOpt** (socios ANEO, Hydro Energi, Å Energi) sobre cómo la IA haría que esas herramientas
+aprendan de la experiencia. **La agenda está publicada; la herramienta, no.**
+
+### Lo que NO se debe proponer en este plano
+
+- **[gtopt-community/gtopt](https://github.com/gtopt-community/gtopt)** (AGPL-3.0, 38★, push
+  2026-11-28) como base de un entregable alojado. Es el repo más estrellado que se llama
+  *hydrothermal* y la reciprocidad AGPL alcanza al servicio.
+- **[PREP-NexT/PREP-SHOT](https://github.com/PREP-NexT/PREP-SHOT)** (GPL-3.0, 586★) como cimiento
+  de código cerrado. Como **benchmark y validador cruzado**, excelente.
+- **[pywr/pywr](https://github.com/pywr/pywr)** (GPL-3.0) para un SaaS de recursos hídricos.
+- **[VICResOpt](https://github.com/Critical-Infrastructure-Systems-Lab/VICResOpt)** (35★): **sin
+  archivo de licencia** en la escalera de 7 nombres. No concedido, no adoptable.
+- **`andrewrosemberg/HydroPowerModels.jl`** (46★): **archivado**. El mantenido tiene 13★ y la
+  mitad del equipo lo va a encontrar al revés si ordena por estrellas.

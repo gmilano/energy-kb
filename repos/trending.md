@@ -1,13 +1,132 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-11-28 — pase 20 (la organización se renombró y la API de búsqueda no la siguió: `user:NREL-Sienna` devuelve `total=1` sin error mientras `user:Sienna-Platform` devuelve 33, con HEAD byte-idéntico en ambos nombres)
+
+**Plano: programación hidrotérmica bajo incertidumbre.** Virgen por grep de control sobre **13
+términos independientes** (`SDDP`, `hydrothermal`, `NEWAVE`, `DECOMP`, `embalse`, `predespacho`,
+`caudal`, `streamflow`, `inflow`, `msppy`, `pywr`, `InfrastructureSystems`,
+`stochastic dual dynamic` = 0 en los nueve archivos) mientras `Sienna` ya aparecía 24 veces y
+`PowerSimulations` 7: **la plataforma estaba inventariada, su extensión hidráulica no.**
+
+### La medida que abre el pase
+
+```
+$ git ls-remote https://github.com/NREL-Sienna/PowerSimulations.jl HEAD
+26dce9bc84d55c5289e22d7c6ae7c967c8e57f44
+$ git ls-remote https://github.com/Sienna-Platform/PowerSimulations.jl HEAD
+26dce9bc84d55c5289e22d7c6ae7c967c8e57f44      # idéntico
+$ gh api search/repositories -f q='user:NREL-Sienna'   --jq .total_count
+1
+$ gh api search/repositories -f q='user:Sienna-Platform' --jq .total_count
+33
+```
+
+**Décima observación del Gap 546 y la primera con prueba de SHA a escala de organización.**
+`HydroPowerSimulations.jl` repite el patrón: `560c70274f2a14de5c3fae85bd1f3bb8996d8580` bajo los
+dos nombres. Es la variante **silenciosa** del defecto (la peor de las tres que catalogó el pase
+de education): no hay HTTP 422, no hay error, hay un `total_count` plausible y equivocado.
+
+### El otro 0 que era falso: la regla de consulta corta, cuarta confirmación
+
+| Consulta | Términos | `total_count` |
+|---|---|---|
+| `user:SINTEF hydro power scheduling` | 5 | **0** |
+| `Nordic hydropower market model open source` | 6 | **0** |
+| `scenario generation inflow stochastic energy` | 5 | **0** |
+| `multistage stochastic programming energy julia` | 5 | **0** |
+| `hydropower` | 1 | **830** |
+| `multistage stochastic` | 2 | **46** |
+| `user:sintef` | 1 | **128** |
+
+Cuatro celdas en cero, las cuatro falsas. **`hydropower` sola devuelve 830 repos** y es la consulta
+que destapó PREP-SHOT (586★), OpenHPL, la base del JRC y el renombre de Sienna. Re-probar en corto
+**antes** de publicar una ausencia sigue siendo la regla más rentable del instrumental.
+
+### Repos nuevos verificados (33 direcciones, licencia leída en bytes, rama resuelta por `ls-remote`)
+
+| Repo | Licencia (bytes / sha256_12) | ★ | Push | Rama | Región |
+|---|---|---|---|---|---|
+| [odow/SDDP.jl](https://github.com/odow/SDDP.jl) | **MPL-2.0** (15.682 B / `41a786ff701a`) | 362 | 2026-11-21 | `master` | Global |
+| [neuralhydrology/neuralhydrology](https://github.com/neuralhydrology/neuralhydrology) | **BSD-3-Clause** (1.522 B / `24f55e857ae6`) | 598 | 2026-11-26 | `master` | EMEA |
+| [PREP-NexT/PREP-SHOT](https://github.com/PREP-NexT/PREP-SHOT) | GPL-3.0 (35.148 B / `8b1ba204bb69`) | 586 | 2026-10-14 | `main` | APAC |
+| [LAMPSPUC/StateSpaceModels.jl](https://github.com/LAMPSPUC/StateSpaceModels.jl) | **MIT** (1.129 B / `07c60bcbfd72`) | 295 | 2026-08-24 | `master` | LATAM |
+| [Deltares/Wflow.jl](https://github.com/Deltares/Wflow.jl) | **MIT** (1.081 B / `c86f059ee60a`) | 168 | 2026-11-26 | `master` | EMEA |
+| [energy-modelling-toolkit/hydro-power-database](https://github.com/energy-modelling-toolkit/hydro-power-database) | CC-BY-4.0 (18.649 B / `95df2e956486`) | 70 | 2026-01-19 | `master` | EMEA |
+| [Deltares/Ribasim](https://github.com/Deltares/Ribasim) | **MIT** (1.069 B / `9e716300e281`) | 64 | 2026-11-27 | `main` | EMEA |
+| [andrewrosemberg/HydroPowerModels.jl](https://github.com/andrewrosemberg/HydroPowerModels.jl) | **MIT** (1.085 B / `fae8f80743ac`) | 46 | 2026-11-26 | `master` | LATAM |
+| [OpenSimHub/OpenHPL](https://github.com/OpenSimHub/OpenHPL) | **MPL-2.0** (16.724 B / `4b89d4518bd1`) | 39 | 2026-11-10 | `master` | EMEA |
+| [gtopt-community/gtopt](https://github.com/gtopt-community/gtopt) | AGPL-3.0 (34.522 B / `20b067f86de3`) | 38 | 2026-11-28 | `master` | Global |
+| [kirui93/ScenTrees.jl](https://github.com/kirui93/ScenTrees.jl) | **MIT** (1.087 B / `3785d08dbd51`) | 27 | 2024-02-19 | `master` | EMEA |
+| [leoschleier/sddip](https://github.com/leoschleier/sddip) | **MIT** (1.068 B / `944e9d1a1c47`) | 25 | 2026-05-11 | `main` | EMEA |
+| [JuliaStochOpt/StructDualDynProg.jl](https://github.com/JuliaStochOpt/StructDualDynProg.jl) | **MIT** (1.176 B / `077575d87260`) | 23 | 2026-11-23 | `master` | Global |
+| [LAMPSPUC/StateSpaceLearning.jl](https://github.com/LAMPSPUC/StateSpaceLearning.jl) | **MIT** (API) | 21 | 2026-09-22 | `main` | LATAM |
+| [LAMPSPUC/PWF.jl](https://github.com/LAMPSPUC/PWF.jl) | **MIT** (1.117 B / `3e3422ac2f8d`) | 20 | 2023-08-17 | `master` | LATAM |
+| [LAMPSPUC/Sarimax.jl](https://github.com/LAMPSPUC/Sarimax.jl) | **MIT** (API) | 19 | 2026-11-01 | `main` | LATAM |
+| [Sienna-Platform/HydroPowerSimulations.jl](https://github.com/Sienna-Platform/HydroPowerSimulations.jl) | **BSD-3-Clause** (1.535 B / `501cc6710f68`) | 14 | 2026-11-07 | `main` | North America |
+| [LAMPSPUC/HydroPowerModels.jl](https://github.com/LAMPSPUC/HydroPowerModels.jl) | **MIT** (1.085 B / `fae8f80743ac`) | 13 | **2026-11-28** | `main` | LATAM |
+| [psrenergy/IARA.jl](https://github.com/psrenergy/IARA.jl) | **MPL-2.0** (16.874 B / `fa0df820fdbb`) | 11 | 2026-11-18 | `main` | LATAM |
+| [psrenergy/PSRClassesInterface.jl](https://github.com/psrenergy/PSRClassesInterface.jl) | **MPL-2.0** (16.724 B / `4b89d4518bd1`) | 9 | 2025-10-17 | `master` | LATAM |
+| [SOLARIS-JHU/DFL-UPHES](https://github.com/SOLARIS-JHU/DFL-UPHES) | **MIT** (1.067 B / `5b0fa6e178a7`) | 8 | 2026-09-16 | `main` | North America |
+| [Deltares/Ribasim-NL](https://github.com/Deltares/Ribasim-NL) | **MIT** (API) | 8 | 2026-11-28 | `main` | EMEA |
+| [josiasritter/nechi-reservoir-network](https://github.com/josiasritter/nechi-reservoir-network) | **MIT** (1.068 B / `a00aee3f56fc`) | 7 | 2023-08-18 | `master` | LATAM |
+| [psrenergy/Quiver.jl](https://github.com/psrenergy/Quiver.jl) | **MIT** (1.059 B / `fc54599a2d1a`) | 6 | 2026-11-11 | `master` | LATAM |
+| [LearningToOptimize/DecisionRules.jl](https://github.com/LearningToOptimize/DecisionRules.jl) | **MIT** (1.072 B / `f75b13ca7e1d`) | 6 | 2026-11-27 | `main` | Global |
+| [psrenergy/LightBenders.jl](https://github.com/psrenergy/LightBenders.jl) | **MPL-2.0** (16.724 B / `4b89d4518bd1`) | 5 | 2026-09-08 | `master` | LATAM |
+| [LAMPSPUC/NonParametricNORTA.jl](https://github.com/LAMPSPUC/NonParametricNORTA.jl) | **MIT** (1.108 B / `4ee25ecc19d5`) | 5 | 2024-08-28 | `main` | LATAM |
+| [LAMPSPUC/ApplicationDrivenLearning.jl](https://github.com/LAMPSPUC/ApplicationDrivenLearning.jl) | **MIT** (API) | 5 | 2026-09-13 | `main` | LATAM |
+| [Bittencourt/openDESSEM](https://github.com/Bittencourt/openDESSEM) | **MIT** (1.083 B / `0f3604aacd56`) | 2 | 2026-07-14 | `master` | LATAM |
+| [Fraktal-Norge-AS/HydroRL](https://github.com/Fraktal-Norge-AS/HydroRL) | **MIT** (1.072 B / `6d3caa1df41f`) | 2 | 2023-06-05 | `main` | EMEA |
+| [rjmalves/sddp-lab](https://github.com/rjmalves/sddp-lab) | **MIT** (1.069 B / `b7dff904de93`) | 1 | 2026-11-19 | `main` | LATAM |
+| [Sienna-Platform/PowerSimulations.jl](https://github.com/Sienna-Platform/PowerSimulations.jl) | **BSD-3-Clause** (1.588 B / `605ca9ab8b34`) | 319 | 2026-11-20 | `main` | North America |
+| [Sienna-Platform/PowerSystems.jl](https://github.com/Sienna-Platform/PowerSystems.jl) | **BSD-3-Clause** (1.588 B / `605ca9ab8b34`) | 373 | 2026-11-18 | `main` | North America |
+
+**Las dos últimas filas no son direcciones nuevas y hay que decirlo:** `PowerSimulations.jl` y
+`PowerSystems.jl` **ya estaban inventariadas bajo el nombre nuevo** por un pase anterior, con sus
+estrellas y push medidos el 2026-11-18/20 (esas son las cifras que figuran arriba). Lo que este
+pase les añade es el `sha256_12` de su `LICENSE`, que resultó **byte-idéntico** entre ambas. La
+dirección genuinamente nueva del trío es **`HydroPowerSimulations.jl`**, la extensión hidráulica.
+Cuenta de direcciones nuevas de este pase, **medida por `comm` contra `HEAD` y no por aritmética:
+37.**
+
+**Open item 19-R1 sigue abierto, por una causa distinta de la que creí:**
+`api.github.com/repos/<owner>/<repo>` está denegado por el alcance de la sesión (HTTP 403), así
+que para un repo que la búsqueda **no** devuelve no hay forma de medir estrellas ni `pushed_at`.
+En este pase eso no mordió —la búsqueda sí devuelve los repos bajo `Sienna-Platform`— pero la
+limitación del instrumental es real y queda registrada.
+
+### Rechazados, con el motivo medido
+
+- **[pywr/pywr](https://github.com/pywr/pywr)** — GPL-3.0 (35.146 B / `c53a65c2fd56`, `master`).
+  El modelo de recursos hídricos más conocido de Python **no es base para un entregable alojado**.
+- **[gtopt-community/gtopt](https://github.com/gtopt-community/gtopt)** — AGPL-3.0, 38★, push
+  **2026-11-28** (vivo hoy). Es el repo más estrellado que literalmente se llama *hydrothermal* y
+  la reciprocidad AGPL lo descarta como base de SaaS. Se cita como referencia, no como cimiento.
+- **[Deltares/hydromt_wflow](https://github.com/Deltares/hydromt_wflow)** — GPL-3.0, 33★: el
+  *plugin* es GPL mientras `Wflow.jl` es MIT. **Dentro de un mismo estado institucional la licencia
+  es por repo** — y acá cambia de familia entre el motor y su herramienta de preparación de datos.
+- **[Critical-Infrastructure-Systems-Lab/VICResOpt](https://github.com/Critical-Infrastructure-Systems-Lab/VICResOpt)**
+  — 35★ y **SIN ARCHIVO DE LICENCIA** en la escalera de 7 nombres sobre `master`. **No concedido.**
+- **[odow/Kokako.jl](https://github.com/odow/Kokako.jl)** — 11★, 2019: predecesor del mismo autor,
+  superado por `SDDP.jl`. Se nombra para que nadie lo adopte por error.
+- **SINTEF SHOP / EMPS / ProdRisk** — **comercial, sin repositorio localizable.** Ver EMEA.
+
+### La trampa de estrellas del pase, y es concreta
+
+`andrewrosemberg/HydroPowerModels.jl` tiene **46★** y su descripción dice
+*«Moved to LAMPSPUC/HydroPowerModels.jl (archived)»*. El repo **mantenido** tiene **13★** y recibió
+push **hoy**. Los dos sirven el mismo `LICENSE` MIT byte por byte (1.085 B, `fae8f80743ac`), así
+que ninguna verificación de licencia los distingue. **El predecesor archivado tiene 3,5 veces las
+estrellas del sucesor vivo**: quien ordene candidatos por estrellas adopta el archivado. Ordenar
+por `pushed_at` antes que por `stargazers_count`, y leer la descripción completa.
 
 ## 2026-11-24 — pase 19 (0 de 618 direcciones estaban en GitLab: el sesgo del inventario era de *forja*, no de vocabulario; y `mosaik` llevaba dieciocho pases ausente teniendo a `HELICS` dentro)
 

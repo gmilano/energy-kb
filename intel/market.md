@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -825,6 +825,58 @@ arquitectura recibió su cuarta confirmación independiente.**
 **no son alcanzables desde esta sesión** (fuera de los dominios permitidos de red). Se registran
 como **listadas en búsqueda y sin verificar**, igual que esta KB hizo con arXiv en el pase 15 —
 nunca como bibliografía. Ítem abierto **19-R2**.
+
+### Actualización del pase 20 (2026-11-28) — North America
+
+**Plano del pase: programación hidrotérmica bajo incertidumbre** (SDDP, operación de embalses,
+pronóstico de afluencias). Virgen por grep de control sobre 13 términos independientes
+(`SDDP` 0, `hydrothermal` 0, `NEWAVE` 0, `DECOMP` 0, `embalse` 0, `predespacho` 0, `caudal` 0,
+`streamflow` 0, `inflow` 0, `msppy` 0, `pywr` 0, `InfrastructureSystems` 0,
+`stochastic dual dynamic` 0) mientras `Sienna` ya aparecía 24 veces: **la plataforma estaba, su
+extensión hidráulica no.** Mismo defecto de vocabulario que `Lanelet2` en automotive.
+
+**EL HALLAZGO REGULATORIO MÁS ÚTIL DE NA ESTE PASE ES UNA AUSENCIA, Y ESTÁ FECHADA:**
+a **agosto de 2026 ninguna comisión estatal de servicios públicos (PUC) se había pronunciado
+sobre el uso de IA *operacional* por parte de las propias utilities** (NCSL, *AI in Energy —
+Part 3: Legislative Landscape*). Esto es lo contrario de un vacío comercial: significa que
+**no hay un mostrador de presentación (filing counter) que obligue a una metodología**, así que
+el cliente elige la suya — y la elige una sola vez. Es la configuración en la que un estudio
+define el estándar de facto en lugar de cumplir uno ajeno. Regla de venta: **en NA no se vende
+el deadline, se vende la auditabilidad de un método que todavía nadie te está exigiendo.**
+
+**Lo que sí está fechado y mueve dinero:**
+
+| Instrumento | Fecha | Qué obliga | Lectura comercial |
+|---|---|---|---|
+| Órdenes FERC a seis RTO/ISO | jun-2026 | Acelerar e integrar grandes consumidores (data centers) | La cola de interconexión se vuelve un problema de *optimización*, no de trámite |
+| Orden Ejecutiva 14409 | jun-2026 | Endurecer infraestructura crítica frente a riesgos habilitados por IA; *clearinghouse* de ciberseguridad IA | Atribuida a prensa secundaria — **no se localizó el texto primario**, se publica como ATRIBUIDA-NO-VERIFICADA |
+| Estándares de fiabilidad NERC (vía FERC) | vigente | Obligatorios para generadores | 5.ª confirmación de que NERC trata la IA como *decision support*, no control autónomo |
+| Retiros de capacidad ~11 GW | 2026 | Mayormente carbón y gas | Menos margen térmico = el valor del agua almacenada sube |
+
+**Suministro abierto en NA, y el dato de proceso importa más que la fila:**
+el ecosistema **Sienna** (ex NREL) es BSD-3-Clause y es la base NA del plano —
+`Sienna-Platform/PowerSimulations.jl`, `PowerSystems.jl` (ambas `LICENSE` de 1.588 B,
+sha256_12 `605ca9ab8b34`, **byte-idénticas**) y `Sienna-Platform/HydroPowerSimulations.jl`
+(1.535 B, `501cc6710f68`, 14★, push 2026-11-07). También NA:
+`SOLARIS-JHU/DFL-UPHES` (MIT, 8★, 2026-09-16), *decision-focused learning* para programación
+day-ahead de bombeo hidráulico subterráneo — el único repo del plano que acopla aprendizaje y
+decisión en una sola pérdida.
+
+**GAP 546, DÉCIMA OBSERVACIÓN, Y LA PRIMERA CON PRUEBA DE SHA A ESCALA DE ORGANIZACIÓN:**
+la organización **se renombró `NREL-Sienna` → `Sienna-Platform`**. `git` sigue el renombre y la
+API de búsqueda no: `user:NREL-Sienna` devuelve `total=1` **sin error alguno** (la variante
+silenciosa, la peor) mientras `user:Sienna-Platform` devuelve `total=33`. Probado con HEAD
+byte-idéntico en dos repos: `PowerSimulations.jl` → `26dce9bc84d55c5289e22d7c6ae7c967c8e57f44`
+en **ambos** nombres; `HydroPowerSimulations.jl` → `560c70274f2a14de5c3fae85bd1f3bb8996d8580`
+en ambos. **Consecuencia, y conviene decirla con precisión porque la primera lectura de este pase fue
+equivocada: esta KB ya estaba en el nombre nuevo.** Un pase anterior inventarió
+`Sienna-Platform/PowerSystems.jl` (373★) y `Sienna-Platform/PowerSimulations.jl` (319★) con
+estrellas y push medidos el 2026-11-18/20, así que **no hay dato viejo que corregir**. El daño del
+renombre fue otro y fue de *método*: las sondas de este pase se escribieron contra
+`user:NREL-Sienna`, recibieron `total=1` sin error y por eso **la extensión hidráulica
+`HydroPowerSimulations.jl` pareció no existir** — cuando el inventario ya tenía a sus dos
+hermanas. `git ls-remote --symref` responde liveness + rama por defecto + renombre en una llamada,
+y es lo que destapó la discrepancia.
 
 ### EMEA
 
@@ -1672,6 +1724,55 @@ mueve detrás**:
 los dominios permitidos); se verificó explícitamente y se registra como tal. El número «14
 asociaciones» y la fecha del acuerdo modelo son **de fuente secundaria**: confirmar contra el texto
 de la Comisión antes de usarlos en una propuesta. Ítem abierto **19-R3**.
+
+### Actualización del pase 20 (2026-11-28) — EMEA
+
+**EMEA ES LA PRUEBA EN CONTRARIO DEL PASE, Y ESTÁ MEDIDA:** Noruega opera el sistema eléctrico
+más dependiente de hidroelectricidad del mundo desarrollado **y su cadena de herramientas de
+programación es cerrada.** SINTEF declara que **SHOP** (planificación de corto plazo y oferta)
+lo usan **~25 productores hidroeléctricos, entre ellos los noruegos que generan ~80 % de la
+electricidad del país**, y que ha sido «la herramienta de elección para este problema durante
+décadas». La familia se reparte el problema: **SHOP** (diario/oferta), **EMPS** (largo plazo,
+modelado de mercado) y **ProdRisk** (gestión estacional e interanual de embalses). SINTEF lista
+el suministro de SHOP **como un servicio de soporte de decisión**, no como software libre: no se
+localizó repositorio, precio ni licencia 2026 — se declara **COMERCIAL, SIN REPO LOCALIZABLE**.
+
+**Por qué esto es una venta y no un obstáculo:** el cliente europeo que no es uno de esos ~25
+productores no tiene ruta de adopción abierta al estado del arte regional. Y el propio SINTEF
+publicó en 2026 el proyecto **InterOpt**, sobre cómo la IA puede hacer que las herramientas de
+planificación *aprendan de la experiencia*, con **ANEO, Hydro Energi y Å Energi** como socios;
+más un paper IEEE 2026 (SINTEF/NTNU/UQAC) de ofertas en bloque day-ahead en dos etapas que
+**rinde a la par del modelo horario tradicional con muchísimo menos cómputo**. Es decir: la
+agenda está publicada, la herramienta no. Ahí entra un stack permisivo.
+
+**Suministro abierto EMEA verificado (todas las licencias leídas en bytes):**
+
+| Repo | Licencia (bytes / sha256_12) | ★ | Último push | Qué aporta |
+|---|---|---|---|---|
+| [Deltares/Wflow.jl](https://github.com/Deltares/Wflow.jl) | MIT (1.081 B / `c86f059ee60a`) | 168 | 2026-11-26 | Modelo hidrológico distribuido en Julia — afluencias físicas |
+| [Deltares/Ribasim](https://github.com/Deltares/Ribasim) | MIT (1.069 B / `9e716300e281`) | 64 | 2026-11-27 | Asignación de recursos hídricos (agua como restricción multiuso) |
+| [neuralhydrology/neuralhydrology](https://github.com/neuralhydrology/neuralhydrology) | BSD-3-Clause (1.522 B / `24f55e857ae6`) | 598 | 2026-11-26 | LSTM lluvia-escurrimiento; rama por defecto **master** |
+| [OpenSimHub/OpenHPL](https://github.com/OpenSimHub/OpenHPL) | MPL-2.0 (16.724 B / `4b89d4518bd1`) | 39 | 2026-11-10 | Librería Modelica de central hidroeléctrica (dinámica de conducción) |
+| [energy-modelling-toolkit/hydro-power-database](https://github.com/energy-modelling-toolkit/hydro-power-database) | CC-BY-4.0 (18.649 B / `95df2e956486`) | 70 | 2026-01-19 | Base JRC de centrales hidroeléctricas — **es dato, no código** |
+| [Fraktal-Norge-AS/HydroRL](https://github.com/Fraktal-Norge-AS/HydroRL) | MIT (1.072 B / `6d3caa1df41f`) | 2 | 2023-06-05 | RL para programación hidroeléctrica, empresa noruega — **~41 meses sin push** |
+
+**Política EMEA, actualizando el pase 19 con cifras que antes no teníamos:** la *Strategic
+Roadmap for Digitalisation and AI in the Energy Sector* (**3-jun-2026**) es comunicación de
+política, **no legislación vinculante**, organizada en tres pilares (*Energy for AI*,
+*Digitalisation and AI for the Energy System*, *Data for AI*). **La dotación es modesta y ahora
+está cuantificada: ~75 M€ para IA en energía y ~190 M€ para soluciones digitales energéticas más
+amplias.** Contrastar con los 50 M€ de INFRAEOSC que registró el pase de education: son órdenes
+de magnitud de *capacitación*, no de despliegue. La propuesta de enmienda al **Reglamento del
+Mercado Eléctrico (17-jul-2026)** sigue **SIN VERIFICAR en cuanto a adopción** — se registra la
+fecha de la propuesta, nunca su aplicación (el error más repetido de esta KB). La declaración de
+intención de **14 asociaciones industriales** con **acuerdo modelo esperado en H2-2026** sigue
+siendo el artefacto contractual vendible, y la ventana es *antes* de que publique.
+
+**El propio diagnóstico de la Comisión sigue siendo el mejor argumento de venta:** la adopción de
+IA en energía es despareja por los *strict safety requirements* de la infraestructura crítica, la
+*fragmented governance* y el *limited data-sharing*. Un plano hidrotérmico es exactamente donde
+esas tres cosas se cruzan: el dato de afluencia es compartido, la decisión es crítica y la
+gobernanza está repartida entre operador, regulador y productor.
 
 ### APAC
 
@@ -2547,6 +2648,50 @@ sesión**; el PDF del BAsD se registra como **listado en búsqueda y sin verific
 **19-R4**). **Sigue sin establecerse** —cuarto pase consecutivo— que exista regla de IA
 **específica del sector energético** en Japón o Corea: lo que hay es derecho transversal de IA
 (Ley Marco de IA de Corea, en vigor desde el 22-ene-2026, ya inventariada).
+
+### Actualización del pase 20 (2026-11-28) — APAC
+
+**APAC APORTA EL ARTEFACTO MÁS ESTRELLADO DE TODO EL PLANO Y NO ES UTILIZABLE COMO BASE
+PROPIETARIA — ESO ES EL HALLAZGO, NO UNA QUEJA:**
+[PREP-NexT/PREP-SHOT](https://github.com/PREP-NexT/PREP-SHOT) — **586★**, **GPL-3.0**
+(35.148 B, sha256_12 `8b1ba204bb69`), push 2026-10-14, rama `main`. Origen **verificado leyendo
+el README, no inferido**: desarrollado por **Zhanwei Liu y Xiaogang He del PREP-NexT Lab de la
+National University of Singapore**. *Pathways for Renewable Energy Planning coupling Short-term
+Hydropower OperaTion*: acopla expansión de capacidad y transmisión con **operación hidroeléctrica
+de corto plazo**, que es precisamente la articulación que los modelos de expansión suelen omitir.
+
+Consecuencia comercial exacta, sin adornos: **el repo de referencia del plano en APAC es
+GPL-3.0**, así que sirve como *benchmark*, como validador cruzado y como material de formación,
+pero **no como base de un entregable alojado o de código cerrado**. Cuando el cliente pregunte
+«¿no podemos partir del más estrellado?», la respuesta es que sí se puede *medir contra él* y no
+se puede *vender encima de él*. Esto repite el patrón que automotive bautizó como riesgo de
+licencia por capas: la capa más visible del plano es la menos adoptable.
+
+**La configuración APAC es la inversa de EMEA y conviene decirla así:** aquí el artefacto
+institucional de primera línea **está abierto** (aunque con copyleft fuerte) mientras que en
+Noruega está cerrado. APAC tiene el modelo publicado y le falta el tejido de herramientas
+alrededor; EMEA tiene el tejido y el modelo está bajo contrato.
+
+**Contexto de adopción APAC (mantenido del pase 19, sin nuevas cifras primarias este pase):**
+el ADB (*Enabling AI Implementation in the Energy Sector*, jun-2026) cita **33 % de adopción**
+(atribuido a IEA 2025) y **71 % de pilotos que no llegan a producción** (atribuido a McKinsey
+2025) — **el texto de la diapositiva fuente está desordenado, así que ambas cifras se atribuyen,
+no se adoptan.** La lectura accionable del 71 % es que el producto es la **industrialización**
+(MLOps, gobierno del dato, evaluación, expediente de aceptación), el mismo entregable que en NA
+se justifica por recuperación de costos. Nuevo matiz 2026 de Banpu NEXT (Colin Koon Peng Ho):
+en decisiones de almacenamiento en baterías, **la certeza regulatoria ya pesa más que el costo**.
+Se mantienen: tarifa birraria de almacenamiento de **Vietnam (ene-2026)**, *AI Plus* de China y
+el Plan Quinquenal 2026-2030 apuntando a **volatilidad de red y curtailment**, y los 24,2 GW
+anunciados de data centers en 9 mercados APAC 2025-2030 (ArkTerra, análisis privado, atribuir).
+El desfase estructural sigue siendo el argumento: **data center 1-2 años, refuerzo de red 5-10.**
+
+**GAP DECLARADO COMO GAP, NO COMO COBERTURA:** no se localizó **ningún** instrumento regulatorio
+hidroeléctrico específico 2026 en China, India, Japón ni los países del Mekong, y la cuenca del
+Mekong —donde la coordinación de embalses transfronterizos es el problema político-técnico
+central de la región— **quedó sin medir en este pase**. Esto es un hueco de **cobertura
+(requiere fuentes en chino, vietnamita y tailandés)**, no una afirmación de baja actividad.
+Tampoco se encontró ningún repo de programación hidrotérmica de origen chino, indio o japonés:
+el único origen APAC verificado en el plano es Singapur (PREP-SHOT).
 
 ### LATAM
 
@@ -3609,6 +3754,75 @@ BNamericas (**de pago, no consultado**) y The Dialogue, todo vía `WebSearch` a 
 La cifra de 2.340 MW es **de agencia de calificación citada por prensa**, no de fuente primaria.
 **No se encontró** ningún reglamento LATAM de IA en energía de 2026: se declara como hueco medido,
 no como ausencia de búsqueda.
+
+### Actualización del pase 20 (2026-11-28) — LATAM
+
+**ESTE ES EL PASE EN QUE LATAM DEJA DE SER EL LADO DE LA DEMANDA. NO ES RETÓRICA: ES EL
+INVENTARIO.** El método central del plano —*Stochastic Dual Dynamic Programming*— se usa en todo
+el mundo para operar sistemas hidrotérmicos, y **las instituciones que publican herramientas
+abiertas sobre él son brasileñas.** Verificado repo por repo, licencia leída en bytes:
+
+| Repo | Institución | Licencia (bytes / sha256_12) | ★ | Último push |
+|---|---|---|---|---|
+| [psrenergy/IARA.jl](https://github.com/psrenergy/IARA.jl) | **PSR + CCEE** (Câmara de Comercialização de Energia Elétrica) | MPL-2.0 (16.874 B / `fa0df820fdbb`) | 11 | 2026-11-18 |
+| [LAMPSPUC/HydroPowerModels.jl](https://github.com/LAMPSPUC/HydroPowerModels.jl) | LAMPS, **PUC-Rio** | MIT (1.085 B / `fae8f80743ac`) | 13 | **2026-11-28** |
+| [LAMPSPUC/StateSpaceModels.jl](https://github.com/LAMPSPUC/StateSpaceModels.jl) | LAMPS, PUC-Rio | MIT (1.129 B / `07c60bcbfd72`) | 295 | 2026-08-24 |
+| [LAMPSPUC/PWF.jl](https://github.com/LAMPSPUC/PWF.jl) | LAMPS, PUC-Rio | MIT (1.117 B / `3e3422ac2f8d`) | 20 | 2023-08-17 |
+| [Bittencourt/openDESSEM](https://github.com/Bittencourt/openDESSEM) | individual (BR) | MIT (1.083 B / `0f3604aacd56`) | 2 | 2026-07-14 |
+| [rjmalves/sddp-lab](https://github.com/rjmalves/sddp-lab) | individual (BR) | MIT (1.069 B / `b7dff904de93`) | 1 | 2026-11-19 |
+| [psrenergy/PSRClassesInterface.jl](https://github.com/psrenergy/PSRClassesInterface.jl) | PSR | MPL-2.0 (16.724 B / `4b89d4518bd1`) | 9 | 2025-10-17 |
+| [psrenergy/LightBenders.jl](https://github.com/psrenergy/LightBenders.jl) | PSR | MPL-2.0 (16.724 B / `4b89d4518bd1`) | 5 | 2026-09-08 |
+| [psrenergy/Quiver.jl](https://github.com/psrenergy/Quiver.jl) | PSR | MIT (1.059 B / `fc54599a2d1a`) | 6 | 2026-11-11 |
+| [josiasritter/nechi-reservoir-network](https://github.com/josiasritter/nechi-reservoir-network) | académico, cuenca del **Nechí (Colombia)** | MIT (1.068 B / `a00aee3f56fc`) | 7 | 2023-08-18 |
+
+**El dato institucional más fuerte del pase, y surgió del preámbulo de un archivo de licencia:**
+el `LICENSE` de `IARA.jl` empieza con *«Copyright (c) 2024: PSR, CCEE (Câmara de Comercialização
+de Energia Elétrica), and contributors»*. **CCEE es la cámara que liquida el mercado eléctrico
+brasileño.** Es decir: el organismo que *settlea* el mercado co-publica, con licencia permisiva de
+copyleft débil, un simulador para **analizar opciones de diseño de mercado**. Eso confirma —en el
+caso más claro que esta KB ha encontrado— la ley que el pase de education formuló como T85: *un
+actor abre la capa sobre la que debe poder auditarse a sí mismo.* CCEE necesita que los agentes
+puedan verificar el diseño; por eso lo abre. Y SINTEF **no** necesita eso, porque le vende la
+herramienta a los 25 productores: por eso no lo abre. **La misma ley explica ambos lados.**
+
+**Y DICHO CONTRA NOSOTROS MISMOS, porque el inventario obliga:** la estrella mediana de las diez
+filas de arriba es **8**. `PWF.jl` —el repo que lee el formato `.pwf` del sistema eléctrico
+brasileño, es decir el activo de localización más difícil de replicar de toda la lista— lleva
+**~39 meses sin push**. `openDESSEM`, reimplementación abierta de **DESSEM** (el modelo oficial de
+corto plazo del despacho brasileño), tiene **2★**. Esto no se juzga por estrellas: se juzga por
+*qué sistema opera el original*. Pero tampoco se vende como ecosistema maduro: se vende como
+**base técnica correcta con riesgo de mantenedor único**, y el riesgo se cotiza.
+
+**EL DRIVER COMERCIAL ESTÁ FECHADO Y ESTÁ OCURRIENDO AHORA MISMO — PRIMER PASE DE ESTA KB CON UNA
+VENTANA ABIERTA EN LUGAR DE UNA FECHA FUTURA:** la NOAA reporta que **El Niño 2026-2027 sigue
+fortaleciéndose, con pico esperado entre noviembre-2026 y enero-2027**, y se estima ~90 % de
+probabilidad de que se consolide en el segundo semestre de 2026. **La hidroelectricidad supera el
+60 % de la generación en Brasil, Colombia, Perú y Ecuador.** Colombia es el caso más expuesto:
+reservas en **76,5 % de la capacidad útil al 22-nov-2026** según datos compilados de **XM**,
+pero **otras fuentes reportan los embalses por debajo del 60 % en abril y a mediados de 2026**
+— **el conflicto se registra, no se reconcilia**, y la instrucción al equipo es consultar XM
+directamente antes de citar cualquiera de las dos. Precedente operativo: en el El Niño de 2024
+**Colombia suspendió exportaciones de electricidad a Ecuador** para proteger su propio suministro.
+Brasil tiene cuadro partido (sequía e incendios en el norte y la Amazonía; más lluvia e
+inundación en el sur), por lo que su riesgo es menos unívoco que el colombiano; el dato de
+embalses brasileños más específico que se localizó es de 2024 (~30 % de la capacidad total).
+
+**El mecanismo que hace vendible todo lo anterior cabe en una línea:** menos lluvia → menos
+hidro → más térmico → costo marginal más alto. Un modelo de programación estocástica no "predice
+la lluvia": **pone precio a la incertidumbre de la lluvia**, y ese precio es la decisión de
+cuánta agua guardar. Es el único entregable del plano que un gerente de operaciones puede
+defender ante su regulador y ante su CFO con el mismo documento.
+
+**Contexto macro LATAM del pase (fuentes de evento y prensa, atribuidas):** el BRAVO Symposium
+2026 del Council of the Americas sentó al ministro de Energía de **Chile** con ejecutivos de
+**Atlas Renewable Energy, ODATA y Voltron**; Lucas Salgado (Atlas) formula la inversión de marco
+que esta KB venía sosteniendo: *«en la mayor parte del mundo los data centers se tratan como una
+nueva carga para la red; en partes de América Latina podrían ser en cambio una solución»*, y
+señala riesgo cambiario, ciclos políticos e incertidumbre de permisos como lo que encarece el
+financiamiento. OLADE publicó su **Nota Técnica 18 (jun-2026)**. **Colombia y Brasil** siguen
+señalados como los dos países que van al frente en reglas de IA en la región, y **CAF** como
+actor clave en movilización de capital. **No se localizó ningún reglamento 2026 de IA aplicada a
+energía específico de la región: se declara como hueco MEDIDO**, igual que en el pase 19.
 
 ## Posicionamiento Globant
 
