@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -1812,3 +1812,95 @@ publicarse**. Eso no lo descalifica; obliga a una decisión de arquitectura expl
 **extender por composición, nunca por *fork* editado.** Dicho al revés, y es la buena noticia:
 toda la capa que el cliente va a querer propia —modelos, escenarios, reglas de negocio, agente—
 es MIT o BSD. La frontera de licencia coincide con la frontera de diferenciación.
+
+---
+
+## Pase 21 (2026-11-29) — la capa geoespacial de acceso a la energía: el plano más institucional de esta KB, y el que la búsqueda por defecto **no puede ver**
+
+### Por qué este plano importa comercialmente
+
+Veintiún pases inventariaron planificación de capacidad (`PyPSA` 337 menciones, `oemof` 95,
+`TEMOA` 49, `OSeMOSYS` 41) y **cero** de la capa que decide *a quién se conecta y con qué
+tecnología*: `OnSSET` 0, `electrification` 0, `minigrid` 0, `off-grid` 0, `least-cost` 0,
+`nightlight` 0, `teledetección` 0, `Banco Mundial` 0. Las 33 sondas de control corrieron **en
+español**, el idioma de esta KB, por T88.
+
+El hueco importa porque esta capa es donde hay **compromisos nacionales firmados con fecha**
+(Mission 300, los *National Energy Compacts*), y el entregable que esos compromisos piden —
+un plan de mínimo costo defendible — es exactamente lo que estos repos producen. No es
+investigación: es el documento que desbloquea desembolso.
+
+### La verificación, antes de la tabla
+
+Las 29 direcciones de este pase se verificaron con **GET por rango** (`HEAD` sigue bloqueado por
+el proxy, T-pase-19) contra `raw.githubusercontent.com`, y **toda** licencia se leyó en bytes.
+`api.github.com/repos` sigue denegado por el *scope* de la sesión, así que los metadatos vienen de
+`gh api search/repositories` — **con `fork:true`, sin el cual cuatro de estos repos no existen**
+(ver **T94**). Tres veredictos `NOASSERTION` de la API resultaron **MIT** al leer el archivo
+(**T95**). Rango MIT medido acá: **1.067–1.164 B** sobre 14 repos, consistente con el
+rango 1.059–1.176 B del pase 20 (confirma T90).
+
+### Capa 1 — Dónde está la red hoy (percepción remota + ML)
+
+| Repo | Licencia | ★ | Push | Rama | Qué hace |
+|---|---|---|---|---|---|
+| [carderne/gridfinder](https://github.com/carderne/gridfinder) | MIT (1.070 B) | 76 | 2025-01-14 | `main` | Infiere el trazado de red de **media tensión** desde luces nocturnas VIIRS + árbol de expansión mínima con las rutas como función de costo. Base del primer mapa compuesto global de red (*Scientific Data*, 2019) |
+| [giacfalk/blackmaRble](https://github.com/giacfalk/blackmaRble) | CC0-1.0 (7.048 B) | 18 | 2023-12-21 | `main` | Paquete R para descargar, limpiar y graficar luces nocturnas VIIRS **Black Marble** — el insumo de `gridfinder`. CC0, no MIT: es dato/herramienta, no librería |
+
+### Capa 2 — A quién hay que conectar (agrupamiento de demanda)
+
+| Repo | Licencia | ★ | Push | Rama | Qué hace |
+|---|---|---|---|---|---|
+| [KTH-dESA/PopCluster](https://github.com/KTH-dESA/PopCluster) | MIT (1.070 B) | 1 | 2020-04-01 | `master` | Plugin **QGIS** que agrupa asentamientos con ráster de población + luces nocturnas. Es el paso que convierte píxeles en *clusters* planificables |
+| [akorkovelos/HDBSCAN-Building-Clustering](https://github.com/akorkovelos/HDBSCAN-Building-Clustering) | MIT (1.068 B) | 0 | 2024-03-28 | `main` | Agrupa **huellas de edificios** con (H)DBSCAN — la versión moderna del paso anterior, cuando hay *building footprints* en vez de ráster |
+| [KTH-dESA/Cluster-based_extraction_OnSSET](https://github.com/KTH-dESA/Cluster-based_extraction_OnSSET) | MIT (1.067 B) | 1 | 2019-06-19 | `master` | Extracción GIS para OnSSET cuando la unidad de análisis es el *cluster* y no la celda |
+
+### Capa 3 — El motor de mínimo costo (grid / mini-grid / autónomo)
+
+| Repo | Licencia | ★ | Push | Rama | Qué hace |
+|---|---|---|---|---|---|
+| [OnSSET/onsset](https://github.com/OnSSET/onsset) | **MIT (1.164 B, leída en bytes; la API dice `NOASSERTION`)** | 32 | **2026-11-25** | `master` | **El motor del plano.** Open Source Spatial Electrification Tool: compara red, mini-red y autónomo celda por celda y devuelve la tecnología de mínimo costo. KTH-dESA. Empujado hace 4 días |
+| [global-electrification-platform/gep-onsset](https://github.com/global-electrification-platform/gep-onsset) | **MIT (1.164 B, leída en bytes; la API dice `NOASSERTION`)** | 15 | 2025-06-22 | `master` | La versión de OnSSET que corre la **Global Electrification Platform** del Banco Mundial / ESMAP. **Es un fork** — y por eso la búsqueda por defecto no lo encuentra (T94) |
+| [KTH-dESA/OnSSET-2017](https://github.com/KTH-dESA/OnSSET-2017) | Apache-2.0 (11.380 B) | 0 | 2019-04-03 | `master` | La versión 2017, **Apache-2.0**: el mismo proyecto cambió de licencia entre versiones |
+| [KTH-dESA/OnSSET-GEP](https://github.com/KTH-dESA/OnSSET-GEP) | Apache-2.0 (11.357 B) | 2 | 2019-05-28 | `master` | El código de OnSSET tal como se usó en la GEP original |
+| [KTH-dESA/OnSSET-2016](https://github.com/KTH-dESA/OnSSET-2016) | **MIT (1.150 B, leída en bytes; la API dice `NOASSERTION`)** | 24 | 2022-06-21 | `master` | La implementación histórica. Mismo cuerpo MIT canónico, misma causa del falso veredicto |
+
+### Capa 4 — Demanda latente y productiva (lo que hace bancable al plan)
+
+| Repo | Licencia | ★ | Push | Rama | Qué hace |
+|---|---|---|---|---|---|
+| [giacfalk/M-LED](https://github.com/giacfalk/M-LED) | MIT (1.074 B) | 7 | 2025-01-27 | `master` | **Multisectoral Latent Electricity Demand**: estima la demanda que *aparecería* si hubiera suministro — riego, molienda, salud, hogar. Es el eslabón que convierte «gente sin luz» en una curva de carga |
+| [akorkovelos/agrodem](https://github.com/akorkovelos/agrodem) | MIT (1.090 B) | 5 | 2023-07-06 | `master` | Demanda de agua y electricidad para **riego agrícola** con base GIS. La demanda productiva es la que paga la tarifa |
+| [akorkovelos/gep_health_facilities](https://github.com/akorkovelos/gep_health_facilities) | MIT (1.068 B) | 0 | 2020-10-13 | `master` | Requerimiento eléctrico de **centros de salud** por aproximación geoespacial |
+| [global-electrification-platform/CREDIT_layer](https://github.com/global-electrification-platform/CREDIT_layer) | MIT (1.088 B) | 0 | 2023-06-18 | `master` | *Custom Residential Electricity Demand Indicative Target*: la capa de objetivo de demanda residencial de la GEP |
+
+### Capa 5 — Publicación y consulta del plan
+
+| Repo | Licencia | ★ | Push | Rama | Qué hace |
+|---|---|---|---|---|---|
+| [global-electrification-platform/explorer](https://github.com/global-electrification-platform/explorer) | MIT (1.073 B) | 12 | 2024-08-29 | `develop` | El **frontend** de la Global Electrification Platform: cómo se publica un plan nacional para que un ministerio lo consulte. Rama por defecto `develop`, **no** `main` (T86) |
+| [global-electrification-platform/data-service](https://github.com/global-electrification-platform/data-service) | MIT (1.073 B) | 1 | 2020-11-27 | `develop` | El servicio de datos detrás del explorador |
+| [global-electrification-platform/User_Guide](https://github.com/global-electrification-platform/User_Guide) | Apache-2.0 (11.357 B) | 3 | 2024-07-18 | `master` | La guía de usuario de la GEP, como código |
+| [KTH-dESA/OnSSET-Jupyter-UI](https://github.com/KTH-dESA/OnSSET-Jupyter-UI) | MIT (1.070 B) | 3 | 2019-02-25 | `master` | OnSSET simplificado en notebook — el camino más corto a una demo |
+
+### Lo que se midió y **se excluye**, con el motivo
+
+No es padding invertido: cada exclusión acá es una conversación comercial distinta, no un «no».
+
+| Repo | Licencia leída | ★ | Push | Por qué no es base proponible |
+|---|---|---|---|---|
+| [microgridspy/microgridspy](https://github.com/microgridspy/microgridspy) | **EUPL-1.2 (13.827 B)** | 52 | 2026-10-22 | El dimensionamiento de mini-redes más activo del plano (Politecnico di Milano, SESAM) y **recíproco**. Su propia documentación dice «Apache 2.0» y **está equivocada** — ver **T96** |
+| [SESAM-Polimi/MicroGridsPy-SESAM](https://github.com/SESAM-Polimi/MicroGridsPy-SESAM) | EUPL-1.2 | 31 | 2024-11-20 | El repo anterior del mismo proyecto. Rama por defecto `MicroGridsPy-2.1`, **ni `main` ni `master`** (T86). Es un fork → invisible por defecto (T94) |
+| [rl-institut/offgridders](https://github.com/rl-institut/offgridders) | **GPL-3.0 (35.149 B)** | 26 | 2024-07-18 | Capacidad y despacho de suministro aislado o con red débil (Reiner Lemoine Institut). Copyleft fuerte. Rama `dev` |
+| [giacfalk/Electrification_SSA_data](https://github.com/giacfalk/Electrification_SSA_data) | GPL-3.0 | 28 | 2019-08-05 | Dataset reticulado de electrificación en África subsahariana. Es **dato con código GPL** |
+| [giacfalk/locationallocation](https://github.com/giacfalk/locationallocation) | GPL-3.0 | 7 | **2026-11-13** | Paquete R de *Maximal Coverage Location-Allocation* — activo este mes y directamente aplicable a ubicar mini-redes. GPL |
+| [open-energy-transition/MapYourGrid](https://github.com/open-energy-transition/MapYourGrid) | **CC-BY-4.0** | 103 | 2026-10-01 | El repo más estrellado del plano y **no es software**: es una iniciativa de mapeo colaborativo de red bajo licencia **de contenido**. Proponerlo como librería es un error de categoría |
+| [okrasolar/building-identification](https://github.com/okrasolar/building-identification) | **ninguna** | 2 | 2020-06-24 | ML satelital para identificar edificios, marcado `[WIP]` por sus autores y **sin archivo de licencia**. Sin licencia no hay base presupuestable |
+| [carderne/PyOnSSET](https://github.com/carderne/PyOnSSET) | **GPL-3.0** | 0 | 2018-04-10 | **La trampa de fork del pase:** es un fork de [akorkovelos/PyOnSSET](https://github.com/akorkovelos/PyOnSSET), que es **MIT**. El fork es *más* restrictivo que el upstream — ver **T98** |
+
+### La frase que hay que llevarse de este inventario
+
+**El motor es MIT, el frontend es MIT, las instituciones son KTH y el Banco Mundial, y el
+entregable nacional es un *fork*.** Las tres cosas importan juntas: se puede construir sobre todo
+esto sin fricción de licencia, la autoría da defensibilidad ante un ministerio, y la unidad de
+trabajo real —el caso-país— vive en forks que ninguna búsqueda por defecto devuelve.

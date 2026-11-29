@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🎯 Agentes AI — energy
@@ -1321,3 +1321,74 @@ posición: el motor es MPL-2.0 (copyleft por archivo) mientras **todo lo que el 
 propio —modelo, escenarios, reglas, agente— es MIT o BSD.** La frontera de licencia coincide con
 la frontera de diferenciación, así que la arquitectura correcta y la arquitectura vendible son la
 misma. Ver Recetas 67, 68 y 69.
+
+---
+
+## Pase 21 (2026-11-29): el plano de acceso a la energía tiene **cinco capas de software maduro y ningún agente**, y el cero se midió con cuatro consultas más una lectura de corpus
+
+El patrón se repite por sexto pase consecutivo y conviene decirlo sin adornos: **la plataforma
+existe y es permisiva; el agente no existe en ninguna licencia.** Lo nuevo de este pase es que el
+cero se midió en un plano donde sí hay *papers* de agentes adyacentes, así que la distinción entre
+«no hay nada» y «no hay nada *aquí*» es más fina que de costumbre.
+
+### Las cuatro consultas, con lo que devolvieron
+
+| Consulta | Resultado | Qué devolvió realmente |
+|---|---|---|
+| `agent electrification planning LLM` | **0** | nada |
+| `energy access LLM agent africa` | **0** | nada |
+| `geospatial agent LLM energy` | **0** | nada |
+| `minigrid agent LLM` | >0 | **ningún resultado es de electrificación rural**: los 5 son el *gridworld* de RL de Farama (`MiniGrid`) — LLM4Teach, destilación de políticas, GRPO. Ver **T97** |
+
+La cuarta fila es la que hay que entender. No es ruido como en el pase 20: es un **homónimo**. El
+token `minigrid` está completo y bien escrito, y en GitHub **denota otro dominio**. Una KB que
+mide este plano con la palabra `minigrid` concluye que hay agentes y los que encuentra son de
+aprendizaje por refuerzo en laberintos.
+
+### Lo adyacente que existe, y por qué **no** son filas de este plano
+
+Cuatro trabajos de 2026 ponen LLMs sobre sistemas de potencia, y **ninguno toca acceso a la
+energía ni planificación geoespacial**:
+
+| Trabajo | Qué hace | Por qué no es del plano |
+|---|---|---|
+| *Autonomous agents for electricity-system planning* (arXiv 2611.05911) | Agentes sobre planificación de sistema eléctrico | Planificación **de sistema interconectado**, no de extensión de acceso; y **sin verificar** (ver gap abajo) |
+| *LLMs and Agentic AI Systems for Smart Grids: A Tutorial* (arXiv 2607.18147) | Tutorial de arquitecturas agénticas en redes inteligentes | Documenta **GridMind** (LLM + solvers de OPF y contingencias), que esta KB **ya tiene** (2 menciones). Red de transmisión, no último kilómetro |
+| PESGM 2026-000354 | Multi-agente LLM con **humano en el lazo** para confiabilidad de distribución; caso con 100 *feeders* reales de utility | Es distribución de utility establecida. Pero **el patrón es el correcto** y es el que se reusa abajo |
+| TU Delft, contratos eléctricos con LLM | Ejecuta estudios de ingeniería con alta exactitud y los redacta | Atención a cliente y contratos, no planificación de acceso |
+
+El patrón común de los cuatro —**el LLM en el lenguaje, los datos y el expediente; el solver
+validado en la física y la optimización**— es exactamente la arquitectura que esta KB sostiene
+desde el pase 14, y ahora tiene una cuarta confirmación externa.
+
+> **Gap declarado, sin rodeos:** `arxiv.org` **no es un host permitido en esta sesión** — el proxy
+> responde `connect_rejected / HTTP 403` y `export.arxiv.org` también. Las cuatro referencias de
+> arriba son **listadas por buscador y NO verificadas a nivel de documento**. No son bibliografía;
+> son pistas con identificador. Quien las use debe abrirlas.
+
+### El cero, con su condición de falsación
+
+**N-acceso-1.** No existe, a 2026-11-29, ningún agente LLM open source que opere sobre OnSSET, la
+Global Electrification Platform o cualquier motor de planificación geoespacial de electrificación.
+
+*Se falsa* mostrando un repo con licencia leída que (a) invoque OnSSET/`gep-onsset` o un motor
+equivalente como herramienta, y (b) exponga una interfaz de lenguaje o un bucle agéntico. Un
+notebook que llame a OnSSET **no** lo falsa; un wrapper MCP sobre `gridfinder` **sí**.
+
+### La consecuencia sobre la forma del *engagement*
+
+**La plataforma se adopta, el agente se construye** — séptima vez que esta KB llega a la misma
+frase, y acá con el argumento más fuerte, porque los tres insumos coinciden por una vez:
+
+1. **El motor es MIT** y su autoría es institucional (KTH, Banco Mundial/ESMAP) → defendible ante
+   un ministerio sin discusión de licencia.
+2. **El compromiso tiene fecha y número** (Mission 300: 50 M conexiones anunciadas el 2026-06-16;
+   el *compact* de Kenia prioriza explícitamente planificación de mínimo costo) → hay a qué
+   atarse.
+3. **La capa agéntica está vacía** → no se compite contra un producto.
+
+Lo que **no** se debe proponer: un agente que *decida* la tecnología de conexión. Esa decisión es
+el núcleo del modelo de mínimo costo, es auditable y es política pública. El agente redacta,
+compara escenarios, explica el porqué y arma el expediente — y la decisión queda en el solver,
+con el humano en el lazo que el propio PESGM 2026 describe. Ver `compose/patterns.md`
+**Receta 70**.

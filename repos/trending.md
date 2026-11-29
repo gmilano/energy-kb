@@ -1,13 +1,77 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-11-29 — pase 21 (el hallazgo invalida el método de descubrimiento de 21 pases: `repo:<owner>/<name>` devuelve `total=0` para un **fork**, sin error, y en este plano los entregables nacionales *son* forks)
+
+**29 direcciones verificadas, 21 nuevas, licencia leída en bytes en todas.** El plano es acceso a
+la energía / electrificación geoespacial, confirmado virgen con **33 sondas de control en
+español** (`OnSSET` 0, `electrification` 0, `off-grid` 0, `least-cost` 0, `nightlight` 0,
+`Banco Mundial` 0).
+
+### El hallazgo del pase: la búsqueda miente por omisión sobre los forks
+
+Cuatro repos que `gh api search/repositories -f q="repo:X"` reportó como `total=0` **están vivos**:
+
+| Repo | `repo:X` | `repo:X fork:true` | ¿Vive? (GET por rango a `raw`) |
+|---|---|---|---|
+| `global-electrification-platform/gep-onsset` | **0** | **1** | **LIVE**, MIT 1.164 B |
+| `SESAM-Polimi/MicroGridsPy-SESAM` | **0** | **1** | **LIVE**, EUPL-1.2 |
+| `carderne/PyOnSSET` | **0** | **1** | **LIVE**, GPL-3.0 |
+| `akorkovelos/PyOnSSET` | **0** | **1** | **LIVE**, MIT |
+
+**4 de 4.** El índice de búsqueda de GitHub **excluye forks por defecto** y el qualifier `repo:`
+no lo exceptúa: un fork no devuelve error, devuelve *ausencia*. Es el **espejo exacto de T91**
+(un renombre devuelve `total=1` silenciosamente); acá un fork devuelve `total=0` silenciosamente.
+Las dos variantes son silenciosas y las dos producen la misma conclusión falsa: «no existe».
+
+**Por qué duele justo acá:** en este plano la unidad de trabajo real es el **caso-país**, y el
+caso-país es un fork. `gep-onsset` —la versión de OnSSET que efectivamente corre la plataforma del
+Banco Mundial— es un fork. Un método ciego a forks borra la capa regional precisamente donde la
+colocación regional es el entregable. Ver **T94**.
+
+### `NOASSERTION` falso 3 de 3 otra vez, con una causa **nueva y más limpia** que la del pase 20
+
+| Repo | API | Archivo leído | Tamaño | Línea de copyright |
+|---|---|---|---|---|
+| `carderne/gridfinder` | MIT ✓ | MIT | 1.070 B | **una** línea, un autor |
+| `OnSSET/onsset` | `NOASSERTION` ✗ | **MIT** | 1.164 B | **dos** líneas, 6 autores |
+| `KTH-dESA/OnSSET-2016` | `NOASSERTION` ✗ | **MIT** | 1.150 B | **dos** líneas, 5 autores |
+| `global-electrification-platform/gep-onsset` | `NOASSERTION` ✗ | **MIT** | 1.164 B | heredada de `onsset` |
+| `Bachirou06/gep_onsset_guinea` | `NOASSERTION` ✗ | **MIT** | 1.164 B | heredada, **y no es fork** |
+
+Los cuerpos MIT son **canónicos y byte-idénticos**; la única diferencia estructural es si la línea
+de copyright **envuelve**. `gridfinder` es el control limpio. Y el veredicto falso **se hereda por
+copia del archivo**: los dos de 1.164 B son copias del de OnSSET. Ver **T95**.
+
+Acumulado: `NOASSERTION` fue falso **6 de 6 en dos planos** (3/3 pase 20 por preámbulo
+institucional, 3/3 acá por envoltura de línea). Rango MIT medido: **1.067–1.164 B** sobre 14
+repos — consistente con 1.059–1.176 B del pase 20, **confirma T90**.
+
+### Lo nuevo y activo de este mes
+
+| Repo | Licencia | ★ | Push | Qué es |
+|---|---|---|---|---|
+| [OnSSET/onsset](https://github.com/OnSSET/onsset) | MIT (1.164 B) | 32 | **2026-11-25** | El motor del plano, movido hace 4 días |
+| [Bachirou06/gep_onsset_guinea](https://github.com/Bachirou06/gep_onsset_guinea) | MIT (1.164 B) | 0 | **2026-11-24** | Plan de electrificación de **Guinea** con OnSSET. 0★ y es el entregable real de un país |
+| [EarthSpark/thundercloud](https://github.com/EarthSpark/thundercloud) | Apache-2.0 (11.358 B) | 9 | **2026-10-10** | El linaje **SparkMeter** abierto: gestión remota de micro-redes, 20 contribuidores. Ver `verticals/solutions.md` |
+| [microgridspy/microgridspy](https://github.com/microgridspy/microgridspy) | **EUPL-1.2 (13.827 B)** | 52 | **2026-10-22** | Dimensionamiento de mini-redes (PoliMi). Sus docs dicen «Apache 2.0» y **están equivocados** (T96) |
+| [open-energy-transition/MapYourGrid](https://github.com/open-energy-transition/MapYourGrid) | **CC-BY-4.0** | 103 | 2026-10-01 | El más estrellado del plano y **no es software**: iniciativa de mapeo bajo licencia de contenido |
+| [giacfalk/locationallocation](https://github.com/giacfalk/locationallocation) | GPL-3.0 | 7 | **2026-11-13** | *Maximal Coverage Location-Allocation* en R — activo y aplicable a ubicar mini-redes. Copyleft |
+
+### La trampa de fork del pase, que es también una de licencia
+
+`akorkovelos/PyOnSSET` es **MIT**. `carderne/PyOnSSET`, que es su fork, es **GPL-3.0**. El fork es
+*más restrictivo* que el upstream, así que «el proyecto es MIT» es **falso a granularidad de
+fork** — y el fork es exactamente lo que la búsqueda por defecto no muestra. T94 y **T98** se
+combinan: el objeto que no ves es el que puede cambiarte la licencia.
 
 ## 2026-11-28 — pase 20 (la organización se renombró y la API de búsqueda no la siguió: `user:NREL-Sienna` devuelve `total=1` sin error mientras `user:Sienna-Platform` devuelve 33, con HEAD byte-idéntico en ambos nombres)
 

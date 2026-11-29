@@ -1,13 +1,60 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-11-29 — pase 21 (el cero agéntico del plano de acceso a la energía, y la trampa nueva es un **homónimo**: `minigrid` en GitHub es el gridworld de RL de Farama, no electrificación rural)
+
+**Plano: acceso a la energía / electrificación geoespacial.** Cinco capas de software maduro y
+permisivo (percepción remota, agrupamiento, motor de mínimo costo, demanda latente, publicación),
+**ninguna capa agéntica.** Medido en cuatro consultas, no supuesto.
+
+### Las cuatro consultas
+
+| Consulta | Resultado | Qué devolvió |
+|---|---|---|
+| `agent electrification planning LLM` | **0** | nada |
+| `energy access LLM agent africa` | **0** | nada |
+| `geospatial agent LLM energy` | **0** | nada |
+| `minigrid agent LLM` | >0 | los 5 resultados son **`MiniGrid` de Farama**, el entorno de RL: LLM4Teach, PPO guiado por LLM, GRPO. Cero de electrificación |
+
+### La trampa de este pase es de **sentido**, no de ortografía
+
+Las trampas anteriores de esta KB fueron de **subcadena** (`ONS` → c*ons*umo, 981 falsos;
+`ACES` → repl*aces*; `LCA` → al*ca*nce, 83 falsos y los 83 confirmados falsos este pase). Esta es
+distinta: `minigrid` está **completo y bien escrito**, y en GitHub denota otro dominio. No se
+corrige inspeccionando las coincidencias —todas «coinciden»—, se corrige **cambiando el término**:
+`mini-grid`, `off-grid`, `electrification`, `rural electrification`. Ver `intel/trends.md` **T97**.
+
+### Lo adyacente que existe y **no** es del plano (cuatro trabajos de 2026, los cuatro sin verificar)
+
+| Trabajo | Qué es | Por qué no cuenta |
+|---|---|---|
+| arXiv 2611.05911 — *Autonomous agents for electricity-system planning* | agentes en planificación de sistema | sistema interconectado, no acceso |
+| arXiv 2607.18147 — tutorial de agentes en smart grids | documenta **GridMind** (LLM + OPF/contingencias) | GridMind ya está en esta KB; es transmisión |
+| PESGM 2026-000354 | multi-agente LLM **con humano en el lazo**, 100 *feeders* reales | distribución establecida — pero **el patrón es el que se reusa** |
+| TU Delft — contratos eléctricos con LLM | redacta estudios de ingeniería | contratos y atención a cliente |
+
+> **Gap declarado:** `arxiv.org` **no es host permitido en esta sesión** (proxy:
+> `connect_rejected / HTTP 403`; `export.arxiv.org` idem). Las cuatro referencias son
+> **listadas por buscador, NO verificadas**. Pistas con identificador, no bibliografía.
+
+### El cero con su falsador
+
+**N-acceso-1.** No hay agente LLM open source sobre OnSSET / GEP / motor geoespacial de
+electrificación a 2026-11-29. Se falsa con un repo de licencia leída que invoque el motor **como
+herramienta** y exponga bucle agéntico o interfaz de lenguaje. Un notebook que llame a OnSSET no
+lo falsa; un wrapper MCP sobre `gridfinder` sí.
+
+**Forma del engagement, séptima vez: la plataforma se adopta, el agente se construye** — y acá con
+el argumento más fuerte, porque el motor es MIT, la autoría es KTH + Banco Mundial y el compromiso
+tiene fecha (Mission 300, 2026-06-16) y número.
 
 ## 2026-11-28 — pase 20 (ningún agente LLM toca la programación hidrotérmica: la consulta `agent hydropower reservoir LLM` devuelve cero y los MCP de energía que existen son todos domésticos)
 

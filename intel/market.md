@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -877,6 +877,42 @@ renombre fue otro y fue de *método*: las sondas de este pase se escribieron con
 `HydroPowerSimulations.jl` pareció no existir** — cuando el inventario ya tenía a sus dos
 hermanas. `git ls-remote --symref` responde liveness + rama por defecto + renombre en una llamada,
 y es lo que destapó la discrepancia.
+
+### Actualización del pase 21 (2026-11-29) — North America
+
+**El acceso a la energía también es un segmento norteamericano, y esta KB no lo tenía.** Veintiún
+pases trataron NA como mercado de utility establecida. Existe un segmento de electrificación
+remota con presupuesto federal propio y fechado:
+
+- **DOE Office of Indian Energy, «Unleashing Tribal Energy Development»: ~US$50 M**, cierre de
+  postulación **24-jul-2026**, descrito por la propia oficina como **la mayor inversión única de
+  su historia**. Financia planificación y desarrollo de proyectos de escala comunitaria y de gran
+  escala. *Planificación* es una categoría elegible explícita — es decir, el entregable de este
+  plano es financiable, no un subproducto.
+- **C-MAP 2026** (*Community Microgrid Assistance Partnership*, Office of Electricity): hasta
+  **US$3,5 M** para fortalecer micro-redes en regiones remotas; convocatoria **cerrada**, con
+  anuncio de adjudicatarios en **otoño 2026**. Tribus elegibles.
+- Casos nombrados: **Unalakleet Microgrid Optimization** (Alaska) en el webinar de mayo 2026 de la
+  oficina, y **San Carlos Apache** (750 kW PV + controlador de micro-red + almacenamiento).
+- **GAO-24-106278** inventaría los programas federales disponibles para micro-redes tribales,
+  incluidas aldeas nativas de Alaska. Es el mapa de financiamiento, publicado por el auditor.
+
+**La lectura comercial:** NA no compra «acceso a la energía», compra **optimización de micro-red
+remota con expediente para un programa federal**. Es el mismo entregable del resto del plano —un
+plan defendible— con el revisor cambiado: aquí el revisor es un programa de subsidio, no un
+ministerio ni un banco multilateral.
+
+**Y empalma con la restricción de arquitectura que esta KB sostiene desde el pase 14:** la
+revisión regulatoria de NA ya se movió «más allá del desembolso de capex» para evaluar inversiones
+de IA (Morningstar DBRS, pase 19) y NERC trata la IA como **soporte a la decisión, no sistema
+autónomo**. Un plan de electrificación remota es, por construcción, soporte a la decisión con
+humano en el lazo. **Quinta confirmación independiente**, y la nueva viene de la encuesta
+**L.E.K. de feb-2026**: la adopción es mayor en **funciones analíticas** que en **automatización
+de campo**. Esta capa es analítica.
+
+**Gap medido, no silencio:** no se encontró material 2026 sobre electrificación en la **Nación
+Navajo** ni en **Puerto Rico** en esta sesión, pese a buscarlos por nombre. Ambos son candidatos
+obvios del segmento. Se declara como hueco de búsqueda, **no** como ausencia de necesidad.
 
 ### EMEA
 
@@ -1773,6 +1809,66 @@ IA en energía es despareja por los *strict safety requirements* de la infraestr
 *fragmented governance* y el *limited data-sharing*. Un plano hidrotérmico es exactamente donde
 esas tres cosas se cruzan: el dato de afluencia es compartido, la decisión es crítica y la
 gobernanza está repartida entre operador, regulador y productor.
+
+### Actualización del pase 21 (2026-11-29) — EMEA
+
+**Hallazgo estructural sobre esta propia KB, medido en 20 términos: la «A» de EMEA estaba
+vacía.** `África` 2 menciones, `Africa` 0, `subsahariana` 0, `Nigeria` 0, `Kenia`/`Kenya` 0,
+`Etiopía` 0, `Ghana` 0, `Tanzania` 0, `Sudáfrica`/`South Africa` 0, `Eskom` 0. Y la «M»
+casi: `Medio Oriente` 1, `Middle East` 0, `Arabia`/`Saudi` 0, `Emiratos`/`UAE` 0, `Masdar` 0,
+`ACWA` 0, `Egipto` 0, `Marruecos` 0. **EMEA en esta KB significaba Europa.** El propio buscador lo
+confirmó desde el otro lado: la consulta regional de EMEA devolvió explícitamente que hay poco
+sobre Medio Oriente o África más allá de una nota sobre los EAU. Este pase corrige África; **Medio
+Oriente sigue siendo un hueco declarado**.
+
+#### El compromiso con fecha, número y **objeción publicada**
+
+- **Mission 300** (Banco Mundial + Banco Africano de Desarrollo): **más de 50 millones de personas
+  conectadas en 40 países**, anunciado el **2026-06-16**. Metas a 2030: **250 M** (BM) + **50 M**
+  (BAfD). Cerca de **US$15 mil millones** comprometidos y **~US$4,5 mil millones** de
+  co-financiamiento. **Consejo de Sector Privado** lanzado en **mar-2026**. Hay *Progress Portal*.
+- **Y la objeción hay que citarla junto al número:** **ODI** sostiene que el BM **no publicó la
+  línea de base, el puente ni la fecha** desde la cual aísla su cifra, y que alcanzar el hito de
+  junio implicaría un salto muy pronunciado en nueve meses. **Tratar los 50 M como cifra
+  disputada.** Un cliente que la cite merece el dato y la objeción, no uno de los dos.
+
+#### El gancho vendible, y es literal
+
+Los **National Energy Compacts** de Mission 300 tienen «palancas digitales» (análisis GSMA), y los
+países se agrupan por prioridad: **Nigeria** en el grupo de crecimiento rápido vía **mini-redes y
+solar autónomo**; **Kenia** en el grupo de **planificación de mínimo costo y optimización de red**.
+
+**El *compact* de Kenia nombra el entregable exacto de este plano.** No hay que construir el
+argumento: el compromiso nacional ya pide planificación de mínimo costo, y el motor que la produce
+—OnSSET— es **MIT** y lo firman KTH y el Banco Mundial. Es la coincidencia más limpia entre
+instrumento político y base técnica abierta que esta KB ha registrado.
+
+#### Los instrumentos regulatorios, con fecha
+
+- **Nigeria**: cuando la red principal llega a una mini-red, el desarrollador elige entre **tres
+  opciones** — interconectarse, vender activos por el equivalente a dos años de utilidad, u operar
+  como respaldo. Es la respuesta al riesgo que mataba la bancabilidad de mini-redes.
+- **Regulaciones Modelo Africanas de Mini-Redes**: plantilla para que los países adapten marcos.
+- **Kenia**: reformas tarifarias de **EPRA**, acreditadas con mejorar la confianza del inversor.
+- **DARES** (Banco Mundial) en Nigeria para expansión de acceso fuera de red.
+
+#### Las dos cifras que invierten la narrativa
+
+1. **Desde 2020, y por primera vez en el continente, las mini-redes y el solar autónomo conectaron
+   más personas que las redes nacionales** (PNUD). La extensión de red dejó de ser el canal
+   principal: el canal principal es exactamente lo que este plano modela.
+2. **Solo el 14 % de los US$9.100 millones comprometidos a electrificación por mini-redes estaba
+   desembolsado a principios de 2025.** El cuello de botella **no es el capital, es el pipeline
+   bancable** — y un pipeline bancable es un conjunto de planes defendibles. El producto es el
+   expediente.
+
+**Sobre Europa, el dato nuevo y preciso:** el Roadmap Estratégico de Digitalización e IA en Energía
+es la **Comunicación COM(2026) 501** (adoptada 3-jun-2026) — esta KB tenía el Roadmap desde el
+pase 19 sin su número de documento. Y el **FSR/EUI** plantea la pregunta operativa que faltaba:
+bajo el **Reglamento (UE) 2024/1689** (AI Act), **la cuestión abierta es si una tecnología
+energética determinada califica como sistema de IA de alto riesgo**. Esa pregunta es un
+entregable de consultoría, no una curiosidad jurídica. Se suma la alianza utilities + tecnológicas
+para descarbonizar centros de datos en la UE (jun-2026).
 
 ### APAC
 
@@ -2692,6 +2788,46 @@ central de la región— **quedó sin medir en este pase**. Esto es un hueco de 
 (requiere fuentes en chino, vietnamita y tailandés)**, no una afirmación de baja actividad.
 Tampoco se encontró ningún repo de programación hidrotérmica de origen chino, indio o japonés:
 el único origen APAC verificado en el plano es Singapur (PREP-SHOT).
+
+### Actualización del pase 21 (2026-11-29) — APAC
+
+**La región tiene las dos cifras de escala del plano y la restricción financiera mejor formulada.**
+
+- **ESMAP** (*Tracking SDG7*): el solar fuera de red alcanzó **385 millones de personas en 2023**
+  y sumó **+64 millones en 2024** en soluciones Tier 1 y Tier 2; las **mini-redes** dan servicio
+  **Tier 4 o superior a casi 48 millones**. Es la medida de mercado que a este plano le faltaba, y
+  separa por **nivel de servicio** — lo que importa, porque Tier 1 es una luz y Tier 4 es carga
+  productiva.
+- **La frase que mejor describe la economía del plano, del foro de la ADB: las comunidades de
+  último kilómetro son «más de último kilómetro», lo que hace los proyectos más pequeños y más
+  difíciles de financiar.** El costo de transacción por conexión **sube** a medida que el programa
+  avanza. Esa es, exactamente, la justificación de automatizar la planificación: si cada proyecto
+  es más chico, el expediente debe costar menos, y ahí entra el software abierto más una capa de
+  redacción asistida.
+
+#### Por país
+
+- **Indonesia**: cerca del acceso universal con **bolsones remotos** sin servir (Banco Mundial,
+  feature de **ene-2026**), con financiamiento dirigido a conexión de último kilómetro, mejora de
+  red y solar. Cuota de **485 MW** de solar en techo para 2026. Se reporta además una **iniciativa
+  de mini-redes de «100 GW»** para islas remotas — **cifra reportada vía análisis de BMI, no
+  verificada contra el anuncio oficial; citar con esa reserva** (una cifra de ese orden en
+  mini-redes es extraordinaria y merece la verificación antes de usarse).
+- **Filipinas**: memo de política de **Yale CBEY (ene-2026)** propone un enfoque de tres frentes
+  para el Departamento de Energía en **islas separadas de la red** — el archipiélago es el caso de
+  uso canónico de mini-red.
+- **India**: el material disponible apunta a **programas** (PM Suryaghar, Saura Swasthya) y a una
+  red de **más de 500 emprendedores** que prestan servicios energéticos descentralizados. **No se
+  encontró estadística oficial 2026 de progreso de último kilómetro** — hueco declarado.
+- **Asia oriental concentra la mayoría de los medidores inteligentes de la región, mientras buena
+  parte del Sudeste Asiático sigue en etapa temprana.** Esa asimetría define dos ofertas distintas
+  en una misma región: analítica sobre datos existentes al este, instrumentación al sudeste.
+
+**Sin cambios y confirmado un 5.º pase:** no hay reglas de IA **específicas del sector energético**
+en Japón ni Corea; lo que existe es ley de IA transversal. Y los datos de contexto del pase 19
+siguen en pie (ADB jun-2026: 33 % de adopción atribuido a IEA 2025, **71 % de pilotos trabados**
+antes de producción atribuido a McKinsey 2025 — **ambos atribuidos, no adoptados**, porque el
+texto de la lámina fuente está desordenado).
 
 ### LATAM
 
@@ -3823,6 +3959,58 @@ financiamiento. OLADE publicó su **Nota Técnica 18 (jun-2026)**. **Colombia y 
 señalados como los dos países que van al frente en reglas de IA en la región, y **CAF** como
 actor clave en movilización de capital. **No se localizó ningún reglamento 2026 de IA aplicada a
 energía específico de la región: se declara como hueco MEDIDO**, igual que en el pase 19.
+
+### Actualización del pase 21 (2026-11-29) — LATAM
+
+**La región tiene el caso de acceso más documentado del mundo y está en el patio de Globant.**
+
+- **IEMA** (informe **2026-06-02**, seis países del bioma): **~5 millones de personas sin
+  electricidad pública y confiable en la Pan-Amazonía**. En Brasil la exclusión es de **0,2 %–0,4 %**
+  y está **concentrada** en comunidades amazónicas aisladas, pueblos indígenas y poblaciones
+  tradicionales. El porcentaje nacional bajo es, precisamente, lo que hace que el problema sea
+  **de focalización geoespacial** y no de capacidad instalada: es un problema de *dónde*, que es la
+  pregunta que OnSSET y `gridfinder` responden.
+- **El número que vende el proyecto:** las emisiones de los **sistemas aislados** llegan a
+  **0,67 t CO₂/MWh**, **casi 17 veces** el promedio de la red nacional brasileña. Un plan de
+  reemplazo de diésel en sistemas aislados tiene, por tanto, un retorno de carbono por conexión
+  que **ningún otro segmento del sector puede igualar**. Eso convierte el plan en un activo de
+  descarbonización, no solo en obra social.
+- **Programa «Energias da Amazônia»**: reemplazo de generación diésel costosa en sistemas aislados
+  que sirven a **más de 1,96 millones de personas**; **14 proyectos por R$829 millones** aprobados
+  en el primer edicto Pró-Amazônia Legal; la **subasta SISOL 2025** agregó **50 MW** para ciudades
+  de Amazonas y Pará **fuera del Sistema Interligado Nacional**. Los sistemas fuera de red en zonas
+  remotas de la Amazonía **superaron los 100.000 en 2026** (dato oficial citado por AP).
+- **Perú**: **BID PE-L1298**, Programa de Electrificación Rural Sostenible y Productiva en la
+  Amazonía peruana, **primera operación individual** de una línea de crédito condicional para un
+  programa mayor de Transición Energética Justa, con contrato de préstamo listado en **2026**.
+  **Reglamento de la Ley General de Electrificación Rural modificado en may-2026**. **MINEM**
+  reporta **6 proyectos** completados en 2026 con **más de 19.000 beneficiarios**.
+- **GEAPP**: memorando de entendimiento a **cinco años** con Brasil, firmado en **COP30**, para
+  energía renovable y empleo verde en comunidades remotas de la Amazonía.
+
+**La oportunidad, dicha con precisión:** el entregable es **planificación geoespacial de mínimo
+costo con expediente de carbono**, y los tres insumos están disponibles y son permisivos
+(`gridfinder` MIT para inferir red, `PopCluster`/`HDBSCAN` MIT para agrupar, `OnSSET` MIT para
+decidir tecnología, `M-LED` MIT para demanda productiva). El revisor acá es un **banco
+multilateral** (BID) o un **regulador de subasta** (SISOL/ANEEL), y ambos exigen trazabilidad de
+método — que es la ventaja de una cadena abierta sobre un modelo propietario.
+
+**Y hay un entregable-país vivo en el plano, con licencia leída:**
+[`Bachirou06/gep_onsset_guinea`](https://github.com/Bachirou06/gep_onsset_guinea) (MIT, 1.164 B,
+empujado **2026-11-24**) es un plan de electrificación nacional hecho con OnSSET. No es LATAM —es
+Guinea— pero **es la plantilla exacta** de lo que un engagement amazónico produce, y está público.
+Vale como referencia de alcance y de formato ante un cliente.
+
+**Se mantiene del pase 19, sin cambio:** la restricción regional tiene número de calificadora
+(Moody's ~2.340 MW de capacidad instalada de centros de datos al inicio de 2026, creciendo
+15-20 %/año, con el crecimiento de IA limitado **más por suministro, red e inversión que por
+demanda**) y **LAC tiene ~70 % de electricidad limpia** (WEF): la región **tiene** la energía
+limpia y **le falta** la red. Lo nuevo del pase es que, en la Amazonía, lo que falta no es red:
+es **decidir que no habrá red** y dimensionar bien lo autónomo.
+
+**Hueco declarado, cuarto pase consecutivo:** sigue sin encontrarse un **libro de reglas de IA
+en energía 2026 específico de LATAM**. Lo que hay es gobernanza de IA transversal, con Brasil y
+Colombia adelante.
 
 ## Posicionamiento Globant
 

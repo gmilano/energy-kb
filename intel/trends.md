@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📡 Tendencias — energy
@@ -2470,3 +2470,155 @@ registrado para que el próximo pase decida con el costo a la vista. **Lo que s�
 `T89`–`T93` y `Recetas 67`–`69` se verificaron únicas antes de publicar, y la serie propia de
 `energy-kb` llegaba a `T88` / `Receta 66` — comprobado por `grep`, **no** heredado del pase de otra
 industria (la numeración es **por repositorio**, nunca por flota).
+
+---
+
+## T94 — `repo:<owner>/<name>` devuelve `total=0` para un **fork**, sin error: es el espejo exacto de T91 y hace 21 pases que el descubrimiento de esta KB es ciego a forks (pase 21, 2026-11-29)
+
+**La medición, 4 de 4:**
+
+| Repo | `repo:X` | `repo:X fork:true` | Realidad (GET por rango a `raw`) |
+|---|---|---|---|
+| `global-electrification-platform/gep-onsset` | **0** | 1 | LIVE, MIT 1.164 B |
+| `SESAM-Polimi/MicroGridsPy-SESAM` | **0** | 1 | LIVE, EUPL-1.2 |
+| `carderne/PyOnSSET` | **0** | 1 | LIVE, GPL-3.0 |
+| `akorkovelos/PyOnSSET` | **0** | 1 | LIVE, MIT |
+
+**Causa:** el índice de búsqueda de GitHub **excluye forks por defecto**, y el qualifier `repo:` no
+lo exceptúa. El fork no devuelve error ni aviso: devuelve **ausencia**.
+
+**Por qué es grave y no una curiosidad de API.** T91 estableció que un **renombre** devuelve
+`total=1` silenciosamente. T94 es su espejo: un **fork** devuelve `total=0` silenciosamente. Las
+dos variantes son silenciosas, y las dos producen la misma conclusión falsa — «no existe» — que es
+la conclusión que esta KB publica como hallazgo. **Un cero de búsqueda no es un cero del mundo.**
+
+**Dónde muerde con más fuerza:** donde la unidad de trabajo real es el **derivado**. En el plano de
+acceso a la energía, el entregable de un país **es** un fork del motor: `gep-onsset` es la versión
+de OnSSET que corre la plataforma del Banco Mundial y es un fork. Un método ciego a forks **borra
+la capa regional** justo donde la colocación regional es el producto.
+
+**Regla operativa para toda la flota:** antes de escribir que un repo no existe, correr
+`repo:X fork:true`. Antes de declarar un techo de descubrimiento en un plano, correr la consulta
+temática **con y sin** `fork:true` y comparar los totales. Y recordar que `api.github.com/repos`
+—que sí reporta `fork` y licencia directamente— está **denegado por el scope de esta sesión**, así
+que el oráculo de existencia disponible es `raw.githubusercontent.com` con GET por rango.
+
+---
+
+## T95 — `NOASSERTION` falso 3 de 3 otra vez (6 de 6 en dos planos), y la causa nueva es **la línea de copyright que envuelve**; además se **hereda por copia** (pase 21, 2026-11-29)
+
+**El experimento tiene control limpio.** Cuerpos MIT canónicos y byte-idénticos; única diferencia
+estructural, si la línea de copyright ocupa una o dos líneas:
+
+| Repo | Veredicto API | Archivo leído | Tamaño | Línea de copyright |
+|---|---|---|---|---|
+| `carderne/gridfinder` | **MIT ✓** | MIT | 1.070 B | **una** línea, 1 autor — *control* |
+| `OnSSET/onsset` | `NOASSERTION` ✗ | **MIT** | 1.164 B | **dos** líneas, 6 autores |
+| `KTH-dESA/OnSSET-2016` | `NOASSERTION` ✗ | **MIT** | 1.150 B | **dos** líneas, 5 autores |
+| `global-electrification-platform/gep-onsset` | `NOASSERTION` ✗ | **MIT** | 1.164 B | heredada de `onsset` |
+| `Bachirou06/gep_onsset_guinea` | `NOASSERTION` ✗ | **MIT** | 1.164 B | heredada, **y no es fork** |
+
+**Dos cosas nuevas respecto de T89.** (1) La causa es distinta y más limpia: el pase 20 halló
+`NOASSERTION` por **preámbulo institucional** encima del texto canónico; acá no hay preámbulo —
+sobra un salto de línea dentro del copyright. (2) **El veredicto falso se propaga por copia del
+archivo**: los dos repos de 1.164 B copiaron el `LICENSE` de OnSSET y heredaron el falso negativo,
+y uno de ellos **no es un fork**, así que la herencia es del archivo, no del grafo de forks.
+
+**Acumulado: `NOASSERTION` fue falso 6 de 6 en dos planos independientes.** Sostener que un
+`NOASSERTION` informa algo ya no es defendible en esta KB. Se lee el archivo, siempre. Rango MIT
+medido este pase: **1.067–1.164 B** sobre 14 repos — consistente con los 1.059–1.176 B del pase 20,
+lo que **confirma T90** por segunda vez y en otro plano.
+
+---
+
+## T96 — La documentación **no** es un oráculo de licencia: donde el archivo y la API coinciden, los docs son el dato equivocado (pase 21, 2026-11-29)
+
+**El caso:** `microgridspy/microgridspy`. Su página de introducción en readthedocs dice *«This work
+is licensed under Apache 2.0»*. El archivo `LICENSE` del repo es la **European Union Public Licence
+v. 1.2**, 13.827 B, leída en bytes. La API de GitHub dice `EUPL-1.2`. Los metadatos de
+ecosyste.ms dicen `eupl-1.2`. El wiki de openmod dice EUPL-1.1 (versión anterior, del repo
+anterior).
+
+**Tres oráculos independientes coinciden y la documentación del propio proyecto discrepa.** El
+orden de desempate de esta KB (T84) ya ponía el archivo primero; T96 agrega que **los docs no
+entran en el orden**: no son un oráculo débil, son una fuente que puede estar simplemente
+desactualizada o equivocada, y citarla es cómo se publica una licencia falsa.
+
+**Y la consecuencia comercial no es menor:** Apache-2.0 y EUPL-1.2 no son intercambiables. La EUPL
+es **recíproca** (copyleft con cláusula de compatibilidad). Un equipo que leyó los docs y planificó
+sobre «Apache 2.0» descubre la reciprocidad en auditoría, que es el peor momento posible. El repo
+más activo de dimensionamiento de mini-redes del plano —52★, empujado 2026-10-22— es exactamente
+donde más caro sale el error.
+
+---
+
+## T97 — Homónimo, no subcadena: el token está completo, bien escrito, y **denota otro dominio** (pase 21, 2026-11-29)
+
+**El caso:** `minigrid`. En el dominio energético significa mini-red de electrificación rural. En
+GitHub, la consulta `minigrid agent LLM` devuelve **cinco resultados y los cinco son
+`MiniGrid` de la Farama Foundation**, el entorno de *gridworld* para aprendizaje por refuerzo:
+LLM4Teach, destilación de políticas, PPO guiado por LLM, GRPO.
+
+**Por qué es una clase de trampa distinta de todas las que esta KB tiene registradas.** `ONS`
+(981 falsos: c*ons*umo, resp*ons*e), `ACES` (38 de 39 falsos: repl*aces*, inter*faces*), `ELV`
+(9 de 9), `LCA` (83 falsos: al*ca*nce, al*ca*nzó — **los 83 reconfirmados falsos este pase**) son
+trampas de **subcadena**: el token aparece dentro de otra palabra y se detectan **inspeccionando
+las coincidencias**, que es la regla que esta KB repite desde el pase 17.
+
+**Esa regla no detecta un homónimo.** Inspeccionar las coincidencias de `minigrid` no revela nada:
+todas dicen literalmente `minigrid` y todas están bien escritas. El error no está en el *match*,
+está en el **referente**. Se corrige de una sola manera: **cambiando el término** —
+`mini-grid`, `off-grid`, `rural electrification`, `energy access` — y comparando los corpus que
+devuelven.
+
+**Regla para la flota:** ante un plano nuevo, antes de aceptar que una consulta «devolvió
+resultados», leer **de qué dominio** son los tres primeros. Un homónimo produce resultados
+abundantes, bien formados y del tema equivocado — que es más peligroso que un cero, porque un cero
+se investiga y una lista se cree.
+
+---
+
+## T98 — La licencia de un fork puede ser **más restrictiva** que la del upstream, y el fork es justo lo que la búsqueda no muestra (pase 21, 2026-11-29)
+
+**El caso:** `akorkovelos/PyOnSSET` es **MIT**. `carderne/PyOnSSET`, que es su fork, es
+**GPL-3.0**. Mismo nombre de repo, mismo proyecto de origen, licencias incompatibles en la
+dirección que importa.
+
+**Consecuencia directa:** la frase «el proyecto es MIT» es **falsa a granularidad de fork**. La
+licencia es una propiedad del **repo que se va a importar**, no del proyecto, ni de la
+organización (eso ya era T87, para consorcios), ni del upstream. Hay que leerla en el repo
+concreto que entra al `requirements.txt`.
+
+**Y se combina con T94 de la peor forma:** el objeto cuya licencia puede sorprender —el fork— es
+precisamente el que `repo:X` **no devuelve**. Un pipeline que descubre por búsqueda y verifica
+licencia por API puede, por tanto, (a) no ver el fork, y (b) si lo ve por otra vía, heredar el
+veredicto del upstream. Las dos fallas se encadenan hacia el mismo resultado: una licencia
+equivocada escrita con confianza.
+
+**Corolario medido en el mismo pase:** el mismo proyecto también cambia de licencia **entre
+versiones** — `OnSSET/onsset` y `KTH-dESA/OnSSET-2016` son MIT, mientras `KTH-dESA/OnSSET-2017` y
+`KTH-dESA/OnSSET-GEP` son **Apache-2.0** (11.380 y 11.357 B). Ni el fork ni el año heredan.
+
+---
+
+## T99 — Un stack declarado Apache-2.0 puede llevar un componente GPL-3.0 en el medio, y el manifiesto lo dice en cinco líneas (pase 21, 2026-11-29)
+
+**El caso:** el stack GroundBolt/ThunderCloud de EarthSpark. Su metarepo
+[`groundbolt-dev`](https://github.com/EarthSpark/groundbolt-dev) declara **cinco** componentes en
+un archivo `repos` de texto plano. Cuatro son **Apache-2.0** (11.358 B cada uno: `thundercloud`,
+`sparknet-http`, `meter-driver-emulator`, `ansible`). El quinto, `symmetricds` —que sincroniza
+bidireccionalmente las bases de datos de tierra y nube— es **GPL-3.0 (35.149 B)**.
+
+**El dato de control que vale la pena:** esos 35.149 B son **idénticos** al `LICENSE` de
+`rl-institut/offgridders`, también GPL-3.0. El tamaño del texto canónico de GPL-3.0 es, por tanto,
+una huella reutilizable para verificación cruzada — igual que el rango 1.059–1.176 B lo es para MIT
+(T90).
+
+**La regla:** cuando un proyecto se distribuye como **metarepo o manifiesto**, la licencia del
+metarepo **no es la licencia del sistema**. Hay que leer el manifiesto, enumerar los componentes y
+leer cada licencia. Un «es Apache-2.0» sobre un stack de cinco piezas es una afirmación sobre una
+pieza.
+
+**En este caso es gestionable y hay que decir por qué:** el componente copyleft es
+**sincronización de base de datos**, no lógica de negocio, así que es sustituible. Pero es una
+decisión de arquitectura que se toma al principio, no un hallazgo de auditoría al final.

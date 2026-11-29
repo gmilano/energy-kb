@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -1154,3 +1154,85 @@ aprendan de la experiencia. **La agenda está publicada; la herramienta, no.**
   archivo de licencia** en la escalera de 7 nombres. No concedido, no adoptable.
 - **`andrewrosemberg/HydroPowerModels.jl`** (46★): **archivado**. El mantenido tiene 13★ y la
   mitad del equipo lo va a encontrar al revés si ordena por estrellas.
+
+---
+
+## Pase 21 (2026-11-29) — el linaje de un producto comercial de medición de micro-redes, abierto en Apache-2.0; y la **novena** confirmación de que no hay ERP de utility abierto
+
+### La vertical del pase: SparkMeter / ThunderCloud / GroundBolt
+
+Este es el hallazgo de verticales más concreto en varios pases, y hay que contarlo con su historia
+porque la historia **es** el argumento de confianza.
+
+EarthSpark International opera micro-redes de pueblo en **Haití** desde 2012 (Les Anglais,
+micro-red solar de 93 kW). Buscó medidores inteligentes de bajo costo para micro-redes, no los
+encontró, **los construyó**, y de ahí escindió **SparkMeter**, hoy una compañía cuya tecnología se
+cita en 9 a 20+ países según la fuente. Lo que está en GitHub ahora es ese linaje, en Apache-2.0.
+
+| Pieza | Licencia (leída en bytes) | ★ | Push | Qué es |
+|---|---|---|---|---|
+| [EarthSpark/thundercloud](https://github.com/EarthSpark/thundercloud) | Apache-2.0 (11.358 B) | 9 | 2026-10-10 | La webapp (Python/Flask). Paquete `sparkmeter`. Gestión remota de micro-redes: usuarios, roles (`operator`/`vendor`/`api`), medidores, totalizadores. **20 contribuidores** |
+| [EarthSpark/groundbolt-dev](https://github.com/EarthSpark/groundbolt-dev) | Apache-2.0 (11.358 B) | 0 | 2026-10-06 | El metarepo que declara los **5 componentes** del sistema y los clona |
+| [EarthSpark/sparknet-http](https://github.com/EarthSpark/sparknet-http) | Apache-2.0 (11.358 B) | 2 | 2026-09-25 | El driver de medidor SparkNet-Http: binarios e imagen de contenedor |
+| [EarthSpark/meter-driver-emulator](https://github.com/EarthSpark/meter-driver-emulator) | Apache-2.0 (11.358 B) | 0 | 2026-09-25 | Emulador en Python puro del contrato HTTP+SSE del driver — **se puede desarrollar sin hardware** |
+| [EarthSpark/symmetricds](https://github.com/EarthSpark/symmetricds) | **GPL-3.0 (35.149 B)** | 0 | 2026-09-25 | Imagen Docker de SymmetricDS, que sincroniza **bidireccionalmente** las bases de tierra y nube |
+
+### La arquitectura es el hallazgo, y contradice el supuesto de toda esta KB
+
+**Un solo código base, tres nombres:** la webapp en `thundercloud/` es el paquete `sparkmeter`, se
+llama **ThunderCloud** desplegada en nube y **GroundBolt** desplegada en la estación base en
+tierra. La sincronización tierra↔nube es bidireccional vía SymmetricDS.
+
+Eso no es un detalle de despliegue: es la **restricción de conectividad intermitente** escrita en
+la arquitectura. Una micro-red en Haití debe **facturar y medir sin red de datos** y reconciliar
+después. Veinte pases de esta KB asumieron operación conectada y en tiempo casi real (SCADA 95
+menciones); este plano opera **offline-first**, y la prepago —comprar electricidad como crédito
+telefónico— es la consecuencia comercial de lo mismo.
+
+### Tres advertencias que hay que decir **antes** de proponerlo
+
+1. **Su propio README dice que no es para producción.** Literal: *«Developer preview — not for
+   production use… not ready to manage a live micro-grid and must not be deployed to production or
+   used for real customer metering or billing. Expect breaking changes.»* Proponerlo como
+   plataforma de facturación lista es falsable leyendo el README. Lo que **sí** es: una
+   implementación de referencia Apache-2.0 del dominio de medición/facturación de micro-utility,
+   con 20 contribuidores y actividad de este trimestre.
+2. **El stack es Apache-2.0 con un componente GPL-3.0 en el medio.** Cuatro de los cinco
+   componentes son Apache-2.0; `symmetricds` es **GPL-3.0** (35.149 B, idéntico en tamaño al de
+   `offgridders`, ambos GPL canónico). Componer el sistema completo **incorpora copyleft en la
+   capa de sincronización**. Es sustituible —es sincronización de base de datos, no lógica de
+   negocio— pero hay que decidirlo a conciencia, no descubrirlo en auditoría.
+3. **El nombre no se puede grepear.** Un inventario que busque «SparkMeter» no encuentra el repo
+   `thundercloud`, y uno que busque «thundercloud» no encuentra la compañía. Tres nombres, un
+   artefacto: es el caso de la **Receta 69** (verificar identidad de artefacto) aplicado a
+   verticales.
+
+### Novena confirmación del hueco de ERP/CRM de utility
+
+La consulta obligatoria del pase (`open source platform energy ERP CRM MIT Apache`) devolvió,
+por **novena** vez, **ningún ERP/CRM de utility abierto**. Lo que hay es horizontal —Apache OFBiz,
+Epesi (MIT), MyCompany ERP (Apache-2.0), Krayin (MIT)— y `ERPNext` es **GPL-3.0**, no permisivo.
+
+El dato nuevo y útil es **opentaps**: era una suite ERP/CRM abierta y **migró de ERP a Smart
+Energy**, declarando que se enfocará en construir aplicaciones de negocio sobre datos de energía.
+Es decir: el único proyecto que estuvo en ambos lados **abandonó el lado ERP**. Eso refuerza la
+lectura de nueve pases — en utilities el ERP es SAP/Oracle y la oportunidad abierta está en la
+**capa de operación y de datos**, no en el registro contable.
+
+### Las verticales abiertas de este plano, por lo que reemplazan
+
+| Si el cliente hoy usa… | La base abierta es… | Licencia | Honestidad |
+|---|---|---|---|
+| Consultora que entrega un plan de electrificación en PDF | [OnSSET](https://github.com/OnSSET/onsset) + [GEP explorer](https://github.com/global-electrification-platform/explorer) | MIT + MIT | Reemplazo real y con autoría institucional (KTH, Banco Mundial) |
+| Nada: no sabe dónde está su red de MT | [gridfinder](https://github.com/carderne/gridfinder) | MIT | Infiere, no mide. Es una hipótesis de trazado que hay que validar en campo |
+| Plataforma propietaria de medición de micro-red | [thundercloud/GroundBolt](https://github.com/EarthSpark/thundercloud) | Apache-2.0 (+GPL en sync) | **Developer preview.** Referencia de dominio, no producto |
+| Dimensionamiento de mini-red en Excel | [microgridspy](https://github.com/microgridspy/microgridspy) | **EUPL-1.2** | El más activo, y **recíproco**: cambia la conversación comercial |
+
+### Lo que NO se debe proponer en este plano
+
+- **Un agente que decida la tecnología de conexión** (red / mini-red / autónomo). Es el núcleo del
+  modelo de mínimo costo, es auditable y es política pública.
+- **`thundercloud` como sistema de facturación en producción.** Su README lo prohíbe.
+- **`MapYourGrid` como librería.** Es **CC-BY-4.0**, una iniciativa de mapeo, no software.
+- **`okrasolar/building-identification`** como base de visión: **no tiene archivo de licencia** y
+  sus autores lo marcan `[WIP]`.

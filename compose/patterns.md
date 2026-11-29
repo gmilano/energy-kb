@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -2856,3 +2856,171 @@ verificado. La receta es el antídoto y cuesta tres llamadas por candidato.
 coincidencias insensibles a mayúsculas en esta KB y son casi todas la subcadena dentro de
 *cons*umo, resp*ons*e y c*ons*ulta — **no el operador nacional brasileño**. `pipeline` devuelve 33
 y son *data pipelines*, no ductos. **Inspeccionar las coincidencias, nunca el contador.**
+
+---
+
+## Receta 70 — Expediente de electrificación de mínimo costo, auditable y asistido (la cadena completa, con el solver decidiendo y el LLM redactando)
+
+**Para quién.** Ministerio de energía, agencia de electrificación rural, banco multilateral (BID,
+Banco Mundial/ESMAP) o desarrollador de mini-redes que debe **defender** por qué cada comunidad
+recibe red, mini-red o sistema autónomo.
+
+**Por qué existe esta receta.** El plano tiene cinco capas de software permisivo y **cero agentes**
+(`agents/top.md`, pase 21, cero medido en cuatro consultas + **N-acceso-1**). Y el compromiso está
+firmado: el *National Energy Compact* de **Kenia** prioriza explícitamente planificación de mínimo
+costo, y solo el **14 %** de los US$9.100 M comprometidos a mini-redes estaba desembolsado a
+principios de 2025 — el cuello de botella es el **pipeline bancable**, es decir, el expediente.
+
+### La cadena, repo por repo (todas las licencias leídas en bytes)
+
+| Paso | Pieza | Licencia | Qué produce | Determinista? |
+|---|---|---|---|---|
+| 1. ¿Dónde está la red hoy? | [`carderne/gridfinder`](https://github.com/carderne/gridfinder) | MIT (1.070 B) | Trazado inferido de media tensión desde luces nocturnas VIIRS + árbol de expansión mínima con rutas como costo | Sí (ML + grafo) |
+| 1b. Insumo de luces | [`giacfalk/blackmaRble`](https://github.com/giacfalk/blackmaRble) | CC0-1.0 | Descarga y limpieza de VIIRS Black Marble | Sí |
+| 2. ¿A quién hay que conectar? | [`KTH-dESA/PopCluster`](https://github.com/KTH-dESA/PopCluster) (QGIS) o [`akorkovelos/HDBSCAN-Building-Clustering`](https://github.com/akorkovelos/HDBSCAN-Building-Clustering) | MIT (1.070 / 1.068 B) | *Clusters* de asentamientos desde ráster de población o huellas de edificios | Sí |
+| 3. ¿Cuánta energía querrían? | [`giacfalk/M-LED`](https://github.com/giacfalk/M-LED) + [`akorkovelos/agrodem`](https://github.com/akorkovelos/agrodem) + [`akorkovelos/gep_health_facilities`](https://github.com/akorkovelos/gep_health_facilities) | MIT (1.074 / 1.090 / 1.068 B) | Demanda **latente** multisectorial: riego, molienda, salud, hogar — la curva de carga que hace bancable el plan | Sí |
+| 4. ¿Qué tecnología por cluster? | [`OnSSET/onsset`](https://github.com/OnSSET/onsset) | **MIT (1.164 B)** | **La decisión**: red / mini-red / autónomo, de mínimo costo, celda por celda | **Sí — y aquí NO entra el LLM** |
+| 5. Publicar para consulta | [`global-electrification-platform/explorer`](https://github.com/global-electrification-platform/explorer) + [`data-service`](https://github.com/global-electrification-platform/data-service) | MIT (1.073 B ambos) | El plan nacional navegable, como lo publica el Banco Mundial. Rama `develop` | Sí |
+| 6. El expediente | **se construye** | — | Memoria de método, comparación de escenarios, trazabilidad de supuestos, respuesta a objeciones | **No — acá va el LLM** |
+
+### El cableado, concreto
+
+```
+blackmaRble ──► VIIRS nightlights ──┐
+                                    ├──► gridfinder ──► red MT inferida (GeoJSON)
+OSM roads ──────────────────────────┘                        │
+                                                             ▼
+población / building footprints ──► PopCluster | HDBSCAN ──► clusters
+                                                             │
+M-LED + agrodem + gep_health_facilities ──► demanda latente ─┤
+                                                             ▼
+                                                    OnSSET  (decide)
+                                                             │
+                                              ┌──────────────┴───────────────┐
+                                              ▼                              ▼
+                                    GEP explorer (publica)      capa LLM (redacta expediente)
+                                                                             │
+                                                              COMPUERTA: toda cifra del
+                                                              expediente se re-lee del
+                                                              CSV de salida de OnSSET,
+                                                              nunca se genera
+```
+
+### La compuerta, que es lo que hace vendible la receta
+
+**El LLM no decide tecnología de conexión.** Esa decisión es el núcleo del modelo de mínimo costo,
+es auditable y es política pública. El patrón es el del **PESGM 2026-000354** (multi-agente LLM
+con **humano en el lazo** para confiabilidad de distribución, validado sobre 100 *feeders*
+reales) y es el mismo que esta KB sostiene desde el pase 14: **LLM en el lenguaje, los datos y el
+expediente; solver validado en la física y la optimización.**
+
+Implementación de la compuerta, en una línea: el LLM recibe **solo** el CSV de salida de OnSSET y
+un diccionario de columnas, y toda cifra que aparezca en el expediente debe poder resolverse a una
+celda de ese CSV. Si no resuelve, el expediente no compila. Es la misma forma que la compuerta de
+validación por esquema de la **Receta 65** y la compuerta SHACL de la **Receta 49**.
+
+### Lo que esta receta **no** promete
+
+- No mide la red: `gridfinder` **infiere**. La salida es una hipótesis de trazado que se valida en
+  campo, y decirlo es parte del expediente.
+- No reemplaza el dato de catastro de la utility donde existe.
+- No usa `okrasolar/building-identification` (sin licencia) ni `MapYourGrid` (CC-BY-4.0, es
+  iniciativa de mapeo, no librería).
+- Si el cliente necesita dimensionar la mini-red con detalle de despacho, la pieza más activa es
+  `microgridspy` y es **EUPL-1.2 recíproca** — conversación comercial distinta, no un `pip install`.
+
+### Plantilla de alcance ya pública, para mostrar en la propuesta
+
+[`Bachirou06/gep_onsset_guinea`](https://github.com/Bachirou06/gep_onsset_guinea) (MIT, 1.164 B,
+empujado **2026-11-24**): un plan de electrificación nacional con OnSSET, público y vivo. Sirve
+para fijar expectativa de alcance y formato **antes** de cotizar.
+
+---
+
+## Receta 71 — Resolver un `total=0` antes de declarar que algo no existe (receta de método, tres llamadas)
+
+Espejo de la **Receta 69** (verificar identidad de artefacto). Aquélla resuelve «¿es el mismo
+repo?»; ésta resuelve «¿existe el repo?». Las dos nacieron de publicar un cero falso.
+
+**El problema.** `gh api -X GET search/repositories -f q="repo:<owner>/<name>"` devuelve
+`total_count: 0` **sin error** cuando el repo es un **fork** (T94, medido 4/4) y devuelve
+`total=1` sin error cuando la organización se **renombró** (T91). Los dos silencios producen la
+misma conclusión falsa.
+
+| # | Llamada | Qué resuelve | Trampa que cubre |
+|---|---|---|---|
+| 1 | `search/repositories -f q="repo:X fork:true"` | Si es fork, aparece con licencia, ★, push y `default_branch` | **T94** — fork invisible |
+| 2 | `curl -s -o /dev/null -r 0-0 -w '%{http_code}' https://raw.githubusercontent.com/X/<br>/README.md`, iterando ramas | Existencia real, independiente del índice de búsqueda | Índice desactualizado; y **`HEAD` está bloqueado por el proxy — usar GET por rango** |
+| 3 | `curl -s https://raw.githubusercontent.com/X/<br>/LICENSE` + tamaño | La licencia **real**, en bytes | **T95** (`NOASSERTION` falso 6/6), **T96** (los docs mienten), **T98** (el fork puede ser más restrictivo) |
+
+**Notas de operación, todas pagadas con un error propio:**
+
+- `api.github.com/repos` —que daría `fork`, licencia y `default_branch` en una llamada— está
+  **denegado por el scope de esta sesión**; y `github.com` en HTML devuelve **403** por el proxy.
+  El oráculo disponible es `raw.githubusercontent.com`.
+- **El GET por rango devuelve `206`, no `200`.** Un verificador que compare contra `200` reporta
+  todo como muerto. Pasó en este pase y costó una ronda completa.
+- La rama por defecto **no** es `main`: en este plano se midieron `master` (mayoría), `develop`
+  (GEP explorer y data-service), `dev` (offgridders) y `MicroGridsPy-2.1` (SESAM). Iterar
+  `master main dev develop` como mínimo (T86).
+- Antes de declarar un **techo de descubrimiento** en un plano, correr la consulta temática **con y
+  sin `fork:true`** y comparar totales. Es el equivalente, para forks, de la auditoría de forja de
+  la **Receta 66**.
+
+---
+
+## Receta 72 — Operación de micro-utility offline-first sobre una referencia Apache-2.0 (con sus dos advertencias dichas antes de empezar)
+
+**Para quién.** Operador de micro-redes de pueblo —Amazonía, Caribe, África subsahariana, islas de
+APAC— que factura prepago **sin conectividad garantizada** y hoy depende de una plataforma
+propietaria o de planillas.
+
+**La base.** El stack **GroundBolt / ThunderCloud** de EarthSpark International (linaje
+**SparkMeter**, nacido en Les Anglais, Haití, 2012). Su metarepo
+[`groundbolt-dev`](https://github.com/EarthSpark/groundbolt-dev) declara cinco componentes:
+
+| Componente | Licencia (bytes) | Rol |
+|---|---|---|
+| [`thundercloud`](https://github.com/EarthSpark/thundercloud) | Apache-2.0 (11.358 B) | Webapp Flask, paquete `sparkmeter`: usuarios y roles (`operator`/`vendor`/`api`), medidores, totalizadores |
+| [`sparknet-http`](https://github.com/EarthSpark/sparknet-http) | Apache-2.0 (11.358 B) | Driver de medidor (binarios + contenedor) |
+| [`meter-driver-emulator`](https://github.com/EarthSpark/meter-driver-emulator) | Apache-2.0 (11.358 B) | **Emula el contrato HTTP+SSE del medidor: se desarrolla sin hardware** |
+| `ansible` | Apache-2.0 (11.358 B) | Despliegue |
+| [`symmetricds`](https://github.com/EarthSpark/symmetricds) | **GPL-3.0 (35.149 B)** | Sincronización **bidireccional** tierra↔nube |
+
+**La arquitectura es el aporte.** Un código base, tres nombres: **ThunderCloud** en nube,
+**GroundBolt** en la estación base en tierra, paquete `sparkmeter`. La micro-red **mide y factura
+sin red de datos** y reconcilia después. Veinte pases de esta KB asumieron operación conectada
+(`SCADA` 95 menciones); este plano es **offline-first**, y el prepago es la consecuencia comercial
+de la misma restricción.
+
+### Las dos advertencias, que van en la primera página de la propuesta
+
+1. **Su propio README prohíbe producción:** *«Developer preview — not for production use… must not
+   be deployed to production or used for real customer metering or billing.»* Lo que se propone es
+   **una implementación de referencia del dominio** (20 contribuidores, actividad de
+   sep–oct 2026), no un sistema de facturación listo. Proponer lo segundo es falsable leyendo el
+   README.
+2. **El stack Apache-2.0 lleva copyleft en el medio** (T99): `symmetricds` es GPL-3.0. Es
+   sustituible —es sincronización de base de datos, no lógica de negocio— pero se decide al
+   principio, no en la auditoría.
+
+### El cableado mínimo para una prueba de concepto sin hardware
+
+```
+meter-driver-emulator  ──HTTP+SSE──►  thundercloud (sparkmeter, Flask)
+   (--profile driver-emulator)              │
+                                            ├─► uv run flask meter create -s <serial>
+                                            ├─► uv run flask user create -r operator
+                                            ▼
+                                   Postgres local  ◄──sync──►  (nube)
+                                                   symmetricds  ⚠ GPL-3.0
+```
+
+Reemplazar el emulador por `sparknet-http` (`--profile driver-sparknet`) cuando haya medidor real.
+
+### Dónde engancha con la Receta 70
+
+La 70 produce **el plan**: qué comunidad recibe mini-red. La 72 opera **lo construido**: medición,
+prepago y conciliación. Juntas cubren el ciclo que un ministerio y un operador compran por
+separado — y el puente entre ambas es el `cluster` de OnSSET, que es la unidad de planificación en
+la 70 y el **sitio** en la 72.
