@@ -11,6 +11,51 @@ updated: 2026-11-29
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 22 (2026-11-29) — comunidades energéticas y mercados locales P2P: la capa agéntica **existe** y es **inlicenciable 5 de 5**
+
+Siete pases midiendo «0 agéntico» entrenaron la conclusión equivocada. En este plano la capa
+agéntica **sí existe** —cinco artefactos con LLM en el lazo, publicados en 2026— y **ninguno es
+proponible**: cuatro no tienen archivo de licencia y el quinto no existe en la dirección que su
+paper publica. «Existe» y «se puede usar» son **dos mediciones distintas**, y la segunda es la
+comercial (T105).
+
+### Lo proponible del plano (verificado, permisivo)
+
+| Agente / motor | Licencia | Repo | Verificación | Qué hace | Región origen |
+|---|---|---|---|---|---|
+| **HAMLET** | MIT (1.139 B) | [tum-ens/HAMLET](https://github.com/tum-ens/HAMLET) | 28★, `br=master`, push 2026-10-11 | *Hierarchical Agent-based Markets for Local Energy Trading*: toolbox modular de mercados locales; permite intercambiar algoritmo de clearing, estrategia de puja y control sin tocar el resto | **EMEA (Alemania, TUM — Chair of Renewable and Sustainable Energy Systems)** |
+| **pymarket** | MIT (1.073 B) | [kiedanski/pymarket](https://github.com/kiedanski/pymarket) | 30★, `br=master`, push 2022-12-26; PyPI 0.7.6 | Librería de mecanismos de mercado (subasta doble, P2P clearing) para comparar diseños; **`Development Status :: 2 - Pre-Alpha` declarado por el propio paquete** | EMEA |
+| **lemlab** | **GPL-3.0** (35.149 B) | [tum-ewk/lemlab](https://github.com/tum-ewk/lemlab) | 35★, push **2024-06-26** | Predecesor de HAMLET. **Su propio README declara que ya no se desarrolla** y remite a HAMLET. Se cita por trazabilidad, no como base | EMEA (Alemania, TUM — otra cátedra) |
+
+**La trampa de categoría, otra vez y por escrito:** HAMLET y lemlab son *agent-based models*
+(agentes económicos pujando), **no agentes LLM**. No hay modelo en el lazo. Son el simulador
+*sobre el que* un copiloto razonaría, igual que AMIRIS/FAME en el pase 19. Venderlos como «agentes
+de IA» es falsable leyendo el README en treinta segundos.
+
+### La capa agéntica real del plano: 5 artefactos, 0 licencias
+
+| Artefacto | Licencia | Estado verificado | Qué propone |
+|---|---|---|---|
+| [ismail0T/Strategic_Bidding_P2P_Energy_Trading](https://github.com/ismail0T/Strategic_Bidding_P2P_Energy_Trading) | **ninguna** | push 2026-08-12; `LICENSE`/`LICENSE.txt`/`LICENSE.md`/`COPYING` → **404 los cuatro**; README 200 | LLM como agente de puja en subasta doble repetida, contra baselines aleatorio y *bandit* |
+| [jzk0806/P2P-llm-supplementary](https://github.com/jzk0806/P2P-llm-supplementary) | **ninguna** | push 2026-04-13; los cuatro nombres de licencia **404**; **README también 404** | MARL potenciado con LLM y *expert workflow* para P2P en tiempo real; usa LangGraph |
+| [abhinandhan1234/MARL-P2P-Energy-Arbitrage](https://github.com/abhinandhan1234/MARL-P2P-Energy-Arbitrage) | **ninguna** | push 2026-09-25; licencia **404** ×4 | Microrred de campus con 21 agentes entrenados con MAPPO, clearing uniforme y contrato de liquidación |
+| [Hemanthreddy0408/decentralised-multi-agent-](https://github.com/Hemanthreddy0408/decentralised-multi-agent-) | **ninguna** | push 2026-10-06; licencia **404** ×4 | Subasta doble de barrio: los agentes negocian excedente y déficit antes de ir a la red |
+| `SHRENIK000/fairmarket-rl-llmfairness-energy-markets` | — | **inobtenible**: `search/repositories` devuelve **422 Validation Failed**, y `raw` devuelve 404 en README y licencia | *Fairness shaping* guiado por LLM sobre MARL en mercados P2P. **El paper publica una dirección que no se puede abrir** (T103) |
+
+> **Gap declarado, no silencio:** `arxiv.org` sigue **sin ser host permitido en esta sesión**, así
+> que los papers asociados (2609.05462, 2507.14995, 2508.18610, 2609.01918) quedan **listados por
+> buscador y sin verificar a nivel de documento**. Son pistas con identificador, no bibliografía.
+> Lo que **sí** se verificó es el estado de los repos que citan, y es el dato que decide.
+
+### Consecuencia operativa, y es la forma de engagement nº 8
+
+**La plataforma se adopta, el agente se construye** — pero aquí con un matiz nuevo y más duro: el
+agente **no se puede ni importar como referencia de código**. Sin licencia, el repo es «todos los
+derechos reservados» por defecto. La salida honesta es doble: (1) **reimplementar la idea** sobre
+HAMLET MIT + pymarket MIT, que es legítimo porque la idea está publicada y el código no se copia
+(Receta 74); o (2) abrir una **conversación de relicenciamiento con autores nombrados**, la misma
+salida que el pase 19 encontró para OpenREiD en LATAM.
+
 ## Hallazgo principal de este pase: `Power-Agent` es un stack agéntico completo, todo MIT
 
 No es un repo aislado sino **cinco repos MIT coordinados** (Harvard SEAS Power & AI Initiative) que

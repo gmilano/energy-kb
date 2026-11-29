@@ -1904,3 +1904,40 @@ No es padding invertido: cada exclusión acá es una conversación comercial dis
 entregable nacional es un *fork*.** Las tres cosas importan juntas: se puede construir sobre todo
 esto sin fricción de licencia, la autoría da defensibilidad ante un ministerio, y la unidad de
 trabajo real —el caso-país— vive en forks que ninguna búsqueda por defecto devuelve.
+
+## Comunidades energéticas y mercados locales (plano del pase 22, 2026-11-29)
+
+Plano confirmado virgen con **43 sondas de control en español antes de buscar** (T88): `P2P` 0,
+`peer-to-peer` 0, `energy community` 0, `comunidad energética` 0, `autoconsumo compartido` 0,
+`clave de reparto` 0, `prosumidor` 0, `REScoop` 0, `blockchain` 0, `transactive` 0,
+`aggregator` 0, `flexibility market` 0, `mercado local` 0, `citizen energy` 0, `RED II` 0,
+`944/2019` 0. Dos contadores altos resultaron **artefactos de subcadena** y se midieron:
+`LEM` 341 → **0** con límite de palabra (era `problema`, `implementación`, `Alemania`), y
+`DSM` 67 → **0** (era `opendsm`, `dsmr`).
+
+| Repo | Licencia | Bytes | Descripción | Verificación | Región origen |
+|---|---|---|---|---|---|
+| [tum-ens/HAMLET](https://github.com/tum-ens/HAMLET) | MIT | 1.139 | Toolbox agent-based de mercados locales de energía (clearing, pujas, control intercambiables); SoftwareX declara v1.2.0 | 28★, `br=master`, push 2026-10-11 | **EMEA (Alemania, TUM)** |
+| [Str4vinci/breos](https://github.com/Str4vinci/breos) | BSD-3-Clause | 1.526 | *Building Renewable Energy Optimization Software*: dimensiona PV + batería por edificio (clima PVGIS, producción, envejecimiento de batería, economía, emisiones, sizing multiobjetivo) sobre **pvlib**; CLI y API Python | 22★, **`br=develop`**, push **2026-11-29 (hoy)**; PyPI 0.8.1 `Development Status :: 4 - Beta` | **EMEA (Portugal)** |
+| [kiedanski/pymarket](https://github.com/kiedanski/pymarket) | MIT | 1.073 | Mecanismos de mercado comparables (subasta doble iterativa, P2P clearing) | 30★, push 2022-12-26; PyPI 0.7.6 **Pre-Alpha** | EMEA |
+| [tum-ewk/lemlab](https://github.com/tum-ewk/lemlab) | **GPL-3.0** | 35.149 | Mercado local multi-agente; **descontinuado por su propio README**, sucedido por HAMLET | 35★, push 2024-06-26 | EMEA (Alemania, TUM) |
+| [nrgise-open/nrgise-open](https://github.com/nrgise-open/nrgise-open) | **CC BY-NC-SA 4.0** | 20.848 | Simulación secuencial de sistemas energéticos locales con controladores explícitos y horizonte rodante (no optimización); el repo **más estrellado y más nuevo del plano** | 59★, push 2026-11-27 | EMEA |
+
+### Dos bloqueos de licencia, y el segundo es de una clase que esta KB no tenía
+
+- **lemlab es GPL-3.0 y pesa 35.149 B**, **byte-idéntico** al GPL-3.0 de `symmetricds` y
+  `offgridders` del pase 21. Tercera aparición de la misma huella: el GPL-3.0 canónico es un
+  identificador fiable por tamaño.
+- **NRGISE Open es CC BY-NC-SA 4.0 y eso es peor que copyleft para Globant.** La API lo reporta
+  `NOASSERTION`; el archivo crudo (20.848 B) dice *Attribution-NonCommercial-ShareAlike*. El `NC`
+  **excluye el uso comercial de raíz**, y la regla de arquitectura de esta KB —aislar el copyleft
+  en un contenedor y hablarle por proceso— **no sirve de nada aquí**: no es una obligación de
+  distribución, es una prohibición de finalidad. Además Creative Commons **desaconseja
+  explícitamente** usar sus licencias para software. Es el repo más visible del plano (59★,
+  trending) y es exactamente el que no se puede proponer (T106).
+
+Rango MIT medido en este plano: **1.073–1.139 B**, dentro del 1.059–1.176 B de los pases 20 y 21.
+**Confirma T90 en un tercer plano.** Huellas nuevas registradas: **1.526 B = BSD-3-Clause**
+(copyright 2026, autor individual), **11.337 B = Apache-2.0** en la variante de OptimCE —distinta
+de los 11.357–11.380 B medidos antes, así que el rango Apache-2.0 de esta KB pasa a
+**11.337–11.380 B**— y **20.848 B = CC BY-NC-SA 4.0**.

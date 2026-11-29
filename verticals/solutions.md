@@ -1236,3 +1236,65 @@ lectura de nueve pases — en utilities el ERP es SAP/Oracle y la oportunidad ab
 - **`MapYourGrid` como librería.** Es **CC-BY-4.0**, una iniciativa de mapeo, no software.
 - **`okrasolar/building-identification`** como base de visión: **no tiene archivo de licencia** y
   sus autores lo marcan `[WIP]`.
+
+## OptimCE: la plataforma de comunidad energética, Apache-2.0 y con CRM propio (pase 22, 2026-11-29)
+
+**Es el hallazgo de vertical del pase y matiza una conclusión que esta KB venía repitiendo desde el
+cuarto pase.** Durante nueve pases la respuesta a «¿cuál es el Odoo de la energía?» fue *no
+existe*, y el pase 21 la reconfirmó por décima vez con `opentaps` (el único que estuvo en ambos
+lados **migró de ERP a Smart Energy** y abandonó el lado ERP). Esa conclusión sigue siendo correcta
+**para la utility**. Pero es **falsa para la comunidad energética**: OptimCE publica un CRM de
+miembros, facturación, claves de reparto y generación de expediente regulatorio, todo
+**Apache-2.0**, todo activo.
+
+**Trece repositorios, todos Apache-2.0 (11.337 B), todos con push el 2026-11-28 (ayer):**
+
+| Servicio | Repo | Rol |
+|---|---|---|
+| Monorepo de desarrollo | [OptimCE/monorepo](https://github.com/OptimCE/monorepo) | Agrega todos los servicios como submódulos + Docker Compose para correr la plataforma completa local |
+| CRM backend | [OptimCE/crm-backend](https://github.com/OptimCE/crm-backend) | API del CRM de miembros (Node.js / TypeScript) |
+| CRM frontend | [OptimCE/crm-frontend](https://github.com/OptimCE/crm-frontend) | Interfaz web (Angular) |
+| **Claves de reparto** | [OptimCE/allocation-key-generation](https://github.com/OptimCE/allocation-key-generation) | Generación de la clave de reparto de energía compartida (Python) |
+| **Simulación de claves** | [OptimCE/allocation-key-simulation](https://github.com/OptimCE/allocation-key-simulation) | Simula una clave sobre datos propios y devuelve autoconsumo, excedente, autosuficiencia y tasa de compartición |
+| **Expediente regulatorio** | [OptimCE/administrative-document](https://github.com/OptimCE/administrative-document) | Seguimiento de dossier regulatorio y **generación de formularios CWaPE** (regulador valón) |
+| Facturación | [OptimCE/billing](https://github.com/OptimCE/billing) | Servicio de facturación (Python) |
+| Documentos | [OptimCE/document-generation](https://github.com/OptimCE/document-generation) | Generación documental (Python) |
+| Datos en vivo | [OptimCE/live-data](https://github.com/OptimCE/live-data) | Ingesta de datos de medición |
+| Notificaciones | [OptimCE/notification-dispatch](https://github.com/OptimCE/notification-dispatch) | Despacho de notificaciones |
+| Tablón comunitario | [OptimCE/news-board](https://github.com/OptimCE/news-board) | Tablón de novedades de la comunidad (Python) |
+| Directorio de DSO | [OptimCE/dso-lookup](https://github.com/OptimCE/dso-lookup) | Resolución de distribuidora; **código Apache-2.0 pero los datos son CC BY 4.0 de OptimCE** |
+| Despliegue | [OptimCE/production](https://github.com/OptimCE/production) | Ejemplo de despliegue productivo |
+
+**Procedencia e idioma:** nació de **Locomotrice**, proyecto de investigación valón (2023-2026) del
+programa Win2Wal, co-liderado por la **Université de Liège (laboratorio BEMS)** y **CECOTEPE** con
+cooperativas ciudadanas de energía. README en EN/FR/DE/NL y traducción gestionada en Weblate — un
+dato operativo, no cosmético: la plataforma ya está preparada para multi-jurisdicción lingüística.
+
+**Dos excepciones de licencia que hay que leer antes de redistribuir** (y son la confirmación de
+T99 en otro proyecto): en `administrative-document`, los **formularios CWaPE en blanco** bajo
+`document-templates/` son documentos del propio regulador, redistribuidos sin modificar, y **no
+están cubiertos** por la concesión Apache; en `dso-lookup`, el código es Apache-2.0 pero **los
+datos son CC BY 4.0**. La licencia del repo no es la licencia de todo lo que el repo contiene.
+
+**Lo que esto habilita, y por qué encaja con lo que esta KB viene diciendo:** el entregable que
+esta KB identificó cuatro veces por caminos independientes —el **expediente**: método, linaje de
+datos, evaluación, dossier de aceptación (recuperación tarifaria en NA, industrialización según
+ADB en APAC, trazabilidad ante el BID en LATAM)— **ya tiene una implementación de referencia open
+source**, y es `administrative-document`. No hay que imaginarla.
+
+**Advertencia de alcance:** OptimCE es **específico del contexto belga de energy sharing** y del
+CWaPE. Lo portable es la **arquitectura** (CRM + clave de reparto + simulación + facturación +
+expediente, con período de liquidación de 15 minutos), no los formularios.
+
+### BREOS: dimensionamiento por miembro, BSD-3, y una feature que todavía **no existe**
+
+[Str4vinci/breos](https://github.com/Str4vinci/breos) (BSD-3-Clause, 22★, `br=develop`, push
+2026-11-29, PyPI 0.8.1 Beta) dimensiona PV + batería por edificio sobre **pvlib** y devuelve
+autoconsumo, independencia de red, VAN y payback descontado en una corrida de CLI.
+
+**Lo que hay que decir y no exagerar:** el **autoconsumo colectivo (ACC)** de BREOS es un **issue
+abierto (#421, oct-2026)**, no una funcionalidad liberada. El plan declarado arranca con
+coeficientes de reparto **fijos y proporcionales**, deja el reparto **dinámico** como modo
+experimental posterior, e incluye un **libro de liquidación de 15 minutos**. Proponer BREOS hoy
+como motor de reparto colectivo es falsable abriendo el issue. Como dimensionador por miembro
+—que es el insumo de la clave de reparto— está listo.

@@ -3024,3 +3024,137 @@ La 70 produce **el plan**: qué comunidad recibe mini-red. La 72 opera **lo cons
 prepago y conciliación. Juntas cubren el ciclo que un ministerio y un operador compran por
 separado — y el puente entre ambas es el `cluster` de OnSSET, que es la unidad de planificación en
 la 70 y el **sitio** en la 72.
+
+## Receta 73 — Expediente de comunidad energética regulatorio-primero, sobre OptimCE Apache-2.0
+
+**Para quién:** una comunidad energética (o su federación) que debe **liquidar reparto entre
+miembros y acreditarlo ante el regulador**. EMEA por obligación legal (Art. 15a de la Directiva
+(UE) 2024/1711), LATAM por regulación propia (CREG 101 072 de 2025 en Colombia, 589 comunidades
+implantadas a julio de 2026), NA por esquema estatal (VDER en NY, virtual net metering en IL).
+
+**Por qué este cableado y no otro:** el entregable que esta KB identificó **cuatro veces por
+caminos independientes** —el expediente: método, linaje de datos, evaluación— **ya tiene
+implementación de referencia open source**, y es `administrative-document`. No hay que diseñarla.
+
+```
+[ Medición ]
+  OptimCE/live-data (Apache-2.0)  ──> series por punto de suministro, período de 15 min
+            │
+            ▼
+[ Reparto — el núcleo regulatorio ]
+  OptimCE/allocation-key-generation (Apache-2.0)   ──> clave de reparto vigente
+  OptimCE/allocation-key-simulation (Apache-2.0)   ──> contrafactual: autoconsumo,
+                                                        excedente, autosuficiencia,
+                                                        tasa de compartición
+            │
+            ▼
+[ Dinero y miembros ]
+  OptimCE/billing (Apache-2.0)        ──> factura por miembro
+  OptimCE/crm-backend + crm-frontend  ──> alta, baja, contrato, histórico de pertenencia
+            │
+            ▼
+[ Expediente ]
+  OptimCE/administrative-document (Apache-2.0) ──> dossier + formularios del regulador
+            │
+            ▼
+[ LLM — redacta, NO calcula ]
+  Narrativa del expediente, resumen por miembro, respuesta a observaciones del regulador
+```
+
+**La compuerta determinista, y es la misma forma que las Recetas 49/65/70:** toda cifra del
+expediente **debe resolverse a una clave de reparto emitida por `allocation-key-generation` sobre
+un período de 15 minutos identificable**. Si una cifra de la narrativa no se puede trazar a un
+período y una clave, **el expediente no compila**. El LLM no tiene permiso de aritmética: recibe
+tablas ya liquidadas y produce prosa.
+
+**Las tres advertencias que hay que decir antes de cotizar:**
+1. **OptimCE es específico del CWaPE belga.** Lo portable es la arquitectura y el modelo de datos;
+   **el motor de liquidación se reescribe** por jurisdicción. Europa reparte con clave sobre 15
+   min; NA acredita con VDER/NEM sobre tarifa; Colombia distingue **AGRC** de **GDC**, que son dos
+   reglas, no dos nombres.
+2. **Dos excepciones de licencia dentro de repos Apache-2.0** (T99): los formularios CWaPE en
+   blanco de `administrative-document` son del regulador y **no** están cubiertos por la concesión;
+   los datos de `dso-lookup` son **CC BY 4.0**, no Apache.
+3. **El CRM existe y es real, pero es de comunidad, no de utility.** La conclusión de esta KB
+   —«no hay ERP/CRM de utility abierto», diez pases— **sigue en pie**; lo que cambia es que para
+   *comunidad energética* sí hay.
+
+## Receta 74 — Banco de pruebas de diseño de mercado local con el agente **reimplementado**, no importado
+
+**El problema que resuelve es legal antes que técnico.** El plano P2P tiene cinco artefactos
+agénticos de 2026 y **ninguno con licencia** (T102/T105): sin archivo de licencia, un repo es
+«todos los derechos reservados» y **no se puede copiar ni como referencia de código**. La idea, en
+cambio, está publicada. Entonces: **se reimplementa la idea sobre base permisiva.**
+
+```
+[ Simulador — MIT ]
+  tum-ens/HAMLET (MIT, 1.139 B)
+    · agentes económicos, time-series integradas (carga, PV, viento, bomba de calor, EV)
+    · intercambiables: algoritmo de clearing, estrategia de puja, estrategia de control
+            │
+            ├──> [ Mecanismos comparables — MIT ]
+            │      kiedanski/pymarket (MIT, 1.073 B)  · subasta doble, P2P clearing
+            │      ⚠ Pre-Alpha declarado por el paquete: usar para comparar diseños,
+            │         no como motor de producción
+            │
+            ▼
+[ Agente LLM — escrito por nosotros, evaluado contra baseline ]
+  Rol ÚNICO: generar y ajustar estrategias de puja, como módulo enchufable de HAMLET
+  Baselines obligatorios: aleatorio, bandit, y la estrategia nativa de HAMLET
+            │
+            ▼
+[ Veredicto ]
+  ¿El agente mejora bienestar/coste/equidad contra baseline, en el MISMO escenario?
+  Si no hay mejora medida contra baseline nativo, no hay producto: hay demo.
+```
+
+**Trazabilidad honesta de la idea:** la literatura que inspira esto (puja estratégica con LLM en
+subasta doble repetida; *fairness shaping* guiado por LLM sobre MARL; workflow experto con
+LangGraph) está **listada por buscador y no verificada a nivel de documento**, porque `arxiv.org`
+está bloqueado en esta sesión. Se citan como **pistas con identificador**. Lo verificado es el
+estado de licencia de sus repos, y es lo que obliga a reimplementar.
+
+**Lo que NO se hace:** no se usa `nrgise-open` como simulador alternativo, aunque sea el repo más
+estrellado del plano (59★). Es **CC BY-NC-SA 4.0**: el `NC` excluye el uso comercial y **no se
+aísla por proceso** como se aísla la GPL (T106). Para un cliente comercial está fuera, y conviene
+decirlo en la primera conversación en lugar de descubrirlo en la due diligence.
+
+## Receta 75 — Dimensionamiento por miembro que alimenta la clave de reparto (BREOS BSD-3 → OptimCE)
+
+**Pregunta de negocio:** antes de constituir la comunidad, *¿cuánto PV y cuánta batería pone cada
+miembro, y cómo cambia el reparto según lo que ponga?* Es la pregunta de la que depende la
+suscripción, y se puede contestar con dos componentes permisivos.
+
+```
+[ Por miembro — BSD-3-Clause ]
+  Str4vinci/breos (1.526 B, PyPI 0.8.1 Beta, sobre pvlib)
+    · entrada: ubicación, nº de módulos, consumo anual, kWh de batería, presets de coste/emisiones
+    · salida (JSON completo con --output): PV entregada, autoconsumo, importación/exportación,
+      independencia de red, VAN, payback descontado, envejecimiento de batería
+            │
+            ▼
+[ Agregación de comunidad — Apache-2.0 ]
+  OptimCE/allocation-key-simulation ──> clave candidata + autoconsumo, excedente,
+                                        autosuficiencia y tasa de compartición del colectivo
+            │
+            ▼
+[ Decisión ]
+  Tabla comparativa: configuración por miembro × clave de reparto resultante
+  → se lleva a la asamblea de la comunidad, que es quien decide
+            │
+            ▼
+[ LLM ]  Explica a cada miembro, en su idioma, qué gana con cada opción
+         (OptimCE ya trae EN/FR/DE/NL y traducción en Weblate)
+```
+
+**La advertencia que impide una propuesta falsable:** el **autoconsumo colectivo (ACC) de BREOS es
+un issue abierto (#421, oct-2026)**, no una funcionalidad. Su plan declarado arranca con
+coeficientes **fijos y proporcionales** y deja el **reparto dinámico** como modo experimental
+posterior, con libro de liquidación de 15 minutos. **Por eso el reparto lo hace OptimCE y el
+dimensionamiento lo hace BREOS**: cada uno en lo que tiene liberado. Si alguien propone BREOS como
+motor de reparto colectivo hoy, se cae abriendo el issue.
+
+**Nota de instalación (T100):** BREOS se instala desde PyPI (`pip install breos`, 0.8.1) y eso es
+correcto; **HAMLET no** — `pip install hamlet` trae un proyecto GPLv3 ajeno llamado igual. HAMLET
+se instala desde el repo con su `uv.lock`. Verificar siempre que el paquete y el repo son el mismo
+proyecto antes de escribir una línea de instalación en una propuesta.

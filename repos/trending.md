@@ -9,6 +9,66 @@ updated: 2026-11-29
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-11-29 — pase 22 (el homónimo se mudó al **índice de paquetes**, y ahí no devuelve una lista equivocada sino que **instala** el proyecto equivocado: `pip install hamlet` trae un GPLv3 ajeno, no el framework MIT de TUM)
+
+**24 direcciones verificadas, 23 nuevas, licencia leída en bytes en todas.** Plano: comunidades
+energéticas y mercados locales P2P, confirmado virgen con **43 sondas de control en español**
+(`P2P` 0, `comunidad energética` 0, `clave de reparto` 0, `flexibility market` 0).
+
+### La trampa del pase, y es de la clase T97 ejecutando código
+
+El pase 21 registró que un **homónimo** es más peligroso que un cero porque devuelve una lista
+abundante y bien formada del tema equivocado. Aquí la misma clase de fallo aparece **un escalón más
+abajo, en PyPI, donde el resultado no se lee: se instala**.
+
+| Oráculo | Qué devuelve para `hamlet` |
+|---|---|
+| GitHub `tum-ens/HAMLET` | **MIT**, 1.139 B, 28★, push 2026-10-11 — framework de mercados locales de TUM |
+| **PyPI `hamlet`** | **v10.0.1, GPLv3**, summary: *«Building your infrastructure»* — **otro proyecto, otro dominio, otra licencia** |
+
+Un `pip install hamlet` en el entorno de un cliente no trae el motor de mercados: trae una
+herramienta de infraestructura **copyleft** que nadie pidió, y la hereda el build. El daño sube de
+«bibliografía equivocada» a **«dependencia equivocada instalada y obligación de licencia
+equivocada contraída»** (T100). HAMLET se instala desde el repo, con `uv.lock` committeado, no
+desde el índice por nombre.
+
+### Oráculo nuevo de licencia, y resuelve un caso que T84 había declarado incompleto
+
+T84 cerró con «ningún oráculo es completo» porque `fameio` y `amirispy` eran Apache-2.0 con el
+campo `license` **vacío** en PyPI. **BREOS exhibe el caso y su solución a la vez**: `license`
+vacío, pero **`license_expression: BSD-3-Clause`** (PEP 639) **y** el clasificador OSI. El campo
+`license_expression` entra en el orden de desempate de T84, y queda por encima de los
+clasificadores porque es normativo (T101).
+
+### Direcciones nuevas de este pase
+
+| Repo | Licencia (bytes) | ★ | Último push | Nota |
+|---|---|---|---|---|
+| [nrgise-open/nrgise-open](https://github.com/nrgise-open/nrgise-open) | **CC BY-NC-SA 4.0** (20.848) | 59 | 2026-11-27 | El más estrellado y nuevo del plano, y **el único inutilizable por finalidad**: `NC` prohíbe uso comercial |
+| [Str4vinci/breos](https://github.com/Str4vinci/breos) | BSD-3-Clause (1.526) | 22 | **2026-11-29 (hoy)** | `br=develop`; PyPI 0.8.1 Beta; PV+batería sobre pvlib; **Portugal** |
+| [tum-ens/HAMLET](https://github.com/tum-ens/HAMLET) | MIT (1.139) | 28 | 2026-10-11 | Canónico; `TUM-Doepfert/HAMLET` es **fork** (`fork=true`, 0★) |
+| [kiedanski/pymarket](https://github.com/kiedanski/pymarket) | MIT (1.073) | 30 | 2022-12-26 | Pre-Alpha declarado |
+| [tum-ewk/lemlab](https://github.com/tum-ewk/lemlab) | **GPL-3.0** (35.149) | 35 | 2024-06-26 | Descontinuado por su README; **35.149 B = tercera aparición de la huella GPL-3.0 canónica** |
+| **OptimCE** ×13 | **Apache-2.0** (11.337 c/u) | 0–2 | **2026-11-28** | `monorepo`, `crm-backend`, `crm-frontend`, `allocation-key-generation`, `allocation-key-simulation`, `administrative-document`, `billing`, `document-generation`, `news-board`, `dso-lookup`, `live-data`, `notification-dispatch`, `production` |
+| 5 repos agénticos P2P | **sin licencia** / inobtenible | 0 | 2026-04 a 2026-10 | Detalle en `agents/trending.md` de este pase |
+
+### T94 pagó de nuevo, y esta vez el que mentía era Zenodo
+
+El registro Zenodo del paper de 2026 apunta a `TUM-Doepfert/HAMLET`. Con `fork:true` se ve que
+**ese es el fork** (`fork=true`, 0★, push 2026-08-04) y que el canónico es `tum-ens/HAMLET`
+(28★, push 2026-10-11). Sin `fork:true` el canónico aparece y el fork devuelve `total=0` sin
+error: **la cita del paper apunta al objeto que la búsqueda esconde.**
+
+### Nota de método
+
+`github.com` en HTML devuelve **403** por el proxy de esta sesión para los seis repos
+comprobados: **no es un enlace muerto**. El oráculo de existencia sigue siendo
+`raw.githubusercontent.com` (200 en `LICENSE`/`README.md`) más `search/repositories` para licencia,
+rama por defecto y `pushed_at`. `pypi.org` **sí** resuelve (200) y se usó como segundo oráculo.
+Hosts **no resueltos** en esta sesión y por eso no citados como verificados:
+`energy.ec.europa.eu`, `eur-lex.europa.eu`, `optimce.be`, `readthedocs.io`, `sciencedirect.com`,
+`wiki.openmod-initiative.org` (todos `ENOTFOUND` o `CONNECT tunnel 403`).
+
 ## 2026-11-29 — pase 21 (el hallazgo invalida el método de descubrimiento de 21 pases: `repo:<owner>/<name>` devuelve `total=0` para un **fork**, sin error, y en este plano los entregables nacionales *son* forks)
 
 **29 direcciones verificadas, 21 nuevas, licencia leída en bytes en todas.** El plano es acceso a

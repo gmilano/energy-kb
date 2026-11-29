@@ -9,6 +9,55 @@ updated: 2026-11-29
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-11-29 — pase 22 (la capa agéntica del plano P2P **existe** y es **inlicenciable 5 de 5**: cuatro repos sin archivo de licencia y uno que su propio paper publica en una dirección que devuelve 422)
+
+**Plano: comunidades energéticas y mercados locales P2P / de flexibilidad.** Elegido por grep de
+control **antes** de buscar y **en español** (T88): 43 sondas, todas en cero literal (`P2P` 0,
+`peer-to-peer` 0, `energy community` 0, `comunidad energética` 0, `clave de reparto` 0,
+`flexibility market` 0, `aggregator` 0, `transactive` 0, `blockchain` 0).
+
+### El hallazgo invierte siete pases de medición agéntica
+
+Desde el pase 15 esta KB registró **«capa agéntica = 0»** en siete planos consecutivos, y la
+inferencia que se estaba formando era que el sector no tiene agentes LLM. **En este plano es
+falso.** Hay cinco artefactos de 2026 con LLM en el lazo —puja estratégica en subasta doble,
+*fairness shaping* sobre MARL, workflow experto con LangGraph, arbitraje con 21 agentes MAPPO— y
+**cero son utilizables**:
+
+| Artefacto | Licencia | Cómo se midió |
+|---|---|---|
+| `ismail0T/Strategic_Bidding_P2P_Energy_Trading` | **ninguna** | `LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING` → 404 los cuatro; README 200; push 2026-08-12 |
+| `jzk0806/P2P-llm-supplementary` | **ninguna** | los cuatro nombres 404; **README también 404**; push 2026-04-13 |
+| `abhinandhan1234/MARL-P2P-Energy-Arbitrage` | **ninguna** | 404 ×4; push 2026-09-25 |
+| `Hemanthreddy0408/decentralised-multi-agent-` | **ninguna** | 404 ×4; push 2026-10-06 |
+| `SHRENIK000/fairmarket-rl-llmfairness-energy-markets` | — | **422 Validation Failed** en `search/repositories` y 404 en `raw`: la dirección del paper **no se abre** |
+
+**La distinción que hay que llevarse:** «el plano tiene agentes» y «el plano tiene agentes
+proponibles» son **dos mediciones**, y durante siete pases esta KB sólo hizo la primera. Un cero de
+existencia se investiga; un cero de licencia se negocia o se reimplementa. Son trabajos distintos
+y se cotizan distinto (T105).
+
+### Y el `NOASSERTION` cambió de signo
+
+En los dos planos previos `NOASSERTION` fue **falso 6 de 6** (archivos MIT canónicos que la API no
+parseaba). Aquí fue **verdadero 4 de 4**. La causa separa limpiamente las dos poblaciones: el falso
+negativo pertenece a repos **institucionales que sí tienen archivo**; el verdadero, a **suplementos
+académicos individuales que no lo tienen**. El veredicto de la API no informa en ninguna dirección
+—lo que informa es **si el archivo existe**, y eso se contesta con cuatro `curl` (T102).
+
+> **Gap declarado:** `arxiv.org` sigue bloqueado por el proxy en esta sesión, así que los papers
+> (2609.05462, 2507.14995, 2508.18610, 2609.01918) están **listados por buscador y no verificados
+> a nivel de documento**. El estado de los repos **sí** se verificó, y es lo que decide la
+> propuesta.
+
+### Contraste con lo proponible
+
+**HAMLET** ([tum-ens/HAMLET](https://github.com/tum-ens/HAMLET), **MIT**, 1.139 B, 28★, push
+2026-10-11, TUM — Chair of Renewable and Sustainable Energy Systems) es el motor sobre el que esto
+se reconstruye legalmente, y sucede a **lemlab** (GPL-3.0, descontinuado por su propio README,
+push 2024-06-26). Recordar la trampa de categoría: HAMLET es *agent-based* (agentes económicos),
+**no LLM**; es el simulador sobre el que el copiloto razona.
+
 ## 2026-11-29 — pase 21 (el cero agéntico del plano de acceso a la energía, y la trampa nueva es un **homónimo**: `minigrid` en GitHub es el gridworld de RL de Farama, no electrificación rural)
 
 **Plano: acceso a la energía / electrificación geoespacial.** Cinco capas de software maduro y

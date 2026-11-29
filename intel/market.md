@@ -914,6 +914,40 @@ de campo**. Esta capa es analítica.
 Navajo** ni en **Puerto Rico** en esta sesión, pese a buscarlos por nombre. Ambos son candidatos
 obvios del segmento. Se declara como hueco de búsqueda, **no** como ausencia de necesidad.
 
+### Actualización del pase 22 (2026-11-29) — North America
+
+**La comunidad solar es un segmento que esta KB no tenía, y su dinámica es la inversa de la
+europea: contracción nacional con crecimiento concentrado en pocos estados.**
+
+- **Wood Mackenzie / CCSA**: **+12 % en 2026** y luego una **contracción media del 5 % anual hasta
+  2030** si no aparecen programas estatales nuevos. Es la primera vez que esta KB registra un
+  segmento energético en contracción estructural en NA.
+- **Concentración**: **Nueva York e Illinois fueron el 68 % de la capacidad de 2025.**
+- **El esquema de compensación es el producto, y no es net metering simple.** Nueva York compensa
+  vía **VDER** (*Value of Distributed Energy Resources*, el «value stack»); **Illinois** está
+  limitado a **virtual net metering** porque la capacidad del *Adjustable Block Program* se agotó;
+  **Maryland** transiciona de NEM 1.0 (retail completo) a **NEM 2.0** con compensación menor por la
+  *Utility RELIEF Act*; **Virginia** amplió *shared solar* en **+525 MW** en territorio Dominion y
+  **+50 MW** en Appalachian Power por ley de 2026; **Maine** retrocedió por recortes legislativos a
+  su *net energy billing*; **Connecticut** propone un programa focalizado en clientes de bajos
+  ingresos.
+- **Volumen regulatorio**: el *50 States of Solar* del NC Clean Energy Technology Center contó
+  **284 acciones de política en tres meses** en **45 estados + DC + Puerto Rico** (Q2-2026), con
+  comunidad solar entre los temas más frecuentes; el Q3-2026 habilitó *meter socket adapters* e
+  integración de almacenamiento.
+
+**La lectura comercial, y conecta con el hallazgo de vertical de este pase:** el entregable no es
+el panel sino la **administración de suscriptores y créditos de factura bajo reglas que cambian por
+estado** — es decir, CRM + facturación + asignación, exactamente la arquitectura de **OptimCE**
+(Apache-2.0). **Pero el motor de cálculo no se reusa**: Europa reparte con *clave de reparto* sobre
+período de 15 minutos, NA acredita con **VDER / NEM** sobre tarifa. Se reusa el modelo de datos y
+el expediente; se reescribe la liquidación. Decirlo al revés es lo que rompe una propuesta.
+
+**Reconfirmación, 6.ª vez por un camino nuevo:** un segmento cuya economía la fija el regulador
+estado por estado es un segmento donde el entregable es el **dossier** (método, linaje, evaluación),
+no el modelo — la misma conclusión que trajeron la recuperación tarifaria (Morningstar DBRS), la
+guía NERC de IA como soporte a la decisión, el 23 % de la IEA y la encuesta L.E.K.
+
 ### EMEA
 
 **Contexto regulatorio (verificado con matices)**: la Comisión publicó en **junio de 2026** la
@@ -1869,6 +1903,83 @@ bajo el **Reglamento (UE) 2024/1689** (AI Act), **la cuestión abierta es si una
 energética determinada califica como sistema de IA de alto riesgo**. Esa pregunta es un
 entregable de consultoría, no una curiosidad jurídica. Se suma la alianza utilities + tecnológicas
 para descarbonizar centros de datos en la UE (jun-2026).
+
+### Actualización del pase 22 (2026-11-29) — EMEA
+
+**El gancho más fechado y más accionable que esta KB ha encontrado en EMEA: una obligación legal
+vencida, con Estados miembros nombrados en incumplimiento, y una implementación open source
+Apache-2.0 funcionando en uno de ellos.**
+
+- **Directiva (UE) 2024/1711** introdujo el **nuevo artículo 15a de «energy sharing»** (energía
+  compartida) y modificó el artículo 4 (libre elección de suministrador). El plazo de transposición
+  de **esas dos disposiciones** es el **17 de julio de 2026** —posterior al **17 de enero de
+  2025** del resto de la directiva—, y la Comisión **abrió procedimientos de infracción** por falta
+  de notificación el **25 de septiembre de 2026**.
+- **18 Estados miembros** figuran reportados sin notificar transposición completa: Bélgica,
+  Estonia, Irlanda, Grecia, España, Francia, Croacia, Letonia, Lituania, Luxemburgo, Hungría,
+  Malta, Países Bajos, Polonia, Rumanía, Eslovenia, Finlandia y Suecia.
+
+> **Advertencia de verificación, y es el error más repetido de esta KB:** la fecha del 17-jul-2026,
+> el acto de infracción del 25-sep-2026 y **la lista de 18 Estados** provienen de **buscador y
+> fuente secundaria**. **No se verificaron a nivel de documento** porque
+> `energy.ec.europa.eu` y `eur-lex.europa.eu` **no resuelven en esta sesión** (`ENOTFOUND`: están
+> fuera de los dominios permitidos). Se citan como **reportados**, no como derecho confirmado.
+> Antes de usar la lista en una propuesta hay que abrir el registro de infracciones y la ficha NIM
+> de EUR-Lex. Que la obligación exista está sólidamente reportado; **qué Estado está exactamente en
+> qué estado, no**.
+
+**Por qué esto se vende, y es una coincidencia que no se puede fabricar:** la obligación legal es
+*repartir energía entre miembros de una comunidad*, y **OptimCE** —13 repos **Apache-2.0**, push
+2026-11-28— implementa precisamente eso (generación y **simulación de claves de reparto**, CRM de
+miembros, facturación, y **generación del expediente regulatorio ante el CWaPE**), construido
+en **Bélgica**, que **está en la lista de infracción**. El pase 19 identificó que la ventana
+EMEA era *antes de que publique el modelo de acuerdo*; aquí la ventana es más concreta todavía:
+**el plazo ya venció y hay implementación de referencia**.
+
+- **Demanda institucional con dinero detrás:** la convocatoria Horizonte Europa
+  **HORIZON-CL5-2026-02-D3-20** pide explícitamente **herramientas open source** para gestionar
+  activos compartidos y energía compartida en comunidades energéticas. No es una inferencia de
+  mercado: es un comprador declarando el producto.
+- **Procedencia del software y lo que implica:** OptimCE sale de **Locomotrice** (Win2Wal
+  2023-2026, **Université de Liège** laboratorio BEMS + **CECOTEPE**) con cooperativas ciudadanas.
+  Encaja con T92 del pase 20 —donde el organismo debe poder auditarse, abre— y con la prioridad de
+  **soberanía** europea sobre modelos y algoritmos: toda la pila del plano es europea e
+  institucional (TUM, ULiège, Portugal).
+- **Sin cambios:** Roadmap **COM(2026) 501** (3-jun-2026), ~**75 M€** para IA en energía y ~**190
+  M€** para digitalización energética; la pregunta abierta del AI Act (Reglamento (UE) 2024/1689)
+  sobre si una tecnología energética califica como **alto riesgo** sigue siendo entregable de
+  consultoría.
+
+### Actualización del pase 22 (2026-11-29) — EMEA · primera medición del **Medio Oriente**
+
+El pase 21 midió que «EMEA» en esta KB significaba **Europa**: África con 2 menciones y Medio
+Oriente con 1, y lo dejó declarado como región virgen. **Primera medición de la M de EMEA:**
+
+- **Saudi Electricity Company se renombró «Saudi Energy» en febrero de 2026.** Dato de
+  identificación, no cosmético: es exactamente la clase de renombre que T91 demostró invisible para
+  la búsqueda — cualquier inventario que busque «Saudi Electricity Company» a partir de ahora
+  devolverá resultados incompletos sin avisar.
+- **Saudi Energy energizó 49 subestaciones y 131 transformadores de transmisión en el H1 de 2026.**
+- Acuerdos de 2026 de Saudi Energy con **HUMAIN** y otros actores de infraestructura digital que
+  ligan explícitamente **planificación de infraestructura eléctrica con expansión de IA**.
+- **Masdar** inició la construcción de un proyecto de energía limpia de **US$ 6.000 M** en Abu
+  Dabi para soportar crecimiento de IA y datacenters (**octubre de 2025**); ADNOC y Masdar firmaron
+  en **2024** un pacto con Microsoft para alimentar datacenters con el portafolio limpio de Masdar.
+- **S&P Global** espera que la capacidad de datacenters del **CCG supere los 3 GW** en cinco años;
+  el **Middle East Institute** describe una **red integrada de electricidad y datacenters**
+  liderada por Arabia Saudita, EAU y Qatar, posicionada como clúster de *back-end* de IA.
+
+> **Hueco declarado:** **no se encontró ningún marco regulatorio de IA para utilities** de Arabia
+> Saudita ni de EAU. Las fuentes del tramo son mayoritariamente **comentario sectorial y blogs de
+> proveedor** (dos de ellos con encuadre promocional explícito), y varias cifras fechadas 2026 no
+> se pudieron contrastar contra fuente oficial. Se registra como **primera pasada de una región
+> virgen**, con el nivel de confianza más bajo de este pase: **lo verificable es la escala
+> anunciada, no la regulación.**
+
+**Nota de alcance del plano:** el Medio Oriente **no aportó nada al plano de comunidades
+energéticas P2P** — ni regulación, ni software, ni piloto. El material de la región es de
+**generación a escala y datacenters**, que es otro plano. Se dice explícitamente para que el
+silencio no se lea como cobertura.
 
 ### APAC
 
@@ -2828,6 +2939,41 @@ en Japón ni Corea; lo que existe es ley de IA transversal. Y los datos de conte
 siguen en pie (ADB jun-2026: 33 % de adopción atribuido a IEA 2025, **71 % de pilotos trabados**
 antes de producción atribuido a McKinsey 2025 — **ambos atribuidos, no adoptados**, porque el
 texto de la lámina fuente está desordenado).
+
+### Actualización del pase 22 (2026-11-29) — APAC
+
+**India es el único país del plano con instrumento regulatorio fechado para P2P, y está en
+piloto, no en producción.**
+
+- **DERC** (regulador de Delhi) aprobó el **12 de febrero de 2026** el piloto de **trading solar
+  P2P de BSES Rajdhani**, con alcance **intra-discom, intra-estatal e inter-estatal (Delhi–UP)** a
+  seis meses.
+- **REC Limited** (Maharatna CPSE del Ministry of Power) mostró la **primera demostración en vivo**
+  del piloto en el **India AI Impact Summit de febrero de 2026**, bajo el **India Energy Stack**.
+- En Uttar Pradesh, el regulador aprobó un piloto interestatal presentado por **PVVNL**.
+- **Reportado sin confirmar:** extensión del piloto hasta el **31 de marzo de 2027** tras **1.164
+  operaciones** en sus primeros seis meses (atribuido a Mercom India, **fuente única, no
+  corroborada**). Se registra con la atribución, no como hecho.
+- **Lo que NO es:** no es P2P nacional. Verificado contra un *fact check* dedicado que desmiente
+  justamente esa lectura. Si un cliente cita «India ya tiene P2P nacional», la respuesta honesta es
+  distinguir **piloto aprobado por regulador estatal** de **mercado abierto**.
+
+**Hueco declarado, no silencio —y es un hueco de búsqueda con consecuencia comercial:** **no se
+encontró documento regulatorio de Japón ni de Australia** para P2P. Lo que devolvió la búsqueda fue
+**prensa de proveedor** (el ensayo Power Ledger / Western Power) y un informe de mercado con un
+CAGR de 30,5 % atribuido a la región: ninguno es fuente regulatoria. Harían falta AEMC/ESC
+(Australia) y METI (Japón) directamente, y **no son hosts alcanzables en esta sesión**. Se declara
+como gap de búsqueda, **no de existencia**: Australia tiene mercado minorista con productos P2P
+comerciales desde hace años, y esta KB no puede afirmar su estado regulatorio 2026.
+
+**Sin cambios, 6.º pase consecutivo:** **cero reglas de IA específicas del sector energético en
+Japón o Corea**; lo que existe es ley de IA transversal.
+
+**La restricción estructural de la región sigue siendo la del pase 19 y no se movió:** ADB cita
+**33 % de adopción** de IA (atribuido a IEA 2025) y **71 % de pilotos que no pasan a producción**
+(atribuido a McKinsey 2025) — ambos **atribuidos, no adoptados**, porque el texto de la fuente está
+desordenado. El piloto P2P de Delhi es un caso de libro de ese 71 %: aprobado, demostrado, y su
+continuidad depende de una prórroga que esta KB no pudo verificar.
 
 ### LATAM
 
@@ -4011,6 +4157,52 @@ es **decidir que no habrá red** y dimensionar bien lo autónomo.
 **Hueco declarado, cuarto pase consecutivo:** sigue sin encontrarse un **libro de reglas de IA
 en energía 2026 específico de LATAM**. Lo que hay es gobernanza de IA transversal, con Brasil y
 Colombia adelante.
+
+### Actualización del pase 22 (2026-11-29) — LATAM
+
+**Colombia es el caso más avanzado del plano en toda la región y es el primero que esta KB
+encuentra con regulación propia, número oficial de implantaciones y cero software.**
+
+- **CREG Resolución 101 072 de 2025** integró las comunidades energéticas al sistema eléctrico
+  creando dos figuras distintas: **Autogeneración Colectiva (AGRC)**, orientada a abastecer sobre
+  todo la demanda de sus integrantes, y **Generación Distribuida Colectiva (GDC)**, orientada a
+  producir energía conectada a la red. **La distinción importa técnicamente**: son dos reglas de
+  liquidación, no dos nombres.
+- **Ministerio de Minas y Energía: 589 comunidades energéticas implementadas al corte de julio de
+  2026**, en **130 municipios**, beneficiando a **más de 20.000 usuarios**.
+- **Brasil**: el mayor mercado de generación distribuida de la región, pero lo comunitario se hace
+  por **condominios, consorcios y cooperativas**, y **el intercambio entre pares (P2P) no está
+  contemplado** en la regulación. Es una distinción que cambia el alcance de cualquier propuesta
+  brasileña: se puede construir reparto entre miembros de un condominio; **no** un mercado P2P.
+- **Chile**: marco consolidado de generación distribuida para autoconsumo, pero la fuente más
+  específica sobre *comunidades* (Fundación Heinrich Böll) sostiene que el foco sigue en gran
+  escala. **Fuente de ~2024: no confirma cambios regulatorios recientes.** Gap declarado.
+- **México**: la única figura disponible para comunidades sería el **Generador Distribuido
+  Extendido**. **Fuente no reciente.** Gap declarado.
+- Un artículo académico de 2026 sobre **comunidades energéticas on-grid en América Latina**
+  identifica las barreras institucionales como **legitimidad, financiamiento y coordinación** para
+  Argentina, Brasil, Colombia y Chile.
+
+**La oportunidad, y es la más limpia del pase:** hay **589 comunidades reales, operando, con
+regulación nacional propia y sin plataforma**. **OptimCE** (Apache-2.0, 13 repos) es la
+arquitectura correcta —CRM de miembros, clave de reparto, simulación, facturación, expediente
+regulatorio— pero está escrita **para el CWaPE belga**. El trabajo es **portar la clave de reparto
+a AGRC/GDC**, no instalar un producto: el modelo de datos y el expediente se reusan, el motor de
+liquidación se reescribe contra la Resolución 101 072. Cotizar esto como «implantación de
+plataforma» es subestimarlo; cotizarlo como desarrollo desde cero es ignorar que el 70 % ya existe
+y es permisivo.
+
+**El revisor sigue siendo el mismo del pase 21 y eso es ventaja de la cadena abierta:** cuando el
+que aprueba es un ministerio o un banco multilateral, la **trazabilidad del método** es requisito,
+y una pila Apache-2.0 + MIT auditable gana contra un modelo propietario.
+
+**Reconfirmación:** el patrón «la plataforma se adopta, el agente se construye» se cumple por 8.ª
+vez, y aquí con el agravante del plano: la capa agéntica P2P existe pero **no tiene licencia**
+(5 de 5), así que en LATAM el agente **no se importa de la literatura**: se construye sobre HAMLET
+MIT y la clave de reparto propia.
+
+**Gap declarado, 5.º pase:** sigue sin existir un libro de reglas de IA en energía 2026 específico
+de LATAM.
 
 ## Posicionamiento Globant
 

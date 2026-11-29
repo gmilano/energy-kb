@@ -2622,3 +2622,134 @@ pieza.
 **En este caso es gestionable y hay que decir por qué:** el componente copyleft es
 **sincronización de base de datos**, no lógica de negocio, así que es sustituible. Pero es una
 decisión de arquitectura que se toma al principio, no un hallazgo de auditoría al final.
+
+## T100 — El homónimo se mudó al índice de paquetes, y ahí no devuelve una lista equivocada: **instala** el proyecto equivocado (pase 22, 2026-11-29)
+
+T97 registró que un homónimo es más peligroso que un cero porque produce una lista abundante y bien
+formada del tema equivocado. **La misma clase de fallo un escalón más abajo tiene consecuencia
+ejecutable.**
+
+| Oráculo | `hamlet` resuelve a |
+|---|---|
+| GitHub `tum-ens/HAMLET` | **MIT**, 1.139 B, 28★ — framework de mercados locales de energía (TUM) |
+| **PyPI `hamlet`** | **v10.0.1, GPLv3**, *«Building your infrastructure»* — otro proyecto, otro dominio, **otra licencia** |
+
+El daño escala: con T97 se perdía una ronda de búsqueda; aquí un `pip install hamlet` **contrae una
+obligación copyleft** en el build de un cliente y trae software que nadie pidió. La verificación de
+licencia por nombre de paquete **no vale**: hay que atar el paquete al repo. HAMLET se instala desde
+el repositorio con su `uv.lock` committeado.
+
+**Regla:** antes de citar o instalar un paquete, confirmar que `pypi.org/pypi/<nombre>/json`
+describe **el mismo proyecto** que el repo (`summary`, `home_page`, versión). Un nombre coincidente
+no es identidad.
+
+## T101 — `license_expression` (PEP 639) es el oráculo que cerraba el caso abierto de T84 (pase 22, 2026-11-29)
+
+T84 concluyó «ningún oráculo es completo» con la evidencia de `fameio` y `amirispy`: Apache-2.0 con
+el campo `license` **vacío** en PyPI. **BREOS exhibe el mismo síntoma y además la solución**:
+
+```
+license:            (vacío)
+license_expression: BSD-3-Clause      <- normativo, PEP 639
+classifiers:        License :: OSI Approved :: BSD License
+```
+
+**Orden de desempate actualizado:** (1) `SPDX-License-Identifier` en el manifiesto, (2)
+**`license_expression` de PyPI**, (3) directorio REUSE `LICENSES/<SPDX>.txt`, (4) lectura cruda +
+tamaño (T56/T90), (5) clasificadores OSI. El campo `license` en texto libre queda **fuera**: es el
+que falla.
+
+## T102 — `NOASSERTION` fue **verdadero** 4 de 4 aquí contra **falso** 6 de 6 antes, y la causa separa las dos poblaciones (pase 22, 2026-11-29)
+
+Los pases 20 y 21 midieron `NOASSERTION` **falso 6 de 6** (archivos MIT canónicos que la API no
+parseaba, por preámbulo institucional o por línea de copyright envolvente). Este pase lo midió
+**verdadero 4 de 4**. No es contradicción: **son dos poblaciones distintas y se distinguen por un
+hecho binario.**
+
+| Población | Veredicto API | Realidad | Causa |
+|---|---|---|---|
+| Repos institucionales (DLR, TUM, KTH, Banco Mundial) | `NOASSERTION` | **Licencia permisiva real** | El archivo **existe**; el parser falla |
+| Suplementos académicos individuales (5 repos P2P) | `NOASSERTION`/null | **Ninguna licencia** | El archivo **no existe** |
+
+**Regla:** el veredicto de la API no informa en ninguna dirección (T84 ya lo decía para `other`).
+Lo que informa es **si el archivo existe**, y eso cuesta cuatro `curl` a
+`raw.githubusercontent.com` (`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING`). **No inferir
+«NOASSERTION ⇒ probablemente institucional permisivo»**: en este plano esa inferencia habría
+tabulado cinco repos sin licencia como proponibles.
+
+## T103 — Un `422 Validation Failed` **no es** `total=0`: es la tercera variante silenciosa, y aquí el paper publica código inobtenible (pase 22, 2026-11-29)
+
+Junto a T91 (renombre ⇒ `total=1` sin error) y T94 (fork ⇒ `total=0` sin error), aparece un tercer
+modo de fallo de `search/repositories`, y este **sí** grita, pero con el mensaje equivocado:
+
+```
+repo:SHRENIK000/fairmarket-rl-llmfairness-energy-markets fork:true
+→ HTTP 422: "The listed users and repositories cannot be searched either because
+   the resources do not exist or you do not have permission to view them."
+```
+
+El 422 **mezcla dos causas distintas** —inexistente y privado— y no permite distinguirlas. Resuelto
+contra `raw` (404 en README y en licencia), la conclusión operativa es: **la dirección que el paper
+publica no se puede abrir.** Importa porque el artefacto era el más interesante del plano
+(*fairness shaping* con LLM sobre MARL).
+
+**Regla:** `total=0` ⇒ probar `fork:true` (T94) y el renombre (T91). **`422` ⇒ ir directo a `raw`**,
+que distingue 404 (no está) de 200 (está y es la búsqueda la que no lo ve).
+
+## T104 — La región **no** se infiere del nombre del autor: se lee en los *presets* (pase 22, 2026-11-29)
+
+`region` es vocabulario cerrado y es un campo tipado que el compilador usa para filtrar: un error
+aquí no es prosa imprecisa, es **una fila en el bucket equivocado**.
+
+**BREOS** lo exhibe limpiamente. Autor **Leonardo Rodrigues**, apellido lusófono: la inferencia
+cómoda es **LATAM (Brasil)**. El README dice otra cosa, y lo dice en datos, no en prosa:
+
+```
+breos run --location porto --cost-preset residential-pt --emissions-country pt
+```
+
+Ciudad **Porto**, presets de coste y emisiones **`pt`** ⇒ **Portugal ⇒ EMEA**. El dato que decide
+está en los **valores por defecto del propio software**, que es donde un proyecto declara para
+quién fue escrito.
+
+**Regla:** para fijar `region`, usar en este orden: (1) afiliación institucional declarada en el
+README, (2) **presets/datos por defecto** (ubicación, moneda, país de emisiones, regulador
+nombrado), (3) idioma de la documentación. **Nunca** el nombre del autor ni el handle.
+
+## T105 — Un plano puede tener capa agéntica **abundante** y **proponible en cero** a la vez: son dos mediciones y esta KB sólo hacía una (pase 22, 2026-11-29)
+
+Durante **siete pases** esta KB registró «capa agéntica = 0» y la inferencia que se estaba formando
+—que el sector no tiene agentes LLM— **es falsa**. En el plano P2P hay **cinco artefactos de 2026**
+con LLM en el lazo (puja estratégica en subasta doble, *fairness shaping* sobre MARL, workflow
+experto con LangGraph, arbitraje con 21 agentes MAPPO) y **cero utilizables**: cuatro sin archivo de
+licencia, uno inobtenible.
+
+**La medición correcta son dos preguntas, no una:**
+
+1. **¿Existe?** — se contesta con búsqueda temática. Un cero aquí se **investiga** (puede ser forja,
+   fork, homónimo o vocabulario).
+2. **¿Es proponible?** — se contesta con cuatro `curl` por repo. Un cero aquí se **negocia**
+   (relicenciamiento con autor nombrado) o se **reimplementa** sobre base permisiva.
+
+Son trabajos distintos, con riesgo distinto y precio distinto. Reportar sólo (1) produce la
+conclusión «no hay nada» cuando la verdad es «hay literatura y no hay derechos», que es un
+diagnóstico completamente diferente y mucho mejor para vender.
+
+## T106 — La licencia que bloquea no siempre es copyleft: puede ser **no-comercial**, y contra eso la regla de arquitectura de esta KB no sirve (pase 22, 2026-11-29)
+
+Toda esta KB está construida sobre una regla de arquitectura: **el vertical es copyleft, la capa de
+agentes es MIT, y se separan con un límite de proceso.** Funciona porque la GPL/AGPL obliga sobre
+**distribución**, y un contenedor aislado con interfaz de red acota la obligación.
+
+**NRGISE Open rompe el supuesto.** Es el repo **más estrellado y más nuevo del plano**
+(59★, push 2026-11-27, trending), la API lo reporta `NOASSERTION`, y el archivo crudo (**20.848
+B**) dice **Attribution-NonCommercial-ShareAlike 4.0**.
+
+- El `NC` **no es una obligación de distribución: es una prohibición de finalidad.** Ningún
+  aislamiento por proceso, contenedor o API la levanta — el uso comercial está excluido de raíz.
+- Agravante: **Creative Commons desaconseja explícitamente** usar sus licencias para software, así
+  que además de bloqueante es ambigua en su aplicación a código.
+
+**Consecuencia:** el triaje de licencias de esta KB necesita **tres** categorías, no dos —
+permisiva / copyleft aislable / **no utilizable** — y la tercera incluye CC-NC y el «sin licencia»
+de T102. **Huella nueva: 20.848 B = CC BY-NC-SA 4.0 canónica.**

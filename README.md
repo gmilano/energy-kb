@@ -27,57 +27,85 @@ energy-kb/
 2. **Proponer solución AI**: `agents/top.md` + `compose/patterns.md`
 3. **Mantenerse al día**: correr `ingest/update.sh` semanalmente
 
-## Estado (pase 21 — 2026-11-29)
+## Estado (pase 22 — 2026-11-29)
 
-- **703 direcciones** inventariadas, licencia leída byte a byte. **Cobertura por forja:**
-  692 `github.com`, 9 `gitlab.com`, 1 `sourceforge.net`, 1 PyPI. Direcciones nuevas de este pase:
-  **32**, medidas por `comm` contra `HEAD` con el mismo regex, no por aritmética. **Este plano es
-  100 % GitHub:** no agregó ninguna dirección de otra forja, y eso se midió (T83).
-- Último pase: **la capa geoespacial de acceso a la energía** — plano virgen confirmado con **33
-  sondas de control en español** (`OnSSET` 0, `electrification` 0, `off-grid` 0, `least-cost` 0,
-  `nightlight` 0, `Banco Mundial` 0). Cinco capas, todas permisivas: `gridfinder` (MIT, 76★,
-  red MT desde luces nocturnas), `OnSSET/onsset` (**MIT**, empujado 2026-11-25), `gep-onsset`
-  (**MIT**, la versión del Banco Mundial), `PopCluster`/`HDBSCAN` (MIT), `M-LED`/`agrodem` (MIT),
-  `GEP explorer` (MIT). Ver `repos/foundations.md` (pase 21).
-- **EL HALLAZGO DEL PASE INVALIDA EL MÉTODO DE DESCUBRIMIENTO DE 21 PASES — leer `intel/trends.md`
-  T94 antes de declarar que un repo no existe:** `repo:<owner>/<name>` en `search/repositories`
-  devuelve **`total=0` para un FORK, sin error** (medido **4 de 4**; `fork:true` devuelve 1). Es el
-  espejo exacto de T91 (un renombre devuelve `total=1`). **En este plano el entregable de un país
-  *es* un fork**, así que un método ciego a forks borra la capa regional justo donde la colocación
-  regional es el producto.
-- **Antes de aceptar un veredicto de licencia:** **T95** — `NOASSERTION` fue falso **3 de 3** acá y
-  **6 de 6 en dos planos**, con una causa nueva y más limpia que la del pase 20: **la línea de
-  copyright que envuelve a una segunda línea** (control limpio: `gridfinder`, 1 línea 1 autor →
-  MIT detectado; `onsset`, 2 líneas 6 autores → `NOASSERTION`, cuerpo MIT byte-idéntico). **Y el
-  falso negativo se hereda por copia del archivo.** Rango MIT medido: **1.067–1.164 B** (confirma
-  T90). **T96:** la **documentación no es un oráculo** — `microgridspy` dice «Apache 2.0» en sus
-  docs y el archivo es **EUPL-1.2** (13.827 B), recíproca. **T98:** un fork puede ser **más
-  restrictivo** que el upstream (`akorkovelos/PyOnSSET` MIT → `carderne/PyOnSSET` GPL-3.0).
-  **T99:** un stack Apache-2.0 puede llevar **GPL-3.0 en el medio** (GroundBolt: 4 de 5
-  componentes Apache, `symmetricds` GPL-3.0).
-- **Trampa nueva de clase distinta (T97): HOMÓNIMO, no subcadena.** `minigrid` en GitHub devuelve
-  el *gridworld* de RL de **Farama**, no electrificación rural: los 5 resultados de
-  `minigrid agent LLM` son LLM4Teach/PPO/GRPO. El token está **completo y bien escrito** y denota
-  otro dominio, así que **inspeccionar las coincidencias no lo detecta** — se corrige cambiando el
-  término. (Y las trampas de subcadena siguen: los **83** falsos de `LCA` = al*ca*nce fueron
-  reconfirmados este pase.)
-- **Vertical nueva, con sus advertencias en la primera página:** el linaje **SparkMeter** abierto en
-  Apache-2.0 — `EarthSpark/thundercloud` (9★, 20 contribuidores, 2026-10-10), un código base con
-  tres nombres (`sparkmeter` / **ThunderCloud** en nube / **GroundBolt** en tierra) y
-  sincronización bidireccional tierra↔nube. **Arquitectura offline-first**, que contradice el
-  supuesto conectado de 20 pases. **Su propio README prohíbe producción** («developer preview… must
-  not be deployed to production») y su sync es **GPL-3.0**. Ver `verticals/solutions.md`.
-- **La capa agéntica del plano está vacía y el cero está medido en cuatro consultas** —
-  predicción falsable **N-acceso-1** en `agents/top.md`. Forma del engagement, séptima vez:
-  **la plataforma se adopta, el agente se construye**, y acá con el argumento más fuerte porque el
-  motor es MIT, la autoría es KTH + Banco Mundial y el compromiso tiene fecha.
-- **Contraste regional del pase: la «A» de EMEA estaba vacía y se midió** — `África` 2, `Africa` 0,
-  `subsahariana` 0, `Nigeria`/`Kenia`/`Ghana`/`Eskom` 0 sobre 20 términos. **EMEA significaba
-  Europa.** Corregido con **Mission 300** (50 M conexiones anunciadas 2026-06-16, **y la objeción
-  de ODI de que no se publicó la línea de base — citar ambas**), el *compact* de **Kenia** que
-  prioriza **planificación de mínimo costo** (= el entregable exacto de este plano), y el
-  **14 %** de desembolso sobre US$9.100 M que prueba que el cuello de botella es el **expediente**,
-  no el capital. **Medio Oriente sigue siendo hueco declarado.**
+- **746 direcciones** inventariadas (**método**: `grep -rhoE '(github\.com|gitlab\.com|sourceforge\.net|pypi\.org)/[A-Za-z0-9._/-]+'` sobre `*.md`, `sort -u`). Nuevas de este pase: **23**,
+  medidas por `comm -13` contra `HEAD`, **no por aritmética**; **pérdidas: 0**. Cobertura por
+  forja: 733 `github.com`, 10 `gitlab.com`, 2 `pypi.org`, 1 `sourceforge.net`. **Este plano es
+  100 % GitHub** (22 de 23 + 1 PyPI), y se midió (T83). *El número sólo es comparable con su
+  regex: el del pase 21 (703) se midió con otro.*
+- Último pase: **comunidades energéticas y mercados locales P2P / de flexibilidad** — plano virgen
+  confirmado con **43 sondas de control en español** antes de buscar (`P2P` 0, `peer-to-peer` 0,
+  `energy community` 0, `comunidad energética` 0, `clave de reparto` 0, `flexibility market` 0,
+  `aggregator` 0, `transactive` 0, `blockchain` 0). **Dos contadores altos eran subcadena y se
+  midieron:** `LEM` 341 → **0** con límite de palabra (era `problema`, `implementación`,
+  `Alemania`) y `DSM` 67 → **0** (era `opendsm`, `dsmr`).
+- **EL HALLAZGO DEL PASE INVIERTE SIETE PASES DE MEDICIÓN AGÉNTICA — leer `intel/trends.md` T105
+  antes de reportar otro «cero agéntico»:** en este plano la capa agéntica **existe** (cinco
+  artefactos de 2026 con LLM en el lazo: puja estratégica en subasta doble, *fairness shaping*
+  sobre MARL, workflow experto con LangGraph, arbitraje con 21 agentes MAPPO) y es **proponible en
+  cero**: cuatro repos **sin archivo de licencia** (404 en `LICENSE`/`LICENSE.txt`/`LICENSE.md`/
+  `COPYING`, los cuatro) y uno **inobtenible**. **«Existe» y «se puede usar» son dos mediciones
+  distintas, y esta KB sólo hacía la primera.** Un cero de existencia se investiga; un cero de
+  licencia se negocia o se reimplementa (Receta 74).
+- **HALLAZGO DE VERTICAL, y matiza una conclusión de diez pases:** **OptimCE** — **13 repos
+  Apache-2.0** (11.337 B cada uno, push 2026-11-28) con **CRM de miembros, generación y simulación
+  de claves de reparto, facturación, y generación del expediente regulatorio ante el CWaPE**
+  (Locomotrice / Win2Wal, **Université de Liège** BEMS + CECOTEPE, Bélgica). «No hay ERP/CRM de
+  **utility** abierto» **sigue siendo cierto**; «no hay CRM de **comunidad energética** abierto»
+  **ya no lo es**. Y el **expediente** que esta KB identificó cuatro veces como el entregable real
+  ya tiene implementación de referencia: `administrative-document`. Ver `verticals/solutions.md`.
+- **Antes de aceptar un veredicto de licencia, dos vueltas de tuerca nuevas:**
+  **T102** — `NOASSERTION` fue **verdadero 4 de 4** acá, contra **falso 6 de 6** en los dos planos
+  previos, y la causa **separa las dos poblaciones**: el falso negativo pertenece a repos
+  **institucionales que sí tienen archivo**; el verdadero, a **suplementos académicos individuales
+  que no lo tienen**. No inferir «NOASSERTION ⇒ permisivo institucional»: acá habría tabulado cinco
+  repos sin derechos como proponibles. **T106** — **la licencia que bloquea no siempre es
+  copyleft:** `nrgise-open` (59★, el repo **más estrellado y más nuevo del plano**, trending) es
+  **CC BY-NC-SA 4.0** (20.848 B). El `NC` es **prohibición de finalidad, no obligación de
+  distribución**, así que la regla de arquitectura de esta KB —aislar el copyleft por proceso— **no
+  lo levanta**. El triaje necesita **tres** categorías: permisiva / copyleft aislable / **no
+  utilizable**.
+- **Trampa nueva, y es T97 ejecutando código (T100): el homónimo se mudó al índice de paquetes.**
+  `pip install hamlet` **no** trae el framework MIT de TUM: trae **v10.0.1 GPLv3,
+  *«Building your infrastructure»*** — otro proyecto, otro dominio, otra licencia, contraída en el
+  build del cliente. HAMLET se instala **desde el repo** con su `uv.lock`. Y **T101**:
+  `license_expression` (PEP 639) es el oráculo que cerraba el caso abierto de T84 — BREOS trae
+  `license` **vacío** y `license_expression: BSD-3-Clause`.
+- **T103:** un **`422 Validation Failed`** en `search/repositories` **no es `total=0`** — es la
+  tercera variante silenciosa junto a T91 (renombre) y T94 (fork), mezcla «no existe» con «no
+  tenés permiso», y acá reveló que **un paper publica código inobtenible**. **T104:** la **región
+  no se infiere del nombre del autor** — BREOS (autor con apellido lusófono) es **Portugal**, y lo
+  dice el preset del README (`--location porto`, `--cost-preset residential-pt`), no el perfil.
+- **Huellas de licencia por tamaño (acumuladas):** MIT **1.067–1.176 B** (este plano: 1.073–1.139,
+  **confirma T90 en un tercer plano**); GPL-3.0 canónico **35.149 B** (`lemlab` = **tercera**
+  aparición byte-idéntica tras `symmetricds` y `offgridders`); Apache-2.0 **11.337–11.380 B**
+  (OptimCE aporta la variante de 11.337); BSD-3-Clause **1.526 B**; **CC BY-NC-SA 4.0 20.848 B**.
+- **Regiones: el plano colocó las cuatro, y una quinta se midió por primera vez.**
+  **EMEA** es el gancho más fechado que esta KB tiene: **Directiva (UE) 2024/1711, nuevo Art. 15a
+  de *energy sharing*, plazo 17-jul-2026 vencido**, infracciones abiertas el 25-sep-2026 y **18
+  Estados** reportados en falta — **incluida Bélgica, que es donde corre OptimCE** (⚠ fecha, acto y
+  lista son de **fuente secundaria**: `energy.ec.europa.eu` y `eur-lex.europa.eu` **no resuelven en
+  esta sesión**, así que **no están verificados a nivel de documento**). **LATAM**: Colombia con
+  **CREG Res. 101 072 de 2025** (figuras **AGRC** y **GDC**, que son dos reglas de liquidación) y
+  **589 comunidades implantadas a julio-2026 en 130 municipios, >20.000 usuarios** — regulación y
+  demanda reales, **cero software**; en Brasil **el P2P no está contemplado** (sólo condominios,
+  consorcios y cooperativas). **NA**: la comunidad solar es un segmento que esta KB no tenía, y
+  **se contrae** (+12 % en 2026 y luego −5 %/año hasta 2030, WoodMac/CCSA; NY+IL = **68 %** de la
+  capacidad 2025), con la compensación —**VDER**, virtual net metering, NEM 1.0→2.0— como el
+  producto real. **APAC**: India es el único con instrumento fechado (**DERC aprobó el piloto P2P
+  de BSES Rajdhani el 12-feb-2026**, Delhi–UP, bajo el India Energy Stack de REC Limited) y **no es
+  nacional**; **hueco declarado:** sin documento regulatorio de Japón ni Australia. **Medio Oriente
+  medido por primera vez** (era hueco declarado): *Saudi Electricity Company* **se renombró «Saudi
+  Energy» en feb-2026** —el renombre exacto que T91 demostró invisible—, 49 subestaciones en
+  H1-2026, Masdar US$6.000 M en Abu Dabi, CCG >3 GW de datacenters a cinco años (S&P); **y cero
+  marcos regulatorios de IA para utilities encontrados**. El Medio Oriente **no aportó nada a este
+  plano**, y se dice para que el silencio no se lea como cobertura.
+- **Defecto preexistente registrado, no introducido por este pase:** `intel/trends.md` tiene
+  **9 números de regla duplicados** (T31–T36 y T46–T48, cada uno dos veces), heredados de pases
+  anteriores. **T100–T106 son únicos.** No se renumeraron porque hay referencias cruzadas vivas:
+  corregirlo es trabajo de un pase dedicado, con `grep -nE '^#{1,4} *T[0-9]+'` sobre **todos** los
+  niveles de encabezado.
 
 ---
 *Red de KBs Globant AI Studios → [globant-kb](../globant-kb/)*
