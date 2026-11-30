@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🎯 Agentes AI — energy
@@ -10,6 +10,35 @@ updated: 2026-11-29
 > Toda fila verificada contra la GitHub REST API (`search/repositories`, campos `license.spdx_id`,
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
+
+## Pase 23 (2026-11-30) — eólica marina y energía del mar: **23 repos de física permisivos y 1 solo agente licenciable**
+
+La asimetría más grande que esta KB ha medido, y es la **inversa** de la del pase 22.
+
+| Agente | Repo | Licencia | Stars | Último push | Qué es |
+|---|---|---|---|---|---|
+| ocean-command | [TheAlphaOffshoreCode/ocean-command](https://github.com/TheAlphaOffshoreCode/ocean-command) | **MIT** | 1 | 2026-10-26 | Centro de mando de operaciones marinas con ventanas meteorológicas **respaldadas por evidencia** |
+
+**Una fila, y se dice por qué es una y no cinco.** Búsquedas corridas:
+`offshore wind agent LLM in:name,description` → **`total_count` 0** (cero real, comprobado contra
+la respuesta de la API, no un 422 disfrazado — ver T103);
+`wind energy MCP server in:name,description` → 3 repos, **ninguno con archivo de licencia**
+(`umedpaliwal/windai-mcp`, `jeffreymokumtech/nuravolt`, `Abmstpha/WattWise`);
+`marine operations weather window` → 2 repos sin licencia, uno de ellos un PowerPoint;
+`topic:offshore-wind`, `topic:marine-energy`, `topic:wave-energy`, `topic:mooring`,
+`topic:metocean` → ningún agente en ninguno.
+
+**La candidata que más prometía y por qué se cae:** `1065979016-oss/aqwa-h00-mcp` es un servidor
+MCP para análisis en dominio de frecuencia de una semisumergible. Se cae **dos veces**: no tiene
+archivo de licencia, y lo que envuelve es **Ansys AQWA**, propietario. Un agente abierto sobre un
+motor cerrado no es un punto de partida abierto; es una dependencia comercial con una fachada MIT.
+
+**Por qué esta ausencia es una buena noticia, y no la de siempre.** En el pase 22 la capa agéntica
+existía y era inlicenciable 5 de 5: había que desplazar a alguien y no se podía construir sobre
+nadie. Aquí es al revés: **la capa cara —la física— está escrita, madura y en Apache/BSD/MIT**
+(WISDEM, RAFT, MoorPy, MoorDyn, ORBIT, WOMBAT, capytaine, MHKiT), y la capa barata —la orquestación
+agéntica— **está vacía**. Es el único plano de esta KB donde el trabajo que falta es exactamente el
+que Globant hace, y el trabajo que no falta es el que Globant no haría. Ver Recetas 76 y 77.
 
 ## Pase 22 (2026-11-29) — comunidades energéticas y mercados locales P2P: la capa agéntica **existe** y es **inlicenciable 5 de 5**
 

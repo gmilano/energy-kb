@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -3158,3 +3158,127 @@ motor de reparto colectivo hoy, se cae abriendo el issue.
 correcto; **HAMLET no** — `pip install hamlet` trae un proyecto GPLv3 ajeno llamado igual. HAMLET
 se instala desde el repo con su `uv.lock`. Verificar siempre que el paquete y el repo son el mismo
 proyecto antes de escribir una línea de instalación en una propuesta.
+
+## Receta 76 — Banco de cribado de diseño flotante sobre la cadena del laboratorio, con la frontera de certificación escrita en la portada
+
+**Para qué sirve:** un promotor con un área marina adjudicada necesita cribar decenas de
+configuraciones (profundidad, tipo de plataforma, fondeo, potencia unitaria, distancia a costa)
+antes de contratar al certificador. Hoy eso se hace en Excel más licencias propietarias por puesto.
+
+**Por qué se puede proponer:** la cadena ya está **integrada por el propio laboratorio** y publicada
+con la misma licencia permisiva. Globant no integra física; integra lo de arriba.
+
+| Función | Pieza | Licencia |
+|---|---|---|
+| Orquestación y sistemas | [NLRWindSystems/WISDEM](https://github.com/NLRWindSystems/WISDEM) | **Apache-2.0** |
+| Flotante + control acoplados | [NLRWindSystems/WEIS](https://github.com/NLRWindSystems/WEIS) | **Apache-2.0** |
+| Dinámica en frecuencia | [NLRWindSystems/RAFT](https://github.com/NLRWindSystems/RAFT) | **Apache-2.0** |
+| Fondeo cuasi-estático | [NatLabRockies/MoorPy](https://github.com/NatLabRockies/MoorPy) | **BSD-3-Clause** |
+| Difracción-radiación del casco | [capytaine/capytaine](https://github.com/capytaine/capytaine) | **Apache-2.0** |
+| Arreglo completo | [NLRWindSystems/FAD-Toolset](https://github.com/NLRWindSystems/FAD-Toolset) | **BSD-3-Clause** |
+
+### El cableado, concreto
+
+1. `capytaine` resuelve los coeficientes hidrodinámicos del casco → se cachean por geometría.
+2. `MoorPy` resuelve el fondeo cuasi-estático de cada configuración de líneas.
+3. `RAFT` toma (1) y (2) y da respuesta en dominio de frecuencia — **barato por escenario**, que es
+   lo que hace viable cribar cientos.
+4. `WEIS` se reserva para los **finalistas**: acopla control y aeroelasticidad, y cuesta órdenes de
+   magnitud más por corrida.
+5. `FAD-Toolset` escala del flotador único al **arreglo**, donde aparecen interacción de estelas y
+   trazado de fondeo compartido.
+6. La capa de Globant: catálogo de escenarios, versionado de supuestos, ejecución distribuida,
+   comparación y **trazabilidad de qué versión de qué modelo produjo cada número**.
+
+### La compuerta, que es lo que hace vendible la receta
+
+**Ningún número sale del banco sin la terna `(repo, commit, versión de supuestos)` adjunta.** Si no
+se puede reproducir, no se publica. Es la misma compuerta que la Receta 73 aplicó al expediente de
+comunidad energética.
+
+### Lo que esta receta **no** promete
+
+- ❌ **No produce un expediente de certificación.** Ver T113: DNV y similares aceptan hoy WAMIT /
+  AQWA / OrcaFlex. Esto criba y optimiza; **no** certifica. Va en la portada de la propuesta, no en
+  el anexo.
+- ❌ No sustituye ensayo de canal ni medición de recurso in situ.
+- ❌ No se usa `aqwa-h00-mcp` ni ningún envoltorio de motor propietario: convertiría un entregable
+  abierto en una dependencia comercial con fachada MIT.
+
+## Receta 77 — Agente de ventana meteorológica y decisión de buque sobre O&M abierto (el hueco agéntico del plano)
+
+**Para qué sirve:** el coste marino lo domina el **buque**, no la máquina. Decidir si una ventana
+de 14 horas alcanza para una intervención, con qué embarcación y a qué coste de penalización, es
+una decisión diaria, repetitiva, cara y **hoy sin capa agéntica abierta** (`total_count` 0).
+
+| Función | Pieza | Licencia |
+|---|---|---|
+| Simulación de O&M, flota y colas | [NLRWindSystems/WOMBAT](https://github.com/NLRWindSystems/WOMBAT) | **Apache-2.0** |
+| Coste de instalación y movilización | [NLRWindSystems/ORBIT](https://github.com/NLRWindSystems/ORBIT) | **Apache-2.0** |
+| Ciclo de vida que encadena ambos + FLORIS | [NatLabRockies/WAVES](https://github.com/NatLabRockies/WAVES) | **Apache-2.0** |
+| Mareas y corrientes (dato gratuito) | [GClunies/noaa_coops](https://github.com/GClunies/noaa_coops) | **Apache-2.0** |
+| QC de series de recurso, con TS del IEC | [MHKiT-Software/MHKiT-Python](https://github.com/MHKiT-Software/MHKiT-Python) | **BSD-3-Clause** |
+| Punto de partida de interfaz de mando | [TheAlphaOffshoreCode/ocean-command](https://github.com/TheAlphaOffshoreCode/ocean-command) | **MIT** |
+
+### El cableado, concreto
+
+`noaa_coops` trae marea y corriente → `MHKiT-Python` aplica el QC **según las especificaciones
+técnicas del IEC**, que es lo que hace defendible la serie → `WOMBAT` simula la operación con la
+flota y las restricciones reales → `ORBIT` aporta coste de movilización → el **LLM redacta la
+recomendación y su justificación, y no calcula la ventana**. `ocean-command` da el esqueleto MIT de
+la interfaz en vez de partir de cero.
+
+### La compuerta
+
+**El LLM no decide la ventana: la ventana la decide el simulador.** El agente redacta, compara
+alternativas y explica el porqué, y toda cifra debe resolverse a una corrida identificable de
+`WOMBAT` con su semilla y su serie meteorológica, o la recomendación no se emite. Es la gramática
+de la Receta 73 — *el LLM redacta y no calcula* — trasladada al mar.
+
+### Lo que esta receta **no** promete
+
+- ❌ **No emite una decisión de zarpe.** La responsabilidad de despacho es del capitán y del
+  responsable de seguridad marítima. El agente propone y documenta; una persona cualificada firma.
+- ❌ No usa pronóstico propietario sin contrato: `noaa_coops` cubre marea y corriente de EE. UU.,
+  **no** oleaje ni viento globales. Para otra región hay que resolver la fuente **antes** de
+  prometer la receta.
+- ❌ No se propone en LATAM como está: ver la Receta 78.
+
+## Receta 78 — Lo que se puede prometer en Brasil hoy, que **no** es la Receta 76
+
+**El problema que la hace necesaria:** Brasil tiene el marco (Lei 15.097/2025), el recurso y la
+primera subasta prevista hacia 2027, y **cero software open source propio en este plano**. Las 23
+piezas permisivas de este pase vienen de laboratorios de **North America**, de **EMEA**
+(`capytaine`, reescritura de Nemoh/ECN) y de **APAC** (`SMI-Lab-Inha`, Corea del Sur). La búsqueda
+regional no devolvió un solo repo marino de origen latinoamericano.
+
+**Lo que NO se puede prometer todavía, y por qué:** la Receta 76 asume una decisión de **diseño**,
+y en Brasil aún no hay áreas adjudicadas que diseñar. La subasta se espera ~2027 y la
+reglamentación secundaria sigue escribiéndose.
+
+**Lo que sí se puede entregar hoy**, y es trabajo real de 2026, no de 2027:
+
+| Función | Pieza | Licencia | Qué entrega |
+|---|---|---|---|
+| Cribado de emplazamiento | [NLRWindSystems/ORBIT](https://github.com/NLRWindSystems/ORBIT) | **Apache-2.0** | Coste de instalación por distancia y profundidad, **contra la regla de las 12 millas náuticas** |
+| Viabilidad de arreglo | [NLRWindSystems/FAD-Toolset](https://github.com/NLRWindSystems/FAD-Toolset) | **BSD-3-Clause** | Cuántas unidades caben en un polígono candidato |
+| QC de recurso | [MHKiT-Software/MHKiT-Python](https://github.com/MHKiT-Software/MHKiT-Python) | **BSD-3-Clause** | Serie de recurso defendible **con norma IEC dentro** |
+
+### El cableado y la compuerta
+
+El entregable es un **expediente de candidatura de área**: polígonos, distancia mínima legal,
+profundidad, coste relativo de instalación y recurso con QC trazable — construido para que, cuando
+abra la subasta, el cliente llegue con la tarea hecha en vez de empezarla.
+
+**La compuerta regulatoria:** toda cifra de distancia debe resolverse contra el texto de la
+resolución del CNPE de 2026, **citado con su número**. ⚠️ Las fuentes consultadas **discrepan en la
+fecha** de esa resolución (1-abr-2026 vs 1-may-2026); la discrepancia se registra y **se resuelve
+contra el Diário Oficial antes de firmar nada**, no contra prensa sectorial.
+
+### Lo que esta receta **no** promete
+
+- ❌ No promete un calendario de subasta: ~2027 es **expectativa de mercado**, no fecha publicada.
+- ❌ No adopta las cifras de 697 GW de potencial ni de US$180.000 M de PIB: provienen de fuentes
+  promocionales y **no se citan en un entregable**.
+- ❌ No asume que la regla de las 12 millas náuticas es definitiva: es **inicial** por el propio
+  texto, y la reglamentación secundaria sigue abierta.

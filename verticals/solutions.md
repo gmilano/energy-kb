@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -1298,3 +1298,40 @@ coeficientes de reparto **fijos y proporcionales**, deja el reparto **dinámico*
 experimental posterior, e incluye un **libro de liquidación de 15 minutos**. Proponer BREOS hoy
 como motor de reparto colectivo es falsable abriendo el issue. Como dimensionador por miembro
 —que es el insumo de la clave de reparto— está listo.
+
+## Pase 23 (2026-11-30) — la vertical marina es una **cadena de ciclo de vida**, no una plataforma; y la **décima** confirmación de que no hay ERP de utility abierto
+
+**No hay un "Odoo de la eólica marina".** Se buscó (`open source platform energy ERP CRM MIT
+Apache`) y lo que devuelve es lo de siempre: ERP/CRM genéricos permisivos (Apache OFBiz, EPESI MIT,
+Krayin MIT, Huly Apache-2.0), `opentaps` —que **abandonó el ERP en 2019** para irse a *Smart
+Energy*— y ERPNext, que es GPL-v3. **Ninguno tiene módulo energético, y menos marino.** Décima
+confirmación consecutiva.
+
+**Lo que sí existe, y es una categoría distinta de vertical:** una **cadena de ciclo de vida
+completa, toda permisiva, de un mismo origen institucional**, que se customiza en vez de
+escribirse. Es el patrón que el pase 19 llamó "motor que se customiza en vez de escribirse",
+aplicado a un activo de capital de miles de millones.
+
+| Capa de la vertical | Pieza | Licencia | Qué sustituye |
+|---|---|---|---|
+| Diseño de la máquina | [NLRWindSystems/WISDEM](https://github.com/NLRWindSystems/WISDEM) | **Apache-2.0** | Suite de ingeniería de sistemas propietaria |
+| Plataforma flotante + control | [NLRWindSystems/WEIS](https://github.com/NLRWindSystems/WEIS) | **Apache-2.0** | Acoplamiento aero-hidro-servo-elástico comercial |
+| Hidrodinámica del casco | [capytaine/capytaine](https://github.com/capytaine/capytaine) | **Apache-2.0** | WAMIT / Ansys AQWA (ambos propietarios) |
+| Fondeo | [NatLabRockies/MoorPy](https://github.com/NatLabRockies/MoorPy) + [FloatingArrayDesign/MoorDyn](https://github.com/FloatingArrayDesign/MoorDyn) | **BSD-3-Clause** | OrcaFlex (propietario) |
+| Instalación y coste de sistema | [NLRWindSystems/ORBIT](https://github.com/NLRWindSystems/ORBIT) | **Apache-2.0** | Modelo de coste de instalación interno del EPC |
+| O&M marítimo | [NLRWindSystems/WOMBAT](https://github.com/NLRWindSystems/WOMBAT) | **Apache-2.0** | Simulador de flota y mantenimiento propietario |
+| Ciclo de vida completo | [NatLabRockies/WAVES](https://github.com/NatLabRockies/WAVES) | **Apache-2.0** | El modelo financiero en Excel del promotor |
+| Dato de recurso y QC | [MHKiT-Software/MHKiT-Python](https://github.com/MHKiT-Software/MHKiT-Python) | **BSD-3-Clause** | Cadena de QC a medida, **con TS del IEC dentro** |
+
+**Lo que hace vertical a esto y no una lista de librerías:** `WAVES` **encadena ORBIT + WOMBAT +
+FLORIS** en una sola estimación de ciclo de vida, y `WEIS` encadena WISDEM + RAFT + MoorPy. Es
+decir, **la integración ya está hecha por el propio laboratorio y publicada con la misma licencia**.
+Lo que no está hecho es la capa de arriba: interfaz, multiusuario, trazabilidad de escenarios,
+versionado de supuestos y la conversación con el regulador. Eso es exactamente la Receta 76.
+
+> 🔴 **La advertencia que hay que poner en la primera página de cualquier propuesta.** Lo que estas
+> piezas sustituyen —WAMIT, AQWA, OrcaFlex— es el **estándar de facto que la certificadora acepta**.
+> Un modelo abierto no es, por sí solo, un modelo **certificable** por DNV o similar. La vertical
+> abierta sirve para **iterar diseño, cribar escenarios y discutir coste**; el expediente que firma
+> la certificación sigue pasando hoy por la herramienta reconocida. Prometer lo contrario es la
+> forma más rápida de perder la cuenta en la fase de *due diligence* técnica. Ver T113.

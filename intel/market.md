@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -947,6 +947,40 @@ el expediente; se reescribe la liquidación. Decirlo al revés es lo que rompe u
 estado por estado es un segmento donde el entregable es el **dossier** (método, linaje, evaluación),
 no el modelo — la misma conclusión que trajeron la recuperación tarifaria (Morningstar DBRS), la
 guía NERC de IA como soporte a la decisión, el 23 % de la IEA y la encuesta L.E.K.
+
+
+### Actualización del pase 23 (2026-11-30) — North America · eólica marina: el mercado lo define hoy el **litigio**, no la subasta
+
+**Ninguna subasta de áreas desde enero de 2025.** El plano marino estadounidense en 2026 no se lee
+en resultados de licitación sino en expedientes judiciales.
+
+- **22-dic-2025:** BOEM emitió **órdenes de paralización** a cinco proyectos en construcción —
+  Vineyard Wind 1, Revolution Wind, Coastal Virginia Offshore Wind, Sunrise Wind y Empire Wind. El
+  fundamento declarado fue de **seguridad nacional**: interferencia de radar (*clutter*) señalada
+  por el Departamento de Guerra.
+- **Principios de feb-2026:** los tribunales dictaron **medidas cautelares contra las cinco
+  órdenes**, y los cinco proyectos continuaron. Un tribunal declaró además **ilegal** la moratoria
+  de permisos.
+- **10-ago-2026:** un tribunal concedió a **BOEM** su propia solicitud de **reconsiderar la
+  aprobación** del proyecto Atlantic Shores. En **oct-2026** la administración presentó mociones en
+  varios litigios pidiendo devolver aprobaciones a la agencia.
+- **Compra de salida de concesiones:** el Departamento del Interior reembolsaría **≈US$3.900 M**
+  bajo acuerdos de terminación de concesiones existentes (informe de sep-2026).
+- **Permisos de águila:** la administración **reanudó** la emisión de permisos *eagle take* para
+  instalaciones eólicas — señal de sentido contrario dentro del mismo expediente.
+
+**La lectura para Globant, y es incómoda pero es la honesta:** en NA el riesgo dominante de un
+proyecto marino **no es técnico ni de recurso, es administrativo y reversible por vía judicial**.
+Un banco de cribado de diseño (Receta 76) **no cubre ese riesgo**. Lo que sí tiene demanda en este
+contexto es lo que esta KB sabe hacer: **trazabilidad de supuestos y de versiones de modelo** —
+quién calculó qué, con qué versión, bajo qué supuesto y en qué fecha— porque es exactamente lo que
+se pide cuando una aprobación se reabre y hay que reconstruir el expediente técnico años después.
+
+⚠️ **Limitaciones declaradas:** las fuentes son análisis jurídico y servicios de investigación del
+Congreso, no las resoluciones primarias; **el estado procesal cambia mes a mes** y varias fuentes
+son inconsistentes entre sí en fechas. Antes de usar cualquiera de estas fechas en un entregable,
+verificar contra el expediente judicial vigente. No se adoptó ninguna cifra de capacidad perdida
+ni de empleo, porque las que aparecieron proceden de partes interesadas.
 
 ### EMEA
 
@@ -1981,6 +2015,63 @@ energéticas P2P** — ni regulación, ni software, ni piloto. El material de la
 **generación a escala y datacenters**, que es otro plano. Se dice explícitamente para que el
 silencio no se lea como cobertura.
 
+
+### Actualización del pase 23 (2026-11-30) — EMEA · la hoja de ruta de la Comisión, y la **inversión** que esconde el resultado de AR7
+
+#### 🔴 El instrumento más importante para esta KB de todo el pase, y no es marino
+
+**Hoja de Ruta Estratégica para la Digitalización y la IA en el Sector Energético, COM(2026) 501
+final, adoptada el 3-jun-2026**, dentro del *European Technological Sovereignty Package*.
+
+- **Tres pilares:** (I) integración **sostenible de los centros de datos** en el sistema energético;
+  (II) despliegue de soluciones digitales y de IA **en** el sistema energético; (III) **datos** para
+  la IA y el sistema energético.
+- Complementados por acciones sobre **confianza en las soluciones de IA**, **ciberseguridad de
+  infraestructura energética crítica**, **competencias digitales** del sector y cooperación
+  internacional.
+- **Lenguaje de soberanía explícito:** la UE debe conservar **control soberano** sobre las
+  soluciones digitales, los modelos de IA y los algoritmos de los que depende su sistema energético.
+- **Continuación legislativa:** propuesta de **modificación del Reglamento del Mercado Eléctrico,
+  17-jul-2026**, que se presenta como derivada de la Hoja de Ruta.
+- Es una **comunicación de política, no legislación vinculante** — pero marca la dirección a 2030.
+
+⚠️ La cifra de **hasta €94.000 M anuales de ahorro para 2035** por optimización de O&M con IA
+procede del **material de prensa de la propia Comisión**: se etiqueta como tal y **no** se usa como
+dato independiente. El dictamen del CESE enumera objetivos que **no coinciden** con el marco de
+tres pilares; prevalece el texto final de la Comisión.
+
+**Por qué importa más que cualquier hallazgo marino:** el pilar de soberanía y el de datos son la
+justificación institucional de **preferir un stack abierto y auditable** frente a uno propietario
+extracomunitario, que es precisamente la tesis de arquitectura de esta KB. Es el argumento que
+faltaba para la primera página de una propuesta en EMEA.
+
+#### La eólica marina británica: AR7 batió el récord **y el flotante empeoró**
+
+Resultados anunciados el **14-ene-2026**: **8.437,5 MW** adjudicados en ocho proyectos, la mayor
+subasta eólica marina de Europa. **8.245 MW de cimentación fija** y **192,5 MW flotantes**. RWE se
+llevó ≈6,9 GW; SSE, 1,4 GW de Berwick Bank.
+
+🔴 **La inversión que hay que leer, porque contradice la narrativa del sector:** dentro de una
+subasta récord, **el flotante subió de precio y bajó de volumen**.
+
+| | AR6 | AR7 (14-ene-2026) | Dirección |
+|---|---|---|---|
+| Precio de ejercicio flotante (precios de 2024) | £194,97/MWh | **£216,49/MWh** | ⬆️ **más caro** |
+| Capacidad flotante adjudicada | ≈400 MW (un proyecto) | **192,5 MW** (dos proyectos) | ⬇️ **menos de la mitad** |
+
+Los dos flotantes son **Erebus** (mar Céltico, Blue Gem Wind) y **Pentland** (norte de Escocia,
+CIP). ⚠️ Las fuentes discrepan en el reparto por proyecto (92,5 + 100 MW frente a 100 + 100); el
+total de 192,5 MW sí es consistente. La firma de los contratos por la LCCC se sitúa el
+**26-mar-2026** según una fuente de **menor fiabilidad**: se registra con esa etiqueta.
+
+**La lectura:** "el flotante está escalando en Europa" **no es lo que dice AR7**. Para una
+propuesta, eso cambia el argumento: el valor del cribado barato de configuraciones (Receta 76)
+**sube** cuando el coste por MW flotante sube, porque el margen de error se estrecha.
+
+**Contexto de arranque de ronda:** 2026 se esperaba más flojo en adjudicación de áreas tras un 2025
+con licitaciones desiertas o rediseñadas; varias rondas concluyen en 2026 (A09 en Francia, North
+Sea Central y Hesselø en Dinamarca, Bass Strait en Australia).
+
 ### APAC
 
 **Contexto regulatorio (verificado)**: en **diciembre de 2025**, la **NDRC y la NEA de China**
@@ -2974,6 +3065,49 @@ Japón o Corea**; lo que existe es ley de IA transversal.
 (atribuido a McKinsey 2025) — ambos **atribuidos, no adoptados**, porque el texto de la fuente está
 desordenado. El piloto P2P de Delhi es un caso de libro de ese 71 %: aprobado, demostrado, y su
 continuidad depende de una prórroga que esta KB no pudo verificar.
+
+
+### Actualización del pase 23 (2026-11-30) — APAC · es **aquí** donde el flotante avanzó en 2026, y aquí está el único software marino de origen asiático
+
+**Corea del Sur — la subasta que recuperó la competencia.** Resultados de la ronda del primer
+semestre publicados en **jun-2026**: **1,786 GW adjudicados** en cinco proyectos, sobre **3,656 GW
+ofertados** — **el primer ratio de puja superior a 2:1 desde 2022**. El ganador **flotante** fue
+**Haewoori 2 (532 MW, Copenhagen Offshore Partners)**. Cerca de **1,1 GW** correspondió a proyectos
+**de iniciativa privada** en cimentación fija, frente a **160 MW** en la categoría pública.
+⚠️ Una fuente titula ≈1,9 GW mientras el desglose da 1,786 GW: se adopta **1,786 GW** por venir del
+detalle. ⚠️ Proyectos flotantes de la ronda de 2024 **no van bien**: Firefly está parado y Anma
+tiene incertidumbre por permisos militares.
+
+**Japón — el primer flotante comercial del país.** El parque de **Gotō, 16,8 MW**, entró en
+**operación comercial en ene-2026**: es el **primer parque eólico marino flotante comercial de
+Japón**. La **Ronda 4** —esperada para 2025— **todavía no se ha celebrado** a la fecha de este pase;
+se revisaron las reglas de subasta y se señalaron dos emplazamientos en Hokkaidō como zonas de
+promoción (fuente de ~un año de antigüedad: tratar como posiblemente desactualizada).
+
+**Taiwán — hueco declarado.** **No se encontraron resultados de ronda de 2026.** Lo que devolvió la
+búsqueda fue (a) comentario sobre el **desmantelamiento del régimen de contenido local** y (b) la
+instalación de las primeras turbinas en Hai Long 2A y Greater Changhua 2b & 4. **Se declara el
+hueco**: no es que Taiwán no tenga actividad, es que este pase **no obtuvo el dato de ronda** y no
+se infiere.
+
+🔴 **El único software marino no estadounidense ni europeo del plano es coreano.**
+`SMI-Lab-Inha/CableDyn` (Apache-2.0, push 2026-11-25) y `SMI-Lab-Inha/pyBModes` (Apache-2.0) son del
+laboratorio SMI de la **Universidad de Inha**. `CableDyn` cubre **cables dinámicos de potencia**,
+no sólo fondeo — que es justamente la pieza que más falta en el stack del laboratorio
+estadounidense. Asignación regional por **institución verificada**, no por nombre de autor (T104).
+
+**La lectura:** la narrativa de "el flotante escala en Europa" se invierte al mirar los datos —
+**el flotante comercial arrancó en Japón y el flotante competido se adjudicó en Corea**, mientras
+el flotante británico encarecía y encogía. Para un *engagement* de flotante en 2026, la referencia
+viva está en APAC.
+
+**Contexto sectorial más amplio** (no marino, etiquetado): una presentación del BAD cita **33% de
+adopción de IA en el sector energético** atribuido a datos de la AIE de 2025, con **falta de
+política, gobernanza y estándares** entre las causas; la AIE sostiene que la adopción sigue siendo
+limitada en **operación crítica de red**. Modelización citada por prensa sectorial cuenta **24,2 GW
+de capacidad de centro de datos anunciada en nueve mercados APAC para 2025-2030**. ⚠️ **No existe un
+marco consolidado de IA para energía en APAC**: los instrumentos de este pase son **reglas de
+subasta, no reglas de IA**.
 
 ### LATAM
 
@@ -4203,6 +4337,105 @@ MIT y la clave de reparto propia.
 
 **Gap declarado, 5.º pase:** sigue sin existir un libro de reglas de IA en energía 2026 específico
 de LATAM.
+
+
+### Actualización del pase 23 (2026-11-30) — LATAM · marco legal completo, recurso enorme y **cero software propio**: el hueco mejor definido de esta KB
+
+**Brasil tiene el marco.** La **Lei 15.097/2025**, sancionada el **10-ene-2025** (⚠️ una fuente la
+data en dic-2024), establece el marco regulatorio de la eólica marina:
+
+- Alcance: **mar territorial, plataforma continental y zona económica exclusiva**.
+- **Dos vías de adjudicación:** *oferta permanente*, otorgada por **autorización**; y *oferta
+  planificada*, otorgada por **concesión** mediante licitación competitiva.
+- Exige **evaluación de viabilidad locacional** y **licenciamiento ambiental** como requisitos
+  previos.
+- **Modifica la Lei 10.438/2002** para integrar formalmente la generación marina en la
+  **planificación de transmisión** y en las subastas de conexión a la red nacional.
+- **Resolución CNPE n.º 1 de 2026:** fija cuatro medidas reglamentarias, entre ellas las **reglas
+  de localización**, con una **distancia mínima inicial de 12 millas náuticas de la costa**.
+  ⚠️ **Las fuentes discrepan en la fecha** (1-abr-2026 frente a 1-may-2026): la discrepancia se
+  registra y **debe resolverse contra el Diário Oficial** antes de usarse.
+- **Primera subasta de áreas esperada hacia 2027** — *expectativa de mercado*, **no** fecha
+  publicada.
+- Pendientes declarados: integración de red, **solapamiento con bloques de petróleo y gas** y
+  diseño de subasta.
+
+⚠️ **Cifras NO adoptadas:** 697 GW de potencial técnico y US$180.000 M de impacto en PIB / 516.000
+empleos. Provienen de fuentes promocionales y de prensa de divulgación; no se citan en entregables.
+
+#### 🔴 El hallazgo de este pase para LATAM es una **ausencia**, y se escribe para que no se lea como cobertura
+
+**No se encontró un solo repositorio de eólica marina o energía del mar de origen latinoamericano.**
+Lo buscado: `topic:offshore-wind`, `topic:floating-offshore-wind`, `topic:marine-energy`,
+`topic:wave-energy`, `topic:mooring`, `topic:metocean`, más enumeración de organización y la pata
+regional LATAM del barrido. **Las 23 piezas permisivas del pase son de North America** (laboratorios
+estadounidenses), **EMEA** (`capytaine`, reescritura de Nemoh/ECN; `pycatenary`, origen **n/d**) y
+**APAC** (`SMI-Lab-Inha`, Corea del Sur).
+
+Esto contrasta con el perfil habitual de LATAM en esta KB: en programación hidrotérmica (pase 20) y
+en la capa del regulador (pase 14) **las instituciones brasileñas sí publican código**. En el plano
+marino **no lo hacen todavía** — y la lectura no es que falte capacidad, sino que el sector aún no
+existe industrialmente: la primera subasta no ha ocurrido.
+
+**La oportunidad, dicha como oportunidad y no como queja:** Brasil llega a su primera subasta con
+marco legal, recurso y **sin herramienta propia**. El trabajo entregable **hoy**, antes de que haya
+áreas que diseñar, es el expediente de candidatura de área de la **Receta 78** — polígonos contra la
+regla de las 12 millas náuticas, profundidad, coste relativo de instalación con `ORBIT` y recurso
+con QC conforme a IEC con `MHKiT`. Es trabajo de 2026 para una subasta de 2027.
+
+**Contexto regional más amplio** (etiquetado, fuentes débiles): el discurso dominante es LATAM como
+**base de energía para la IA** más que como consumidor — Chile y Brasil citados por su electricidad
+limpia; se señalan como frenos el **riesgo cambiario, los ciclos políticos y la incertidumbre de
+permisos**, que encarecen la financiación. ⚠️ La mayoría de resultados de la pata regional fueron
+**páginas de eventos, contenido patrocinado o notas de pago**: se registra el contexto, no se adoptan
+sus cifras.
+
+
+
+### Global
+
+> Sección añadida en el pase 23 (2026-11-30) para **completar el vocabulario cerrado de cinco
+> regiones**. Hasta este pase, `## Opportunities by region` tenía cuatro subsecciones (North
+> America, EMEA, APAC, LATAM) y ninguna `Global`, de modo que los hallazgos que no pertenecen a una
+> región no tenían dónde ir y acababan dispersos por el documento.
+
+#### La física marina abierta es un bien **global y de origen concentrado**
+
+A diferencia del plano de siniestros de automoción (p971), donde tres proveedores propietarios
+ocupaban la capa de aplicación en las cuatro regiones, aquí **la capa cara es abierta** — pero su
+**origen está concentrado en un puñado de instituciones públicas**:
+
+| Origen | Piezas | Licencia | Alcance de uso |
+|---|---|---|---|
+| Laboratorios estadounidenses (`NLRWindSystems`, `NatLabRockies`, `sandialabs`) | WISDEM, WEIS, RAFT, MoorPy, ORBIT, WOMBAT, WAVES, pyHAMS, Ard, FAD-Toolset, pCrunch, oso-airfoils | **Apache-2.0 / BSD-3** | Global |
+| Academia europea | `capytaine` (reescritura de Nemoh, ECN Francia) | **Apache-2.0** | Global |
+| Academia coreana | `CableDyn`, `pyBModes` (Universidad de Inha) | **Apache-2.0** | Global |
+| Consorcio DOE (NREL + Sandia + PNNL) | MHKiT-Python / MHKiT-MATLAB | **BSD-3** | Global |
+
+**La consecuencia estratégica, y es la contraria a la de p971:** la decisión de plataforma **sí es
+independiente de la región** — el mismo stack permisivo sirve en las cuatro. Lo que **varía por
+región no es el software sino el régimen**: litigio en NA, soberanía y subasta en EMEA, despliegue
+real de flotante en APAC, marco sin industria en LATAM.
+
+**El riesgo global que conviene nombrar:** esa concentración de origen es un **punto único de
+dependencia política**. El stack marino abierto lo financia mayoritariamente el presupuesto público
+de un país cuyo ejecutivo, en 2026, está retirando activamente el apoyo a la eólica marina (ver la
+sección de North America). Las licencias Apache-2.0 y BSD-3 ya concedidas **son irrevocables** y
+eso protege lo publicado; lo que no está garantizado es el **mantenimiento futuro**. La mitigación
+es la de siempre y hay que escribirla en la propuesta: **fijar versión (*pin*), espejar el
+repositorio y presupuestar el mantenimiento como propio**, no asumirlo como externo y gratuito.
+
+#### El contexto global de IA y energía, que atraviesa todas las regiones
+
+- La **AIE** describe una carrera por electricidad, conexión de red, capacidad de fabricación, chips
+  y capital en toda la cadena de la IA, con escasez de **memoria de alto ancho de banda** que espera
+  persistente.
+- **NERC** (NA) trata la IA como **herramienta de apoyo a la decisión, no como operador autónomo**
+  — criterio coherente con la frontera que esta KB traza en todas sus recetas.
+- Barreras repetidas en todas las regiones: **ciberseguridad, disponibilidad de datos y falta de
+  talento**; además de **deuda técnica y de datos** en las utilities.
+- ⚠️ Las cifras de tamaño de mercado siguen sin concordar entre fuentes: ver la sección
+  *Tamaño de mercado: la dispersión es el dato*. **No se adopta un número único.**
 
 ## Posicionamiento Globant
 

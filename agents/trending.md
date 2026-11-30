@@ -1,13 +1,42 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-11-30 — pase 23 (un plano con **23 repos de ingeniería permisivos** y **un solo agente licenciable**: la asimetría más grande medida en esta KB)
+
+**Plano: eólica marina y energía del mar.** El plano tiene una capa de ingeniería abundante,
+madura y permisiva —23 repos, Apache/BSD/MIT, varios con push de esta semana— y **prácticamente
+ninguna capa agéntica**.
+
+**Lo que se buscó, dicho para que el silencio no se lea como cobertura:**
+`offshore wind agent LLM in:name,description` → **`total_count` 0**, cero resultados.
+`wind energy MCP server` → 3 repos, **ninguno con archivo de licencia**.
+`marine operations weather window` → 2 repos, ninguno con licencia, uno es un PowerPoint educativo.
+`topic:offshore-wind` + `topic:marine-energy` + `topic:wave-energy` → ningún agente.
+
+| Agente | Repo | Licencia | Stars | Último push | Qué es |
+|---|---|---|---|---|---|
+| ocean-command | [TheAlphaOffshoreCode/ocean-command](https://github.com/TheAlphaOffshoreCode/ocean-command) | **MIT** | 1 | 2026-10-26 | Centro de mando de operaciones marinas con **ventanas meteorológicas respaldadas por evidencia**. Licencia MIT leída en bytes |
+
+**Es una fila, y una fila es lo que hay.** No se rellena: las otras tres candidatas
+(`1065979016-oss/aqwa-h00-mcp`, `umedpaliwal/windai-mcp`, `Abmstpha/WattWise`) están **vivas** y
+**sin archivo de licencia** en ninguna rama probada, así que no son proponibles. Y `aqwa-h00-mcp`
+tiene además el problema de fondo: es un servidor MCP **sobre Ansys AQWA**, que es propietario — el
+agente sería abierto y el motor que invoca, no.
+
+**La lectura, y es la oportunidad del plano:** esto es el inverso exacto del pase 22, donde la capa
+agéntica *existía* y era inlicenciable 5 de 5. Aquí la capa agéntica **no existe**, mientras la
+capa de física está resuelta y es de dominio permisivo. Para Globant eso es mejor noticia que lo
+contrario: **no hay que desplazar a un incumbente agéntico, hay que ser el primero**, y la física
+—que es lo caro y lo que no se improvisa— ya está escrita y licenciada para construir encima.
+Ver T112 y las Recetas 76 y 77.
 
 ## 2026-11-29 — pase 22 (la capa agéntica del plano P2P **existe** y es **inlicenciable 5 de 5**: cuatro repos sin archivo de licencia y uno que su propio paper publica en una dirección que devuelve 422)
 

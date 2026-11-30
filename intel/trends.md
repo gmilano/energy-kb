@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📡 Tendencias — energy
@@ -2753,3 +2753,117 @@ B**) dice **Attribution-NonCommercial-ShareAlike 4.0**.
 **Consecuencia:** el triaje de licencias de esta KB necesita **tres** categorías, no dos —
 permisiva / copyleft aislable / **no utilizable** — y la tercera incluye CC-NC y el «sin licencia»
 de T102. **Huella nueva: 20.848 B = CC BY-NC-SA 4.0 canónica.**
+
+## T107 — El renombre se verifica en **cada nivel del espacio de nombres**, no una vez por institución (pase 23, 2026-11-30)
+
+T91 estableció que un renombre vuelve invisible a un actor para la búsqueda. Este pase encontró el
+**modo de fallo parcial**, que es peor porque parece resuelto: esta KB **ya había corregido** el
+renombre del laboratorio estadounidense —70 direcciones `github.com/NatLabRockies` contra 3
+residuales de `github.com/NREL`— y aun así tenía **cero** de `github.com/NLRWindSystems`, la
+sub-organización a la que se mudó `WISDEM` y donde vive **todo** el stack de eólica marina.
+
+Corregir el nivel institucional creó la **apariencia** de haber corregido el renombre. El inventario
+quedó con un agujero de 10 repos maduros que ninguna búsqueda por nombre viejo podía devolver.
+
+**Corroboración independiente, y está en los bytes de la licencia, no en la URL:** `MHKiT-MATLAB`
+dice `Copyright (c) 2019, Alliance for Sustainable Energy, LLC` y `MHKiT-Python` dice
+`Copyright (c) 2026, Alliance for Energy Innovation, LLC`. La entidad gestora se renombró y el
+cambio es **legible en el archivo de licencia**. O sea: la lectura de bytes de licencia, que esta KB
+hace para decidir permisos, es además un **detector de renombre institucional** gratuito.
+
+**La regla:** ante un hallazgo de renombre, recorrer laboratorio → sub-organización → repo, y
+comprobar cada nivel contra el inventario. Y leer la línea de *copyright*, no sólo el SPDX.
+
+## T108 — En un plano de ingeniería, el *topic* de GitHub es el peor instrumento disponible (pase 23, 2026-11-30)
+
+`topic:offshore-wind` devuelve código de paper en MATLAB, un visor de cimentaciones y un par de
+repos de 10-30 estrellas. **Ninguno** de los 10 repos del núcleo de eólica marina lleva ese topic.
+Los 10 salieron de `org:NLRWindSystems` (`total_count` 39).
+
+El motivo es estructural y se puede anticipar: los *topics* los pone quien quiere ser **encontrado**
+—proyectos jóvenes compitiendo por atención— y no quien ya es la referencia del campo y recibe sus
+usuarios por la documentación del laboratorio. **En un plano maduro, el topic selecciona
+sistemáticamente en contra del núcleo.**
+
+**La regla:** en planos de ingeniería pesada, el orden de instrumentos es (1) enumerar la
+organización del actor institucional conocido, (2) seguir las **dependencias declaradas** de lo
+encontrado —así aparecieron MoorPy desde RAFT, y FLORIS/ORBIT/WOMBAT desde WAVES—, (3) sólo
+entonces el topic.
+
+## T109 — La lectura de bytes de licencia también **rescata**: no es sólo un filtro de descarte (pase 23, 2026-11-30)
+
+Hasta este pase, leer el `LICENSE` crudo servía para **descartar**: repos que decían ser abiertos y
+no lo eran (p943, `sovity/edc-ce`), repos sin archivo, repos no-comerciales (T106).
+
+`NLRWindSystems/CCBlade` es el caso contrario: la API de GitHub reporta `NOASSERTION` —su
+clasificador no logra encajar el archivo— y los bytes son **Apache-2.0 íntegro**. 67 estrellas, el
+método BEM de pala del stack. Un inventario que confíe en `license.spdx_id` lo **pierde**.
+
+**La regla:** `NOASSERTION` no significa "no usable", significa **"no clasificado"**, y las dos
+cosas se resuelven con la misma llamada a `raw.githubusercontent.com`. Un `NOASSERTION` sin leer es
+una decisión no tomada, en cualquiera de las dos direcciones.
+
+## T110 — Vivo ≠ vigente: `DEPRECATED` es un estado que ninguna comprobación de URL detecta (pase 23, 2026-11-30)
+
+11 repos de `NLRWindSystems` (`FloatingSE`, `JacketSE`, `TowerSE`, `RotorSE`, `DriveSE`, `CommonSE`,
+`Plant_EnergySE`, `NREL_CSM`, `Turbine_CostsSE`, `Plant_CostsSE`, `AeroelasticSE`) **se declaran
+`DEPRECATED` en su propia descripción**, tienen último push en 2019-2020, y `git ls-remote` los
+devuelve **LIVE**. Son el núcleo histórico que WISDEM absorbió.
+
+Esta KB verifica liveness porque aprendió que las direcciones mueren. Pero la verificación de
+liveness **no puede ver** la obsolescencia: `JacketSE` responde exactamente igual que `WISDEM`. Y
+estos 11 son especialmente peligrosos porque sus nombres son **descriptivos y tentadores** — quien
+busque "diseño de jacket" encuentra `JacketSE` antes que WISDEM.
+
+**La regla:** la comprobación de vigencia son tres campos que ya vienen en la misma respuesta de
+`search/repositories` y que esta KB no estaba leyendo juntos: `pushed_at` (¿este año?),
+`archived`, y la **descripción** (¿dice `DEPRECATED`, `moved`, `superseded`?). Coste cero, se hace
+en el mismo barrido.
+
+## T111 — `curl -sI` sobre github.com no es un instrumento de verificación en este entorno (pase 23, 2026-11-30, confirmando p976)
+
+El prompt de la tarea pide verificar cada URL con `curl -sI`. **A través del proxy de esta sesión,
+`curl -sI` sobre `github.com` devuelve 403 para toda dirección**, viva o muerta, así que no
+distingue nada. Confirmado por segundo pase consecutivo (p976 lo encontró en automotive).
+
+Lo que **sí** funciona, y se usó en los 28 repos de este pase:
+- `git ls-remote --exit-code https://github.com/<owner>/<repo> HEAD` → distingue vivo de muerto.
+  **Validado con un slug de control inexistente, que dio DEAD.**
+- `raw.githubusercontent.com/<owner>/<repo>/<rama>/LICENSE` → 200, y es el canal de bytes de licencia.
+- `gh api -X GET search/repositories -f q='repo:<owner>/<repo>'` → metadatos. `gh api repos/...`
+  está **bloqueado**; sólo `search/*` pasa.
+
+## T112 — Capa de física madura + capa agéntica vacía es la asimetría **favorable**, y es rara (pase 23, 2026-11-30)
+
+T105 midió que un plano puede tener capa agéntica abundante y proponible en cero. El pase 23 midió
+el eje opuesto y conviene tener los dos nombrados, porque implican estrategias contrarias:
+
+| | Capa de física / dominio | Capa agéntica | Qué hay que hacer |
+|---|---|---|---|
+| Pase 22 (P2P / comunidades) | existente | **existente pero inlicenciable 5 de 5** | Reimplementar el agente. Caro y se compite con quien ya está |
+| **Pase 23 (eólica marina)** | **23 repos Apache/BSD/MIT, maduros** | **1 repo MIT de 1 estrella** (`total_count` 0 en la búsqueda directa) | **Construir el agente sobre física ya pagada** |
+
+La asimetría del pase 23 es la que conviene: lo caro —física hidrodinámica, modelos de fondeo,
+simulación de flota marítima, 20 años de validación de laboratorio— **ya está escrito y licenciado
+para construir encima**, y lo que falta es orquestación, interfaz y trazabilidad.
+
+**La regla:** antes de elegir plano, medir **las dos capas por separado**. Un plano con física
+abierta y agentes vacíos es un punto de entrada; uno con agentes llenos e inlicenciables es una
+competencia.
+
+## T113 — Software abierto ≠ software **aceptado por la certificadora**, y en activos de capital eso decide la venta (pase 23, 2026-11-30)
+
+El stack marino abierto sustituye funcionalmente a WAMIT, Ansys AQWA y OrcaFlex. Pero esas tres son
+el **estándar de facto que la certificadora acepta** en el expediente de un activo de miles de
+millones. Un modelo abierto no es, por eso mismo, un modelo **certificable**.
+
+Es el mismo tipo de línea que P46 trazó en seguros —el agente propone, el adjuster licenciado
+firma— y que p971 encontró en siniestros de automoción, donde el líder del mercado deja la
+aprobación final al estimador humano. Aquí la frontera es: **el stack abierto sirve para iterar
+diseño, cribar escenarios y discutir coste; el expediente que firma la certificación sigue pasando
+por la herramienta reconocida.**
+
+**La regla, y es comercial antes que técnica:** en sectores con certificación obligatoria, declarar
+la frontera **en la primera página de la propuesta**, no en la fase de *due diligence* técnica. El
+alcance honesto —"cribado y optimización, no certificación"— se vende; el alcance que se descubre
+insuficiente en auditoría pierde la cuenta entera.

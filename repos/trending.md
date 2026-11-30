@@ -1,13 +1,79 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-11-30 — pase 23 (el stack entero estaba a un renombre de distancia: la organización `WISDEM` **se mudó a `NLRWindSystems`** y el `topic` oficial no la indexa)
+
+**28 direcciones resueltas, 23 nuevas y permisivas, licencia leída en bytes en todas.**
+Plano: **eólica marina y energía del mar**. Virgen por grep de control antes de buscar
+(`offshore wind` 0, `floating` 0, `tidal` 0, `MoorPy` 0, `MHKiT` 0, `metocean` 0).
+
+**Lo que cambió de verdad esta semana no es un repo, es una dirección.** El núcleo de ingeniería
+eólica marina de los laboratorios estadounidenses dejó de estar en `github.com/WISDEM/*` y está en
+`github.com/NLRWindSystems/*`; el laboratorio publica como `NatLabRockies`. Esta KB **ya tenía
+corregido** el renombre del laboratorio (70 URLs `NatLabRockies` frente a 3 residuales de `NREL`)
+y aun así tenía **cero** de `NLRWindSystems`: el renombre se arregló en un nivel del espacio de
+nombres y se perdió en el siguiente.
+
+**Y el *topic* no lo habría salvado:** `topic:offshore-wind` devuelve código de paper en MATLAB y
+visores; **ninguno** de los 10 repos del núcleo lleva ese topic. Los 10 salieron de
+`org:NLRWindSystems` (`total_count` 39).
+
+| Repo | Licencia | Stars | Forks | Último push | Nota |
+|---|---|---|---|---|---|
+| [capytaine/capytaine](https://github.com/capytaine/capytaine) | **Apache-2.0** | 240 | 91 | 2026-11-27 | El solver BEM del plano. Reescritura de Nemoh (ECN, Francia) |
+| [WEC-Sim/WEC-Sim](https://github.com/WEC-Sim/WEC-Sim) | **Apache-2.0** | 198 | 198 | 2026-11-18 | Undimotriz. **Forks = stars**: se usa, no se mira |
+| [NLRWindSystems/WISDEM](https://github.com/NLRWindSystems/WISDEM) | **Apache-2.0** | 188 | 107 | 2026-11-29 | Push de ayer. El paraguas del stack |
+| [FloatingArrayDesign/MoorDyn](https://github.com/FloatingArrayDesign/MoorDyn) | **BSD-3-Clause** | 108 | 55 | 2026-11-02 | Fondeo dinámico. ⚠️ **22 homónimos**, sólo éste es BSD-3 |
+| [GClunies/noaa_coops](https://github.com/GClunies/noaa_coops) | **Apache-2.0** | 104 | 44 | 2026-11-09 | Mareas y corrientes de NOAA. Dato gratuito |
+| [NLRWindSystems/WEIS](https://github.com/NLRWindSystems/WEIS) | **Apache-2.0** | 76 | 59 | 2026-11-24 | Optimiza turbina flotante **y control** juntos |
+| [NLRWindSystems/RAFT](https://github.com/NLRWindSystems/RAFT) | **Apache-2.0** | 70 | 33 | 2026-06-04 | Dominio de frecuencia para flotante |
+| [NLRWindSystems/CCBlade](https://github.com/NLRWindSystems/CCBlade) | **Apache-2.0** | 67 | 45 | 2025-08-07 | GitHub decía `NOASSERTION`; los bytes dicen Apache |
+| [MHKiT-Software/MHKiT-Python](https://github.com/MHKiT-Software/MHKiT-Python) | **BSD-3-Clause** | 66 | 53 | 2026-11-13 | Construido **sobre las TS del IEC** |
+| [NatLabRockies/MoorPy](https://github.com/NatLabRockies/MoorPy) | **BSD-3-Clause** | 57 | 40 | 2026-10-26 | Fondeo cuasi-estático. Dependencia de RAFT |
+| [NLRWindSystems/WOMBAT](https://github.com/NLRWindSystems/WOMBAT) | **Apache-2.0** | 35 | 27 | 2026-11-18 | O&M marítimo con flota y ventanas |
+| [Project-SEA-Stack/HydroChrono](https://github.com/Project-SEA-Stack/HydroChrono) | **MIT** | 32 | 23 | 2026-03-02 | Hidrodinámica en dominio de tiempo sobre Chrono |
+| [NLRWindSystems/ORBIT](https://github.com/NLRWindSystems/ORBIT) | **Apache-2.0** | 23 | 23 | 2026-11-07 | Coste de instalación marina |
+| [tridelat/pycatenary](https://github.com/tridelat/pycatenary) | **MIT** | 19 | 7 | 2026-01-24 | Catenaria. Región de origen **n/d** |
+| [NLRWindSystems/pyHAMS](https://github.com/NLRWindSystems/pyHAMS) | **Apache-2.0** | 18 | 8 | 2025-09-19 | Difracción-radiación del casco |
+| [MHKiT-Software/MHKiT-MATLAB](https://github.com/MHKiT-Software/MHKiT-MATLAB) | **BSD-3-Clause** | 18 | 27 | 2026-10-01 | Su `LICENSE` conserva el **nombre viejo** de la entidad |
+| [NatLabRockies/WAVES](https://github.com/NatLabRockies/WAVES) | **Apache-2.0** | 16 | 12 | 2026-08-17 | Encadena ORBIT + WOMBAT + FLORIS |
+| [NLRWindSystems/Ard](https://github.com/NLRWindSystems/Ard) | **Apache-2.0** | 11 | 12 | 2026-10-23 | Optimización modular de parque. ⚠️ 33 issues |
+| [symbiotic-engineering/MDOcean](https://github.com/symbiotic-engineering/MDOcean) | **MIT** | 11 | 6 | 2026-11-19 | MDO de un WEC. ⚠️ 49 issues |
+| [sandialabs/oso-airfoils](https://github.com/sandialabs/oso-airfoils) | **MIT** | 11 | 4 | 2026-07-01 | Perfiles **específicamente marinos** |
+| [NLRWindSystems/pCrunch](https://github.com/NLRWindSystems/pCrunch) | **Apache-2.0** | 10 | 21 | 2026-01-14 | Estadística de cargas aeroelásticas |
+| [SMI-Lab-Inha/pyBModes](https://github.com/SMI-Lab-Inha/pyBModes) | **Apache-2.0** | 8 | 1 | 2026-10-21 | **APAC**: Universidad de Inha, Corea del Sur |
+| [SMI-Lab-Inha/CableDyn](https://github.com/SMI-Lab-Inha/CableDyn) | **Apache-2.0** | 5 | 2 | 2026-11-25 | Cable **dinámico de potencia**, no sólo fondeo |
+| [NLRWindSystems/FAD-Toolset](https://github.com/NLRWindSystems/FAD-Toolset) | **BSD-3-Clause** | 3 | 1 | 2026-10-14 | Diseño de **arreglo** flotante completo |
+
+**Excluidos y por qué** (las 5 direcciones que completan las 28): `WavEC/oriom` se declara
+*source-available* y su `LICENSE` en `main` da 404 → no es open source; `DTOcean/dtocean` no tiene
+archivo de licencia; `BEMRosetta` es GPL-3.0; `NLRWindSystems/SONATA` es LGPL-3.0;
+`MarineScotlandScience/stochLAB` sigue sin resolver.
+
+**Trampa nueva de este pase, y no es de licencia sino de vigencia:** 11 repos de `NLRWindSystems`
+(`FloatingSE`, `JacketSE`, `TowerSE`, `RotorSE`, `DriveSE`, `CommonSE`, `Plant_EnergySE`,
+`NREL_CSM`, `Turbine_CostsSE`, `Plant_CostsSE`, `AeroelasticSE`) se declaran **`DEPRECATED` en su
+propia descripción** y `git ls-remote` los da **LIVE**. Una verificación que sólo comprueba que la
+URL responde los habría tabulado. **Vivo ≠ vigente.**
+
+**El homónimo más caro del plano es `MoorDyn`.** `MoorDyn in:name` devuelve `total_count` **22**, y
+el desglose de licencia es el argumento entero: **1** BSD-3-Clause (el correcto,
+`FloatingArrayDesign/MoorDyn`), **4** GPL-3.0, **1** AGPL-3.0, **3** MIT, **1** Apache-2.0 y **12
+sin archivo de licencia**. Elegir "MoorDyn" por nombre y no por dirección tiene ~1 probabilidad
+entre 22 de acertar la que se puede redistribuir, y la variante AGPL acoplada a un simulador
+comercial es la que peor acaba.
+
+**Control de instrumento:** slug inexistente → `git ls-remote` **DEAD**. 28/28 direcciones
+resueltas, 0 muertas. `curl -sI` sobre github.com sigue devolviendo 403 para todo a través de este
+proxy y **no** distingue vivo de muerto (ver T111).
 
 ## 2026-11-29 — pase 22 (el homónimo se mudó al **índice de paquetes**, y ahí no devuelve una lista equivocada sino que **instala** el proyecto equivocado: `pip install hamlet` trae un GPLv3 ajeno, no el framework MIT de TUM)
 
