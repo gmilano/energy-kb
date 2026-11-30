@@ -3038,3 +3038,223 @@ pide el regulador.
 venta de pegamento. Aquí la venta es **modelar el dominio** con piezas que ya se pueden
 distribuir — margen más alto, propiedad intelectual más defendible, y **ningún incumbente abierto
 al que desplazar**. Las Recetas 79-81 son esa venta escrita con nombres y licencias.
+
+---
+
+## T123 — El grep de control hay que correrlo también contra **la descripción del propio repositorio**, no sólo contra el vocabulario del dominio (pase 25, 2026-11-30)
+
+El `README` de esta KB anuncia desde el pase 1, en su propio subtítulo, *«Smart grid, renewable
+optimization, demand forecasting, **ESG reporting agents**»*. Grep sobre el corpus clonado:
+**`ESG` aparece 1 vez en 20.568 líneas.** Veinticuatro pases buscaron planos nuevos en el
+vocabulario del dominio y **ninguno comprobó si lo prometido en la portada estaba cubierto**.
+
+**Regla:** antes de buscar un plano virgen por intuición, hacer grep de los sustantivos de la
+*propia descripción del KB*. Es la comprobación más barata posible (un grep, cero llamadas de red)
+y detecta el único tipo de hueco que la búsqueda temática no encuentra: **el que se da por
+supuesto porque está escrito en la portada.**
+
+**Corolario para la flota:** este test es trasladable tal cual — cada KB tiene una línea de
+descripción en su `README` y en `CLAUDE.md`, y cada sustantivo de esa línea es una aserción de
+cobertura que nadie ha verificado.
+
+---
+
+## T124 — El **primer `NOASSERTION` verdadero** de esta KB, y el discriminador de T102/T116 apunta al lado equivocado (pase 25, 2026-11-30)
+
+Los pases 20, 21 y 24 midieron `NOASSERTION` **falso** 3/3, 3/3 y 4/4, y de ahí salió el
+discriminador: *«preámbulo institucional + cuerpo canónico ⇒ falso negativo»*. Aplicado a
+`wbcsd/data-exchange-protocol` (29★) el discriminador **predice falso negativo**: WBCSD es una
+institución y el archivo son 15.869 B de texto institucional cuya primera línea no vacía es
+`1  Definitions.` — el perfil exacto de «Apache al que le quitaron el encabezado».
+
+**Es un `NOASSERTION` verdadero.** El cuerpo no tiene ninguna huella de licencia conocida:
+`Apache License` 0, `TERMS AND CONDITIONS FOR USE` 0, `Grant of Patent License` 0, `Mozilla` 0,
+`GNU` 0, `Redistribution and use in source` 0, `Open Source` 0. Es una licencia **redactada a
+medida** que concede reproducción **sólo no comercial** (§2.1(c)) y es **non-sublicensable**.
+
+**Regla corregida:** el discriminador no es *«¿hay texto institucional?»* sino **«¿hay un cuerpo
+canónico debajo del texto institucional?»**, y se contesta con **grep de las huellas del cuerpo**,
+nunca con la forma del preámbulo ni con el tamaño del archivo. Un preámbulo institucional es
+*compatible* con las dos conclusiones opuestas, así que **no discrimina nada por sí solo**.
+
+⚠️ **Y la clase de error evitada es la peligrosa:** la fila falsa habría sido *plausible*,
+*verificada en bytes* y **encajada en un patrón ya catalogado por otra KB de la flota** — que es
+exactamente la combinación que nadie vuelve a revisar.
+
+---
+
+## T125 — Homónimo en un **campo curado**: `topic:lca` tiene **cinco** significados, y el tópico más corto es el más sucio (pase 25, 2026-11-30)
+
+T97 (pase 21) estableció *homónimo, no subcadena* con `minigrid` → gridworld de RL. Eso era
+**texto libre**. Esto es peor: ocurre en un **campo de taxonomía curado y declarado por el autor**,
+donde la intuición dice que no debería pasar.
+
+`topic:lca` → **215 repos**. De los **30 primeros por estrellas, 10 no son Análisis de Ciclo de
+Vida** — y **los 2 primeros y 4 de los 6 primeros tampoco**:
+
+| Significado de «LCA» | Ejemplos medidos | Dominio |
+|---|---|---|
+| **Life Cycle Assessment** | `activity-browser` 211★, `tiangong-lca/data` 67★ | ambiental ← **el que se buscaba** |
+| **Lowest Common Ancestor** | `shenwei356/taxonkit` **486★**, `dragonslayerx/Competitive-Programming-Repository` **443★**, `cceh/suffix-tree` 57★ | algoritmos / bioinformática |
+| **Latent Class Analysis** | `Labo-Lacourse/stepmix` 93★, `snowLatent` 12★ | estadística |
+| **Locally Competitive Algorithm** | `lanl/lca-pytorch` 16★ | *sparse coding* |
+| **Letra de Crédito do Agronegócio** | `rendafixa/rendafixa.github.io` 132★ | **renta fija brasileña** |
+
+**El repo «LCA» más estrellado de GitHub es un toolkit de taxonomía del NCBI.** Y el quinto
+significado es **financiero y en portugués**: la contaminación tiene marca regional.
+
+**La solución invierte dos intuiciones a la vez:** `topic:life-cycle-assessment` (**175**, verboso)
+está **limpio**, y `topic:lca` (**215**, corto y de apariencia canónica) está contaminado al ~33 %
+en su cabecera. **Un campo curado no es un campo desambiguado, y el token más corto no es el más
+canónico: es el más colisionado.** Contraste de control: `topic:lowest-common-ancestor` 27,
+`topic:latent-class-analysis` 49 — las comunidades *sí* tienen tópicos propios y **además** usan
+el corto.
+
+---
+
+## T126 — Una migración **cuenta personal → organización** deja la dirección vieja sirviendo archivos, y dos lecturas byte-idénticas **parecen** confirmación independiente (pase 25, 2026-11-30)
+
+Tres migraciones medidas en un solo plano, las tres confirmadas por **SHA de `HEAD` idéntico**
+(técnica que el pase 20 ya usó con `NREL-Sienna`):
+
+| Dirección vieja | Dirección viva | HEAD |
+|---|---|---|
+| `romainsacchi/premise` | [polca/premise](https://github.com/polca/premise) | `cd1dd66f224f…` ambas |
+| `linancn/TianGong-LCA-Data` | [tiangong-lca/data](https://github.com/tiangong-lca/data) | `3c0f38a591f4…` ambas |
+| `linancn/tiangong-lca-next` | [tiangong-lca/platform](https://github.com/tiangong-lca/platform) | `34545f28a37d…` ambas |
+
+**Lo nuevo, y es un defecto de *mi propio verificador de licencias*:**
+`raw.githubusercontent.com/romainsacchi/premise/master/LICENSE` devuelve **200 con 1.569 B de
+BSD-3**. O sea: **la lectura en bytes —el oráculo más fuerte de esta KB— tiene éxito en una
+dirección que ya no existe como repositorio.** Leí la misma licencia en dos direcciones distintas
+con tamaño byte-idéntico, y eso *parece* dos fuentes coincidiendo cuando **es un solo repo contado
+dos veces**. En un inventario eso infla el contador y crea una fila duplicada con dos URLs.
+
+**Firma en el índice de búsqueda: `422 Validation Failed`**, no `total=0` (T94, fork) ni `total=1`
+(T91, renombre de organización). Suma una **tercera** firma distinta para el mismo fenómeno, y
+refina T103: *un 422 no es `total=0`* — ahora además, **un 422 en `repo:` suele significar
+renombrado, no inexistente**, porque `git ls-remote` lo resuelve sin problema.
+
+**Reglas:** (1) *leer la licencia en bytes no prueba que la dirección sea la canónica*; (2) para
+«¿son el mismo repo?» comparar **SHA de `HEAD`**, no el tamaño del `LICENSE`; (3) para «¿esta URL
+vive?» usar `git ls-remote` — en esta sesión `curl -sI https://github.com/...` devuelve **403 a
+través del proxy** y por tanto **no sirve como verificador de URL**, ni para confirmar ni para
+negar.
+
+**Por qué este plano concentra migraciones:** `premise` y TianGong son **software científico que se
+institucionaliza** — nace en la cuenta del investigador y se muda a una organización cuando pasa a
+ser infraestructura. Es el ciclo de vida normal del artefacto académico, así que **toda fila de
+esta KB escrita en la cuenta personal de un investigador es una bomba de relojería.**
+
+---
+
+## T127 — Quinta variante de **cero silencioso**, y la primera **autoinfligida**: el AND implícito del texto libre (pase 25, 2026-11-30)
+
+`LCA agent LLM life cycle assessment` → **`total_count` 0**.
+`emission factor database open source` → **`total_count` 0**.
+
+Y `tiangong-lca/mcp` existe, tiene 9★, push del 2026-11-29 y su descripción dice literalmente
+*«MCP server connecting AI agents to TianGong LCA database»*. La descripción contiene `agents` y
+`LCA`; **no contiene `LLM` ni `life cycle assessment`**, y el texto libre hace **AND** de todos los
+términos.
+
+🔴 **La propiedad perversa: cuantos más términos «precisos» se añaden, más probable es el cero.**
+Una consulta de 5 términos sobre descripciones de ~100 caracteres es casi una garantía de
+`total=0` aunque el artefacto exista y sea el mejor del plano.
+
+Las cuatro variantes anteriores (T91 renombre → `total=1`, T94 fork → `total=0`, T103 un `422`,
+T120 dueño en texto libre → `total=0`) son **defectos del índice**. Ésta es un **defecto de quien
+redacta la consulta**, y por eso es la más fácil de repetir y la que ningún *workaround* del índice
+corrige.
+
+**La cadena que sí funcionó: `topic:` → un repo → `user:<dueño>` → el stack entero.** Ver
+Receta 82.
+
+---
+
+## T128 — Un gradiente de licencia puede correr por **capa funcional**, y la pieza agéntica cae del lado cerrado (pase 25, 2026-11-30)
+
+TianGong, 12 repos sondeados y leídos en bytes (banda MIT **1.063-1.077 B**, cuarta confirmación
+de T90): **MIT todo lo que *declara* el dato** (`tidas-spec`, `tidas-toolkit`, `tidas-sdks`,
+`data`, `pcr`, `docs`) **y todo lo que lo *usa*** (`platform`, `cli`, `mcp`, `foundry`,
+`edge-functions`); **sin licencia todo lo que lo *calcula* y lo *gobierna***: `worker` (motor
+LCIA + solver), `database` (esquema + RLS), `identity-center` (SSO), `release-workflows`,
+`web-portal` — **y `agent-skills`**.
+
+Ejes de gradiente que esta KB ya tenía: *instrumento vs. autoridad legal* (automotive p18),
+*mitad del plano / para quién es el software* (energy p21), *tipo de artefacto* (openLCA, este
+pase). **Éste es nuevo: declarar vs. calcular-y-gobernar.**
+
+🔴 **Y la asimetría comercial es incómoda, no favorable:** el motor de cálculo **se reescribe**
+(álgebra matricial que `brightway2-calc` BSD-3 ya resuelve), pero **`agent-skills` —7★, el más
+estrellado de los cinco cerrados— es justo la pieza que convertiría esto en la respuesta agéntica
+del plano, y no se puede tomar.** Cuando el gradiente corre por capa funcional hay que preguntar
+**qué capa quedó cerrada**, porque «4 de 5 capas son MIT» no dice nada si la cerrada es la que se
+vende.
+
+**Las 5 ausencias se confirmaron con dos oráculos** (24 sondas de archivo: 3 ramas × 8 grafías;
+más `search/repositories` devolviendo `NOLIC`), por la lección del pase 18 de automotive.
+
+---
+
+## T129 — En computación científica abierta **el copyleft está en la GUI y el motor es permisivo**: segunda confirmación independiente (pase 25, 2026-11-30)
+
+| Plano | Motor | GUI |
+|---|---|---|
+| Refino / proceso (pase 24) | `CoolProp` MIT, `Cantera` BSD-3, `IDAES` BSD-3, `neqsim` Apache-2.0 | **DWSIM GPL-3.0** |
+| ACV / huella (pase 25) | `brightway2-*` **BSD-3** | **activity-browser LGPL-3.0** |
+
+Dos planos, dos comunidades sin relación, dos licencias copyleft distintas, **mismo reparto**. El
+pase 24 lo escribió como propiedad del plano del refino; **con la segunda medición pasa a ser una
+regla del tipo de software**: en computación científica abierta el núcleo numérico se publica
+permisivo para que lo adopten otros proyectos, y la interfaz se protege con copyleft.
+
+**Consecuencia directa, y es la que convierte la regla en dinero:** la capa copyleft es
+**precisamente la que un producto no necesita redistribuir**. Se construye sobre el motor
+permisivo y la GUI se usa como banco de validación humana, en proceso separado y sin enlazar —
+la misma costura que la Receta 80 escribió para DWSIM, ahora reutilizable para `activity-browser`.
+
+---
+
+## T130 — La banda de bytes **no discrimina** para LGPL-3.0: mismo SPDX ID con factor **5,6×** (pase 25, 2026-11-30)
+
+`LCA-ActivityBrowser/activity-browser` → `LICENSE.txt` **7.651 B**.
+`merce-fra/PELCA` → `LICENSE` **42.802 B**.
+**Ambos `LGPL-3.0`.** La LGPL-3.0 se distribuye o como el fichero corto de *additional
+permissions* (que incorpora la GPL-3 **por referencia**) o como el texto concatenado completo.
+
+T118 dijo *«por encima de ~10 KB la banda de bytes ya no discrimina»*; el pase 24 lo endureció a
+*«por encima de ~5 KB la banda sólo propone»*. **Esto es el contraejemplo concreto y nominado**: no
+es que la banda sea imprecisa, es que **para esta familia no existe una banda**, porque el mismo
+identificador tiene dos distribuciones legítimas separadas por 35 KB.
+
+**Bandas que sí se mantienen** (y en este pase se reconfirman): **MIT 1.059-1.176 B** (medidos
+1.063-1.131), **Apache-2.0 11.336-11.380 B** (medidos 11.336 `cabestan`, 11.357 `volca`, 11.361
+`EcoSphere`), **MPL-2.0 16.725-16.726 B** (nueva, 4 repos). **Regla: la banda sólo es válida para
+licencias con un único texto canónico; antes de usarla hay que saber si la familia tiene variantes
+de distribución.**
+
+---
+
+## T131 — **T114 revertido en un pase**: el artefacto asiático existe y es el stack más completo del plano (pase 25, 2026-11-30)
+
+El pase 24 cerró con T114: *«los activos están en APAC y el Golfo, la regulación en EMEA, y el
+software lo escriben NA, Europa y Brasil — **cero artefactos de origen asiático o del Golfo**»*,
+con la reserva de instrumento *«medido sobre el índice de GitHub en inglés»*.
+
+**La reserva era la parte importante.** `tiangong-lca` son **21 repos**, 17 con push en los últimos
+6 días, que publican el stack ACV completo de la **Universidad de Tsinghua** —especificación
+(TIDAS), base de inventario ILCD de procesos unitarios de China, plataforma, CLI, SDKs y
+**servidor MCP**— con región establecida **por evidencia del artefacto (T104)**: página
+institucional en `tsinghua.edu.cn`, docs en `docs.tiangong.earth`, servicio en
+`lca.tiangong.earth`, y publicación en *Journal of Industrial Ecology* (2026).
+
+**Por qué 24 pases no lo vieron:** no es un problema de idioma del índice —las descripciones de
+`tiangong-lca` están **en inglés**— sino de **vocabulario de plano**. La KB nunca buscó ACV
+(41 de 44 términos en cero, T123), y sin el término no hay consulta. **El sesgo regional medido en
+el pase 24 era en realidad un sesgo de cobertura temática proyectado sobre el mapa**: al faltar un
+plano entero, faltaba la región que lo lidera.
+
+➡️ **Regla:** antes de publicar una conclusión *regional* hay que preguntar si el corpus cubre los
+**planos** donde esa región es fuerte. Una afirmación del tipo «la región X no produce software»
+es, casi siempre, «mi corpus no tiene el plano en el que X produce software».

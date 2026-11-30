@@ -3438,3 +3438,124 @@ preparación de la parada de mantenimiento programada.
 - ❌ **Afirmar que no existe software asiático en este plano sin la reserva del instrumento.** La
   medición se hizo sobre el índice de GitHub **en inglés**; «cero asiático» es cero en ese
   instrumento (ver hueco declarado en APAC).
+
+---
+
+## Receta 82 — Descubrir un stack entero a partir de **un** repo: `topic:` → `user:<dueño>`
+
+**Problema.** Esta KB declaró «capa agéntica en cero» seis pases seguidos en planos donde el
+artefacto existía. En este pase la causa quedó medida: `LCA agent LLM life cycle assessment`
+devuelve **`total_count` 0** mientras `tiangong-lca/mcp` existe con 9★ y su descripción dice
+*«MCP server connecting AI agents to TianGong LCA database»* (T127). El texto libre hace **AND**,
+así que **cada término «preciso» que se añade aumenta la probabilidad del cero**.
+
+**La cadena que funciona, en este orden exacto:**
+
+1. **`topic:<termino-verboso>`** — nunca el acrónimo. `topic:life-cycle-assessment` (175, limpio)
+   contra `topic:lca` (215, ~33 % de contaminación en cabecera, **cinco** significados distintos,
+   T125). Si el dominio tiene un acrónimo de 3 letras, **asumir que colisiona** y buscar el
+   tópico largo.
+2. **Abrir los resultados, no el contador** (T121). De los 30 primeros de `topic:lca`, los **2
+   primeros** eran taxonomía del NCBI y programación competitiva.
+3. **Tomar el primer repo del dominio y enumerar a su dueño:**
+   `search/repositories?q=user:<dueño>+fork:true`. Aquí `tiangong-lca/data` (67★) llevó a
+   **21 repos**, y `Laboratory-for-Energy-Systems-Analysis/trails` (11★) a **22 repos** que la KB
+   no tenía.
+   ⚠️ **`orgs/<org>/repos` está bloqueado en esta sesión** (403, *sessions are bound to their
+   configured repositories*): usar `search/repositories` con `user:`, **no** el endpoint de
+   organización.
+4. **`fork:true` siempre** (T94): el índice excluye forks por defecto y `repo:` no lo exceptúa.
+5. **Comprobar si la dirección es la canónica** antes de tabular (T126): comparar **SHA de `HEAD`**
+   entre la dirección vieja y la nueva. Un **`422`** en `repo:<owner>/<name>` suele significar
+   **renombrado**, no inexistente.
+
+**Esta receta es la generalización, confirmada en una segunda industria, de la regla que el pase 18
+de automotive dejó escrita** (*«`org:dvsa` debería ser una pata estándar antes de declarar vacío un
+tier»*) — y aquí el dueño no era un regulador sino **una universidad**. La forma general:
+**la institución que opera el régimen, o que publica el dato de referencia, suele publicar el
+código, y nunca aparece buscando «vendors» ni «frameworks».**
+
+---
+
+## Receta 83 — La tonelada que debe declararse en **dos regímenes a la vez**: acero chino importado a la UE
+
+**El caso de negocio, con fechas reales y las dos puntas medidas.** Una acería china está desde
+2026 dentro del **ETS nacional** (acero incorporado con 232 acerías, umbral 26.000 t CO₂e/año,
+asignación gratuita **por intensidad**, precio ~94,40 CNY/t al 2026-09-04) **y** su producto
+exportado a la UE cae bajo **CBAM en régimen definitivo desde el 2026-01-01**, cuya primera
+declaración anual cubre 2026 y **vence el 2027-09-30**. **El mismo acero necesita dos números de
+carbono calculados con dos metodologías y defendibles ante dos autoridades.**
+
+**Lo que se compone, y por qué cada pieza:**
+
+| Pieza | Repo | Licencia | Papel |
+|---|---|---|---|
+| Inventario de procesos unitarios **chinos** | [tiangong-lca/data](https://github.com/tiangong-lca/data) | **MIT**, 1.064 B | **La única base de inventario permisiva que cubre procesos chinos.** ecoinvent cubre el mundo pero es de pago |
+| Esquema y validación | [tiangong-lca/tidas-toolkit](https://github.com/tiangong-lca/tidas-toolkit) + [tidas-spec](https://github.com/tiangong-lca/tidas-spec) | **MIT**, 1.069 B | TIDAS valida y convierte contra **ILCD**, que es el formato que entiende el lado europeo |
+| **Motor de cálculo** | [brightway25](https://github.com/brightway-lca/brightway25) + [brightway2-calc](https://github.com/brightway-lca/brightway2-calc) | **BSD-3** | 🔴 **Se usa éste y NO el `worker` de TianGong, que no tiene licencia (T128).** Es la decisión que hace el stack redistribuible |
+| Incertidumbre | [stats_arrays](https://github.com/brightway-lca/stats_arrays) | **BSD-3** | Monte Carlo: el rango es parte del entregable, no un extra |
+| Asignación multifuncional | [multifunctional](https://github.com/brightway-lca/multifunctional) | **BSD-3** | Coque, escoria y gas de alto horno son coproductos: **la asignación es la mitad del número** y es el punto más disputado |
+| Intercambio con el cliente europeo | [wbcsd/pact-conformance-service](https://github.com/wbcsd/pact-conformance-service) | **MIT**, 1.107 B | Comprobar conformidad del PCF contra la *Technical Specification v3.0.3* |
+| Agente | [tiangong-lca/mcp](https://github.com/tiangong-lca/mcp) | **MIT**, 1.063 B | El agente entra **por MCP**, no raspando la UI |
+
+**Cómo se cablea.** `tidas-toolkit` valida y exporta el inventario TIDAS→ILCD; `brightway2-io` lo
+importa a un proyecto Brightway; `brightway2-calc` resuelve la matriz con `stats_arrays` para dar
+**valor central + intervalo**; `multifunctional` fija y **documenta** la regla de asignación; el
+resultado se publica como PCF por la API PACT y se valida con `pact-conformance-service`. El
+agente, vía `tiangong-lca/mcp`, hace **recuperación y redacción del expediente**, no el cálculo.
+
+**Las cuatro negativas, que son parte de la receta:**
+
+1. 🔴 **No usar `tiangong-lca/worker` ni `database` ni `agent-skills`**: sin licencia verificada
+   con 24 sondas y segundo oráculo. Se leen como **referencia de diseño**; no entran en el
+   entregable.
+2. 🔴 **No empaquetar el texto de la especificación PACT** en el entregable: su licencia concede
+   reproducción **sólo no comercial** y es **non-sublicensable** (T124). **Se enlaza.**
+3. ⚠️ **No prometer equivalencia regulatoria entre el ETS chino y CBAM.** Son metodologías
+   distintas y la asignación gratuita por intensidad china **no** es un precio pagado en el sentido
+   de CBAM. El entregable produce **dos números trazables**, no una conversión.
+4. ⚠️ **No citar como verificados**: el umbral de 50 t de CBAM aplicado a electricidad e hidrógeno
+   (**fuentes en conflicto directo**, y es justo el caso de energy), el calendario de certificados
+   de 2027, ni la cobertura exacta del ETS chino (60/65/70 % según fuente). **Se citan con la
+   discrepancia a la vista.**
+
+---
+
+## Receta 84 — Reproducibilidad auditable del número que el cliente **ya presentó** (el caso NA, ventana de 12 meses)
+
+**El caso.** Un declarante de **California SB 253** entregó sus **Alcances 1 y 2** el
+**2026-11-10** —primera fecha real del régimen, con el reglamento de CARB en vigor desde el
+2026-10-12— casi con certeza en hoja de cálculo. El **2026-11-09** el Noveno Circuito mantuvo
+Alcance 1 y 2, **devolvió el Alcance 3** al tribunal de instancia y lo desplazó a **2027**
+⚠️ (medida cautelar preliminar, **no** sentencia de fondo: así se cita).
+
+**Por qué es un engagement y no una herramienta.** El Alcance 3 no es «más contabilidad»: es
+**modelado de cadena de suministro**, que es exactamente ACV. El cliente tiene **12 meses** y un
+número ya presentado que ahora debe poder **reproducir y defender**.
+
+**Composición, toda en licencia redistribuible:**
+
+| Pieza | Repo | Licencia | Papel |
+|---|---|---|---|
+| Modelo paramétrico | [oie-mines-paristech/lca_algebraic](https://github.com/oie-mines-paristech/lca_algebraic) | **BSD-2**, 1.331 B | Expresa el inventario como **fórmula con parámetros**: cambiar un supuesto es cambiar un número, no rehacer el modelo |
+| Motor + incertidumbre | [brightway25](https://github.com/brightway-lca/brightway25), [stats_arrays](https://github.com/brightway-lca/stats_arrays) | **BSD-3** | Resultado con intervalo |
+| ETL entre versiones | [randonneur](https://github.com/brightway-lca/randonneur) | **MIT** | Que el número de 2026 siga reproduciéndose cuando la base cambie de versión en 2027 |
+| Salida de la herramienta propietaria | [bw_simapro_csv](https://github.com/brightway-lca/bw_simapro_csv) | **MIT** | Si el cliente ya pagó **SimaPro**, su CSV entra sin rehacer el inventario |
+| Escenario futuro | [polca/premise](https://github.com/polca/premise) | **BSD-3**, 1.569 B | Acopla escenarios **IAM** para proyectar la huella de la red y del mix a futuro |
+| Flota y logística | [.../carculator](https://github.com/Laboratory-for-Energy-Systems-Analysis/carculator) + [carculator_truck](https://github.com/Laboratory-for-Energy-Systems-Analysis/carculator_truck) | **BSD-3** | Alcance 3 de transporte **sin construir el modelo de vehículo** |
+| Validación humana | [activity-browser](https://github.com/LCA-ActivityBrowser/activity-browser) | ⚠️ **LGPL-3.0** | 🔴 **Banco de inspección en proceso separado, NUNCA enlazado en el producto** — misma costura que la Receta 80 usó para DWSIM (T129) |
+
+**Dónde entra el agente, y dónde no.** Entra en: (a) **normalizar facturas y datos de proveedor**
+hacia el esquema de inventario; (b) **buscar y proponer** el proceso de la base que corresponde a
+cada compra, **con la cita del dataset**; (c) **redactar el expediente** de método y supuestos.
+**No entra en:** elegir la regla de asignación, ni fijar el factor de emisión final. Esas dos son
+**juicio metodológico auditable** y van firmadas por una persona.
+
+🔴 **La compuerta, que aquí es de precisión y no de recall** —misma lógica que la Receta 81 aplicó
+a los *tags* de P&ID—: **un emparejamiento inventado entre una compra y un proceso de inventario
+fabrica una emisión que la empresa declarará ante un regulador que ya la tiene en su registro.**
+Toda propuesta del agente sin cita verificable del dataset se **descarta**, no se corrige.
+
+⚠️ **Y el límite del dato:** la ruta de cálculo completa es permisiva y redistribuible, **pero
+ecoinvent es de pago** y `ecoinvent_interface` (**MIT**, 1.131 B) es un cliente *no oficial* que
+necesita credencial del cliente. **Eso se dice en la propuesta, antes de firmar**, no después.

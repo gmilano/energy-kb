@@ -2079,3 +2079,125 @@ no la máquina.
 
 > **Las 11 direcciones `DEPRECATED` importan**: `git ls-remote` las da **LIVE**, y una verificación
 > que sólo comprueba que la URL responde las habría tabulado como hallazgos. Vivo ≠ vigente. Ver T110.
+
+---
+
+## Pase 25 (2026-11-30) — la capa de ACV y huella de producto: **tres regímenes de licencia graduados por tipo de artefacto**, y el copyleft vuelve a estar en la GUI
+
+Plano virgen verificado por grep de control sobre el corpus clonado (41 de 44 términos en cero, ver
+`agents/top.md`). **Todas las licencias de esta sección se leyeron en bytes del archivo**, no de la
+API; las 80 direcciones nuevas se re-resolvieron con `git ls-remote` **después** de escribirlas,
+0 muertas, y el verificador se validó con un slug de control inexistente que salió DEAD.
+
+### Núcleo de cálculo — Brightway (el motor de referencia, permisivo)
+
+| Repo | Licencia (bytes leídos) | ★ | Push | Qué aporta |
+|---|---|---|---|---|
+| [brightway-lca/brightway25](https://github.com/brightway-lca/brightway25) | **BSD-3**, 1.496 B | 27 | 2026-11-30 | Metapaquete de instalación de Brightway 2.5. **Punto de entrada** |
+| [brightway-lca/brightway2-calc](https://github.com/brightway-lca/brightway2-calc) | **BSD-3**, 1.499 B | 28 | 2026-11-30 | Motor de cálculo (`bw2calc` 2.5.0, 2026-05-16). Resolución matricial LCI/LCIA |
+| [brightway-lca/brightway2-data](https://github.com/brightway-lca/brightway2-data) | **BSD-3**, 1.496 B | 22 | 2026-11-30 | Gestión de bases de inventario y métodos de impacto |
+| [brightway-lca/brightway2-io](https://github.com/brightway-lca/brightway2-io) | **BSD-3** | 44 | 2026-11-18 | Importación/exportación (ecospold, SimaPro, ILCD) |
+| [brightway-lca/bw_temporalis](https://github.com/brightway-lca/bw_temporalis) | **BSD-3**, 1.496 B | 34 | 2026-11-30 | ACV **con tiempo explícito**: distribuye emisiones en el eje temporal |
+| [TimoDiepers/bw_timex](https://github.com/TimoDiepers/bw_timex) | **BSD-3**, 1.674 B | — | 2026-11-30 | ACV *time-explicit* acoplando bases de distintos años |
+| [brightway-lca/bw_processing](https://github.com/brightway-lca/bw_processing) | **BSD-3** | 8 | 2026-11-30 | Formato de *datapackages* que consume el motor |
+| [brightway-lca/stats_arrays](https://github.com/brightway-lca/stats_arrays) | **BSD-3** | 4 | 2026-11-30 | Interfaz NumPy de parámetros **inciertos** (Monte Carlo) |
+| [brightway-lca/multifunctional](https://github.com/brightway-lca/multifunctional) | **BSD-3** | 7 | 2026-11-30 | Actividades multifuncionales (asignación), el punto metodológicamente más disputado del ACV |
+| [brightway-lca/bw_simapro_csv](https://github.com/brightway-lca/bw_simapro_csv) | **MIT** | 3 | 2026-11-30 | Lee CSV de **SimaPro** (la herramienta propietaria dominante): ruta de salida de un cliente cautivo |
+| [brightway-lca/randonneur](https://github.com/brightway-lca/randonneur) | **MIT** | 8 | 2026-11-30 | ETL declarativo de transformación entre versiones de base |
+
+⚠️ **Dato de gobernanza, no de licencia:** los `LICENSE` de Brightway empiezan por
+`Copyright (c) 2026, Brightway Labs GmbH`. **El framework de referencia tiene desde 2026 una
+entidad comercial titular del copyright.** La licencia sigue siendo BSD-3 (sin restricción nueva),
+pero la *stewardship* cambió y eso es lo que se vigila en una decisión de compra a 5 años.
+
+### Capa prospectiva — acoplar escenarios energéticos al ACV (es *la* capa que le importa a energy)
+
+| Repo | Licencia | ★ | Push | Qué aporta |
+|---|---|---|---|---|
+| [polca/premise](https://github.com/polca/premise) | **BSD-3**, 1.569 B | 193 | 2026-11-30 | **Acopla la salida de modelos IAM (IMAGE, REMIND) a la base de inventario**: ACV de un sistema energético *futuro*, no del actual |
+| [polca/pathways](https://github.com/polca/pathways) | **BSD-3**, 1.521 B | 24 | — | ACV de escenario completo (*scenario-wide*) |
+| [Laboratory-for-Energy-Systems-Analysis/premise-hub](https://github.com/Laboratory-for-Energy-Systems-Analysis/premise-hub) | **BSD-3** | 1 | 2026-11-24 | Portal de escenarios IAM y material docente de `premise` |
+| [flechtenberg/pulpo](https://github.com/flechtenberg/pulpo) | **BSD-3**, 1.530 B | 37 | — | **Optimización** de ciclo de vida (no sólo evaluación) |
+| [RWTH-LTT/optimex](https://github.com/RWTH-LTT/optimex) | **BSD-3**, 1.578 B | 16 | — | Optimización de ciclo de vida *time-explicit* para rutas de transición |
+| [oie-mines-paristech/lca_algebraic](https://github.com/oie-mines-paristech/lca_algebraic) | **BSD-2**, 1.331 B | 59 | 2026-11-10 | Modelos **paramétricos** algebraicos sobre Brightway: cálculo muy rápido para barridos |
+| [Laboratory-for-Energy-Systems-Analysis/trails](https://github.com/Laboratory-for-Energy-Systems-Analysis/trails) | **MIT**, 1.083 B | 11 | 2026-11-28 | ACV profundamente temporalizado |
+| [Laboratory-for-Energy-Systems-Analysis/edges](https://github.com/Laboratory-for-Energy-Systems-Analysis/edges) | **MIT**, 1.083 B | 20 | 2026-11-16 | Evaluación de impacto **basada en aristas** (regionalización fina) |
+
+### La suite del Paul Scherrer Institute, encontrada por **enumeración de dueño** (Receta 82)
+
+`user:Laboratory-for-Energy-Systems-Analysis` → **22 repos**, y la KB tenía **cero**. Es el
+laboratorio suizo (PSI) y publica una familia completa de ACV prospectivo de **activos
+energéticos y de movilidad**, toda permisiva:
+
+| Repo | Licencia | ★ | Qué aporta |
+|---|---|---|---|
+| [.../carculator](https://github.com/Laboratory-for-Energy-Systems-Analysis/carculator) | **BSD-3**, 1.501 B | 54 | ACV prospectivo **ambiental y económico** de vehículos |
+| [.../carculator_truck](https://github.com/Laboratory-for-Energy-Systems-Analysis/carculator_truck) | **BSD-3** | 18 | Camión medio y pesado |
+| [.../carculator_bus](https://github.com/Laboratory-for-Energy-Systems-Analysis/carculator_bus) | **BSD-3** | 6 | Autobuses y autocares |
+| [.../carculator_utils](https://github.com/Laboratory-for-Energy-Systems-Analysis/carculator_utils) | **BSD-3** | 3 | Clases base de la suite |
+| [.../windisch](https://github.com/Laboratory-for-Energy-Systems-Analysis/windisch) | **BSD-3** | 2 | ACV de **aerogeneradores** |
+| [.../relics](https://github.com/Laboratory-for-Energy-Systems-Analysis/relics) | **BSD-3** | 1 | Indicadores de ciclo de vida de **extracción de recursos** (cuello de botella de minerales críticos) |
+
+> **Enlace entre KBs, y no es decorativo:** `carculator` + `carculator_truck` + `carculator_bus`
+> cubren exactamente el objeto de la KB de **automotive**, que en su pase 18 midió
+> `life cycle` 0. Un ACV prospectivo de flota es el mismo artefacto para las dos industrias.
+
+### 🔴 openLCA: **familia de licencia nueva para esta KB (MPL-2.0)** y tres regímenes graduados
+
+`GreenDelta` publica el openLCA (la herramienta de ACV de escritorio más adoptada) en **15+ repos
+MPL-2.0**, y la licencia se leyó en bytes: **banda MPL-2.0 = 16.725-16.726 B** (nueva huella, a
+sumar a MIT 1.059-1.176 B, Apache-2.0 11.336-11.380 B y NCSA 3.355 B).
+
+| Artefacto | Repo | Licencia (bytes) | ★ | Régimen |
+|---|---|---|---|---|
+| **La aplicación** | [GreenDelta/olca-app](https://github.com/GreenDelta/olca-app) | **MPL-2.0**, 16.726 B | 273 | Copyleft **por archivo** |
+| Los módulos | [GreenDelta/olca-modules](https://github.com/GreenDelta/olca-modules) | **MPL-2.0**, 16.726 B | 58 | Copyleft por archivo |
+| API Python | [GreenDelta/olca-ipc.py](https://github.com/GreenDelta/olca-ipc.py) | **MPL-2.0**, 16.726 B | 45 | Copyleft por archivo |
+| API TypeScript | [GreenDelta/olca-ipc.ts](https://github.com/GreenDelta/olca-ipc.ts) | **MPL-2.0** | 8 | Copyleft por archivo |
+| Editor de EPD/ILCD | [GreenDelta/epd-editor](https://github.com/GreenDelta/epd-editor) | **MPL-2.0**, 15.581 B (`.md`) | 7 | Copyleft por archivo |
+| **El esquema** | [GreenDelta/olca-schema](https://github.com/GreenDelta/olca-schema) | ✅ **CC0-1.0**, 1.300 B | 24 | **Dominio público** |
+| **Los métodos LCIA (datos)** | [GreenDelta/data](https://github.com/GreenDelta/data) | ⚠️ **CC-BY-SA-4.0**, 20.139 B (`License.txt`) | 4 | **Share-alike** |
+| El marco de licenciamiento **de datos** | [GreenDelta/olca-license](https://github.com/GreenDelta/olca-license) | **MPL-2.0**, 16.725 B | 3 | Copyleft por archivo |
+
+**Es el gradiente más deliberado que esta KB ha medido, y está graduado por *tipo de artefacto*:
+especificación en dominio público, código en copyleft débil, datos en *share-alike*.** Las tres
+decisiones son coherentes entre sí y ninguna es accidental.
+
+🔴 **Y la última fila es el patrón «herramienta permisiva, registro restringido» hecho software:**
+`olca-license` es *«a data library licensing framework for openLCA»* — **un componente cuyo
+propósito es hacer cumplir el licenciamiento de las bibliotecas de datos de pago** (openLCA Nexus,
+ecoinvent). Es la **quinta** aparición del patrón en esta KB y **la primera en que la restricción
+no es una condición del proveedor de datos sino un módulo que el proveedor de la herramienta
+escribe, mantiene y distribuye bajo licencia abierta.** El mecanismo de cobro es open source.
+
+### ⚠️ Dos defectos de verificación que este plano disparó **a la vez** en un repo de 273★
+
+`GreenDelta/olca-app` tiene su licencia en **`master/LICENSE.txt`**: rama `master` (no `main`)
+**y** grafía con extensión `.txt`. Una sonda a `main/LICENSE` —la que haría cualquier verificador
+razonable— devuelve 404 y habría registrado **«sin licencia» para el openLCA**. Es la
+**concurrencia simultánea** del defecto del pase 18 de automotive (404 en `main` ≠ ausencia) y de
+T119a (`raw.githubusercontent` distingue mayúsculas y hay varias grafías). Las dos reglas ya
+estaban escritas por separado; **este plano demuestra que hay que aplicarlas juntas, porque el
+producto cartesiano es lo que falla, no cada eje.**
+
+### El copyleft está en la GUI — **segunda confirmación independiente, en un plano distinto**
+
+| Repo | Licencia | ★ | Qué es |
+|---|---|---|---|
+| [LCA-ActivityBrowser/activity-browser](https://github.com/LCA-ActivityBrowser/activity-browser) | ⚠️ **LGPL-3.0**, 7.651 B | 211 | **GUI de Brightway** |
+| [merce-fra/PELCA](https://github.com/merce-fra/PELCA) | ⚠️ **LGPL-3.0**, 42.802 B | 16 | ACV de **electrónica de potencia** (Mitsubishi Electric R&D Europe) |
+| [IfcLCA/IfcLCA](https://github.com/IfcLCA/IfcLCA) | ⚠️ **AGPL-3.0**, 34.523 B | 39 | ACV de entorno construido sobre IFC |
+| [hubblo-org/cabestan](https://github.com/hubblo-org/cabestan) | ✅ **Apache-2.0**, 11.336 B | 16 | Normaliza inventario TIC para huella de carbono digital |
+| [lxzxl/carbonink](https://github.com/lxzxl/carbonink) | ✅ **MIT**, 1.066 B | 4 | App de escritorio *local-first* de contabilidad GEI |
+
+El pase 24 midió, en el plano de refino: *«lo único copyleft es la interfaz gráfica»* (DWSIM
+GPL-3.0 sobre física permisiva). **Aquí ocurre lo mismo con otros actores y otra licencia:**
+`activity-browser` LGPL-3.0 sobre `brightway2-*` BSD-3. Dos planos independientes, dos
+comunidades distintas, mismo reparto. **Es una regla de la computación científica abierta, no una
+casualidad del plano del refino (T129):** el motor es permisivo y el copyleft se concentra en la
+capa que un producto no necesita redistribuir.
+
+⚠️ **Y la banda de bytes NO sirve para LGPL-3.0:** `activity-browser` 7.651 B y `PELCA` 42.802 B
+tienen **el mismo SPDX ID** con un factor **5,6×** de diferencia, porque LGPL-3.0 se distribuye o
+como el fichero corto de *«additional permissions»* (que incorpora la GPL-3 por referencia) o como
+el texto concatenado completo. **Contraejemplo concreto a la huella por tamaño (T130).**

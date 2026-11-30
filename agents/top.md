@@ -1509,3 +1509,102 @@ el núcleo del modelo de mínimo costo, es auditable y es política pública. El
 compara escenarios, explica el porqué y arma el expediente — y la decisión queda en el solver,
 con el humano en el lazo que el propio PESGM 2026 describe. Ver `compose/patterns.md`
 **Receta 70**.
+
+---
+
+## Pase 25 (2026-11-30) — la capa agéntica del plano de huella de carbono **existe, es china y la pieza agéntica es la única sin licencia**
+
+**Plano: Análisis de Ciclo de Vida (ACV), huella de carbono de producto y reporte ESG.** Elegido
+por **grep de control sobre el corpus clonado antes de buscar**, y en los dos idiomas (T88):
+`Brightway` 0, `openLCA` 0, `ecoinvent` 0, `activity-browser` 0, `life cycle assessment` 0,
+`carbon footprint` 0, `PCF` 0, `CBAM` 0, `Scope 3` 0, `GHG Protocol` 0, `CSRD` 0, `ESRS` 0,
+`EPD` 0, `emission factor` 0, `embodied carbon` 0, `digital product passport` 0, `PACT` 0,
+`WBCSD` 0, `ecoinvent` 0, `SimaPro` 0, `ACV` 0, `huella de carbono` 1, `factor de emision` 0 —
+**41 de 44 términos en cero**.
+
+🔴 **Y el dato que decide que este plano era el hueco correcto: `ESG` aparece UNA sola vez en toda
+la KB, cuando el `README` lleva 25 pases anunciando «ESG reporting agents» en su propia
+descripción.** No era un plano olvidado: era el plano **prometido en la portada y nunca
+inventariado**. Primera vez que el grep de control se corre contra la *descripción del propio
+repositorio* y no sólo contra el vocabulario del dominio — y es la comprobación más barata que
+esta KB podía hacerse y no se hizo en 24 pases.
+
+⚠️ **Los 3 contadores no nulos son contaminación y se verificaron uno por uno, no se asumieron:**
+las 11 apariciones de `ciclo de vida` son todas el sentido **de ingeniería** (O&M de eólica
+marina, `WAVES`, despliegue de servicios), no el ambiental; `premise` 1 es `on-premise`; y la única
+`huella de carbono` es **intensidad horaria de red** (`open-grid-emissions`, sólo EE. UU.), que es
+una magnitud distinta de la huella de producto. **Un contador no nulo no cierra un plano: hay que
+abrir las coincidencias** (T121 aplicado al grep de control y no sólo al buscador).
+
+### El hallazgo: TianGong (Universidad de Tsinghua) — y **revierte T114, publicado en el pase anterior**
+
+El pase 24 cerró con T114: *«cero artefactos de origen asiático o del Golfo»* — la región que
+construye el 71 % de la capacidad nueva escribe el 0 % de las herramientas abiertas. **Ese
+enunciado es falso un pase después, y la refutación es grande, activa y MIT.**
+
+`tiangong-lca` es una organización de **21 repositorios** que publica el stack completo de ACV:
+especificación de datos, base de inventario, plataforma, CLI, SDKs — **y la capa agéntica**. Origen
+establecido **por evidencia del artefacto, no por el apellido del autor (T104)**: la propia
+Universidad de Tsinghua lo publica en `tsinghua.edu.cn/enven/info/1088/2348.htm` (Escuela de Medio
+Ambiente), la documentación vive en `docs.tiangong.earth`, el servicio en `lca.tiangong.earth`, y
+la base está descrita en *Journal of Industrial Ecology* (2026) como base ILCD de procesos unitarios
+**de China**. **17 de los 21 repos tienen push de los últimos 6 días.**
+
+| Agente / artefacto | Repo | Licencia (leída en bytes) | ★ | Push | Qué hace |
+|---|---|---|---|---|---|
+| **MCP de ACV** | [tiangong-lca/mcp](https://github.com/tiangong-lca/mcp) | **MIT**, 1.063 B | 9 | 2026-11-29 | Servidor **Model Context Protocol** que conecta agentes a la base de inventario TianGong. **Es el primer MCP de dominio ACV que esta KB tabula.** |
+| **Producción de inventario asistida** | [tiangong-lca/foundry](https://github.com/tiangong-lca/foundry) | **MIT**, 1.063 B | 0 | 2026-11-30 | Investigación, **producción, validación** y revisión de datos de inventario (LCI) asistida por IA. Es la tarea caro-manual del ACV. |
+| *Skills* de ACV | [tiangong-lca/agent-skills](https://github.com/tiangong-lca/agent-skills) | 🔴 **SIN LICENCIA** (24 sondas + 2.º oráculo) | 7 | 2026-11-27 | *Skills* y flujos reutilizables de agente para descubrimiento y validación de datos ACV |
+| Motor ACV con MCP | [ccomb/volca](https://github.com/ccomb/volca) | **Apache-2.0**, 11.357 B | 12 | 2026-11-30 | Motor ACV rápido que expone **API + librería Python + CLI + MCP** en un solo artefacto |
+| *Skills* de reporte ESG | [vaquarkhan/esg-compliance-agent-skills](https://github.com/vaquarkhan/esg-compliance-agent-skills) | **MIT**, 1.090 B | 2 | 2026-09-05 | Pipeline de reporte de sostenibilidad empaquetado como *skills* de agente |
+| Huella **del propio agente** | [Thomaszhou22/agent-carbon-tracker](https://github.com/Thomaszhou22/agent-carbon-tracker) | **MIT**, 1.068 B | 8 | 2026-07-30 | Mide el consumo del agente LLM (base EcoLogits). **Dirección inversa: no la huella del producto, la del agente** |
+| Enrutado por carbono | [stevensu04/eco-router-mcp](https://github.com/stevensu04/eco-router-mcp) | **MIT**, 1.094 B | 1 | 2026-09-22 | MCP que elige la región de nube de menor carbono |
+| Informe ESG con RAG | [jessepcc/esg-agent-report](https://github.com/jessepcc/esg-agent-report) | **MIT**, 1.067 B | 2 | 2025-05-01 | Agente LLM que redacta informe ESG. Se registra; **no se propone** (sin push en 19 meses) |
+| MCP de factores | [carbonstop/ccdb-mcp](https://github.com/carbonstop/ccdb-mcp) | 🔴 **SIN LICENCIA** | 1 | 2026-09-09 | MCP de búsqueda y comparación de factores de emisión |
+
+**Son 9 filas reales y verificadas. No hay fila de ejemplo ni encabezado tabulado como dato.**
+
+### 🔴 El gradiente de licencia de TianGong corre por **capa funcional**, y la pieza agéntica cae del lado malo
+
+Leído byte a byte en los 12 repos sondeados (banda MIT **1.063-1.077 B**, coherente con la banda
+1.059-1.176 B medida en los pases 20, 21 y 23 — **cuarta confirmación de T90**):
+
+| Capa | Repos | Licencia |
+|---|---|---|
+| **Lo que DECLARA el dato** | `tidas-spec`, `tidas-toolkit`, `tidas-sdks`, `data`, `pcr`, `docs`, `knowledge-base` | ✅ **MIT** |
+| **Lo que USA el dato** | `platform`, `cli`, `mcp`, `foundry`, `edge-functions` | ✅ **MIT** |
+| **Lo que CALCULA** | [`worker`](https://github.com/tiangong-lca/worker) — motor LCIA, *solver* matricial | 🔴 **sin licencia** |
+| **Lo que GOBIERNA** | [`database`](https://github.com/tiangong-lca/database) (esquema+RLS), [`identity-center`](https://github.com/tiangong-lca/identity-center) (SSO), [`release-workflows`](https://github.com/tiangong-lca/release-workflows), [`web-portal`](https://github.com/tiangong-lca/web-portal) | 🔴 **sin licencia** |
+| **Lo que AGENTIZA** | [`agent-skills`](https://github.com/tiangong-lca/agent-skills) | 🔴 **sin licencia** |
+
+**El eje es nuevo para esta KB.** El pase 18 de automotive midió «lo que MIDE el vehículo es MIT, lo
+que EMITE EL DOCUMENTO LEGAL no está licenciado» — eje *instrumento vs. autoridad*. Aquí el eje es
+**declarar vs. calcular y gobernar**: puedes leer el dato y hablar el protocolo, y **no puedes
+reutilizar legalmente el solver, el esquema ni las skills**. Comercialmente es la versión
+**incómoda** del patrón: el motor de cálculo se reescribe (es álgebra matricial conocida y
+`brightway2-calc` BSD-3 ya lo hace), pero **la pieza que convertiría esto en la respuesta agéntica
+del plano — `agent-skills`, 7★, el repo con más estrellas de los cinco sin licencia — es
+precisamente la que no se puede tomar.**
+
+> **Y las 5 ausencias están confirmadas con DOS oráculos**, no con una sonda: 24 sondas de archivo
+> (3 ramas × 8 grafías, por la lección del pase 18 de automotive — un 404 en `main` no es una
+> licencia ausente) **y** `search/repositories` devolviendo `NOLIC` para los cinco. Los 7 MIT se
+> leyeron del archivo. **Ninguna fila de esta tabla depende de un solo oráculo.**
+
+### El cero agéntico de este plano es **falso, y lo fabricó mi propia consulta** (T127)
+
+`LCA agent LLM life cycle assessment` → **`total_count` 0**. `emission factor database open source`
+→ **0**. Y sin embargo `tiangong-lca/mcp` existe con 9★ y su descripción dice literalmente
+*«MCP server connecting AI agents to TianGong LCA database»*.
+
+**La causa es el AND implícito del texto libre:** la descripción contiene `agents` y `LCA` pero no
+`LLM` ni `life cycle assessment`, así que **cuantos más términos «precisos» añadí, más seguro era
+el cero**. Es la quinta variante de cero silencioso de esta KB y la primera **autoinfligida**: las
+cuatro anteriores (T91 renombre, T94 fork, T103 un 422, T120 dueño en texto libre) son defectos
+del índice; ésta es un defecto de **quien escribe la consulta**.
+
+**La cadena que sí funcionó, y es reutilizable:** `topic:life-cycle-assessment` → apareció
+`tiangong-lca/data` → **enumeré el dueño con `user:tiangong-lca`** → 21 repos. Es exactamente la
+regla que el pase 18 de automotive dejó escrita (*«`org:dvsa` debería ser una pata estándar antes
+de declarar vacío un tier»*), **confirmada ahora en una segunda industria y con una organización
+que no es un regulador sino una universidad.** Ver Receta 82.

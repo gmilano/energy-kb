@@ -57,6 +57,30 @@ núcleo abierto**, no competir con GridOS.
 
 ### North America
 
+### Pase 25 (2026-11-30) — ACV y huella de carbono: la obligación llegó a su **primera fecha real** y el Noveno Circuito la partió en dos
+
+- 🔴 **California SB 253 — la primera entrega ya ocurrió, hace 20 días.** El reglamento de **CARB**
+  entró en vigor el **2026-10-12** tras la aprobación de la OAL, y los **primeros informes de
+  Alcance 1 y 2 vencieron el 2026-11-10** (fecha ya prorrogada tres meses desde el objetivo
+  anterior de agosto). **Para el año de reporte 2026 sólo se exigen Alcance 1 y 2.**
+- 🔴 **Y el 2026-11-09, un día antes del vencimiento, el Noveno Circuito partió la ley en tres:**
+  mantuvo en vigor el reporte de **Alcance 1 y 2**, **devolvió el Alcance 3 al tribunal de
+  instancia**, y dejó en pie la suspensión de **SB 261**. **El Alcance 3 queda desplazado a 2027.**
+  ⚠️ Una fuente describe el fallo como medida cautelar preliminar y **no** sentencia de fondo:
+  se cita como **provisional**, no como régimen definitivo.
+- ⚠️ **No verificado:** cuántas empresas presentaron efectivamente antes del 2026-11-10, y si
+  aplica un requisito de aseguramiento en 2026 — las fuentes consultadas **se contradicen** y
+  varias son anteriores al fallo del 9 de noviembre. No se usa como base de una promesa.
+- **Origen del software: NA sigue escribiendo el motor.** `brightway2-*` (BSD-3) tiene desde 2026
+  una entidad comercial titular del copyright (**Brightway Labs GmbH**), y los artefactos
+  agénticos permisivos del plano son de autoría individual norteamericana y europea
+  (`agent-carbon-tracker` MIT, `eco-router-mcp` MIT).
+- **La forma del engagement en NA es distinta a la del resto del plano:** el cliente **ya entregó**
+  Alcance 1 y 2 con hoja de cálculo y necesita (a) **reproducibilidad auditable** del número que
+  presentó y (b) estar listo para Alcance 3 en 2027, que es donde el ACV deja de ser contabilidad y
+  pasa a ser **modelado de cadena de suministro** — y por tanto donde entra `premise`/Brightway y
+  el intercambio PACT. **La ventana es de 12 meses y la fecha ya existe.**
+
 **Contexto regulatorio (verificado)**: el **18 de junio de 2026** FERC emitió *show-cause orders* a
 seis operadores de red — **PJM, MISO, SPP, CAISO, ISO-NE y NYISO** — dándoles **60 días** para
 defender o reformar sus marcos de interconexión de cargas grandes. **No se creó una regla nacional
@@ -1020,6 +1044,47 @@ expediente, no de lazo cerrado.
 
 
 ### EMEA
+
+### Pase 25 (2026-11-30) — ACV y huella de carbono: EMEA es donde la obligación **ya es exigible**, y el régimen se simplificó en el mismo año
+
+- 🔴 **CBAM en régimen definitivo desde el 2026-01-01.** El estatus de **declarante CBAM
+  autorizado** es **obligatorio** para importar bienes CBAM al territorio aduanero de la UE desde
+  esa fecha. **La primera declaración anual cubre las importaciones de 2026 y vence el
+  2027-09-30.** Un solicitante que presentó su solicitud antes del **2026-03-31** puede seguir
+  importando provisionalmente hasta que la autoridad resuelva.
+- ⚠️ **Detalles en conflicto entre fuentes, y se declaran como tales:** el umbral de exención de
+  **50 t/año** (que sustituyó al umbral por valor) — **las fuentes discrepan sobre si electricidad
+  e hidrógeno quedan excluidos de esa exención**, con una afirmando que el importador de
+  electricidad o hidrógeno necesita autorización *siempre*, sea la cantidad que sea. **Para energy
+  esa discrepancia es precisamente la que importa** y hay que resolverla contra el texto del
+  Reglamento, no contra guías de proveedor. También están en conflicto el calendario de compra y
+  entrega de certificados (50 % de tenencia trimestral desde 2027 vs. compra y entrega desde
+  febrero de 2027). El factor de asignación gratuita decrece desde **97,5 % en 2026** hasta 0 % en
+  2034.
+- **CSRD, tras el Ómnibus I — el ámbito se estrechó:** la Directiva **(UE) 2026/470** limita el
+  reporte ESRS y de Taxonomía a entidades de la UE con **>1.000 empleados y >450 M€ de volumen de
+  negocio**, y **saca a las pymes cotizadas** del ámbito obligatorio; aplica a ejercicios que
+  comiencen a partir del **2027-01-01**. Las ESRS revisadas (Reglamento Delegado **(UE) 2026/1563**)
+  **recortan los puntos de dato obligatorios en más del 60 %** y el total en más del 70 %, y
+  **eliminan las normas sectoriales**. ⚠️ Las fechas del trámite (adopción 2026-07-03, publicación
+  2026-09-21, entrada en vigor 2026-11-10) **están en conflicto entre fuentes** y varias guías
+  siguen describiendo las ESRS revisadas como borrador: se citan con la reserva y se verifican
+  contra el *Diario Oficial* antes de usarse en una propuesta.
+- 🔴 **La lectura estratégica, y es contraintuitiva: el régimen obligatorio se ABLANDÓ y el
+  fronterizo se ENDURECIÓ el mismo año.** CSRD cubre menos empresas con menos puntos de dato;
+  CBAM empezó a cobrar. **El trabajo se desplazó de *reportar sobre uno mismo* a *demostrar el
+  carbono incorporado de lo que se importa*** — que es un problema de ACV de producto y de
+  cadena, no de memoria de sostenibilidad.
+- **Origen del software: EMEA escribe casi todo el stack de ACV.** openLCA (GreenDelta, Alemania,
+  MPL-2.0, 273★), Brightway (Suiza/Alemania, BSD-3), `premise` y la suite completa del **Paul
+  Scherrer Institute** (Suiza, BSD-3/MIT, 22 repos), `lca_algebraic` (Mines Paris, BSD-2),
+  `optimex` (RWTH Aachen, BSD-3), `PELCA` (Mitsubishi Electric R&D **Europe**, LGPL-3.0),
+  `cabestan` (hubblo, Francia, Apache-2.0), y **PACT/WBCSD** (Ginebra).
+- 🔴 **El hueco de EMEA es el que paga: CBAM no tiene software abierto.** La consulta
+  `CBAM carbon border adjustment` devuelve **33 repos en total**, el techo es **3★**, y **casi
+  todos sin licencia**; el único MIT real es [`jndunlap/cbam-api`](https://github.com/jndunlap/cbam-api)
+  (**MIT**, 1.071 B, 2★, push 2025-11-24, autor único). **El régimen con la fecha más dura del
+  plano tiene el inventario abierto más pobre del plano.**
 
 **Contexto regulatorio (verificado con matices)**: la Comisión publicó en **junio de 2026** la
 hoja de ruta **COM(2026) 501** de digitalización e IA en energía, que compromete construir
@@ -2157,6 +2222,43 @@ credibilidad más fuerte disponible para una propuesta europea.
 
 ### APAC
 
+### Pase 25 (2026-11-30) — ACV y huella de carbono: **APAC dejó de ser sólo el activo y pasó a escribir la herramienta** (revierte T114)
+
+- 🔴 **El hallazgo del pase, y contradice lo que esta KB publicó hace un pase.** T114 (pase 24)
+  afirmó *«cero artefactos de origen asiático o del Golfo»*. **`tiangong-lca` son 21 repositorios,
+  17 con push en los últimos 6 días**, que publican el stack ACV completo de la **Universidad de
+  Tsinghua** (Escuela de Medio Ambiente): la especificación de datos **TIDAS**, una base de
+  inventario **ILCD de procesos unitarios de China**, plataforma, CLI, SDKs y **servidor MCP** —
+  con el núcleo en **MIT leído byte a byte** (banda 1.063-1.077 B).
+  Región establecida **por evidencia del artefacto (T104)**: `tsinghua.edu.cn/enven/info/1088/2348.htm`,
+  `docs.tiangong.earth`, `lca.tiangong.earth`, y artículo en *Journal of Industrial Ecology* (2026).
+  TIDAS se presentó en la **Shanghai International Carbon Neutrality Expo de 2025**.
+  ⚠️ **No verificado:** el objetivo de listar ~4.000 procesos unitarios en GLAD es un plan citado
+  en material más antiguo, no un estado confirmado.
+- ⚠️ **Pero el gradiente de licencia deja fuera lo que más se querría (T128):** `worker` (motor
+  LCIA y *solver*), `database` (esquema + RLS), `identity-center`, `release-workflows`,
+  `web-portal` y **`agent-skills`** están **sin licencia** (24 sondas de archivo + segundo oráculo).
+  **Lo que declara y usa el dato es MIT; lo que lo calcula y lo gobierna, no.**
+- **El ETS chino, que es el motor de demanda del dato:** el mercado nacional cubre ya generación
+  **más acero, cemento y aluminio** — **3.680 emisores clave** y **~8,3 Gt CO₂**, es decir **>65 %**
+  del total nacional (962 cementeras, 232 acerías, 97 plantas de aluminio). Umbral de inclusión
+  **26.000 t CO₂e/año** (notificación de enero de 2026); el plan de asignación de 2026 se emitió a
+  principios de septiembre de 2026, con asignación **gratuita y por intensidad** para los tres
+  sectores nuevos. Precio **~94,40 CNY/t** el 2026-09-04. El viceministro anunció el 2026-08-13 la
+  extensión a **petroquímica y química**; papel y aviación civil en preparación.
+  ⚠️ **Las fuentes discrepan** en la cobertura (60 / 65 / 70 %) y en la fecha de incorporación de
+  los tres sectores (marzo de 2025 vs. 2026 como primer año completo de cumplimiento): se cita el
+  rango, no un punto.
+- **El acoplamiento que crea la oportunidad:** el acero y el aluminio chinos exportados a la UE
+  **caen bajo CBAM**, cuyo período definitivo arrancó en enero de 2026. **La misma tonelada necesita
+  un número de carbono verificable en dos regímenes a la vez**, y TianGong es la única base de
+  inventario **MIT** que cubre procesos unitarios chinos. Ésa es la costura de la Receta 83.
+- **Regulación de IA, por si el entregable lleva modelo dentro:** la ley marco de IA de **Corea del
+  Sur** entró en vigor el **2026-01-22** (primera legislación nacional integral de IA en
+  Asia-Pacífico) y la de **Australia** el **2026-03-01**. La **ADB** atribuye la tasa de adopción
+  de IA del **33 %** en el sector energético de la región a falta de política, gobernanza y
+  estándares — no a falta de tecnología.
+
 **Contexto regulatorio (verificado)**: en **diciembre de 2025**, la **NDRC y la NEA de China**
 emitieron guía sobre el uso de IA en planificación de red, gestión de equipamiento, operación y
 seguridad — es la política pública más explícita del mundo sobre IA en red eléctrica. En general,
@@ -3234,6 +3336,45 @@ trabajo de un pase futuro.
 
 
 ### LATAM
+
+### Pase 25 (2026-11-30) — ACV y huella de carbono: LATAM **tiene la infraestructura de datos pública y gratuita**, y el calendario regulatorio se cierra este mes
+
+- 🔴 **SICV Brasil — y es un hallazgo de categoría distinta a un repo.** El **Ibict** (Instituto
+  Brasileiro de Informação em Ciência e Tecnologia, gobierno federal) mantiene desde **2015** el
+  **Banco Nacional de Inventários do Ciclo de Vida**, con **más de 200 inventarios públicos** y
+  acceso **gratuito**, mayoritariamente del **sector agropecuario**, con **doble revisión**
+  (calidad y datos) antes de publicar. Origen en una cooperación de **2004 con la EMPA** suiza, y
+  consolidación financiada por los **Diálogos Setoriais UE-Brasil**. En 2025 se propuso por enmienda
+  parlamentaria que el SICV sea el **repositorio nacional** de inventarios; en mayo de 2026,
+  Ibict e **IBEC** acordaron ampliar inventarios con foco en economía circular.
+  ➡️ **Es el contraste exacto con el patrón del plano:** en el resto del mundo el dato de
+  inventario es el peaje de pago (ecoinvent, Nexus); **en Brasil el dato nacional es público y
+  gratuito y lo publica el Estado.**
+  ⚠️ **Reserva de instrumento, declarada:** el SICV es una **base de datos con portal
+  (`sicv.acv.ibict.br`), no un repositorio de código** — no aporta ninguna dirección de GitHub y
+  **no se tabula como repo**. No se encontró API pública documentada ni código abierto del sistema.
+- **SBCE — el mercado regulado brasileño está en su recta final, con fecha de este mes:** Ley
+  **15.042/2024**; el **CTCP** se reunió por primera vez en marzo de 2026 y publicó un paquete de
+  resoluciones el **2026-05-12**; el Ministerio de Hacienda publicó la lista sectorial preliminar
+  el **2026-05-19**; la **SEMC fijó como meta cerrar toda la regulación secundaria a final de
+  2026**. Obligación de monitoreo y reporte para emisores de **>10.000 t CO₂e/año**, con exigencias
+  más estrictas desde diciembre de 2026 y **reporte de emisiones a partir de 2027**; fase plena de
+  *trading* con tope y Plan Nacional de Asignación proyectada hacia **2030**.
+  ⚠️ Al **2026-10-12** el reglamento de implementación **aún no había sido adoptado**, y se señalan
+  problemas abiertos de registro, contabilidad y **doble conteo** por el vínculo con el mercado
+  voluntario. **Las fuentes discrepan en el calendario**: se cita la meta, no una certeza.
+- **Software propio del plano: medido, y el resultado es cero con un matiz.** No se encontró
+  ninguna herramienta de ACV de origen latinoamericano en el inventario de este pase. **El
+  patrón del pase 24 no se repite aquí**: allí LATAM tenía la herramienta de referencia del plano
+  (DWSIM, brasileño, 548★); en ACV no aparece ninguna.
+  ⚠️ **Y la única presencia «LCA» latinoamericana que devuelve el buscador es un falso positivo que
+  conviene conocer:** `rendafixa/rendafixa.github.io` (**132★**) es una calculadora de **renta fija
+  brasileña**, donde *LCA* significa **Letra de Crédito do Agronegócio** — quinto significado del
+  homónimo (T125). **La contaminación del término tiene marca regional, y es la de esta región.**
+- **La restricción física, que condiciona cualquier promesa:** Moody's sostiene que el crecimiento
+  de IA en la región dependerá más de la **oferta eléctrica y la capacidad de red** que de la
+  demanda; capacidad de *data center* ~**2.340 MW** a principios de 2026, creciendo 15-20 % anual.
+  ⚠️ Cifra de una sola fuente secundaria en portugués: **no verificada**.
 
 **Hallazgo de oferta — se rompe el patrón "LATAM no produce repos"**: pases anteriores de esta
 rotación registraron, industria tras industria, **cero repos de origen LATAM**. En energy eso es
@@ -4561,6 +4702,47 @@ rasgo regional.
 
 
 ### Global
+
+### Pase 25 (2026-11-30) — ACV y huella de carbono: la pregunta de compra no es «¿es open source?» sino **«¿qué capa es abierta?»**
+
+**Tres organizaciones del mismo plano, las tres «abiertas», y ninguna abre lo mismo.** Tabla de
+decisión construida con licencias **leídas en bytes del archivo**, no de la API:
+
+| Capa | openLCA / GreenDelta (DE) | PACT / WBCSD (CH) | TianGong / Tsinghua (CN) | Brightway (CH/DE) |
+|---|---|---|---|---|
+| Especificación / esquema | ✅ **CC0-1.0** | 🔴 **licencia propia, no comercial** | ✅ **MIT** | — |
+| Código / implementación | ⚠️ **MPL-2.0** (copyleft por archivo) | ✅ **MIT** | ✅ **MIT** | ✅ **BSD-3** |
+| Motor de cálculo | ⚠️ **MPL-2.0** | — | 🔴 **sin licencia** | ✅ **BSD-3** |
+| Datos de inventario | ⚠️ **CC-BY-SA-4.0** + Nexus de pago | — (datos del emisor) | ✅ **MIT** | 🔴 **ecoinvent, de pago** |
+| GUI | ⚠️ MPL-2.0 | — | ✅ MIT | ⚠️ **LGPL-3.0** (`activity-browser`) |
+| Capa agéntica | — | — | 🔴 **`agent-skills` sin licencia** | — |
+
+**Lecturas que esta tabla permite y que una etiqueta «open source» no permitiría:**
+
+1. **La ruta 100 % permisiva y redistribuible existe, y es una sola:** `brightway25` + `premise` +
+   la suite del **PSI** + `lca_algebraic` (todo BSD-2/BSD-3/MIT) — **pero su dato de referencia
+   (ecoinvent) es de pago**. Lo abierto es el cálculo; lo que cuesta es el inventario.
+2. **La única combinación donde el dato *también* es permisivo es TianGong (MIT)** — y a cambio el
+   *solver* y el plano de gobierno no tienen licencia. **No existe, hoy, la opción
+   permisiva-de-punta-a-punta con dato incluido.**
+3. **PACT invierte la expectativa:** el consorcio publica sus **implementaciones en MIT** y
+   **restringe la norma**. El código se toma; el documento normativo **se enlaza, no se empaqueta**.
+4. **El copyleft está sistemáticamente en la GUI** (T129), que es la capa que un producto no
+   necesita redistribuir. **Es la restricción más fácil de cumplir del plano.**
+
+🔴 **El patrón «herramienta permisiva, registro restringido» llega a su quinta aparición y por
+primera vez el mecanismo de cobro es software abierto:**
+[`GreenDelta/olca-license`](https://github.com/GreenDelta/olca-license) (MPL-2.0) es
+*«a data library licensing framework for openLCA»* — el proveedor de la herramienta **escribe,
+mantiene y publica abiertamente el componente que hace cumplir el licenciamiento de los datos de
+pago**.
+
+**La asimetría regulatoria global, en una línea:** el régimen **obligatorio** más duro del plano
+(**CBAM**, exigible desde 2026-01-01) tiene **33 repos, techo 3★ y casi ninguno con licencia**;
+el régimen **voluntario** de industria (**PACT**) tiene especificación versionada, servicios de
+conformidad y de directorio **en MIT y con push de hoy**. **El código abierto siguió al consenso
+de industria, no a la obligación legal** — y eso localiza la partida facturable: donde hay fecha
+legal y no hay código.
 
 > Sección añadida en el pase 23 (2026-11-30) para **completar el vocabulario cerrado de cinco
 > regiones**. Hasta este pase, `## Opportunities by region` tenía cuatro subsecciones (North

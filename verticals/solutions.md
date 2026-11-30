@@ -1362,3 +1362,99 @@ versionado de supuestos y la conversación con el regulador. Eso es exactamente 
 > abierta sirve para **iterar diseño, cribar escenarios y discutir coste**; el expediente que firma
 > la certificación sigue pasando hoy por la herramienta reconocida. Prometer lo contrario es la
 > forma más rápida de perder la cuenta en la fase de *due diligence* técnica. Ver T113.
+
+---
+
+## Pase 25 (2026-11-30) — la vertical de huella de producto es un **protocolo**, no una plataforma; y su especificación **no es open source** aunque sus implementaciones lo sean
+
+### Las plataformas reales del plano ACV (el «Odoo» de este dominio existe y es openLCA)
+
+| Plataforma | Repo / sitio | Licencia (leída en bytes) | Qué es | Cómo se customiza con IA encima |
+|---|---|---|---|---|
+| **openLCA** | [GreenDelta/olca-app](https://github.com/GreenDelta/olca-app) | **MPL-2.0**, 16.726 B | La herramienta de ACV de escritorio más adoptada (273★; v2.7 del 2026-08-31). Sin coste de licencia | Expone **IPC/gRPC**: [olca-ipc.py](https://github.com/GreenDelta/olca-ipc.py) (MPL-2.0, 45★) deja a un agente leer y escribir el modelo sin tocar la GUI. Es la costura limpia |
+| **TianGong LCA** | [tiangong-lca/platform](https://github.com/tiangong-lca/platform) | **MIT**, 1.063 B | Workbench ACV en nube **y auto-desplegable con Docker** (`lca.tiangong.earth`). Tsinghua | Trae su propio [MCP](https://github.com/tiangong-lca/mcp) (MIT): el agente entra por protocolo, no por *scraping* |
+| **Activity Browser** | [LCA-ActivityBrowser/activity-browser](https://github.com/LCA-ActivityBrowser/activity-browser) | ⚠️ **LGPL-3.0**, 7.651 B | GUI de Brightway (211★) | Útil como banco de validación humana; **el producto se construye sobre `brightway25` BSD-3, no sobre esta GUI** |
+| **Editor de EPD** | [GreenDelta/epd-editor](https://github.com/GreenDelta/epd-editor) | **MPL-2.0**, 15.581 B | Editor de *Environmental Product Declarations* en formato ILCD+EPD | La EPD es el entregable regulado: aquí entra extracción y validación asistida |
+| Contabilidad GEI de escritorio | [lxzxl/carbonink](https://github.com/lxzxl/carbonink) | **MIT**, 1.066 B | App *local-first* de contabilidad de GEI (4★, push 2026-11-29) | Pequeña y joven; se registra como base customizable, no como producto |
+| Entorno construido | [IfcLCA/IfcLCA](https://github.com/IfcLCA/IfcLCA) | ⚠️ **AGPL-3.0**, 34.523 B | ACV de edificación desde IFC (39★) | **AGPL: si se expone como servicio hay que publicar el fuente.** Decisivo para un SaaS |
+
+### 🔴 PACT (WBCSD): el consorcio publica el código **y restringe la norma** — y el `NOASSERTION` era VERDADERO
+
+El intercambio de huella de carbono de producto entre empresas está normalizado por **PACT**
+(*Partnership for Carbon Transparency*, del World Business Council for Sustainable Development),
+con la *Technical Specification for PCF Data Exchange* **v3.0.3** sobre la *PACT Methodology v3*.
+`user:wbcsd` → **13 repos**, y la KB tenía cero.
+
+| Artefacto | Repo | Licencia (leída en bytes) | ★ | Push |
+|---|---|---|---|---|
+| **La especificación** | [wbcsd/data-exchange-protocol](https://github.com/wbcsd/data-exchange-protocol) | 🔴 **Licencia propia de WBCSD**, 15.869 B | 29 | 2025-12-11 |
+| Servicio de identidad/directorio | [wbcsd/pact-directory-service](https://github.com/wbcsd/pact-directory-service) | ✅ **MIT**, 1.107 B | 5 | 2026-11-30 |
+| Servicio de conformidad | [wbcsd/pact-conformance-service](https://github.com/wbcsd/pact-conformance-service) | ✅ **MIT**, 1.107 B | 6 | 2026-07-29 |
+| API de demostración | [wbcsd/pact-demo-api-ts](https://github.com/wbcsd/pact-demo-api-ts) | ✅ **MIT** | 0 | 2026-08-19 |
+| Esquema OpenAPI | [wbcsd/pact-openapi](https://github.com/wbcsd/pact-openapi) | 🔴 **sin licencia** (24 sondas + 2.º oráculo) | 3 | 2026-06-24 |
+
+**Lo que dice el archivo de licencia de la especificación, leído y citado — no inferido de su
+tamaño:** no contiene ninguna huella de Apache, MPL, GPL ni BSD (**0 coincidencias** de
+`Apache License`, `TERMS AND CONDITIONS FOR USE`, `Grant of Patent License`, `Mozilla`, `GNU`,
+`Redistribution and use in source`), y **`Open Source` aparece 0 veces**. Es un texto redactado a
+medida, con `Licensor` = *World Business Council for Sustainable Development*, definiciones propias
+de `Database Rights` y `Separate Derivative`, y 7 secciones con ley aplicable. La concesión de la
+§2.1 es *«non-exclusive, worldwide, royalty-free, non-sublicensable»* y se desglosa así:
+
+- §2.1(a) **reproducir, pero no compartir**;
+- §2.1(b) **crear derivados, pero no compartirlos**;
+- §2.1(c) compartir reproducciones **sólo No-Comercialmente**;
+- §2.1(d) compartir un *Separate Derivative* **sí comercialmente**.
+
+➡️ **Consecuencia operativa para un engagement, y es una restricción real:** las
+**implementaciones de referencia son MIT y se pueden tomar**, pero **el documento normativo que
+define la conformidad no se puede redistribuir comercialmente** ni sublicenciar. En un entregable
+de cliente se **enlaza** la especificación y se entrega el código; **no se empaqueta el texto de la
+norma**.
+
+🔴 **Y aquí esta KB estuvo a punto de publicar una fila falsa de una clase que ya tenía
+catalogada.** El `LICENSE.md` mide 15.869 B y su primera línea no vacía es `1  Definitions.` —
+exactamente el perfil de «Apache-2.0 al que le quitaron el encabezado», defecto que la KB de
+technology ya tabuló. Con esa hipótesis, la fila habría dicho *«Apache-2.0 declarado
+out-of-band»*. **La hipótesis era falsa y sólo se cayó al buscar las huellas del CUERPO.**
+
+**La corrección metodológica es más importante que el hallazgo (T124):** los pases 20, 21 y 24
+midieron `NOASSERTION` **falso** 3/3, 3/3 y 4/4, y construyeron un discriminador —*«preámbulo
+institucional + cuerpo canónico ⇒ falso negativo»*. **Este es el primer `NOASSERTION` VERDADERO de
+esta KB, y el discriminador apunta al lado equivocado**, porque WBCSD *es* una institución y el
+archivo *sí* son 15,8 KB de texto institucional. **Lo que faltaba comprobar no es si hay texto
+institucional, sino si debajo hay un cuerpo canónico.** El test correcto es *grep de las huellas
+del cuerpo*, nunca la forma del preámbulo ni el tamaño.
+
+### Comparación de los dos regímenes del plano, que corren en sentidos opuestos
+
+|  | **openLCA / GreenDelta** | **PACT / WBCSD** | **TianGong / Tsinghua** |
+|---|---|---|---|
+| Especificación / esquema | ✅ **CC0-1.0** (dominio público) | 🔴 **propia, no comercial** | ✅ **MIT** |
+| Código / implementación | ⚠️ **MPL-2.0** (copyleft por archivo) | ✅ **MIT** | ✅ **MIT** (salvo motor y gobierno) |
+| Datos | ⚠️ **CC-BY-SA-4.0** / Nexus de pago | — (los datos son del emisor) | ✅ **MIT** |
+| Motor de cálculo | ⚠️ MPL-2.0 | — | 🔴 **sin licencia** |
+
+**Ninguna de las tres organizaciones hace lo mismo, y las tres son «abiertas».** Para un
+engagement la pregunta nunca es *«¿es open source?»* sino **«¿qué capa es abierta, y es la capa que
+necesito redistribuir?»**.
+
+### El registro de datos sigue siendo el peaje — **quinta** confirmación del patrón
+
+| Dato | Quién | Acceso |
+|---|---|---|
+| **ecoinvent** (la base de inventario de facto) | ecoinvent Association | 🔴 **Pago.** [brightway-lca/ecoinvent_interface](https://github.com/brightway-lca/ecoinvent_interface) (**MIT**, 1.131 B, 20★) es una *«unofficial python interface»*: **cliente MIT, credencial de pago** |
+| Métodos LCIA de openLCA | GreenDelta | ⚠️ **CC-BY-SA-4.0** (share-alike) |
+| openLCA Nexus | GreenDelta | 🔴 Mercado de datos de pago; `olca-license` **es el software que lo hace cumplir** |
+| Escenarios IAM (IMAGE, REMIND) para `premise` | Consorcios de modelado | ⚠️ Acceso restringido/condicionado, aunque `premise` sea BSD-3 |
+| **TianGong LCI** | Tsinghua | ✅ **MIT** — la excepción, y es la razón por la que este hallazgo importa |
+| **SICV Brasil** | Ibict (gobierno de Brasil) | ✅ **Gratuito** (ver LATAM en `intel/market.md`) |
+
+### Undécima confirmación de que **no hay ERP/CRM de utility abierto**
+
+Búsqueda mandatada `open source platform energy ERP CRM MIT Apache` ejecutada de nuevo: devuelve
+**Apache OFBiz** (Apache-2.0, ERP/CRM genérico sin módulo energético), **Epesi** (MIT, genérico),
+**Huly** (Apache-2.0), **Krayin** (MIT, sólo CRM) y, otra vez, **opentaps** — que sigue siendo el
+único que estuvo en los dos lados y que **abandonó el ERP para irse a *smart energy***. Ninguno
+tiene vertical de utility. **El plano del ACV no cambia este veredicto: lo refuerza**, porque la
+huella de producto necesita datos de ERP que ningún ERP abierto del sector produce.

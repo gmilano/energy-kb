@@ -9,6 +9,62 @@ updated: 2026-11-30
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-11-30 — pase 25 (la capa agéntica del plano de huella de carbono **existe, es de Tsinghua y la pieza agéntica es la única sin licencia**; y el cero que publiqué lo había fabricado mi propia consulta)
+
+**Plano: ACV, huella de carbono de producto y reporte ESG.** Virgen por grep de control sobre el
+corpus clonado antes de buscar: **41 de 44 términos en cero** (`Brightway` 0, `openLCA` 0,
+`ecoinvent` 0, `CBAM` 0, `Scope 3` 0, `CSRD` 0, `PACT` 0, `EPD` 0…), y los 3 contadores no nulos
+verificados uno por uno como contaminación.
+
+🔴 **EL DATO QUE DECIDIÓ EL PLANO NO ESTÁ EN EL DOMINIO, ESTÁ EN LA PORTADA (T123): `ESG` aparece
+UNA vez en 20.568 líneas, y el `README` de esta KB lleva 25 pases anunciando «ESG reporting
+agents» en su propia descripción.** No era un plano olvidado: era **el plano prometido en la
+portada y nunca inventariado**. Primera vez que el grep de control se corre contra la descripción
+del propio repositorio. **Es la comprobación más barata que existe —un grep, cero red— y 24 pases
+no la hicieron.** Trasladable tal cual a toda la flota: cada sustantivo del `README` es una
+aserción de cobertura que nadie verificó.
+
+**La capa agéntica: 9 artefactos reales, y el fuerte revierte T114 un pase después de publicarlo.**
+`tiangong-lca` (Universidad de **Tsinghua**, Escuela de Medio Ambiente) son **21 repos, 17 con push
+en los últimos 6 días**: `mcp` (**MIT** 1.063 B, 9★) es **el primer MCP de dominio ACV que esta KB
+tabula**, y `foundry` (**MIT**, push 2026-11-30) hace producción y validación de inventario
+asistida por IA, que es la tarea caro-manual del ACV. Región por **evidencia del artefacto**
+(T104): `tsinghua.edu.cn`, `docs.tiangong.earth`, *Journal of Industrial Ecology* 2026.
+
+🔴 **Y EL GRADIENTE DE LICENCIA CORRE POR CAPA FUNCIONAL, CON LA PIEZA AGÉNTICA DEL LADO CERRADO
+(T128 — eje nuevo para esta KB):** MIT todo lo que **declara** el dato (`tidas-spec`,
+`tidas-toolkit`, `tidas-sdks`, `data`, `pcr`) y todo lo que lo **usa** (`platform`, `cli`, `mcp`,
+`foundry`); **sin licencia** todo lo que lo **calcula y gobierna** — `worker` (motor LCIA y
+*solver*), `database` (esquema+RLS), `identity-center`, `release-workflows`, `web-portal` — **y
+`agent-skills`**. La asimetría es **incómoda, no favorable**: el motor se reescribe (`brightway2-calc`
+BSD-3 ya lo hace), pero `agent-skills` —7★, el más estrellado de los cinco cerrados— es justo la
+pieza que convertiría esto en la respuesta agéntica del plano. **«4 de 5 capas son MIT» no dice
+nada si la cerrada es la que se vende.** Las 5 ausencias con **dos oráculos**: 24 sondas de archivo
+(3 ramas × 8 grafías) **más** `search/repositories` devolviendo `NOLIC`.
+
+🔴 **EL CERO AGÉNTICO DE ESTE PLANO ERA FALSO Y LO FABRIQUÉ YO (T127 — quinta variante de cero
+silencioso y la PRIMERA AUTOINFLIGIDA):** `LCA agent LLM life cycle assessment` → **0**;
+`emission factor database open source` → **0**; y `tiangong-lca/mcp` existe con 9★ y su descripción
+dice *«MCP server connecting AI agents to TianGong LCA database»*. La descripción tiene `agents` y
+`LCA` pero no `LLM` ni `life cycle assessment`, y **el texto libre hace AND**. La propiedad
+perversa: **cuantos más términos «precisos» añadí, más seguro era el cero.** Las cuatro variantes
+anteriores (T91, T94, T103, T120) son defectos del índice; **ésta es del que escribe la consulta**,
+y por eso ningún *workaround* del índice la corrige. La cadena que sí funcionó —`topic:` verboso →
+un repo → `user:<dueño>`— está en la **Receta 82**.
+
+**Agentes tabulados (9 filas reales, ninguna de ejemplo):** `tiangong-lca/mcp` MIT 9★ ·
+`tiangong-lca/foundry` MIT · `tiangong-lca/agent-skills` **sin licencia** 7★ · `ccomb/volca`
+Apache-2.0 11.357 B 12★ (motor con API+CLI+**MCP** en un artefacto, push 2026-11-30) ·
+`vaquarkhan/esg-compliance-agent-skills` MIT 1.090 B · `Thomaszhou22/agent-carbon-tracker` MIT
+1.068 B 8★ (**dirección inversa**: mide la huella *del agente*, no del producto) ·
+`stevensu04/eco-router-mcp` MIT · `jessepcc/esg-agent-report` MIT (se registra, **no se propone**:
+19 meses sin push) · `carbonstop/ccdb-mcp` **sin licencia**.
+
+**Tercera aparición consecutiva de la *skill* como formato de distribución de dominio:** el pase 24
+tabuló la primera (`PID-to-Knowledge-Graph`, 487★); aquí hay **dos** (`tiangong-lca/agent-skills`,
+`vaquarkhan/esg-compliance-agent-skills`). **Ya es un formato, no una anécdota** — y conviene
+sondearlo explícitamente, porque una *skill* no aparece buscando «framework» ni «library».
+
 ## 2026-11-30 — pase 24 (el dueño estaba inventariado y la capa no: **`equinor` 38 menciones en esta KB y `neqsim` 0**; y el agente más fuerte del plano es una *skill* de Claude con 487★)
 
 **Plano: downstream y planta de proceso** (refino, petroquímica, flowsheet, termofísica). Virgen

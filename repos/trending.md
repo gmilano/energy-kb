@@ -9,6 +9,86 @@ updated: 2026-11-30
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-11-30 — pase 25 (el acrónimo del plano tiene **cinco** significados en un campo curado, y el repo «LCA» más estrellado de GitHub es un toolkit de taxonomía del NCBI)
+
+**80 direcciones nuevas**, todas re-resueltas con `git ls-remote` **después** de escribirlas:
+**80 LIVE, 0 muertas**, y el verificador validado con un slug de control inexistente que salió
+DEAD. ⚠️ **Nota de instrumento: en esta sesión `curl -sI https://github.com/…` devuelve 403 a
+través del proxy, así que NO sirve como verificador de URL** — ni para confirmar ni para negar.
+`git ls-remote` sí.
+
+🔴 **HOMÓNIMO EN UN CAMPO CURADO, Y ES PEOR QUE EN TEXTO LIBRE (T125).** T97 (pase 21) estableció
+*homónimo, no subcadena* con `minigrid` → gridworld de Farama, pero eso era **texto libre**. Aquí
+ocurre en el **`topic`**, un campo de taxonomía **declarado por el autor**, donde la intuición dice
+que no debería pasar. `topic:lca` → **215 repos**, y **de los 30 primeros por estrellas, 10 no son
+Análisis de Ciclo de Vida — incluidos los 2 primeros y 4 de los 6 primeros**:
+
+| Significado | Ejemplo | ★ | Dominio |
+|---|---|---|---|
+| **Lowest Common Ancestor** | `shenwei356/taxonkit` | **486** | taxonomía NCBI |
+| **Lowest Common Ancestor** | `dragonslayerx/Competitive-Programming-Repository` | **443** | algoritmos |
+| Life Cycle Assessment | `LCA-ActivityBrowser/activity-browser` | 211 | ← **el buscado** |
+| **Letra de Crédito do Agronegócio** | `rendafixa/rendafixa.github.io` | **132** | **renta fija brasileña** |
+| **Latent Class Analysis** | `Labo-Lacourse/stepmix` | 93 | estadística |
+| **Locally Competitive Algorithm** | `lanl/lca-pytorch` | 16 | *sparse coding* |
+
+**La solución invierte dos intuiciones a la vez:** `topic:life-cycle-assessment` (**175**, verboso)
+está **limpio** y `topic:lca` (**215**, corto y de apariencia canónica) está contaminado. **Un campo
+curado no es un campo desambiguado, y el token corto no es el más canónico: es el más colisionado.**
+Y el quinto significado es **financiero y en portugués** — la contaminación tiene marca regional.
+
+🔴 **TRES MIGRACIONES «CUENTA PERSONAL → ORGANIZACIÓN» EN UN SOLO PLANO, Y LA TERCERA ROMPE MI
+PROPIO VERIFICADOR (T126):** `romainsacchi/premise`→[polca/premise](https://github.com/polca/premise),
+`linancn/TianGong-LCA-Data`→[tiangong-lca/data](https://github.com/tiangong-lca/data),
+`linancn/tiangong-lca-next`→[tiangong-lca/platform](https://github.com/tiangong-lca/platform), las
+tres con **SHA de `HEAD` idéntico**. Lo nuevo: `raw.githubusercontent.com/romainsacchi/premise/master/LICENSE`
+devuelve **200 con 1.569 B de BSD-3** — **la lectura en bytes, el oráculo más fuerte de esta KB,
+tiene éxito en una dirección que ya no existe como repositorio.** Leí la misma licencia en dos
+direcciones con tamaño byte-idéntico y eso *parece* dos fuentes coincidiendo cuando **es un repo
+contado dos veces**: infla el inventario y crea una fila duplicada. **Firma en el índice: `422`**,
+ni `total=0` (T94) ni `total=1` (T91) — tercera firma distinta del mismo fenómeno. **Y la causa es
+estructural en este plano: es software científico que se institucionaliza, así que toda fila
+escrita en la cuenta personal de un investigador es una bomba de relojería.**
+
+🔴 **FAMILIA DE LICENCIA NUEVA (MPL-2.0) Y TRES REGÍMENES GRADUADOS POR TIPO DE ARTEFACTO.** openLCA
+(`GreenDelta`, 15+ repos) es **MPL-2.0 — copyleft por ARCHIVO**, banda medida **16.725-16.726 B**
+(nueva huella, junto a MIT 1.059-1.176, Apache 11.336-11.380, NCSA 3.355). Y el reparto es
+deliberado: **esquema [olca-schema](https://github.com/GreenDelta/olca-schema) en CC0-1.0 (dominio
+público), código en MPL-2.0, datos LCIA [GreenDelta/data](https://github.com/GreenDelta/data) en
+CC-BY-SA-4.0 (share-alike)**. Es el gradiente más intencionado que esta KB ha medido.
+**Y el patrón «herramienta permisiva, registro restringido» llega a su QUINTA aparición con el
+mecanismo de cobro hecho software abierto:**
+[`GreenDelta/olca-license`](https://github.com/GreenDelta/olca-license) (MPL-2.0) es *«a data
+library licensing framework for openLCA»* — el proveedor **publica abiertamente el componente que
+hace cumplir el licenciamiento de sus datos de pago**.
+
+⚠️ **DOS DEFECTOS DE VERIFICACIÓN DISPARADOS A LA VEZ EN UN REPO DE 273★:**
+`GreenDelta/olca-app` tiene su licencia en **`master/LICENSE.txt`** — rama `master` **y** grafía
+`.txt`. Una sonda a `main/LICENSE` da 404 y habría registrado **«sin licencia» para el openLCA**.
+Las reglas (404 en `main` ≠ ausencia, del pase 18 de automotive; y T119a, grafías sensibles a
+mayúsculas) **ya estaban escritas por separado**; este plano prueba que **falla el producto
+cartesiano, no cada eje**, y hay que aplicarlas juntas.
+
+**EL COPYLEFT ESTÁ EN LA GUI — SEGUNDA CONFIRMACIÓN INDEPENDIENTE (T129).** Pase 24: `CoolProp`
+MIT / `Cantera` BSD-3 / `IDAES` BSD-3 con **DWSIM GPL-3.0** de interfaz. Pase 25: `brightway2-*`
+**BSD-3** con **`activity-browser` LGPL-3.0** de interfaz. Dos planos, dos comunidades sin
+relación, dos copyleft distintos, **mismo reparto**: deja de ser propiedad del plano del refino y
+pasa a ser **regla del tipo de software**. Y es la restricción más fácil de cumplir, porque la capa
+copyleft es la que un producto **no necesita redistribuir**.
+
+⚠️ **Y LA BANDA DE BYTES NO SIRVE PARA LGPL-3.0 (T130):** `activity-browser` **7.651 B** y
+`merce-fra/PELCA` **42.802 B**, **mismo SPDX ID**, factor **5,6×** — porque LGPL-3.0 se distribuye
+o como el fichero corto de *additional permissions* (que incorpora la GPL-3 por referencia) o como
+el texto completo concatenado. **No es que la banda sea imprecisa: para esta familia no existe
+banda.**
+
+**Hallazgo de descubrimiento por enumeración de dueño (Receta 82):** `user:Laboratory-for-Energy-Systems-Analysis`
+→ **22 repos** del **Paul Scherrer Institute** que la KB tenía a cero: `carculator` (**BSD-3**,
+54★, ACV prospectivo de vehículos), `carculator_truck` (18★), `carculator_bus`, `windisch` (ACV de
+aerogeneradores), `relics` (extracción de recursos), `edges` (**MIT**, 20★), `trails` (**MIT**).
+**Enlace real entre KBs:** la familia `carculator` cubre exactamente el objeto de la KB de
+**automotive**, que en su pase 18 midió `life cycle` 0.
+
 ## 2026-11-30 — pase 24 (la industria que crece no escribe el software: **71 % de la capacidad nueva está en APAC y el 100 % del tooling medido es de NA, Europa y Brasil**)
 
 **27 repos tabulados, 28 direcciones resueltas por `ls-remote` después de escribir, 0 muertas,
