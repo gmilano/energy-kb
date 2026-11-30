@@ -982,6 +982,43 @@ son inconsistentes entre sí en fechas. Antes de usar cualquiera de estas fechas
 verificar contra el expediente judicial vigente. No se adoptó ninguna cifra de capacidad perdida
 ni de empleo, porque las que aparecieron proceden de partes interesadas.
 
+### Actualización del pase 24 (2026-11-30) — North America · **el continente que escribe el software es el que está cerrando las plantas**
+
+**La capacidad se contrae y el dato es de fuente oficial.** La EIA sitúa la capacidad operable de
+EE. UU. en **~18,2 millones de b/cd al 2026-01-01**, tras una caída neta de **250.000 b/cd durante
+2025** (−1 % interanual). El bruto fue mayor: los dos cierres grandes retiraron **~400.000 b/d** y
+ampliaciones menores compensaron el resto.
+
+| Activo | Capacidad | Qué pasó | Cuándo |
+|--------|-----------|----------|--------|
+| LyondellBasell Houston | 263.776 b/cd | Fin de operaciones de refino; la capacidad de la Costa del Golfo cayó ~3 % | marzo 2025 |
+| Phillips 66 Los Ángeles | 138.700 b/cd | Cese de producción de combustibles; **−5 % de la capacidad de PADD 5** | 4T 2025 |
+| Valero Benicia (California) | 145.000 b/d | ⚠️ **Estado en conflicto entre fuentes**: una dice cierre completado en abril 2026, otra lo describe como *idled*. Se registra como conflicto, no se resuelve | 2026 |
+
+Las dos primeras instalaciones representaban **~17 % de la capacidad de refino de California** antes
+de cerrar (fuente secundaria). La Costa Oeste es la más expuesta porque **las conexiones por
+oleoducto limitadas dificultan reemplazar capacidad perdida con suministro de otras regiones**.
+
+🔴 **Y AQUÍ ESTÁ LA INVERSIÓN DEL PLANO (T114): Norteamérica es, con diferencia, el mayor
+**productor de software** de este plano y a la vez el que **retira activos**.** Las piezas de región
+documentada por bytes de licencia son todas de aquí: **IDAES** (consorcio DOE: UC/LBNL, Sandia,
+CMU, West Virginia), **Cantera** (Caltech), **BioSTEAM** (University of Illinois), **RMG-Py** (MIT).
+Es financiación pública de laboratorio nacional produciendo infraestructura de ingeniería de proceso
+**permisiva y distribuible**, en el momento en que la base industrial doméstica que la motivó se
+reduce.
+
+**La oferta que se deriva, y es específica de NA:** el cliente aquí no pide capacidad nueva, pide
+**exprimir la que queda y documentar el cierre de la que se va** — reconciliación de balances en
+unidades envejecidas, re-certificación de desempeño tras *revamp*, y expedientes de
+desmantelamiento. `IDAES` + `thermo` + `Cantera` cubren eso y **se pueden distribuir al cliente**,
+que es justamente lo que un simulador propietario con licencia por asiento no permite.
+
+**Reconfirmado sin cambios:** NERC sigue tratando la IA como **herramienta de apoyo a la decisión y
+no como controlador autónomo de red** — relevante aquí porque el control avanzado de procesos
+quedó medido en **cero real** (T121), así que la propuesta honesta en NA es analítica y de
+expediente, no de lazo cerrado.
+
+
 ### EMEA
 
 **Contexto regulatorio (verificado con matices)**: la Comisión publicó en **junio de 2026** la
@@ -2072,6 +2109,52 @@ propuesta, eso cambia el argumento: el valor del cribado barato de configuracion
 con licitaciones desiertas o rediseñadas; varias rondas concluyen en 2026 (A09 en Francia, North
 Sea Central y Hesselø en Dinamarca, Bass Strait en Australia).
 
+### Actualización del pase 24 (2026-11-30) — EMEA · **la puerta regulatoria del plano, y cae sobre el IMPORTADOR el 2027-01-01**
+
+**EMEA no aporta a este plano capacidad: aporta la obligación.** El Reglamento de Metano de la UE
+(**(UE) 2024/1787**) impone a los **importadores** de petróleo, gas y carbón demostrar que el
+producto viene de productores con medidas de **MRV equivalentes** a las europeas.
+
+| Elemento | Contenido | Fecha |
+|----------|-----------|-------|
+| Equivalencia MRV para contratos nuevos | Obligatoria para contratos **firmados o renovados después del 2024-08-04** | **2027-01-01** |
+| Contratos anteriores al 2024-08-04 | Deber más ligero: **«todos los esfuerzos razonables»** para lograr equivalencia + informe anual de resultados | en vigor |
+| Alternativa para GNL | El productor puede acreditar **OGMP 2.0 Nivel 5 con verificación** en lugar de la equivalencia | 2027-01-01 |
+| Reporte de **intensidad** de metano | Obligación posterior y separada | **2028-08-05** |
+| Periodo de gracia en sanciones | La Comisión **recomienda** a los Estados no multar a importadores por incumplimientos de **2027-2029**, salvo infracción fraudulenta. **Es una recomendación NO VINCULANTE y las obligaciones siguen vigentes**; reevaluable antes del **2028-01-01** | recomendación de 2026 |
+| Presión política | Macron pidió a la UE un **retraso de un año** de los requisitos de importación. **No hay decisión confirmada** en las fuentes consultadas | 2026 |
+
+⚠️🔴 **ADVERTENCIA DE FUENTE, OBLIGATORIA Y REPETIDA DEL PASE 22:** todo lo anterior proviene de
+**circulares de despachos de abogados y resúmenes secundarios**. **`energy.ec.europa.eu` NO RESUELVE
+en esta sesión** —`getaddrinfo ENOTFOUND`, confirmado otra vez en este pase, y lo mismo le pasa a
+`eur-lex.europa.eu`— así que **ninguna de estas fechas está verificada a nivel de documento**. Son
+pistas fechadas y accionables para una propuesta, **no** texto legal citable ante un cliente. Para
+levantar esto hace falta habilitar esos dominios en la configuración de red de la sesión.
+
+**Por qué esta puerta es el mejor gancho comercial del plano:** la obligación **no recae sobre quien
+emite** sino sobre **quien compra**, y un importador no puede firmar un contrato conforme sin que su
+proveedor tenga MRV equivalente. **El deber viaja por la cadena de suministro aguas arriba, desde
+una mesa de compras europea hasta un activo del Golfo o de APAC** — exactamente las dos regiones
+donde está creciendo la capacidad (T114). El entregable es un **expediente de equivalencia**, y es
+la Receta 79.
+
+**La contracción europea, con sus cifras en conflicto declaradas:** la Comisión afirma que ha
+cerrado **~un cuarto** de las refinerías del bloque en 20 años, con **~10 %** menos de capacidad;
+otras fuentes hablan de **−20 % y 35 cierres desde 2009** (datos de Concawe). ⚠️ **Son métodos y
+ventanas temporales distintos y no se adopta un número único.** Cierres concretos de 2026: **Shell
+Wesseling 90.000 b/d** (marzo 2026), **Ineos Grangemouth** (primavera 2026), **BP Gelsenkirchen**
+reducida; **~550.000 b/d** retirados o degradados desde comienzos de 2025 (S&P Global). S&P proyecta
+otra caída de **un quinto hasta ~9 millones de b/d en 2035**. Reacción política: el comisario
+**Dan Jørgensen** habló de *«wake-up call»* y von der Leyen giró hacia las refinerías por seguridad
+de suministro (octubre 2026).
+
+**Y EMEA también escribe software de este plano:** **NeqSim** (Equinor, Noruega, Apache-2.0, el
+motor de gas natural), **tespy** (consorcio oemof, Alemania, MIT), **aphros** (ETH Zúrich, MIT), y
+**Metroscope** (Francia, Modelica) — este último con la licencia que **no** es permisiva (T118).
+Que la operadora estatal noruega publique su motor de procesos en Apache-2.0 es el argumento de
+credibilidad más fuerte disponible para una propuesta europea.
+
+
 ### APAC
 
 **Contexto regulatorio (verificado)**: en **diciembre de 2025**, la **NDRC y la NEA de China**
@@ -3108,6 +3191,47 @@ limitada en **operación crítica de red**. Modelización citada por prensa sect
 de capacidad de centro de datos anunciada en nueve mercados APAC para 2025-2030**. ⚠️ **No existe un
 marco consolidado de IA para energía en APAC**: los instrumentos de este pase son **reglas de
 subasta, no reglas de IA**.
+
+### Actualización del pase 24 (2026-11-30) — APAC · **el 71 % de la capacidad nueva, y CERO software de origen asiático en el plano**
+
+**Aquí están los activos.** Las cifras de BNEF ordenan la región:
+
+- **China e India concentran el 71 % de las altas de capacidad de refino de 2026 y 2027.**
+- **~4,2 millones de b/d** de aumento neto de capacidad entre **2026 y 2030**.
+- **África más Asia-Pacífico ≈ 95 % del crecimiento neto mundial hasta 2030**, con los cierres
+  concentrados en **Europa y EE. UU.** — el espejo exacto de las dos secciones anteriores.
+- **India lidera las altas con ~560 kb/d.**
+
+**China: techo y consolidación, no expansión libre.** Pekín **limitó la capacidad de refino a
+20 millones de b/d**, orientando los cierres hacia las refinerías pequeñas para dejar espacio a
+complejos integrados de refino-petroquímica. Las altas favorecen cada vez más esos *hubs*
+integrados. BNEF describe un **exceso de oferta** que empujará a más consolidación entre activos
+independientes pequeños. ⚠️ Una fuente secundaria de estadística general sitúa la utilización china
+en **~72 %** con **4-5 millones de bbl/d de sobrecapacidad efectiva concentrada en las *teapots* de
+Shandong**: **cifra no verificada contra fuente primaria, se cita con la reserva**. El giro de
+fondo, según Kpler, es el paso de **combustibles de transporte a petroquímica**.
+
+**El Golfo entra en APAC por la vía del producto, y conviene verlo así:** Aramco y S-Oil
+inauguraron el complejo **Shaheen en Ulsan (Corea)**, ~**3,2 Mt/año**, descrito como el **primer uso
+comercial grande de la tecnología TC2C** (*thermal crude-to-chemicals*) de Aramco, que convierte
+crudo directamente en materia prima petroquímica. Es capital del Golfo, activo en APAC y tecnología
+propietaria: **las tres cosas que el open source de este plano no cubre.**
+
+🔴 **EL HUECO MEDIDO, Y ES EL MÁS NÍTIDO DE TODO EL PASE: ni un solo artefacto de software de este
+plano tiene origen asiático documentado.** De los 15 repos fundacionales, los de región conocida
+son de Caltech, DOE, Illinois, MIT, ETH Zúrich, Equinor, oemof y Brasil. **La región que construye
+el 71 % de la capacidad nueva escribe el 0 % de las herramientas abiertas para operarla.** No es
+una afirmación sobre talento —es una medición sobre **dónde se publica**— y es la forma más fuerte
+de la inversión de T114. Un engagement de Globant en APAC no compite contra un ecosistema local
+abierto: **no hay ninguno.**
+
+**Huecos declarados, para que el silencio no se lea como cobertura:** no se buscaron fuentes
+primarias de la NDRC china ni del MoPNG indio; la cifra de utilización china y la de sobrecapacidad
+de Shandong vienen de análisis secundario; y **no se midió la oferta de software en japonés, chino,
+coreano ni hindi** — la medición de origen se hizo sobre el índice de GitHub en inglés, así que
+«cero asiático» es cero **en el instrumento usado**, y re-medirlo con consultas en esos idiomas es
+trabajo de un pase futuro.
+
 
 ### LATAM
 
@@ -4392,6 +4516,50 @@ sus cifras.
 
 
 
+### Actualización del pase 24 (2026-11-30) — LATAM · **INVIERTE EL PATRÓN DE LOS DOS PASES ANTERIORES: aquí LATAM sí tiene el software, y es el mejor del plano**
+
+Los pases 22 y 23 cerraron LATAM con la misma frase: regulación real, demanda real, **cero software
+propio**. **En este plano es al revés.**
+
+🔴 **DWSIM es brasileño, y es el simulador de procesos abierto más adoptado que existe.**
+`DanWBR/dwsim` (**GPL-3.0, 548★, 183 forks**) más `dwsim5` (183★) y **`dwsim10` (65★, push el día
+de la medición, .NET 10 con UI Avalonia)**. Simulador modular secuencial **estacionario y dinámico**,
+con interfaz gráfica, en Windows, Linux y macOS.
+
+**Cómo se estableció la región, porque el método importa (T104):** **no** por el nombre del autor.
+El propio README del repositorio lleva un *badge* de sitio web que apunta a
+**`dwsim.inforside.com.br`** — un dominio **`.com.br`** declarado por el artefacto. El copyright
+reza «2008-2026 Daniel Wagner Oliveira de Medeiros and contributors». **La evidencia es el dominio
+del proyecto, no el apellido**, que es exactamente la distinción que T104 exige desde el pase 22.
+
+**La restricción que impone, y hay que decirla junto al hallazgo:** DWSIM es **GPL-3.0** (35.149 B,
+**cuarta aparición byte-idéntica del GPL-3.0 canónico** en esta KB, tras `symmetricds`,
+`offgridders` y `lemlab`). Es decir: **la mejor pieza del plano es copyleft**. Por eso la Receta 80
+la usa como **banco de validación interactivo en proceso separado** y nunca enlazada, dejando la
+ruta distribuible en manos del núcleo permisivo (`IDAES` BSD-3 + `thermo`/`CoolProp` MIT +
+`Cantera` BSD-3 + `NeqSim` Apache-2.0).
+
+**Los activos, y las dos operadoras están en extremos opuestos:**
+
+| Operadora | Utilización | Detalle | Reserva |
+|-----------|-------------|---------|---------|
+| **Petrobras** (Brasil) | **101,2 % en 2T26**, pico **102,5 %** en abril-mayo, **99 %** en 3T26, **98 %** en octubre | Corriendo **por encima de la nominal** para contener importaciones de combustible durante el choque de precios ligado al conflicto de Medio Oriente. Espera mantenerse cerca del límite operativo en nov-dic y bajar a **~96 % en 1S2027** por mantenimiento y ampliación de **Replan** | Cifras de la propia compañía vía prensa sectorial y documentos 6-K |
+| **Pemex** (México) | Sistema **~58-60 %** | **Dos Bocas** es el lastre: ~**144.000 b/d en 2T26 ≈ 42 %** de utilización según una fuente, mientras otra daba ~**205.000 b/d ≈ 60 %** en abril y la cifra propia de Pemex de dic-2025 era **77 %**. Interrupciones repetidas desde comienzos de 2025: energía y cogeneración, paradas de unidades de proceso, fugas e incendios. La planificación de Pemex espera **60-70 % de la nominal durante todo 2026**. **Tula** es el que mejora: de ~66 % (1S2025) a ~**79 %** | ⚠️ **Porcentajes de medios secundarios y con oscilación mensual fuerte: aproximados, y la dispersión ES el dato** |
+
+**La paradoja mexicana que define la oferta:** **más capacidad instalada y a la vez importaciones
+de combustible en aumento.** Eso no es un problema de capacidad sino de **disponibilidad y
+confiabilidad de unidades**, que es precisamente lo que un modelo de proceso con reconciliación de
+datos ataca. Y es el caso de negocio más limpio del plano: **cada punto de utilización en Dos Bocas
+vale más que cualquier optimización de margen en una planta que ya corre al 98 %.**
+
+**Cuba** impulsa una reactivación de refinerías (fuente secundaria, sin cifras verificadas).
+
+**Lectura para la KB:** el patrón «LATAM aporta regulación y demanda pero no código» **no es una
+propiedad de la región, es una propiedad del plano**. En electrificación y P2P se cumplía; en
+planta de proceso, LATAM aporta **la herramienta de referencia**. Conviene dejar de escribirlo como
+rasgo regional.
+
+
 ### Global
 
 > Sección añadida en el pase 23 (2026-11-30) para **completar el vocabulario cerrado de cinco
@@ -4436,6 +4604,41 @@ repositorio y presupuestar el mantenimiento como propio**, no asumirlo como exte
   talento**; además de **deuda técnica y de datos** en las utilities.
 - ⚠️ Las cifras de tamaño de mercado siguen sin concordar entre fuentes: ver la sección
   *Tamaño de mercado: la dispersión es el dato*. **No se adopta un número único.**
+
+### Actualización del pase 24 (2026-11-30) — Global · el gradiente de licencia de este plano, y qué se puede vender con él
+
+**Resumen del plano en una tabla de decisión de compra.** Las tres capas no tienen la misma
+libertad, y eso decide la arquitectura antes que cualquier criterio técnico:
+
+| Capa | Ejemplos medidos | Licencia dominante | ¿Distribuible al cliente? |
+|------|------------------|--------------------|---------------------------|
+| **Propiedades y física** | `CoolProp` 1.134★, `thermo` 804★, `fluids` 472★, `chemicals` 320★, `ht` 266★ | **MIT** | **Sí, sin condiciones prácticas** |
+| **Cinética y optimización de flowsheet** | `Cantera` 894★, `IDAES` 363★, `biosteam` 282★ | **BSD-3 / NCSA** | **Sí**, con atribución y no-endoso |
+| **Procesos de gas natural** | `neqsim` 177★ + bindings | **Apache-2.0** | **Sí**, con aviso de cambios y cláusula de patentes |
+| **Simulador completo con GUI** | `DWSIM` 548★ (+183 +65) | **GPL-3.0** | **No enlazable** — se aísla por proceso |
+| **Librerías de planta certificables** | `Metroscope` 38★ | **Modelica License 2**, no OSI | **No sin negociar** (tercera categoría de T106) |
+| **Capa agéntica** | `PID-to-Knowledge-Graph` 487★ | **MIT** | **Sí** — y es el único eslabón agéntico fuerte |
+
+🔴 **LA CONCLUSIÓN DE COMPRA, Y ES LO CONTRARIO DE LO QUE ESTA KB ENCONTRÓ EN EL PASE 11 DE RETAIL:**
+allí «lo que se puede construir no puede almacenar nada, y lo que almacena todo no se puede
+construir encima». **Aquí la ruta completa de cálculo es permisiva de punta a punta** — propiedades,
+cinética, optimización y el agente de ingesta — **y lo único copyleft es la interfaz gráfica**, que
+es justamente la parte que un engagement no necesita redistribuir. **Es el gradiente de licencia más
+favorable que esta KB ha medido en 24 pases.**
+
+**Lo que falta es la capa de dominio intermedia** (T122): el modelo de la unidad concreta, la
+función objetivo del refinador y el expediente que pide el regulador. No hay incumbente abierto en
+esa capa y es donde se factura.
+
+**El contexto macro que paga todo esto, reconfirmado y sin número único:** la tesis central de la KB
+—la red eléctrica como cuello de botella de la IA— sigue dominando la conversación del sector
+(EIA: consumo eléctrico de EE. UU. de 4.195 TWh en 2025 a **4.268 TWh en 2026** y **4.391 TWh en
+2027**; IEA: escasez simultánea de electricidad, conexiones, capacidad de fabricación, chips y
+capital). Para **este** plano el efecto es indirecto pero real: la petroquímica compite por la misma
+electricidad y el mismo capital, y L.E.K. vuelve a medir que **la adopción de IA en energía es
+mayor en funciones analíticas que en automatización de campo** — sexta confirmación independiente,
+y esta capa es analítica.
+
 
 ## Posicionamiento Globant
 

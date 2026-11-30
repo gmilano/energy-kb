@@ -2867,3 +2867,174 @@ por la herramienta reconocida.**
 la frontera **en la primera página de la propuesta**, no en la fase de *due diligence* técnica. El
 alcance honesto —"cribado y optimización, no certificación"— se vende; el alcance que se descubre
 insuficiente en auditoría pierde la cuenta entera.
+
+## T114 — La geografía de un plano puede estar **invertida**: la capacidad crece donde no hay herramientas, y las herramientas se escriben donde la capacidad cierra (pase 24, 2026-11-30)
+
+Veintitrés pases de esta KB midieron planos **eléctricos**, donde NA y Europa lideran a la vez en
+activos, regulación y software. El plano de **downstream** rompe esa coincidencia en tres partes
+que no se superponen:
+
+- **Los activos están en APAC y Medio Oriente.** BNEF: China e India concentran el **71 % de las
+  altas de capacidad de 2026-2027**, y África más Asia-Pacífico ~**95 % del crecimiento neto
+  mundial hasta 2030**; el Medio Oriente aporta **>40 %** de la capacidad nueva de polietileno de
+  2026.
+- **La regulación está en EMEA.** El Reglamento de Metano de la UE pone una puerta de **MRV
+  equivalente el 2027-01-01** sobre el **importador**, no sobre el productor.
+- **El software lo escriben NA, Europa y Brasil.** De los 15 repos fundacionales medidos, los de
+  región documentada son Caltech, DOE (LBNL/Sandia/CMU/WVU), Universidad de Illinois, MIT, ETH
+  Zúrich, Equinor (Noruega), el consorcio oemof (Alemania) y DWSIM (Brasil). **Cero de origen
+  asiático o del Golfo**, en el plano cuya capacidad es asiática y del Golfo.
+
+**Consecuencia comercial directa, y es la tesis del plano:** el engagement no es escribir el
+simulador —ya existe y es permisivo— sino **portar un stack construido en Occidente a activos que
+se están construyendo en Oriente**, y hacerlo con la trazabilidad que exige la puerta regulatoria
+europea. Las tres partes no están en la misma empresa ni en el mismo continente, y ese hueco es el
+producto.
+
+**Falsador pre-registrado:** si aparece un simulador de proceso o una librería de propiedades
+mantenida, permisiva y con tracción (>100★) de origen chino, indio o del Golfo, la tesis de
+«capacidad sin tooling» se cae y hay que re-medirla. Hoy ese conjunto está vacío.
+
+## T115 — Que el **dueño** esté inventariado no dice nada sobre si sus **capas** lo están (pase 24, 2026-11-30)
+
+`equinor` aparecía **38 veces** en esta KB y `neqsim` **0**, siendo NeqSim la librería de equilibrio
+de fases y procesos de gas **del mismo dueño**, con tres repos Apache-2.0 vivos (177★, 117★, 10★) y
+push en la semana de la medición. El pase 23 encontró la misma forma un nivel más abajo: la
+institución corregida (`WISDEM` → `NLRWindSystems`) y la **sub-organización** ausente. `oemof` 96 /
+`tespy` 14 es la versión parcial del mismo patrón.
+
+**La causa es que una KB se construye por planos y un dueño atraviesa planos.** Equinor entró por
+subsuelo; su capa de proceso quedó fuera porque el plano de proceso no se había abierto. Es un
+efecto estructural del método, no un descuido puntual, así que no se arregla con cuidado: se
+arregla con una comprobación.
+
+**REGLA: el grep de control se corre sobre el ARTEFACTO (`neqsim`), nunca sobre la ORGANIZACIÓN
+(`equinor`). Un contador alto de dueño es exactamente lo que hace parecer cubierto un plano
+vacío** — y es más engañoso que un cero, porque un cero se investiga.
+
+## T116 — `NOASSERTION` fue **falso 3 de 3**, los tres institucionales: el discriminador de T102 se confirma en un cuarto plano (pase 24, 2026-11-30)
+
+| Repo | Veredicto de la API | Archivo real | Bytes | Causa del falso negativo |
+|------|---------------------|--------------|-------|--------------------------|
+| `IDAES/idaes-pse` | NOASSERTION | **BSD-3-Clause** | 2.877 B | Preámbulo institucional + los nombres de **cinco** instituciones enumerados dentro de la cláusula 3 |
+| `Cantera/cantera` | NOASSERTION | **BSD-3-Clause** | 1.796 B | Copyright de Caltech con rango de años; además el archivo se llama `License.txt` |
+| `BioSTEAMDevelopmentGroup/biosteam` | NOASSERTION | **NCSA** | 3.355 B | Familia poco común (University of Illinois/NCSA) con encabezado de rótulo |
+| `ReactionMechanismGenerator/RMG-Py` | NOASSERTION | **MIT** | 1.164 B | Línea de copyright multi-autor con correos (la causa de T95) |
+
+**T102 decía que las dos poblaciones se separan por tipo de dueño: el falso negativo pertenece a
+repos institucionales que SÍ tienen archivo; el verdadero, a suplementos académicos individuales
+que no lo tienen. Aquí fue falso 4 de 4 y los cuatro son institucionales. El discriminador
+aguanta.** Acumulado de la KB: falso 6/6 (pases 20-21), verdadero 4/4 (pase 22, individuales),
+falso 4/4 (pase 24, institucionales). **`NOASSERTION` no es un veredicto: es una instrucción de
+leer el archivo**, y en este plano habría descartado 2.088★ de software permisivo.
+
+## T117 — Familia de licencia nueva para esta KB: **NCSA** (University of Illinois), 3.355 B (pase 24, 2026-11-30)
+
+`biosteam` sirve la *University of Illinois/NCSA Open Source License*: permisiva, aprobada por OSI,
+estructura de MIT con las tres cláusulas de atribución y no-endoso de BSD. **Es utilizable como MIT
+para los fines de esta KB**, y conviene registrarla porque su tamaño (**3.355 B**) no colisiona con
+ninguna banda previa y la hace barata de identificar.
+
+**Huellas de licencia por tamaño, acumuladas y ordenadas** (lo útil es el ORDEN, no cada número):
+MIT **1.064-1.176 B** · BSD-3-Clause **1.526 B** y **1.796 B** (Cantera) · BSD-3 institucional
+**2.877 B** (IDAES) · **NCSA 3.355 B** · GPL-3.0 **35.017 B** y **35.149 B** canónico · AGPL-3.0
+**34.366-35.182 B** · LGPL-2.1 **26.525 B** · Apache-2.0 **10.173-11.380 B** · **Modelica License 2
+12.104 B** · CC BY-NC-SA 4.0 **20.848 B** · EUPL-1.2 **13.827 B**.
+
+## T118 — Por encima de ~10 KB la banda de bytes **ya no discrimina**: ML2 mide 12.104 B y la banda Apache llega a 11.380 B (pase 24, 2026-11-30)
+
+El detector de tamaño de esta KB funciona porque MIT (~1 KB) y GPL (~35 KB) están separadas por
+**34.000 B**. En la franja media deja de funcionar: **Modelica License 2 = 12.104 B**, banda
+Apache-2.0 medida aquí = **11.336-11.380 B**, y la flota registra longitudes Apache de hasta
+11.358 B. **Son ~750 B entre dos familias distintas**, y EUPL-1.2 (13.827 B) está a otros 1.700 B.
+Un clasificador con tolerancia de ±10 % mete las tres en la misma caja.
+
+**Y el error cae del lado peligroso:** ML2 **obliga a licenciar las obras derivadas bajo ML2 y no
+está aprobada por OSI**, así que pertenece a la **tercera categoría de T106** (no utilizable sin
+negociar), mientras Apache-2.0 es plenamente permisiva. Confundirlas es tabular como base algo que
+contamina el entregable.
+
+**REGLA: por debajo de ~5 KB la banda de bytes decide; por encima, la banda sólo propone y hay que
+leer la PRIMERA LÍNEA del archivo.** Es una llamada más por repo y resuelve la franja entera.
+
+## T119 — Un **429** no es una ausencia, y un nombre de archivo es **sensible a mayúsculas**: dos formas de fabricar un «sin licencia» (pase 24, 2026-11-30)
+
+Mi propio verificador produjo **tres falsos «sin archivo de licencia»** en la primera vuelta de este
+pase:
+
+- **`Cantera/cantera` (894★)**: el archivo se llama **`License.txt`**. La lista de candidatos iba en
+  mayúsculas (`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING`) y `raw.githubusercontent.com`
+  **distingue mayúsculas**. El KB de retail ya había visto `license.txt` en minúsculas; con
+  `License.txt` capitalizado son **tres grafías del mismo nombre**.
+- **`CalebBell/thermo` (804★) y `CalebBell/fluids` (472★)**: devolvieron **`429 Too Many
+  Requests`**, y el verificador —que sólo aceptaba `200`— lo trató igual que un 404.
+
+**El segundo es el hermano exacto del defecto del pase 21** («el GET por rango devuelve 206, no
+200, y un verificador que compara contra 200 reporta TODO como muerto»). La forma general ya se
+puede escribir: **un verificador que acepta un único código de éxito convierte cualquier otra
+respuesta en el veredicto negativo del dominio.**
+
+**REGLA, en tres partes:** (1) probar las grafías `LICENSE` / `LICENSE.txt` / `License.txt` /
+`license.txt` / `LICENSE.md` / `COPYING` / `LICENSE-APACHE`; (2) **404 = ausente, 429 = desconocido,
+y 429 obliga a esperar y repetir, nunca a concluir**; (3) el sesgo es peor de lo que parece —
+**los repos que más se limitan por tasa son los más consultados, o sea los más estrellados**, así
+que este defecto borra preferentemente el software importante.
+
+## T120 — Cuarta variante de cero silencioso: el **texto libre con nombre de dueño** devuelve `total=0` mientras `topic:` devuelve el repo en primera página (pase 24, 2026-11-30)
+
+Tres de tres en este pase:
+
+| Consulta de texto libre | total | La realidad |
+|-------------------------|-------|-------------|
+| `CalebBell chemicals` | **0** | `CalebBell/chemicals` existe, **320★**, MIT, push 2026-08-03 |
+| `thermo chemical engineering thermodynamics caleb bell` | **0** | `CalebBell/thermo` es el **primer** resultado de `topic:chemical-engineering` con 804★ |
+| `open porous media reservoir simulator opm` | **0** | el proyecto OPM existe y es conocido del área |
+
+Se suma a las tres variantes ya registradas, y las cuatro producen la misma conclusión falsa —«no
+existe»— sin error ni aviso: **T91** (un renombre devuelve `total=1`), **T94** (un fork devuelve
+`total=0`), **T103** (un `422 Validation Failed` no es `total=0`), y ahora **T120**.
+
+**Mecanismo:** el índice de `search/repositories` pondera nombre, descripción y README, **no el
+login del dueño**. Añadir el nombre del autor a la consulta **no la enfoca: la rompe**, porque suma
+un término que no aparece en los campos indexados y empuja el resultado fuera del umbral de
+relevancia. **REGLA: para buscar por dueño se usa `user:` o `repo:`; para buscar por tema, `topic:`.
+El nombre de una persona en texto libre es ruido, y en este plano `topic:` encontró todo lo que el
+texto libre no.**
+
+## T121 — Un `total=1` puede ser un **falso positivo completo**, y por eso un contador nunca se tabula sin abrir el resultado (pase 24, 2026-11-30)
+
+`advanced process control soft sensor industrial` devuelve **`total=1`**, y ese resultado es
+**`zszszszsz/.config` (MIT, 373★)**: un **fichero de configuración de OpenWrt** cuyo texto contiene
+las palabras de la consulta. El veredicto correcto del plano es **cero real** para control avanzado
+de procesos y sensores virtuales.
+
+Es el complemento exacto del homónimo (T97): **el homónimo da una lista abundante y bien formada
+del tema equivocado; esto da un único resultado, con licencia permisiva y estrellas de sobra, que
+parece el hallazgo que faltaba.** Un `total=1` es **más** peligroso que un `total=0`, porque un cero
+se investiga y un uno se tabula. **REGLA ya repetida y aquí ganada otra vez: la unidad de
+verificación es el resultado abierto, nunca el contador.**
+
+## T122 — Las piezas permisivas existen y **el ensamblaje del dominio no**: eso no es un hueco, es la partida facturable (pase 24, 2026-11-30)
+
+Las dos mediciones del mismo plano, una al lado de la otra:
+
+- **Capa de física — rica, madura, permisiva, con push de esta semana:** `CoolProp` 1.134★ MIT ·
+  `Cantera` 894★ BSD-3 · `thermo` 804★ MIT · `RMG-Py` 549★ MIT · `fluids` 472★ MIT · `tespy` 441★
+  MIT · `IDAES` 363★ BSD-3 · `chemicals` 320★ MIT · `biosteam` 282★ NCSA · `ht` 266★ MIT ·
+  `neqsim` 177★ Apache-2.0.
+- **Capa de aplicación del refino — vacía:** `refinery optimization linear programming` → 4 repos,
+  **los cuatro sin licencia**, techo **1★** · `digital twin refinery plant` → **0** ·
+  `pipeline integrity pigging corrosion` → **0** · `OGMP methane emissions reporting` → **0** ·
+  `gas processing LNG simulation open source` → **0** · control avanzado de procesos → **0 real**
+  (T121).
+
+**Es el patrón inverso al que esta KB suele encontrar.** Lo habitual es que exista la plataforma
+vertical y falte el agente («la plataforma se adopta, el agente se construye», séptima vez en el
+pase 21). Aquí existen los **componentes de física de primer nivel** y falta **la capa de dominio
+intermedia**: el modelo de la unidad concreta, la función objetivo del refinador, el expediente que
+pide el regulador.
+
+**Por qué importa el matiz:** vender «integración de agentes» sobre un vertical adoptado es una
+venta de pegamento. Aquí la venta es **modelar el dominio** con piezas que ya se pueden
+distribuir — margen más alto, propiedad intelectual más defendible, y **ningún incumbente abierto
+al que desplazar**. Las Recetas 79-81 son esa venta escrita con nombres y licencias.

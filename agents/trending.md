@@ -9,6 +9,60 @@ updated: 2026-11-30
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-11-30 — pase 24 (el dueño estaba inventariado y la capa no: **`equinor` 38 menciones en esta KB y `neqsim` 0**; y el agente más fuerte del plano es una *skill* de Claude con 487★)
+
+**Plano: downstream y planta de proceso** (refino, petroquímica, flowsheet, termofísica). Virgen
+por grep de control sobre el corpus clonado antes de buscar (16 términos en cero, ver
+`agents/top.md`).
+
+**Capa agéntica: 2 artefactos de dominio, 7 de 9 consultas en `total_count` 0.** El fuerte es
+`ScottDuncanAI/PID-to-Knowledge-Graph` (**MIT 1.083 B, 487★, 108 forks, push 2026-11-26**), que
+convierte P&ID en PDF escaneado a grafo de conocimiento y **se declara skill de Claude** — es la
+primera vez que esta KB tabula un artefacto de dominio cuyo formato de distribución es una skill y
+no una librería ni un servidor MCP. El otro es `wdh282002/dwsim-mcp` (GPL-3.0, **1★**, autor
+único): existe, y por eso se registra, pero no es proponible como producto.
+
+🔴 **HALLAZGO DE DESCUBRIMIENTO, Y ES LA SEGUNDA VEZ CONSECUTIVA DE LA MISMA FORMA:** el dueño
+estaba held y **la capa no**. `equinor` aparece **38 veces** en esta KB (su tooling de subsuelo) y
+`neqsim` **0**, siendo NeqSim la librería de equilibrio de fases y procesos **del mismo dueño**
+(`equinor/neqsim` Apache-2.0 177★, `neqsim-python` 117★, `neqsim-matlab` 10★, los tres con push de
+esta semana). El pase 23 encontró lo mismo un nivel más abajo: la institución corregida
+(`NLRWindSystems`) pero la **sub-organización** ausente. **REGLA: que un dueño esté inventariado no
+dice nada sobre si sus capas lo están. Medir el artefacto, no la organización.** `oemof` 96 /
+`tespy` 14 es el mismo patrón en versión parcial.
+
+**Lo nuevo de licencias en este pase está en `intel/trends.md` T114-T122.** Tres titulares:
+**NOASSERTION fue falso 3 de 3 y los tres son institucionales** (IDAES = BSD-3 con preámbulo de
+UC/LBNL + Sandia + CMU + WVU, 2.877 B; Cantera = BSD-3 de Caltech, 1.796 B; BioSTEAM = **NCSA**,
+3.355 B) — lo que **confirma el discriminador de T102 en un cuarto plano**: el falso negativo vive
+en repos institucionales **que sí tienen archivo**. **Familia nueva para esta KB: NCSA**
+(University of Illinois/NCSA, permisiva, OSI). Y **colisión de banda de bytes**: la **Modelica
+License 2** de `Metroscope-dev/metroscope-modeling-library` mide **12.104 B**, justo por encima de
+la banda Apache medida aquí (**11.336-11.380 B**) — un clasificador por tolerancia de tamaño la
+leería como Apache, **y ML2 no es permisiva**, así que el error cae del lado peligroso.
+
+🔴 **DOS DEFECTOS DE MI PROPIO VERIFICADOR, LOS DOS FABRICAN UNA AUSENCIA DE LICENCIA:**
+(a) `raw.githubusercontent.com` es **sensible a mayúsculas** y el fichero de Cantera se llama
+`License.txt` — una lista de nombres candidatos en mayúsculas (`LICENSE`, `LICENSE.txt`,
+`LICENSE.md`, `COPYING`) devolvió «sin licencia» para un repo de 894★ que la tiene.
+(b) **Un `429 Too Many Requests` se leyó como ausencia**: `CalebBell/thermo` y `CalebBell/fluids`
+dieron «sin archivo de licencia» en la primera vuelta porque el verificador sólo aceptaba `200` y
+el 429 cayó en la rama de 404. **Es el hermano exacto del defecto del pase 21 (el GET por rango
+devuelve 206, no 200).** REGLA: **404 y 429 son veredictos distintos y un verificador que los
+mezcla produce falsos «sin licencia» en los repos más consultados**, que son justo los que más se
+limitan por tasa.
+
+**Cuarta variante de cero silencioso** (tras T91 renombre, T94 fork, T103 un 422): **el texto libre
+con nombre de dueño devuelve `total=0`**. `CalebBell chemicals` → 0, mientras el repo existe con
+**320★** y `topic:chemical-engineering` lo devuelve en primera página; `thermo chemical engineering
+thermodynamics caleb bell` → 0; `open porous media reservoir simulator opm` → 0. **3 de 3. El
+`topic:` encontró lo que el texto libre no.**
+
+**QA de este pase:** 28 direcciones resueltas por `ls-remote` **después** de escribirlas, 0
+muertas, **más un slug de control inexistente que salió DEAD** (el verificador se validó, no se
+asumió). Licencia leída en bytes en los 27 repos tabulados.
+
+
 ## 2026-11-30 — pase 23 (un plano con **23 repos de ingeniería permisivos** y **un solo agente licenciable**: la asimetría más grande medida en esta KB)
 
 **Plano: eólica marina y energía del mar.** El plano tiene una capa de ingeniería abundante,

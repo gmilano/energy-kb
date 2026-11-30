@@ -11,6 +11,49 @@ updated: 2026-11-30
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 24 (2026-11-30) — downstream y planta de proceso: **la capa agéntica son DOS artefactos de dominio, y el más fuerte es una *skill* de Claude**
+
+**Plano: refino, petroquímica, simulación de flowsheet y propiedades termofísicas.** Virgen
+verificado por grep de control **sobre el corpus clonado y antes de buscar**: `refinery` 0,
+`refineria` 0, `refino` 0, `petrochemical` 0, `crude` 0, `distillation` 0, `midstream` 0,
+`pipeline integrity` 0, `flaring` 0, y del lado del tooling `IDAES` 0, `NeqSim` 0, `Cantera` 0,
+`CoolProp` 0, `DWSIM` 0, `flowsheet` 0, `process simulation` 0.
+
+**La capa agéntica de este plano es real pero diminuta, y se mide en dos filas.** De nueve
+consultas de dominio, **siete devolvieron `total_count` 0** y están escritas abajo para que el
+silencio no se lea como cobertura. No se rellena la tabla: **dos filas de dominio y dos adyacentes
+etiquetadas como tales** es lo que hay.
+
+| Agente | Repo | Licencia | Bytes leídos | Stars | Último push | Qué hace | ¿De dominio? |
+|--------|------|----------|--------------|-------|-------------|----------|--------------|
+| PID-to-Knowledge-Graph | https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph | MIT | 1.083 B | 487 | 2026-11-26 | Convierte P&ID en PDF —digitales **o escaneados**— en un grafo de conocimiento de equipos, líneas e instrumentos. Su propio README se describe como **skill de Claude** | **Sí**, y es el artefacto más fuerte del plano |
+| dwsim-mcp | https://github.com/wdh282002/dwsim-mcp | GPL-3.0 | 35.017 B | 1 | 2026-08-30 | Servidor MCP sobre el simulador de procesos DWSIM | **Sí**, pero 1★, autor único y copyleft |
+| moldsim-mcp | https://github.com/moldsim/moldsim-mcp | MIT | 1.064 B | 9 | 2026-03-03 | MCP sobre simulación de inyección de plásticos | **No** — adyacente. Vale como **precedente permisivo** del patrón «MCP sobre simulador», no como componente de proceso químico |
+| ansys-mcp-server | https://github.com/vorobjewsen30-max/ansys-mcp-server | la API reporta **sin licencia** (⚠️ no verificada en bytes en este pase) | — | 15 | no registrado en este pase | MCP para Ansys | **No** — adyacente, y **sin licencia no es proponible** en ninguna de las dos categorías |
+
+**Las siete consultas en cero, literales:** `agent refinery optimization LLM`,
+`LLM agent process engineering P&ID`, `autonomous agent plant operations LLM`,
+`copilot chemical plant operator`, `aspen plus automation python agent`,
+`mcp server cantera thermodynamics`, `mcp server chemical process engineering`, y
+`LLM agent chemical process design simulation` (ocho en total; la novena,
+`mcp server process simulation`, devolvió `total=12` pero **sus cuatro primeros resultados son de
+otro dominio** — analítica de producto y un `emotion_ai`).
+
+🔴 **LA ASIMETRÍA QUE DEFINE EL PLANO, Y ES LA OFERTA COMERCIAL:** la capa de **física** es rica,
+madura y permisiva (ver `repos/foundations.md`: `thermo` 804★ MIT, `CoolProp` 1.134★ MIT, `Cantera`
+894★ BSD-3, `IDAES` 363★ BSD-3), mientras **la capa de aplicación del refino está vacía de
+artefactos permisivos mantenidos**: `refinery optimization linear programming` devuelve 4 repos y
+**los cuatro son trabajo de estudiante sin licencia**, con techo de **1★**; `pipeline integrity
+pigging corrosion` 0; `digital twin refinery plant` 0; `OGMP methane emissions reporting` 0;
+`gas processing LNG simulation open source` 0. **Las piezas existen; el ensamblaje del dominio no.**
+Eso no es un hueco de la KB: es exactamente el trabajo facturable, y las Recetas 79-81 lo cablean.
+
+⚠️ **Y un falso positivo de texto libre que hay que no repetir:** `advanced process control soft
+sensor industrial` devuelve `total=1`, y ese único resultado es `zszszszsz/.config` (**MIT, 373★**),
+que es **un fichero de configuración de OpenWrt**. Un contador de 1 no es un hallazgo; el control
+de procesos avanzado quedó medido en **cero real**.
+
+
 ## Pase 23 (2026-11-30) — eólica marina y energía del mar: **23 repos de física permisivos y 1 solo agente licenciable**
 
 La asimetría más grande que esta KB ha medido, y es la **inversa** de la del pase 22.

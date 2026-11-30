@@ -9,6 +9,65 @@ updated: 2026-11-30
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-11-30 — pase 24 (la industria que crece no escribe el software: **71 % de la capacidad nueva está en APAC y el 100 % del tooling medido es de NA, Europa y Brasil**)
+
+**27 repos tabulados, 28 direcciones resueltas por `ls-remote` después de escribir, 0 muertas,
+1 slug de control DEAD.** Plano: **downstream y planta de proceso**.
+
+**Nuevos y permisivos de este pase** (los que no estaban en el corpus; `grep` de control
+previo en cero para cada uno):
+
+| Repo | Licencia | Bytes | Stars | Push | Por qué entra |
+|------|----------|-------|-------|------|---------------|
+| https://github.com/CoolProp/CoolProp | MIT | 1.103 B | 1134 | 2026-11-30 | El repo más estrellado del plano y con push el día de la medición |
+| https://github.com/Cantera/cantera | BSD-3-Clause | 1.796 B | 894 | 2026-11-25 | Cinética química; la licencia estaba en `License.txt`, no en `LICENSE` |
+| https://github.com/CalebBell/thermo | MIT | 1.122 B | 804 | 2026-07-13 | Equilibrio de fases; el más estrellado del `topic:chemical-engineering` |
+| https://github.com/ReactionMechanismGenerator/RMG-Py | MIT | 1.164 B | 549 | 2026-11-22 | Generación de mecanismos de reacción |
+| https://github.com/CalebBell/fluids | MIT | 1.090 B | 472 | 2026-11-17 | Hidráulica de líneas y accesorios |
+| https://github.com/cselab/aphros | MIT | 1.067 B | 466 | 2026-10-26 | Multifásico con tensión superficial (ETH Zúrich) |
+| https://github.com/oemof/tespy | MIT | 1.088 B | 441 | 2026-11-30 | Sistemas térmicos; `oemof` estaba held y `tespy` sólo a medias |
+| https://github.com/IDAES/idaes-pse | BSD-3-Clause | 2.877 B | 363 | 2026-11-12 | La capa de **optimización** de flowsheet, del DOE |
+| https://github.com/CalebBell/chemicals | MIT | 1.127 B | 320 | 2026-08-03 | Banco de propiedades de componentes puros |
+| https://github.com/BioSTEAMDevelopmentGroup/biosteam | **NCSA** | 3.355 B | 282 | 2026-11-30 | Biorrefinería + análisis tecno-económico; **familia de licencia nueva en esta KB** |
+| https://github.com/CalebBell/ht | MIT | 1.085 B | 266 | 2025-12-07 | Transferencia de calor e intercambiadores |
+| https://github.com/equinor/neqsim | Apache-2.0 | 11.336 B | 177 | 2026-11-30 | Gas natural; **del dueño que esta KB ya citaba 38 veces sin tener esta capa** |
+| https://github.com/equinor/neqsim-python | Apache-2.0 | 11.357 B | 117 | 2026-11-28 | El binding que se usa de verdad |
+| https://github.com/EvenSol/NeqSim-Colab | Apache-2.0 | — | 34 | 2026-11-29 | Cuadernos de evaluación de NeqSim |
+| https://github.com/equinor/neqsim-matlab | Apache-2.0 | — | 10 | 2026-11-26 | Binding MATLAB |
+
+**Trending real de esta semana** (push en los últimos 12 días, tracción baja, se registran como
+señal temprana y **no** como recomendación):
+
+| Repo | Licencia | Bytes | Stars | Push | Nota |
+|------|----------|-------|-------|------|------|
+| https://github.com/Metroscope-dev/metroscope-modeling-library | **Modelica License 2** | 12.104 B | 38 | 2026-11-30 | Librería Modelica de modelos físicos de **nuclear y ciclo combinado**. 🔴 **ML2 NO es permisiva** y sus 12.104 B caen justo sobre la banda Apache |
+| https://github.com/DanWBR/dwsim10 | GPL-3.0 | 35.149 B | 65 | 2026-11-30 | DWSIM portado a .NET 10 con UI Avalonia. **Cuarta aparición byte-idéntica del GPL-3.0 canónico** en esta KB |
+| https://github.com/KrishnaNsingh/Distillation-Column-Prediction | MIT | 1.078 B | 18 | 2026-11-23 | Predicción sobre columna de destilación con modelo físico-informado |
+| https://github.com/jkitchin/differentiable-flowsheets | MIT | 1.069 B | 17 | 2026-11-29 | Flowsheets **diferenciables** en JAX. Autor académico conocido del área; 1 fork, señal temprana |
+| https://github.com/choupo-admin/choupo | GPL-3.0 | — | 4 | 2026-11-30 | Simulador de procesos nuevo, «caja de vidrio», TypeScript |
+| https://github.com/tpt-solutions/tpt-process | Apache-2.0 | 11.357 B (`LICENSE-APACHE`) | 1 | 2026-09-26 | Motor de proceso en Rust. 🔴 **Su propia descripción dice «MIT-licensed» y el archivo es Apache-2.0** |
+| https://github.com/yancsalmeida/ChemFlow.NET | MIT | 1.068 B | 0 | 2026-11-18 | Motor de simulación estacionaria en C#. 0★, se registra por fecha |
+
+🔴 **T96 reconfirmado en su versión más barata de detectar y más fácil de creer:**
+`tpt-solutions/tpt-process` **se describe a sí mismo como «open-source, MIT-licensed pure-Rust
+computational engine»** y sirve un `LICENSE-APACHE` de 11.357 B. La API coincide con el archivo
+(Apache-2.0) y **el que miente es el texto de una línea que un curador lee primero**. No es
+cosmético: Apache-2.0 impone aviso de cambios y cláusula de patentes que MIT no.
+
+🔴 **COLISIÓN DE BANDA DE BYTES — el detector de tamaño necesita un desempate, no una tolerancia:**
+la **Modelica License 2** mide **12.104 B**. La banda Apache-2.0 medida en esta KB va de **11.336 a
+11.380 B** (y la flota registra hasta 11.358). Son **~750 B de separación** entre dos familias
+distintas, cuando MIT y GPL están separadas por **34.000 B**. Peor: **ML2 obliga a redistribuir las
+obras derivadas bajo ML2 y no es aprobada por OSI**, así que pertenece a la **tercera categoría de
+T106** (no utilizable sin negociar), y un clasificador por tolerancia la metería en la caja
+«permisiva». **REGLA: ninguna banda de bytes decide sola por encima de ~10 KB; hay que leer la
+primera línea del archivo.**
+
+**El homónimo `ORC` cruzó de industria.** En el KB de retail `ORC` es *organized retail crime*;
+aquí `hunting-goods-will/ORC-Waste-Heat-Recovery` (MIT, 2★) es **Organic Rankine Cycle**. Tercer
+dominio para el mismo token de tres letras: el glosario de siglas es por plano, no por flota.
+
+
 ## 2026-11-30 — pase 23 (el stack entero estaba a un renombre de distancia: la organización `WISDEM` **se mudó a `NLRWindSystems`** y el `topic` oficial no la indexa)
 
 **28 direcciones resueltas, 23 nuevas y permisivas, licencia leída en bytes en todas.**

@@ -10,6 +10,33 @@ updated: 2026-11-30
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Simuladores de planta de proceso — el vertical del downstream (añadido en el pase 24, 2026-11-30)
+
+**Lo que DWSIM es a este plano es lo que Odoo es a ERP: la plataforma completa, con GUI, que se
+adopta y se extiende.** Y como Odoo, **es copyleft**, lo que decide la arquitectura: se usa como
+banco de validación interactivo en **proceso separado**, nunca enlazado al entregable (ver Receta
+80).
+
+| Plataforma | Licencia | URL | Stack | Caso de uso | Stars | Región origen |
+|------------|----------|-----|-------|-------------|-------|---------------|
+| DWSIM | GPL-3.0 (35.149 B) | https://github.com/DanWBR/dwsim | VB.NET / .NET Framework + .NET 8, Windows/Linux/macOS | Simulador de procesos químicos estacionario **y dinámico** con GUI, modular secuencial. El simulador abierto más adoptado del plano | 548 | **LATAM (Brasil)** — evidencia del propio README: el badge de sitio apunta a `dwsim.inforside.com.br`, **no** inferido del nombre del autor (T104) |
+| DWSIM 10 | GPL-3.0 (35.149 B) | https://github.com/DanWBR/dwsim10 | .NET 10, UI Avalonia, x64/arm64 | La reescritura viva de DWSIM: push el día de la medición. Es donde mirar si se evalúa adoptar | 65 | LATAM (Brasil), mismo autor y proyecto |
+| IDAES PSE | BSD-3-Clause (2.877 B) | https://github.com/IDAES/idaes-pse | Python sobre Pyomo + IPOPT/CBC | **El contrapunto permisivo de DWSIM**: no tiene GUI, pero es el único del plano que plantea el flowsheet como problema de **optimización** y se puede distribuir | 363 | North America (consorcio DOE: UC/LBNL, Sandia, CMU, WVU) |
+| BioSTEAM | NCSA (3.355 B) | https://github.com/BioSTEAMDevelopmentGroup/biosteam | Python | Biorrefinerías con **análisis tecno-económico y de incertidumbre integrados**. El único del plano que entrega el número financiero junto al balance de materia | 282 | North America (University of Illinois) |
+| Metroscope Modeling Library | 🔴 **Modelica License 2** (12.104 B) — **no permisiva, no OSI** | https://github.com/Metroscope-dev/metroscope-modeling-library | Modelica | Modelos físicos de plantas **nucleares y de ciclo combinado**, orientados a diagnóstico de desempeño. Técnicamente valioso; **la licencia obliga a redistribuir derivados bajo ML2**, así que entra como referencia, no como base | 38 | EMEA (⚠️ por identidad de la organización; **no documentado en el repo**) |
+| Choupo | GPL-3.0 | https://github.com/choupo-admin/choupo | TypeScript | Simulador estacionario «caja de vidrio» nuevo (4★, push 2026-11-30). Se registra como señal, **no se recomienda**: sin tracción | 4 | No declarada |
+
+**La asimetría de este vertical, dicha en una línea:** el simulador **completo y usable** es GPL-3.0
+y brasileño; la pieza **distribuible** es BSD-3 y del DOE, y no tiene interfaz. Un engagement que
+necesite ambas cosas paga por el pegamento, y el pegamento es el entregable.
+
+⚠️ **Lo que NO existe en este vertical, medido:** no hay ERP/CRM ni sistema de gestión de refinería
+abierto. `digital twin refinery plant` → 0 repos, `refinery optimization linear programming` → 4
+repos **todos sin licencia y con techo de 1★**, `pipeline integrity pigging corrosion` → 0,
+`gas processing LNG simulation open source` → 0. **Décima confirmación consecutiva de que no hay
+sistema de registro abierto en energía**, ahora también del lado de los hidrocarburos.
+
+
 ## SCADA / EMS / ADMS — el núcleo operativo
 
 | Plataforma | Licencia | URL | Stack | Caso de uso | Stars | Región origen |

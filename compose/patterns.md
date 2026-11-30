@@ -2147,7 +2147,7 @@ el incentivo, y exponer el agregado al mercado.
 | Señal de demanda | [`openadr3-client`](https://github.com/ElaadNL/openadr3-client) u [`openleadr-rs`](https://github.com/OpenLEADR/openleadr-rs) (OpenADR 3.0) | Apache-2.0 / MIT-o-Apache |
 | Esquema del dato | SAREF vía [`Twin4Build`](https://github.com/JBjoernskov/Twin4Build) / `saref-linkml` | MIT / BSD-3 |
 | Mecanismo de incentivo | [`TU-Delft-AI-Energy-Lab/MARL-iDR`](https://github.com/TU-Delft-AI-Energy-Lab/MARL-iDR-Multi-Agent-Reinforcement-Learning-for-Incentive-based-Residential-Demand-Response) — RL multiagente de DR **basada en incentivos**: el esquema, no el código | MIT |
-| Desplazamiento de carga batch | patrón de [arXiv 2609.38020](https://arxiv.org/pdf/2609.38020) (*batch workload temporal shifting*) ⚠️ **id sin verificar** (arxiv.org rechazado por el proxy) |
+| Desplazamiento de carga batch | patrón de [arXiv 2609.38020](https://arxiv.org/pdf/2609.38020) (*batch workload temporal shifting*) ⚠️ **id sin verificar** (arxiv.org rechazado por el proxy) | — (no es software: patrón de un paper) |
 | Oferta al mercado | [`phasenexa/nexa-bidkit`](https://github.com/phasenexa/nexa-bidkit) (day-ahead / intradiario europeo) | MIT |
 | Simulación previa | [`dos-group/vessim`](https://github.com/dos-group/vessim) — simula sistemas energéticos de centro de datos | MIT |
 
@@ -2176,7 +2176,7 @@ el marco con el que se argumenta ciberseguridad de OT ante el regulador.
 | Análisis CIE de baterías | [`idaholab/CIEBAT`](https://github.com/idaholab/CIEBAT) | MIT |
 | Dato público federal, para agente | [`maxoliverbr/eia-api-ts`](https://github.com/maxoliverbr/eia-api-ts) — wrapper de EIA API v2 **para uso agéntico** | MIT |
 | Automatización de estudio | [`mzy2240/ESA`](https://github.com/mzy2240/ESA) (PowerWorld desde Python) | Apache-2.0 |
-| Registro de decisiones | patrón de cadena por hash (receta 47) |
+| Registro de decisiones | patrón de cadena por hash (receta 47) | — (no es software: patrón propio) |
 
 **El gancho normativo, con su advertencia.** Dos afirmaciones concurrentes de fuente secundaria,
 ⚠️ **sin verificar contra documento primario de NERC** (open item 15-R1): (1) **NERC CIP asume un
@@ -2215,7 +2215,7 @@ ofreciendo algo que no funciona.
 | Modelado del sistema | [`PyPSA/PyPSA`](https://github.com/PyPSA/PyPSA) | MIT |
 | Red de distribución | [`dss-extensions/OpenDSSDirect.py`](https://github.com/dss-extensions/OpenDSSDirect.py) / [`.jl`](https://github.com/dss-extensions/OpenDSSDirect.jl) | MIT |
 | Agente de estudios | [`Power-Agent/PowerMCP`](https://github.com/Power-Agent/PowerMCP) + [`PowerSkills`](https://github.com/Power-Agent/PowerSkills) | MIT |
-| Marco de madurez | [arXiv 2607.28822](https://arxiv.org/pdf/2607.28822) — brechas de capacidad de IA agéntica en sistemas de potencia. ⚠️ **id sin verificar** (arxiv.org rechazado por el proxy) |
+| Marco de madurez | [arXiv 2607.28822](https://arxiv.org/pdf/2607.28822) — brechas de capacidad de IA agéntica en sistemas de potencia. ⚠️ **id sin verificar** (arxiv.org rechazado por el proxy) | — (no es software: marco de un paper) |
 | VPP (origen APAC) | [`ruikelyu/Real-time-operation-strategy-of-virtual-power-plants`](https://github.com/ruikelyu/Real-time-operation-strategy-of-virtual-power-plants) | MIT |
 | Precio spot de China | [`ronaldowzy/price_forecast`](https://github.com/ronaldowzy/price_forecast) | MIT |
 | Solar | [`renewables-ninja/gsee`](https://github.com/renewables-ninja/gsee) + [`pvlib/pvlib-python`](https://github.com/pvlib/pvlib-python) | BSD-3 |
@@ -3282,3 +3282,159 @@ contra el Diário Oficial antes de firmar nada**, no contra prensa sectorial.
   promocionales y **no se citan en un entregable**.
 - ❌ No asume que la regla de las 12 millas náuticas es definitiva: es **inicial** por el propio
   texto, y la reglamentación secundaria sigue abierta.
+
+## Receta 79 — Expediente de equivalencia MRV de metano para importar a la UE (la puerta del 2027-01-01)
+
+**No es un simulador: es una cadena de evidencia.** El entregable es el expediente con el que un
+**importador europeo** demuestra que su proveedor tiene MRV equivalente al régimen de la UE, que es
+la obligación que cae el **2027-01-01** sobre contratos firmados o renovados después del
+**2024-08-04** (ver `intel/market.md` → EMEA pase 24).
+
+**Cableado, en orden:**
+
+1. **Ingesta de la planta — `ScottDuncanAI/PID-to-Knowledge-Graph` (MIT, 1.083 B, 487★).** Los P&ID
+   del activo, incluidos **escaneados**, entran y salen como grafo de equipos, líneas e
+   instrumentos. De ahí se extrae el **inventario de equipos potencialmente emisores** (venteos,
+   sellos, antorchas, tanques, compresores) en lugar de transcribirlo a mano.
+2. **Compuerta determinista, y va aquí, no al final.** Cada nodo del grafo debe traer un **número de
+   *tag*** que haga *match* exacto contra el registro de equipos del activo. **El que no coincide se
+   pone en cuarentena para revisión humana; no se acepta.** Métrica correcta: **precisión en la
+   extracción de *tags*, no recall** — un *tag* inventado **fabrica un activo que el regulador va a
+   pedir inspeccionar**, y eso es peor que un activo omitido, que se detecta en conciliación.
+3. **Composición y caudal del gas — `equinor/neqsim` / `neqsim-python` (Apache-2.0).** Los cálculos
+   de *flash* y equilibrio de fases dan la composición de gas venteado o liberado en cada corriente,
+   que es lo que convierte un caudal medido en un número de metano defendible.
+4. **Propiedades de respaldo — `CoolProp` (MIT) + `CalebBell/thermo` (MIT).** Para corrientes que
+   NeqSim no cubra y para contrastar: **dos motores independientes sobre la misma corriente es el
+   argumento de robustez** que pide un verificador.
+5. **Redacción — LLM, al final y sólo al final.** Produce el expediente en la estructura que pide el
+   régimen (y, para GNL, en la estructura de **OGMP 2.0 Nivel 5 con verificación**, que es la vía
+   alternativa admitida).
+
+**Regla de compilación, idéntica en espíritu a la Receta 70:** **toda cifra del expediente debe
+resolverse a (a) un registro de medición con fecha y equipo, o (b) una entrada de cálculo de NeqSim
+reproducible. Si una cifra no resuelve a una de las dos, el expediente no compila.** El LLM redacta;
+no origina números.
+
+**Quién revisa:** la mesa de cumplimiento de un importador europeo y, detrás, un verificador
+independiente. Ambos exigen trazabilidad de método — la ventaja estructural de una cadena abierta
+sobre un modelo propietario, igual que el pase 21 lo encontró con el BID y las subastas SISOL.
+
+**Las cuatro negativas, escritas antes de vender:**
+
+- ❌ **No se cita ninguna fecha del Reglamento como texto legal verificado.** Todo el régimen de
+  metano de este pase viene de **circulares de despachos y resúmenes secundarios**:
+  `energy.ec.europa.eu` y `eur-lex.europa.eu` **no resuelven en esta sesión**. En una propuesta se
+  cita como «sujeto a confirmación contra el Diario Oficial», y alguien lee el DOUE antes de firmar.
+- ❌ **No se promete que la recomendación de gracia elimine el trabajo.** La Comisión recomienda no
+  multar en **2027-2029** salvo fraude, pero **es no vinculante y la obligación sigue vigente**:
+  reduce la multa, no el deber. Un cliente que lea «hay gracia hasta 2029» y cancele el proyecto
+  está leyendo mal, y conviene decírselo por escrito.
+- ❌ **No se promete medición.** Esta receta construye el **expediente** a partir de mediciones que
+  el activo ya hace o va a hacer; no instala instrumentación ni sustituye una campaña de medición
+  directa.
+- ❌ **No se usa `OGMP methane emissions reporting` como punto de partida de software: devuelve 0
+  repos.** No hay nada abierto que implemente el reporte; la estructura se construye.
+
+**Falsador pre-registrado:** si la UE aprueba el retraso de un año que pidió Francia, la fecha se
+mueve pero **la cadena de evidencia no cambia**, porque el deber de «esfuerzos razonables» ya está
+vigente para los contratos antiguos. La receta muere sólo si una revisión elimina el requisito de
+equivalencia, no si lo posterga.
+
+## Receta 80 — Gemelo termodinámico de una unidad de proceso con **ruta de distribución 100 % permisiva** (y la costura que lo decide)
+
+**El problema real:** el mejor simulador abierto del plano (**DWSIM, GPL-3.0**) no se puede enlazar
+en un entregable que el cliente quiera redistribuir o incorporar a su producto. La receta resuelve
+eso con una costura explícita, no con una renuncia.
+
+**Ruta distribuible — las cinco piezas y sus licencias leídas en bytes:**
+
+| Pieza | Licencia | Papel |
+|-------|----------|-------|
+| `CoolProp/CoolProp` | MIT (1.103 B) | Propiedades termofísicas de fluidos puros y mezclas |
+| `CalebBell/thermo` + `chemicals` + `fluids` + `ht` | MIT (1.122 / 1.127 / 1.090 / 1.085 B) | Equilibrio de fases, banco de propiedades, hidráulica, transferencia de calor |
+| `Cantera/cantera` | BSD-3-Clause (1.796 B) | Cinética de reacción donde haya conversión química |
+| `IDAES/idaes-pse` sobre `Pyomo` | BSD-3-Clause (2.877 B) | **La pieza que convierte librerías en problema optimizable**: flowsheet, restricciones y función objetivo |
+| `equinor/neqsim-python` | Apache-2.0 (11.357 B) | Sustituye la capa de propiedades cuando el fluido es **gas natural** |
+
+🔴 **LA COSTURA QUE DECIDE LA LICENCIA, Y ES TODA LA RECETA:** **DWSIM se usa, y se usa mucho, pero
+sólo como banco de validación interactivo, ejecutado como PROCESO SEPARADO, intercambiando ficheros
+de caso y resultados — nunca enlazado, nunca importado, nunca empaquetado con el entregable.** El
+ingeniero compara el flowsheet de IDAES contra el de DWSIM en pantalla; el artefacto que se entrega
+no contiene una línea de GPL. Es la regla de arquitectura de esta KB —aislar el copyleft por
+proceso— aplicada con la frontera dicha en nombres de repositorio concretos.
+
+**Secuencia de trabajo:**
+
+1. Alcance de la unidad (una columna, un tren de compresión, un intercambiador crítico), tomado del
+   grafo de la Receta 81 para no discutir el alcance con un P&ID en papel.
+2. Modelo de propiedades elegido y **justificado por contraste entre dos motores** (CoolProp vs
+   thermo, o NeqSim vs CoolProp en gas): la discrepancia entre ambos se documenta como banda de
+   incertidumbre, no se promedia.
+3. Flowsheet en IDAES, con la función objetivo del cliente (rendimiento, energía por tonelada,
+   margen de la corriente).
+4. Validación contra DWSIM y, si existe, contra datos de planta reconciliados.
+5. Entrega: código permisivo + el informe de contraste + los casos de DWSIM **como material de
+   referencia separado**, señalado como GPL-3.0.
+
+**Las negativas:**
+
+- ❌ **No se propone sustituir un simulador comercial certificado.** T113 ya está escrito para este
+  caso: software abierto ≠ software aceptado por la certificadora, y el alcance honesto —«cribado,
+  modelado y optimización, no certificación»— se declara **en la primera página**.
+- ❌ **No se promete control en lazo cerrado.** El control avanzado de procesos quedó medido en
+  **cero real** (T121) y NERC trata la IA como apoyo a la decisión, no como controlador.
+- ❌ **No se usa `Metroscope-dev/metroscope-modeling-library` como base**: es **Modelica License 2**,
+  obliga a licenciar derivados bajo ML2 y no está aprobada por OSI (T118). Como **referencia de
+  modelado** es excelente; como base de un entregable, no.
+
+## Receta 81 — De P&ID escaneado a grafo de activos, con la compuerta de *tags* por delante
+
+**La receta de ingesta de la que dependen las dos anteriores, y la única del plano con un agente de
+dominio fuerte detrás.**
+
+1. **`ScottDuncanAI/PID-to-Knowledge-Graph` (MIT, 487★, 108 forks, push 2026-11-26)** como frente de
+   ingesta. Acepta PDF digital **y escaneado**, que es el formato real en que vive la documentación
+   de una planta de treinta años. Se distribuye como **skill de Claude**, lo que lo hace integrable
+   sin construir servidor.
+2. **Compuerta determinista de *tags*** (la misma del paso 2 de la Receta 79, y se repite porque es
+   donde fallan estos proyectos): *match* exacto contra el registro de equipos; lo no coincidente va
+   a cuarentena humana. **Precisión por encima de recall.**
+3. **Salida en dos direcciones:** el inventario de equipos emisores alimenta el expediente de la
+   Receta 79; la topología de líneas y unidades **fija el alcance** del flowsheet de la Receta 80.
+4. **Reconciliación con el histórico de planta** donde exista, para que el grafo no sea sólo lo que
+   dice el papel: un P&ID desactualizado es la norma, no la excepción, y la diferencia entre papel y
+   dato es en sí un entregable que el cliente valora.
+
+**Por qué esta receta tiene el mejor caso de negocio del plano en LATAM:** en una planta con
+utilización del **42-60 %** por paradas de unidades, fugas e incendios —el perfil medido de Dos
+Bocas— **el inventario fiable de equipos y su estado vale más que cualquier optimización de
+margen**. En una planta que ya corre al 98 % (Petrobras) la misma receta se vende al revés: como
+preparación de la parada de mantenimiento programada.
+
+**Las negativas:**
+
+- ❌ **No se promete extracción sin revisión humana.** La compuerta existe precisamente porque el
+  modo de fallo es un *tag* inventado.
+- ❌ **No se propone `wdh282002/dwsim-mcp` en producción**: existe y por eso está tabulado, pero es
+  **GPL-3.0, 1★, autor único y último push 2026-08-30**. Es prueba de que el patrón es posible, no
+  un componente.
+- ❌ **No se parte de `refinery optimization linear programming`, `digital twin refinery plant` ni
+  `pipeline integrity`**: los tres están medidos en cero o en trabajo de estudiante sin licencia.
+
+## Actualización del pase 24 (2026-11-30) a «qué **no** proponer»
+
+- ❌ **Un optimizador LP de refino o de *blending* «basado en open source».** Medido:
+  `refinery optimization linear programming` devuelve **4 repos, los cuatro sin archivo de licencia
+  y con techo de 1★**. No hay base; se construye desde IDAES/Pyomo y se cotiza como desarrollo.
+- ❌ **Control avanzado de procesos o sensores virtuales abiertos.** `advanced process control soft
+  sensor industrial` devuelve `total=1` **y ese único resultado es un fichero de configuración de
+  OpenWrt con 373★** (T121). Cero real.
+- ❌ **Cualquier cosa «basada en Metroscope»** sin resolver antes la **Modelica License 2** (T118).
+- ❌ **Presentar `tpt-solutions/tpt-process` como MIT.** Su propia descripción lo dice; **el archivo
+  es Apache-2.0** (11.357 B) y la API coincide con el archivo (T96).
+- ❌ **Citar las fechas del Reglamento de Metano de la UE como verificadas.** Son secundarias:
+  `energy.ec.europa.eu` no resuelve en esta sesión. Se citan con la reserva o se leen en el DOUE.
+- ❌ **Afirmar que no existe software asiático en este plano sin la reserva del instrumento.** La
+  medición se hizo sobre el índice de GitHub **en inglés**; «cero asiático» es cero en ese
+  instrumento (ver hueco declarado en APAC).

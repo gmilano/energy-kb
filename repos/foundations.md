@@ -9,6 +9,39 @@ updated: 2026-11-30
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Planta de proceso: termofísica, cinética y flowsheet (añadido en el pase 24, 2026-11-30)
+
+**El núcleo permisivo del downstream.** Licencia leída en bytes en las 15 filas; `NOASSERTION` de
+la API resuelto leyendo el archivo, y en los tres casos resultó **permisiva**. La columna «Región
+origen» sólo afirma lo que está **documentado en el artefacto** (bytes del LICENSE, dominio del
+propio README o identidad de la organización dueña); donde no hay evidencia dice **no declarada**,
+según T104 — no se infiere del nombre del autor.
+
+| Repo | Licencia | Descripción | Stars | Forks | Último push | Región origen |
+|------|----------|-------------|-------|-------|-------------|---------------|
+| https://github.com/CoolProp/CoolProp | MIT (1.103 B) | Propiedades termofísicas de fluidos puros y mezclas, C++ con bindings a ~20 lenguajes. La referencia de facto cuando no se quiere pagar una tabla de vapor | 1134 | 401 | 2026-11-30 | No declarada en el artefacto |
+| https://github.com/Cantera/cantera | BSD-3-Clause (**`License.txt`**, 1.796 B, copyright **California Institute of Technology**) | Cinética química, termodinámica y transporte. El motor de reacción del plano | 894 | 446 | 2026-11-25 | North America (Caltech, por bytes del LICENSE) |
+| https://github.com/CalebBell/thermo | MIT (1.122 B) | Termodinámica y equilibrio de fases (ChEDL). Flash PT/PH/PS, VLE/LLE, >20.000 componentes | 804 | 149 | 2026-07-13 | No declarada |
+| https://github.com/CalebBell/fluids | MIT (1.090 B) | Mecánica de fluidos: pérdida de carga, accesorios, bombas, medidores, dos fases (ChEDL) | 472 | 105 | 2026-11-17 | No declarada |
+| https://github.com/CalebBell/chemicals | MIT (1.127 B) | Banco de datos de propiedades de componentes puros (ChEDL). **No lo devuelve el texto libre**: `CalebBell chemicals` da `total=0` | 320 | 64 | 2026-08-03 | No declarada |
+| https://github.com/CalebBell/ht | MIT (1.085 B) | Transferencia de calor: intercambiadores, convección, ebullición, condensación (ChEDL) | 266 | 54 | 2025-12-07 | No declarada |
+| https://github.com/IDAES/idaes-pse | **BSD-3-Clause** (`LICENSE.md`, 2.877 B; la API dice `NOASSERTION` por el preámbulo institucional) | Framework de ingeniería de sistemas de proceso del DOE: flowsheet, propiedades y **optimización** sobre Pyomo. La pieza que convierte librerías de física en un problema optimizable | 363 | 323 | 2026-11-12 | North America (UC/LBNL, Sandia, CMU, WVU, U.S. DOE — nombrados en el LICENSE) |
+| https://github.com/equinor/neqsim | Apache-2.0 (11.336 B) | Comportamiento de fluidos, equilibrio de fases y procesos de **gas natural**, en Java. De la operadora noruega | 177 | 81 | 2026-11-30 | EMEA (Equinor, Noruega) |
+| https://github.com/equinor/neqsim-python | Apache-2.0 (11.357 B) | Binding Python de NeqSim: el que se usa en un pipeline de datos | 117 | 29 | 2026-11-28 | EMEA (Equinor, Noruega) |
+| https://github.com/equinor/neqsim-matlab | Apache-2.0 | Binding MATLAB de NeqSim | 10 | 2 | 2026-11-26 | EMEA (Equinor, Noruega) |
+| https://github.com/EvenSol/NeqSim-Colab | Apache-2.0 | Cuadernos Colab de uso de NeqSim: la vía más rápida para evaluar el motor sin instalar nada | 34 | 9 | 2026-11-29 | No declarada |
+| https://github.com/BioSTEAMDevelopmentGroup/biosteam | **NCSA** (University of Illinois/NCSA, 3.355 B; la API dice `NOASSERTION`) | Simulación de biorrefinerías **y análisis tecno-económico** en el mismo paquete. **Familia de licencia nueva para esta KB** | 282 | 71 | 2026-11-30 | North America (University of Illinois, por bytes del LICENSE) |
+| https://github.com/ReactionMechanismGenerator/RMG-Py | MIT (`LICENSE.txt`, 1.164 B; la API dice `NOASSERTION` por la línea de copyright multi-autor) | Generación automática de mecanismos de reacción. ⚠️ Su LICENSE contiene `whgreen@mit.edu`: **ahí «MIT» es la universidad**, no la licencia — que además sí es MIT, por el cuerpo | 549 | 267 | 2026-11-22 | North America (correo institucional en el LICENSE) |
+| https://github.com/oemof/tespy | MIT (1.088 B) | Sistemas térmicos de ingeniería en Python: ciclos, intercambiadores, turbomaquinaria. **`oemof` ya estaba inventariado (96 menciones) y `tespy` sólo parcialmente (14)** | 441 | 152 | 2026-11-30 | EMEA (consorcio oemof) |
+| https://github.com/cselab/aphros | MIT (1.067 B, **copyright ETH Zurich**) | Solver de volúmenes finitos para flujo multifásico incompresible con tensión superficial | 466 | 52 | 2026-10-26 | EMEA (ETH Zúrich, por bytes del LICENSE) |
+
+**Cómo se arma esto** (detalle en `compose/patterns.md`, Receta 80): `CoolProp` + `thermo` +
+`chemicals` + `fluids` + `ht` dan las propiedades; `Cantera` la cinética; `IDAES` sobre `Pyomo`
+convierte el conjunto en un flowsheet optimizable; `NeqSim` sustituye a la capa de propiedades
+cuando el fluido es **gas natural**. **Las cinco licencias de esa ruta son MIT, BSD-3 o Apache-2.0:
+la cadena entera se puede distribuir.**
+
+
 ## Núcleo de modelado y análisis de redes
 
 | Repo | Licencia | Descripción | Stars | Forks | Último push | Región origen |
