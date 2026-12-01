@@ -2292,8 +2292,14 @@ el texto concatenado completo. **Contraejemplo concreto a la huella por tamaño 
 
 ## Pase 27 (2026-12-01) — la capa del desvío: **un protocolo con tres implementaciones y dos licencias distintas**, y la tasa de licenciamiento sigue al tipo de interfaz del regulador
 
-Plano del desvío y la liquidación del balance. **24 repos con estado de licencia establecido por
-byte-read** (18 ficheros leídos con sha256 + 6 **ausencias probadas** sobre 2 ramas × 9 nombres).
+Plano del desvío y la liquidación del balance. **43 repos con estado de licencia establecido por
+byte-read**: **37 con fichero leído y sha256** —**40 ficheros** contando los tres *segundos*
+ficheros que este pase tuvo que abrir (los 2 `LICENSE.md` de los paquetes R y el `LICENSE-APACHE`
+del dual de Rust)— más **6 ausencias probadas** sobre 2 ramas × 9 nombres.
+*(Corrección de honestidad hecha tras el primer push: aquí decía «24 repos (18 ficheros + 6
+ausencias)», que **subestimaba** el trabajo realmente hecho. Se cuenta «repos con estado
+establecido» y no «licencias leídas», porque **un fichero ausente no se puede leer** — criterio
+que dejó el pase 19 de automotive.)
 **40/40 URLs verificadas con `git ls-remote`, 0 muertas.** El forense completo de licencias
 —incluido el hallazgo del verificador que cortocircuita— está en `repos/trending.md`.
 
