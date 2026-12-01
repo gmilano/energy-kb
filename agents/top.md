@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🎯 Agentes AI — energy
@@ -10,6 +10,61 @@ updated: 2026-11-30
 > Toda fila verificada contra la GitHub REST API (`search/repositories`, campos `license.spdx_id`,
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
+
+## Pase 26 (2026-12-01) — continuidad del suministro: **la capa agéntica es cero y el acrónimo del plano es un apellido**
+
+**Plano:** el indicador de interrupción (SAIDI/SAIFI/CAIDI/MAIFI, CI/CML, DEC/FEC), la
+restauración (FLISR) y la penalización regulatoria. Virgen por censo bilingüe de 30 anclas
+sobre 21.567 líneas (ver `agents/trending.md`, pase 26).
+
+### El cero agéntico, medido con cinco consultas
+
+| Consulta | `total_count` | Veredicto |
+|---|---|---|
+| `grid operator copilot LLM` | **0** | no existe |
+| `utility outage chatbot agent` | **0** | no existe |
+| `outage agent LLM utility` | **1** | y es de **facturación**, no de continuidad |
+| `power distribution agent MCP` | **4** | 0 del plano (colisión de «distribution») |
+| `MCP server electricity grid` | **5** | **5/5 domésticos o de carbono** |
+
+**No se rellena la tabla.** El mínimo de 5 agentes de la rúbrica **no se cumple porque no
+existen**: el único repo agéntico del plano es de atención al cliente. Lo que sí existe
+—herramientas de restauración, deterministas, sin LLM— se tabula abajo con su licencia leída
+por bytes, y se declara como lo que es.
+
+### Lo único agéntico que el plano devuelve
+
+| Nombre | Repo | Licencia (byte-read) | ★ | push | Región | Qué es de verdad |
+|---|---|---|---|---|---|---|
+| electric_company_case_resolution_agent | [`HusamJaafreh/electric_company_case_resolution_agent`](https://github.com/HusamJaafreh/electric_company_case_resolution_agent) | **MIT** (1.069 B `f81958b4448e`) | 0 | 2026-11-01 | Global | Agente de soporte de utility: **facturación y reclamos**. No toca OMS/ADMS ni el indicador. |
+| gridmind | [`kaamilstudiesig/gridmind`](https://github.com/kaamilstudiesig/gridmind) | ❌ **sin archivo** (9 × 4) | 0 | 2026-08-30 | Global | Consola de operaciones de distribución «AI-driven». **Inlicenciable** ⇒ no entregable. |
+
+### Herramientas del plano que **sí** son licenciables (no son agentes: son solvers)
+
+| Nombre | Repo | Licencia (byte-read) | ★ | push | Región | Descripción |
+|---|---|---|---|---|---|---|
+| FLISR service | [`PVKonovalov/flisr`](https://github.com/PVKonovalov/flisr) | **MIT** (1.071 B `94a65b72fd82`) | 4 | 2026-06-09 | Global | Servicio de localización de falla, aislamiento y restauración de servicio. El más maduro del campo FLISR propiamente dicho. |
+| Active DNR (RL) | [`adamslab-ub/Real-Time-Outage-Management-Active-DNR-GRL`](https://github.com/adamslab-ub/Real-Time-Outage-Management-Active-DNR-GRL) | **MIT** (1.065 B `a54b678f298f`) | 29 | 2024-05-14 | North America | Reconfiguración dinámica de red en tiempo real con RL de grafos. **El más estrellado del plano.** |
+| flisr on pandapower | [`chenyi6758-source/flisr`](https://github.com/chenyi6758-source/flisr) | **BSD-3-Clause** (1.520 B `2537a1ebce8d`) | 0 | 2026-11-19 | APAC | Aislamiento y restauración sobre alimentadores, construido sobre pandapower. |
+| self-healing-feeder | [`chau1912550/self-healing-feeder`](https://github.com/chau1912550/self-healing-feeder) | **MIT** (1.067 B `563074e22bbd`) | 0 | **2026-12-01** | Global | Localización de falla por ML + restauración automática sobre el alimentador IEEE 123-bus. Empujado **hoy**. |
+| outage risk analytics | [`kylejones200/outage-prediction-…`](https://github.com/kylejones200/outage-prediction-and-reliability-analytics-storm-driven-outage-risk-prediction-and-long-term) | **MIT** (1.066 B `d46385467896`) | 0 | 2026-11-28 | North America | Riesgo de interrupción por tormenta + analítica de fiabilidad de largo plazo. |
+| ProGRESS | [`sandialabs/snl-progress`](https://github.com/sandialabs/snl-progress) | **BSD-3 de NTESS** (1.644 B `0c29a2ba19e5`) | 24 | 2026-09-25 | North America | Fiabilidad probabilística de red **con almacenamiento**. La API decía `NOASSERTION`. |
+| distopf | [`GRIDAPPSD/distopf`](https://github.com/GRIDAPPSD/distopf) | **MIT** (1.084 B `589024ca22bb`, Battelle 2025) | 5 | 2026-11-24 | North America | Flujo óptimo de potencia en distribución. Hoja licenciada de GridAPPS-D. |
+| state estimator | [`GRIDAPPSD/gridappsd-state-estimator`](https://github.com/GRIDAPPSD/gridappsd-state-estimator) | **BSD-2-Clause** (1.314 B `b7e1dda5a4f9`) | 2 | 2026-08-20 | North America | Estimador de estado de distribución. **Requiere el tronco sin licencia** (ver `repos/trending.md`). |
+
+> **Advertencia de entregabilidad, y es la del pase:** las dos últimas filas son permisivas
+> **como algoritmo** pero corren sobre la plataforma GridAPPS-D, cuyos seis repos de tronco
+> (`Powergrid-Models` 61 ★, `CIMHub` 34 ★, `GOSS-GridAPPS-D` 20 ★, `gridappsd-docker`,
+> `gridappsd-python`, `gridappsd-viz`) **no tienen concesión de licencia**. Permisivo en la hoja
+> no es permisivo en el despliegue.
+
+### Y la frontera
+
+`NERC` trata la IA como **soporte a la decisión, no controlador autónomo de red** (fuente
+secundaria: Deloitte, *power and utilities outlook*). Como en el pase 19 de education y el 19 de
+automotive: **el agente calcula, arma el expediente y recomienda; el humano responsable emite.**
+En este plano el «emite» es cerrar un interruptor en una red energizada, así que la frontera no
+es gobernanza: es seguridad de las personas. **Ninguna receta del pase 26 conmuta.**
 
 ## Pase 24 (2026-11-30) — downstream y planta de proceso: **la capa agéntica son DOS artefactos de dominio, y el más fuerte es una *skill* de Claude**
 

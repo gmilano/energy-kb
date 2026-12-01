@@ -1,13 +1,100 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-01 — pase 26 (el plano de la continuidad del suministro: **la capa agéntica es cero y esta vez el cero está medido con cinco consultas**; y el acrónimo central del plano es un **apellido**)
+
+**Plano:** continuidad del suministro — el indicador de interrupción (SAIDI/SAIFI/CAIDI/MAIFI,
+CI/CML, DEC/FEC), la restauración (FLISR) y la penalización regulatoria.
+
+**Virgen por censo de ancla ANTES de buscar**, sobre 21.567 líneas: `SAIDI` 0, `SAIFI` 0,
+`CAIDI` 0, `MAIFI` 0, `IEEE 1366` 0, `CEMI` 0, `FEC` 0, `EN 50160` 0, `FLISR` 0,
+`continuity of supply` 0, `reliability index` 0, `fault location` 0, `outage management` 0,
+`OMS` 0, `incentive regulation` 0, `interruption` 0, `ARERA` 0, `mutual aid` 0,
+`vegetation management` 0, `relay` 0, `storm` 0, `harmonic` 0 — y en castellano, porque **esta KB
+se escribe en castellano y censar sólo en inglés habría vendido silencio como cobertura**:
+`interrupción` 0, `restauración` 0, `restablecimiento` 0, `cuadrilla` 0, `relé` 0, `tormenta` 0,
+`apagón` 0, `calidad de servicio` 0, `localización de falla` 0, `poda` 0.
+
+**Lo que NO era virgen se declara en vez de revenderlo:** `SCADA` 87, `OpenDSS` 96,
+`pandapower` 64, `CIM` 394, `CGMES` 101, `Sienna` 100, `OpenADR` 69, `ANEEL` 46,
+`IEC 61850` 32, `IEEE 2030.5` 32, `NERC CIP` 31, `Battelle` 27, `PRAS` 17, `DERMS` 14,
+`Ofgem` 7, `ADMS` 6. **`PRAS` y el renombre `NREL → NatLabRockies` ya estaban catalogados
+(pase 20 los trajo), así que no se re-venden aquí.**
+
+### La capa agéntica: cero, y medido
+
+| Consulta | `total_count` | Lo que devuelve |
+|---|---|---|
+| `grid operator copilot LLM` | **0** | — |
+| `utility outage chatbot agent` | **0** | — |
+| `outage agent LLM utility` | **1** | [`HusamJaafreh/electric_company_case_resolution_agent`](https://github.com/HusamJaafreh/electric_company_case_resolution_agent) **MIT** (1.069 B `f81958b4448e`), 0 ★, push 2026-11-01 — agente de **atención al cliente** (facturación), no de continuidad |
+| `power distribution agent MCP` | **4** | ninguno del plano — ver colisión abajo |
+| `MCP server electricity grid` | **5** | **todos domésticos//carbono**: `emission-factors-mcp` MIT, `energy-grid-mcp-server` MIT, `gridhub-mcp` MIT, `spotvahti-ai` MIT, `lowtide` MIT («pregúntale a Alexa cuándo poner el lavaplatos») |
+
+**Confirma el hallazgo del pase 20 en un plano nuevo:** los MCP de energía que existen siguen
+siendo **todos de consumo doméstico y de intensidad de carbono**. Ninguno habla con un OMS,
+un ADMS ni un registro de interrupciones. El único repo con «agente» + «utility» del plano
+resuelve *tickets de facturación*.
+
+### La trampa del pase: el acrónimo del plano es un **apellido**
+
+`SAIDI` devuelve **`total_count` = 2.194** y `SAIFI` **1.839** en la API de búsqueda de GitHub.
+**Ninguno de los dos es un ecosistema.** Son los apellidos *Saidi* y *Saifi*: diccionarios de
+pentesting en chino, forks de Reddit, conversores DDS→PNG, carpetas de deberes. Del top-8 por
+estrellas de las dos consultas, **un (1)** repo es del plano:
+[`Top-Dog/SAIDI-SAIFI-Calculator`](https://github.com/Top-Dog/SAIDI-SAIFI-Calculator) — 3 ★,
+push **2018-03-05**, y **sin archivo de licencia** (9 nombres × 4 ramas).
+
+> **Regla:** un `total_count` alto **no es una medida de oferta**. Leer 4.033 resultados como
+> «campo rico» habría sido el error más grande de esta KB; el campo real tiene **un** repo y
+> está sin licencia desde 2018. Es la tercera clase de falso positivo de la flota después de la
+> trampa de subcadena (`ELD`/`MES`, automotive) y la apropiación de metáfora (`fleet`→agentes).
+> Esta es nueva: **homonimia con nombres de persona**, y `\b` no la filtra porque el token es
+> idéntico.
+
+### Segunda trampa, y es de la familia de 2026: `distribution` tiene **tres** sentidos
+
+- `distribution reliability` → **410** repos, y la primera página entera es **desplazamiento de
+  distribución en ML** (`dataset-shift-detector`, `GhostForecast` «forecast reliability under
+  controlled distribution shifts`, `ShiftLens`). *Distribution* estadística, no eléctrica.
+- `power distribution agent MCP` → un **escáner de cumplimiento de licencias** (`SiteWarming/Comply`)
+  y un agente de **medios del sudeste asiático** (`SlateGate`). *Distribution* de contenido.
+- El sentido eléctrico sólo aparece con el acrónimo de **función**: `FLISR`.
+
+### Lo que sí existe: `FLISR`, 20 repos, y **vivos**
+
+`FLISR` devuelve **`total_count` = 20** — el número más pequeño del pase y **el único campo
+100 % on-topic**. Dos empujados **hoy** (2026-12-01).
+
+| Repo | Licencia (byte-read) | ★ | push |
+|---|---|---|---|
+| [`PVKonovalov/flisr`](https://github.com/PVKonovalov/flisr) | **MIT** (1.071 B `94a65b72fd82`, Pavel Konovalov) | 4 | 2026-06-09 |
+| [`adamslab-ub/Real-Time-Outage-Management-Active-DNR-GRL`](https://github.com/adamslab-ub/Real-Time-Outage-Management-Active-DNR-GRL) | **MIT** (1.065 B `a54b678f298f`, ADAMS Lab) | 29 | 2024-05-14 |
+| [`chenyi6758-source/flisr`](https://github.com/chenyi6758-source/flisr) | **BSD-3-Clause** (1.520 B `2537a1ebce8d`) | 0 | 2026-11-19 |
+| [`chau1912550/self-healing-feeder`](https://github.com/chau1912550/self-healing-feeder) | **MIT** (1.067 B `563074e22bbd`) | 0 | **2026-12-01** |
+| [`kylejones200/outage-prediction-…-storm-driven-outage-risk-prediction-and-long-term`](https://github.com/kylejones200/outage-prediction-and-reliability-analytics-storm-driven-outage-risk-prediction-and-long-term) | **MIT** (1.066 B `d46385467896`) | 0 | 2026-11-28 |
+| [`Connor090/flisr-sim`](https://github.com/Connor090/flisr-sim) | **sin archivo** (9 × 4) | 1 | 2026-11-08 |
+
+**Pero la madurez es la de un trabajo de curso, no de un entregable:** de los 20, la mediana de
+estrellas es **0** y el más estrellado del campo propiamente FLISR tiene **4**. `sort=stars` sola
+habría enterrado la capa viva (lección del pase 19 de automotive): los cuatro repos de noviembre
+y diciembre aparecen sólo con `sort=updated`.
+
+### La frontera que este plano **no** cruza
+
+`NERC` trata a la IA como **soporte a la decisión, no como controlador autónomo de red**
+(Deloitte, *power and utilities outlook*, secundario). El plano de la continuidad es
+**conmutación en una red energizada**: la frontera de la flota («el agente calcula, arma y
+recomienda; el humano responsable emite») aquí no es una preferencia de gobernanza, es la
+diferencia entre un informe y una maniobra. Ninguna receta de este pase cierra un interruptor.
 
 ## 2026-11-30 — pase 25 (la capa agéntica del plano de huella de carbono **existe, es de Tsinghua y la pieza agéntica es la única sin licencia**; y el cero que publiqué lo había fabricado mi propia consulta)
 

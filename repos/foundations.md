@@ -1,13 +1,101 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏗️ Repos fundacionales — energy
 
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
+
+## Plataforma de aplicaciones de distribución: `GridAPPS-D` (añadido en el pase 26, 2026-12-01)
+
+> **La capa que esta KB no sabía nombrar.** El inventario indexaba por **motor** (OpenDSS 96
+> menciones, pandapower 64, GridLAB-D 35) y por **modelo de datos** (CIM 394, CGMES 101).
+> GridAPPS-D es la **plataforma de aplicaciones** que va entre los dos, y llevaba 25 pases con
+> **0 menciones** teniendo 69 repos públicos. Patrocinada por el **DOE Office of Electricity**,
+> operada por **Battelle Memorial Institute** (PNNL).
+
+**LEER ANTES DE PROPONER CUALQUIERA DE ESTAS FILAS:** el tronco de la plataforma **no tiene
+concesión de licencia** y las aplicaciones sí. Las filas ✅ son permisivas *como algoritmo*;
+desplegarlas requiere las filas ❌.
+
+| Repo | Licencia (byte-read, rama real) | ★ | f | push | Rol | Entregable |
+|---|---|---|---|---|---|---|
+| [`GRIDAPPSD/Powergrid-Models`](https://github.com/GRIDAPPSD/Powergrid-Models) | ❌ **sin archivo** (9 nombres × 4 ramas; rama `develop`) | 61 | 31 | 2026-11-08 | **Interfaces CIM ↔ GridLAB-D y OpenDSS**; modelos de prueba IEEE | ❌ README afirma copyright Battelle 2017-2024 **sin conceder permiso** |
+| [`GRIDAPPSD/CIMHub`](https://github.com/GRIDAPPSD/CIMHub) | ⚠️ **INDETERMINADA** (API `NOASSERTION`; no ubicada en 4 nombres × 3 ramas; ≥10 ramas; `/license` → 403) | 34 | 14 | 2026-03-26 | Traductor/almacén CIM | ⚠️ **no proponer sin lectura legal** |
+| [`GRIDAPPSD/GOSS-GridAPPS-D`](https://github.com/GRIDAPPSD/GOSS-GridAPPS-D) | ❌ **sin archivo** | 20 | 30 | 2026-09-28 | **Núcleo de la plataforma** (bus GOSS) | ❌ |
+| [`GRIDAPPSD/gridappsd-docker`](https://github.com/GRIDAPPSD/gridappsd-docker) | ❌ **sin archivo** | 13 | 17 | 2026-09-28 | Runtime de despliegue | ❌ |
+| [`GRIDAPPSD/gridappsd-python`](https://github.com/GRIDAPPSD/gridappsd-python) | ❌ **sin archivo** | 6 | 6 | 2026-09-28 | Conector Python | ❌ |
+| [`GRIDAPPSD/gridappsd-viz`](https://github.com/GRIDAPPSD/gridappsd-viz) | ❌ **sin archivo** | 8 | 7 | 2026-02-19 | Visor de topología | ❌ |
+| [`GRIDAPPSD/distopf`](https://github.com/GRIDAPPSD/distopf) | ✅ **MIT** (1.084 B `589024ca22bb`, Battelle 2025) | 5 | 2 | 2026-11-24 | OPF de distribución | ✅ algoritmo |
+| [`GRIDAPPSD/pyvvo`](https://github.com/GRIDAPPSD/pyvvo) | ✅ **BSD-2-Clause** (1.314 B `b7e1dda5a4f9`, *2018, GridAPPS-D*) | 4 | 8 | 2021-10-13 | Optimización volt-VAR data-driven | ✅ algoritmo |
+| [`GRIDAPPSD/gridappsd-state-estimator`](https://github.com/GRIDAPPSD/gridappsd-state-estimator) | ✅ **BSD-2-Clause** (1.314 B `b7e1dda5a4f9` — **byte-idéntico a `pyvvo`**) | 2 | 7 | 2026-08-20 | Estimador de estado | ✅ algoritmo |
+| [`GRIDAPPSD/topology-processor`](https://github.com/GRIDAPPSD/topology-processor) | ✅ **BSD-3-Clause** (1.493 B `7dc96fd485ab`, Battelle 2023) | 1 | 3 | 2026-07-18 | Procesador de topología (estado de conectividad) | ✅ |
+| [`GRIDAPPSD/distributed-energy-coordinator`](https://github.com/GRIDAPPSD/distributed-energy-coordinator) | ✅ **BSD-2-Clause** (1.319 B `66133c280a75`, *2021, GridAPPS-D*) | 2 | 0 | 2024-05-21 | Coordinador de DER | ✅ |
+| [`GRIDAPPSD/gridappsd-training`](https://github.com/GRIDAPPSD/gridappsd-training) | ✅ **BSD-2-Clause** (1.319 B `66133c280a75` — **byte-idéntico al anterior**) | 4 | 2 | 2026-07-18 | Material de formación | ✅ |
+| [`GRIDAPPSD/gridappsd-2030_5`](https://github.com/GRIDAPPSD/gridappsd-2030_5) | ✅ **Apache-2.0** (11.356 B `43070e2d4e53`) | 2 | 3 | 2025-12-10 | Servidor IEEE 2030.5 (SEP2) | ✅ |
+| [`GRIDAPPSD/ieee-2030_5-server-go`](https://github.com/GRIDAPPSD/ieee-2030_5-server-go) | ✅ **permisiva propia de Battelle** (3.049 B `8f3be61e0a8f`) — **sin SPDX ID** | 1 | 1 | **2026-12-01** | IEEE 2030.5 en Go: servidor + simulador de inversor | ✅ con reserva: ver nota |
+| [`GRIDAPPSD/ieee-2030_5-core-go`](https://github.com/GRIDAPPSD/ieee-2030_5-core-go) | ✅ misma (3.049 B `8f3be61e0a8f`, byte-idéntica) | 1 | 2 | 2026-11-13 | Núcleo Go de 2030.5 | ✅ con reserva |
+
+> **Nota sobre la licencia propia de Battelle (filas Go).** Abre con *«All rights reserved»* y
+> **concede**: redistribución y uso en fuente y binario, con o sin modificación, más
+> «use, copy, modify, merge, publish, distribute, sublicense, and/or sell». Equivale a BSD-2 más
+> una **restricción de uso del nombre Battelle**. Es **permisiva y entregable**, pero
+> **no tiene identificador SPDX**: un escáner de licencias en el CI de un cliente la marcará
+> como *unknown* y el `NOASSERTION` de la API de GitHub lo confirma. **Presupuestar una
+> excepción manual en la revisión legal del cliente, no una discusión técnica.**
+
+### Dos textos BSD-2 distintos dentro de **una** organización
+
+`b7e1dda5a4f9` (1.314 B, *Copyright (c) 2018, GridAPPS-D*) y `66133c280a75` (1.319 B,
+*Copyright (c) 2021, GridAPPS-D*) son **ambos BSD-2-Clause**, ambos de la misma organización,
+y difieren en **5 bytes** (el año). Cada uno cubre dos repos de forma byte-idéntica.
+⇒ Refuerza el control de la flota: **ni la etiqueta ni el tamaño en bytes identifican una
+concesión**; sólo el par (hash, titular).
+
+## Restauración y fiabilidad de distribución (añadido en el pase 26, 2026-12-01)
+
+> El campo **`FLISR` tiene 20 repos en todo GitHub** y es el único 100 % on-topic del plano.
+> Mediana de estrellas: **0**. Es un campo **vivo pero inmaduro**: 4 de los 20 empujados en
+> noviembre-diciembre de 2026, y **sólo visibles con `sort=updated`**.
+
+| Repo | Licencia (byte-read) | ★ | push | Rol |
+|---|---|---|---|---|
+| [`PVKonovalov/flisr`](https://github.com/PVKonovalov/flisr) | **MIT** (1.071 B `94a65b72fd82`) | 4 | 2026-06-09 | Servicio FLISR; el más maduro del campo |
+| [`adamslab-ub/Real-Time-Outage-Management-Active-DNR-GRL`](https://github.com/adamslab-ub/Real-Time-Outage-Management-Active-DNR-GRL) | **MIT** (1.065 B `a54b678f298f`, ADAMS Lab 2023) | 29 | 2024-05-14 | Reconfiguración dinámica en tiempo real con RL de grafos |
+| [`sandialabs/snl-progress`](https://github.com/sandialabs/snl-progress) | **BSD-3 de NTESS** (1.644 B `0c29a2ba19e5`) | 24 | 2026-09-25 | Fiabilidad probabilística con almacenamiento (ProGRESS) |
+| [`chenyi6758-source/flisr`](https://github.com/chenyi6758-source/flisr) | **BSD-3-Clause** (1.520 B `2537a1ebce8d`) | 0 | 2026-11-19 | FLISR sobre pandapower |
+| [`chau1912550/self-healing-feeder`](https://github.com/chau1912550/self-healing-feeder) | **MIT** (1.067 B `563074e22bbd`) | 0 | **2026-12-01** | ML de localización de falla + restauración, IEEE 123-bus |
+| [`kylejones200/outage-prediction-…`](https://github.com/kylejones200/outage-prediction-and-reliability-analytics-storm-driven-outage-risk-prediction-and-long-term) | **MIT** (1.066 B `d46385467896`) | 0 | 2026-11-28 | Riesgo de interrupción por tormenta |
+| [`Top-Dog/SAIDI-SAIFI-Calculator`](https://github.com/Top-Dog/SAIDI-SAIFI-Calculator) | ❌ **sin archivo** | 3 | 2018-03-05 | **El único repo que nombra el indicador**; lee de un *Outage Recording System*. Sin licencia desde 2018. |
+
+**Inlicenciables del plano (no proponer):** [`Connor090/flisr-sim`](https://github.com/Connor090/flisr-sim),
+[`khalidwkhamis/trust-aware-distribution-restoration`](https://github.com/khalidwkhamis/trust-aware-distribution-restoration),
+[`psahithireddy/storm-outage-dispatch`](https://github.com/psahithireddy/storm-outage-dispatch) (tormenta + despacho de cuadrillas),
+[`Zecao/FLISRwithJADE`](https://github.com/Zecao/FLISRwithJADE) (multi-agente **pre-LLM**, 2018),
+[`omparkash-unipf/Flisr_Communication_Assessment`](https://github.com/omparkash-unipf/Flisr_Communication_Assessment),
+[`kaamilstudiesig/gridmind`](https://github.com/kaamilstudiesig/gridmind) — todos **sin archivo de licencia** en 9 nombres × 4 ramas.
+Y **prohibido explícitamente**: [`guddijon/MSc-Thesis-Veitur-FLISR-supplement`](https://github.com/guddijon/MSc-Thesis-Veitur-FLISR-supplement)
+(858 B `e46206f05b21`) — *«© 2027 … All rights reserved»*, datos de **Veitur Utilities**, código
+*«strictly for academic peer-review … may not be … used for commercial purposes»*.
+
+### El cero del vocabulario regulatorio
+
+| Consulta | `total_count` |
+|---|---|
+| `IEEE 1366 major event day` | **0** |
+| `CML customer minutes lost DNO` | **0** |
+| `ANEEL DEC FEC continuidade` | **0** |
+| `DISCOM outage SAIFI india` | **0** |
+| `expurgo interrupcao` | **0** |
+| `reliability evaluation distribution network Monte Carlo` | **0** |
+| `vegetation management utility powerline` | **0** |
+
+**Hueco declarado, no cobertura:** la ingeniería de la restauración tiene 20 repos permisivos;
+**la aritmética regulatoria del indicador —la que se factura— tiene cero en las cuatro
+regiones.**
 
 ## Planta de proceso: termofísica, cinética y flowsheet (añadido en el pase 24, 2026-11-30)
 

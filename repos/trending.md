@@ -1,13 +1,136 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-01 — pase 26 (una **organización entera del DOE con 69 repos** llevaba 25 pases ausente, y su patrón de licencia es el inverso del de la flota: **las hojas están licenciadas y el tronco no**)
+
+### El hallazgo: `GRIDAPPSD` = 69 repos, **0 menciones** en esta KB
+
+Esta KB tiene `OpenDSS` 96, `pandapower` 64, `GridLAB-D` 35, `CIM` 394, `CGMES` 101,
+`Sienna` 100 — y **`GridAPPS-D` cero**. No fue un renombre (como `WISDEM → NLRWindSystems`
+del pase 23) ni un sesgo de forja (pase 19): la organización está en GitHub bajo su nombre
+obvio, con 69 repos, y **nunca se miró**.
+
+**Por qué se escapó, que es lo reutilizable:** el inventario de esta KB indexa por **motor de
+simulación** (OpenDSS, pandapower, GridLAB-D) y por **modelo de datos** (CIM, CGMES).
+GridAPPS-D no es ninguna de las dos cosas: es la **plataforma de aplicaciones** que se sienta
+*entre* el modelo y el motor. La KB no tenía vocabulario para esa capa, así que la capa no
+existía en el inventario. **Un censo por sustantivo sólo encuentra las capas que ya sabés
+nombrar.**
+
+Y el puente que la KB catalogaba por sus dos extremos separados **es un repo de esta
+organización**: [`GRIDAPPSD/Powergrid-Models`](https://github.com/GRIDAPPSD/Powergrid-Models),
+61 ★ — *«CIM interfaces for GridLAB-D and OpenDSS»*.
+
+### El patrón de licencia, y es **el inverso** del de la flota
+
+| Capa | Repo | Licencia (byte-read, rama por defecto real) | ★ |
+|---|---|---|---|
+| **TRONCO — plataforma** | [`Powergrid-Models`](https://github.com/GRIDAPPSD/Powergrid-Models) | ❌ **SIN ARCHIVO** (9 nombres × 4 ramas, `develop`) | 61 |
+| **TRONCO — traductor CIM** | [`CIMHub`](https://github.com/GRIDAPPSD/CIMHub) | ⚠️ **INDETERMINADA** — ver abajo | 34 |
+| **TRONCO — núcleo** | [`GOSS-GridAPPS-D`](https://github.com/GRIDAPPSD/GOSS-GridAPPS-D) | ❌ **SIN ARCHIVO** | 20 |
+| **TRONCO — runtime** | [`gridappsd-docker`](https://github.com/GRIDAPPSD/gridappsd-docker) | ❌ **SIN ARCHIVO** | 13 |
+| **TRONCO — cliente** | [`gridappsd-python`](https://github.com/GRIDAPPSD/gridappsd-python) | ❌ **SIN ARCHIVO** | 6 |
+| **TRONCO — visor** | [`gridappsd-viz`](https://github.com/GRIDAPPSD/gridappsd-viz) | ❌ **SIN ARCHIVO** | 8 |
+| HOJA — volt/VAR | [`pyvvo`](https://github.com/GRIDAPPSD/pyvvo) | ✅ **BSD-2-Clause** (1.314 B `b7e1dda5a4f9`) | 4 |
+| HOJA — estimador de estado | [`gridappsd-state-estimator`](https://github.com/GRIDAPPSD/gridappsd-state-estimator) | ✅ **BSD-2-Clause** (1.314 B `b7e1dda5a4f9` — **byte-idéntico a `pyvvo`**) | 2 |
+| HOJA — topología | [`topology-processor`](https://github.com/GRIDAPPSD/topology-processor) | ✅ **BSD-3-Clause** (1.493 B `7dc96fd485ab`, Battelle 2023) | 1 |
+| HOJA — coordinador DER | [`distributed-energy-coordinator`](https://github.com/GRIDAPPSD/distributed-energy-coordinator) | ✅ **BSD-2-Clause** (1.319 B `66133c280a75`) | 2 |
+| HOJA — formación | [`gridappsd-training`](https://github.com/GRIDAPPSD/gridappsd-training) | ✅ **BSD-2-Clause** (1.319 B `66133c280a75` — **byte-idéntico al anterior**) | 4 |
+| HOJA — IEEE 2030.5 | [`gridappsd-2030_5`](https://github.com/GRIDAPPSD/gridappsd-2030_5) | ✅ **Apache-2.0** (11.356 B `43070e2d4e53`) | 2 |
+| HOJA — OPF distribución | [`distopf`](https://github.com/GRIDAPPSD/distopf) | ✅ **MIT** (1.084 B `589024ca22bb`, Battelle 2025) | 5 |
+| HOJA — 2030.5 en Go | [`ieee-2030_5-server-go`](https://github.com/GRIDAPPSD/ieee-2030_5-server-go) | ✅ **permisiva propia de Battelle** (3.049 B `8f3be61e0a8f`) — **no es SPDX** | 1 |
+| HOJA — 2030.5 en Go | [`ieee-2030_5-core-go`](https://github.com/GRIDAPPSD/ieee-2030_5-core-go) | ✅ misma (3.049 B `8f3be61e0a8f`, **byte-idéntica**) | 1 |
+
+**Las seis filas sin licencia son exactamente las que hay que desplegar para correr cualquiera
+de las nueve licenciadas.** Una app BSD-2 que sólo arranca sobre un núcleo, un runtime, un
+cliente y una biblioteca de modelos sin concesión **no es entregable como stack**: es
+entregable como *algoritmo* que hay que re-alojar.
+
+> **Esto invierte la forma de la flota.** En healthcare c16, travel c18 y education c19 el
+> sustrato era permisivo y la **capa de dominio** estaba sin licencia. En automotive c19 la capa
+> de dominio era MIT y la **implementación madura** era AGPL. Aquí: **hojas licenciadas, tronco
+> sin licencia.** Es la primera vez que la flota mide esta disposición, y es la peor
+> comercialmente de las tres, porque el riesgo no está en el componente que elegís sino en el
+> que no podés evitar.
+
+### `NOASSERTION` dio **tres** respuestas en una sola organización, y dos abren con la **misma frase**
+
+1. [`ieee-2030_5-server-go`](https://github.com/GRIDAPPSD/ieee-2030_5-server-go) / `-core-go`
+   (3.049 B `8f3be61e0a8f`): primera línea
+   **«Copyright (c) 2026, Battelle Memorial Institute. All rights reserved.»** — y el cuerpo
+   **concede**: *«Battelle hereby grants permission to any person or entity … to redistribute
+   and use the Software in source and binary forms … use, copy, modify, merge, publish,
+   distribute, sublicense, and/or sell»*, con retención de aviso y una **restricción de uso del
+   nombre Battelle**. ⇒ **ENTREGABLE** (permisiva estilo BSD-2 + cláusula de marca).
+2. [`CIMHub`](https://github.com/GRIDAPPSD/CIMHub) (34 ★): la API dice `NOASSERTION` —
+   o sea GitHub **detectó un archivo** — y no se pudo ubicar en 4 nombres × 3 ramas de raíz;
+   el repo tiene ≥10 ramas y el endpoint `repos/{o}/{r}/license` devuelve **403** por el defecto
+   de canal de c16. ⇒ **INDETERMINADA**, que no es ni «sin licencia» ni «licenciada».
+3. [`guddijon/MSc-Thesis-Veitur-FLISR-supplement`](https://github.com/guddijon/MSc-Thesis-Veitur-FLISR-supplement)
+   (858 B `e46206f05b21`): **«© 2027 … All rights reserved»** (sí, **2027**: un año de copyright
+   en el futuro, para una defensa de tesis de Reykjavik University), datos propiedad del autor
+   **y/o de Veitur Utilities**, y el código *«strictly for academic peer-review … may not be
+   copied, modified, or used for commercial purposes»*. ⇒ **PROHIBIDO**.
+
+> **La frase «All rights reserved» encabeza el caso 1 (entregable) y el caso 3 (prohibido).**
+> El pase 19 de automotive estableció que la **presencia del archivo** no es bidireccionalmente
+> informativa; este pase baja la lección un nivel: **la frase tampoco lo es.** Un `grep` de
+> «All rights reserved» como criterio de descarte tira una permisiva de un laboratorio nacional.
+
+### Defecto del instrumento cazado **antes** de escribirlo
+
+`Powergrid-Models` y `pyvvo` tienen rama por defecto **`develop`**, no `main`/`master`.
+La primera sonda —que probó sólo `main` y `master`— reportó **«NO LICENSE FILE» para `pyvvo`,
+que es BSD-2**. Se corrigió leyendo `default_branch` de la API antes de pedir el crudo.
+A la lista acumulada de defectos de la sonda de licencias (sensibilidad a mayúsculas,
+`grep -i mit` matchea `PERMIT`, `sort=stars` entierra lo vivo) se suma:
+**asumir `main`/`master` fabrica ausencias de licencia en repos de laboratorio, que usan
+`develop`.**
+
+### El tronco sin licencia: se verificó el README, porque en automotive ahí estaba la concesión
+
+En automotive c19 el repo más estrellado del plano **no tenía LICENSE pero su README traía una
+concesión MIT completa** ⇒ era usable. Se aplicó la misma comprobación aquí y **da lo
+contrario**: el README de `Powergrid-Models` trae `Copyright (c) 2017-2024, Battelle Memorial
+Institute` y el descargo de responsabilidad del DOE/Office of Electricity — **y ninguna
+concesión de permiso**. Copyright afirmado, permiso no otorgado. ⇒ **NO entregable**, y el
+chequeo que salvó a `tachograph-reader` aquí **confirma el descarte** en vez de revertirlo.
+
+### Repos del plano fuera de `GRIDAPPSD`
+
+| Repo | Licencia (byte-read) | ★ | push | Nota |
+|---|---|---|---|---|
+| [`sandialabs/snl-progress`](https://github.com/sandialabs/snl-progress) | **BSD-3 de NTESS** (1.644 B `0c29a2ba19e5`, *ProGRESS, Copyright (c) 2024 National Technology & Engineering Solutions of Sandia*) | 24 | 2026-09-25 | fiabilidad probabilística **con almacenamiento**; la API decía `NOASSERTION` |
+| [`NatLabRockies/C4.jl`](https://github.com/NatLabRockies/C4.jl) | **BSD-3-Clause** (1.522 B `f1990aed4f79`, *Alliance for Sustainable Energy, LLC*) | 7 | 2026-11-30 | expansión de capacidad; **el titular confirma por bytes que `NatLabRockies` es NREL** |
+| [`Top-Dog/SAIDI-SAIFI-Calculator`](https://github.com/Top-Dog/SAIDI-SAIFI-Calculator) | ❌ **sin archivo** | 3 | 2018-03-05 | **el único repo del mundo que nombra el indicador en su nombre**, y está sin licencia desde 2018 |
+| [`khalidwkhamis/trust-aware-distribution-restoration`](https://github.com/khalidwkhamis/trust-aware-distribution-restoration) | ❌ sin archivo | 0 | 2026-11-08 | conmutación segura post-falla |
+| [`psahithireddy/storm-outage-dispatch`](https://github.com/psahithireddy/storm-outage-dispatch) | ❌ sin archivo | 0 | 2026-11-20 | predicción de tormenta + **despacho de cuadrillas** (prototipo de challenge) |
+| [`Zecao/FLISRwithJADE`](https://github.com/Zecao/FLISRwithJADE) | ❌ sin archivo | 1 | 2018-12-04 | FLISR multi-agente **pre-LLM** (JADE), 2018 |
+| [`omparkash-unipf/Flisr_Communication_Assessment`](https://github.com/omparkash-unipf/Flisr_Communication_Assessment) | ❌ sin archivo | 0 | 2026-11-29 | evaluación de comunicaciones para FLISR |
+
+### El cero que importa: **ningún repo del planeta habla el vocabulario del regulador**
+
+Cinco consultas, cinco `total_count` = **0**:
+
+| Consulta | `total_count` |
+|---|---|
+| `IEEE 1366 major event day` | **0** |
+| `CML customer minutes lost DNO` | **0** |
+| `ANEEL DEC FEC continuidade` | **0** |
+| `DISCOM outage SAIFI india` | **0** |
+| `expurgo interrupcao` | **0** |
+
+Cuatro regiones, cuatro regímenes de indicador **publicados y con dinero encima**, y
+**cero** repositorios que nombren el vocabulario de ninguno. La ingeniería de la restauración
+tiene 20 repos; **la aritmética regulatoria del indicador tiene cero en las cuatro regiones.**
 
 ## 2026-11-30 — pase 25 (el acrónimo del plano tiene **cinco** significados en un campo curado, y el repo «LCA» más estrellado de GitHub es un toolkit de taxonomía del NCBI)
 

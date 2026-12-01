@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -3559,3 +3559,183 @@ Toda propuesta del agente sin cita verificable del dataset se **descarta**, no s
 ⚠️ **Y el límite del dato:** la ruta de cálculo completa es permisiva y redistribuible, **pero
 ecoinvent es de pago** y `ecoinvent_interface` (**MIT**, 1.131 B) es un cliente *no oficial* que
 necesita credencial del cliente. **Eso se dice en la propuesta, antes de firmar**, no después.
+
+## Nota de numeración del pase 26 (2026-12-01)
+
+Las recetas de este pase se numeran **85-88**, desde el **máximo numérico real** del archivo,
+obtenido con `grep -ohE '^#{2,3} Receta [0-9]+' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1`
+⇒ **84**. (`tail -3` sin `sort -n` devuelve **orden de fichero**, no numérico: es el error que
+el pase 19 de automotive documentó en su propia KB. Aquí se evitó.)
+
+**Defecto preexistente, documentado y NO arreglado a ciegas:** los IDs **30** y **31** aparecen
+**dos veces** cada uno en este archivo, de pases anteriores. No se renumeran porque las
+referencias cruzadas existentes resolverían a los ocupantes equivocados; hay que leer cada
+referencia para saber a cuál apunta. Igual criterio en `intel/trends.md`, que tiene T31-T36 y
+T46-T48 duplicados de pases previos.
+
+**Regla de arquitectura que aplica a las cuatro recetas de este pase, y es dura:** el plano de
+la continuidad es **conmutación sobre una red energizada**. La guía de **NERC** trata la IA como
+**soporte a la decisión, no como controlador autónomo de red**, y se reporta que a agosto de
+2026 **ninguna comisión estatal de EEUU** había abordado la IA operativa de utilities.
+**Ninguna de estas recetas cierra un interruptor.** El agente calcula, clasifica, arma el
+expediente y recomienda; **la maniobra y la declaración las emite una persona responsable.**
+
+## Receta 85 — Motor de indicador de continuidad con **la edición de la norma como parámetro** (North America primero)
+
+**El problema que resuelve, y es un defecto de conformidad, no una carencia de analítica:**
+`IEEE 1366` no es una norma única en producción. Se reporta que **Alaska** (3 AAC 52.495) adopta
+por referencia **IEEE 1366-2012** y que **Nuevo México** (17.9.589 NMAC) incorpora
+**IEEE 1366-2022**; **Oregón** (OAR 860-023-0111) exige SAIDI, SAIFI y **MAIFI-E**; **California**
+reporta bajo **CPUC D.16-01-008** con resultados **con y sin *major event days***.
+⇒ **Un único cálculo de SAIDI es no conforme en al menos una jurisdicción.**
+
+**Componentes (todos con licencia leída por bytes):**
+
+- **Topología y estado de red:** [`GRIDAPPSD/topology-processor`](https://github.com/GRIDAPPSD/topology-processor)
+  **BSD-3-Clause** (1.493 B `7dc96fd485ab`) — procesa estado de conectividad, que es lo que
+  decide **cuántos clientes quedaron aguas abajo** de la apertura.
+- **Modelo de alimentador:** OpenDSS / pandapower (ya catalogados en esta KB).
+- **Analítica de riesgo de interrupción:** [`kylejones200/outage-prediction-…`](https://github.com/kylejones200/outage-prediction-and-reliability-analytics-storm-driven-outage-risk-prediction-and-long-term)
+  **MIT** (1.066 B `d46385467896`).
+- **La capa del indicador: SE ESCRIBE.** No hay nada que tomar
+  (`IEEE 1366 major event day` → `total_count` **0**; el único repo que nombra el indicador tiene
+  3 ★, es de 2018 y no tiene licencia).
+
+**El cableado, y la pieza que es el producto:**
+
+1. Ingesta de eventos del OMS/SCADA → **modelo canónico de evento de interrupción**
+   (inicio, fin, elemento, clientes afectados, causa, sostenida/momentánea).
+2. **Regla de jurisdicción como dato versionado, no como código:** `{edición IEEE 1366, método
+   de TMED, umbral, tratamiento de MAIFI-E, exclusiones admitidas}` por estado, con **fecha de
+   vigencia**.
+3. El motor calcula el conjunto completo **por jurisdicción** y emite, para los mismos eventos,
+   el número de Alaska y el de Nuevo México **con la diferencia explicada línea por línea**.
+4. `topology-processor` resuelve el conteo de clientes aguas abajo; el resultado es
+   **reproducible** desde el estado de red del instante del evento.
+
+**La compuerta:** el número que sale **no se presenta solo**. Sale con su edición, su umbral,
+su conjunto de días excluidos y la justificación de cada exclusión. **Un indicador sin su regla
+de exclusión no es un indicador débil: no es un indicador.** (Misma compuerta dura que P58 de
+automotive aplicó a la firma del .DDD.)
+
+**Lo que esta receta NO promete:** no conmuta, no decide exclusiones (las propone), y **no
+sustituye el reporte regulado** — lo prepara para que una persona lo firme.
+
+## Receta 86 — Expediente CI/CML para el *reopener* del IIS (EMEA / Reino Unido)
+
+**Por qué EMEA es distinto y cambia el comprador:** aquí el indicador es un **instrumento de
+ingresos bidireccional**. El informe anual ED 2024-25 de Ofgem reporta resultados de incentivo
+por DNO del orden de **NPg −£17,1 M**, **NGED +£13,8 M**, **SPEN/ENW +£11,6 M** (secundario).
+El comprador no es *compliance*: es la unidad que defiende el **allowed revenue**.
+
+**Componentes:**
+
+- **FLISR permisivo y europeo:** [`PVKonovalov/flisr`](https://github.com/PVKonovalov/flisr)
+  **MIT** (1.071 B `94a65b72fd82`) — el FLISR más maduro del mundo, con 4 ★, lo que dice más del
+  campo que del repo.
+- **Reconfiguración:** [`adamslab-ub/…-Active-DNR-GRL`](https://github.com/adamslab-ub/Real-Time-Outage-Management-Active-DNR-GRL)
+  **MIT** (1.065 B `a54b678f298f`).
+- **Capa CI/CML: SE ESCRIBE** (`CML customer minutes lost DNO` → **0**).
+
+**El cableado:**
+
+1. Cada evento se instrumenta en las **unidades del régimen** —**CI** (clientes interrumpidos) y
+   **CML** (minutos-cliente perdidos)—, no en SAIDI/SAIFI. Convertir al final es donde se pierde
+   la trazabilidad.
+2. **Atribución de la restauración:** qué fracción de CML se evitó por conmutación automática
+   frente a intervención manual. Es la cifra que sostiene la inversión en automatización ante el
+   regulador.
+3. Simulación contrafactual con `PVKonovalov/flisr` sobre la red real: *«con este esquema de
+   seccionamiento, este evento habría costado X CML menos»*.
+4. Salida en la forma de los paquetes de reporte de **RIIO-ED2 Annex F**.
+
+**La compuerta:** el contrafactual es **evidencia de inversión, no un resultado reportable.**
+Mezclar los dos en el mismo informe es lo que convierte un expediente en una objeción.
+
+**Expediente AI Act:** si el motor alimenta decisiones de inversión regulada, hay que
+**argumentar la clasificación de riesgo** bajo el Reglamento (UE) **2024/1689**. La Receta 2 de
+este archivo ya tiene la forma para *forecasting*; **el expediente de clasificación es
+facturable por sí mismo** y en este plano es obligatorio antes de la primera demo.
+
+## Receta 87 — El **libro mayor de expurgos** del DEC/FEC (LATAM / Brasil) — la receta con el dinero más claro del pase
+
+**El hecho central:** en 2025 las distribuidoras brasileñas pagaron **R$ 1,002 mil millones** en
+compensaciones (2024: **R$ 1,122 mil millones**), y existe un proceso en el **TCU** por
+**indicios de distorsión** de los indicadores de **Enel-RJ** centrado en los **expurgos** de
+interrupciones en **situación de emergencia (ISE)** (todo secundario).
+**La disputa no es la aritmética: es la clasificación.** Y
+`expurgo interrupcao` → **`total_count` = 0**: no hay una línea de código abierto sobre el acto
+que decide mil millones de reales.
+
+**Componentes:**
+
+- **Topología regulatoria:** el puente **BDGD → OpenDSS** de ANEEL, **ya catalogado en esta KB**
+  (no se re-descubre aquí).
+- **Motor de indicador:** el de la Receta 85, con el perfil de regla **ANEEL DEC/FEC/DGC**.
+- **Libro mayor de expurgos: ES EL PRODUCTO.** Se escribe.
+
+**El cableado, y lo que lo hace defendible años después:**
+
+1. Cada interrupción entra al registro con su **estado contemporáneo**: condición meteorológica,
+   declaración de ISE vigente, estado de la red, carga afectada — **capturado en el momento del
+   evento, no reconstruido durante la auditoría**. Esta es la diferencia entre un expediente y
+   una reconstrucción, y es la misma lección que P59 de automotive (instantáneas **inmutables y
+   fechadas**, porque el hecho en disputa es un **estado pasado**).
+2. El expurgo propuesto se registra como **propuesta** con su regla invocada y su evidencia.
+3. **Append-only, con hash encadenado.** Si una justificación cambia, se añade una corrección
+   fechada; **no se edita la original.** Lo que el TCU pregunta es *«qué se sabía entonces»*.
+4. **Reporte de excepciones, no dashboard:** avisa de (a) expurgos sin evidencia contemporánea
+   suficiente, (b) desvío del patrón histórico de expurgos de la propia distribuidora, (c)
+   eventos al borde del límite de DEC/FEC.
+
+**La ventana, con fecha:** la ANEEL abrió **tomadas de subsídios** para fijar los límites de
+**DEC/FEC de 14 distribuidoras** del ciclo **2027-2031** (contribuciones hasta el 30 de
+octubre). Una distribuidora que entre al ciclo con su **serie histórica mal depurada** queda con
+el límite mal calibrado **cinco años**.
+
+**La compuerta, y va escrita en el SOW:** un sistema que **sugiere** expurgos es un sistema que
+sugiere reducir una compensación de mil millones de reales. **El agente clasifica, arma el
+expediente y recomienda; el expurgo lo declara y lo firma una persona responsable.** Sin esa
+frontera escrita, el entregable **es un pasivo regulatorio, no un producto.**
+
+## Receta 88 — Instrumentación de continuidad donde **la línea base no existe** (APAC / India, alcance por DISCOM)
+
+**Por qué esta receta es distinta de las tres anteriores:** en India el deber **no es
+estatutario**. La **CEA** publica **Format 53** (índice de fiabilidad a nivel de cliente) y
+**Format 54** (índices en alimentadores de 11 kV) —página actualizada el **2026-08-19**— pero se
+reporta (fuente de opinión sectorial, **verificar**) que el cumplimiento es **voluntario**: de
+**72 DISCOM**, **36** publican algún dato de interrupción y **sólo 17** usan SAIFI/SAIDI.
+
+⇒ **No vender aquí el entregable de EMEA ni el de LATAM.** Sin deber estatutario **no hay
+penalización que defender**, y un expediente de defensa no tiene comprador. Vender el mismo
+producto en las cuatro regiones es el error que esta receta previene.
+
+**Lo que sí se vende: el instrumento de medición, antes que cualquier analítica.**
+
+**Componentes:**
+
+- **Base de alimentador:** [`chenyi6758-source/flisr`](https://github.com/chenyi6758-source/flisr)
+  **BSD-3-Clause** (1.520 B `2537a1ebce8d`, push 2026-11-19) sobre **pandapower** — es la pieza
+  de origen APAC del plano.
+- **Localización de falla por ML:** [`chau1912550/self-healing-feeder`](https://github.com/chau1912550/self-healing-feeder)
+  **MIT** (1.067 B `563074e22bbd`, push **2026-12-01**).
+- **Capa de reporte CEA: SE ESCRIBE** (`DISCOM outage SAIFI india` → **0**).
+
+**El cableado:**
+
+1. Del evento de alimentador de 11 kV al **Format 54**, con la definición de interrupción
+   sostenida **explícita y escrita** (porque el formulario no la impone, y ahí es donde dos
+   DISCOM producen números incomparables).
+2. Del evento a nivel de cliente al **Format 53** — que requiere una asociación
+   cliente↔alimentador que en muchas DISCOM **hay que construir**: presupuestarla como trabajo
+   de datos, no como configuración.
+3. Serie histórica **con su propia incertidumbre declarada**, porque la línea base previa es
+   parcial o inexistente.
+
+**Alcance:** **por DISCOM, no por país** (misma lección que el pase 19 de automotive sacó de
+India para VAHAN). Y **presupuestar desde el día uno que el dato de partida no existe**: un
+proyecto que arranca por el dashboard **no tiene qué mostrar** en más de la mitad de las DISCOM.
+
+**Lo que esta receta NO promete:** no produce conformidad —no hay conformidad que producir— y
+**no** promete comparabilidad entre DISCOM: produce una serie **internamente consistente y
+auditable** para una, que es lo único honesto mientras el formato sea un formulario voluntario.

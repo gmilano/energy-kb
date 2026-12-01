@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -9,6 +9,60 @@ updated: 2026-11-30
 > Plataformas verticales reales y funcionales, customizables con una capa agéntica arriba.
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
+
+## OMS / plataforma de continuidad: el vertical **que no existe** (añadido en el pase 26, 2026-12-01)
+
+> Cuarta vez que esta KB mira el núcleo operativo (`SCADA/EMS/ADMS`, línea de abajo) y
+> **primera para la gestión de interrupciones y el indicador de continuidad**.
+
+### La búsqueda del vertical, y su resultado
+
+| Consulta | `total_count` | Qué devuelve de verdad |
+|---|---|---|
+| `outage management system` (stars) | 283 | términos de servicio de NICEHASH, un gestor de PKI, una estación meteorológica ESP32 |
+| `outage management system` (updated) | 135 | **trabajos de curso**: `mca2-java-outage-management-and-restoration`, dos repos homónimos de un mismo usuario, un frontend de *load shedding* |
+| `open source platform energy utility ERP CRM billing MIT Apache` (web) | — | **ningún** OMS/CIS abierto con licencia permisiva declarada |
+
+**No hay plataforma OMS open source.** El resultado más cercano a un producto es
+[`adamslab-ub/Real-Time-Outage-Management-Active-DNR-GRL`](https://github.com/adamslab-ub/Real-Time-Outage-Management-Active-DNR-GRL)
+(**MIT**, 29 ★), que es un **algoritmo de reconfiguración**, no una plataforma: no tiene
+modelo de cliente, ni registro de eventos, ni cálculo de indicador, ni despacho.
+
+**Confirma y extiende el pase 9:** aquel dejó dicho que *no hay plataforma MDM abierta*. Eso
+sigue en pie, y ahora se mide lo mismo un escalón más arriba: **tampoco hay OMS ni CIS abierto.**
+La capa comercial-operativa de una distribuidora —medición, facturación, interrupciones,
+indicador— **no tiene ningún equivalente a Odoo**. Es el hueco de vertical más grande medido en
+esta KB.
+
+### La zona de aterrizaje creíble, y lo que no cubre
+
+Lo más cercano a una plataforma es **GridAPPS-D** (DOE/Battelle, 69 repos — ver
+`repos/foundations.md`, pase 26), **pero su tronco no tiene concesión de licencia**, así que
+no es una zona de aterrizaje: es un **entorno de referencia** para desarrollar y validar la
+aplicación que después se re-aloja. Comparación honesta con los verticales que esta flota sí
+aceptó: `openeducat` corre sobre Odoo **LGPL-3** (límite conocido, salvable por RPC);
+`OCA/fleet` es **AGPL-3.0** (más duro, salvable por servicio separado). El tronco de GridAPPS-D
+**no es copyleft: es sin licencia**, que es peor — no hay límite que respetar porque no hay
+permiso que invocar.
+
+### Lo que **ningún** vertical del sector cubre, y es la mitad facturable
+
+Los verticales catalogados en este archivo gestionan **la operación**: topología, medidas,
+conmutación, activos, DER. **Ninguno determina el deber:**
+
+1. **Si el evento cuenta.** La clasificación de una interrupción (sostenida vs. momentánea,
+   programada vs. forzada, y sobre todo **excluible o no**) es la variable que decide el número.
+2. **Qué edición de la norma aplica.** `IEEE 1366` no es *una* norma en producción: Alaska
+   adopta por referencia **IEEE 1366-2012** y Nuevo México incorpora **IEEE 1366-2022**
+   (ambos secundarios). **Una sola implementación de SAIDI es no conforme en uno de los dos.**
+3. **El expediente de la exclusión.** En Brasil el litigio del indicador es sobre **expurgos**
+   (ver `intel/market.md`, LATAM): el hecho que se discute años después es *«este evento se
+   excluyó, y por esto»*.
+4. **La aritmética de la penalización/compensación**, que es la que tiene el dinero.
+
+**Mercado propietario a desplazar (nombrado, no tabulado — sin dirección git verificable):**
+los OMS/ADMS de Schneider Electric, GE Vernova, Oracle (NMS), Survalent y Siemens.
+No se tabula ninguno porque esta KB sólo tabula repos con URL verificada.
 
 ## Simuladores de planta de proceso — el vertical del downstream (añadido en el pase 24, 2026-11-30)
 

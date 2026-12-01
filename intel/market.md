@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -56,6 +56,66 @@ núcleo abierto**, no competir con GridOS.
 ## Opportunities by region
 
 ### North America
+
+#### Pase 26 (2026-12-01) — North America · continuidad del suministro: **la norma del indicador está en producción en DOS ediciones distintas a la vez**
+
+**Grado de fuente: SECUNDARIO en todo este bloque.** Ningún texto primario resolvió por el
+proxy en esta corrida: `cpuc.ca.gov`, `law.cornell.edu` y `ofgem.gov.uk` dan **HTTP 000**
+(sexto pase consecutivo con este defecto). `github.com` y `raw.githubusercontent.com` **sí**
+resuelven, por eso licencias, estrellas y `pushed_at` son de primera mano y **las fechas y
+cifras regulatorias no lo son**.
+
+**El hallazgo explotable, y es un defecto de conformidad, no una oportunidad de analítica:**
+`IEEE 1366` no es una norma única en producción. Se reporta que **Alaska** (3 AAC 52.495)
+adopta por referencia **IEEE 1366-2012** —y que las reglas estatales *prevalecen* sobre la
+norma donde entren en conflicto— mientras **Nuevo México** (17.9.589 NMAC) incorpora las
+definiciones de **IEEE 1366-2022**. **California** reporta bajo la Decisión CPUC **16-01-008**,
+y los informes de SDG&E publican resultados **con y sin *major event days***. **Oregón**
+(OAR 860-023-0111) exige calcular SAIDI, SAIFI y **MAIFI-E** del año anterior después del
+31 de diciembre. A nivel federal se reportan a la **EIA** anualmente.
+
+⇒ **Una sola implementación de SAIDI es no conforme en al menos uno de esos estados.** El
+umbral de *major event day* (**TMED**, el método 2,5-beta) cambia entre ediciones, y el TMED es
+**exactamente lo que decide si el peor día del año cuenta o no**. Un engagement multiestado que
+trate «SAIDI» como un cálculo único **entrega un número inválido en la mitad de las
+jurisdicciones**.
+
+**Lo que NO se pudo establecer y se declara:** si algún estado cambió sus requisitos de reporte
+en 2026. Se buscó y no apareció. **Hueco declarado, no cobertura.**
+
+**Contexto de 2026 (secundario):** la **FERC** emitió el **2026-06-18** órdenes a **seis**
+RTO/ISO para acelerar la integración de cargas grandes (centros de datos). Los generadores
+siguen bajo normas obligatorias de **NERC** con *enforcement* de FERC. Se reporta una orden
+ejecutiva de junio de 2026 (**EO 14409**) sobre riesgo cibernético habilitado por IA en
+infraestructura crítica. **Y el dato que delimita el alcance de cualquier oferta agéntica:**
+se reporta que **a agosto de 2026 ninguna comisión estatal de servicios públicos había
+abordado específicamente la IA operativa de las utilities** (Foley Hoag) y que la guía de
+**NERC trata la IA como soporte a la decisión, no como controlador autónomo de red**
+(Deloitte). ⇒ **No hay permiso regulatorio para un agente que conmute; sí hay vacío para un
+agente que calcule y documente.**
+
+##### 985-NA — Oportunidades
+
+- **985-NA-1 · Motor de indicador con la edición como parámetro.** El entregable no es «SAIDI»:
+  es un motor donde **la edición de IEEE 1366 y la regla de TMED son configuración
+  versionada por jurisdicción**, con el mismo conjunto de eventos produciendo el número de
+  Alaska (-2012) y el de Nuevo México (-2022) **y la diferencia explicada**. Esto es
+  **inconstruible a partir de un repo**: el único repo del planeta que nombra el indicador
+  ([`Top-Dog/SAIDI-SAIFI-Calculator`](https://github.com/Top-Dog/SAIDI-SAIFI-Calculator)) tiene
+  3 ★, es de 2018 y **no tiene licencia**.
+- **985-NA-2 · Reconciliación «con y sin major event days».** SDG&E ya publica las dos
+  versiones; el trabajo facturable es el **puente auditable** entre ambas: qué días se
+  clasificaron como MED, con qué umbral, y qué pasa con el número si el umbral se recalcula.
+  Es el análogo de la Receta 84 (reproducibilidad del número ya presentado) aplicado a
+  continuidad.
+- **985-NA-3 · Riesgo de interrupción por tormenta sobre base permisiva.** Hay sustrato MIT
+  real y reciente: [`kylejones200/outage-prediction-…`](https://github.com/kylejones200/outage-prediction-and-reliability-analytics-storm-driven-outage-risk-prediction-and-long-term)
+  (MIT, 2026-11-28) y [`adamslab-ub/…-Active-DNR-GRL`](https://github.com/adamslab-ub/Real-Time-Outage-Management-Active-DNR-GRL)
+  (MIT, 29 ★). **El despacho de cuadrillas está sin licencia** ([`psahithireddy/storm-outage-dispatch`](https://github.com/psahithireddy/storm-outage-dispatch)),
+  así que esa mitad se escribe.
+- **985-NA-4 · Lo que no hay que prometer.** `vegetation management utility powerline` →
+  **`total_count` = 0**. La gestión de vegetación —principal causa de interrupción en la
+  región— **no tiene nada open source**. Es un proyecto desde cero o nada.
 
 ### Pase 25 (2026-11-30) — ACV y huella de carbono: la obligación llegó a su **primera fecha real** y el Noveno Circuito la partió en dos
 
@@ -1044,6 +1104,62 @@ expediente, no de lazo cerrado.
 
 
 ### EMEA
+
+#### Pase 26 (2026-12-01) — EMEA · continuidad del suministro: **la única región donde el indicador ya mueve dinero en una dirección y en la otra**
+
+**Grado de fuente: SECUNDARIO.** `ofgem.gov.uk` da **HTTP 000** por el proxy; las cifras de
+abajo vienen de prensa y de informes de terceros que citan a Ofgem.
+
+**EMEA es la región donde este plano está más maduro, y la madurez se mide en libras.** El
+régimen del Reino Unido es el **Interruptions Incentive Scheme (IIS)** dentro de **RIIO-ED2**,
+con guía de reporte propia (*RIIO-ED2 Annex F — Interruptions*). Las unidades no son SAIDI/SAIFI
+sino **CI** (*Customer Interruptions*) y **CML** (*Customer Minutes Lost*).
+
+**Y no es sólo reporte: es premio y castigo.** El informe anual ED 2024-25 de Ofgem
+(publicado en enero de 2026) muestra resultados de incentivo por DNO que se reportan como
+**NPg −£17,1 M**, **NGED +£13,8 M** y **SP Energy Networks/ENW +£11,6 M**, con el IIS entre las
+áreas señaladas. Se reporta además que **12 de 14 DNO** incumplieron objetivos ambientales.
+Un tercero (Imperial Consultants) afirma que las CI **cayeron de 86,60 a 39,71** desde el
+inicio del esquema — **cifra de tercero, no de Ofgem, y marcada como tal**.
+
+⇒ **La diferencia estructural con las otras tres regiones:** aquí el indicador es un
+**instrumento de ingresos bidireccional**, no una obligación de publicar ni una multa. Un DNO
+con un expediente de interrupciones mejor documentado **cobra**. Eso cambia el comprador: no es
+*compliance*, es la unidad que defiende el *allowed revenue*.
+
+**Marco de IA que aplica encima (secundario):** la Comisión publicó el **2026-06-03** una
+*Strategic Roadmap for Digitalisation and AI in the Energy Sector* (comunicación de política,
+no norma vinculante), organizada en tres pilares (*Energy for AI*, *Digitalisation and AI for
+the Energy System*, *Data for AI*), y el **2026-07-17** una propuesta de **modificación del
+Reglamento del Mercado Eléctrico**. El marco horizontal sigue siendo el **AI Act, Reglamento
+(UE) 2024/1689**, y la pregunta operativa es la **clasificación de alto riesgo**. Se reportan
+~**75 M€** de Horizon Europe para IA en energía y una declaración de intenciones de **14**
+asociaciones industriales europeas. La Comisión misma señala que la adopción es **despareja**
+por requisitos de seguridad de infraestructura crítica, gobernanza fragmentada y escaso
+intercambio de datos.
+
+**Hueco declarado:** no se ubicó el régimen de continuidad de **ARERA** (Italia), ni la norma
+**EN 50160** de calidad de tensión, ni los esquemas de Alemania, Francia o España, ni nada de
+Oriente Medio y África para este plano. `ARERA` tiene **0** menciones en esta KB y sigue en 0:
+**se buscó, no se encontró, y se dice.**
+
+##### 985-EMEA — Oportunidades
+
+- **985-EMEA-1 · Expediente CI/CML para el *reopener*.** El entregable es el paquete de reporte
+  del IIS con **trazabilidad por evento**, pensado para una revisión donde el regulador puede
+  mover ±£17 M. La palanca no es la media: es **qué eventos entran en CI y en CML**, y poder
+  demostrarlo.
+- **985-EMEA-2 · El AI Act como entregable, no como obstáculo.** Un motor de indicador que
+  alimenta decisiones de inversión regulada cae en la zona donde la **clasificación de alto
+  riesgo** hay que argumentarla. La Receta 2 de este archivo ya tiene la forma para
+  *forecasting*; aquí se replica para **continuidad**, y el expediente de clasificación es
+  facturable por sí mismo.
+- **985-EMEA-3 · La base permisiva existe y es europea.** [`PVKonovalov/flisr`](https://github.com/PVKonovalov/flisr)
+  (**MIT**, el FLISR más maduro del mundo con 4 ★) es sustrato real. La tesis islandesa sobre
+  **el ADMS de Veitur** ([`guddijon/…`](https://github.com/guddijon/MSc-Thesis-Veitur-FLISR-supplement))
+  demuestra que **hay demanda de utility real en la región** — pero su licencia es
+  *«© 2027 … All rights reserved»*, **datos propiedad de Veitur Utilities** y código sólo para
+  revisión académica: ⇒ **sirve como evidencia de mercado, NO como componente.**
 
 ### Pase 25 (2026-11-30) — ACV y huella de carbono: EMEA es donde la obligación **ya es exigible**, y el régimen se simplificó en el mismo año
 
@@ -2222,6 +2338,69 @@ credibilidad más fuerte disponible para una propuesta europea.
 
 ### APAC
 
+#### Pase 26 (2026-12-01) — APAC · continuidad del suministro: **el regulador publica el formulario y el deber es VOLUNTARIO — y por eso la oferta abierta es cero**
+
+**Grado de fuente: SECUNDARIO**, y una parte **de opinión** (marcada fila por fila).
+`cea.nic.in` da **HTTP 000** por el proxy.
+
+**India es el caso que corrige la tesis del pase 19 de automotive, y por eso vale el bloque.**
+La **CEA** publica dos formatos mensuales de reporte de fiabilidad:
+**Format 53** — *Reliability Index at Customer Level* — y
+**Format 54** — *Reliability Indices (11 kV Feeders)* —, con la página de regulaciones
+actualizada el **2026-08-19**. O sea: **el artefacto existe, está publicado y está fechado.**
+
+**Y la oferta open source es exactamente cero** (`DISCOM outage SAIFI india` → `total_count` = **0**).
+
+**El mecanismo, y es la corrección:** el pase 19 de automotive concluyó que *«el formato
+publicado es el foso, y sólo un formato invita al open source»* —EMEA publica el fichero .DDD
+y aparecen 8 repos permisivos; EEUU publica un registro de dispositivos y aparece nada—. India
+aquí **publica un formato** y **también** aparece nada. La tesis necesita dos condiciones más:
+
+1. **El formato debe ser un esquema legible por máquina, no un formulario.** Format 53/54 son
+   **plantillas de tabla en blanco** para que una DISCOM rellene y presente. El .DDD es un
+   **fichero binario firmado** que tres partes (autoridad, operador, fabricante) deben
+   decodificar **idénticamente**. Un formulario no se implementa: se rellena.
+2. **El deber debe ser obligatorio.** Se reporta (**fuente de opinión sectorial, verificar**)
+   que el mandato de la CEA de publicar índices **no es estatutario y el cumplimiento es
+   voluntario**: de **72 DISCOM**, sólo **36** publican datos de interrupción de cualquier tipo,
+   y de esas 36 **sólo 17** usan SAIFI y SAIDI; la lista 2021-22 cubriría **49 de 72**.
+
+⇒ **Formulario + voluntario = cero oferta abierta y cero demanda de conformidad.** La tesis
+refinada: *lo que crea oferta open source no es que el regulador publique, es que publique un
+**esquema de intercambio** que **varias partes** estén **obligadas** a interpretar igual.*
+
+**Resto de la región (secundario):** el plan quinquenal **2026-2030** de **China** señala la IA
+para volatilidad de red y **curtailment** renovable. **Vietnam** introdujo en **enero de 2026**
+una tarifa de dos partes para almacenamiento en baterías —se reporta como la primera gran
+economía de la ASEAN en hacerlo—. Se citan ~**33 %** de adopción de IA en el sector energético
+(IEA 2025 vía ADB) y los frenos: falta de política/gobernanza/estándares, disponibilidad de
+datos y políticas corporativas. **24,2 GW** de capacidad anunciada de centros de datos en nueve
+mercados APAC para 2025-2030 (ArkTerra, modelado de tercero). **Ember** estima hasta
+**US$ 67 000 M** de ahorro regional al 2035 por adopción de IA. La IEA señala la asimetría
+temporal que define la región: **IA en 1-2 años, red en 5-10**.
+
+**Huecos declarados:** no se ubicó instrumento de continuidad para **Japón**, **Corea**,
+**Australia** (NEM), **Indonesia** ni **Filipinas** en este plano. Se buscó y está vacío.
+
+##### 985-APAC — Oportunidades
+
+- **985-APAC-1 · La oportunidad es la que crea el propio hueco de cumplimiento.** Si 36 de 72
+  DISCOM no publican nada y sólo 17 usan los índices estándar, el entregable es el
+  **instrumento de medición primero**: del dato de alimentador de 11 kV al Format 54, con la
+  definición de interrupción sostenida explícita. **No es analítica: es instrumentación.**
+- **985-APAC-2 · Alcance por DISCOM, no por país, y presupuestar que el dato no existe.**
+  Es la misma lección que el pase 19 de automotive sacó de India (alcance por estado, no por
+  país) aplicada al dato: en más de la mitad de las DISCOM **la línea base no existe**, así que
+  un proyecto que empieza por el dashboard **no tiene qué mostrar**.
+- **985-APAC-3 · Lo que NO hay que vender aquí.** Un expediente de defensa de penalización
+  —que es el entregable de EMEA y de LATAM— **no tiene comprador en India**, porque sin deber
+  estatutario no hay penalización que defender. Vender el mismo producto en las cuatro regiones
+  es el error que este bloque previene.
+- **985-APAC-4 · China y el curtailment, con la advertencia de siempre.** El plan quinquenal
+  nombra la IA para volatilidad y curtailment, pero **no se ubicó ningún esquema de dato
+  obligatorio** contra el que escribir código. Mismo diagnóstico que Japón en automotive c19:
+  objetivo declarado, esquema ausente ⇒ **sin artefacto, sin oferta abierta.**
+
 ### Pase 25 (2026-11-30) — ACV y huella de carbono: **APAC dejó de ser sólo el activo y pasó a escribir la herramienta** (revierte T114)
 
 - 🔴 **El hallazgo del pase, y contradice lo que esta KB publicó hace un pase.** T114 (pase 24)
@@ -3336,6 +3515,69 @@ trabajo de un pase futuro.
 
 
 ### LATAM
+
+#### Pase 26 (2026-12-01) — LATAM · continuidad del suministro: **R$ 1.002 millones pagados en compensaciones, y el litigio no es sobre el número sino sobre lo que se EXCLUYE de él**
+
+**Grado de fuente: SECUNDARIO.** `gov.br/aneel` da **HTTP 000** por el proxy; las cifras vienen
+de prensa sectorial brasileña y de documentos de terceros.
+
+**Brasil tiene el régimen más explícitamente monetizado de las cuatro regiones, y la ventana
+está abierta ahora.** Los indicadores de la **ANEEL** son **DEC** (duración equivalente de
+interrupción) y **FEC** (frecuencia equivalente), más el **DGC**.
+
+**Cifras (secundarias):**
+
+- En 2025 las distribuidoras desembolsaron **R$ 1,002 mil millones** en compensaciones por
+  violación de límites, frente a **R$ 1,122 mil millones** en 2024.
+- Por **primera vez en el histórico** del *ranking de continuidade*, **todas** las
+  distribuidoras de gran porte presentaron **DGC < 1,00**.
+- La ANEEL abrió **tomadas de subsídios** para fijar los límites de **DEC y FEC de 14
+  distribuidoras** para el ciclo **2027-2031**, con contribuciones hasta el **30 de octubre**.
+
+**El hallazgo facturable, y es el mejor del pase:** existe un proceso en el **TCU** sobre
+**indicios de distorsión** de los indicadores de **Enel-RJ**, centrado en los **expurgos** de
+interrupciones en **situación de emergencia (ISE)**.
+
+⇒ **La disputa no es la aritmética: es la clasificación.** Nadie discute cómo se promedia; se
+discute **qué eventos salieron del denominador y con qué justificación**. Y eso se audita
+**años después**, cuando la decisión operativa ya se tomó y el que la tomó puede no estar.
+`expurgo interrupcao` → **`total_count` = 0**: **no existe una sola línea de código abierto
+sobre el acto que decide mil millones de reales.**
+
+**Resto de la región (secundario):** se reporta a **Colombia y Brasil** al frente en regulación
+de IA (Quorum vía Argus), un impulso general a **desregular** generación y transmisión para
+atraer inversión (AMI), y que **OLADE** señala brechas en redes, regulación, talento
+especializado y conectividad. La nota técnica de OLADE de mayo de 2026 sobre legislación de
+transición energética **no se pudo leer más allá del frontispicio**.
+
+**Huecos declarados:** no se ubicó el régimen de continuidad de **Argentina** (ENRE),
+**Chile** (CNE/SEC), **México** (CRE) ni **Colombia** (CREG) en este plano. `ARERA` 0,
+y para LATAM sólo Brasil quedó documentado. **Se buscó, falta, y se dice.**
+
+##### 985-LATAM — Oportunidades
+
+- **985-LATAM-1 · El libro mayor de expurgos (el entregable del pase).** Un registro
+  **inmutable y fechado** de cada interrupción excluida del DEC/FEC, con la **evidencia
+  contemporánea** de la condición que justificó el expurgo (declaración de ISE, meteorología,
+  estado de la red) **capturada en el momento del evento, no reconstruida en la auditoría**.
+  El hecho que se discute en el TCU es *«este evento se excluyó en esta fecha, por esta razón,
+  y aquí está lo que se sabía entonces»*. Es el mismo patrón que la Receta 84 (reproducibilidad
+  del número ya presentado) y que el reconciliador P59 de automotive: **instantáneas inmutables,
+  porque el hecho en disputa es un estado pasado.**
+- **985-LATAM-2 · La ventana del ciclo 2027-2031 tiene fecha y ya pasó su consulta.** Los
+  límites de 14 distribuidoras se están fijando ahora; una distribuidora que entre al ciclo con
+  su serie histórica **mal depurada** queda con un límite mal calibrado por **cinco años**.
+  Es una ventana con vencimiento, del tipo que el séptimo pase de esta KB identificó como el
+  mejor momento comercial.
+- **985-LATAM-3 · El riesgo que hay que decir en voz alta en el SOW.** Un sistema que
+  **sugiere** expurgos es un sistema que sugiere reducir una compensación de mil millones de
+  reales. **El agente clasifica, arma el expediente y recomienda; el expurgo lo declara una
+  persona responsable y queda firmado.** Sin esa frontera escrita, el entregable es un
+  pasivo regulatorio, no un producto. (Frontera heredada del pase 19 de education y confirmada
+  por la guía de NERC en el bloque de North America.)
+- **985-LATAM-4 · Sustrato de origen regional, honestamente: no hay.** `ANEEL DEC FEC
+  continuidade` → **0 repos**. La KB ya tiene el puente **BDGD → OpenDSS** de ANEEL (catalogado
+  en pases anteriores) para la **topología**; para el **indicador** no hay nada. Se construye.
 
 ### Pase 25 (2026-11-30) — ACV y huella de carbono: LATAM **tiene la infraestructura de datos pública y gratuita**, y el calendario regulatorio se cierra este mes
 

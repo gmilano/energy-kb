@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📡 Tendencias — energy
@@ -3258,3 +3258,123 @@ plano entero, faltaba la región que lo lidera.
 ➡️ **Regla:** antes de publicar una conclusión *regional* hay que preguntar si el corpus cubre los
 **planos** donde esa región es fuerte. Una afirmación del tipo «la región X no produce software»
 es, casi siempre, «mi corpus no tiene el plano en el que X produce software».
+
+## T132 — El `total_count` alto puede ser **homonimia con nombres de persona**, y `\b` no la filtra (pase 26, 2026-12-01)
+
+`SAIDI` devuelve **2.194** repos y `SAIFI` **1.839** en la API de búsqueda de GitHub. **Ninguno
+de los dos números mide oferta.** *Saidi* y *Saifi* son apellidos: diccionarios de pentesting,
+forks de Reddit, conversores de imágenes, carpetas de deberes. Del top-8 por estrellas de ambas
+consultas, **un** repo pertenece al plano
+([`Top-Dog/SAIDI-SAIFI-Calculator`](https://github.com/Top-Dog/SAIDI-SAIFI-Calculator), 3 ★,
+2018, **sin licencia**).
+
+**Por qué es una clase nueva.** Las dos clases previas de falso positivo de la flota se filtran
+mecánicamente o se detectan leyendo:
+
+| Clase | Ejemplo | ¿Se filtra? |
+|---|---|---|
+| Subcadena | `ELD` en `fi**eld**`, `MES` en `ti**mes**` (automotive c19) | **Sí**, con `\b` |
+| Apropiación de metáfora | `fleet`, `tachograph` → paneles de agentes de IA (automotive c19) | **No**, hay que leer la descripción |
+| **Homonimia con nombre propio** | `SAIDI`, `SAIFI` → apellidos | **No**: el token es **idéntico**, `\b` lo confirma en vez de descartarlo |
+
+⇒ **Un `total_count` nunca es una medida de campo.** La métrica honesta es *«cuántos de los
+primeros N son del plano»*, y aquí fue **1 de 16**. El riesgo no es perder tiempo: es
+**publicar «campo rico, 4.033 repos»** cuando el campo real tiene un repo abandonado.
+
+## T133 — En una KB en castellano, `\b` **fabrica** coincidencias: el acento rompe el límite de palabra ASCII (pase 26, 2026-12-01)
+
+El censo de anclas midió `\bDEC\b` = **39** menciones, lo que habría descartado el indicador
+brasileño **DEC** como «ya cubierto». **Las 39 son la palabra `decía`.** `grep -E` trata la `í`
+no-ASCII como separador, así que `dec|ía` y `\bDEC\b` matchea dentro de la palabra.
+
+**El valor real de `DEC` como ancla era 0.** El plano era virgen y el instrumento decía que no.
+
+⇒ **`\b` —la corrección que salvó a `ELD` y `MES` en automotive— es insegura en castellano,
+y falla en la dirección peligrosa: infla.** Toda ancla de 2-4 letras en esta KB debe
+contra-verificarse **leyendo el contexto** (`grep -oE '.{20}ANCLA.{25}'`), no sólo contando.
+Anclas de riesgo conocido en castellano: `DEC` (decía/decidir), `FEC` (fecha/afecta),
+`ENS` (ensayo/piensa), `AMI` (amigo), `RED` (red/reducir).
+
+## T134 — Un patrón de licencia nuevo para la flota: **hojas licenciadas, tronco sin licencia** (pase 26, 2026-12-01)
+
+`GRIDAPPSD` (DOE/Battelle, 69 repos) tiene **nueve** aplicaciones con concesión permisiva leída
+por bytes (BSD-2, BSD-3, Apache-2.0, MIT, y una permisiva propia de Battelle) y **seis** repos
+de plataforma **sin archivo de licencia** — entre ellos los de 61 ★, 34 ★ y 20 ★. Las seis sin
+concesión son **exactamente las que hay que desplegar** para correr cualquiera de las nueve.
+
+| Industria / ciclo | Sustrato | Capa de dominio | Forma |
+|---|---|---|---|
+| healthcare c16, travel c18, education c19 | **permisivo** | **sin licencia** | tronco bueno, hojas malas |
+| automotive c19 | MIT (joven) | **AGPL-3.0** (la implementación madura) | gradiente por madurez |
+| **energy c26** | **sin licencia** | **permisiva** | **hojas buenas, tronco malo** |
+
+⇒ **Es la peor de las tres comercialmente**, porque en las otras dos el riesgo está en el
+componente que **elegís** y aquí está en el que **no podés evitar**. Un repo BSD-2 que sólo
+arranca sobre un núcleo sin concesión **no es entregable como stack**: es entregable como
+*algoritmo a re-alojar*, y eso hay que presupuestarlo como reescritura de plataforma.
+
+## T135 — «All rights reserved» encabeza tanto una permisiva entregable como una prohibición explícita (pase 26, 2026-12-01)
+
+Dos licencias leídas por bytes en la misma ventana, **ambas con esa frase en la primera línea**:
+
+- [`GRIDAPPSD/ieee-2030_5-server-go`](https://github.com/GRIDAPPSD/ieee-2030_5-server-go)
+  (3.049 B `8f3be61e0a8f`): *«Copyright (c) 2026, Battelle Memorial Institute. All rights
+  reserved.»* … y después **concede** redistribución, modificación, sublicencia y venta.
+  ⇒ **ENTREGABLE** (BSD-2 + cláusula de marca).
+- [`guddijon/MSc-Thesis-Veitur-FLISR-supplement`](https://github.com/guddijon/MSc-Thesis-Veitur-FLISR-supplement)
+  (858 B `e46206f05b21`): *«© 2027 … All rights reserved»* … datos propiedad de **Veitur
+  Utilities**, código *«may not be copied, modified, or used for commercial purposes»*.
+  ⇒ **PROHIBIDO**.
+
+El pase 19 de automotive estableció que **la presencia del archivo** no informa en ninguna de
+las dos direcciones. Esto baja la lección un nivel: **la frase tampoco.** Un descarte por
+`grep "All rights reserved"` tira una permisiva de un laboratorio nacional del DOE.
+
+**Y `NOASSERTION` dio TRES respuestas dentro de una sola organización:** permisiva usable
+(las dos Go), **indeterminada** (`CIMHub`: la API detectó un archivo que no se ubica en
+4 nombres × 3 ramas, con `/license` → 403), y **prohibida** (la tesis). Sumado a automotive
+(BSL-1.1, *all rights reserved* propietaria, propietaria de proveedor) y education (MIT, LGPL):
+**la etiqueta acumula ~7 significados en 3 industrias y no sirve ni como *prior*.**
+
+*(Nota menor pero real: la tesis declara **© 2027**, un año de copyright en el futuro a fecha
+de este pase — está pre-fechada para su defensa.)*
+
+## T136 — Lo que crea oferta open source no es que el regulador publique, es que publique un **esquema de intercambio obligatorio** (pase 26, 2026-12-01)
+
+El pase 19 de automotive concluyó: *«el formato publicado es el foso, y sólo un formato invita
+al open source»* (EMEA publica el fichero **.DDD** → 8 repos permisivos; EEUU publica un
+**registro de dispositivos** → nada). **Este pase lo pone a prueba con un contraejemplo y la
+tesis falla tal como estaba escrita.**
+
+Cuatro regiones, **un** deber (medir y reportar la continuidad), **cuatro** artefactos
+publicados — y **cero** repos en las cuatro:
+
+| Región | Artefacto publicado | ¿Obligatorio? | Repos que lo nombran |
+|---|---|---|---|
+| North America | **IEEE 1366** (fórmula + umbral TMED), reporte a EIA y a comisiones estatales | sí | **0** |
+| EMEA | **RIIO-ED2 Annex F** (CI/CML) + paquetes de reporte | sí, con dinero bidireccional | **0** |
+| APAC (India) | **CEA Format 53 / Format 54** | **no — voluntario** | **0** |
+| LATAM (Brasil) | **DEC/FEC/DGC** + límites por distribuidora | sí, con compensación | **0** |
+
+**El mecanismo que distingue .DDD de SAIDI no es «publicado o no», es el tipo de artefacto:**
+
+- Un **esquema de intercambio** (.DDD: binario, firmado) lo deben decodificar **idénticamente
+  varias partes** —autoridad, operador, fabricante—. Una implementación compartida **le sirve a
+  todos** ⇒ los voluntarios la escriben.
+- Una **fórmula + un formulario de presentación** los rellena **cada obligado por separado**,
+  el número es **adversarial y confidencial**, y las exclusiones son una **defensa**.
+  Compartir implementación **no le sirve a nadie** ⇒ nadie la escribe.
+
+**Y la tercera condición la aporta India:** un **formulario voluntario** no produce ni oferta
+ni demanda. Format 53/54 existen y están fechados (2026-08-19) y sólo **17 de 72** DISCOM usan
+los índices.
+
+⇒ **Tesis refinada:** *la oferta abierta sigue a los artefactos que **varias partes están
+obligadas a interpretar igual**, no a los que **cada parte presenta por separado**.*
+
+**Consecuencia comercial directa, y es la más valiosa del pase:** esta capa **no va a ser
+commoditizada por open source** —no porque sea difícil, sino porque la estructura del incentivo
+lo impide—. Es **permanentemente facturable**, y simétricamente **no se puede arrancar desde un
+repo**: hay que construirla. Las 20 implementaciones de FLISR existen porque la **física** de
+la restauración es compartida; las 0 implementaciones del indicador faltan porque el **número**
+es de cada uno.
