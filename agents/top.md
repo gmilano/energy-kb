@@ -1663,3 +1663,48 @@ del índice; ésta es un defecto de **quien escribe la consulta**.
 regla que el pase 18 de automotive dejó escrita (*«`org:dvsa` debería ser una pata estándar antes
 de declarar vacío un tier»*), **confirmada ahora en una segunda industria y con una organización
 que no es un regulador sino una universidad.** Ver Receta 82.
+
+## Pase 27 (2026-12-01) — el plano del desvío: la capa agéntica **existe, es un repo y es una tesis de grado**; y la capa MCP nace permisiva pero **en la región equivocada**
+
+**Plano:** el desvío y su liquidación (FCR / aFRR / mFRR, precio de desvío, BRP/BSP).
+Censo de ancla previo sobre 22.345 líneas: 20 anclas inglesas y 6 castellanas en **0**
+(`imbalance`, `balancing`, `aFRR`, `mFRR`, `FCR`, `PICASSO`, `deviation settlement`,
+`ancillary service`, `LMP`, `ETRM`, `casación`, `reserva secundaria`…). Detalle del censo y de
+las trampas de subcadena en `agents/trending.md`.
+
+### El agente del plano
+
+| Agente | Licencia (byte-read) | Repo | Señal | Qué es y qué **no** es | Región |
+|---|---|---|---|---|---|
+| **Heimdall** | **Apache-2.0** (11.367 B `39d6195b9787`, apéndice **rellenado**: *Phongsakon Konrad y Tim Lukas Adam*) | [phomarkon/heimdall-src](https://github.com/phomarkon/heimdall-src) | 1 ★, 0 forks, push 2026-11-04, `br=main` | *«Verifier-guarded LLM-agent society»* para el mercado **mFRR nórdico de 15 minutos** post-2025. **Es una tesis de grado (BSc) de SDU Sønderborg con Danfoss A/S** — no es producción y no se vende como tal. Lo valioso es **la arquitectura**: un verificador que **custodia** a la sociedad de agentes | EMEA (Dinamarca) |
+
+Único hit en plano de `balancing market agent LLM` (`total=2`; el otro es un bot de Solana).
+**Coincide con la frontera que esta flota viene fijando desde el pase 19 de education: el agente
+calcula y arma; la posición que se declara al TSO la emite una persona responsable.**
+
+### La capa MCP del plano: siete servidores, **todos MIT**, y la asimetría regional es el dato
+
+| Repo | Licencia (byte-read) | ★ | Push | Qué expone | Región |
+|---|---|---|---|---|---|
+| [kardashev-lab/kardashev-mcp](https://github.com/kardashev-lab/kardashev-mcp) | **MIT** (1.071 B `84d0d31b6f22`) | 0 | 2026-09-15 | **LMP**, carbono, carga, colas de interconexión, **grandes cargas de ERCOT**, pronóstico de *spread* **RT−DA**. Sin API key | North America |
+| [inframaporg/mcp](https://github.com/inframaporg/mcp) | **MIT** (1.065 B `ceb184d5378f`) | 0 | 2026-11-11 | Centrales, **precios de nodo de ISO**, generación, propiedad, emisiones de EEUU | North America |
+| [WattlasIO/wattlas-mcp](https://github.com/WattlasIO/wattlas-mcp) | **MIT** (1.064 B `77fbdeb89f69`) | 0 | 2026-11-28 | Proyectos de datacenter, **moratorias locales**, mercados de potencia, **expedientes gubernamentales citados** | North America |
+| [Zero-Commodities/entsoe-mcp](https://github.com/Zero-Commodities/entsoe-mcp) | **MIT** (1.073 B `18219ffa96dc`) | 0 | 2026-11-16 | Precios, carga, generación, flujos, **balance**, indisponibilidades europeas. Remoto, sin key, sólo lectura | EMEA |
+| [sbudai/entsoeapi.mcp](https://github.com/sbudai/entsoeapi.mcp) | **MIT** en `LICENSE.md` (1.070 B `2e18d72d7ab3`) — ⚠️ su `LICENSE` de **43 B no tiene concesión** y la API dice `NOASSERTION`; ver T137 | 1 | 2026-11-26 | ENTSO-E Transparency Platform | EMEA |
+| [UliRCS/mastr-mcp-server](https://github.com/UliRCS/mastr-mcp-server) | **MIT** (1.073 B `052ae1fa5108`, `br=master`) | 6 | 2026-04-15 | **Marktstammdatenregister** de la Bundesnetzagentur | EMEA |
+| [datons/agent-plugins](https://github.com/datons/agent-plugins) | **MIT** (1.063 B `315e1f02f213`) | 1 | 2026-10-21 | **ESIOS** ibérico + legislación española/italiana/**chilena**; empaqueta MCP y ***skills* en castellano** | EMEA (+LATAM) |
+
+**`datons/agent-plugins` es el primer artefacto agéntico de esta KB con *skills* en castellano de
+fábrica y alcance declarado que cruza EMEA y LATAM.**
+
+### Ceros medidos de la capa agéntica (no silencio)
+
+`settlement agent LLM energy` **0** · `BRP agent LLM` **0** · `reserve bidding LLM agent` **0** ·
+`CCEE MCP` **0** (LATAM) · `DSM agent LLM india power` **0** (APAC).
+⇒ **No hay agente de liquidación de desvíos en ninguna región, y en LATAM y APAC no hay ni
+siquiera capa MCP de datos de mercado.**
+
+**Diluciones cazadas, para que estos números no se lean como búsquedas flojas:**
+`balancing copilot` **73** son *load balancers* y copilotos de tesorería; `flexibility MCP server`
+**109** es la palabra «flexible» (incluye `fetch-mcp`, 835 ★); `imbalance agent LLM` **16** es
+**desbalance de CLASES** en ML. Ver T139.

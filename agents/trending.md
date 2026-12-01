@@ -9,6 +9,82 @@ updated: 2026-12-01
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-01 — pase 27 (el plano del desvío y la liquidación del balance: la capa agéntica **existe, es UN repo y es una tesis de grado**; y el homónimo del plano es `imbalance`, que en GitHub significa *clases desbalanceadas*)
+
+**Plano:** el desvío y su liquidación — quién paga por estar fuera de balance, los productos de
+reserva que lo corrigen (FCR / aFRR / mFRR), la aritmética de liquidación y el artefacto que
+publica el regulador.
+
+**Virgen por censo de ancla ANTES de buscar**, sobre 22.345 líneas, y **en los dos idiomas**
+porque el pase 26 dejó dicho que censar sólo en inglés vende silencio como cobertura:
+`imbalance` 0, `balancing` 0, `aFRR` 0, `mFRR` 0, `FCR` 0, `PICASSO` 0, `reserve market` 0,
+`deviation settlement` 0, `ancillary service` 0, `merit order` 0, `bid curve` 0, `FTR` 0,
+`congestion revenue` 0, `capacity market` 0, `LMP` 0, `ETRM` 0, `intraday` 0, `hedge` 0,
+`balance responsible` 0, `PLD` 0 — y en castellano: `desvío` 1, `casación` 0,
+`reserva secundaria` 0, `banda de regulación` 0, `mercado de ajuste` 0, `desvio` 0.
+
+**Lo que NO era virgen se declara en vez de revenderlo:** `OCPP` 146, `oemof` 106, `PowSyBl` 167,
+`Volttron` 134, `openleadr` 93, `OpenSTEF` 76, `FlexMeasures` 66, `CCEE` 12, `liquidación` 12,
+`day-ahead` 20, `unit commitment` 7, `OperatorFabric` 43, `BESS` 47 (estricto).
+
+### DOS TRAMPAS DE SUBCADENA CAZADAS EN EL PRIMER CENSO, y una de ellas se ríe de sí misma
+
+| Ancla | Censo ingenuo | Con `\b` | Qué era |
+|---|---|---|---|
+| `MARI` | **137** | **0** | `pri`**`mari`**`a`, `secu`**`ndari`**`a`, `MariaDB` — la plataforma mFRR europea no estaba mencionada ni una vez |
+| `DSM` | **70** | **1** | `open`**`dsm`**``, `` `dsmr` `` — y **el único hit estricto es la propia nota de esta KB sobre esta misma trampa** (`repos/foundations.md:2037`) |
+| `AMI` | **759** | **8** | `ca`**`mi`**`no`, `exa`**`mi`**`na` |
+| `CIS` | **291** | — | `de`**`cis`**`ión`, `pre`**`cis`**`ión` |
+
+**Tercera KB consecutiva en la que el censo ingenuo mentiría, y segunda en la que el único hit
+real de la trampa es el aviso que dejó un pase anterior** (en automotive fue `ELD`, aquí `DSM`).
+
+### La capa agéntica: existe, es **un** repo y hay que decir lo que es
+
+| Repo | Licencia (byte-read) | ★ | Push | Qué es |
+|---|---|---|---|---|
+| [phomarkon/heimdall-src](https://github.com/phomarkon/heimdall-src) | **Apache-2.0** (11.367 B `39d6195b9787`, **apéndice RELLENADO**: *Copyright 2026 Phongsakon Konrad and Tim Lukas Adam*) | 1 | 2026-11-04 | *Verifier-guarded LLM-agent society* para el mercado mFRR nórdico de **15 minutos** post-2025. **Tesis de grado (BSc), SDU Sønderborg con Danfoss A/S** |
+
+Es el **único** hit en plano de `balancing market agent LLM` (`total=2`; el otro es un bot de
+Solana). **Se caracteriza honestamente: 1 ★, artefacto de tesis, no producción.** Pero su
+arquitectura es la correcta y coincide con la frontera a la que esta flota viene convergiendo
+desde el pase 19 de education: un **verificador que CUSTODIA a los agentes**, no un agente que
+decide solo.
+
+**Ceros medidos (no silencio):** `settlement agent LLM energy` **0**, `BRP agent LLM` **0**,
+`reserve bidding LLM agent` **0**, `CCEE MCP` **0**, `DSM agent LLM india power` **0**.
+
+### EL HOMÓNIMO DEL PLANO, y `\b` NO lo filtra
+
+| Consulta | `total` | Qué devuelve de verdad |
+|---|---|---|
+| `imbalance agent LLM` | 16 | **clases desbalanceadas** en ML: `AgMA-Difff` (retinopatía diabética), `Equilibra` (SMOTE), `AutoDS` |
+| `balancing copilot` | 73 | *load balancers*, copilotos de flujo de caja, cupos de API |
+| `flexibility MCP server` | 109 | la palabra **«flexible»**: `fetch-mcp` (835 ★), clientes de correo |
+
+**`imbalance` en GitHub significa *desbalance de clases*, no desvío de balance.** No es accidente
+de subcadena como el `MARI` de arriba — `\b imbalance \b` lo deja pasar igual — es **colisión de
+sentido entre dos disciplinas**, de la misma familia que el *fleet → observabilidad de agentes* que
+cazó el pase 19 de automotive. **Sólo se filtra leyendo la descripción.**
+
+### La capa MCP sí está apareciendo, y es permisiva — pero es de North America, no del plano EMEA
+
+| Repo | Licencia (byte-read) | ★ | Push | Qué expone | Región |
+|---|---|---|---|---|---|
+| [kardashev-lab/kardashev-mcp](https://github.com/kardashev-lab/kardashev-mcp) | **MIT** (1.071 B `84d0d31b6f22`) | 0 | 2026-09-15 | Datos de red EEUU: **LMP**, carbono, carga, **colas**, **grandes cargas de ERCOT**, pronóstico de *spread* RT−DA. Sin API key | North America |
+| [inframaporg/mcp](https://github.com/inframaporg/mcp) | **MIT** (1.065 B `ceb184d5378f`) | 0 | 2026-11-11 | Centrales EEUU, **precios de nodo de ISO**, generación, propiedad, emisiones | North America |
+| [WattlasIO/wattlas-mcp](https://github.com/WattlasIO/wattlas-mcp) | **MIT** (1.064 B `77fbdeb89f69`) | 0 | 2026-11-28 | Proyectos de datacenter EEUU, **moratorias locales**, mercados de potencia, expedientes citados | North America |
+| [Zero-Commodities/entsoe-mcp](https://github.com/Zero-Commodities/entsoe-mcp) | **MIT** (1.073 B `18219ffa96dc`) | 0 | 2026-11-16 | MCP remoto de datos de mercado europeo: precios, carga, generación, flujos, **balance**, indisponibilidades | EMEA |
+| [sbudai/entsoeapi.mcp](https://github.com/sbudai/entsoeapi.mcp) | **MIT** — y **la etiqueta de la API dice `NOASSERTION`**: ver el hallazgo central | 1 | 2026-11-26 | MCP de la ENTSO-E Transparency Platform | EMEA |
+| [UliRCS/mastr-mcp-server](https://github.com/UliRCS/mastr-mcp-server) | **MIT** (1.073 B `052ae1fa5108`, `br=master`) | 6 | 2026-04-15 | **Marktstammdatenregister** (registro de mercado de la Bundesnetzagentur) | EMEA |
+| [datons/agent-plugins](https://github.com/datons/agent-plugins) | **MIT** (1.063 B `315e1f02f213`) | 1 | 2026-10-21 | *Plugins* de agente (Claude Code, Copilot Chat) para **ESIOS** ibérico + legislación ES/IT/**Chile**; empaqueta MCP + *skills* en castellano | EMEA (+LATAM) |
+
+**Nota de honestidad:** `azmartone67/dchub-mcp-server` **ya estaba catalogado** (pases anteriores)
+y no se re-vende aquí; sólo se registra que sigue vivo (push 2026-12-01).
+
+**`datons/agent-plugins` es el primer artefacto agéntico de esta KB que trae *skills* en
+castellano de fábrica** y cuyo alcance declarado cruza EMEA y LATAM (legislación chilena).
+
 ## 2026-12-01 — pase 26 (el plano de la continuidad del suministro: **la capa agéntica es cero y esta vez el cero está medido con cinco consultas**; y el acrónimo central del plano es un **apellido**)
 
 **Plano:** continuidad del suministro — el indicador de interrupción (SAIDI/SAIFI/CAIDI/MAIFI,

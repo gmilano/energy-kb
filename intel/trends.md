@@ -3378,3 +3378,119 @@ lo impide—. Es **permanentemente facturable**, y simétricamente **no se puede
 repo**: hay que construirla. Las 20 implementaciones de FLISR existen porque la **física** de
 la restauración es compartida; las 0 implementaciones del indicador faltan porque el **número**
 es de cada uno.
+
+## T137 — Un verificador de licencias que **se detiene en la primera coincidencia** falla aunque mire el sitio correcto (pase 27, 2026-12-01)
+
+El pase 19 de automotive dejó dicho que un chequeo de **fichero-en-raíz** se equivoca en las dos
+direcciones, y la corrección fue **mirar más nombres y más ramas**. **Este pase demuestra que eso
+no basta:** el verificador de aquí miraba raíz, **9 nombres y 2 ramas**, y aun así dio dos
+veredictos falsos, porque **cortocircuitaba al primer acierto**.
+
+| Repo | Primera coincidencia | Lo que había detrás | Veredicto correcto |
+|---|---|---|---|
+| `sbudai/entsoeapi.mcp` | `LICENSE` **43 B** — sólo `YEAR:` y `COPYRIGHT HOLDER:`, **cero concesión** | `LICENSE.md` **1.070 B**, **MIT completo** | ✅ MIT |
+| `krose/entsoeapi` | `LICENSE` **47 B** — idem | `LICENSE.md` **1.076 B**, **MIT completo** | ✅ MIT (26 ★) |
+
+**Hay un mecanismo, así que volverá a pasar:** es la convención de **R**.
+`usethis::use_mit_license()` escribe el `LICENSE` de dos campos y pone la concesión en
+`LICENSE.md`. **Los dos son paquetes R.** Cualquier KB de esta flota que toque el ecosistema R
+—estadística, actuarial, salud pública, mercados— va a chocar con esto.
+
+**El fallo no es *dónde* busca el verificador sino *cuándo deja de buscar*.** Y es bidireccional
+de una forma nueva: un chequeo por **existencia de fichero** aprueba estos dos (acierta por
+suerte); un chequeo por **contenido del primero** los descarta (falla). **El fichero es el mismo
+y las dos heurísticas son malas.**
+
+⇒ **Regla:** si el primer fichero de licencia hallado pesa **< ~200 B** o **no contiene cláusula
+de concesión** (`Permission is hereby granted` / `Licensed under` / `^GNU GENERAL PUBLIC`),
+**no es el veredicto: seguir leyendo la lista completa.**
+
+---
+
+## T138 — T136 es **necesaria pero no suficiente**: la segunda compuerta es el **mecanismo de acceso**, y Brasil es su contraejemplo (pase 27, 2026-12-01)
+
+**T136** (pase 26) concluyó: *«la oferta abierta sigue a los artefactos que varias partes están
+obligadas a interpretar igual, no a los que cada parte presenta por separado»*.
+
+**Este plano la confirma donde debía y la rompe donde importa.**
+
+**Confirma:** UFTP es un esquema que **DSO y agregador deben interpretar idénticamente y firmar**
+⇒ **tres** implementaciones independientes, **dos permisivas**, la más nueva de hace tres días.
+
+**Rompe:** el **PLD horario brasileño** es, por definición, un número **multiparte** — la CCEE
+liquida a **todos** los agentes contra él, nadie lo «presenta por separado» —. T136 predice
+implementaciones compartidas. **Lo medido es `CCEE PLD` total=10, CERO licenciados, 0 ★ los diez.**
+
+**La variable que faltaba es con QUÉ se interactúa, y gobierna la TASA DE LICENCIAMIENTO:**
+
+| Interfaz publicada | Qué nace | ¿Se licencia? | Evidencia de este plano |
+|---|---|---|---|
+| **API consultable + esquema** | una **biblioteca** | **sí, casi siempre** | EMEA: 3 clientes de ENTSO-E, eSett, CEPS/OTE, UFTP ×3 — MIT/Apache |
+| **Fichero descargable** | un **espejo** | **no** | Japón/JEPX: 70 repos, y `opendenki/jepx` son **~1,17 GB de volcado sin descripción ni licencia** |
+| **Portal con protección de acceso** | un **raspador de circunvención** | **no** | Brasil: `ccee-pld-api-gateway` **dice en su descripción** que usa *«browser automatizado para contornar proteções de acesso»* |
+| **Cuenta en PDF/XLS** | un **extractor de PDF** | **no** | India: `tejanshsachdeva/WRPC`, extractor de los PDF del WRPC, hecho en una práctica profesional |
+| **Nada legible por máquina** | **nada** | — | Japón/EPRX: `total=0`, con el diseño de productos **más rico** de las cuatro regiones |
+
+⇒ **Tesis de dos compuertas:** *para que exista oferta abierta licenciable, el artefacto tiene que
+ser (1) de interpretación multiparte obligatoria **y** (2) accesible por una interfaz
+consultable. La primera compuerta crea la DEMANDA de una implementación compartida; la segunda
+decide si lo que nace es una biblioteca (reutilizable, y por eso licenciada) o un apaño
+(desechable, y por eso nunca licenciado).* **Un espejo, un raspador y un extractor de PDF no son
+el activo de nadie, y nadie licencia lo que no es un activo.**
+
+**Consecuencia comercial directa:** en EMEA se **arranca desde un repo**; en Brasil, India y
+Japón **hay que construir la capa de acceso** y eso es alcance facturable que no se puede
+estimar mirando el conteo de repos. **Diez repos brasileños de PLD no son diez puntos de
+partida: son diez pruebas de que el punto de partida no existe.**
+
+---
+
+## T139 — `imbalance` es un **homónimo entre disciplinas** y `\b` no lo filtra (pase 27, 2026-12-01)
+
+Tres capas de falso positivo en una ventana, y **sólo las dos primeras son automatizables**:
+
+1. **Subcadena (se mata con `\b`):** `MARI` daba **137** en esta KB y son `pri`**mari**`a`,
+   `secu`**ndari**`a` y `MariaDB` — **con `\b`, 0**: la plataforma mFRR europea no estaba
+   mencionada ni una vez. `AMI` **759 → 8** (`ca`**mi**`no`, `exa`**mi**`na`).
+   `CIS` **291** es `de`**cis**`ión`.
+2. **Autorreferencia:** `DSM` daba **70 → 1 estricto**, y **ese único hit es la propia nota de un
+   pase anterior advirtiendo de esta misma trampa** (`repos/foundations.md:2037`). **Segunda KB
+   de la flota donde el único hit real de una trampa es el aviso que la documentó** (en
+   automotive fue `ELD`).
+3. **Homonimia de sentido (NO automatizable):** `imbalance agent LLM` devuelve **16** y son
+   **clases desbalanceadas** en *machine learning* — retinopatía diabética, SMOTE, AutoML.
+   **`\b imbalance \b` los deja pasar todos.** Igual `balancing copilot` **73** (*load
+   balancers*, tesorería) y `flexibility MCP server` **109** (la palabra «flexible»).
+
+**En GitHub, `imbalance` significa por defecto *desbalance de clases*, no desvío de balance
+eléctrico.** Es la misma clase de apropiación de vocabulario que el pase 19 de automotive cazó
+con *fleet* y *tachograph* → observabilidad de agentes de IA. **No se filtra con expresiones
+regulares: se filtra leyendo descripciones, una por una.**
+
+---
+
+## T140 — La capa agéntica de un plano puede **existir y ser una tesis de grado**, y eso cambia la propuesta, no la cancela (pase 27, 2026-12-01)
+
+Esta KB ha medido ceros agénticos en casi todos sus planos. **Aquí no hay cero: hay exactamente
+un repo**, [phomarkon/heimdall-src](https://github.com/phomarkon/heimdall-src), **Apache-2.0 con
+el apéndice rellenado**, 1 ★, *«verifier-guarded LLM-agent society»* para el mFRR nórdico de 15
+minutos — y es una **tesis de grado (BSc) de SDU Sønderborg con Danfoss A/S**.
+
+**Las tres lecturas honestas, en orden:**
+
+1. **No es un punto de partida de código.** 1 ★, 0 forks, un autor doble, sin usuarios. Adoptarlo
+   como dependencia sería vender un artefacto académico como producto.
+2. **Sí es un punto de partida de ARQUITECTURA, y es la correcta.** Un **verificador que custodia
+   a los agentes** es la misma frontera a la que esta flota llegó por otros cuatro caminos
+   (education pase 19, automotive pase 19, la regla NERC de *decision support, not autonomous
+   controller* citada en el pase 26). **Que un trabajo independiente aterrice en la misma forma
+   es evidencia convergente, y eso se puede citar en una propuesta.**
+3. **Su existencia prueba que el hueco es de INGENIERÍA, no de viabilidad.** Antes de este pase se
+   podía sospechar que nadie había intentado un agente de balance porque no se podía. Alguien lo
+   intentó, en el mercado más exigente (15 min, cinco TSO), y produjo algo publicable. **Lo que
+   falta no es la idea: es la industrialización.**
+
+⇒ **Regla de propuesta:** cuando la capa agéntica de un plano existe pero es académica, **no se
+cita como base ni se ignora: se cita como PRECEDENTE de arquitectura y se presupuesta la
+construcción completa.** Es un argumento más fuerte que un cero medido —hay prueba de
+concepto ajena— y más honesto que un *fork* —no hay nada que mantener detrás—.

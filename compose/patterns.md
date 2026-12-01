@@ -3739,3 +3739,183 @@ proyecto que arranca por el dashboard **no tiene qué mostrar** en más de la mi
 **Lo que esta receta NO promete:** no produce conformidad —no hay conformidad que producir— y
 **no** promete comparabilidad entre DISCOM: produce una serie **internamente consistente y
 auditable** para una, que es lo único honesto mientras el formato sea un formulario voluntario.
+
+## Nota de numeración del pase 27 (2026-12-01)
+
+Las recetas de este pase se numeran **89-92**, desde el **máximo numérico real** del archivo,
+obtenido con `grep -ohE '^#{2,3} Receta [0-9]+' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1`
+⇒ **88**. (Se usó `sort -n` y no `tail -3` a secas, por la razón que documentó el pase 26 y, antes,
+el pase 19 de automotive: **`tail` sin `sort -n` devuelve orden de fichero, no numérico**.)
+
+**Defecto preexistente que SIGUE SIN ARREGLAR, y a propósito:** los IDs **30** y **31** aparecen
+**dos veces** cada uno, de pases anteriores; e `intel/trends.md` tiene **T31-T36 y T46-T48**
+duplicados. **No se renumeran** porque las referencias cruzadas existentes resolverían a los
+ocupantes equivocados: hay que leer cada referencia para saber a cuál apunta. **Se documenta por
+tercer pase consecutivo en vez de arreglarse a ciegas.**
+
+**Regla de arquitectura que aplica a las cuatro recetas de este pase, y es dura:**
+este plano **mueve dinero en una liquidación bilateral con el TSO**. Hay dos fronteras, no una:
+
+1. **Ningún agente de estas recetas emite una oferta vinculante ni declara una posición de
+   desvío.** El agente calcula, reconcilia, detecta la discrepancia y **arma el expediente**;
+   **la oferta y la declaración las firma una persona responsable.** Es la frontera de
+   education pase 19 y la que la guía **NERC** impone en NA (IA como soporte a la decisión, no
+   como controlador autónomo).
+2. **Y una frontera nueva de este plano: un precio sin procedencia no es evidencia.** En una
+   liquidación disputada el hecho que se discute es *«este precio era el vigente en este
+   instante»*. Por eso **las cuatro recetas registran el momento de publicación y cada revisión
+   posterior ANTES de calcular nada** — el patrón de
+   [`nordic-balancing-watch`](https://github.com/Razikale365/nordic-balancing-watch) (MIT).
+   **Un número recalculado sobre una serie revisada en silencio es una factura indefendible.**
+
+---
+
+## Receta 89 — Libro mayor de desvío con **procedencia como compuerta dura** (EMEA / nórdicos primero)
+
+**Para qué:** un BRP/BSP que necesita reproducir, defender y auditar su posición de desvío cuarto
+de hora a cuarto de hora, en un mercado que desde 2026 liquida **cada 15 minutos** y donde
+**Dinamarca y Finlandia valoran con mFRR y aFRR mientras Suecia y Noruega siguen sólo con mFRR**.
+
+**Cableado concreto, todo permisivo y verificado por byte-read:**
+
+1. **Ingesta normalizada** — [`Razikale365/nordic-balancing`](https://github.com/Razikale365/nordic-balancing)
+   **MIT**: cinco fuentes (Energinet, Fingrid, Svenska kraftnät, eSett, ENTSO-E) a **intervalos de
+   15 min UTC**. La normalización es el trabajo que no hay que repetir.
+2. **Liquidación de referencia** — [`hoofir/esett-py`](https://github.com/hoofir/esett-py) **MIT**
+   contra la API abierta de **eSett**. **El dato de eSett es CC0**, así que no arrastra deber de
+   atribución (declarado por `davka99/se3-load-forecast` en su nota de licencia).
+3. **COMPUERTA DURA DE PROCEDENCIA** — [`Razikale365/nordic-balancing-watch`](https://github.com/Razikale365/nordic-balancing-watch)
+   **MIT**: sella **cuándo se publicó cada precio por primera vez y cada cambio posterior**.
+   **Si una serie fue revisada después del cálculo, el expediente se marca como recalculable y NO
+   se emite.** Esto va **antes** del motor, no después.
+4. **Aritmética fina de aFRR** — [`energy2market/afrr-remuneration`](https://github.com/energy2market/afrr-remuneration)
+   **MIT**: remuneración **en resolución de segundos**. Es la única pieza del plano que baja del
+   cuarto de hora, y es donde se esconde la diferencia entre el precio publicado y el cobro real.
+5. **Oráculo de contraste, FUERA DE PROCESO** — [`ASAM`](https://github.com/AncillaryServicesAcquisitionModel/ASAM)
+   **GPL-3.0**: pruebas diferenciales contra un ABM independiente. **Servicio separado, nunca
+   vendorizado** — es el copyleft más duro del plano.
+6. **Caracterización del precio** — [`whipeeer-creator/imbalance-price-anatomy`](https://github.com/whipeeer-creator/imbalance-price-anatomy)
+   **MIT** como método a replicar: medir qué hace el precio **antes** de modelar. Su propia
+   descripción dice *«reproducible analysis, no strategy»*, y esa es la postura del entregable.
+
+**Constante que hay que fijar POR CONTRATO antes de escribir código:** la cadencia de *clearing*
+de **MARI** (una fuente dice MTU de 15 min, otra 4 segundos continuos — **discrepancia sin
+resolver**, ver 985-M-EMEA) **y la fórmula de precio por país** (Fingrid pasó a mezcla ponderada
+por volumen el **2026-06-01**). **Se parametrizan y se fechan; no se codifican como constantes.**
+
+**Lo que NO se promete:** no emite la oferta. No declara la posición. **Produce el expediente con
+el que una persona la declara.**
+
+---
+
+## Receta 90 — Reconciliador de servicios auxiliares **post-RTC+B** (North America / ERCOT)
+
+**Para qué:** desde el **5 de diciembre de 2025** ERCOT co-optimiza energía y auxiliares **cada 5
+minutos**, eliminó el **ORDC** y lo reemplazó por **ASDC** sobre los precios de auxiliares, bajó
+**ECRS de 2 h a 1 h** y **SCED lee el estado de carga telemetrado**. Quien tenga baterías o carga
+flexible necesita saber **por qué cobró lo que cobró** bajo un diseño que cambió hace un año.
+
+**Cableado concreto:**
+
+1. **Datos de mercado por MCP permisivo** — [`kardashev-lab/kardashev-mcp`](https://github.com/kardashev-lab/kardashev-mcp)
+   **MIT** (LMP, colas, **grandes cargas de ERCOT**, *spread* RT−DA) + [`inframaporg/mcp`](https://github.com/inframaporg/mcp)
+   **MIT** (precios de nodo, propiedad) + [`WattlasIO/wattlas-mcp`](https://github.com/WattlasIO/wattlas-mcp)
+   **MIT** (**moratorias locales y expedientes citados** — el contexto de siting que ningún feed
+   de precios trae).
+2. **Núcleo de oferta y control** — [`ThibaudCambronne/mpc-bess-ercot`](https://github.com/ThibaudCambronne/mpc-bess-ercot)
+   **MIT**, MPC de 2 etapas para energía **y auxiliares** en DA y RT. **Es el único permisivo de
+   los 8 repos de `ERCOT ancillary`**, así que es el punto de partida obligado o no hay ninguno.
+3. **Procedencia de precios** — el patrón de `nordic-balancing-watch` **reimplementado** sobre los
+   feeds de ERCOT. **No hay equivalente abierto en NA: es alcance a presupuestar.**
+4. **Reporte de EXCEPCIONES, no panel:** el entregable lista los intervalos donde el cobro
+   reconstruido **no cuadra** con el liquidado, con el **adder ASDC** y el **SOC telemetrado** del
+   intervalo como columnas. Un panel de 288 intervalos al día no lo lee nadie.
+
+**Lo que hay que decir en el SOW, por escrito, y es lo que protege el proyecto:**
+(a) **esto no es un sistema de oferta automática** — NERC trata la IA como soporte a la decisión,
+no como controlador autónomo; (b) **FERC y ERCOT son dos pistas legales distintas**: se reporta
+que FERC actuó en junio-2026 por **órdenes a sus seis RTO/ISO** y **ERCOT está fuera de su
+jurisdicción**, así que un alcance multi-ISO no se extrapola desde Texas; (c) las cifras de
+grandes cargas **no se citan como una sola** (>438 GW vs 198 GW en 1T-2026 con 86 GW en revisión).
+
+**Advertencia de licencia que ahorra un incidente:** el estudio público del impacto de RTC+B sobre
+precios de liquidación (`rayliu-energytrading/ERCOT-RTC-B-Study…`) tiene una **licencia MIT
+truncada con puntos suspensivos literales y sin titular** ⇒ **no se usa, ni como referencia de
+código**. Ver T137.
+
+---
+
+## Receta 91 — Expediente DSM reproducible con **la banda de tolerancia como parámetro fechado** (APAC / India, alcance por región de RLDC)
+
+**Para qué:** el DSM de la **CERC** liquida el desvío contra bandas de tolerancia que **cambiaron
+en 2026**, con el denominador migrando de **Available Capacity** a una **mezcla ponderada de AvC y
+Scheduled Generation**, y con los vendedores eólicos y solares entrando **a cargos de vendedor
+general** para proyectos futuros especificados. **Y toda la oferta abierta del plano es inusable.**
+
+**Cableado concreto, y empieza por reconocer que no hay base de código:**
+
+1. **Extracción del expediente** — India **publica la cuenta como PDF/XLS por RLDC**. El patrón
+   existe y hay que **reimplementarlo**: [`tejanshsachdeva/WRPC`](https://github.com/tejanshsachdeva/WRPC)
+   demuestra la forma (PDF del WRPC → Excel consolidado) pero **no tiene licencia**: se lee como
+   **documentación del formato**, no se importa.
+2. **Aritmética del cargo** — [`elinaparajuli/DSM-calculation-2024`](https://github.com/elinaparajuli/DSM-calculation-2024)
+   **calcula el cargo DSM según la guía CERC** y **tampoco tiene licencia**. Misma regla: **sirve
+   como especificación legible, no como dependencia.** El motor se escribe.
+3. **TODO PARÁMETRO REGULATORIO VA FECHADO, NO CODIFICADO:** la banda de tolerancia, el
+   denominador (AvC vs mezcla AvC+SG), el tope de **₹2/kWh** de la energía *infirm* de
+   almacenamiento en pruebas, y el régimen aplicable al proyecto. **Las fuentes DISCREPAN sobre si
+   la Tercera Enmienda es borrador de mayo-2026 o notificación vigente desde el 2026-08-31**: el
+   motor debe poder liquidar **bajo las dos lecturas** y mostrar la diferencia, porque el cliente
+   va a necesitar exactamente eso.
+4. **El gancho comercial con fecha, y es el mejor del bloque:** el mecanismo temporal de
+   asignación de déficit **50-50 se extendió hasta el 2027-04-04** porque **sólo 7 de 34** estados
+   y entidades presentaron las declaraciones exigidas. **Hay un deber de declaración incumplido
+   por 27 entidades y una fecha límite.** Ese es el expediente que se vende primero.
+
+**Alcance:** **por región de RLDC/estado, no por país.** Lo demostró el pase 20 de automotive con
+VAHAN y lo repite este plano: la interfaz y el calendario cambian por jurisdicción.
+
+**Presupuestar desde el día uno:** la capa de acceso completa. **No hay nada que clonar** —
+`deviation settlement mechanism` ⇒ **total=4, cero licenciados, el más nuevo de 2024**.
+
+---
+
+## Receta 92 — Guardián de exposición al PLD con **el sello de publicación por delante** (LATAM / Brasil)
+
+**Para qué:** en Brasil el **PLD es horario desde enero de 2021** y la CCEE **liquida a todos
+contra él**; quien no produce o no compra el volumen contratado queda **expuesto al spot a
+prorrata**, y en solar la discrepancia entre producción declarada y real **dispara exposición
+directa**. Dos modos de fallo que nadie une: **una exposición que nadie vio venir** y **un PLD que
+se revisó después de que se cerró el cálculo**.
+
+**Cableado concreto, y la primera pieza es la que no existe:**
+
+1. **COMPUERTA DE PROCEDENCIA, CONSTRUIDA, NO CLONADA** — se importa **el patrón** de
+   [`Razikale365/nordic-balancing-watch`](https://github.com/Razikale365/nordic-balancing-watch)
+   **MIT** (cuándo se publicó cada precio y cada revisión) y se **reimplementa** sobre la CCEE.
+   **Ninguno de los diez repos brasileños de PLD lo hace.** En una liquidación disputada el hecho
+   que se discute es *«este PLD era el vigente en este instante»* y hoy no hay base abierta que lo
+   pruebe.
+2. **Acceso al PLD, con su advertencia escrita en la portada** —
+   [`bdsoares/ccee-pld-api-gateway`](https://github.com/bdsoares/ccee-pld-api-gateway) demuestra
+   la única vía que hay (y **declara que usa un navegador automatizado para *contornar proteções
+   de acesso***) y [`Joneimar/dashboard-pld`](https://github.com/Joneimar/dashboard-pld) tiene la
+   serie **desde 2001** por submercado. **Los dos SIN LICENCIA ⇒ se leen como documentación del
+   comportamiento del portal, no se importan.** Y la vía de acceso se acuerda **con el cliente y
+   por escrito**, porque automatizar un portal con protección de acceso es una decisión del
+   titular de la cuenta, no del integrador.
+3. **Aritmética de exposición a prorrata** por submercado y por contrato: es la mitad facturable y
+   **no está en ningún ERP** (undécima confirmación en `verticals/solutions.md`).
+4. **Reporte de EXCEPCIONES:** avisa (a) contratos cuya exposición proyectada cruza un umbral y
+   (b) **todo recálculo cuyo insumo de precio cambió después del cierre**. No un dashboard.
+
+**Pieza agéntica disponible y su límite dicho sin adornos:**
+[`datons/agent-plugins`](https://github.com/datons/agent-plugins) **MIT** trae MCP y ***skills* en
+castellano** para **ESIOS ibérico y legislación española, italiana y chilena**. Es el único
+artefacto agéntico de esta KB que declara alcance en un país LATAM — **y es Chile, no Brasil, y es
+datos y legislación, no liquidación.** Se ofrece como acelerador de la capa de consulta, **no como
+el motor**.
+
+**Lo que NO se promete, y conviene decirlo antes de que lo pregunten:** `CCEE MCP` ⇒ **total=0**.
+No hay capa agéntica brasileña que adoptar, y **no se ubicó regulación específica de IA en energía
+para ningún país de LATAM** en esta ventana. **Se buscó y está vacío.**

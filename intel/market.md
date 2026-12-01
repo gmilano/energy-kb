@@ -1103,6 +1103,60 @@ quedó medido en **cero real** (T121), así que la propuesta honesta en NA es an
 expediente, no de lazo cerrado.
 
 
+
+#### 985-M-NA — El desvío y los servicios auxiliares tras **RTC+B** (pase 27, 2026-12-01)
+
+> ⚠️ **GRADO DE FUENTE.** Todo el bloque regulatorio de este pase es **secundario**. **No se leyó
+> un solo texto regulatorio primario:** `eepublicdownloads.blob.core.windows.net` (el PDF del
+> *ENTSO-E Balancing Report 2026*) da **ENOTFOUND** por el proxy — **sexto pase consecutivo con
+> este defecto de red**, como `climate.ec.europa.eu`, `fda.gov`, `rsa.ie` y `eur-lex.europa.eu`
+> en pases anteriores. **`github.com` y `raw.githubusercontent.com` SÍ resuelven**, y por eso
+> licencias, bytes, estrellas, forks y `pushed_at` **son de primera mano**. Donde las fuentes
+> discrepan **se imprime la discrepancia en vez de resolverla.**
+
+**El cambio estructural ya ocurrió y es la base de cualquier propuesta en ERCOT: RTC+B entró en
+servicio a medianoche del 4 al 5 de diciembre de 2025** (aviso propio de ERCOT **M-F110525-04**).
+Lo que cambió:
+
+- El mercado en tiempo real **co-optimiza energía y servicios auxiliares cada 5 minutos**. Antes
+  los auxiliares se compraban en el *day-ahead* y esa capacidad quedaba fuera del tiempo real.
+- **Se eliminó el ORDC** (adder de escasez de energía) y se sustituyó por **ASDC**, adders sobre
+  los precios de los auxiliares ⇒ **un generador en reserva ya no cobra escasez por estar
+  disponible**.
+- **ECRS pasó de 2 h a 1 h** de duración exigida, y **SCED lee el estado de carga telemetrado**
+  de la batería en cada despacho de 5 minutos.
+- Comportamiento inicial reportado: los precios DA de auxiliares **se dispararon tras el
+  arranque y volvieron hacia niveles normales**, con una **prima DA sobre RT que persiste**.
+
+**Dos pistas legales separadas, y confundirlas arruina un alcance:** se reporta que **FERC actuó
+en junio de 2026 mediante ÓRDENES a sus seis RTO/ISO** (PJM, MISO, SPP, CAISO, ISO-NE, NYISO)
+**en lugar de una regla federal** — y **ERCOT está en gran medida fuera de la jurisdicción de
+FERC**. Una fuente anterior esperaba regla final en junio-2026: **las fuentes se contradicen
+sobre si hubo regla u órdenes, y se imprime así.** Bajo **FERC Order 2222** las agregaciones de
+DER —demanda respondible incluida— deben poder competir en energía, capacidad y **auxiliares**.
+
+**Cifras de grandes cargas que NO se pueden citar como una sola:** se reporta
+**>438 GW** de solicitudes de interconexión de gran carga (~**90 %** datacenters) **y también**
+**198 GW sólo en el 1T-2026** con **86 GW en revisión**; y un **crecimiento de demanda real de
+datacenters del 15,5 %** entre enero-2025 y enero-2026. Se reporta además una **pausa de
+aprobaciones para energizar datacenters de IA de ≥75 MW**. **La PUCT aprobó PGRR145 «Batch Zero»
+el 2026-06-18, vigente en su mayor parte desde 2026-07-11.** **La dispersión ES el dato.**
+
+**La oportunidad, y es de aritmética no de datos:** la capa de datos de NA está bien servida por
+**MCP permisivos nacidos este año** (`kardashev-mcp` MIT con **LMP, colas y grandes cargas de
+ERCOT**; `inframaporg/mcp` MIT con precios de nodo; `wattlas-mcp` MIT con **moratorias locales y
+expedientes citados**). Lo que **no** existe es la capa de liquidación: `ERCOT ancillary`
+devuelve **8 repos y exactamente UNO permisivo**
+([`mpc-bess-ercot`](https://github.com/ThibaudCambronne/mpc-bess-ercot) MIT, 2 ★), y el estudio
+público del impacto de RTC+B sobre precios de liquidación
+([`rayliu-energytrading/ERCOT-RTC-B-Study…`](https://github.com/rayliu-energytrading/ERCOT-RTC-B-Study-and-LMP-Price-Forecasting-Model-))
+tiene una **licencia MIT truncada con puntos suspensivos literales y sin titular** ⇒ **inusable**
+(ver T137). **Un engagement de ERCOT post-RTC+B empieza sin base de código reutilizable para la
+pieza que importa.**
+
+**Límite duro que se escribe en la portada:** la guía **NERC** trata la IA como **soporte a la
+decisión, no como controlador autónomo de red** (ya registrado en esta KB). **Ninguna propuesta
+de este plano oferta un lazo cerrado sobre despacho ni sobre oferta vinculante.**
 ### EMEA
 
 #### Pase 26 (2026-12-01) — EMEA · continuidad del suministro: **la única región donde el indicador ya mueve dinero en una dirección y en la otra**
@@ -2336,6 +2390,71 @@ Que la operadora estatal noruega publique su motor de procesos en Apache-2.0 es 
 credibilidad más fuerte disponible para una propuesta europea.
 
 
+
+#### 985-M-EMEA — El cuarto de hora como unidad de liquidación, y la única región donde se arranca desde un repo (pase 27, 2026-12-01)
+
+> ⚠️ **Fuentes secundarias.** El *ENSTO-E Balancing Report 2026* **no se pudo leer** (ENOTFOUND
+> por el proxy). Ver el aviso de grado de fuente en **985-M-NA**.
+
+**El hecho estructural: el período de liquidación de desvíos (ISP) es de 15 minutos** y es la
+unidad de los mercados de balance europeos; **PICASSO** opera **aFRR** y **MARI** opera **mFRR**.
+Grecia liquida también cada 15 minutos.
+
+**Reforma nórdica, que es la más fechada y la más explotable:**
+- La liquidación pasó de **60 a 15 minutos**: cada cuarto de hora liquida de forma independiente.
+- **Dinamarca y Finlandia** valoran el desvío con **mFRR y aFRR**; **Suecia y Noruega** siguen con
+  **mFRR solamente** hasta su propia entrada en PICASSO. ⇒ **el mismo producto se liquida con dos
+  fórmulas distintas dentro del mismo mercado nórdico**, y un alcance que asuma una sola
+  construye mal el motor.
+- **El 1 de junio de 2026 Fingrid sustituyó la regla max/min por una mezcla ponderada por volumen
+  de precios mFRR y aFRR.**
+- Se reporta que la metodología de precio de desvío migra de **basada en promedio a marginal**, y
+  una reforma de mFRR esperada en 2026.
+
+**DISCREPANCIA QUE SE IMPRIME, NO SE RESUELVE:** la cadencia de *clearing* de **MARI**. Una
+fuente la da en **MTU de 15 minutos**; otra describe un *clearing* **continuo cada 4 segundos**.
+*(El valor de 4 segundos corresponde, por lo que se entiende del diseño, al ciclo de optimización
+de activación de **PICASSO/aFRR** y no al clearing de MARI — pero **no se pudo confirmar contra
+fuente primaria**, así que ambas lecturas quedan registradas.)* **Un motor de liquidación que
+elija mal esta constante produce una factura indefendible.**
+
+**La oportunidad: es la única región del plano donde la base de código existe, es permisiva y está
+viva.** El *stack* entregable, todo con licencia verificada por byte-read:
+
+- **Acceso y normalización:** [`nordic-balancing`](https://github.com/Razikale365/nordic-balancing)
+  MIT (5 fuentes → 15 min UTC), [`esett-py`](https://github.com/hoofir/esett-py) MIT,
+  [`entsoe-quickstart`](https://github.com/whipeeer-creator/entsoe-quickstart) MIT,
+  [`ceps-ote`](https://github.com/whipeeer-creator/ceps-ote) MIT,
+  [`entsoe-api-node`](https://github.com/rabinage/entsoe-api-node) MIT (17 ★),
+  [`krose/entsoeapi`](https://github.com/krose/entsoeapi) MIT (26 ★, **R**).
+- **Procedencia:** [`nordic-balancing-watch`](https://github.com/Razikale365/nordic-balancing-watch)
+  MIT — **cuándo se publicó cada precio y cada revisión posterior**. Es la pieza que convierte un
+  número en evidencia.
+- **Aritmética fina:** [`afrr-remuneration`](https://github.com/energy2market/afrr-remuneration)
+  MIT — **remuneración aFRR en resolución de SEGUNDOS**, el único del plano que baja del cuarto
+  de hora.
+- **Oferta:** [`nexa-mfrr-nordic-eam`](https://github.com/phasenexa/nexa-mfrr-nordic-eam) MIT
+  —construye, **valida** y emite el **CIM XML** de la oferta mFRR nórdica—.
+- **Protocolo de flexibilidad:** **UFTP / LF Energy Shapeshifter**, Apache-2.0 en Java (13 ★,
+  **12 forks**) y **MIT-OR-Apache en Rust con firma**.
+- **Mapa de alcance:** [`awesome-european-energy-data`](https://github.com/whipeeer-creator/awesome-european-energy-data)
+  **CC0** — *«la interfaz, el acceso y qué se rompe. 13 países, TSO por TSO»*. **Es el documento
+  con el que se estima un engagement europeo de este plano.**
+
+**Aviso de copyleft:** [`ASAM`](https://github.com/AncillaryServicesAcquisitionModel/ASAM) es el
+repo **más estrellado** del plano (19 ★) y es **GPL-3.0** (35.149 B `3972dc9744f6`, byte-idéntico
+al par que registró la KB de automotive). **Oráculo fuera de proceso para pruebas diferenciales;
+no se vendoriza en un entregable propietario.**
+
+**Contexto de política, y es lo más débil del bloque:** ENTSO-E respondió en **noviembre de 2025**
+a la consulta de la Comisión sobre la **Hoja de Ruta Estratégica de Digitalización e IA en
+energía**, esperada para el **2T-2026**, pidiendo estándares de seguridad de IA para
+infraestructura crítica —auditabilidad, resiliencia— y mecanismos que garanticen que **la IA
+apoya al operador humano en vez de desplazar su supervisión**, más un **organismo independiente
+a nivel UE**. Una publicación de la Comisión de **enero de 2026** sobre IA en redes inteligentes
+recomienda guía sectorial específica sobre **AI Act y GDPR** en energía y un marco unificado para
+**flexibilidad de demanda dirigida por IA**. ⚠️ **NO SE PUDO CONFIRMAR si la Hoja de Ruta del
+2T-2026 se publicó.** Hueco declarado, no cobertura.
 ### APAC
 
 #### Pase 26 (2026-12-01) — APAC · continuidad del suministro: **el regulador publica el formulario y el deber es VOLUNTARIO — y por eso la oferta abierta es cero**
@@ -3514,6 +3633,78 @@ coreano ni hindi** — la medición de origen se hizo sobre el índice de GitHub
 trabajo de un pase futuro.
 
 
+
+#### 985-M-APAC — India liquida el desvío por expediente y Japón tiene el mejor diseño de productos **sin una sola herramienta** (pase 27, 2026-12-01)
+
+> ⚠️ **Fuentes secundarias en todo el bloque.** Ver el aviso de grado de fuente en **985-M-NA**.
+> Las fuentes japonesas son **sitios de analítica de terceros** (scix.co.jp, jepx-pulse,
+> bess.courses) más un informe del Renewable Energy Institute; **las cifras deben comprobarse
+> contra documentos de EPRX u OCCTO antes de usarse.**
+
+**INDIA — el deber más duro de la región y la oferta abierta más pobre.** El **DSM** (Deviation
+Settlement Mechanism) de la **CERC**:
+
+- **Tercera Enmienda 2026: las fuentes DISCREPAN y se imprime así** — unas la describen como
+  **borrador de mayo-2026**, otras como **notificación final vigente desde el 2026-08-31**.
+  Sustancia reportada: los vendedores **eólicos y solares** quedan bajo **los mismos cargos de
+  desvío que un vendedor general**, para proyectos futuros especificados.
+- **Almacenamiento:** la energía *infirm* durante pruebas se paga a tarifas DSM, **con tope de
+  ₹2/kWh**.
+- **El denominador del desvío** migra de **Available Capacity** a una **mezcla ponderada de AvC y
+  Scheduled Generation**, con **bandas de tolerancia estrechadas**.
+- **EL DATO QUE MÁS VALE, porque es un deber con fecha y un incumplimiento medido:** el mecanismo
+  temporal de asignación de déficit **50-50 se EXTENDIÓ hasta el 2027-04-04** porque, según
+  Grid-India, **sólo 7 de 34** estados y entidades presentaron las declaraciones exigidas.
+- La CERC propuso además **acoplamiento de mercados** con **Grid-India** como operador de
+  acoplamiento, y publicó un *staff paper* de **mercados de capacidad en mayo-2026**.
+
+**La oferta abierta india, medida:** `deviation settlement mechanism` ⇒ **total=4**, **CERO
+licenciados**, el más reciente de **2024**. Y su composición dice exactamente cómo es la interfaz:
+[`elinaparajuli/DSM-calculation-2024`](https://github.com/elinaparajuli/DSM-calculation-2024)
+**calcula el cargo DSM según la guía CERC** —es literalmente la aritmética del plano, y es
+inusable— y [`tejanshsachdeva/WRPC`](https://github.com/tejanshsachdeva/WRPC) es un **extractor de
+los PDF del WRPC** hacia Excel, **hecho durante una práctica profesional**.
+⇒ **India publica la cuenta como PDF, así que lo que nace es un extractor de PDF, y un extractor
+de PDF no es el activo de nadie** (T138).
+
+**JAPÓN — el contraste más limpio del pase, porque es UN país con DOS artefactos.** El mercado de
+balance **EPRX** (需給調整市場) tiene **cinco productos**: reserva primaria, secundaria 1 y 2, y
+terciaria 1 y 2. Primaria a terciaria-1 se pueden ofertar como **producto compuesto**; la
+**terciaria 2 cotiza en mercado independiente**.
+
+- **Desde las transacciones del 2026-03-13** primaria→terciaria-1 pasaron de **producto semanal a
+  negociación *day-ahead***, y la unidad de **bloques de 3 horas a franjas de 30 minutos**.
+- **Topes:** ⚠️ **discrepancia impresa** — se reporta **¥15 desde el 2026-03-14** y luego
+  **¥10,00 por ΔkW·30 min desde la entrega del 2026-09-01** para primaria (incluida la cuota
+  *offline*), secundaria-1 y el compuesto; **secundaria-2 y terciaria-1 en ¥7,21**;
+  **terciaria-2 SIN tope** y con precio reportado como volátil.
+- **El volumen de primaria cayó de 3.354 MW (abril-2024) a 1.096 MW (octubre-2026)** tras un
+  cambio de *sigma*, y se espera que la rentabilidad del control de frecuencia **baje durante el
+  ejercicio 2026**.
+- **Baterías: 22-35 %** del volumen adjudicado en primaria, pero **menos del 3 %** en los otros
+  cuatro productos.
+
+**Y la oferta abierta es CERO, medida dos veces:** `EPRX japan balancing` ⇒ **total=0**;
+`需給調整市場` ⇒ **2 resultados y los dos son listas de libros chinos sin relación**. Mientras
+tanto `JEPX` —el **precio spot**, publicado como **fichero**— devuelve **70 repos**, y los que se
+inspeccionaron **no son herramientas sino volcados**: `opendenki/jepx` pesa **~1,17 GB
+(1.168.988 KB), sin descripción y sin licencia**, creado 2025-07-21 y empujado a diario.
+
+⇒ **Japón vuelve a demostrar lo que ya demostró en la KB de automotive: la riqueza y la severidad
+del diseño regulatorio son IRRELEVANTES para que exista oferta abierta.** Tiene el catálogo de
+productos de reserva más detallado de las cuatro regiones **y produce cero herramientas**, porque
+no publica una interfaz de balance legible por máquina.
+
+**La oportunidad, y es de construcción no de adopción:** en India, el entregable es el
+**expediente DSM reproducible** —extracción del PDF del RLDC, recálculo del cargo con el
+denominador vigente, y la banda de tolerancia como **parámetro fechado**, no como constante—.
+En Japón, **no hay nada que clonar**: la capa de acceso a EPRX es alcance facturable completo.
+**Ninguna de las dos se estima mirando el conteo de repos.**
+
+**HUECOS DECLARADOS, NO COBERTURA:** no se ubicó instrumento de balance/desvío para **Corea**,
+**Australia (NEM)** ni **ASEAN**; no se encontró nada sobre la adopción de **JEPX** como cosa
+distinta de EPRX; y no se ubicó **regulación específica de IA en energía** para ningún país APAC
+en esta ventana.
 ### LATAM
 
 #### Pase 26 (2026-12-01) — LATAM · continuidad del suministro: **R$ 1.002 millones pagados en compensaciones, y el litigio no es sobre el número sino sobre lo que se EXCLUYE de él**
@@ -4943,6 +5134,66 @@ planta de proceso, LATAM aporta **la herramienta de referencia**. Conviene dejar
 rasgo regional.
 
 
+
+#### 985-M-LATAM — Brasil liquida a todos contra un número que **no publica por API**, y los diez repos que existen lo prueban (pase 27, 2026-12-01)
+
+> ⚠️ **Fuentes secundarias.** Ver el aviso de grado de fuente en **985-M-NA**.
+
+**El mecanismo brasileño, que es el plano entero en una frase:** el **PLD** (Preço de Liquidação
+das Diferenças) **se calcula por hora desde enero de 2021** —antes era semanal— lo computa la
+**CCEE** por submercado a partir del **costo marginal de operación** y criterios fijados por la
+legislación (condiciones hidrológicas entre ellos). **Los agentes que no producen o no compran el
+volumen contratado quedan expuestos al precio spot a prorrata** para cubrir sus PPA; en solar, las
+discrepancias entre producción declarada y real **disparan exposición directa al PLD**.
+
+⇒ **El PLD es, por construcción, un número MULTIPARTE: la CCEE liquida a todos contra él.** Según
+**T136** eso debería producir implementaciones compartidas. **Lo medido es lo contrario.**
+
+**LA MEDICIÓN, Y ES EL CONTRAEJEMPLO QUE REFINA LA TESIS DE LA FLOTA (T138):**
+`CCEE PLD` ⇒ **total=10**, **CERO licenciados**, **0 ★ los diez**. Y la causa está escrita por el
+propio autor del más capaz:
+[`bdsoares/ccee-pld-api-gateway`](https://github.com/bdsoares/ccee-pld-api-gateway) se describe
+como *«Gateway em .NET 8 para consultar PLD horário da CCEE… **Usa browser automatizado para
+contornar proteções de acesso**»*. El segundo,
+[`Joneimar/dashboard-pld`](https://github.com/Joneimar/dashboard-pld), es un panel con serie
+histórica **desde 2001** por submercado — **también sin licencia**.
+
+**Brasil no publica una API: publica un portal con protección de acceso. Así que lo que nace no es
+una biblioteca sino un raspador de circunvención — y un raspador es desechable, así que nadie lo
+licencia.** **Diez repos de PLD no son diez puntos de partida: son diez pruebas de que el punto de
+partida no existe.**
+
+**Contexto de capacidad:** **ANEEL proyecta 9.142 MW de capacidad instalada nueva en 2026**
+(+**23,4 %** sobre 2025), con la solar centralizada como mayor componente.
+
+**⚠️ NO CITABLE:** un **PLD mostrado de 57,31 R$/MWh** (instantáneo y sin verificar contra el
+sitio de la CCEE) y el relato de la **subasta de capacidad de 2025 cancelada / 2026 liquidada**
+—una sola fuente de resumen—. **Y la IA: la única conexión directa hallada entre la CCEE y la IA
+es que participó en un debate sobre datacenters e IA en CONIBEN 2026. Es una mención de agenda, no
+un marco regulatorio, y no se vende como tal.**
+
+**La oportunidad, y es doble:**
+
+1. **La capa de acceso con procedencia.** Lo que ninguno de los diez repos hace es registrar
+   **cuándo se publicó cada PLD y cada revisión posterior** — exactamente lo que
+   [`nordic-balancing-watch`](https://github.com/Razikale365/nordic-balancing-watch) (MIT) hace
+   para los nórdicos. **El patrón es importable; el dato no.** En una liquidación disputada el
+   hecho que se discute es *«este PLD era el vigente EN ESTE INSTANTE»*, y hoy nadie lo puede
+   probar desde una base abierta.
+2. **La aritmética de exposición a prorrata.** Es la mitad facturable y **no está en ningún ERP**
+   (ver la undécima confirmación en `verticals/solutions.md`).
+
+**Y una pieza agéntica que sí toca la región, con su límite dicho:**
+[`datons/agent-plugins`](https://github.com/datons/agent-plugins) **MIT** empaqueta MCP y *skills*
+**en castellano** para **ESIOS ibérico y legislación española, italiana y CHILENA**. **Es el único
+artefacto agéntico de esta KB cuyo alcance declarado incluye un país LATAM** — y hay que decir que
+**cubre Chile, no Brasil**, y que es un *plugin* de datos y legislación, **no un motor de
+liquidación**.
+
+**HUECOS DECLARADOS, NO COBERTURA:** no se ubicó instrumento de desvío/balance para **Chile**,
+**Argentina**, **Colombia** ni **México**; `CCEE MCP` ⇒ **total=0**; y no se halló **regulación
+específica de IA en energía** para ningún país de LATAM en esta ventana. **Se buscó y está
+vacío, que es información y no silencio.**
 ### Global
 
 ### Pase 25 (2026-11-30) — ACV y huella de carbono: la pregunta de compra no es «¿es open source?» sino **«¿qué capa es abierta?»**

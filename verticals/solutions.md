@@ -1512,3 +1512,49 @@ Búsqueda mandatada `open source platform energy ERP CRM MIT Apache` ejecutada d
 único que estuvo en los dos lados y que **abandonó el ERP para irse a *smart energy***. Ninguno
 tiene vertical de utility. **El plano del ACV no cambia este veredicto: lo refuerza**, porque la
 huella de producto necesita datos de ERP que ningún ERP abierto del sector produce.
+
+## Pase 27 (2026-12-01) — la vertical del desvío es **un protocolo firmado**, no una plataforma; y la **undécima** confirmación de que no hay ERP de utility abierto
+
+### Shapeshifter / UFTP (LF Energy): la pieza vertical real del plano
+
+`Shapeshifter` y `USEF` estaban en **0** en el censo de 22.345 líneas. Es el proyecto de
+**LF Energy** que implementa el **USEF Flex Trading Protocol**: el intercambio entre **DSO y
+agregador** para contratar y liquidar flexibilidad.
+
+| Pieza | Licencia (byte-read) | ★ | Push | Qué aporta a un entregable |
+|---|---|---|---|---|
+| [shapeshifter/shapeshifter-library-java](https://github.com/shapeshifter/shapeshifter-library-java) | **Apache-2.0** (11.358 B `c95bae1d1ce0`) | 13 (12 forks) | 2026-11-30 | Referencia. **12 forks sobre 13 estrellas** — proporción de *integradores*, no de curiosos |
+| [hupe1980/uftp](https://github.com/hupe1980/uftp) | **MIT OR Apache-2.0** (dual) | 1 | 2026-11-29 | UFTP 3 en Rust **con firma**. Permite la rama **MIT**, que la etiqueta de la API oculta |
+| [stan-janssen/shapeshifter-uftp](https://github.com/stan-janssen/shapeshifter-uftp) | ❌ **sin licencia** | 2 | 2023-08-23 | **No entregable.** Si el cliente quiere Python hay que escribirlo o traducir desde el Java Apache |
+
+**Lo que sí es una plataforma y es adyacente:** **CoMPAS** (`com-pas`, LF Energy) — **23 repos
+Apache-2.0 empujados hoy** — pero es tooling de **SCL / IEC 61850-6**, configuración de
+subestación. **Se nombra como adyacente, no se vende como vertical de balance.**
+
+**Y el dato de licencia de DATOS, que en esta vertical decide tanto como el del código:**
+la **API abierta de eSett** se publica bajo **CC0 1.0** (declarado por
+`davka99/se3-load-forecast` en su propia nota de licencia, junto a SMHI y Open-Meteo en
+**CC BY 4.0**). **Un entregable sobre datos nórdicos de desvío no arrastra deber de atribución
+por el dato de eSett; sobre datos meteorológicos suecos, sí.**
+
+### Undécima confirmación: **no hay ERP de utility abierto**, y este plano explica por qué no lo habrá
+
+Se buscó explícitamente `open source platform energy ERP CRM utility billing MIT Apache 2026`.
+Resultado: **ninguna plataforma MIT/Apache que cubra facturación de utility + ERP + CRM**. Lo que
+aparece es (a) ERP genéricos (Odoo, ERPNext, Dolibarr — ya catalogados en esta KB), (b) productos
+**propietarios** de CIS/facturación, (c) Salesforce Energy & Utilities Cloud a **250 USD/usuario/mes**
+(Service Core) o **325** (Sales & Service Core), anual.
+
+**Lo que ninguna vertical cubre, y es la mitad facturable — misma división que la flota lleva
+encontrando desde education:** las plataformas gestionan **la operación y el contrato**; **no
+determinan el deber**. No dicen si la **posición de desvío** es admisible, si la oferta de
+reserva **cumple el producto** de su TSO, ni calculan la **aritmética de liquidación** que
+separa un precio publicado de una factura defendible. **Eso no está en ningún ERP y, por T138,
+no va a estarlo.**
+
+**Mercado propietario a desplazar, nombrado sin tabular** (no tienen dirección git verificable):
+eSett como cámara nórdica es **infraestructura, no competidor**; los competidores reales en la
+capa de oferta y liquidación son las casas de *trading-as-a-service* y analítica —
+**Montel, Dexter Energy, Modo Energy, enspired, Ascend Analytics, GridStatus** — todas citadas
+como fuentes secundarias en `intel/market.md` de este pase, que es **exactamente la señal de que
+el conocimiento del plano hoy se compra, no se clona**.

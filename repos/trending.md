@@ -9,6 +9,139 @@ updated: 2026-12-01
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-01 — pase 27 (**el orden en que el verificador lee los ficheros DECIDE el veredicto**: dos paquetes R con `LICENSE` de 43 y 47 bytes **sin concesión alguna** y el MIT completo en `LICENSE.md`; y el tipo de INTERFAZ que publica el regulador determina la **tasa de licenciamiento**, no sólo el conteo)
+
+### 🔴 EL HALLAZGO CENTRAL: un verificador que **se detiene en la primera coincidencia** falla, aunque mire el directorio correcto con la lista de nombres correcta
+
+| Repo | `LICENSE` (primera coincidencia) | `LICENSE.md` (lo que había detrás) | Veredicto |
+|---|---|---|---|
+| [sbudai/entsoeapi.mcp](https://github.com/sbudai/entsoeapi.mcp) | **43 B** `22fd1bdd0be1` — contiene **sólo** `YEAR: 2025` y `COPYRIGHT HOLDER: Sándor Budai`. **Cero texto de concesión** | **1.070 B** `2e18d72d7ab3` — **MIT completo**, con `Permission is hereby granted` | ✅ **MIT, USABLE** |
+| [krose/entsoeapi](https://github.com/krose/entsoeapi) | **47 B** `6f9c949735d7` — **sólo** `YEAR: 2026` y `COPYRIGHT HOLDER: entsoeapi authors` | **1.076 B** `013698f45e79` — **MIT completo** | ✅ **MIT, USABLE** (26 ★) |
+
+**EL MECANISMO, y por eso no es un accidente:** es la convención de **R**. `usethis::use_mit_license()`
+escribe un `LICENSE` de dos campos (año + titular) y pone **la concesión** en `LICENSE.md`.
+**Los dos repos son paquetes R.** Dos instancias en una sola ventana, con una causa común.
+
+**En qué se diferencia del hallazgo del pase 19 de automotive:** allí el chequeo era *demasiado
+estrecho de sitio* (sólo raíz) y se arreglaba mirando más nombres y más ramas. **Aquí el chequeo
+miraba la raíz, 9 nombres y 2 ramas — y aun así falló, porque CORTOCIRCUITÓ al primer acierto.**
+El fallo no está en dónde busca sino en **cuándo deja de buscar**.
+
+> **REGLA NUEVA, y es la entregable del pase:** si el primer fichero de licencia hallado pesa
+> **menos de ~200 bytes** o **no contiene una cláusula de concesión** (`Permission is hereby
+> granted`, `Licensed under`, `GNU GENERAL PUBLIC`), **NO es el veredicto: hay que seguir
+> leyendo el resto de la lista.** Un verificador que reporta «licencia presente» por existencia
+> de fichero habría aprobado estos dos; uno que reporta «ilicenciable» por el contenido del
+> primero los habría descartado. **Las dos lecturas son erróneas y el fichero es el mismo.**
+
+### `NOASSERTION` dio TRES respuestas más en esta ventana y ninguna coincide con las anteriores
+
+| Repo | Etiqueta API | Byte-read | Qué era de verdad |
+|---|---|---|---|
+| [TaherSahnoun/romania-bess-revenue](https://github.com/TaherSahnoun/romania-bess-revenue) | `NOASSERTION` | **MIT, 1.166 B** `dfce03b02460` | MIT limpio **+ una línea de cesión por subárbol**: *«The files in `bess/` are Copyright (c) 2026 Kayode Solomon John, MIT licence (see `bess/LICENSE`)»*. **Usable, pero DOS titulares y el deber de atribución es POR SUBÁRBOL.** Esa línea extra es lo que rompe el clasificador |
+| [davka99/se3-load-forecast](https://github.com/davka99/se3-load-forecast) | `NOASSERTION` | **MIT, 1.280 B** `5be0547d83d4` | MIT **+ nota de procedencia que separa la licencia del CÓDIGO de la de los DATOS**: eSett Open Data **CC0 1.0**, SMHI **CC BY 4.0**, Open-Meteo **CC BY 4.0**. **Buena práctica, y en este plano decisiva: el dato tiene licencia propia** |
+| [rayliu-energytrading/ERCOT-RTC-B-Study-…](https://github.com/rayliu-energytrading/ERCOT-RTC-B-Study-and-LMP-Price-Forecasting-Model-) | `NOASSERTION` | **227 B** `acb24dfc31f1` | ❌ **MIT TRUNCADO CON PUNTOS SUSPENSIVOS LITERALES**: título, `Copyright (c) 2026` **sin titular**, y la frase de concesión termina en `in the Software without restriction...`. **No hay cláusula de condiciones ni exención de garantía.** No es una concesión en la que se pueda confiar |
+
+**Acumulado de la flota para una sola etiqueta:** `NOASSERTION` ha devuelto ya **BSL-1.1**,
+*all-rights-reserved*, propietaria de proveedor, **MIT**, **LGPL**, un **stub sin concesión**,
+**MIT-con-cesión-por-subárbol** y **MIT-con-nota-de-datos**. **No sirve ni como prior**, y esta
+ventana lo vuelve a confirmar con tres formas nuevas.
+
+### El licenciamiento dual derrota a la etiqueta de la API
+
+[hupe1980/uftp](https://github.com/hupe1980/uftp) lleva **`LICENSE-APACHE` (11.343 B `17639e28e922`)
+Y `LICENSE-MIT` (1.069 B `4c4675e2e656`)** — la convención **MIT **OR** Apache-2.0** de Rust — y
+**la API reporta sólo `Apache-2.0`**. El titular real del MIT es *Frank Hübner*. Para un
+entregable esto importa: **se puede elegir la rama MIT**, que la etiqueta oculta.
+
+### CONTROLES DE BYTES: **cuatro** variantes de Apache-2.0 en una ventana, y un par tamaño-igual/hash-distinto
+
+| Repo(s) | Bytes | sha256 (12) | Nota |
+|---|---|---|---|
+| `phomarkon/heimdall-src` | **11.367** | `39d6195b9787` | **apéndice RELLENADO** con titulares reales |
+| `shapeshifter/shapeshifter-library-java` | **11.358** | `c95bae1d1ce0` | ⚠️ **MISMO TAMAÑO que el Apache canónico que esta flota registró (11.358 B `cfc7749b96f6`) y HASH DISTINTO** |
+| `com-pas/compas-cim-mapping`, `com-pas/compas-scl-data-service` | **11.357** | `c71d239df917` | byte-idénticos entre sí |
+| `hupe1980/uftp` (`LICENSE-APACHE`) | **11.343** | `17639e28e922` | la rama Apache del dual |
+
+**El par tamaño-igual/hash-distinto que automotive documentó para MIT existe también para
+Apache-2.0**, y aquí aparece justo en el repo bandera del plano. **Ni la etiqueta ni el conteo de
+bytes identifican una concesión.**
+
+**Y la cadena canónica cruza ya TRES industrias:** `AncillaryServicesAcquisitionModel/ASAM` trae
+**GPL-3.0 35.149 B `3972dc9744f6`** — **byte-idéntico** al par que la KB de automotive registró
+(`mbolaric/esm-parser` italiano y `lfeabreu/cronotacografoAPI` brasileño). Energy + automotive,
+cinco repos, tres continentes, un solo fichero.
+
+### 🔵 LA TESIS DEL PLANO: **no es el formato, es el TIPO DE INTERFAZ — y determina la tasa de licenciamiento**
+
+El pase 19 de automotive dejó dicho *«el formato publicado es el foso, y sólo un formato invita al
+open source»*. Este plano lo **refina y lo endurece**: lo que decide no es que exista una
+especificación, sino **con qué se interactúa**, y el efecto se mide en **qué fracción se licencia**.
+
+| Región | Qué publica el regulador/operador | Resultado medido | Tasa de licencia |
+|---|---|---|---|
+| **EMEA** | Una **API consultable + un esquema de documento** (ENTSO-E TP, eSett Open API, CEPS/OTE, **UFTP/CIM XML**) | **Bibliotecas**, y en 3 lenguajes para un mismo protocolo; tres clientes independientes de la misma plataforma | **Alta** — MIT/Apache en casi todo lo tabulado |
+| **North America** | **APIs por ISO** (ERCOT, CAISO, IESO) | `ERCOT ancillary` **total=8**, y **exactamente UNO permisivo** (`mpc-bess-ercot` MIT 2 ★). Pero **la capa MCP sí nace MIT** (3 servidores) | **Baja en librería, alta en MCP** |
+| **LATAM / Brasil** | Un **PORTAL CON PROTECCIÓN DE ACCESO** (PLD horario de CCEE) | `CCEE PLD` **total=10**, **0 licenciados**, 0 ★ los diez | **CERO** |
+| **APAC / India** | Una **CUENTA** (estados DSM semanales en PDF/XLS por RLDC) | `deviation settlement mechanism` **total=4**, **0 licenciados**, el más nuevo de **2024** | **CERO** |
+| **APAC / Japón** | El **diseño de producto más rico hallado** (EPRX, 5 productos) **pero ninguna interfaz legible por máquina del balance** | `EPRX japan balancing` **total=0**; `需給調整市場` devuelve **dos listas de libros chinos** | **CERO** |
+
+**LA PRUEBA MECÁNICA, y la escribió el propio autor en su descripción:**
+[bdsoares/ccee-pld-api-gateway](https://github.com/bdsoares/ccee-pld-api-gateway) dice
+*«Usa browser automatizado para **contornar proteções de acesso**»*. **Brasil no publica una API,
+así que lo que nace es un raspador de circunvención — y un raspador no es el activo reutilizable
+de nadie, así que nadie lo licencia.**
+
+**EL CONTRASTE JAPONÉS ES EL MÁS LIMPIO, porque es UN PAÍS CON DOS ARTEFACTOS:**
+el **precio spot** (JEPX) se publica como **fichero** ⇒ `JEPX` **total=70**, y los que inspeccioné
+**no son herramientas sino VOLCADOS DE DATOS**: `opendenki/jepx` pesa **1.168.988 KB (~1,17 GB)**,
+**sin descripción y sin licencia**, creado 2025-07-21 y empujado a diario; `lamunes2010/jepx-spot-analytics`
+7.632 KB y `isamunaomi2000-lab/jepx-auto-data` 214 KB, **las dos sin descripción ni licencia**.
+El **mercado de balance** (EPRX) no publica interfaz ⇒ **cero**.
+
+> **UN FICHERO INVITA A UN ESPEJO. UN PORTAL INVITA A UN RASPADOR. UNA API INVITA A UNA
+> BIBLIOTECA. Y SÓLO LA BIBLIOTECA SE LICENCIA.** Japón vuelve a demostrar, igual que en
+> automotive, que **la severidad y la riqueza de la norma son irrelevantes**: tiene el diseño de
+> productos de reserva más detallado de las cuatro regiones y produce **cero** herramientas.
+
+### Repos nuevos del plano (todos con URL verificada por `git ls-remote`)
+
+| Repo | Licencia (byte-read) | ★ | Forks | Push | Qué hace | Región |
+|---|---|---|---|---|---|---|
+| [shapeshifter/shapeshifter-library-java](https://github.com/shapeshifter/shapeshifter-library-java) | **Apache-2.0** (11.358 B `c95bae1d1ce0`) | 13 | 12 | 2026-11-30 | **Implementación de referencia de UFTP** (USEF Flex Trading Protocol), proyecto **LF Energy Shapeshifter** | EMEA |
+| [hupe1980/uftp](https://github.com/hupe1980/uftp) | **MIT OR Apache-2.0** (dual, ver arriba) | 1 | 0 | 2026-11-29 | **UFTP 3 en Rust**: mensajes, **firma** y flujos entre DSO y agregadores | EMEA |
+| [stan-janssen/shapeshifter-uftp](https://github.com/stan-janssen/shapeshifter-uftp) | ❌ **sin licencia** (ausencia probada, 2 ramas × 9 nombres) | 2 | 0 | 2023-08-23 | UFTP en Python — **la única de las tres implementaciones que NO se puede usar** | EMEA |
+| [Razikale365/nordic-balancing](https://github.com/Razikale365/nordic-balancing) | **MIT** (1.068 B `44d895efe65f`) | 2 | 0 | 2026-11-30 | Cliente de balance/desvío nórdico (Energinet, Fingrid, Svenska kraftnät, eSett, ENTSO-E) **normalizado a 15 min UTC** | EMEA |
+| [Razikale365/nordic-balancing-watch](https://github.com/Razikale365/nordic-balancing-watch) | **MIT** (1.068 B `44d895efe65f`, byte-idéntico al anterior) | 0 | 0 | **2026-12-01** | **Cuándo se publica por primera vez cada precio de desvío y reserva, y CADA CAMBIO posterior.** Es el repo de *procedencia* del plano | EMEA |
+| [hoofir/esett-py](https://github.com/hoofir/esett-py) | **MIT** (1.087 B `782eabe2303e`) | 0 | 0 | 2026-09-20 | Cliente de la **API abierta de eSett** (liquidación de desvíos nórdica) | EMEA |
+| [energy2market/afrr-remuneration](https://github.com/energy2market/afrr-remuneration) | **MIT** (`LICENSE.md`, 1.075 B `d5373d7797cd`, *energy2market GmbH* 2021) | 5 | 0 | 2022-05-03 | **Remuneración de aFRR en resolución de SEGUNDOS** — la aritmética fina, no el precio diario | EMEA |
+| [phasenexa/nexa-mfrr-nordic-eam](https://github.com/phasenexa/nexa-mfrr-nordic-eam) | **MIT** (1.067 B `6755a43dbf45`) | 1 | 0 | 2026-03-25 | Construye, **valida** y serializa ofertas del mercado de activación mFRR nórdico; **genera el documento CIM XML** para BSP que construyen lo suyo | EMEA |
+| [whipeeer-creator/imbalance-price-anatomy](https://github.com/whipeeer-creator/imbalance-price-anatomy) | **MIT** (1.085 B `871ce829d6c2`) | 1 | 0 | 2026-10-23 | Qué hace **de verdad** el precio de desvío checo, medido sobre **92.000 cuartos de hora**. *«Reproducible analysis, no strategy»* | EMEA |
+| [whipeeer-creator/ceps-ote](https://github.com/whipeeer-creator/ceps-ote) | **MIT** (1.085 B `871ce829d6c2`) | 1 | 0 | 2026-10-23 | Datos checos de CEPS y OTE: desvío del sistema, energía de balance activada, precios aFRR y mFRR. **Un fichero Python, sin key** | EMEA |
+| [whipeeer-creator/entsoe-quickstart](https://github.com/whipeeer-creator/entsoe-quickstart) | **MIT** (1.085 B `871ce829d6c2`) | 1 | 0 | 2026-10-23 | Cliente ENTSO-E de **un fichero y sin dependencias**; maneja cambios de resolución y **errores XML que llegan con HTTP 200** | EMEA |
+| [whipeeer-creator/awesome-european-energy-data](https://github.com/whipeeer-creator/awesome-european-energy-data) | **CC0-1.0** (7.048 B `a2010f343487`) — **licencia de DATOS, no de software** | 1 | 1 | 2026-10-23 | **De dónde sale realmente el dato eléctrico en Europa: la interfaz, el acceso y qué se rompe. 13 países, TSO por TSO** | EMEA |
+| [rabinage/entsoe-api-node](https://github.com/rabinage/entsoe-api-node) | **MIT** (1.070 B `17caf2efe41a`) | 17 | 5 | **2026-12-01** | Cliente Node de la ENTSO-E Transparency Platform | EMEA |
+| [anselm-eicke/electricity_balancing](https://github.com/anselm-eicke/electricity_balancing) | **MIT** (1.069 B `e4f1768b750d`, `br=master`) | 4 | 3 | 2021-04-29 | Código de la publicación *«Electricity balancing as a market equilibrium»* | EMEA |
+| [AncillaryServicesAcquisitionModel/ASAM](https://github.com/AncillaryServicesAcquisitionModel/ASAM) | ⚠️ **GPL-3.0** (35.149 B `3972dc9744f6` — **byte-idéntico al par de automotive**) | 19 | 9 | 2023-07-30 | Modelo **basado en agentes** de adquisición de servicios auxiliares. **El más estrellado del plano Y el copyleft más duro: oráculo fuera de proceso, no vendorizar** | EMEA |
+| [ThibaudCambronne/mpc-bess-ercot](https://github.com/ThibaudCambronne/mpc-bess-ercot) | **MIT** (1.074 B `6c5c4cd2fd27`) | 2 | 0 | 2026-10-08 | MPC de 2 etapas: estrategia de oferta + control de batería para energía **y servicios auxiliares** de ERCOT, DA y RT. **El ÚNICO permisivo de los 8 de ERCOT** | North America |
+| [TaherSahnoun/romania-bess-revenue](https://github.com/TaherSahnoun/romania-bess-revenue) | **MIT con cesión por subárbol** (ver arriba) | 0 | 0 | 2026-11-11 | Modelo abierto de ingresos de BESS rumana: DA, reservas **FCR/aFRR/mFRR**, saturación y finanzas | EMEA |
+| [Seyed-Amir-Mansouri/BESS-Multi-Market-Optimizer](https://github.com/Seyed-Amir-Mansouri/BESS-Multi-Market-Optimizer) | **MIT** (1.076 B `b7c7df11a20c`) | 0 | 0 | **2026-12-01** | Optimizador BESS para España: MPC de horizonte rodante + LightGBM sobre DA, subastas intradiarias, **capacidad aFRR y trading de desvíos**; integra OMIE, eSIOS, ENTSO-E | EMEA |
+| [harshilchordia/german-bess-revenue-optimizer](https://github.com/harshilchordia/german-bess-revenue-optimizer) | **MIT** (1.072 B `91d7eac7a433`) | 0 | 0 | 2026-08-22 | Optimización secuencial y **estocástica** de ingresos de batería en energía y servicios auxiliares alemanes | EMEA |
+| [saifahmadphd/StochasticDAbids](https://github.com/saifahmadphd/StochasticDAbids) | **MIT** (1.069 B `58efbc24f09e`) | 1 | 0 | 2025-11-29 | MILP estocástico para ofertar en DA **y FCR**, con variabilidad de PV y desplazamiento de carga flexible (carga de VE) | EMEA |
+| [davka99/se3-load-forecast](https://github.com/davka99/se3-load-forecast) | **MIT + nota de datos** (ver arriba) | 0 | 0 | 2026-11-25 | Pronóstico horario DA de carga de la zona **SE3** sueca; declara **61-65 % menos error** que la línea base estacional-ingenua | EMEA |
+| [Salaheddine213/german-prototype-moan-dashboard](https://github.com/Salaheddine213/german-prototype-moan-dashboard) | **MIT** (1.067 B `855be6673676`) | 0 | 0 | 2026-09-12 | Panel de analítica del mercado alemán (React 19 + FastAPI/DuckDB): DA, escenarios a 2050, **servicios auxiliares** | EMEA |
+
+### Lo que existe pero **NO se puede entregar** (y es el dato regional, no un descuido)
+
+| Repo | Región | Estado de licencia | Por qué igual se tabula |
+|---|---|---|---|
+| [bdsoares/ccee-pld-api-gateway](https://github.com/bdsoares/ccee-pld-api-gateway) | LATAM | ❌ **ausencia probada** | El más capaz de los diez de PLD, y **su descripción confiesa la circunvención del portal** |
+| [Joneimar/dashboard-pld](https://github.com/Joneimar/dashboard-pld) | LATAM | ❌ **ausencia probada** | Serie histórica de PLD **desde 2001** por submercado (Streamlit/Plotly) |
+| [elinaparajuli/DSM-calculation-2024](https://github.com/elinaparajuli/DSM-calculation-2024) | APAC (India) | ❌ **ausencia probada** | **Calcula el cargo DSM según CERC** — es exactamente la aritmética del plano, y es inusable |
+| [tejanshsachdeva/WRPC](https://github.com/tejanshsachdeva/WRPC) | APAC (India) | ❌ **ausencia probada** (`br=master`) | **Extractor de los PDF del WRPC** para DSM mensual → Excel. Hecho en una práctica profesional. **Es la prueba de que la interfaz india es un PDF** |
+| [serikov-power-markets/de-battery-multimarket](https://github.com/serikov-power-markets/de-battery-multimarket) | EMEA | ❌ **ausencia probada** | MILP diario de batería alemana sobre capacidad aFRR, DA e intradiario |
+| [JacobsCodeCom/ancillary-markets](https://github.com/JacobsCodeCom/ancillary-markets) | EMEA | ❌ **ausencia probada** | Pronósticos de reserva sueca **sellados y con hash antes de cada *gate*** — el diseño de procedencia correcto, sin licencia |
+
 ## 2026-12-01 — pase 26 (una **organización entera del DOE con 69 repos** llevaba 25 pases ausente, y su patrón de licencia es el inverso del de la flota: **las hojas están licenciadas y el tronco no**)
 
 ### El hallazgo: `GRIDAPPSD` = 69 repos, **0 menciones** en esta KB

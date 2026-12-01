@@ -2289,3 +2289,68 @@ capa que un producto no necesita redistribuir.
 tienen **el mismo SPDX ID** con un factor **5,6×** de diferencia, porque LGPL-3.0 se distribuye o
 como el fichero corto de *«additional permissions»* (que incorpora la GPL-3 por referencia) o como
 el texto concatenado completo. **Contraejemplo concreto a la huella por tamaño (T130).**
+
+## Pase 27 (2026-12-01) — la capa del desvío: **un protocolo con tres implementaciones y dos licencias distintas**, y la tasa de licenciamiento sigue al tipo de interfaz del regulador
+
+Plano del desvío y la liquidación del balance. **24 repos con estado de licencia establecido por
+byte-read** (18 ficheros leídos con sha256 + 6 **ausencias probadas** sobre 2 ramas × 9 nombres).
+**40/40 URLs verificadas con `git ls-remote`, 0 muertas.** El forense completo de licencias
+—incluido el hallazgo del verificador que cortocircuita— está en `repos/trending.md`.
+
+### El protocolo del plano: UFTP / Shapeshifter (LF Energy) — **virgen en el censo** (`Shapeshifter` 0, `USEF` 0)
+
+| Repo | Licencia (byte-read) | ★ | Forks | Push | Rol |
+|---|---|---|---|---|---|
+| [shapeshifter/shapeshifter-library-java](https://github.com/shapeshifter/shapeshifter-library-java) | **Apache-2.0** (11.358 B `c95bae1d1ce0`) | 13 | 12 | 2026-11-30 | **Implementación de referencia** del USEF Flex Trading Protocol |
+| [hupe1980/uftp](https://github.com/hupe1980/uftp) | **MIT OR Apache-2.0** (dual; `LICENSE-MIT` 1.069 B `4c4675e2e656` + `LICENSE-APACHE` 11.343 B `17639e28e922`) | 1 | 0 | 2026-11-29 | **UFTP 3 en Rust**: mensajes, **firma** y flujos DSO↔agregador |
+| [stan-janssen/shapeshifter-uftp](https://github.com/stan-janssen/shapeshifter-uftp) | ❌ **sin licencia** (ausencia probada) | 2 | 0 | 2023-08-23 | UFTP en Python — **la única de las tres que no se puede entregar** |
+
+**Por qué este protocolo importa más que su número de estrellas:** UFTP es un **esquema de
+intercambio que el DSO y el agregador deben interpretar idénticamente y firmar**. Es exactamente
+la condición que T136 identificó, y produce lo que T136 predice: **tres implementaciones
+independientes, dos de ellas permisivas, la más nueva empujada hace tres días.**
+
+### La capa de datos de desvío y reserva
+
+| Repo | Licencia (byte-read) | ★ | Push | Qué resuelve | Región |
+|---|---|---|---|---|---|
+| [Razikale365/nordic-balancing](https://github.com/Razikale365/nordic-balancing) | **MIT** (1.068 B `44d895efe65f`) | 2 | 2026-11-30 | Cinco fuentes nórdicas (Energinet, Fingrid, Svenska kraftnät, eSett, ENTSO-E) **normalizadas a intervalos de 15 min UTC** — la normalización ES el trabajo | EMEA |
+| [Razikale365/nordic-balancing-watch](https://github.com/Razikale365/nordic-balancing-watch) | **MIT** (1.068 B, byte-idéntico) | 0 | **2026-12-01** | **Cuándo se publicó cada precio por primera vez y cada revisión posterior.** Procedencia, no precio | EMEA |
+| [hoofir/esett-py](https://github.com/hoofir/esett-py) | **MIT** (1.087 B `782eabe2303e`) | 0 | 2026-09-20 | API abierta de **eSett**, la liquidación de desvíos nórdica | EMEA |
+| [whipeeer-creator/entsoe-quickstart](https://github.com/whipeeer-creator/entsoe-quickstart) | **MIT** (1.085 B `871ce829d6c2`) | 1 | 2026-10-23 | Cliente ENTSO-E de un fichero, sin dependencias; **maneja errores XML que llegan con HTTP 200** | EMEA |
+| [rabinage/entsoe-api-node](https://github.com/rabinage/entsoe-api-node) | **MIT** (1.070 B `17caf2efe41a`) | 17 | **2026-12-01** | Cliente Node de ENTSO-E TP | EMEA |
+| [krose/entsoeapi](https://github.com/krose/entsoeapi) | **MIT** en `LICENSE.md` (1.076 B `013698f45e79`) — su `LICENSE` de **47 B no tiene concesión**; ver T137 | 26 | 2026-10-20 | Envoltorio **R** de ENTSO-E TP. **El más estrellado de la capa de datos** | EMEA |
+| [whipeeer-creator/ceps-ote](https://github.com/whipeeer-creator/ceps-ote) | **MIT** (1.085 B `871ce829d6c2`) | 1 | 2026-10-23 | Desvío del sistema checo, energía de balance activada, precios aFRR/mFRR. Un fichero, sin key | EMEA |
+| [whipeeer-creator/awesome-european-energy-data](https://github.com/whipeeer-creator/awesome-european-energy-data) | **CC0-1.0** (7.048 B `a2010f343487`) — **licencia de datos** | 1 | 2026-10-23 | **El mapa de interfaces: 13 países, TSO por TSO, el acceso y qué se rompe.** Punto de partida de alcance para cualquier engagement europeo | EMEA |
+
+### La aritmética: lo que separa un precio de una liquidación
+
+| Repo | Licencia (byte-read) | ★ | Push | Por qué está aquí | Región |
+|---|---|---|---|---|---|
+| [energy2market/afrr-remuneration](https://github.com/energy2market/afrr-remuneration) | **MIT** (`LICENSE.md` 1.075 B `d5373d7797cd`) | 5 | 2022-05-03 | **Remuneración de aFRR en resolución de SEGUNDOS.** Es la pieza que casi nadie implementa: el resto del plano trabaja en cuartos de hora | EMEA |
+| [phasenexa/nexa-mfrr-nordic-eam](https://github.com/phasenexa/nexa-mfrr-nordic-eam) | **MIT** (1.067 B `6755a43dbf45`) | 1 | 2026-03-25 | Construye, **valida** y serializa ofertas mFRR nórdicas; **emite el documento CIM XML** para BSP propios | EMEA |
+| [whipeeer-creator/imbalance-price-anatomy](https://github.com/whipeeer-creator/imbalance-price-anatomy) | **MIT** (1.085 B `871ce829d6c2`) | 1 | 2026-10-23 | Qué hace **de verdad** el precio de desvío checo sobre **92.000 cuartos de hora**. Se declara *«reproducible analysis, no strategy»*, que es la postura correcta | EMEA |
+| [anselm-eicke/electricity_balancing](https://github.com/anselm-eicke/electricity_balancing) | **MIT** (1.069 B `e4f1768b750d`, `br=master`) | 4 | 2021-04-29 | Código de *«Electricity balancing as a market equilibrium»*: el **modelo teórico** del plano | EMEA |
+| [AncillaryServicesAcquisitionModel/ASAM](https://github.com/AncillaryServicesAcquisitionModel/ASAM) | ⚠️ **GPL-3.0** (35.149 B `3972dc9744f6`) | 19 | 2023-07-30 | ABM de adquisición de servicios auxiliares. **El más estrellado del plano y el copyleft más duro: oráculo FUERA DE PROCESO, nunca vendorizado** | EMEA |
+| [ThibaudCambronne/mpc-bess-ercot](https://github.com/ThibaudCambronne/mpc-bess-ercot) | **MIT** (1.074 B `6c5c4cd2fd27`) | 2 | 2026-10-08 | MPC de 2 etapas para energía **y servicios auxiliares** de ERCOT (DA + RT). **Único permisivo de los 8 repos de `ERCOT ancillary`** | North America |
+| [saifahmadphd/StochasticDAbids](https://github.com/saifahmadphd/StochasticDAbids) | **MIT** (1.069 B `58efbc24f09e`) | 1 | 2025-11-29 | MILP estocástico para DA **y FCR** con PV estocástica y carga flexible de VE | EMEA |
+| [TaherSahnoun/romania-bess-revenue](https://github.com/TaherSahnoun/romania-bess-revenue) | **MIT con cesión por subárbol** (1.166 B `dfce03b02460`; `bess/` es de otro titular) | 0 | 2026-11-11 | Ingresos de BESS rumana: DA, **FCR/aFRR/mFRR**, saturación y finanzas | EMEA |
+| [Seyed-Amir-Mansouri/BESS-Multi-Market-Optimizer](https://github.com/Seyed-Amir-Mansouri/BESS-Multi-Market-Optimizer) | **MIT** (1.076 B `b7c7df11a20c`) | 0 | **2026-12-01** | España: MPC rodante + LightGBM sobre DA, intradiarios, **capacidad aFRR y trading de desvíos**; OMIE + eSIOS + ENTSO-E | EMEA |
+| [harshilchordia/german-bess-revenue-optimizer](https://github.com/harshilchordia/german-bess-revenue-optimizer) | **MIT** (1.072 B `91d7eac7a433`) | 0 | 2026-08-22 | Optimización secuencial y estocástica en energía y auxiliares alemanes | EMEA |
+
+### La vertical de configuración que faltaba: **CoMPAS** (LF Energy) — `CoMPAS` era **0** en el censo
+
+`com-pas` tiene **23 repos**, Apache-2.0, **empujados hoy mismo** (`compas-cim-mapping` 8 ★ y
+`compas-scl-data-service` 4 ★, los dos con el mismo Apache 11.357 B `c71d239df917`).
+**Se declara lo que es: herramientas de SCL / IEC 61850-6 (configuración de subestación).**
+Es **adyacente al plano, no del plano** — `IEC 61850` ya tenía 32 menciones en esta KB — y se
+registra aquí porque **la organización entera llevaba 26 pases sin aparecer**, igual que el
+hallazgo del pase 26 con la organización del DOE.
+
+### Lo que existe y **no se puede entregar** — es el dato regional, no un hueco de búsqueda
+
+`bdsoares/ccee-pld-api-gateway`, `Joneimar/dashboard-pld` (LATAM), `elinaparajuli/DSM-calculation-2024`,
+`tejanshsachdeva/WRPC` (APAC/India), `serikov-power-markets/de-battery-multimarket`,
+`JacobsCodeCom/ancillary-markets` (EMEA): **seis ausencias de licencia probadas**. Las cuatro
+primeras son **toda** la oferta que existe para Brasil e India en este plano. Tabla y
+caracterización en `repos/trending.md`.
