@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🎯 Agentes AI — energy
@@ -10,6 +10,60 @@ updated: 2026-12-01
 > Toda fila verificada contra la GitHub REST API (`search/repositories`, campos `license.spdx_id`,
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
+
+## Pase 28 (2026-12-02) — el hogar protegido: **la capa que CORTA está ingenierizada; la que PROTEGE son notebooks de 0 ★**
+
+> **Plano**: la desconexión del suministro por impago y la pobreza energética — el deber de **no
+> cortar** a un hogar protegido, y el procedimiento probatorio que debe precederlo.
+> Censo de ancla **antes** de buscar, sobre 23.434 líneas: `energy poverty` 0, `disconnection` 0,
+> `vulnerable customer` 0, `prepayment` 0, `arrears` 0, `LIHEAP` 0, `social tariff` 0,
+> `tarifa social` 0, `moratorium` 0, `hardship` 0, `energy justice` 0, `shutoff` 1. **Plano virgen.**
+> Se declara lo que **no** era virgen en vez de revenderlo: `methane` 6 / `OGMP` 5 / `LDAR` 9 ya
+> estaban (plano de equivalencia de GNL), y por eso **no** se eligió metano; `NatLabRockies` 128 y
+> `422` 35 ya estaban, y por eso el renombre de NREL **no** se presenta como hallazgo nuevo.
+
+**La asimetría de este plano es la INVERSA de la del plano de acceso lingüístico.** Allí el
+sustrato era permisivo y el deber estaba vacío. Aquí hay **dos capas y las dos fallan al revés**:
+
+| Capa | Madurez | Licenciamiento | Veredicto |
+|---|---|---|---|
+| **Actuación** (ejecutar el corte sobre el contador) | Alta: 5 lenguajes, 121 repos DLMS/COSEM | **Hostil**: GPL-2.0 ×5, BUSL-1.1 el más estrellado | Existe y no se puede tomar |
+| **Deber** (decidir si se PUEDE cortar y probarlo) | **Nula**: 0 ★ y sin licencia | Inlicenciable | No existe |
+
+La capa agéntica del plano, medida y no estimada. **Siete filas, siete repos reales**; no hay
+octava porque no la hay:
+
+| Agente / repo | Licencia (leída por bytes) | Qué hace en este plano | ★ | Último push | Región |
+|---|---|---|---|---|---|
+| [veris-ai/rory-agent](https://github.com/veris-ai/rory-agent) | **MIT** (1.080 B `9c42d821ba8d`) | Agente de voz «Rory», persona de facturación de una utility del benchmark VAmoS. **Lo más cercano a un agente de atención de cobro con licencia permisiva** | 8 | 2026-12-01 | Global |
+| [m4hi2/PrepaidMeterAlert](https://github.com/m4hi2/PrepaidMeterAlert) | **MIT** (1.078 B `2a2e5361fe59`) | Bot de Telegram que avisa del saldo del contador prepago (Bangladesh). **De hecho es un agente de alerta de auto-desconexión** | 32 | 2026-05-24 | APAC |
+| [h0me5k1n/eon-next-prepay](https://github.com/h0me5k1n/eon-next-prepay) | **MIT** (1.065 B `b348b9c916af`) | Integración Home Assistant de contador prepago E.ON Next: crédito, **deuda**, recargas | 0 | 2026-11-20 | EMEA |
+| [diegocornelio/mapa-pobreza-energetica](https://github.com/diegocornelio/mapa-pobreza-energetica) | **MIT** (1.061 B `8c3811b24248`) | Mapea las **10,4 M de familias con derecho a Tarifa Social que no la reciben**. El único artefacto permisivo del plano en LATAM | 0 | 2026-09-12 | LATAM |
+| [Papa-13/energy-poverty-detection-ml](https://github.com/Papa-13/energy-poverty-detection-ml) | **SIN LICENCIA** (3 canales vacíos) | Pipeline ML de detección de pobreza energética sobre **167 M de observaciones de contador**. El artefacto técnicamente más ambicioso del plano, y es inlicenciable | 0 | 2026-10-05 | Global |
+| [dutracaue/tarifa-social](https://github.com/dutracaue/tarifa-social) | **SIN LICENCIA** (3 canales vacíos) | Verificador de elegibilidad a Tarifa Social / 100 % de descuento | 0 | 2026-07-14 | LATAM |
+| [sergiomorapardo/AgenticDebtCollection](https://github.com/sergiomorapardo/AgenticDebtCollection) | **SIN LICENCIA** | Agente conversacional que **negocia planes de pago** y sigue su cumplimiento | 2 | 2026-10-26 | Global |
+
+**El dato duro de la capa agéntica de cobro: `"debt collection" agent` devuelve 96 repos y los
+SEIS primeros por estrellas están SIN LICENCIA.** No es que falte oferta: es que la oferta
+completa es inlicenciable. Un estudio que necesite un agente de cobro con gobernanza **lo
+escribe desde cero o parte de `rory-agent` (MIT, 8 ★)**. No hay tercera vía.
+
+### Las trampas de consulta de este plano (seis mecanismos, ninguno filtrable con `\b`)
+
+Todas son coincidencia de palabra completa, así que el límite de palabra no las toca:
+
+- `disconnection utility` → **26 repos y casi ninguno es energía**: resets de USB, monitores de
+  sesión Citrix, `nostr-websocket-utils`, un cliente AFK de Minecraft. La palabra «desconexión»
+  pertenece a la informática, no al suministro.
+- `vulnerable customer` → repos de **fraude bancario** bajo guías de la FCA, con un clúster de
+  hackathon entero empujado el mismo día (2026-09-03).
+- `Ofgem` → **`ofGEM`, un paquete de BIOINFORMÁTICA** de meta-análisis de interacción
+  gen-ambiente (3 ★). El regulador eléctrico británico colisiona con la genética.
+- `energy justice` → hubs «Zoran aSiM» de federación de ministerios (MIT, 2 ★).
+- `LIHEAP` → 26 repos casi vacíos, y **existe un usuario llamado `liheap`**.
+- `LEAD tool low income energy` → **0 resultados**, mientras el dato LEAD **sí existe** bajo un
+  propietario no evidente (`Energy-Equity-Project`). **La consulta obvia no encuentra el
+  artefacto que existe**: hay que buscar al custodio, no al programa.
 
 ## Pase 26 (2026-12-01) — continuidad del suministro: **la capa agéntica es cero y el acrónimo del plano es un apellido**
 

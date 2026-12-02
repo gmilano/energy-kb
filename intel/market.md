@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -56,6 +56,47 @@ núcleo abierto**, no competir con GridOS.
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 28 (2026-12-02) — North America · el hogar protegido: **la moratoria aplaza el corte y no toca la deuda, y los dos datasets que lo miden son inlicenciables**
+
+**Ancla primaria (NEADA, asociación de directores estatales de ayuda energética):**
+
+| Magnitud | Valor | Nota |
+|---|---|---|
+| Morosidad residencial de utilities | **≈ 23–25 mil M USD** | ~23 mM entrando al invierno (inf. 14-sep-2026); NEADA proyecta ≈ 25 mM a fin de 2026 |
+| Hogares en mora | **≈ 1 de cada 6** | — |
+| Desconexiones | **hasta 4,0 M (2025)** | 3,0 M en 2023 → 3,5 M en 2024 → **4,0 M en 2025** |
+| LIHEAP (financiación federal) | **6,1 mM (2023) → 4,045 mM (2026)** | −34 % en tres años |
+| LIHEAP FY2027 | **propuesta de eliminación total** | Presupuesto del Ejecutivo; el Congreso no había actuado a la fecha del informe |
+| Protección estatal | **19 estados + DC** con alguna protección por impago | **31 estados sin ninguna protección estival** |
+
+**La frase que define el plano en esta región es de NEADA:** las moratorias estacionales
+**sólo aplazan la desconexión y no eliminan la deuda subyacente**. Por eso el entregable no es
+un calendario: es el **expediente de la decisión** y el plan de pagos que sobrevive a la
+moratoria.
+
+**El cuello de botella de datos, y es de derechos, no de ingeniería.** Los dos conjuntos que
+cuantifican el problema están **sin licencia, verificado en tres canales**:
+
+- [`enjlab/Utility_Disconnections`](https://github.com/enjlab/Utility_Disconnections) — el
+  *Utility Disconnection Dashboard* del **Energy Justice Lab**. Sin licencia.
+- [`Energy-Equity-Project/eep-lead-updated-2024-est`](https://github.com/Energy-Equity-Project/eep-lead-updated-2024-est)
+  — estimaciones **LEAD 2024** de asequibilidad (ACS PUMS 2020-2024). Sin licencia.
+
+⚠️ **`LEAD tool low income energy` devuelve 0 repos.** El artefacto existe pero sólo se
+encuentra **buscando al custodio** (`org:Energy-Equity-Project`), no al programa. Cualquier
+inventario que busque por nombre de programa concluirá, falsamente, que no hay nada.
+
+**Oportunidad North America (concreta):** montar el **registro de gobernanza de la
+desconexión** sobre sustrato permisivo que ya existe y es público —
+[`codeforamerica/shiba`](https://github.com/codeforamerica/shiba) (BSD-3),
+[`GSA-TTS/usagov-benefits-eligibility`](https://github.com/GSA-TTS/usagov-benefits-eligibility)
+(**CC0, dominio público**), [`newjersey/dol-eligibility-tool`](https://github.com/newjersey/dol-eligibility-tool)
+(Apache-2.0) — y cuantificar carga energética con
+[`NatLabRockies/buildstock-query`](https://github.com/NatLabRockies/buildstock-query) (BSD-3).
+Con LIHEAP cayendo un 34 % y amenazado de eliminación, el valor se desplaza de *distribuir
+ayuda* a **probar que el corte fue legal y maximizar la inscripción de quien sí tiene derecho**.
+
 
 #### Pase 26 (2026-12-01) — North America · continuidad del suministro: **la norma del indicador está en producción en DOS ediciones distintas a la vez**
 
@@ -1158,6 +1199,69 @@ pieza que importa.**
 decisión, no como controlador autónomo de red** (ya registrado en esta KB). **Ninguna propuesta
 de este plano oferta un lazo cerrado sobre despacho ni sobre oferta vinculante.**
 ### EMEA
+
+#### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
+
+**Ancla regulatoria primaria (y es nueva de 2026):**
+
+- **Art. 28(1) Dir. (UE) 2019/944**: los Estados definen «cliente vulnerable», concepto que
+  puede incluir la **prohibición de desconexión en momentos críticos**.
+- **Art. 28a Dir. (UE) 2019/944** (añadido por la reforma de 2024): los Estados deben asegurar
+  que los clientes vulnerables y en pobreza energética estén **plenamente protegidos frente a
+  la desconexión eléctrica**.
+- **Recomendación (UE) 2026/1001, de 30 de abril de 2026** — sobre protección frente a las
+  desconexiones energéticas; invoca los arts. 28 y 28a y el art. 28 de la Dir. (UE) 2024/1788 (gas).
+- **Doc. del Consejo ST-8824-2026, de 4 de mayo de 2026** — pide **monitorizar tasas de
+  desconexión, sus CAUSAS y los planes de pago**. ⬅ **Esto convierte el deber de no cortar en un
+  deber de MEDIR y REPORTAR**, que es precisamente lo que ningún sistema incumbente modela.
+
+**Ancla cuantitativa (Alemania, Monitoringbericht 2026 de BNetzA/BKartA):**
+
+| Magnitud | 2025 | 2024 |
+|---|---|---|
+| **Avisos de corte** (*Sperrandrohungen*) emitidos por comercializadoras | **≈ 4,6 M** | ≈ 4,6 M |
+| **Cortes ejecutados** (electricidad) | **254.624** (+7 %) | 238.072 |
+| Cortes de gas | 34.018 | — |
+| Concentración regional | NRW: **82.155** (2024) = más de ⅓ nacional | — |
+
+> **La ratio es el hallazgo: ≈ 4,6 M de amenazas → 254.624 cortes ≈ 18 : 1.** Por cada corte
+> ejecutado hay ~18 expedientes que se abrieron y **se resolvieron sin cortar**. **El producto
+> no es el corte: es el procedimiento** — y 18 de cada 19 veces su resultado es que el corte no
+> ocurre. Ningún repo de ninguna región modela ese expediente.
+
+**Ancla probatoria (Reino Unido, Ofgem):** desde el **8-nov-2023**, antes de instalar un
+contador de prepago **sin consentimiento** la comercializadora debe hacer **≥ 10 intentos de
+contacto** y una **visita de bienestar**, con prohibición absoluta en los hogares de mayor
+riesgo (p. ej. con menores de 2 años) y **30 £ de crédito por contador**.
+
+- **Revisión de cumplimiento de mercado (3-jun-2026): 1.925 instalaciones INDEBIDAS**, con
+  compensaciones y cancelación de deuda; un comercializador acordó **18,6 M £** adicionales.
+- **Evaluación de proceso fase 1 (28-oct-2026)**: la deuda subió tras la moratoria de
+  feb-2023 y **sigue elevada**; aplicación **inconsistente** entre comercializadoras; caída
+  **«indicativa»** del 36 % en auto-desconexión severa — **Ofgem subraya que es indicativa, no
+  probada**.
+- Estrategia conjunta de deuda energética (*energy debt circuit breaker*, oct-2026), que
+  incluye revisar las reglas de prepago involuntario.
+
+> **1.925 instalaciones indebidas es la medida del fallo de la cadena probatoria**, no del
+> fallo de la norma. La norma existe y es explícita; lo que no existe es el sistema que
+> **pruebe** los 10 intentos y la visita. Ahí está el engagement.
+
+**Oferta open source EMEA del plano — y el arbitraje de licencia:** la actuación sobre el
+contador tiene una vía **Apache-2.0** ([`OSGP/open-smart-grid-platform`](https://github.com/OSGP/open-smart-grid-platform),
+120 ★, NL) frente a la familia **GPL-2.0** de [`Gurux`](https://github.com/Gurux/gurux.dlms.java)
+(FI, 5 lenguajes) y a **BUSL-1.1** en [`u9n/dlms-cosem`](https://github.com/u9n/dlms-cosem)
+(SE, 124 ★, **no open source**). **Las estrellas apuntan otra vez a la respuesta equivocada.**
+Del lado del deber, EMEA aporta sólo [`blackwellrd/fuel_poverty_refined`](https://github.com/blackwellrd/fuel_poverty_refined)
+(**BSD-3**, 1 ★) y [`h0me5k1n/eon-next-prepay`](https://github.com/h0me5k1n/eon-next-prepay)
+(**MIT**, 0 ★).
+
+⚠️ **Huecos EMEA declarados tras buscarlos:** `Ofgem` devuelve un paquete de **bioinformática**
+(`ofGEM`) antes que cualquier cosa del regulador; `"priority services register"` +
+`"vulnerable customer"` → 29 repos, **todos de fraude bancario** bajo guías de la FCA. **No
+existe implementación abierta del Priority Services Register británico**, que es el censo mismo
+de los hogares protegidos.
+
 
 #### Pase 26 (2026-12-01) — EMEA · continuidad del suministro: **la única región donde el indicador ya mueve dinero en una dirección y en la otra**
 
@@ -2457,6 +2561,56 @@ recomienda guía sectorial específica sobre **AI Act y GDPR** en energía y un 
 2T-2026 se publicó.** Hueco declarado, no cobertura.
 ### APAC
 
+#### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
+
+**Ancla primaria (Australia, AER — la serie más limpia del mundo en este plano):**
+
+| Magnitud | Valor | Variación |
+|---|---|---|
+| Importe mínimo de desconexión | **300 → 500 AUD** (inc. GST), **vigente 1-jul-2026** | electricidad y gas |
+| Clientes residenciales con ≥ 90 días de mora **o** en programa de dificultad | **4,6 %** | desde 4,0 % el año anterior |
+| Participación en programas de dificultad | **2,2 %** | desde 1,7 % |
+| Deuda media **al entrar** en el programa | **2.340 AUD** | **+11 %** |
+| Desconexiones residenciales de electricidad | **32.717** | **+65 %** |
+| Deuda media **en el momento del corte** | **2.622 AUD** | oct–dic 2025 |
+| Clientes endeudados **sin** plan de pagos ni programa | **≈ 1 de cada 3** | AEMC |
+
+> **El dato más incómodo, y es del propio regulador:** salen **más** clientes de los programas
+> de dificultad **por incumplimiento** que por completarlos con éxito. El programa de
+> protección expulsa más de lo que gradúa. Eso es un problema de **seguimiento y
+> acompañamiento**, es decir, exactamente el trabajo de un agente.
+
+**Ancla primaria (India, Ministerio de Energía — respuesta parlamentaria Rajya Sabha,
+a 30-jun-2026):**
+
+- **5,73 crore** (57,3 M) contadores inteligentes instalados bajo **RDSS**, sobre **20,33 crore
+  sancionados** (≈ 28 %); **7,24 crore** en total contando todos los esquemas.
+- Plazo del RDSS **extendido dos años, hasta el 31-mar-2028**.
+- **El prepago es el modo POR DEFECTO** de la mayoría de instalaciones domésticas del RDSS.
+
+> **Y aquí está la frontera del plano entero.** El prepago **elimina la decisión de
+> desconexión**: cuando el saldo llega a cero el suministro cesa **sin decisor, sin
+> comprobación de vulnerabilidad, sin aviso y sin expediente**. La protección estatutaria se
+> construyó sobre un acto administrativo que el prepago **hace desaparecer**. Por eso Ofgem
+> sólo puede llamar **«indicativa»** su caída del 36 % en auto-desconexión severa: **nadie
+> puede medir un corte que nunca se decidió.** Un país que pasa 20,33 crore de contadores a
+> prepago por defecto está convirtiendo su mayor política de protección en un evento invisible.
+
+**Oferta open source APAC del plano:** el repo más estrellado de todo el plano es de aquí y es
+un bot de Telegram — [`m4hi2/PrepaidMeterAlert`](https://github.com/m4hi2/PrepaidMeterAlert)
+**MIT** (1.078 B `2a2e5361fe59`), **32 ★**, Bangladesh — más
+[`rezuwan19/Nesco-Prepaid-Meter-Balance`](https://github.com/rezuwan19/Nesco-Prepaid-Meter-Balance)
+**MIT** (NESCO, Bangladesh). Son, de facto, **la única capa de aviso de auto-desconexión que
+existe en abierto**, y la construyeron usuarios, no utilities ni reguladores.
+[`paadevelopments/sts_ea07_da07`](https://github.com/paadevelopments/sts_ea07_da07) implementa
+la criptografía de tokens **STS (IEC 62055)** del prepago — **sin licencia**.
+
+⚠️ **Huecos APAC declarados:** nada on-plane para China, Corea ni Japón; para India, **ninguna
+implementación abierta** del lado del consumidor pese a 5,73 crore de contadores instalados; de
+Australia, **ningún artefacto abierto** pese a tener la mejor serie estadística del mundo —
+**el regulador publica los números y nadie publica el código**.
+
+
 #### Pase 26 (2026-12-01) — APAC · continuidad del suministro: **el regulador publica el formulario y el deber es VOLUNTARIO — y por eso la oferta abierta es cero**
 
 **Grado de fuente: SECUNDARIO**, y una parte **de opinión** (marcada fila por fila).
@@ -3706,6 +3860,60 @@ En Japón, **no hay nada que clonar**: la capa de acceso a EPRX es alcance factu
 distinta de EPRX; y no se ubicó **regulación específica de IA en energía** para ningún país APAC
 en esta ventana.
 ### LATAM
+
+#### 🆕 Pase 28 (2026-12-02) — LATAM · el hogar protegido: **la titularidad existe por ley y 10,4 M de familias no la reciben — el hueco es de INSCRIPCIÓN, no de modelado**
+
+**Ancla primaria (Brasil, y es la política más generosa del plano en cualquier región):**
+
+- **Lei 15.235/2025**, sancionada en **octubre de 2025** (procedente de la **MP 1.300/2025**):
+  **exención total** de la factura eléctrica para familias de renta baja inscritas en el
+  **CadÚnico** con consumo **hasta 80 kWh/mes**.
+- Gratuidad en vigor desde el **5-jul-2025**; ≈ **4,5 M de familias** con exención plena según
+  Cámara y Senado. El MME habla de **115 M de consumidores** beneficiados entre gratuidad y
+  rebaja (cifras oficiales que **no concuerdan** entre sí: se citan ambas con su fuente).
+- **Desconto Social** desde el **1-ene-2026**: exención de la cuota anual de la CDE para
+  familias con renta per cápita entre ½ y 1 salario mínimo, en facturas **hasta 120 kWh/mes**.
+- Regulación de ANEEL: **REN 1.147/2025**.
+
+**El hallazgo que define la oportunidad regional, y lo publica un repo de 0 ★ con licencia MIT:**
+
+> [`diegocornelio/mapa-pobreza-energetica`](https://github.com/diegocornelio/mapa-pobreza-energetica)
+> — **MIT** (1.061 B `8c3811b24248`), push 2026-09-12 — documenta que
+> **10,4 millones de familias tienen derecho a la Tarifa Social de Energia Elétrica y no la
+> reciben.**
+
+**Esto reordena por completo la propuesta en LATAM.** En Norteamérica y EMEA el problema es
+*probar que el corte fue legal*. En Brasil el derecho es **automático por ley** y mucho más
+amplio —hasta la gratuidad total— y el fallo está **antes**: en el **emparejamiento entre el
+padrón social (CadÚnico) y el padrón de la distribuidora**. Es un problema de identidad,
+cruce de registros e inscripción asistida. **10,4 M de familias es un fallo de inscripción, no
+de regulación ni de modelado energético.**
+
+**Inventario LATAM del plano, completo y honesto (cuatro repos, y la licencia manda):**
+
+| Repo | Licencia | ★ | Veredicto |
+|---|---|---|---|
+| [`diegocornelio/mapa-pobreza-energetica`](https://github.com/diegocornelio/mapa-pobreza-energetica) | **MIT** (1.061 B `8c3811b24248`) | 0 | **El único permisivo. Único punto de partida tomable** |
+| [`dutracaue/tarifa-social`](https://github.com/dutracaue/tarifa-social) | **Sin licencia** (3 canales ∅) | 0 | Verificador de elegibilidad; inlicenciable |
+| [`dutracaue/descontonaenergia`](https://github.com/dutracaue/descontonaenergia) | **Sin licencia** | 0 | Verificación del Desconto Social; inlicenciable |
+| [`EL-BID/analise-cadunico`](https://github.com/EL-BID/analise-cadunico) | `NOASSERTION` (requiere lectura por bytes) | 3 | Análisis de CadÚnico del **BID** — el puente hacia el padrón social |
+
+⚠️ **Huecos LATAM declarados tras buscarlos:** `"tarifa social"` devuelve **9 repos** y la mitad
+no son de energía (una presentación sobre brecha digital, un trabajo de FIAP, un proyecto
+nuclear). **Nada para Argentina** (tarifa social / segmentación), **nada para Colombia**
+(estratos y subsidios), **nada para Chile ni México**. En este plano **LATAM es Brasil**, y es
+un repo MIT de una persona.
+
+**Oportunidad LATAM (concreta y secuenciada):** **fase 1 = motor de inscripción asistida**, no
+analítica. Cruzar CadÚnico × padrón de distribuidora con
+[`codeforamerica/shiba`](https://github.com/codeforamerica/shiba) (BSD-3, motor de solicitud de
+prestaciones ya probado en producción pública) y
+[`codeforamerica/balance`](https://github.com/codeforamerica/balance) (MIT, consulta de saldo
+de prestación por **SMS** — el canal correcto para esta población), partiendo del mapa MIT de
+`mapa-pobreza-energetica` para priorizar territorio. **El error de alcance que hay que evitar:**
+vender «IA para pobreza energética» como modelo predictivo cuando el derecho **ya está
+determinado por ley** y lo que falta es **matchear dos padrones y completar un formulario**.
+
 
 #### Pase 26 (2026-12-01) — LATAM · continuidad del suministro: **R$ 1.002 millones pagados en compensaciones, y el litigio no es sobre el número sino sobre lo que se EXCLUYE de él**
 
@@ -5195,6 +5403,56 @@ liquidación**.
 específica de IA en energía** para ningún país de LATAM en esta ventana. **Se buscó y está
 vacío, que es información y no silencio.**
 ### Global
+
+#### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
+
+**El resultado transversal del pase, en una tabla:**
+
+| Capa | Qué existe | Licenciamiento | ★ de referencia |
+|---|---|---|---|
+| **Actuación del corte** (DLMS/COSEM, *Disconnect Control*) | 121 repos, 5 lenguajes, familias maduras | **BUSL-1.1** (124 ★, *no OSS*) · **GPL-2.0** (×5) · **BSD-3** estancada desde 2024 · **Apache-2.0** (OSGP) | 124 / 139 / 41 / 120 |
+| **Facturación y morosidad** | ERPNext + app de utilities | **AGPL-3.0 / GPL-3.0** | 75 |
+| **Inscripción en prestaciones** | Code for America, GSA, NJ DOL | **MIT / BSD-3 / Apache-2.0 / CC0** ✅ | 48 / 30 / 19 / 14 / 7 |
+| **Medición del problema** | Energy Justice Lab, LEAD/EEP | **SIN LICENCIA** (3 canales ∅) | 0 / 0 |
+| **Deber: expediente del corte** | — | — | ❌ **0 repos, 4 regiones** |
+
+**La asimetría nombrada:** el plano de acceso lingüístico tenía **sustrato permisivo y deber
+vacío**. Este tiene **actuación madura pero no permisiva, y deber vacío**. Es decir: *lo que
+ejecuta el corte está bien ingenierizado y mal licenciado; lo que impide el corte ilegal no
+está escrito en ninguna región.* Y aquí **tampoco se puede culpar sólo a las licencias**: en la
+capa del deber **nadie lo está construyendo** (0 ★, sin licencia, 4 regiones).
+
+**El arbitraje de licencia que decide el engagement, idéntico en forma al de `LibreTranslate`
+vs `argos-translate` del pase de educación:**
+
+> Para hablar DLMS con un contador, la opción **más estrellada** (`u9n/dlms-cosem`, 124 ★) es
+> **BUSL-1.1 y no es open source**; la que la API marca igual de ambigua (`epri-dev/DLMS-COSEM`,
+> 41 ★) es **BSD-3-Clause**. **Mismo protocolo, veredictos opuestos, y las estrellas apuntan al
+> equivocado.** Diferencia operativa: una se puede hostear y entregar a un cliente; la otra
+> necesita revisión legal por engagement y puede estar vetada si el trabajo compite con el
+> licenciante.
+
+**La frontera, y es más dura que en los planos anteriores.** El deber no es «no cortar»: es
+**no cortar sin haber ejecutado y PROBADO un procedimiento** (los ≥ 10 intentos de contacto y
+la visita de bienestar de Ofgem; el plan de pagos alemán; la comprobación de moratoria
+estadounidense). Alemania lo cuantifica: **≈ 4,6 M de avisos → 254.624 cortes, ratio ≈ 18 : 1**.
+El agente puede priorizar, contactar, registrar el intento, detectar al hogar protegido,
+proponer plan de pagos y **bloquear la orden de corte**; **una persona autorizada debe firmar
+la desconexión**. El entregable es el **registro de gobernanza de la desconexión**: intentos de
+contacto con sello de tiempo, resultado de la visita de bienestar, comprobación de vulnerabilidad
+contra el padrón, plan de pagos ofrecido y respuesta, autorizador nombrado, y —la pieza que
+nadie tiene— **el evento de auto-desconexión del prepago**, que no es una decisión y por eso no
+aparece en ningún contador estatutario.
+
+**Y la asimetría de poder del plano, que conviene decir explícitamente:** este es el primer
+plano de la serie donde el sujeto protegido **no es el cliente de Globant**. La utility paga el
+proyecto; el hogar protegido es quien soporta el error. Un sistema que optimice *recuperación de
+deuda* y uno que optimice *cumplimiento del deber de protección* **comparten casi todo el
+código y tienen funciones objetivo opuestas**. Las 1.925 instalaciones indebidas de prepago que
+Ofgem halló en 2026 son el resultado medido de resolver esa tensión en la dirección equivocada.
+**Por eso la autorización humana y el registro inmutable no son adornos de la receta: son su
+razón de ser.**
+
 
 ### Pase 25 (2026-11-30) — ACV y huella de carbono: la pregunta de compra no es «¿es open source?» sino **«¿qué capa es abierta?»**
 

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -3919,3 +3919,152 @@ el motor**.
 **Lo que NO se promete, y conviene decirlo antes de que lo pregunten:** `CCEE MCP` ⇒ **total=0**.
 No hay capa agéntica brasileña que adoptar, y **no se ubicó regulación específica de IA en energía
 para ningún país de LATAM** en esta ventana. **Se buscó y está vacío.**
+
+### Receta 63 — Expediente certificable de desconexión del hogar protegido (EMEA primero: UK e DE)
+
+**Problema real y fechado.** Ofgem halló **1.925 instalaciones indebidas** de prepago
+involuntario (revisión de 3-jun-2026) y una comercializadora acordó **18,6 M £** en
+compensación y cancelación de deuda. La norma existe desde el **8-nov-2023** y es explícita
+(**≥ 10 intentos de contacto** + **visita de bienestar**, prohibición en hogares con menores de
+2 años, **30 £** de crédito por contador). Lo que no existe es el sistema que **pruebe** que se
+cumplió. En Alemania la escala del procedimiento está medida: **≈ 4,6 M de avisos de corte →
+254.624 cortes ejecutados (2025, +7 %)**, ratio **≈ 18 : 1**.
+
+**Cableado concreto:**
+
+1. **Plataforma de dispositivo:** [`OSGP/open-smart-grid-platform`](https://github.com/OSGP/open-smart-grid-platform)
+   — **Apache-2.0** (10.173 B `a6cba85bc92e`). Es la capa que habla con el contador y **la única
+   permisiva viva** para ello.
+2. **Protocolo:** [`epri-dev/DLMS-COSEM`](https://github.com/epri-dev/DLMS-COSEM) — **BSD-3**
+   (1.506 B `e9d93bc6c671`). ⚠️ **NO** usar [`u9n/dlms-cosem`](https://github.com/u9n/dlms-cosem)
+   pese a sus 124 ★: es **BUSL-1.1**, no open source, y excluye «Competing Use». ⚠️ **NO**
+   enlazar la familia [`Gurux`](https://github.com/Gurux/gurux.dlms.java) (**GPL-2.0**) dentro
+   del producto; si se necesita su cobertura, **proceso separado tras una API**.
+   ⚠️ `epri-dev` no recibe push desde **2024-11-13**: presupuestar su mantenimiento como
+   trabajo propio, es una decisión de coste, no un detalle.
+3. **Facturación / morosidad:** [`navariltd/utility-billing`](https://github.com/navariltd/utility-billing)
+   sobre ERPNext — **AGPL-3.0** (`license.txt` minúsculas, 34.523 B `8486a10c4393`).
+   **Integrar por API REST, nunca enlazar.**
+4. **Agente de contacto y plan de pagos:** partir de
+   [`veris-ai/rory-agent`](https://github.com/veris-ai/rory-agent) — **MIT** (1.080 B
+   `9c42d821ba8d`). ⚠️ **NO** tomar dependencia de los agentes de cobro más estrellados: los
+   **seis** primeros de 96 están **sin licencia**; si se necesitan sus prompts, **se reescriben**.
+5. **Puerta dura (lo que convierte esto en producto):** la orden de corte **no se emite** hasta
+   que el expediente tiene, con sello de tiempo y hash: los N intentos de contacto y su
+   resultado, la visita de bienestar, la comprobación contra el padrón de vulnerables, el plan
+   de pagos ofrecido y la respuesta, y **el nombre del autorizador humano**.
+   **Campo obligatorio y SIN valor por defecto.**
+
+**Lo que NO se promete:** el agente **no desconecta**. Decide que **todavía no se puede**
+desconectar, y presenta a una persona autorizada el expediente para firmar. En el 18 de cada 19
+de casos alemanes el resultado correcto es **que el corte no ocurre**: el producto es el
+procedimiento, no el corte.
+
+### Receta 64 — Motor de inscripción asistida a la titularidad energética (LATAM, Brasil primero)
+
+**Problema real y cuantificado.** La **Lei 15.235/2025** da **exención total** de factura a
+familias del **CadÚnico** con consumo ≤ 80 kWh/mes (vigente desde 5-jul-2025; ANEEL **REN
+1.147/2025**), y el *Desconto Social* amplía a ≤ 120 kWh desde el **1-ene-2026**. Y aun así
+**10,4 M de familias con derecho NO lo reciben**
+([`diegocornelio/mapa-pobreza-energetica`](https://github.com/diegocornelio/mapa-pobreza-energetica),
+**MIT**, 1.061 B `8c3811b24248`). **El derecho ya está determinado por ley: el fallo es de
+inscripción.**
+
+**Cableado concreto:**
+
+1. **Priorización territorial:** `mapa-pobreza-energetica` (**MIT**) como capa de partida — es
+   el **único artefacto permisivo del plano en LATAM**.
+2. **Motor de solicitud:** [`codeforamerica/shiba`](https://github.com/codeforamerica/shiba) —
+   **BSD-3-Clause** (1.502 B `5642d7bf96f5`, ⚠️ **sin título**: la 1.ª línea es
+   `Copyright (c) 2020, Code for America`, así que `grep -i bsd` no lo detecta). Motor de
+   solicitud de prestaciones **ya probado en producción pública**.
+3. **Canal de consulta:** [`codeforamerica/balance`](https://github.com/codeforamerica/balance)
+   — **MIT** (1.083 B `3f6bc4996d62`), consulta de saldo por **SMS**: el canal correcto para
+   esta población, no una app.
+4. **Puente al padrón social:** [`EL-BID/analise-cadunico`](https://github.com/EL-BID/analise-cadunico)
+   (BID) — ⚠️ `NOASSERTION`: **leer bytes antes de tomar dependencia**.
+5. **Agente:** cruce CadÚnico × padrón de la distribuidora, resolución de identidad, detección
+   del elegible-no-inscrito, y **pre-relleno** del formulario para revisión humana.
+
+**El error de alcance que esta receta evita:** vender «IA para pobreza energética» como modelo
+predictivo de vulnerabilidad. **No hay nada que predecir**: la ley ya dice quién tiene derecho.
+Quien entregue un modelo de scoring entregará un informe; quien entregue el *match* de dos
+padrones y el formulario pre-rellenado entregará facturas en cero. ⚠️ Y **no** partir de
+`dutracaue/tarifa-social`: hace exactamente lo correcto y está **sin licencia en los tres
+canales**.
+
+### Receta 65 — Detector y registro de auto-desconexión del prepago (APAC primero: India y Bangladesh)
+
+**Problema real y fechado.** India lleva **5,73 crore** de contadores inteligentes RDSS
+instalados a 30-jun-2026 sobre **20,33 crore sancionados** (plazo extendido a **31-mar-2028**),
+y **el prepago es el modo por defecto** de la mayoría de instalaciones domésticas. El prepago
+**elimina el acto administrativo de desconexión**: saldo cero ⇒ suministro cesa, sin decisor,
+sin comprobación de vulnerabilidad y **sin registro**. Por eso Ofgem sólo puede llamar
+**«indicativa»** su caída del 36 % en auto-desconexión severa: **nadie mide un corte que nunca
+se decidió.**
+
+**Cableado concreto:**
+
+1. **Lectura de saldo y umbral:** partir de
+   [`m4hi2/PrepaidMeterAlert`](https://github.com/m4hi2/PrepaidMeterAlert) — **MIT** (1.078 B
+   `2a2e5361fe59`, **32 ★, el repo más estrellado de todo el plano**) y
+   [`rezuwan19/Nesco-Prepaid-Meter-Balance`](https://github.com/rezuwan19/Nesco-Prepaid-Meter-Balance)
+   (**MIT**). Para EMEA, el equivalente es
+   [`h0me5k1n/eon-next-prepay`](https://github.com/h0me5k1n/eon-next-prepay) (**MIT**, 1.065 B
+   `b348b9c916af`), que ya expone **crédito, deuda y recargas**.
+2. **Protocolo de token:** ⚠️ [`paadevelopments/sts_ea07_da07`](https://github.com/paadevelopments/sts_ea07_da07)
+   implementa la criptografía **STS (IEC 62055)** y está **SIN LICENCIA**: sirve como
+   **referencia de especificación**, no como dependencia.
+3. **Definición del evento (la pieza que no existe en ningún repo):** un **evento de
+   auto-desconexión** con duración, hora del día, temperatura exterior y recarga posterior —
+   distinguiendo *saldo agotado* de *desconexión ordenada*. Es lo que convierte un corte
+   invisible en un hecho reportable.
+4. **Carga del hogar:** [`NatLabRockies/buildstock-query`](https://github.com/NatLabRockies/buildstock-query)
+   — **BSD-3** (1.523 B `c02828f67504`) para estimar si el consumo cesado era **esencial**.
+
+**Lo que esta receta entrega y nadie más tiene:** el contador estatutario que falta. Australia
+publica 32.717 desconexiones residenciales (+65 %) porque allí el corte **se decide**; en un
+parque prepago el mismo fenómeno **no aparece en ninguna estadística**. ⚠️ **Frontera ética
+explícita:** este sistema mide protección, **no** cobra mejor. Si el cliente pide usar el
+detector para optimizar el momento del corte, **es otro producto y hay que decirlo**.
+
+### Receta 66 — Fase 0 de derechos de datos para un engagement de asequibilidad (North America)
+
+**Problema real.** En EE. UU. la morosidad de utilities ronda los **23–25 mil M USD**, **1 de
+cada 6** hogares está en mora, las desconexiones llegaron a **4,0 M (2025)** desde 3,0 M en
+2023, LIHEAP cayó de **6,1 mM (2023) a 4,045 mM (2026)** y el presupuesto FY2027 **propone
+eliminarlo**. Y **los dos datasets que miden el problema están SIN LICENCIA**, verificado en
+tres canales: [`enjlab/Utility_Disconnections`](https://github.com/enjlab/Utility_Disconnections)
+(Energy Justice Lab) y
+[`Energy-Equity-Project/eep-lead-updated-2024-est`](https://github.com/Energy-Equity-Project/eep-lead-updated-2024-est)
+(LEAD 2024).
+
+**Secuencia obligatoria — es una receta de DERECHOS, no de modelado:**
+
+1. **Inventario de derechos ANTES de cualquier pipeline.** Para cada dataset: concesión leída
+   por bytes en tres canales (glob a cualquier profundidad, metadatos de paquete, README con
+   cada hit **atribuido**), y sólo entonces el veredicto.
+2. **Negociar permiso con el custodio académico** de los dos conjuntos sin licencia. Son
+   citables, **no redistribuibles**. Esto es trabajo de fase 0 con nombre y plazo, no una nota
+   al pie.
+3. **Construir sobre lo que sí es libre:**
+   [`GSA-TTS/usagov-benefits-eligibility`](https://github.com/GSA-TTS/usagov-benefits-eligibility)
+   — **CC0 1.0 / dominio público** (`docs/LICENSE.md` 1.369 B `832ba2061e56`). ⚠️ La API de
+   GitHub dice **sin licencia** y su `package.json` dice
+   `"license": "See license in CONTRIBUTING.md"`: **hay que ir a `docs/`**. Es el activo más
+   reutilizable del plano y el que un escáner descarta.
+   Más [`newjersey/dol-eligibility-tool`](https://github.com/newjersey/dol-eligibility-tool)
+   (**Apache-2.0**, 11.351 B `548366b99551`) y `codeforamerica/shiba` (**BSD-3**).
+4. **Buscar por CUSTODIO, no por programa.** ⚠️ `LEAD tool low income energy` devuelve **0
+   repos** mientras el dato existe bajo `org:Energy-Equity-Project`. Un inventario por nombre de
+   programa concluye falsamente que no hay nada.
+5. **Modelado de carga sólo al final:** `NatLabRockies/buildstock-query` (**BSD-3**) y
+   [`NatLabRockies/resstock`](https://github.com/NatLabRockies/resstock) (⚠️ `NOASSERTION`:
+   BSD-3 **con cláusulas añadidas**, ya documentado en esta KB — leer por bytes).
+
+**Por qué este orden y no el inverso:** con LIHEAP cayendo un 34 % y amenazado de eliminación,
+el valor se desplaza de *distribuir ayuda* a **probar que el corte fue legal y maximizar la
+inscripción de quien ya tiene derecho**. Un equipo que empiece por el modelo construirá sobre
+datos que no puede entregar. ⚠️ Y **verificar URLs con `git ls-remote`, no con `curl -sI`**:
+en esta sesión `curl -sI` devuelve **403 para todas** las direcciones de github.com, válidas o
+no, y marcaría el inventario entero como muerto.

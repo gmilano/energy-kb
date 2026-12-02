@@ -1,13 +1,96 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏗️ Repos fundacionales — energy
 
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
+
+## La capa de actuación del corte y el sustrato permisivo de inscripción (añadido en el pase 28, 2026-12-02)
+
+> **El hallazgo de licencias más decisivo del pase, y sólo se ve leyendo bytes.** El protocolo
+> que ejecuta físicamente la desconexión remota es DLMS/COSEM (objeto *Disconnect Control*).
+> Su implementación **más estrellada en Python no es open source**, y la API de GitHub no lo dice.
+
+| Repo | Licencia **leída por bytes** | Qué aporta al plano | ★ | Último push | Región |
+|---|---|---|---|---|---|
+| [u9n/dlms-cosem](https://github.com/u9n/dlms-cosem) | ⚠️ **BUSL-1.1** (5.274 B `5fdee3ba1e8a`) · la API dice `NOASSERTION` | Librería DLMS/COSEM en Python, **la más estrellada del protocolo** | 124 | 2026-05-19 | EMEA (SE) |
+| [Gurux/gurux.dlms.java](https://github.com/Gurux/gurux.dlms.java) | **GPL-2.0** (18.046 B `db296f2f7f35`) | Familia DLMS completa en 5 lenguajes (C 139 ★, Python 125 ★, Java 99 ★, .NET 83 ★, C++ 62 ★) | 99 | 2026-10-13 | EMEA (FI) |
+| [epri-dev/DLMS-COSEM](https://github.com/epri-dev/DLMS-COSEM) | **BSD-3-Clause** (1.506 B `e9d93bc6c671`) | **La única implementación DLMS permisiva completa.** Del EPRI | 41 | **2024-11-13** (estancada) | North America |
+| [OSGP/open-smart-grid-platform](https://github.com/OSGP/open-smart-grid-platform) | **Apache-2.0** (10.173 B `a6cba85bc92e`) | Plataforma de smart metering y control de dispositivo: **la vía permisiva para actuar sobre el contador** | 120 | 2026-10-27 | EMEA (NL) |
+| [codeforamerica/balance](https://github.com/codeforamerica/balance) | **MIT** (1.083 B `3f6bc4996d62`) | Consulta de saldo de prestación por SMS. **Sustrato de inscripción, nunca apuntado a energía** | 48 | 2020-10-16 | North America |
+| [codeforamerica/shiba](https://github.com/codeforamerica/shiba) | **BSD-3-Clause** (1.502 B `5642d7bf96f5`) · **sin título** | *State Hosted Integrated Benefits Application*: motor de solicitud de prestaciones | 14 | 2024-04-17 | North America |
+| [GSA-TTS/usagov-benefits-eligibility](https://github.com/GSA-TTS/usagov-benefits-eligibility) | **CC0 1.0 / dominio público** (`docs/LICENSE.md` 1.369 B `832ba2061e56`) · la API dice **nada** | Estimador de elegibilidad a prestaciones de USAGov | 19 | 2024-04-29 | North America |
+| [newjersey/dol-eligibility-tool](https://github.com/newjersey/dol-eligibility-tool) | **Apache-2.0** (11.351 B `548366b99551`) | Herramienta de elegibilidad del Dept. de Trabajo de NJ | 7 | 2024-04-23 | North America |
+| [NatLabRockies/buildstock-query](https://github.com/NatLabRockies/buildstock-query) | **BSD-3-Clause** (1.523 B `c02828f67504`) | Consulta de ResStock: **el sustrato para cuantificar carga energética del hogar** | 16 | 2026-11-04 | North America |
+| [blackwellrd/fuel_poverty_refined](https://github.com/blackwellrd/fuel_poverty_refined) | **BSD-3-Clause** (1.504 B `7a51ceef94a2`) | Riesgo de *fuel poverty* a nivel *output area* cruzando censo 2021 (Inglaterra) | 1 | 2023-09-04 | EMEA (UK) |
+
+### Por qué `NOASSERTION` no es «desconocido pero probablemente vale»
+
+`u9n/dlms-cosem` es **Business Source License 1.1**, que **no es una licencia open source**.
+Leído del fichero, no inferido:
+
+- **Licensor**: Palmlund Wahlgren Innovative Technology AB.
+- Concesión por defecto: copiar, modificar, redistribuir y **uso NO productivo**.
+- *Additional Use Grant*: cualquier *Permitted Purpose* **excepto un «Competing Use»**.
+- *Change Date*: **4 años desde la publicación**, y entonces pasa a **Apache-2.0**.
+
+**Para Globant esto es una decisión, no un detalle.** Un estudio que construya producto de
+metering para un cliente puede caer en «Competing Use» respecto del propio negocio DLMS del
+licenciante. Requiere revisión legal **por engagement**. La etiqueta `NOASSERTION` de la API
+no transmite nada de esto: un inventario construido sobre el campo `license.spdx_id` mete una
+licencia **no open source** en la lista de «candidatas permisivas».
+
+### Tres ausencias VERDADERAS, probadas en los tres canales
+
+Método del pase anterior aplicado sin atajos (glob a cualquier profundidad + metadatos de
+paquete + README con cada hit atribuido). Sólo se declara ausencia si **los tres** están vacíos:
+
+| Repo | glob | metadatos | README | Veredicto | Qué se pierde |
+|---|---|---|---|---|---|
+| [enjlab/Utility_Disconnections](https://github.com/enjlab/Utility_Disconnections) | ∅ | ∅ | ∅ | **Sin licencia** | El *Utility Disconnection Dashboard* del **Energy Justice Lab**: la mejor serie de desconexiones de EE. UU. |
+| [Energy-Equity-Project/eep-lead-updated-2024-est](https://github.com/Energy-Equity-Project/eep-lead-updated-2024-est) | ∅ | ∅ | ∅ | **Sin licencia** | Estimaciones LEAD 2024 de asequibilidad para hogar de renta baja (ACS PUMS 2020-2024) |
+| [dutracaue/tarifa-social](https://github.com/dutracaue/tarifa-social) | ∅ | ∅ | ∅ | **Sin licencia** | Verificador de elegibilidad a Tarifa Social (BR) |
+
+> **Consecuencia operativa:** los **dos** conjuntos que cuantifican el problema en
+> Norteamérica —quién es desconectado y quién no puede pagar— son **inlicenciables**. Un
+> engagement en EE. UU. no puede redistribuirlos; puede citarlos y debe **negociar permiso con
+> el custodio académico**. Eso es una tarea de la fase 0, no de la fase 2.
+
+### Y una ausencia FALSA, cazada antes de publicar: el campo legible por máquina ocupado por prosa
+
+`GSA-TTS/usagov-benefits-eligibility` (19 ★, federal de EE. UU.) salió **`-NONE-`** en mi
+escalera de 12 nombres en **raíz**. Era falso, y la reparación encontró una **forma de defecto
+nueva**:
+
+1. **Escalera en raíz** (código HTTP + tamaño): `-NONE-`. La API de GitHub: **sin licencia**.
+2. **Glob a cualquier profundidad**: aparece `docs/LICENSE.md` — **fuera de raíz** (1.369 B
+   `832ba2061e56`): dominio público de EE. UU. **+ renuncia mundial CC0 1.0**.
+3. **Metadatos de paquete**: `package.json` línea 5 dice literalmente
+   `"license": "See license in CONTRIBUTING.md"` — **una instrucción en prosa dentro del campo
+   SPDX**, con una **ruta sin cualificar**.
+4. El destino del puntero **sí existe y sí dice la verdad**, pero tampoco está en raíz:
+   `docs/CONTRIBUTING.md` § *Public domain* confirma CC0 1.0.
+
+**No es la referencia colgante del pase de educación** (allí el destino no existía). Aquí el
+destino existe, es correcto y está **un directorio más abajo**; lo que falla es la **ubicación
+y el tipo del campo**. Y el **sentido del coste es el inverso del habitual**: el defecto hace
+que la concesión **más permisiva que existe** —dominio público— parezca **ninguna concesión**.
+Un escáner que confíe en la API o en `package.json` descarta, por falso negativo, la clase de
+activo más reutilizable que hay: **código federal estadounidense en dominio público.**
+
+### Confirmación cruzada de una lección del pase de educación, ahora en otra industria
+
+`navariltd/utility-billing` tiene toda su concesión en **`license.txt` EN MINÚSCULAS**
+(34.523 B `8486a10c4393`, AGPL-3.0). El pase de educación registró esto en `frappe/education`
+como caso aislado. **Se reproduce aquí, en otra industria, en otra app del mismo ecosistema
+Frappe/ERPNext ⇒ no es anomalía, es CONVENCIÓN del ecosistema.** Mi escalera incluía el nombre
+en minúsculas **precisamente por esa lección** y disparó. El sondeo por URL cruda es
+*case-sensitive*: una escalera sólo en MAYÚSCULAS habría declarado «sin licencia» el repo de
+facturación de utilities más estrellado de GitHub.
 
 ## Plataforma de aplicaciones de distribución: `GridAPPS-D` (añadido en el pase 26, 2026-12-01)
 

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📡 Tendencias — energy
@@ -3494,3 +3494,112 @@ minutos — y es una **tesis de grado (BSc) de SDU Sønderborg con Danfoss A/S**
 cita como base ni se ignora: se cita como PRECEDENTE de arquitectura y se presupuesta la
 construcción completa.** Es un argumento más fuerte que un cero medido —hay prueba de
 concepto ajena— y más honesto que un *fork* —no hay nada que mantener detrás—.
+
+
+## T141 — `NOASSERTION` puede ocultar una licencia que **no es open source**, y el caso real es BUSL-1.1 (pase 28, 2026-12-02)
+
+La lectura habitual de `NOASSERTION` en la API de GitHub es «no se pudo clasificar, probablemente
+una variante permisiva». **Es falsa y el contraejemplo es el repo más estrellado de su
+protocolo.** `u9n/dlms-cosem` (124 ★) es **Business Source License 1.1** (5.274 B
+`5fdee3ba1e8a`), leído del fichero:
+
+- **Licensor**: Palmlund Wahlgren Innovative Technology AB.
+- Concesión por defecto: **uso NO productivo**.
+- *Additional Use Grant*: cualquier *Permitted Purpose* **salvo «Competing Use»**.
+- *Change Date*: **4 años** desde la publicación → entonces **Apache-2.0**.
+
+BUSL es *source-available*, no open source. Un inventario que agrupe `NOASSERTION` con
+«pendiente de revisar» mete esto en la lista de candidatas permisivas. **Regla: `NOASSERTION`
+obliga a leer bytes, y el resultado de la lectura puede ser «prohibido», no sólo «otra
+permisiva».** Y es la primera licencia **con fecha de conversión** del inventario energético:
+su veredicto **cambia con el calendario**, por lo que hay que almacenar la fecha, no sólo la
+etiqueta.
+
+## T142 — El campo `license` legible por máquina puede contener **prosa**, y el coste va en la dirección inversa a la habitual (pase 28, 2026-12-02)
+
+`GSA-TTS/usagov-benefits-eligibility` (19 ★, federal de EE. UU.) tiene en `package.json`
+línea 5: `"license": "See license in CONTRIBUTING.md"` — **una instrucción para humanos dentro
+del campo SPDX**, con **ruta sin cualificar**. El destino existe y dice la verdad, pero está
+**fuera de raíz** (`docs/CONTRIBUTING.md` § *Public domain*), igual que la concesión real
+(`docs/LICENSE.md`, 1.369 B `832ba2061e56`): **dominio público de EE. UU. + CC0 1.0 mundial**.
+
+Fallan **tres** instrumentos a la vez: la API dice sin licencia, la escalera de nombres en raíz
+dice `-NONE-`, y el parser de metadatos obtiene una frase. Sólo el **glob a cualquier
+profundidad** encuentra la concesión.
+
+**Lo que lo hace distinto de los defectos ya registrados:** no es la referencia colgante (allí
+el destino no existía) ni la plantilla sin titular. Y sobre todo, **el sentido del coste es el
+inverso**: el defecto hace que la concesión **más permisiva posible** —dominio público— parezca
+**ninguna concesión**. Los defectos de licencia que esta KB venía registrando hacían parecer
+permisivo lo que no lo era; **este hace parecer prohibido lo que es libre**, y la clase de
+activo que se pierde por falso negativo es la más valiosa: **código federal estadounidense en
+dominio público**.
+
+## T143 — El `license.txt` en minúsculas es **convención de ecosistema** (Frappe), no anomalía — confirmado en una segunda industria (pase 28, 2026-12-02)
+
+El pase de educación registró en `frappe/education` una concesión alojada en `license.txt`
+**en minúsculas** y lo trató como caso aislado, con la advertencia de que el sondeo por URL
+cruda es *case-sensitive*. **Se reproduce ahora en energía, en otra app del mismo ecosistema**:
+`navariltd/utility-billing` (75 ★) tiene toda su concesión en `license.txt` minúsculas
+(34.523 B `8486a10c4393`, AGPL-3.0).
+
+Dos apps, dos industrias, un ecosistema (Frappe/ERPNext) ⇒ **es convención**. Una escalera de
+nombres **sólo en MAYÚSCULAS** declara «sin licencia» la app de facturación de utilities más
+estrellada de GitHub. **La escalera debe probar ambas cajas para cada nombre**, y conviene
+anotar la convención por ecosistema: en el mundo Frappe, minúsculas.
+
+## T144 — Un `grep` de dominio dentro de un repo se contamina con **el texto de la propia licencia** (pase 28, 2026-12-02)
+
+Midiendo si la app de facturación modela al cliente protegido, `grep -ri protect` devolvió 6
+ficheros y **ninguno era del dominio**: **tres eran el texto de la AGPL-3.0** (que usa «protect»
+en sus propias cláusulas: *«protect your rights»*, *«Protecting Users' Legal Rights»*,
+*«warranty protection»*) y tres eran *route guards* de React (`ProtectedRoute`).
+
+Es el defecto de «la licencia de la dependencia» en versión **intra-repo**: antes el ruido venía
+de la licencia de un tercero citada en el README; ahora viene del **fichero de licencia del
+propio repo**, que es un texto largo y lleno de vocabulario jurídico genérico —
+«protect», «rights», «free», «conditions», «notice», «warranty». **Regla: un censo de dominio
+debe excluir `LICENSE*`, `license*`, `COPYING*`, `NOTICE*` y `node_modules` ANTES de contar**, o
+medirá la licencia creyendo medir el código. El riesgo es mayor cuanto más copyleft sea el
+repo, porque GPL/AGPL son ~18–35 KB de prosa frente a ~1 KB de MIT.
+
+## T145 — Un renombre de organización **mata el índice de búsqueda y no mata las URLs**, y el error es un 422, no un cero (pase 28, 2026-12-02)
+
+El renombre `NREL → NatLabRockies` ya estaba catalogado en esta KB (128 menciones, y el `422`
+documentado 35 veces). El incremento medido ahora son las **dos mitades asimétricas**:
+
+- **Las URLs almacenadas sobreviven.** `git ls-remote` de `NREL/resstock` y de
+  `NatLabRockies/resstock` devuelven **el mismo HEAD**
+  (`33433157aa52d1a97f35b9640bdf7a2c46f5d908`): la ruta antigua resuelve por redirección del
+  servidor. **Un enlace viejo no está roto.**
+- **El índice de búsqueda no sobrevive, y falla ruidosamente.** `org:NREL` y `repo:NREL/resstock`
+  devuelven **HTTP 422 `Validation Failed`** — *un error de validación, no «cero resultados»*.
+  Un script que trate cualquier no-200 como «sin resultados» registra un **cero falso** sobre
+  **795 repos** del mayor publicador permisivo del sector.
+- **El identificador duradero es numérico**: `owner_id = 1906800`, creado 2016-04-11, **estable
+  a través del renombre**. El `login` es mutable.
+
+**Regla: indexar por `owner_id` + nombre de repo, verificar por `git ls-remote`, y tratar 422
+como «consulta inválida, reintentar con otro nombre», nunca como ausencia.**
+
+## T146 — Los sistemas incumbentes de energía registran **el dinero y el ticket**, nunca al sujeto protegido ni la obligación (pase 28, 2026-12-02)
+
+Esta KB ya había enunciado, en los planos de educación, que los sistemas incumbentes **guardan
+el atributo y nunca la obligación**. En energía el resultado es **más extremo: ni siquiera
+guardan el atributo.** Medido por bytes sobre el clon de `navariltd/utility-billing` (75 ★, la
+app de facturación de utilities open source más estrellada):
+
+| Concepto | Ficheros |
+|---|---|
+| `vulnerab*`, `hardship`, `moratorium`, `welfare`, `prepaid`, `payment plan` | **0 cada uno** |
+| `disconnect*` | 2 — un **valor de desplegable** (`Utility Request Type`) y un `issue_type.json` de demo |
+| `arrears` | 2 — **columnas contables** de un informe (`opening_arrears`, `current_outstanding_arrears`) |
+| `protect*` | 6 — **ninguno del dominio** (texto de la AGPL + `ProtectedRoute` de React) |
+
+**La morosidad es un número, la desconexión es una opción de un tipo de ticket, y el cliente
+protegido no existe como concepto.** Y mientras el lado del *deber* está vacío, el lado de la
+*actuación* del mismo plano tiene 121 repos y cinco implementaciones maduras del protocolo que
+ejecuta el corte. **El atributo es una columna; la obligación es un flujo con una firma; y aquí
+falta hasta la columna.** Corolario regulatorio: el doc. del Consejo ST-8824-2026 (4-may-2026)
+pide monitorizar **tasas de desconexión, causas y planes de pago** — es decir, exige reportar
+exactamente lo que ningún sistema incumbente modela.

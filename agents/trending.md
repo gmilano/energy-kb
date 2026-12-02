@@ -1,13 +1,46 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-02 — pase 28 (el plano del hogar protegido: **la capa agéntica de cobro son 96 repos y los seis primeros están sin licencia**; y el agente que protege no existe en ninguna región)
+
+**Qué es nuevo esta semana en la capa agéntica de este plano.** El plano es la desconexión del
+suministro por impago y el deber de no cortar a un hogar protegido.
+
+- **Lo único permisivo y vivo:** [`veris-ai/rory-agent`](https://github.com/veris-ai/rory-agent)
+  **MIT** (1.080 B `9c42d821ba8d`), 8 ★, push **2026-12-01** — agente de voz de facturación de
+  utility del benchmark VAmoS. Es el punto de partida permisivo del plano, y tiene 8 estrellas.
+- **El más ambicioso y el más inutilizable:**
+  [`Papa-13/energy-poverty-detection-ml`](https://github.com/Papa-13/energy-poverty-detection-ml)
+  — detección de pobreza energética sobre **167 M de observaciones de contador**, 0 ★,
+  **sin licencia en los tres canales**.
+- **El dato estructural del pase:** `"debt collection" agent` → **96 repos**, y los **seis**
+  primeros por estrellas **sin licencia** (`lending-recovery-agent`, `AgenticDebtCollection`,
+  `recoup-ai`, `aivox-debtcollect-voice-ai-agent`, …). Varios se anuncian como
+  «FDCPA-compliant» y «compliance-guarded» **sin concesión de uso alguna**.
+- **APAC aporta el agente de auto-desconexión sin llamarlo así:**
+  [`m4hi2/PrepaidMeterAlert`](https://github.com/m4hi2/PrepaidMeterAlert) **MIT** (1.078 B
+  `2a2e5361fe59`), 32 ★ — avisa del saldo del prepago en Bangladesh. Es el agente más estrellado
+  del plano entero, y es un bot de Telegram.
+- **LATAM aporta el único mapa permisivo del incumplimiento:**
+  [`diegocornelio/mapa-pobreza-energetica`](https://github.com/diegocornelio/mapa-pobreza-energetica)
+  **MIT** (1.061 B `8c3811b24248`) — **10,4 M de familias con derecho a Tarifa Social que no la
+  reciben**.
+
+**Hueco agéntico declarado y medido:** no existe en ninguna región un agente que ejecute el
+**procedimiento previo al corte** (los 10 intentos de contacto y la visita de bienestar que
+exige Ofgem, el plan de pagos que exige el § 19 EnWG alemán, el aviso de la moratoria
+estacional estadounidense). Se buscó con `agent utility customer service energy bill`
+(**0 resultados**), `"energy assistance"` (18 repos, el mejor 3 ★ sin licencia),
+`"vulnerable customer"` (29 repos, **todos de fraude bancario**). El agente que cobra existe
+y es inlicenciable; **el agente que protege no existe**.
 
 ## 2026-12-01 — pase 27 (el plano del desvío y la liquidación del balance: la capa agéntica **existe, es UN repo y es una tesis de grado**; y el homónimo del plano es `imbalance`, que en GitHub significa *clases desbalanceadas*)
 

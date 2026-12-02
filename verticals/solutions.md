@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -9,6 +9,52 @@ updated: 2026-12-01
 > Plataformas verticales reales y funcionales, customizables con una capa agéntica arriba.
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
+
+## El vertical del hogar protegido: **la facturación modela el dinero y el ticket, nunca a la persona protegida** (añadido en el pase 28, 2026-12-02)
+
+> Medido por bytes sobre el clon, no inferido de la descripción.
+
+**Candidato incumbente:** [`navariltd/utility-billing`](https://github.com/navariltd/utility-billing)
+— **AGPL-3.0** (`license.txt` minúsculas, 34.523 B `8486a10c4393`), **75 ★**, push 2026-12-01.
+App de facturación de utilities y gestión de propiedades **sobre ERPNext/Frappe** (cuyo tronco
+es GPL-3.0). Es la pieza más estrellada y viva de su categoría.
+
+**Qué conceptos del deber contiene, contados en ficheros:**
+
+| Concepto | Ficheros que lo mencionan | Qué es realmente |
+|---|---|---|
+| `vulnerab*` | **0** | — |
+| `hardship` | **0** | — |
+| `moratorium` | **0** | — |
+| `welfare` | **0** | — |
+| `prepaid` | **0** | — |
+| `payment plan` | **0** | — |
+| `disconnect*` | 2 | Un **valor de desplegable**: `Utility Request Type` («new connection, disconnection, upgrade…») y un `issue_type.json` de demo llamado `"Disconnection"` |
+| `reconnect*` | 3 | Ídem, tipo de solicitud |
+| `arrears` | 2 | Una **columna contable** del informe `property_billing_overview` (`opening_arrears`, `current_outstanding_arrears`) |
+| `protect*` | 6 | **Ninguno del dominio**: 3 son el texto de la AGPL, 3 son `ProtectedRoute` de React |
+
+> **Conclusión del vertical, en una frase:** en la app de facturación de utilities open source
+> más estrellada, **la morosidad es un número en un informe, la desconexión es una opción en un
+> tipo de ticket, y «protegido» sólo aparece en el texto de la licencia y en el router del
+> frontend.** No hay atributo de cliente vulnerable, y mucho menos el **evento** de la
+> obligación.
+
+### El vertical que sí existe para actuar, y el que falta para proteger
+
+| Pieza | Licencia | Rol | Veredicto |
+|---|---|---|---|
+| [`OSGP/open-smart-grid-platform`](https://github.com/OSGP/open-smart-grid-platform) | **Apache-2.0** (10.173 B `a6cba85bc92e`) | Plataforma de smart metering / control de dispositivo | **Tomable.** Es el vertical permisivo sobre el que montar la capa de gobernanza |
+| `navariltd/utility-billing` + ERPNext | **AGPL-3.0 / GPL-3.0** | Facturación, tarifa, morosidad | Copyleft: se **integra por API**, no se enlaza |
+| [`codeforamerica/shiba`](https://github.com/codeforamerica/shiba) | **BSD-3-Clause** (1.502 B `5642d7bf96f5`) | Motor de **solicitud de prestaciones** multi-estado | **Tomable, y nunca apuntado a energía** |
+| [`GSA-TTS/usagov-benefits-eligibility`](https://github.com/GSA-TTS/usagov-benefits-eligibility) | **CC0 1.0** (1.369 B `832ba2061e56`) | Estimador de elegibilidad | **Dominio público**: el activo más reutilizable del plano |
+| **Registro de gobernanza de la desconexión** | — | Checklist previo + autorización humana + prueba | ❌ **NO EXISTE EN NINGUNA REGIÓN** |
+
+**La oportunidad de vertical, nombrada con precisión:** el sustrato **permisivo** de
+*inscripción en prestaciones* (Code for America BSD-3/MIT, GSA CC0, NJ DOL Apache-2.0) ya está
+construido y probado en producción pública estadounidense, y **nadie lo ha apuntado a la
+titularidad energética**. El hueco LATAM —**10,4 M de familias brasileñas con derecho a Tarifa
+Social que no la reciben**— es exactamente un problema de inscripción, no de modelado.
 
 ## OMS / plataforma de continuidad: el vertical **que no existe** (añadido en el pase 26, 2026-12-01)
 

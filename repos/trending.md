@@ -1,13 +1,75 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-02 — pase 28 (**`NOASSERTION` oculta una licencia que NO es open source**: BUSL-1.1 en la librería DLMS más estrellada; y el campo `license` de un `package.json` federal contiene una FRASE en vez de un SPDX, escondiendo dominio público)
+
+**Instrumento primero, porque esta vez el instrumento prescrito no funciona.**
+
+- ⚠️ **`curl -sI` es INUTILIZABLE para verificar URLs de GitHub en esta sesión: devuelve
+  **403 para TODAS**, válidas o no.** Comprobado sobre tres URLs, una de ellas viva y correcta
+  (`NatLabRockies/resstock`): las tres dan 403, también siguiendo redirecciones. Un verificador
+  que lea el código HTTP marcaría **toda** la KB como muerta, o —si tratara 403 como «existe»—
+  marcaría **todo 404 como vivo**. **El instrumento que sí funciona es `git ls-remote`**, y con
+  él se verificaron **27/27 direcciones vivas, 0 muertas** en el momento de publicar.
+
+| Repo | Licencia por bytes | ★ | Push | Nota del pase |
+|---|---|---|---|---|
+| [`u9n/dlms-cosem`](https://github.com/u9n/dlms-cosem) | ⚠️ **BUSL-1.1** (5.274 B `5fdee3ba1e8a`) | 124 | 2026-05-19 | **No es open source.** La API dice `NOASSERTION`. *Change Date* 4 años → Apache-2.0; excluye «Competing Use» |
+| [`OSGP/open-smart-grid-platform`](https://github.com/OSGP/open-smart-grid-platform) | **Apache-2.0** (10.173 B `a6cba85bc92e`) | 120 | 2026-10-27 | La vía permisiva para actuar sobre el contador |
+| [`Gurux/gurux.dlms.java`](https://github.com/Gurux/gurux.dlms.java) | **GPL-2.0** (18.046 B `db296f2f7f35`) | 99 | 2026-10-13 | Familia completa en 5 lenguajes, toda GPL-2.0 |
+| [`navariltd/utility-billing`](https://github.com/navariltd/utility-billing) | **AGPL-3.0** (`license.txt` **minúsculas**, 34.523 B `8486a10c4393`) | 75 | 2026-12-01 | Confirma que el `license.txt` minúsculo es **convención Frappe**, no anomalía |
+| [`epri-dev/DLMS-COSEM`](https://github.com/epri-dev/DLMS-COSEM) | **BSD-3-Clause** (1.506 B `e9d93bc6c671`) | 41 | **2024-11-13** | La única DLMS permisiva completa, y lleva 2 años sin push |
+| [`GSA-TTS/usagov-benefits-eligibility`](https://github.com/GSA-TTS/usagov-benefits-eligibility) | **CC0 1.0** (`docs/LICENSE.md` 1.369 B `832ba2061e56`) | 19 | 2024-04-29 | La API dice **sin licencia**; es **dominio público** |
+
+### Resultado de instrumento: tres formas de bytes de BSD-3 y cinco de MIT, en UN pase
+
+| SPDX | Bytes | sha256[12] | Repo | Peculiaridad |
+|---|---|---|---|---|
+| BSD-3-Clause | 1.502 | `5642d7bf96f5` | `codeforamerica/shiba` | **Título quitado**: la 1.ª línea es `Copyright (c) 2020, Code for America` |
+| BSD-3-Clause | 1.504 | `7a51ceef94a2` | `blackwellrd/fuel_poverty_refined` | Canónica, con título |
+| BSD-3-Clause | 1.523 | `c02828f67504` | `NatLabRockies/buildstock-query` | `LICENSE.md` |
+| MIT | 1.061 | `8c3811b24248` | `diegocornelio/mapa-pobreza-energetica` | — |
+| MIT | 1.065 | `b348b9c916af` | `h0me5k1n/eon-next-prepay` | — |
+| MIT | 1.078 | `2a2e5361fe59` | `m4hi2/PrepaidMeterAlert` | — |
+| MIT | 1.080 | `9c42d821ba8d` | `veris-ai/rory-agent` | — |
+| MIT | 1.083 | `3f6bc4996d62` | `codeforamerica/balance` | `LICENSE.md`, título `The MIT License (MIT)` |
+
+**Regla reconfirmada: `sha256` identifica el FICHERO, no la CONCESIÓN.** Cinco MIT en banda
+1.061–1.083 B con cinco hashes distintos; tres BSD-3 en banda 1.502–1.523 B con tres hashes
+distintos. Quien deduplique por `(etiqueta, tamaño)` fusionará ficheros materialmente distintos.
+Y `shiba` reproduce la **inversa del título** del pase de educación: `grep -i bsd` sobre la
+primera línea **no devuelve nada** y una heurística de nombre no ayuda.
+
+### Incremento real sobre el renombre NREL → NatLabRockies (el renombre YA estaba catalogado: 128 menciones)
+
+Lo que esta KB **no** tenía (`owner_id` 0 hits, `redirect` 0 hits), medido ahora:
+
+- **La ruta antigua SIGUE RESOLVIENDO.** `git ls-remote` de `NREL/resstock` y de
+  `NatLabRockies/resstock` devuelven **el mismo HEAD**, `33433157aa52d1a97f35b9640bdf7a2c46f5d908`.
+  Las URLs almacenadas **no mueren** con el renombre.
+- **El índice de búsqueda sí muere, y no con un cero.** `repo:NREL/resstock` y `org:NREL`
+  devuelven **HTTP 422 `Validation Failed`** — *un error, no «cero resultados»*. Un script que
+  trate «no-200» como «sin resultados» registra un **cero falso** sobre los **795 repos** del
+  mayor publicador permisivo de energía.
+- **El identificador duradero es numérico:** `owner_id = 1906800`, creado 2016-04-11, estable a
+  través del renombre. El `login` es mutable; el id no.
+
+### Censo: la trampa de grepear `protect` dentro de un repo
+
+Al medir si la app de facturación modela al cliente protegido, `grep -ri protect` dio 6
+ficheros. **Ninguno era del dominio**: tres son **el propio texto de la AGPL** (que contiene
+«protect» en sus cláusulas) y tres son *route guards* de React (`ProtectedRoute`). Es el defecto
+de «la licencia de la dependencia» (p979) en su versión intra-repo: **el texto de la licencia
+contamina el censo del código.** Un censo de dominio debe excluir `license*`, `COPYING*` y
+`node_modules` antes de contar.
 
 ## 2026-12-01 — pase 27 (**el orden en que el verificador lee los ficheros DECIDE el veredicto**: dos paquetes R con `LICENSE` de 43 y 47 bytes **sin concesión alguna** y el MIT completo en `LICENSE.md`; y el tipo de INTERFAZ que publica el regulador determina la **tasa de licenciamiento**, no sólo el conteo)
 
