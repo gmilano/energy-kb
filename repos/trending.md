@@ -1,13 +1,68 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-03 — pase 29 (**el stack maduro del plano es todo copyleft y el permisivo vivo es UNO**; y la herramienta insignia del DOE para este plano NO ESTÁ EN GITHUB, por lo que un barrido de GitHub la pierde entera)
+
+**El hallazgo estructural: la madurez y el permiso están anticorrelacionados.**
+Ordenando los simuladores de subsuelo del plano por estrellas, los cuatro
+primeros son copyleft y el quinto es el único permisivo institucional:
+
+| Repo | ★ | f | Licencia leída por bytes | Push |
+| --- | ---: | ---: | --- | --- |
+| [pmgbergen/porepy](https://github.com/pmgbergen/porepy) | 327 | 109 | GPL-3.0, 35.149 B `3972dc9744f6`, en `LICENSE.md` | 2026-12-03 |
+| [GEOS-DEV/GEOS](https://github.com/GEOS-DEV/GEOS) | 301 | 115 | LGPL-2.1, 24.382 B `6876b170378d` | 2026-12-03 |
+| [OPM/opm-simulators](https://github.com/OPM/opm-simulators) | 184 | 164 | GPL-3.0, 35.121 B `e1c0ad728983` | 2026-12-03 |
+| [sintefmath/JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl) | 171 | 46 | **MIT, 1.102 B `8bde561e7505`** | 2026-12-03 |
+| [OPM/opm-common](https://github.com/OPM/opm-common) | 40 | 133 | GPL-3.0 | 2026-12-03 |
+| [OPM/opm-grid](https://github.com/OPM/opm-grid) | 30 | 84 | GPL-3.0 | 2026-12-01 |
+
+Los cuatro de arriba tienen push de HOY: no es un stack abandonado, es un stack
+que **no se puede tomar** para producto cerrado. La excepción —JutulDarcy.jl— es
+noruega (SINTEF Digital), MIT, con paper de acceso abierto
+(`10.1007/s10596-025-10366-6`) y enlace Python propio.
+
+★ **EL BARRIDO DE GITHUB PIERDE LA HERRAMIENTA DE REFERENCIA DEL PLANO, Y ES UN
+HUECO DE INSTRUMENTO, NO DEL MERCADO.** `NRAP-Open-IAM` es el modelo de
+evaluación integrada de riesgo de almacenamiento geológico del **DOE/NETL** de
+EE. UU. y la literatura lo da como BSD-3-Clause. El slug `NRAP/OpenIAM` en
+GitHub da **404 en `ls-remote`**: el repositorio vive en **GitLab**
+(`gitlab.com/NRAP/OpenIAM`) y se distribuye además por el EDX de NETL bajo
+petición a `NRAP@netl.doe.gov`. ⚠️ Y su metadato de licencia está EN CONFLICTO
+CONSIGO MISMO: la ficha del EDX lista a la vez BSD-3-Clause y una entrada
+«License Not Specified». **NO LO DECLARO BSD-3 SIN LEER SUS BYTES, y no los he
+leído: GitLab no entró en este barrido.** Hueco declarado, no ausencia.
+**CONSECUENCIA PARA LA FLOTA: un censo que sólo mire GitHub subestima la madurez
+de los planos financiados por laboratorios públicos, que publican en GitLab,
+en `edx.netl.doe.gov` o bajo petición.** Esta KB ya lo vio al revés en p26 (una
+organización entera del DOE con 69 repos ausente 25 pases); aquí el repo no está
+ausente del censo: está ausente **de la plataforma**.
+
+**Tres slugs plausibles y muertos (publicados como código, nunca como enlace),
+controles negativos de este pase:** `dumux-repositories/dumux`,
+`open-darts/open-darts` y `NRAP/OpenIAM` dan 404 en `ls-remote`. DuMux se
+autoaloja en el GitLab de la Universidad de Stuttgart y open-DARTS en GitLab;
+derivar su slug de GitHub «por convención» habría producido tres enlaces muertos
+en tabla. 3/3 controles correctamente muertos.
+
+**La cola del plano, medida y pobre:** por debajo de los seis de arriba, lo que
+hay es estudiantil y sin conceder nada —
+[salmansust/CO2-Sequestration](https://github.com/salmansust/CO2-Sequestration)
+35★ **sin licencia por seis canales** (`LICENSE`, `LICENSE.md`, `COPYING`,
+`LICENCE`, `license.txt`, `NOTICE` todos 404),
+[SciGaP/simccs-maptool](https://github.com/SciGaP/simccs-maptool) 8★ sin SPDX y
+sin push desde 2023-09-28,
+[sintefmath/spe11-decks](https://github.com/sintefmath/spe11-decks) 5★ sin SPDX,
+[Quinn-777/ccs-seismicity-screener](https://github.com/Quinn-777/ccs-seismicity-screener)
+y [Erdi88/co2-storage-spe11b-opm](https://github.com/Erdi88/co2-storage-spe11b-opm),
+ambos 0★ y sin licencia.
 
 ## 2026-12-02 — pase 28 (**`NOASSERTION` oculta una licencia que NO es open source**: BUSL-1.1 en la librería DLMS más estrellada; y el campo `license` de un `package.json` federal contiene una FRASE en vez de un SPDX, escondiendo dominio público)
 

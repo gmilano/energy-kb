@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -2443,3 +2443,63 @@ hallazgo del pase 26 con la organización del DOE.
 `JacobsCodeCom/ancillary-markets` (EMEA): **seis ausencias de licencia probadas**. Las cuatro
 primeras son **toda** la oferta que existe para Brasil e India en este plano. Tabla y
 caracterización en `repos/trending.md`.
+
+## Pase 29 (2026-12-03) — la capa fundacional del almacenamiento geológico de CO2: **un stack permisivo completo y vivo, y es de un solo laboratorio**
+
+Lo fundacional de este plano no es una colección de repos sueltos: es **una sola
+cadena coherente, toda MIT, toda de SINTEF Digital (Noruega), toda con push en
+las últimas cinco semanas**. Es la base sobre la que Globant puede construir sin
+contaminación de copyleft. Las cinco líneas re-resueltas con `ls-remote` al
+publicar.
+
+| Repo | ★ | Licencia (bytes) | Push | Qué aporta a la base |
+| --- | ---: | --- | --- | --- |
+| [sintefmath/JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl) | 171 | MIT, 1.102 B `8bde561e7505` | 2026-12-03 | Simulador de medios porosos con pozos; **modelo CO2-brine especializado para almacenamiento de CO2** (cita literal del README), composicional con Peng-Robinson / Søreide-Whitson / SRK, y diferenciable respecto a fuerzas y parámetros de discretización |
+| [sintefmath/Jutul.jl](https://github.com/sintefmath/Jutul.jl) | 80 | MIT | 2026-12-03 | El marco de diferenciación automática subyacente: es lo que hace invertible el modelo, y por tanto calibrable contra datos de monitoreo |
+| [sintefmath/PyJutulDarcy](https://github.com/sintefmath/PyJutulDarcy) | 35 | MIT, 1.101 B `6d335d45e236` | 2026-11-01 | Enlace Python. **Es la pieza que decide la adopción**: ningún equipo de datos de utility va a escribir Julia |
+| [sintefmath/GeoEnergyIO.jl](https://github.com/sintefmath/GeoEnergyIO.jl) | 15 | MIT | 2026-11-20 | Lectura de mallas y *decks* de yacimiento estándar de la industria |
+| [ImperialCollegeLondon/CO2BLOCK](https://github.com/ImperialCollegeLondon/CO2BLOCK) | 2 | Unlicense (dominio público), 1.211 B `6b0382b16279` | 2026-12-01 | Cribado analítico de capacidad regional, con extensión por sismicidad inducida. Dominio público: **la concesión más amplia del plano** |
+
+### Por qué esto importa más que las estrellas
+
+El `Unlicense` de CO2BLOCK merece una nota: 1.211 B, primera línea «This is free
+and unencumbered software released into the public domain.» Es **dominio
+público**, no una permisiva con atribución. En un plano donde el repo de 327★
+(PorePy) es GPL-3.0 y el de 301★ (GEOS) es LGPL-2.1, un cribado de 2★ en dominio
+público puede ser más útil comercialmente que cualquiera de los dos, porque no
+impone nada al producto que lo incorpore. **Ordenar este plano por estrellas
+ordena por lo que NO se puede usar.**
+
+### Lo que esta base NO cubre, dicho explícitamente
+
+La cadena Jutul resuelve **la física**: flujo, pluma, presión, calibración. No
+toca nada del expediente regulatorio — ni el plan MRV de la *Subpart RR*, ni la
+solicitud Class VI, ni el Área de Revisión, ni el informe anual de monitoreo, ni
+la transferencia de responsabilidad post-cierre. Ese hueco es el objeto del pase
+(ver `intel/trends.md` T147–T152 y `compose/patterns.md` recetas 93–96).
+
+### Pieza puente, y es la única del plano
+
+[asw84/Permit2Plume](https://github.com/asw84/Permit2Plume) — MIT, 1.082 B
+`9d7c9b1c8ae9`, **0★**, push 2026-08-02 — es **el único repositorio medido que
+conecta el expediente regulatorio con la física**: toma documentos públicos de
+proyectos Class VI y produce modelos JutulDarcy, métricas de pluma y huella de
+presión, casos de sensibilidad e informes. Y hace lo que casi ningún proyecto
+científico hace: **etiqueta cada entrada como `published`, `derived`, `assumed` o
+`calibrated`**, «so that a close match cannot be mistaken for independent
+validation» (cita de su README). Su caso de referencia reconstruye la solicitud
+EPA *One Earth*:
+
+| Métrica a 20 años | Resultado público | Candidato Permit2Plume |
+| --- | ---: | ---: |
+| Pluma de CO2 en fase libre (`Sg >= 1%`) | 83 km2 | 76,9 km2 |
+| Huella de presión (`delta-p >= 86 psi`) | 461 km2 | 436,4 km2 |
+| Inventario de CO2 inyectado | ~90 Mt | 90,1 Mt |
+
+Su propio README advierte que el ajuste usa espesor efectivo, nivel de
+permeabilidad y curvas de permeabilidad relativa **inferidos**, porque el cubo de
+propiedades original no es público, y que por tanto demuestra «physical
+reproducibility, not model uniqueness or site safety». **Esa honestidad es la
+plantilla de entregable, no un detalle:** en un plano donde el regulador publica
+el resultado y retiene el modelo, el valor está en declarar qué se reprodujo y
+qué se supuso.

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🎯 Agentes AI — energy
@@ -1762,3 +1762,82 @@ siquiera capa MCP de datos de mercado.**
 `balancing copilot` **73** son *load balancers* y copilotos de tesorería; `flexibility MCP server`
 **109** es la palabra «flexible» (incluye `fetch-mcp`, 835 ★); `imbalance agent LLM` **16** es
 **desbalance de CLASES** en ML. Ver T139.
+
+## Pase 29 (2026-12-03) — almacenamiento geológico de CO2: **la física es MIT y está viva; el artefacto regulatorio no existe, y «CCS» en GitHub significa *Claude Code Stats***
+
+Plano nuevo, elegido con sonda anclada ANTES de buscar en la web: `Class VI` 0,
+`45Q` 0, `Subpart RR` 0, `2009/31` 0, `NZIA` 0, `pore space` 0, `CO2 plume` 0,
+`geologic storage` 0, `carbon sequestration` 0, `CO2 injection` 0, `DAC` 0,
+`UIC` 0 — doce términos, doce ceros. El plano adyacente de huella de producto
+(pase 25) está en 173 menciones de `LCA`/`ACV`, así que esto es terreno virgen,
+no una reapertura.
+
+### La capa agéntica es CERO, y el cero está medido con seis consultas
+
+| Consulta (GitHub search API) | `total_count` | Qué devolvió en realidad |
+| --- | ---: | --- |
+| `carbon capture agent LLM` | 0 | nada |
+| `MCP server subsurface reservoir` | 0 | nada |
+| `geologic storage machine learning agent` | 0 | nada |
+| `reservoir simulation copilot agent` | 0 | nada |
+| `permit application LLM agent` | 1 | un orquestador LangGraph de trámites municipales, fuera de plano |
+| `CCS LLM agent` | 8 | **ninguno es captura de carbono** |
+
+★ **COLISIÓN DE ACRÓNIMO, Y ES LA MÁS LIMPIA QUE HA MEDIDO ESTA KB:** `CCS` en
+GitHub significa **Claude Code Stats**. El repo más estrellado de esa consulta es
+`majiayu000/ccstats` (14★, MIT, 2026-11-30), un contador de uso de Claude Code;
+le siguen `EonHao/SkillCODER` (11★, Apache-2.0) y `CanadianCowboy/a2x` (3★,
+AGPL-3.0). Mismo defecto que `imbalance` = *clases desbalanceadas* (pase 27) y
+que el `LCA` del NCBI (pase 25): **el acrónimo del plano pertenece a otro
+dominio, y una consulta sin anclar lo confirma con ocho falsos positivos que
+parecen hallazgos.** Hay que leer los ocho para publicar el cero.
+
+### El sustrato permisivo que SÍ existe, y es noruego
+
+Todas las líneas re-resueltas con `git ls-remote` en el momento de publicar
+(20/20 vivas) y todas las licencias leídas POR BYTES (tamaño + sha256 + primera
+línea no vacía), no por la etiqueta de GitHub.
+
+| Repo | ★ | Licencia (bytes) | Último push | Papel en el plano |
+| --- | ---: | --- | --- | --- |
+| [sintefmath/JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl) | 171 | MIT, 1.102 B `8bde561e7505` | 2026-12-03 | Simulador Darcy diferenciable; su README declara literalmente «Specialized CO2-brine model for CO2 storage» |
+| [sintefmath/Jutul.jl](https://github.com/sintefmath/Jutul.jl) | 80 | MIT | 2026-12-03 | Marco de programación diferenciable sobre el que corre el anterior |
+| [sintefmath/PyJutulDarcy](https://github.com/sintefmath/PyJutulDarcy) | 35 | MIT, 1.101 B `6d335d45e236` | 2026-11-01 | Enlace Python: la vía de entrada sin escribir Julia |
+| [sintefmath/GeoEnergyIO.jl](https://github.com/sintefmath/GeoEnergyIO.jl) | 15 | MIT | 2026-11-20 | Lectura de mallas y *decks* de yacimiento |
+| [asw84/Permit2Plume](https://github.com/asw84/Permit2Plume) | 0 | MIT, 1.082 B `9d7c9b1c8ae9` | 2026-08-02 | **El único repo del plano que LEE el artefacto regulatorio**: convierte expedientes Class VI públicos en modelos JutulDarcy |
+| [ImperialCollegeLondon/CO2BLOCK](https://github.com/ImperialCollegeLondon/CO2BLOCK) | 2 | Unlicense (dominio público), 1.211 B `6b0382b16279` | 2026-12-01 | Cribado analítico de capacidad de almacenamiento |
+| [davidpcg01/SEQUESTRIX](https://github.com/davidpcg01/SEQUESTRIX) | 2 | MIT, 1.069 B `4fa049b683f7` | 2026-03-25 | Emparejamiento fuente–sumidero y coste de red de CO2 |
+| [davidSVN/mrv_lab](https://github.com/davidSVN/mrv_lab) | 0 | MIT, 1.065 B `41144a9c7a9b` | 2026-12-03 | Laboratorio de técnicas de medición/verificación de remoción |
+| [yohanesnuwara/carbon-capture-and-storage](https://github.com/yohanesnuwara/carbon-capture-and-storage) | 86 | MIT, 1.070 B `da3e7690dffa` | **2021-03-06** | El MIT más estrellado del plano y lleva **5 años 9 meses sin push** |
+
+### La asimetría de licencia del plano, y va al revés de lo que conviene
+
+Todo simulador de subsuelo **maduro, institucional y vivo** es COPYLEFT; todo lo
+**permisivo** es de 0–2★ o está muerto — con una sola excepción, el stack Jutul.
+
+| Repo | ★ | Licencia (bytes) | Consecuencia para Globant |
+| --- | ---: | --- | --- |
+| [pmgbergen/porepy](https://github.com/pmgbergen/porepy) | 327 | GPL-3.0, 35.149 B `3972dc9744f6` **en `LICENSE.md`** | No enlazable en producto cerrado |
+| [GEOS-DEV/GEOS](https://github.com/GEOS-DEV/GEOS) | 301 | LGPL-2.1, 24.382 B `6876b170378d` | LGPL: enlace dinámico sí, derivado no |
+| [OPM/opm-simulators](https://github.com/OPM/opm-simulators) | 184 | GPL-3.0, 35.121 B `e1c0ad728983` | No enlazable en producto cerrado |
+| [OPM/opm-common](https://github.com/OPM/opm-common) | 40 | GPL-3.0 | idem |
+| [OPM/opm-grid](https://github.com/OPM/opm-grid) | 30 | GPL-3.0 | idem |
+
+★ **SÉPTIMA FORMA DE BYTES DE MIT EN ESTA KB, Y SON SIETE sha DISTINTOS:** 1.065
+(`41144a9c7a9b`), 1.068 (`68c2844b7dc2`), 1.069 (`4fa049b683f7`), 1.070
+(`da3e7690dffa`), 1.082 (`9d7c9b1c8ae9`), 1.101 (`6d335d45e236`), 1.102
+(`8bde561e7505`). Reconfirma la regla: **sha256 identifica EL FICHERO, NO LA
+CONCESIÓN**; quien deduplique por (etiqueta, tamaño) fusionará ficheros
+distintos.
+
+★ **DEFECTO DE ORDEN DE LECTURA, 2.ª vez en esta KB (p27 lo vio en dos paquetes
+R):** `pmgbergen/porepy` NO tiene `LICENSE`; tiene `LICENSE.md`. Un verificador
+que pruebe `LICENSE` y pare reporta «sin licencia» sobre el repo de 327★ del
+plano. El barrido debe aceptar sufijos: `^(licen[cs]e|copying|unlicense|notice)[^/]*$`.
+
+### Ausencia de licencia verificada por seis canales
+
+`salmansust/CO2-Sequestration` (35★, push 2026-08-30) es el segundo repo más
+estrellado del plano y **no tiene concesión alguna**: `LICENSE`, `LICENSE.md`,
+`COPYING`, `LICENCE`, `license.txt` y `NOTICE` devuelven 404 sobre `master`. 35★
+no son una licencia. No se puede tomar.

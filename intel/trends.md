@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📡 Tendencias — energy
@@ -3603,3 +3603,84 @@ ejecuta el corte. **El atributo es una columna; la obligación es un flujo con u
 falta hasta la columna.** Corolario regulatorio: el doc. del Consejo ST-8824-2026 (4-may-2026)
 pide monitorizar **tasas de desconexión, causas y planes de pago** — es decir, exige reportar
 exactamente lo que ningún sistema incumbente modela.
+
+## T147 — El deber que **obliga a publicar un documento** produce código; el que sólo prohíbe, no (pase 29, 2026-12-03)
+
+Retail p23 formuló la regla al revés y la confirmó: una PROHIBICIÓN no genera
+artefacto, porque no hay nada que presentar. El almacenamiento geológico es el
+caso positivo y lo confirma desde el otro lado: **toda su regulación consiste en
+documentos obligatorios con titular nombrado** —solicitud Class VI, plan MRV de
+la *Subpart RR*, Área de Revisión, informes anuales de monitoreo, expediente de
+cierre y transferencia de responsabilidad—. Y aun así el código abierto que los
+produce es **cero**. Conclusión que refina T147 respecto de p23: **el artefacto
+obligatorio es condición NECESARIA pero NO SUFICIENTE.** Falta la segunda
+condición, que es T148.
+
+## T148 — Donde el regulador publica el RESULTADO y retiene el MODELO, el tooling abierto se vuelve forense, no productivo (pase 29, 2026-12-03)
+
+Las solicitudes Class VI publican calendarios de inyección, ubicaciones de pozos,
+rangos de propiedades, definición de pluma y resultados del Área de Revisión, y
+**retienen el modelo geocelular y parte de los datos constitutivos**. El único
+repo del plano que toca el expediente ([asw84/Permit2Plume](https://github.com/asw84/Permit2Plume),
+MIT, 0★) no produce expedientes: **reconstruye** lo que se puede reproducir del
+registro público y declara qué tuvo que suponer. Su caso *One Earth* reproduce
+76,9 km2 frente a 83 km2 de pluma publicada y 436,4 km2 frente a 461 km2 de
+huella de presión. Es decir: **cuando el insumo del deber es privado, el open
+source se coloca del lado del escrutinio, no del cumplimiento** — y el
+escrutinio no lo paga el obligado. Ésa es la razón económica de que el plano
+tenga 0★ en su capa de artefacto.
+
+## T149 — En este plano, madurez y permisividad están **anticorrelacionadas**, y ordenar por estrellas ordena por lo inusable (pase 29, 2026-12-03)
+
+Medido: PorePy 327★ GPL-3.0, GEOS 301★ LGPL-2.1, OPM 184★ GPL-3.0 — los tres con
+push el mismo día de la medición, es decir vivos y activos. El permisivo
+institucional es **uno**: JutulDarcy.jl, 171★, MIT, también con push ese día. Por
+debajo, lo permisivo es 0–2★ o está muerto (el MIT más estrellado del plano,
+`yohanesnuwara/carbon-capture-and-storage`, 86★, lleva **5 años 9 meses** sin
+push). **Para un estudio de ingeniería la consecuencia es operativa: el ranking
+por estrellas de un plano de simulación científica es un ranking de lo que no se
+puede incorporar a producto cerrado.** Hay que ordenar por licencia leída y
+después por actividad.
+
+## T150 — El acrónimo del plano puede pertenecer **al propio ecosistema de herramientas de IA**, y entonces la consulta se autocontamina (pase 29, 2026-12-03)
+
+`CCS` en GitHub significa **Claude Code Stats**. La consulta `CCS LLM agent`
+devuelve `total_count` = 8 y **ninguno de los ocho es captura de carbono**: el
+primero es `majiayu000/ccstats` (14★, MIT), un contador de uso de Claude Code.
+Tercera colisión catalogada en esta KB tras `imbalance` = clases desbalanceadas
+(p27) y el «LCA» del NCBI (p25), pero **cualitativamente peor**: las dos
+anteriores colisionaban con otro dominio científico; ésta colisiona con el
+tooling de IA que el propio curador usa, de modo que **cuanto más crece el
+ecosistema de agentes, más ruido mete en cualquier plano cuyo acrónimo tenga tres
+letras**. Regla: ante un acrónimo de 2–3 letras, **leer los N resultados antes de
+publicar el N**, y preferir la consulta en palabras completas
+(`carbon capture agent LLM` → 0, que es el dato real).
+
+## T151 — Un censo que sólo mira GitHub **subestima los planos financiados por laboratorios públicos** (pase 29, 2026-12-03)
+
+`NRAP-Open-IAM`, el modelo de evaluación integrada de riesgo de almacenamiento
+geológico del DOE/NETL, **no está en GitHub**: `github.com/NRAP/OpenIAM` da 404 en
+`ls-remote`; vive en GitLab y se distribuye además por el EDX de NETL **bajo
+petición por correo**. Es la herramienta de referencia del plano y un barrido de
+GitHub la pierde entera. ⚠️ Y su metadato se contradice: la ficha del EDX lista a
+la vez BSD-3-Clause y «License Not Specified», así que **no se puede declarar su
+licencia sin leer sus bytes, y esos bytes no se leyeron en este pase** (hueco
+declarado). Complemento de p26, que halló una organización entera del DOE con 69
+repos ausente durante 25 pases: allí el censo no miró; aquí **el censo mira donde
+el repo no está**. Para planos con financiación pública hay que barrer también
+GitLab y los portales de datos de los laboratorios.
+
+## T152 — El software incumbente modela el objeto físico-económico y **omite el objeto jurídico**, que es el que tiene fecha y titular (pase 29, 2026-12-03)
+
+Pase 28: los sistemas de energía registran **el dinero y el ticket**, nunca al
+sujeto protegido ni la obligación. Pase 29, mismo patrón en otro sustrato: los
+sistemas de subsuelo modelan **la roca y el fluido**, nunca el expediente. La
+lista curada del propio dominio
+([Awesome-Carbon-Capture-Monitoring](https://github.com/ishandutta2007/Awesome-Carbon-Capture-Monitoring),
+MIT) lo dice por escrito: la contabilidad con ingesta automática y flujos de
+divulgación regulatoria «remains primarily commercial territory». **Dos planos
+consecutivos, dos sustratos sin relación técnica, un mismo hueco: el objeto
+jurídico.** Y el objeto jurídico es el que tiene fecha límite, titular nombrado y
+sanción — por eso es el que se puede vender. **FALSADOR REGISTRADO:** encontrar
+un repo permisivo y mantenido que genere un plan MRV presentable o una solicitud
+Class VI completa. Si aparece, T147–T148 necesitan revisión.

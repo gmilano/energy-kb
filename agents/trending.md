@@ -1,13 +1,49 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-03 — pase 29 (el plano del almacenamiento geológico de CO2: **la capa agéntica es cero medido con seis consultas**, y el acrónimo del plano en GitHub es *Claude Code Stats*)
+
+**Lo nuevo de esta semana en el plano, medido hoy.** Cuatro repos del plano
+tienen push de HOY o de los últimos treinta días, y eso es lo único que se mueve:
+
+| Repo | ★ | Licencia | Push | Movimiento |
+| --- | ---: | --- | --- | --- |
+| [sintefmath/JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl) | 171 | MIT | 2026-12-03 | Push hoy; es el único simulador de CO2 permisivo, institucional y vivo |
+| [sintefmath/Jutul.jl](https://github.com/sintefmath/Jutul.jl) | 80 | MIT | 2026-12-03 | Push hoy, en paralelo con el anterior |
+| [davidSVN/mrv_lab](https://github.com/davidSVN/mrv_lab) | 0 | MIT | 2026-12-03 | Push hoy y 0★: la capa MRV abierta es una persona |
+| [ImperialCollegeLondon/CO2BLOCK](https://github.com/ImperialCollegeLondon/CO2BLOCK) | 2 | Unlicense | 2026-12-01 | Cribado de capacidad; dominio público |
+| [sintefmath/PyJutulDarcy](https://github.com/sintefmath/PyJutulDarcy) | 35 | MIT | 2026-11-01 | El enlace Python, que es la vía de adopción real |
+| [Quinn-777/ccs-seismicity-screener](https://github.com/Quinn-777/ccs-seismicity-screener) | 0 | sin licencia | 2026-10-28 | Sismicidad inducida; nuevo y sin conceder nada |
+| [Erdi88/co2-storage-spe11b-opm](https://github.com/Erdi88/co2-storage-spe11b-opm) | 0 | sin licencia | 2026-10-26 | Caso SPE11-B sobre OPM; sin licencia |
+
+★ **UN RENOMBRE DETECTADO POR BYTES, PORQUE EL HTML DE GITHUB ESTÁ A 403 DESDE
+ESTA RED.** `sintefmath/JutulDarcy` (sin `.jl`) está **VIVO** en `ls-remote` pero
+devuelve **422** en `search/repositories`; el slug canónico es
+`sintefmath/JutulDarcy.jl` (171★). No pude leer la cabecera `Location` del
+redirect — `curl -sI https://github.com/...` devuelve **403 Forbidden** a través
+del proxy — así que lo probé por CONTENIDO: el `LICENSE` servido en `raw` bajo
+AMBOS slugs es **byte-idéntico, 1.102 B, sha256 `8bde561e7505`**. Mismo fichero,
+misma ruta, dos nombres ⇒ **es un redirect, no dos repos**.
+**REGLA REFINADA, Y ES MÁS FINA QUE «UN 422 NO ES UN CERTIFICADO DE DEFUNCIÓN»
+(retail p23): `ls-remote` VIVO + `search` 422 + contenido idéntico = UN RENOMBRE.**
+Tercer renombre de esta KB tras `WISDEM`→`NLRWindSystems` (p23) y el índice
+muerto de p28: el renombre mata el índice de búsqueda y NO mata las URLs.
+
+**Lo que NO se mueve, y es el dato:** la capa agéntica. Seis consultas ancladas,
+cuatro con `total_count` **literalmente 0** (`carbon capture agent LLM`,
+`MCP server subsurface reservoir`, `geologic storage machine learning agent`,
+`reservoir simulation copilot agent`). La que parece dar fruto, `CCS LLM agent`,
+da 8 resultados y **ninguno es captura de carbono**: `majiayu000/ccstats` (14★,
+MIT) cuenta tokens de Claude Code. Publicar ese 8 como señal del plano habría
+sido el error; hay que leer los ocho.
 
 ## 2026-12-02 — pase 28 (el plano del hogar protegido: **la capa agéntica de cobro son 96 repos y los seis primeros están sin licencia**; y el agente que protege no existe en ninguna región)
 

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -4068,3 +4068,165 @@ inscripción de quien ya tiene derecho**. Un equipo que empiece por el modelo co
 datos que no puede entregar. ⚠️ Y **verificar URLs con `git ls-remote`, no con `curl -sI`**:
 en esta sesión `curl -sI` devuelve **403 para todas** las direcciones de github.com, válidas o
 no, y marcaría el inventario entero como muerto.
+
+## Receta 93 — Reconstructor del expediente Class VI con **procedencia por campo** (North America / EE. UU., alcance por estado con primacía)
+
+**Deber fechado que la justifica.** El permiso Class VI del programa UIC es el
+documento que habilita la inyección, y **la autoridad que lo revisa ha cambiado
+de manos siete veces**: Colorado recibió la primacía de la EPA por regla final de
+octubre de 2026, efectiva el **12 de noviembre de 2026** (ECMC pasa a ser
+autoridad de permiso y *enforcement*, **salvo en tierras indígenas, donde la EPA
+la retiene**), y es el **séptimo** estado tras Luisiana, Virginia Occidental,
+Wyoming, Arizona, Dakota del Norte y Texas. ⚠️ Utah aparece como aprobación
+**propuesta** el 2026-10-29, **sin decisión final confirmada**: no venderlo como
+primacía vigente. ⚠️ Las fuentes discrepan en un día sobre el anuncio de Colorado
+(12 vs 13 de octubre) y **no leí el Federal Register**: citar «octubre de 2026,
+efectiva 12-nov-2026» y verificar antes de usarlo en propuesta.
+
+**Cómo se cablea, con repos reales.**
+1. Ingesta del expediente público con el patrón de
+   [asw84/Permit2Plume](https://github.com/asw84/Permit2Plume) (MIT, 1.082 B
+   `9d7c9b1c8ae9`, 0★): calendario de inyección, ubicaciones de pozos, rangos de
+   propiedades, definición de pluma y resultados del Área de Revisión.
+2. Física en [sintefmath/JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl)
+   (MIT, 171★) usando su **modelo CO2-brine especializado**, invocado desde
+   Python vía [sintefmath/PyJutulDarcy](https://github.com/sintefmath/PyJutulDarcy)
+   (MIT, 35★) para no imponer Julia al equipo del cliente.
+3. Mallas y *decks* con [sintefmath/GeoEnergyIO.jl](https://github.com/sintefmath/GeoEnergyIO.jl) (MIT, 15★).
+4. Cribado previo de capacidad con
+   [ImperialCollegeLondon/CO2BLOCK](https://github.com/ImperialCollegeLondon/CO2BLOCK)
+   (**Unlicense / dominio público**, 1.211 B `6b0382b16279`).
+
+**La pieza que NO se copia de nadie y es el entregable:** el **registro de
+procedencia por campo**, con las cuatro etiquetas de Permit2Plume —`published`,
+`derived`, `assumed`, `calibrated`— sobre cada parámetro del modelo. Su README
+explica por qué: «so that a close match cannot be mistaken for independent
+validation». En un expediente regulatorio esa distinción **es** el producto.
+
+**Error de alcance que evita esta receta.** No vender «validación independiente
+del permiso». El cubo de propiedades y las curvas de permeabilidad relativa
+originales **no son públicos**, de modo que cualquier reconstrucción demuestra
+reproducibilidad física, no unicidad del modelo ni seguridad del sitio. Vender
+**reproducibilidad auditable con supuestos declarados**.
+
+## Receta 94 — Expediente de capacidad de inyección **NZIA** con la cifra en disputa declarada (EMEA / UE, alcance por Estado miembro)
+
+**Deber fechado.** El Net-Zero Industry Act fija **50 Mt/año de capacidad de
+inyección de CO2 operativa para 2030** y pone la obligación sobre **44
+productores de petróleo y gas identificados por la Comisión**; la capacidad sólo
+cuenta si está en un sitio **con permiso bajo la Directiva 2009/31/CE** y
+**disponible para el mercado** en 2030. La comunicación **COM(2026) 252**, de
+**28 de mayo de 2026**, evalúa el avance y concluye que las contribuciones
+proyectadas **no muestran avance suficiente**. El NZIA obliga además a los
+Estados miembros a **publicar los datos geológicos** de sitios potenciales — que
+es, literalmente, el insumo de esta receta.
+
+**La disputa que hay que publicar, no esconder.** Las proyecciones a 2030
+discrepan casi al doble: el *briefing* de la CCSA sobre el informe de la Comisión
+cita **hasta 33,1 Mtpa**; un análisis de 33 sitios planificados sitúa el rango
+medio en **~60 Mt/año**, condicionado a que los proyectos alcancen decisión final
+de inversión a tiempo. **Entregable: el expediente que reconcilia ambas cifras
+por sitio y marca cuáles dependen de una FID pendiente.**
+
+**Cableado.** Datos geológicos publicados por el Estado miembro →
+[CO2BLOCK](https://github.com/ImperialCollegeLondon/CO2BLOCK) (dominio público)
+para capacidad regional → [JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl)
+(MIT) para los sitios que pasan el cribado → emparejamiento fuente–sumidero y
+coste de red con [davidpcg01/SEQUESTRIX](https://github.com/davidpcg01/SEQUESTRIX)
+(MIT, 1.069 B `4fa049b683f7`, 2★).
+
+⚠️ **LÍMITE DE FUENTE, DECLARADO:** **no encontré ningún texto de propuesta
+legislativa para reformar la Directiva 2009/31/CE**, pese a buscarla; la
+actualización documental localizada es la **guía revisada de 23-jul-2024**. No
+vender «la Directiva se está reformando». Y `eur-lex` sólo se alcanzó por
+resultado de búsqueda, **no se leyó el PDF primario** (undécimo pase consecutivo
+de la flota sin texto regulatorio primario).
+
+## Receta 95 — Libro de traspaso a 30 años para la **Ley japonesa de negocio de almacenamiento de CO2** (APAC / Japón)
+
+**Deber fechado, y es el más singular medido en cualquier plano de esta KB.** La
+*CCS Business Act* japonesa, aprobada en mayo de 2024, somete el almacenamiento a
+**licencia** y el transporte por tubería a **notificación**; sus disposiciones de
+almacenamiento y tubería entraron en vigor el **22 de mayo de 2026**. Y el
+mecanismo que la distingue: **al terminar el proyecto, los derechos de
+almacenamiento se TRANSFIEREN a JOGMEC**, y el operador paga contribuciones
+destinadas a que JOGMEC pueda financiar **30 años** de monitoreo, medidas de
+emergencia y mantenimiento de pozos y estructuras que queden en pie. ⚠️ Ese tramo
+viene de una **guía en borrador** cuyo plazo de comentarios cerró el **31 de
+octubre**: **no está confirmada como final**, y así debe citarse.
+
+**Por qué es una receta y no una nota regulatoria.** Un traspaso con **titular
+receptor nombrado por ley** y un **horizonte de 30 años** convierte el monitoreo
+en un objeto con destinatario y fecha: el operador debe entregar un expediente
+que un tercero público pueda **continuar operando** tres décadas. Eso no es un
+informe, es **un libro de traspaso versionado**: estado del sitio, historia de
+inyección, calibración del modelo con su procedencia, pozos y estructuras
+remanentes, y el cálculo de la contribución.
+
+**Cableado.** [JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl) +
+[Jutul.jl](https://github.com/sintefmath/Jutul.jl) (ambos MIT) para el modelo
+calibrable y **diferenciable** —la diferenciabilidad es lo que permite recalibrar
+contra datos de monitoreo nuevos sin rehacer el modelo, que es exactamente lo que
+pide un horizonte de 30 años— más el etiquetado de procedencia de
+[Permit2Plume](https://github.com/asw84/Permit2Plume) y el cribado de sismicidad
+inducida de CO2BLOCK-SEISM.
+
+**Contexto transfronterizo, con su condición legal.** Exportar CO2 para
+almacenamiento bajo lecho marino exige **acuerdo bilateral** al amparo de la
+enmienda de 2009 al Protocolo de Londres, y Japón los está negociando; JOGMEC
+seleccionó **nueve** proyectos avanzados. Malasia ya tiene marco propio —**CCUS
+Act 2025 (Act 870)**, promulgada el **1-ago-2025**, aplicable **sólo a Malasia
+peninsular y al Territorio Federal de Labuán**, con **Agencia CCUS de Malasia** y
+reglamentos de permisos *offshore* en vigor desde el **1-oct-2025**—. Indonesia
+opera con la regulación ministerial **16/2024** y el **PP 28/2025** de licencias
+basadas en riesgo. ⚠️ **No confirmé ninguna *Perpres* indonesia de 2026 sobre
+CCS: hueco declarado.** Australia: regulaciones de inyección y almacenamiento de
+GEI de **Australia Occidental en vigor desde el 28-may-2026**, *offshore* bajo la
+OPGGS Act 2006 con revisión publicada en septiembre de 2026, **17 permisos de
+evaluación** activos y **19 proyectos**, dos comerciales en operación (Gorgon y
+Moomba). **CAPA ABIERTA MEDIDA EN APAC: CERO REPOSITORIOS on-plane.**
+
+## Receta 96 — Autorización ANP brasileña con **garantía financiera de cierre** como parámetro fechado (LATAM / Brasil)
+
+**Deber fechado, y es el más accionable de LATAM.** El **Decreto 13.095/2026**,
+publicado el **13 de agosto de 2026**, reglamenta las disposiciones de CCS de la
+**Ley 14.993/2024** («Combustible del Futuro»). Establece que capturar,
+transportar por ducto y almacenar geológicamente CO2 **depende de autorización de
+la ANP**, en dos fases —investigación/evaluación y operación de almacenamiento—;
+la ANP fija condiciones técnicas y procedimiento de autorización, regulación,
+fiscalización y **cierre**, y **puede exigir garantías financieras para todas las
+etapas, incluidos desmantelamiento y monitoreo**. Lista rutas tecnológicas de
+forma no exhaustiva (BECCS, BECCUS, CCS, CCUS, DACCS, DACCUS). La autorización de
+la ANP **no exime del licenciamiento ambiental**.
+
+**La pieza vendible.** Una **garantía financiera exigible que cubre monitoreo
+post-cierre** es un número que depende del modelo de pluma y de su incertidumbre:
+cuanto peor acotada la pluma, mayor la garantía. Eso convierte la calibración del
+modelo en una **partida de balance**, no en un ejercicio técnico. Entregable:
+expediente de autorización en dos fases con el cálculo de la garantía trazado
+hasta los supuestos del modelo, cada uno etiquetado con la procedencia de
+Permit2Plume.
+
+**Cableado.** Igual que la receta 93 —
+[PyJutulDarcy](https://github.com/sintefmath/PyJutulDarcy) sobre
+[JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl) (MIT) +
+[CO2BLOCK](https://github.com/ImperialCollegeLondon/CO2BLOCK) (dominio público) +
+patrón Permit2Plume — con el cálculo de garantía como salida añadida.
+
+⚠️ **ESTADO DE IMPLEMENTACIÓN, SIN ADORNAR:** la ANP **sigue desarrollando la
+reglamentación de detalle**, así que hoy se vende **preparación de expediente y
+método de cálculo**, no cumplimiento de un reglamento final. Brasil avanza el
+**primer proyecto comercial de CCS de Sudamérica** por la vía etanol-a-CCS.
+
+**El resto de LATAM, declarado como hueco y no como poca actividad.** México:
+la Ley de Planeación y Transición Energética **reconoce** el CCS (art. III
+fr. XXVI) y **no hay proyectos CCUS a gran escala**; la actividad medida es
+estatal (p. ej. impuesto al carbono y mecanismos de compensación de Colima), y
+México y Colombia estaban **cerrando las reglas de sus ETS** antes de publicar
+decretos de implementación. Argentina: **sin marco legal específico para
+almacenamiento permanente de CO2** y **sin instalaciones comerciales**, pese a
+cuencas sedimentarias con potencial a gran escala. **Colombia y Chile: no
+localicé regulación de almacenamiento geológico; de Chile sólo aparece trabajo de
+reglas operativas del Artículo 6, que es mercado de carbono, NO almacenamiento —
+no presentarlo como tal.** **CAPA ABIERTA MEDIDA EN LATAM: CERO REPOSITORIOS
+on-plane.**

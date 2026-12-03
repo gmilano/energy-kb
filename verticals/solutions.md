@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -1604,3 +1604,52 @@ capa de oferta y liquidación son las casas de *trading-as-a-service* y analíti
 **Montel, Dexter Energy, Modo Energy, enspired, Ascend Analytics, GridStatus** — todas citadas
 como fuentes secundarias en `intel/market.md` de este pase, que es **exactamente la señal de que
 el conocimiento del plano hoy se compra, no se clona**.
+
+## Pase 29 (2026-12-03) — la vertical del almacenamiento geológico **no existe como plataforma**, y es la duodécima confirmación de que no hay ERP de utility abierto
+
+Sondeé la capa de plataforma con cuatro consultas al API de búsqueda de GitHub
+(`carbon registry platform open source`, `emissions reporting platform open
+source`, `carbon accounting platform`, `well data management open source
+subsurface`). **No apareció ni una plataforma de gestión de permisos de
+almacenamiento, de expedientes MRV o de ciclo de vida de sitio.** Lo que
+devolvieron las consultas:
+
+| Repo devuelto | ★ | Licencia | Push | Por qué NO es la vertical |
+| --- | ---: | --- | --- | --- |
+| [ibuilder/massing](https://github.com/ibuilder/massing) | 141 | MIT | 2026-12-02 | Contabilidad de carbono **de edificación**, no de almacenamiento geológico |
+| [GenerateNU/arenius](https://github.com/GenerateNU/arenius) | 9 | MIT | 2025-04-22 | Huella corporativa para pymes; fuera de plano |
+| [awelist/awesome-carbon-accounting-offsets](https://github.com/awelist/awesome-carbon-accounting-offsets) | 7 | sin SPDX | 2026-09-06 | Lista curada, no plataforma |
+| [ishandutta2007/Awesome-Carbon-Capture-Monitoring](https://github.com/ishandutta2007/Awesome-Carbon-Capture-Monitoring) | 0 | MIT, 1.068 B `68c2844b7dc2` | 2026-10-01 | Lista curada del plano correcto; **y ella misma declara que la contabilidad de carbono empresarial con ingesta automática y flujos de divulgación regulatoria «remains primarily commercial territory»** |
+
+Esa última cita es el dato de la vertical: **la propia lista curada del dominio
+reconoce que la capa de reporte regulatorio es territorio comercial.** No es que
+yo no la haya encontrado; es que quien cataloga el dominio dice que no está.
+
+### El patrón de los sistemas incumbentes, que ya es una propiedad de esta KB
+
+Pase 28 registró que los sistemas de energía incumbentes modelan **el dinero y el
+ticket, nunca al sujeto protegido ni la obligación**. Aquí reaparece
+transformado: los sistemas de subsuelo modelan **la roca y el fluido, nunca el
+expediente**. En ambos casos el software existente representa el objeto
+*físico-económico* de la operación y omite el **objeto jurídico** que la hace
+legal. Y el objeto jurídico es justo lo que tiene fecha límite y titular
+nombrado — es decir, lo que se puede vender.
+
+### Qué sí se puede customizar, y con qué se integra
+
+No hay vertical, pero hay dos sustratos reales sobre los que montar una:
+
+1. **La cadena Jutul (MIT)** para la física —
+   [JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl) +
+   [PyJutulDarcy](https://github.com/sintefmath/PyJutulDarcy) — porque es lo
+   único permisivo, vivo e institucional del plano.
+2. **[asw84/Permit2Plume](https://github.com/asw84/Permit2Plume)** (MIT, 0★) como
+   patrón de ingesta del expediente público, por su etiquetado de procedencia
+   (`published` / `derived` / `assumed` / `calibrated`).
+
+⚠️ **DUODÉCIMA CONFIRMACIÓN, Y HAY QUE DECIRLA CON SU LÍMITE:** sigue sin existir
+ERP/CRM de utility abierto; Apache OFBiz (Apache-2.0) y Odoo (Community LGPL-3.0,
+**no MIT**) no modelan nada de este plano. **Declaro el alcance de mi
+comprobación: no busqué módulos de terceros de OFBiz ni del *app store* de Odoo
+para gestión de permisos ambientales. Es un hueco de mi cobertura, no una
+ausencia demostrada del producto.**

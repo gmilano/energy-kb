@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -1198,6 +1198,47 @@ pieza que importa.**
 **Límite duro que se escribe en la portada:** la guía **NERC** trata la IA como **soporte a la
 decisión, no como controlador autónomo de red** (ya registrado en esta KB). **Ninguna propuesta
 de este plano oferta un lazo cerrado sobre despacho ni sobre oferta vinculante.**
+
+#### Pase 29 (2026-12-03) — North America · almacenamiento geológico: **la autoridad del permiso cambió de manos siete veces y el software del expediente sigue sin existir**
+
+La oportunidad en NA de este plano no es tecnológica: es **jurisdiccional**. El
+permiso Class VI del programa UIC es el documento que habilita inyectar CO2, y
+quién lo revisa ha cambiado siete veces. **Colorado obtuvo la primacía de la EPA
+por regla final de octubre de 2026, efectiva el 12 de noviembre de 2026**: la
+ECMC pasa a ser autoridad de permiso y *enforcement*, **salvo en tierras
+indígenas, donde la EPA la retiene**. Es el **séptimo** estado, tras Luisiana,
+Virginia Occidental, Wyoming, Arizona, Dakota del Norte y Texas. La EPA conserva
+supervisión federal bajo la Safe Drinking Water Act, y la primacía **no aprueba
+ningún proyecto**: cambia quién revisa y fiscaliza.
+
+**Por qué eso es un mercado.** Siete autoridades distintas revisando el mismo
+tipo de expediente técnico producen **siete criterios de suficiencia**, y ninguna
+publica un validador. El operador multiestado necesita un expediente que sea
+defendible ante la autoridad que le toque. Colorado, además, **no tiene aún pozos
+Class VI activos**: un permiso emitido por la EPA y otro proyecto en revisión
+técnica que **se traslada a la ECMC** — es decir, hay expedientes vivos cambiando
+de revisor ahora mismo.
+
+⚠️ **PRECISIONES QUE EVITAN VENDER DE MÁS:** (a) Utah figura como aprobación
+**propuesta** el 2026-10-29 y **no localicé decisión final** — no es primacía
+vigente; (b) las fuentes discrepan un día sobre el anuncio de Colorado (12 vs 13
+de octubre) y **no leí el Federal Register**.
+
+**Contexto de demanda, que es el que paga.** FERC ordenó el **18 de junio de
+2026** a seis RTO/ISO mejorar y acelerar la integración de grandes consumidores
+como centros de datos; los hiperescalares anunciaron **más de 600.000 M USD** de
+inversión en IA sólo para 2026; y se prevé retirar **~11 GW** de capacidad en
+2026, mayormente carbón y gas. Para el plano importa por una razón concreta: el
+CCS es la vía por la que una planta térmica existente puede seguir operando bajo
+presión de demanda de IA. ⚠️ Una lectura de agosto de 2026 indica que **ninguna
+comisión estatal de servicios públicos había abordado específicamente la IA
+operativa en utilities** — el vacío regulatorio es del lado de la IA, no del CCS.
+
+**Capa abierta medida en NA:** el único repo del plano que toca el expediente es
+[asw84/Permit2Plume](https://github.com/asw84/Permit2Plume) (MIT, **0★**), y
+reconstruye un expediente de la EPA en lugar de producirlo. La herramienta de
+referencia del DOE/NETL, `NRAP-Open-IAM`, **no está en GitHub** (404 en
+`ls-remote`): vive en GitLab y en el EDX de NETL bajo petición por correo.
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -2559,6 +2600,74 @@ a nivel UE**. Una publicación de la Comisión de **enero de 2026** sobre IA en 
 recomienda guía sectorial específica sobre **AI Act y GDPR** en energía y un marco unificado para
 **flexibilidad de demanda dirigida por IA**. ⚠️ **NO SE PUDO CONFIRMAR si la Hoja de Ruta del
 2T-2026 se publicó.** Hueco declarado, no cobertura.
+
+#### Pase 29 (2026-12-03) — EMEA · almacenamiento geológico: **la única región con una CIFRA OBLIGATORIA y un titular nombrado, y la cifra está en disputa al doble**
+
+EMEA es la región donde este plano tiene **una obligación cuantificada con
+sujetos identificados**, lo que no ocurre en ninguna otra. El Net-Zero Industry
+Act fija **50 Mt/año de capacidad de inyección de CO2 operativa para 2030** y
+reparte la obligación entre **44 productores de petróleo y gas identificados por
+la Comisión**. La capacidad sólo cuenta si está en un sitio **con permiso bajo la
+Directiva 2009/31/CE** y **disponible para el mercado** en 2030. Y la Comisión ya
+dictaminó: la comunicación **COM(2026) 252, de 28 de mayo de 2026**, concluye que
+las contribuciones proyectadas por los productores **no muestran avance
+suficiente**.
+
+**La disputa, que es el entregable.** Las proyecciones a 2030 difieren casi al
+doble y conviven en documentos oficiales y sectoriales:
+
+| Fuente | Capacidad proyectada a 2030 | Naturaleza |
+| --- | --- | --- |
+| *Briefing* de la CCSA sobre el informe de la Comisión | **hasta 33,1 Mtpa** | asociación sectorial |
+| Análisis de 33 sitios planificados (Enerdata) | **~60 Mt/año** (rango medio) | consultora, condicionado a FID a tiempo |
+| Obligación NZIA | **50 Mt/año** | vinculante |
+
+Una obligación de 50 entre una estimación de 33 y otra de 60 **es exactamente el
+hueco donde se vende un expediente de reconciliación por sitio**, marcando cuáles
+dependen de una decisión final de inversión pendiente.
+
+**Palanca adicional poco explotada:** el NZIA obliga a los Estados miembros a
+**publicar los datos geológicos** de sitios potenciales de almacenamiento. Es
+insumo público, gratuito y por Estado miembro — el sustrato de cribado.
+
+⚠️ **LÍMITES DECLARADOS:** (a) **no encontré ningún texto de propuesta
+legislativa para reformar la Directiva 2009/31/CE**; la actualización documental
+localizada es la **guía revisada del 23-jul-2024**. No vender una reforma en
+curso. (b) `eur-lex` sólo se alcanzó por resultado de búsqueda; **el PDF primario
+no se leyó** — undécimo pase consecutivo de la flota sin texto regulatorio
+primario.
+
+**Contexto de política digital que afecta al encargo.** La **Hoja de Ruta
+Estratégica para la Digitalización y la IA en el Sector Energético**, adoptada el
+**3 de junio de 2026**, es **comunicación no vinculante** pero señala cambio
+regulatorio a 2030, y su texto reivindica que la UE conserve **control soberano**
+sobre las soluciones digitales, modelos y algoritmos de los que depende su
+sistema energético. Asignación modesta: **~75 M EUR** a IA en energía y **~190 M
+EUR** a soluciones digitales energéticas más amplias (Horizonte Europa). Se firmó
+una **declaración de intenciones de catorce asociaciones industriales europeas**,
+con acuerdo modelo esperado en el **segundo semestre de 2026**. ⚠️ Una fuente
+menciona una propuesta de modificación del Reglamento del Mercado Eléctrico el
+**17-jul-2026**: **no confirmada en fuente primaria**.
+
+**Reino Unido, con el estado real de las FID.** Track-1 pasó FID: contratos del
+East Coast Cluster firmados el **10-dic-2024** y HyNet el **24-abr-2025**, con
+arranque previsto en **2028**. Track-2 (Acorn, Viking) tiene apoyo pero **sin FID
+confirmada**: **9.400 M GBP** comprometidos para CCUS en el período de la
+Spending Review y **200 M GBP** anunciados para que Acorn alcance FID, con
+calendario declarado sólo como «later in this Parliament subject to readiness and
+affordability». ⚠️ **No localicé información de licencias de almacenamiento de la
+NSTA para 2026: hueco declarado.**
+
+**Capa abierta medida en EMEA — y es la mejor del mundo en este plano.** El único
+stack permisivo, institucional y vivo es europeo:
+[sintefmath/JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl) (MIT,
+171★, SINTEF Digital, Noruega) con
+[Jutul.jl](https://github.com/sintefmath/Jutul.jl) (MIT, 80★) y
+[PyJutulDarcy](https://github.com/sintefmath/PyJutulDarcy) (MIT, 35★), más
+[CO2BLOCK](https://github.com/ImperialCollegeLondon/CO2BLOCK) (Imperial College,
+**dominio público**). **La región que tiene la obligación cuantificada es también
+la que tiene el software permisivo. Esa coincidencia no se repite en ningún otro
+plano de esta KB.**
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -3859,6 +3968,67 @@ En Japón, **no hay nada que clonar**: la capa de acceso a EPRX es alcance factu
 **Australia (NEM)** ni **ASEAN**; no se encontró nada sobre la adopción de **JEPX** como cosa
 distinta de EPRX; y no se ubicó **regulación específica de IA en energía** para ningún país APAC
 en esta ventana.
+
+#### Pase 29 (2026-12-03) — APAC · almacenamiento geológico: **el único régimen del mundo que NOMBRA al receptor del sitio a 30 años, y cero repositorios en toda la región**
+
+APAC aporta a este plano el mecanismo regulatorio más singular que esta KB ha
+medido en cualquier industria: **la transferencia legal del sitio a un organismo
+público nombrado, con el monitoreo financiado por el operador**.
+
+**Japón.** La *CCS Business Act*, aprobada en mayo de 2024, somete el
+almacenamiento a **licencia** y el transporte por tubería a **notificación**; sus
+disposiciones de almacenamiento y tubería entraron en vigor el **22 de mayo de
+2026**, completando su entrada en vigor. Al terminar el proyecto, **los derechos
+de almacenamiento se transfieren a JOGMEC**, y el operador paga contribuciones
+para que JOGMEC pueda financiar **30 años** de monitoreo, medidas de emergencia y
+mantenimiento de pozos y estructuras remanentes. JOGMEC seleccionó **nueve**
+proyectos avanzados. Exportar CO2 para almacenamiento bajo lecho marino exige
+**acuerdo bilateral** bajo la enmienda de 2009 al Protocolo de Londres, y Japón
+los está negociando. ⚠️ El tramo de los 30 años proviene de una **guía en
+borrador** cuyo plazo de comentarios cerró el **31 de octubre**: **no confirmada
+como final**.
+
+**Por qué es comercialmente distinto a todo lo demás del plano.** En NA y EMEA el
+obligado presenta un expediente a un revisor. En Japón el obligado **entrega el
+activo y su vigilancia a un tercero público por tres décadas**. Eso exige un
+*libro de traspaso* continuable por otra organización — versionado, con
+procedencia y con el modelo recalibrable. Es un entregable de software, no un
+informe.
+
+**Malasia.** **CCUS Act 2025 (Act 870)**, aprobada en marzo de 2025 y promulgada
+el **1 de agosto de 2025**, aplicable expresamente **sólo a Malasia peninsular y
+al Territorio Federal de Labuán**. Creó la **Agencia CCUS de Malasia** para
+permisos y supervisión; los reglamentos de permisos y licencias *offshore*
+entraron en vigor el **1 de octubre de 2025**. Objetivo reportado de **hasta seis
+hubs** y **RM 170.000 M** de inversión a 2050.
+
+**Indonesia.** Regulación ministerial **16/2024** (autorización de exploración de
+recursos de almacenamiento geológico, almacenamiento y transporte de CO2),
+**PP 28/2025** de licenciamiento basado en riesgo (**5-jun-2025**) y **Perpres
+110/2025** sobre valor económico del carbono. ⚠️ **No confirmé ninguna *Perpres*
+de 2026 sobre CCS: hueco declarado, no ausencia.**
+
+**Australia.** Regulaciones de inyección y almacenamiento de GEI de **Australia
+Occidental en vigor desde el 28 de mayo de 2026** (onshore y tierras sumergidas);
+*offshore* en aguas del Commonwealth bajo la **OPGGS Act 2006**, con revisión del
+régimen publicada en **septiembre de 2026**. La acreage de almacenamiento se
+libera **por separado** de la de petróleo. **17 permisos** de evaluación de
+almacenamiento activos y **19 proyectos** a marzo de 2026, con **dos en operación
+comercial (Gorgon y Moomba)**. El **Safeguard Mechanism** es el motor de demanda.
+⚠️ Los conteos provienen de fuentes y fechas distintas.
+
+**Contexto regional de IA en energía.** Adopción **fragmentada y mayormente
+piloto** en ASEAN, aplicada a activos individuales más que a planificación de
+sistema; ahorros modelados de **45.000–67.000 M USD** en 2026–2035; **17x** de
+crecimiento de infraestructura de IA en el Sudeste Asiático a 2030 con hasta
+**15 GW** de despliegue energético asociado; y barreras identificadas por la IEA:
+**apoyo político débil, sistemas de datos fragmentados, brechas de competencias y
+ciberseguridad**. ⚠️ Estas cifras son proyecciones de informes sectoriales.
+
+**CAPA ABIERTA MEDIDA EN APAC: CERO REPOSITORIOS on-plane.** La región con el
+régimen más exigente del mundo —y con dos marcos nuevos en vigor en los últimos
+quince meses— **no tiene un solo repositorio de almacenamiento geológico**. Todo
+el tooling permisivo medido es noruego y británico.
 ### LATAM
 
 #### 🆕 Pase 28 (2026-12-02) — LATAM · el hogar protegido: **la titularidad existe por ley y 10,4 M de familias no la reciben — el hueco es de INSCRIPCIÓN, no de modelado**
@@ -5573,6 +5743,55 @@ mayor en funciones analíticas que en automatización de campo** — sexta confi
 y esta capa es analítica.
 
 
+
+#### Pase 29 (2026-12-03) — LATAM · almacenamiento geológico: **Brasil tiene el decreto en vigor y la garantía financiera es la pieza vendible; el resto de la región es hueco declarado**
+
+**Brasil, y es lo más accionable del plano en LATAM.** El **Decreto 13.095/2026**,
+publicado el **13 de agosto de 2026**, reglamenta las disposiciones de CCS de la
+**Ley 14.993/2024** («Combustible del Futuro»). Capturar, transportar por ducto y
+almacenar geológicamente CO2 **depende de autorización de la ANP**, estructurada
+en dos fases: **investigación y evaluación**, y **operación de almacenamiento**.
+La ANP fija condiciones técnicas y el procedimiento de autorización, regulación,
+fiscalización y **cierre**, y **puede exigir garantías financieras para todas las
+etapas, incluidos desmantelamiento y monitoreo**. Enumera de forma no exhaustiva
+BECCS, BECCUS, CCS, CCUS, DACCS y DACCUS. **La autorización de la ANP no exime
+del licenciamiento ambiental.**
+
+**La pieza vendible, y es financiera antes que técnica.** Una **garantía
+financiera exigible que cubre el monitoreo post-cierre** depende del modelo de
+pluma y de su incertidumbre: cuanto peor acotada la pluma, mayor la garantía.
+Eso convierte la calibración del modelo en **una partida de balance**. Es el
+mismo mecanismo que esta KB encontró en retail (una fórmula sobre datos
+transaccionales es la parte que se vuelve código) aplicado a geología.
+
+⚠️ **ESTADO, SIN ADORNAR:** la ANP **sigue desarrollando la reglamentación de
+detalle**, así que hoy se vende **preparación de expediente y método de cálculo**,
+no cumplimiento de un reglamento final. Brasil avanza el **primer proyecto
+comercial de CCS de Sudamérica** por la vía etanol-a-CCS.
+
+**El resto de la región: HUECO DECLARADO, NO POCA ACTIVIDAD.**
+
+| País | Estado medido | Naturaleza del hallazgo |
+| --- | --- | --- |
+| México | La Ley de Planeación y Transición Energética **reconoce** el CCS (art. III fr. XXVI); **sin proyectos CCUS a gran escala**; actividad medida a nivel **estatal** (impuesto al carbono y compensaciones de Colima) | Marco de reconocimiento, no de permiso |
+| Argentina | **Sin marco legal específico** para almacenamiento permanente de CO2 y **sin instalaciones comerciales**, pese a cuencas sedimentarias con potencial a gran escala | Ausencia confirmada por fuente |
+| Colombia | No localicé regulación de almacenamiento geológico; estaba **cerrando reglas de su ETS** antes de publicar decretos de implementación | **Hueco de mi cobertura** |
+| Chile | Sólo aparece trabajo de reglas operativas del **Artículo 6** — que es **mercado de carbono, NO almacenamiento geológico** | **No presentarlo como CCS** |
+
+**Contexto de demanda regional.** ~**2.340 MW** de capacidad instalada de centros
+de datos a inicios de 2026, creciendo **15–20 % anual**, y el límite es la
+**capacidad de suministro y red**, no la demanda. La región genera cerca del
+**70 %** de su electricidad con fuentes limpias, por encima de la media global.
+Eletrobras trabaja con C3.ai para monitorear y responder a fallos de red en
+tiempo real; Chile usa IA para despacho y pronóstico de irradiancia solar. OLADE
+identifica como brechas regionales: **redes, regulación, talento especializado,
+conectividad y sostenibilidad**. ⚠️ Cifras indicativas de prensa sectorial y
+consultoras.
+
+**CAPA ABIERTA MEDIDA EN LATAM: CERO REPOSITORIOS on-plane.** Brasil tiene el
+decreto más completo de la región y **ni un repositorio**. Nótese el contraste
+con el pase 28, donde LATAM sí tenía artefacto (un repo MIT de una persona para
+pobreza energética): **aquí no hay ni eso**.
 ## Posicionamiento Globant
 
 1. **No competir con GridOS ni EcoStruxure.** Posicionarse como el integrador que pone una capa
@@ -5598,6 +5817,51 @@ y esta capa es analítica.
    encontrado es **GPL-3.0** (`OPM Flow`, `equinor/ert`). El entregable propietario sólo existe si
    el simulador queda como sistema de registro aparte. Presupuestar la integración desde el día uno.
 
+
+### Pase 29 (2026-12-03) — posicionamiento en almacenamiento geológico: **tomar la física europea y construir el expediente que falta en las cuatro regiones**
+
+La asimetría de este plano es la más limpia que ha medido esta KB y define el
+posicionamiento sin ambigüedad:
+
+- **La física está resuelta, es permisiva y está viva**, y es europea:
+  [JutulDarcy.jl](https://github.com/sintefmath/JutulDarcy.jl) (MIT, 171★, push
+  el día de la medición) con su **modelo CO2-brine especializado**,
+  [Jutul.jl](https://github.com/sintefmath/Jutul.jl) (MIT, 80★),
+  [PyJutulDarcy](https://github.com/sintefmath/PyJutulDarcy) (MIT, 35★) y
+  [CO2BLOCK](https://github.com/ImperialCollegeLondon/CO2BLOCK) (dominio
+  público).
+- **El expediente regulatorio no existe en código abierto en ninguna región.** La
+  capa agéntica es **cero medido con seis consultas**; el único repo que toca el
+  expediente ([Permit2Plume](https://github.com/asw84/Permit2Plume), MIT) tiene
+  **0★** y lo **reconstruye** en vez de producirlo.
+- **Todo lo maduro alternativo es copyleft** (PorePy 327★ GPL-3.0, GEOS 301★
+  LGPL-2.1, OPM 184★ GPL-3.0), de modo que el camino permisivo es estrecho y
+  está identificado.
+
+**Lo que Globant puede vender mañana, por región:** expediente Class VI
+multiestado defendible ante **siete autoridades distintas** (NA); expediente de
+reconciliación de capacidad NZIA entre **33,1 y ~60 Mtpa** contra una obligación
+de **50 Mt/año** (EMEA); **libro de traspaso a 30 años** para la transferencia a
+JOGMEC (APAC); y **cálculo de garantía financiera de cierre** trazado a los
+supuestos del modelo para la autorización ANP en dos fases (LATAM).
+
+**La barrera de entrada de este plano, y es una quinta además de las cuatro ya
+catalogadas por la flota.** Tras la *acreditación* (DSA art. 40), la
+*incorporación/nacionalidad* (CAC), la *certificación/lista de dispositivos
+aprobados* (DPP/AMWA) y el *incumbente a honorarios de contingencia* (retail
+p23), aquí la barrera es **EL INSUMO RETENIDO**: el regulador publica el
+*resultado* (pluma, Área de Revisión, calendario de inyección) y retiene el
+*modelo geocelular* y parte de los datos constitutivos. Ninguna de las cuatro
+anteriores es un problema de datos; ésta sí. **No se dislodga con software ni con
+precio: se dislodga con procedencia declarada** — por eso el etiquetado
+`published`/`derived`/`assumed`/`calibrated` es el núcleo del entregable y no un
+adorno.
+
+**Riesgo de alcance que hay que declarar al cliente.** Una reconstrucción desde
+el registro público demuestra **reproducibilidad física, no unicidad del modelo
+ni seguridad del sitio**. Vender lo segundo es insostenible técnica y
+jurídicamente, y el propio README de Permit2Plume lo dice por escrito. El
+producto es **un expediente auditable con supuestos declarados**, no un dictamen.
 ## Tamaño de mercado: la dispersión es el dato (actualizado en el cuarto pase, 2026-11-20)
 
 Cuatro fuentes consultadas en este pase dan cifras **irreconciliables** para el mismo mercado
@@ -5736,6 +6000,35 @@ esta KB aplica a las licencias se aplica igual a las cifras de venta.
 **Dónde se usa**: en `verticals/solutions.md` §2 del pase 18, como reencuadre de la hoja de
 evaluación del cliente. No como argumento de precio.
 
+
+### Pase 29 (2026-12-03) — tamaño del mercado CCUS: **tres cifras para 2026 con un spread de 1,6x, y la dispersión viene de la definición**
+
+Igual que en TPM (retail) y en los porcentajes de deducción, la dispersión **es**
+el dato. Para 2026, tres casas dan tres cifras con **tres alcances distintos**:
+
+| Cifra 2026 | Proyección | Alcance declarado |
+| --- | --- | --- |
+| **~4,8 Gusd** | 24,22 Gusd a 2035 | CCUS |
+| **~6,8 Gusd** | — | «industry size» CCUS |
+| **~7,78 Gusd** | 38,40 Gusd a 2035 | CCUS |
+
+Las proyecciones a 2035 van de **~15,20 Gusd** (CAGR 14,2 %) a **~30,7 Gusd**,
+con tasas de 14 % a 20 % anual. Y una definición **más estrecha** —CCS, sin
+utilización— da mucho menos: **3,2 Gusd en 2025**.
+
+⚠️ **CÓMO CITARLO:** como **rango de ~5–8 Gusd para 2026 con el alcance
+nombrado**, nunca como cifra única. Son informes de pago cuyas metodologías no se
+leyeron. El spread de 1,6x entre la cifra más baja y la más alta del mismo año se
+explica por si «utilización» entra o no en el perímetro. **Tercera industria en la
+que esta KB llega al mismo veredicto sobre cifras de mercado: publicar rango y
+alcance, no punto.**
+
+**El número que de verdad manda en este plano no es el de mercado, es el
+obligatorio:** **50 Mt/año de capacidad de inyección operativa en la UE para
+2030**, repartidos entre **44 productores nombrados**, con la Comisión declarando
+en **COM(2026) 252 (28-may-2026)** que el avance proyectado **no es suficiente**.
+Una obligación con sujeto y fecha mueve presupuesto de forma más predecible que
+un TAM.
 ## Nota de método sobre las fuentes de este documento
 
 Lo verificado de **primera mano** en esta KB es exclusivamente lo que vive en GitHub: licencias,
