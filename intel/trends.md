@@ -3801,3 +3801,110 @@ error concreto y grave: el censo interno de la KB daba **`REC` = 22 apariciones*
 «precedente», «rectificada», «receipt»). **Contarlas habría declarado cubierto un plano que estaba
 en cero.** Serie completa de la flota: retail 23 (`tenan`), enterprise 35 (`egress`), enterprise 36
 (`GloBE`), energy 29 (`CCS` → *Claude Code Stats*), **energy 30 (cuatro siglas en un solo plano)**.
+
+## T157 — ★★★ El software abierto de un deber probatorio aparece donde el verificador es **el cliente**, no donde es el regulador (pase 31, 2026-12-04)
+
+Es el hallazgo de fondo del pase 31 y es reutilizable en las doce industrias de la flota.
+Dos regímenes, mismo objeto físico —un cargador público—, resultado opuesto en software abierto:
+
+| Régimen | Qué exige | ¿A quién se le debe la prueba? | Repos abiertos medidos |
+|---|---|---|---|
+| **23 CFR 680** (EEUU) | un **número**: >97 % de uptime por puerto | **al regulador** | **0** |
+| **Eichrecht** (Alemania) | un **artefacto firmado que el conductor pueda verificar él mismo** | **al cliente final** | **14**, incluida una familia de 7 mantenida el mismo día |
+
+**La diferencia no es tamaño de mercado, PIB ni madurez: es quién verifica.** Cuando el
+verificador es el regulador, una hoja de cálculo interna satisface el deber y el software se queda
+privado. Cuando el verificador es el cliente, **hace falta una herramienta distribuible** — y eso
+es lo que se publica en abierto. **Regla de prospección: ante un plano regulatorio nuevo, antes de
+censar GitHub, pregúntate a quién se le debe la prueba. Si es al regulador, espera cero y no lo
+leas como inmadurez del sector.** Refina T37 (convergencia en «acceso condicional») añadiendo el
+eje del destinatario de la prueba, y da la causa que T30 dejó sin explicar.
+
+## T158 — Una constante de licencia sin su receta de normalización **no es comparable entre pases** (pase 31, 2026-12-04)
+
+El pase 24 de automotive publicó un cuerpo MIT normalizado de **1.020 B / `fe2a9817987f`** y un
+Apache de **9.129 B / `59d8f0ba87ad`**. En este pase:
+
+- **El MIT replicó exactamente, 7 ficheros de 7**, con cinco tamaños crudos distintos
+  (1.050-1.090 B) → **1.020 B / `fe2a9817987f`**. **Y la receta se recuperó**: hay que quitar la
+  línea `Copyright`, **quitar también la línea de título `MIT License`** y colapsar el espacio en
+  blanco. El paso del título vale **12 bytes** y era el que faltaba. Sin él sale
+  **1.032 B / `7c9b48b52dec`**; borrando todo el espacio en blanco sale **859 B / `eaf9b7a559ea`**.
+  **Tres recetas razonables, tres constantes, un solo texto.**
+- **El Apache NO se pudo reproducir** con tres recetas, y **no porque el texto esté modificado**:
+  con control positivo externo de `kubernetes/kubernetes` y `apache/kafka` —cuyo Apache nadie
+  discute— el cuerpo normalizado sale **idéntico en 5 de 5** (**9.007 B / `f87b9863f290`**).
+  El texto es canónico; **la discrepancia es 100 % de receta**.
+
+**Formulación: la INVARIANCIA del cuerpo normalizado es real y ha replicado en siete industrias;
+el VALOR de la constante es propiedad de la receta, no del texto.** Publicar la constante sin sus
+pasos produce **falsos positivos de «cuerpo reescrito»** — exactamente el diagnóstico que el pase
+24 usó para acusar a un repo de Apache alterado. **Desde este pase, toda constante de licencia de
+esta KB se publica con sus tres pasos de normalización al lado.**
+
+## T159 — El campo `size` de la respuesta de búsqueda detecta el **repositorio descrito y no commiteado**, gratis (pase 31, 2026-12-04)
+
+Clase de artefacto nueva para esta KB, y distinta del «catálogo de agentes fabricado en serie» del
+pase 30 (allí había código real con `tests/`): aquí **no hay nada**.
+`laporte-0/EV_Charging_RAG_Assistant` se indexa con una descripción de **232 caracteres** que
+nombra FastAPI, Elasticsearch, Azure AKS, Terraform, Helm y Argo CD, aparece en la misma página de
+resultados que el código real, y **`git ls-remote` devuelve CERO REFS: el repositorio no tiene ni
+un commit.** La descripción es el artefacto completo.
+
+**El instrumento es barato y viaja dentro de la propia respuesta de `search/repositories`: el
+campo `size` vale 0.** No hace falta una segunda llamada. Tasa medida de `size=0` por consulta en
+este plano: `ocmf` 3/33 (9 %), `charger uptime` 2/32 (6 %), `afir charging` 1/6 (17 %),
+`eichrecht` 0/12. **Filtrar `size==0` en el censo, siempre.**
+
+Corolario de diagnóstico, con una autocorrección fechada detrás: **`git ls-remote --symref <repo>
+HEAD` no emite línea `ref:` para un repo vacío**, y eso se confunde con un repo inexistente.
+En este pase se anotó primero «repo muerto» y era falso — `git ls-remote` plano resuelve 3 de 3
+reintentos. **Un `--symref` vacío diagnostica *repo sin commits*, no *repo ausente*; y un solo
+fallo de `ls-remote` no prueba ausencia: hay que reintentar.**
+
+## T160 — Tercer modo de fallo del descubrimiento: la **granja de nombres cortos**, que cae justo sobre el caso que la regla `topic:` daba por seguro (pase 31, 2026-12-04)
+
+La regla del pase 24 de automotive decía: usa `topic:` cuando la etiqueta es un **acrónimo de
+dominio**; desconfía cuando es una **palabra común con homónimo técnico**. Este pase encuentra un
+tercer modo que **ataca el caso «acrónimo», el que la regla declaraba fiable**: un acrónimo
+**corto (≤4 caracteres)** es terreno de **okupación de nombres**.
+
+| Canal | total | Granja | % |
+|---|---|---|---|
+| `ocmf` (acrónimo desnudo, texto libre) | 33 | **14** | **42 %** |
+| `open charge metering format` (desplegado) | 9 | 0 | **0 %** |
+| `topic:ocmf` | 6 | 0 | **0 %** |
+| `topic:eichrecht` | 12 | 0 | 0 % |
+| `topic:ocpp` | 322 | 0 | 0 % |
+
+La firma es un **triple** y ninguna de sus patas basta sola: nombre = acrónimo + 1-4 letras
+aleatorias (`ocmfc`, `ocmfj`, `ocmfo`, `ocmft`, `ocmfh`, `ocmfqg`…), **propietario desechable**, y
+descripción **exactamente `content`** en 6 de los 14. **No son repos vacíos: cargan 1,6-8,6 MB** —
+GitHub como almacenamiento, indexado bajo el acrónimo del plano. **Las estrellas no los filtran
+(todos 0★) y `size` tampoco (son grandes).**
+
+**Y a esto se añade un cuarto modo, el más barato de todos y el que casi mató este plano antes de
+empezar: el acrónimo como substring de una conjugación española.** El censo de ancla de esta KB
+con `grep -ri afir` dio **91 aciertos** y habría declarado el plano «ya cubierto»; con `-w` dio
+**0**. Los 91 eran `afirmación`, `afirmar`, `afirma`, `afirmaciones`… Igual `NEVI` (raw 1 /
+word 0), y en GitHub `NEVI reporting` devuelve `sales-nevigator-dashborad` e
+`IMF_St_Kitts_Nevis_Analysis`. **REGLA: el censo de ancla de una KB en castellano se corre SIEMPRE
+con `-w`. Es la primera vez que el instrumento de autodefensa de esta KB falla, y falla hacia
+descartar lo virgen, que es el peor sentido.**
+
+## T161 — La prueba técnica de contratación como contaminante de corpus, y cae sobre la métrica central del plano (pase 31, 2026-12-04)
+
+`charger uptime` devuelve **32 repos** y **18 (56 %) son la misma prueba técnica de empleo** —el
+*coding challenge* «charger uptime» de Electric Era— subida por 18 candidatos distintos. Otros 2
+son homónimo de dominio (`charger` = cargador de móvil) y 2 tienen `size=0`. **Señal real ≤10.**
+
+Lo que lo hace más que anécdota: **el enunciado de esa prueba es literalmente el deber de
+23 CFR 680** («calcula el uptime de una estación a partir de informes de disponibilidad»).
+Es decir, **el único lugar donde el cálculo del plano está implementado dieciocho veces es una
+entrevista de trabajo, y en el mundo regulado hay cero productores**. Un censo ordenado por
+estrellas o por recencia leerá 18 copias de un ejercicio como «la comunidad del plano».
+
+**Regla: cuando una consulta devuelve muchos repos con el mismo nombre canónico y 0★, mira si el
+nombre es el de un enunciado de entrevista antes de contarlos como adopción.** Los marcadores
+fueron `coding-challenge-*`, `*-main` (copia del zip descargado) y el nombre de la empresa dentro
+del repo.

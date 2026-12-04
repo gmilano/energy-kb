@@ -2584,3 +2584,111 @@ de inicio de operación y requisitos de reporte**. Y sus metodologías cubren **
 demanda**: baterías, electrificación, respuesta de demanda y eficiencia energética. **Es decir: el
 certificado no es sólo del generador; el lado de la demanda también emite.** Que el repositorio que
 lo normaliza esté **archivado** es exactamente el síntoma que T155 explica.
+
+## Pase 31 (2026-12-04) — la capa fundacional de la **prueba** del punto de recarga: **la especificación normativa del plano es el repo más estrellado y NO TIENE LICENCIA**
+
+> Todo lo de abajo leído por bytes sobre `raw.githubusercontent.com`, con rama resuelta por
+> `git ls-remote --symref` repo a repo. **4 de 11 repos de este plano viven en `master`, no en
+> `main`** (SAFE-eV, los tres Chargy, Namoshek, SteVe, evcc): una sonda fijada a `main` habría
+> dado **siete 404 falsos**.
+
+### El hallazgo de licencias del pase: la norma que crea el deber es inlicenciable
+
+| Repo | Licencia **leída por bytes** | Qué aporta al plano | ★ | Último push | Región |
+|---|---|---|---|---|---|
+| [SAFE-eV/OCMF-Open-Charge-Metering-Format](https://github.com/SAFE-eV/OCMF-Open-Charge-Metering-Format) | 🔴 **SIN LICENCIA — ausencia confirmada por bytes** | **La especificación OCMF**: el formato de valor de contador firmado que la metrología legal alemana exige. **Es el repo más estrellado del plano** | **33** (19 forks, 12 issues) | 2026-10-15 | EMEA (DE) |
+| [OpenChargingCloud/ChargyDesktopApp](https://github.com/OpenChargingCloud/ChargyDesktopApp) | **AGPL-3.0** (34.465 B → norm. 33.498 B `f542f5ceda38`) | *Chargy*, la software de transparencia: **la única implementación completa del deber probatorio** | 11 | **2026-12-04** | EMEA (DE) |
+| [OpenChargingCloud/ChargyWebApp](https://github.com/OpenChargingCloud/ChargyWebApp) | **AGPL-3.0** | Chargy como WebApp | 2 | **2026-12-04** | EMEA (DE) |
+| [OpenChargingCloud/ChargyCore.TS](https://github.com/OpenChargingCloud/ChargyCore.TS) | **AGPL-3.0** | Núcleo TS compartido | 2 | **2026-12-04** | EMEA (DE) |
+| [tandemdrive/ocpi-tariffs](https://github.com/tandemdrive/ocpi-tariffs) | 🔴 **SIN LICENCIA — ausencia confirmada por bytes** (5 rutas probadas) | **Cálculo de tarifas OCPI**: la pieza que computa el precio que AFIR obliga a mostrar | **40** | 2025-03-19 | EMEA (NL) |
+| [road-labs/ocmf-js](https://github.com/road-labs/ocmf-js) | **MIT** (1.073 B → **1.020 B `fe2a9817987f`**) | OCMF en TypeScript/JavaScript | 3 | 2026-11-13 | EMEA (NL) |
+| [paul-ww/pyocmf](https://github.com/paul-ww/pyocmf) | **MIT** (1.073 B → 1.020 B `fe2a9817987f`) | OCMF en Python: parseo, validación y verificación de firma | 0 | 2026-10-26 | EMEA (DE) |
+| [Namoshek/OpenChargeMeteringFormat](https://github.com/Namoshek/OpenChargeMeteringFormat) | **MIT** (1.090 B → 1.020 B `fe2a9817987f`) | OCMF en .NET. Rama `master`, **estancada desde 2025-01-20** | 5 | 2025-01-20 | EMEA (DE) |
+| [hupe1980/ocmf](https://github.com/hupe1980/ocmf) | **MIT OR Apache-2.0** (dual, los dos ficheros HTTP 200) · la API dice **sólo Apache-2.0** | OCMF en Rust sin perturbar los bytes que cubre la firma | 0 | 2026-11-20 | EMEA (DE) |
+| [hupe1980/emob](https://github.com/hupe1980/emob) | **MIT OR Apache-2.0** (dual, byte-verificado) | Stack de e-movilidad en Rust; `emob-eichrecht` cierra firma → factura | 0 | **2026-12-04** | EMEA (DE) |
+| [BSVKey/ocmf-kit](https://github.com/BSVKey/ocmf-kit) | **Apache-2.0** (11.360 B; cuerpo **canónico**, ver control abajo) | Genera y comprueba OCMF firmado, con **13 formas de registro defectuoso** para probar el rechazo | 1 | 2026-10-29 | EMEA |
+| [ChargePi/ocmf-go](https://github.com/ChargePi/ocmf-go) | ⚠️ **sin licencia** | SDK OCMF en Go | 3 | 2026-07-20 | EMEA (SI) |
+| [alexander-vollmer/ladepreis-api](https://github.com/alexander-vollmer/ladepreis-api) | **MIT** (1.074 B → 1.020 B `fe2a9817987f`) | API REST libre de estaciones, **precios ad-hoc** y disponibilidad en Alemania: el dato que AFIR obliga a publicar, ya agregado | 0 | 2026-11-21 | EMEA (DE) |
+| [zipel/ChargingPrices](https://github.com/zipel/ChargingPrices) | **MIT** (1.068 B → 1.020 B `fe2a9817987f`) | Mapa de estaciones de Dinamarca con el precio/kWh vigente por operador | 0 | 2026-11-22 | EMEA (DK) |
+
+**El gradiente de licencia de este plano, y decide la arquitectura:** la **norma** es inlicenciable
+(sin licencia), la **verificación completa** es AGPL-3.0, y lo **permisivo son parsers** — MIT o
+Apache, útiles y pequeños. Es decir: **se puede leer y firmar el dato en permisivo, pero el
+artefacto que el regulador acepta como prueba está en AGPL**, y el formato mismo no se puede
+redistribuir con garantías. Toda receta de este pase separa esas tres capas por proceso.
+
+### ⚠️ La capa de protocolo de este plano YA ESTABA en esta KB — no se re-inventaria
+
+`evcc` (MIT, 7.692★, push 2026-12-04, rama `master`), `SteVe` (**GPL-3.0**, 35.147 B,
+1.155★, 502 forks), `mobilityhouse/ocpp` (MIT, 1.053★), `MicroOcpp` (MIT, 549★),
+`lbbrhzn/ocpp` (MIT, 417★), `ChargeTimeEU/Java-OCA-OCPP` (MIT, 381★), `lorenzodonini/ocpp-go`
+(MIT, 376★), `OCPP.Core` (GPL-3.0, 304★), `SAP/e-mobility-charging-stations-simulator`
+(Apache-2.0, 232★), `juherr/awesome-ev-charging` (CC0-1.0, 185★), `IZIVIA/ocpi-toolkit`
+(MIT, 1.050 B → 1.020 B, 38★). **`topic:ocpp` = 322 repos; `topic:ocpi` = 83.** Está citado para
+que las recetas puedan apoyarse en él, **no como hallazgo**: el pase 7 ya lo cerró.
+
+### Control de licencias del pase: dos constantes, una recuperada y otra NO — y eso es el hallazgo
+
+**(1) LA CONSTANTE MIT REPLICA ENTRE INDUSTRIAS, Y ADEMÁS SE RECUPERÓ SU RECETA.** El pase 24 de
+automotive publicó un cuerpo MIT normalizado de **1.020 B / `fe2a9817987f`**. Aquí, en energy,
+**7 ficheros MIT de 7 dan ese MISMO valor y ese MISMO hash**, con **cinco tamaños crudos
+distintos** (1.050, 1.068, 1.073, 1.074, 1.090 B):
+
+| Fichero | Crudo | Normalizado | Hash |
+|---|---|---|---|
+| `road-labs/ocmf-js` | 1.073 B | 1.020 B | `fe2a9817987f` |
+| `paul-ww/pyocmf` | 1.073 B | 1.020 B | `fe2a9817987f` |
+| `Namoshek/OpenChargeMeteringFormat` | 1.090 B | 1.020 B | `fe2a9817987f` |
+| `alexander-vollmer/ladepreis-api` | 1.074 B | 1.020 B | `fe2a9817987f` |
+| `zipel/ChargingPrices` | 1.068 B | 1.020 B | `fe2a9817987f` |
+| `evcc-io/evcc` | 1.090 B | 1.020 B | `fe2a9817987f` |
+| `IZIVIA/ocpi-toolkit` | 1.050 B | 1.020 B | `fe2a9817987f` |
+
+**LA RECETA, que el pase 24 no publicó y sin la cual la constante no es comparable:** (a) quitar
+la línea `Copyright ...`; (b) **quitar también la línea de título `MIT License`**; (c) colapsar
+todo el espacio en blanco a un solo carácter y recortar extremos. **El paso (b) es el que faltaba
+y vale 12 bytes.** Medido en el mismo fichero: con (a)+(c) sólo → **1.032 B / `7c9b48b52dec``**;
+con (a)+(b)+(c) → **1.020 B / `fe2a9817987f`**; borrando *todo* el espacio en blanco →
+**859 B / `eaf9b7a559ea`**. **Tres recetas razonables, tres constantes distintas, un solo texto.**
+
+**(2) LA CONSTANTE APACHE DEL PASE 24 NO SE PUDO REPRODUCIR, Y EL TEXTO ESTÁ PROBADO CANÓNICO.**
+Aquella constante era 9.129 B / `59d8f0ba87ad`. Con tres recetas razonables aquí salen
+**9.007 B / `f87b9863f290`** (cortar en `APPENDIX` + quitar copyright), 8.934 B / `26b29b5ad31c`
+(además sin bloque de título) y 10.056 B / `bc84cb6435e7` (texto íntegro sin copyright).
+**Ninguna da 9.129.** Y no es que el texto esté modificado: con **control positivo externo** de
+dos proyectos cuyo Apache nadie discute, el cuerpo normalizado es **idéntico en 5 de 5**:
+
+| Fichero Apache-2.0 | Crudo | Normalizado | Hash |
+|---|---|---|---|
+| `BSVKey/ocmf-kit` | 11.360 B | 9.007 B | `f87b9863f290` |
+| `hupe1980/ocmf` (`LICENSE-APACHE`) | 11.343 B | 9.007 B | `f87b9863f290` |
+| `OpenChargingCommunity/OpenChargingCommunityAPI` | 11.368 B | 9.007 B | `f87b9863f290` |
+| **`kubernetes/kubernetes` (control externo)** | 11.358 B | 9.007 B | `f87b9863f290` |
+| **`apache/kafka` (control externo, rama `trunk`)** | 11.358 B | 9.007 B | `f87b9863f290` |
+
+**Conclusión que la flota debe heredar: la invariancia del cuerpo normalizado es REAL y replica
+en siete industrias; el VALOR de la constante es una propiedad de la RECETA, no del texto. Una
+constante publicada sin su receta no es comparable entre pases y producirá falsos «cuerpo
+reescrito».** A partir de este pase, toda constante de licencia de esta KB se publica **con los
+tres pasos de normalización escritos al lado**. Los 25 B de dispersión cruda del Apache
+(11.343-11.368) y los 40 B del MIT (1.050-1.090) son la longitud del titular del copyright, nada más.
+
+### Hueco de canal, decimocuarto pase consecutivo — pero esta vez con el canal ciego IDENTIFICADO
+
+`curl -sI https://github.com/<repo>` devuelve **403 del proxy para TODO**, y eso **no es un 404**.
+Control: `kubernetes/kubernetes` (existe con certeza) → **403**; `gmilano/definitely-not-a-real-repo-xyz9`
+(no existe) → **403**. **Códigos idénticos: el canal no discrimina y su resultado no vale como
+verificación de existencia.** Los canales que **sí** discriminan y con los que está verificada cada
+fila de arriba: (a) `git ls-remote` — resuelve para los repos reales y **falla** para el inventado;
+(b) `raw.githubusercontent.com` — HTTP 200 sobre los ficheros de licencia; (c) `search/repositories`
+con `repo:<full_name>`. **Las lecturas por `gh api repos/<owner>/<repo>/...` están fuera del scope
+de esta sesión** («GitHub access to this repository is not enabled»), así que el árbol de ficheros
+no se pudo listar por API: todo lo de este pase sale de `raw`, `ls-remote` y `search`.
+
+> **Y una autocorrección del propio pase, registrada como precedente:** un primer `ls-remote --symref`
+> sobre `laporte-0/EV_Charging_RAG_Assistant` salió vacío y se anotó como «repo muerto». **Era
+> falso**: `git ls-remote` plano resuelve 3 de 3 reintentos. Lo correcto es lo que se publica:
+> el repo **existe y está VACÍO** (cero refs, `size=0 KB`), y `--symref ... HEAD` no emite línea
+> `ref:` porque **no hay HEAD que resolver**. **Un `--symref` vacío diagnostica repo sin commits;
+> NO diagnostica repo inexistente, y un solo fallo de `ls-remote` no prueba ausencia: hay que
+> reintentar.**

@@ -4369,3 +4369,203 @@ alcance crecerá. Y **todo lo anterior procede de análisis secundarios** (Myste
   `intel/market.md`), así que **las cifras de la consulta del GHG Protocol y los hitos de EnergyTag
   provienen de resúmenes secundarios**. Se citan con su fuente y con su discrepancia; **antes de
   cotizar, verificar en el sitio del normalizador.**
+
+## Recetas del pase 31 (2026-12-04) — el punto de recarga como punto de venta regulado
+
+> **La regla de arquitectura de este plano, y es la más estricta de la KB hasta ahora, porque hay
+> DOS piezas sin licencia y son las dos que un entregable necesita.** El gradiente medido es:
+> la **norma** del formato (OCMF, S.A.F.E. e.V., 33★) **sin licencia**; el **cálculo del precio**
+> (`tandemdrive/ocpi-tariffs`, 40★) **sin licencia**; la **verificación completa** (Chargy ×7)
+> **AGPL-3.0**; y lo **permisivo son parsers** (MIT ×6, Apache ×2, dual MIT-OR-Apache ×2).
+> Toda receta de abajo separa las tres capas por proceso y **dice qué hacer con las dos sin
+> licencia antes de empezar**, no después.
+>
+> ```
+> [Chargy AGPL-3.0 — verificador de referencia, DESPLEGADO SIN MODIFICAR, contenedor aislado]
+>                      ↕  (sólo ficheros OCMF y claves públicas por la frontera)
+> [Carril permisivo — emob/ocmf Rust (MIT OR Apache-2.0) + parsers MIT: firma → factura]
+>                      ↕
+> [Capa propia de expediente y agente — la que se entrega al cliente]
+> ```
+
+## Receta 101 — Motor de uptime conforme a **23 CFR 680** con **el libro de exclusiones como la pieza litigable** (North America / EE. UU., alcance por puerto)
+
+**El encargo.** No es un dashboard de disponibilidad: es el número defendible. La norma exige
+**>97 % por puerto**, calculado **mensualmente sobre los doce meses previos**, y **permite
+descontar** corte de red, vandalismo y mantenimiento programado. El índice de Paren sitúa la
+fiabilidad nacional en **93,9 (3T 2026)**, **3,1 puntos por debajo**: el deber no es aspiracional
+y el sector no lo cumple de media.
+
+**Por qué no existe hoy.** Medido: `23 CFR 680` → **0** repos; `charger uptime exclusion outage`
+→ **0**; `uptime excluded downtime EV` → **0**. El único repo real de NEVI
+(`jaksanders/NEVI-self-reporting-gap`, 0★, sin licencia) **analiza** la brecha de autorreporte,
+no la cierra. Y las 18 implementaciones que sí calculan uptime son **la prueba técnica de empleo
+de Electric Era**, sin exclusiones y sin prueba.
+
+**Cableado concreto.**
+
+1. **Ingesta de eventos del cargador** — `mobilityhouse/ocpp` (**MIT**, 1.053★, Python) como
+   servidor OCPP, o `lorenzodonini/ocpp-go` (**MIT**, 376★) si el despliegue es Go. Se persisten
+   `StatusNotification` y `MeterValues` crudos, **sin agregar**: el agregado destruye la prueba.
+2. **Almacén de eventos append-only** con marca de tiempo del cargador *y* del servidor. La
+   discrepancia entre ambas es el primer motivo de impugnación de un corte excluido.
+3. **Motor de cómputo con la norma como PARÁMETRO FECHADO** — el patrón que esta KB fijó en el
+   pase 26 para los indicadores de continuidad. Tres parámetros, no constantes en el código:
+   `umbral = 0,97`, `ventana = 12 meses móviles`, `cadencia_reporte`. **La cadencia va parametrizada
+   porque las fuentes discrepan** (trimestral vía §680.112 vs. fichero trimestral con prueba) y el
+   eCFR no se pudo leer en este pase.
+4. **Libro de exclusiones — ESTA es la receta.** Una tabla por evento con: tipo
+   (`grid_outage` | `vandalism` | `scheduled_maintenance`), ventana, **y el artefacto de prueba
+   adjunto** (ticket del operador de red, parte policial, orden de trabajo firmada). Regla dura:
+   **sin artefacto adjunto, la exclusión NO se aplica** y el minuto cuenta como caído. Eso es lo
+   que convierte el número en defendible.
+5. **Doble salida desde el mismo almacén** — informe federal NEVI **y** informe **CEC de
+   California**, porque los dos regímenes conviven sobre el mismo cargador y **sus fechas no
+   coinciden** (la CEC aplica a estaciones instaladas a partir del **2026-09-28** según su propia
+   página, con dos fechas alternativas circulando: ver `intel/market.md`). La fecha de instalación
+   del puerto es, por tanto, **un campo del modelo de datos**, no un dato de inventario.
+6. **Compuerta determinista antes de cualquier LLM.** El porcentaje lo calcula el motor. El LLM
+   **sólo** redacta la narrativa del informe y **sólo** se le pasa el resultado ya calculado.
+
+**Alcance declarado.** Aplica a puertos financiados con fondos del Título 23. La ley de
+asignaciones de **febrero de 2026 redirigió ~879 M USD** de NEVI no comprometidos: **la flota
+obligada es menor que en 2025**, y conviene dimensionar el encargo sobre puertos ya construidos.
+
+## Receta 102 — Expediente **Eichrecht** por el carril 100 % permisivo, con Chargy como verificador de referencia **sin modificar** (EMEA / Alemania)
+
+**El encargo.** Alemania es **el único régimen del mundo** que exige **valor de contador firmado**
+al inicio y al fin de la transacción, verificable por el propio conductor. Es el deber más fuerte
+del plano y el único que generó software.
+
+**El problema de licencia, y su solución exacta.** La implementación completa (*Chargy*, 7 repos,
+**AGPL-3.0**, los siete empujados **2026-12-04**) se entrega **al cliente final** por diseño —
+que es precisamente el supuesto que activa la AGPL. **La ruta limpia existe y la API de GitHub no
+la muestra:**
+
+- `hupe1980/emob` — **MIT OR Apache-2.0** (dual, byte-verificado: `LICENSE-MIT` y
+  `LICENSE-APACHE` los dos HTTP 200). Su *crate* `emob-eichrecht` cubre **firma de la estación →
+  línea de factura**.
+- `hupe1980/ocmf` — **MIT OR Apache-2.0** (la API reporta **sólo `Apache-2.0`** y **oculta la
+  disyunción MIT**). Lee OCMF *«sin perturbar los bytes que cubre la firma»*, que es la propiedad
+  que hace que la verificación no falle por reserialización.
+
+**Cableado.**
+
+1. **Emisión** — `steve-community/steve` (**GPL-3.0**, 35.147 B, 1.155★) con el **PR #2166**, que
+   añade soporte OCMF para valores firmados y acepta OCMF plano, OCMF en base64 y el envoltorio
+   JSON de OCPP 2.x. ⚠️ **Leer la revisión del PR antes de adoptarlo: tiene un hueco declarado —
+   los registros firmados sin ID de transacción se almacenan pero se omiten en el procesado.**
+   Como es GPL-3.0 y es servidor, va en su propio proceso.
+2. **Pruebas negativas antes que las positivas** — `BSVKey/ocmf-kit` (**Apache-2.0**) incluye un
+   contador simulado que emite **13 formas distintas de registro defectuoso**. **La ruta de
+   rechazo se prueba primero**: un verificador que acepta todo no es un verificador.
+3. **Verificación propia** en el carril dual Rust (`emob-eichrecht`), más `paul-ww/pyocmf`
+   (**MIT**) o `road-labs/ocmf-js` (**MIT**) según el lenguaje del resto del sistema.
+4. **Chargy desplegado SIN MODIFICAR**, en contenedor aislado, como **oráculo de referencia**: se
+   le pasan los mismos ficheros OCMF y se compara el veredicto contra el propio. Sin modificarlo
+   y sin enlazarlo, no hay obligación AGPL que alcance al entregable.
+5. ⚠️ **Antes de la primera línea: resolver la licencia de la especificación.** OCMF
+   (`SAFE-eV/OCMF-Open-Charge-Metering-Format`, 33★, 19 forks) **no tiene ningún fichero de
+   licencia** — ausencia confirmada por bytes en **2 ramas × 9 variantes de nombre y caja**.
+   Los parsers son MIT/Apache, pero **el formato que implementan no se puede redistribuir con
+   garantías**. Se escribe a S.A.F.E. e.V. y se deja constancia; **es un riesgo de proyecto, no una
+   nota al pie.**
+
+## Receta 103 — Capa de legibilidad de precio **AFIR art. 5**, con la ausencia de licencia del motor de tarifas resuelta de entrada (EMEA, con variante LATAM)
+
+**El encargo, y lo pide el regulador y el consumidor a la vez.** AFIR (UE 2023/1804), aplicable
+desde **2024-04-13**, obliga a mostrar el **precio por kWh antes de iniciar la sesión** en puntos
+**≥50 kW**, y a revelar los componentes **en orden fijo** (kWh → minuto → sesión → resto) por
+debajo de 50 kW. Pero el **BEUC** documenta en 2026 que la transparencia **sigue fallando en la
+práctica**: información fragmentada, difícil de interpretar o excesivamente técnica, con amplia
+dispersión de precios ad hoc en los Países Bajos. **La norma se cumple formalmente y el conductor
+sigue sin poder comparar: ahí está el producto.**
+
+**Cableado.**
+
+1. **Cálculo de la tarifa** — `tandemdrive/ocpi-tariffs` (**40★**, la segunda pieza más estrellada
+   del plano). ⚠️ **SIN LICENCIA, confirmado por bytes en 5 rutas.** Dos salidas, se elige antes
+   de empezar: (a) pedir licencia al autor y documentar la respuesta; (b) **reimplementar el
+   cálculo** contra la especificación OCPI de tarifas — el patrón «agente reimplementado, no
+   importado» de la Receta 74. **No se usa tal cual en un entregable.**
+2. **Datos de precio y disponibilidad** — `alexander-vollmer/ladepreis-api` (**MIT**, DE) y
+   `zipel/ChargingPrices` (**MIT**, DK) como fuentes nacionales ya agregadas; `IZIVIA/ocpi-toolkit`
+   (**MIT**, 38★, Kotlin) o `BitzArt/OCPI.Net` (**MIT**, 28★) para hablar OCPI con los operadores.
+3. **Normalización al orden del art. 5** — la salida es exactamente la secuencia que el reglamento
+   impone, con **la potencia del punto como discriminante** (≥50 kW obliga a por-kWh; por debajo,
+   sólo a revelar componentes). El umbral va parametrizado.
+4. **Comparación pre-sesión** — la pantalla que el reglamento quiere y el BEUC dice que no existe:
+   coste total estimado de *esta* sesión en *este* punto, con la tasa de ocupación por minuto
+   incluida, antes de enchufar.
+5. **Prueba de no discriminación** — el art. 5 exige que la diferencia entre usuario final y
+   proveedor de movilidad sea **proporcionada y objetivamente justificada**. Se registra el par de
+   precios y su justificación declarada. ⚠️ Un fallo de un tribunal de Múnich de octubre de 2026
+   sobre un recargo de *roaming* circula en fuentes secundarias y **no se pudo confirmar**: **no se
+   construye la lógica sobre él.**
+
+**Variante LATAM, y es distinta por obligación, no por tecnología.** En Brasil **el precio de la
+recarga pública es LIBRE** y no hay deber de transparencia equivalente. Por tanto aquí la pieza no
+se vende como cumplimiento sino como **producto de confianza** — y la palanca con dinero medido es
+otra: la propuesta **Tarifa Hora Certa** de ANEEL (2026-11-09, **sin aprobación definitiva**)
+encuadraría **obligatoriamente** a los nuevos eletropostos comerciales de baja tensión, con un
+diferencial simulado de **R$ 0,11 fuera de punta vs R$ 0,27 en punta: 2,45×**. La receta se
+reorienta a **desplazamiento de carga contra ese diferencial**, con `evcc` (**MIT**, 7.692★, rama
+`master`) como motor de carga inteligente.
+
+## Receta 104 — Emisor del reporte trimestral del **MoP indio**, con el techo tarifario como parámetro fechado y el protocolo **elegido y declarado** (APAC / India, alcance por agencia nodal estatal)
+
+**El encargo.** Las directrices del Ministerio de Energía obligan al CPO a **compartir
+trimestralmente** energía vendida, **tiempo de indisponibilidad** y **cargos de servicio** a
+través de las **agencias nodales estatales**. Los cargos están topados en **₹3,5/unidad** (lenta)
+y **₹12/unidad** (rápida). **Es el deber de reporte más detallado del plano fuera de EEUU, y no
+tiene ni un repo.**
+
+**La dificultad real, y es la causa mecánica del cero.** Las directrices **recomiendan** estándares
+abiertos y dicen que el CPO *puede* adoptar **OCPP, OCPI, UEI u OpenADR**. **Al no imponer
+protocolo, no hay esquema de datos común que reportar**, y por eso no existe un emisor
+reutilizable. La receta convierte eso en una decisión explícita del proyecto.
+
+**Cableado.**
+
+1. **Declarar el protocolo en la portada del entregable.** Se elige **OCPP 1.6/2.0.1** (la base
+   más instalada) y se escribe que la conformidad del reporte es **relativa a esa elección**.
+   Sin esa frase, el expediente no es auditable.
+2. **Ingesta** — `mobilityhouse/ocpp` (**MIT**) o `MicroOcpp` (**MIT**, 549★) si hay cargadores
+   con microcontrolador. Cumplimiento **BIS** y **≥7,4 kW** como validaciones de inventario.
+3. **Tres agregados, uno por campo que pide la norma**: energía vendida, *downtime*, cargos de
+   servicio — cada uno con su ventana trimestral y su trazabilidad al evento crudo.
+4. **Techo tarifario como parámetro FECHADO** (`₹3,5` lenta / `₹12` rápida, con fecha de edición):
+   es el campo que cambia por circular y el que invalida un informe entero si se hornea en código.
+5. **Alcance por agencia nodal estatal** — el destinatario varía por estado, así que el informe se
+   emite **por estado**, no por flota nacional.
+6. ⚠️ **El umbral de uptime indio NO está verificado.** Una nota de Rubix de septiembre de 2026 le
+   atribuye **98 % mensual con exclusión de fallos de suministro**; no se confirmó contra el
+   documento oficial del MoP. **Va como parámetro con su fecha y su fuente marcada como
+   secundaria**, nunca como constante. Si se confirma, India es **más estricta que el 97 %
+   estadounidense**.
+
+## Qué **no** proponer en este plano (medido en el pase 31)
+
+- **No prometer un expediente regulatorio «estándar» de uptime.** No existe en abierto en ninguna
+  región: `23 CFR 680` → 0, `charger uptime exclusion outage` → 0, `AFIR compliance report` → 0,
+  `uptime excluded downtime EV` → 0. **Doce piezas leen, firman y verifican el dato; ninguna
+  presenta el expediente.** Se construye, no se adopta.
+- **No usar `tandemdrive/ocpi-tariffs` ni la especificación OCMF en un entregable sin resolver su
+  licencia.** Son las piezas **1ª y 2ª por estrellas** del plano (33★ y 40★) y **las dos carecen de
+  licencia**, confirmado por bytes. Es el riesgo de proyecto más caro del pase.
+- **No modificar Chargy y servirlo por red.** Es **AGPL-3.0** y el destinatario es el cliente
+  final: es el supuesto exacto de la cláusula. Se despliega sin modificar, como oráculo.
+- **No tratar el campo de licencia de la API de GitHub como la licencia.** Para `hupe1980/ocmf`
+  reporta `Apache-2.0` y **esconde que hay doble licencia MIT OR Apache-2.0** — aquí oculta algo
+  **mejor**, al revés que los `NOASSERTION` de los pases 28-30. Verificar por bytes **en las dos
+  direcciones**.
+- **No contar los 18 repos de `charger uptime` como comunidad.** Son **la misma prueba técnica de
+  empleo** (Electric Era) subida por 18 candidatos. Ni los 14 repos de granja de `ocmf`
+  (descripción `content`, 1,6-8,6 MB, propietarios desechables) como software del plano.
+- **No prometer nada agéntico sobre este plano hoy.** El universo agéntico son **dos** repos, los
+  dos **sin licencia**, y uno **sin un solo commit** (`size=0`). Si el cliente quiere un agente,
+  se construye desde cero sobre el carril permisivo.
+- **No presentar el regulatorio de este pase como texto leído.** eCFR, EUR-Lex, Inmetro, ANEEL y
+  NEA **no se abrieron**: todo es fragmento de búsqueda con fuente nombrada. Y **no usar
+  `curl -sI github.com` como verificación de existencia**: devuelve **403 tanto para un repo real
+  como para uno inventado**.

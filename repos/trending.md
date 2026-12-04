@@ -9,6 +9,77 @@ updated: 2026-12-04
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-04 — pase 31 (**el repo más estrellado del plano es su propia norma y no tiene licencia**; y la granja de nombres cortos ocupa el 42 % del acrónimo)
+
+**EL HALLAZGO DE INVENTARIO DEL PASE.** En el plano de la prueba del punto de recarga, el repo
+con más estrellas **no es una implementación: es la especificación**, y es inlicenciable:
+[`SAFE-eV/OCMF-Open-Charge-Metering-Format`](https://github.com/SAFE-eV/OCMF-Open-Charge-Metering-Format),
+**33★**, 19 forks, 12 issues abiertos, push 2026-10-15, rama `master`, **sin ningún fichero de
+licencia**. La ausencia está **confirmada por bytes, no inferida de la API**: se probaron
+**2 ramas × 9 variantes de nombre y caja** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `license`,
+`license.txt`, `licence`, `COPYING`, `COPYING.txt`, `NOTICE`) y **ninguna devolvió HTTP 200**,
+con `raw.githubusercontent.com` dando 200 en el mismo bucle sobre otros repos (control positivo).
+
+**Esto CONFIRMA una tendencia que esta KB ya había registrado, y por eso no se vende como nueva.**
+El pase 25 cerró que «la vertical de huella de producto es un protocolo, no una plataforma, y su
+especificación **no es open source** aunque sus implementaciones lo sean». **Segunda instancia
+exacta de esa clase, en otro plano y con otra norma.** Lo que añade este pase es el patrón de
+*quién* publica: una **asociación registrada alemana** (S.A.F.E. e.V.) que escribe la norma que
+la metrología legal exige, la publica en GitHub con 19 forks, y no le pone licencia. La
+consecuencia práctica es dura: **los parsers MIT/Apache de abajo implementan un formato que no se
+puede redistribuir con garantías**, y eso hay que decirlo antes de empezar un encargo, no después.
+
+### Lo nuevo del inventario, con rama resuelta repo a repo
+
+| Repo | Licencia (bytes) | ★ | Push | Rama | Región |
+|---|---|---|---|---|---|
+| `SAFE-eV/OCMF-Open-Charge-Metering-Format` | 🔴 **sin licencia** | 33 | 2026-10-15 | `master` | EMEA (DE) |
+| `tandemdrive/ocpi-tariffs` | 🔴 **sin licencia** | 40 | 2025-03-19 | `main` | EMEA (NL) |
+| `OpenChargingCloud/ChargyDesktopApp` | AGPL-3.0 (34.465 B) | 11 | **2026-12-04** | `master` | EMEA (DE) |
+| `OpenChargingCloud/ChargyWebApp` | AGPL-3.0 | 2 | **2026-12-04** | `master` | EMEA (DE) |
+| `OpenChargingCloud/ChargyCore.TS` | AGPL-3.0 | 2 | **2026-12-04** | `master` | EMEA (DE) |
+| `Namoshek/OpenChargeMeteringFormat` | MIT (1.090 B) | 5 | 2025-01-20 ⚠️ | `master` | EMEA (DE) |
+| `road-labs/ocmf-js` | MIT (1.073 B) | 3 | 2026-11-13 | `main` | EMEA (NL) |
+| `ChargePi/ocmf-go` | ⚠️ sin licencia | 3 | 2026-07-20 | `main` | EMEA (SI) |
+| `BSVKey/ocmf-kit` | Apache-2.0 (11.360 B) | 1 | 2026-10-29 | `main` | EMEA |
+| `hupe1980/ocmf` | **MIT OR Apache-2.0** (dual) | 0 | 2026-11-20 | `main` | EMEA (DE) |
+| `hupe1980/emob` | **MIT OR Apache-2.0** (dual) | 0 | **2026-12-04** | `main` | EMEA (DE) |
+| `paul-ww/pyocmf` | MIT (1.073 B) | 0 | 2026-10-26 | `main` | EMEA (DE) |
+| `alexander-vollmer/ladepreis-api` | MIT (1.074 B) | 0 | 2026-11-21 | `main` | EMEA (DE) |
+| `zipel/ChargingPrices` | MIT (1.068 B) | 0 | 2026-11-22 | `main` | EMEA (DK) |
+
+**LA GEOGRAFÍA DE ESTE PLANO ES DE UNA SOLA REGIÓN, Y ES UN DATO, NO UNA OMISIÓN.** De las 14
+filas, **14 son EMEA** (DE ×8, NL ×2, DK, SI, y una sin país determinable). **North America: cero.
+APAC: un único repo** (`xiaokun0920/OpenChargeMeteringFormat-java`, «un pequeño útil OCMF en
+JAVA», 2025-05-29) **y mide `size=0 KB`, es decir sin commits**. **LATAM: cero, y es coherente con
+el deber** — Brasil todavía no tiene reglamento metrológico de recarga (ver `intel/market.md`).
+La causa es nombrable: **el único régimen del mundo que exige valor de contador firmado es el
+alemán (Eichrecht), y el software del plano nace donde está la obligación.**
+
+### Repos trending del pase verificados y DESCARTADOS, con el motivo
+
+**Ruido de granja de nombres (14 de 33 en `ocmf`, 42 %):** `b90edhn217/ocmf`, `xenon2420/ocmfc`,
+`weaverkaren04/ocmfj`, `rapidnebula62/ocmfo`, `heissem/ocmft`, `lkh9zeb4i1/ocmfh` — los seis con
+descripción **exactamente `content`** y cargas de **1,6 a 8,6 MB**; más `ocmfqg`, `ocmfee`,
+`ocmfyr`, `ocmfbj`, `ocmfkx`, `ocmfvusd`, `ocmfiles` sin descripción. Propietarios desechables,
+creados entre 2026-06 y 2026-10. **No son software del plano: son almacenamiento.**
+
+**Ruido de prueba técnica de empleo (18 de 32 en `charger uptime`, 56 %):** el *coding challenge*
+de Electric Era, subido por 18 candidatos. Detalle en `agents/trending.md`.
+
+**Homónimo de dominio (2):** `i-wonder-sometimes/Termux-battery-Tool` (MIT, 4★) y
+`Nastirniy/electricity-telegram-report` — `charger` = cargador de móvil. **La regla de polisemia
+del pase 24 de automotive vuelve a pagar en un plano nuevo.**
+
+**Repos reales pero fuera del plano, anotados para no volver a mirarlos:**
+`Goku007007/ev-charger-uptime-snapshot` (snapshot AFDC en BigQuery/Tableau, sin licencia),
+`saiananduttez/ev-charging-uptime-tracker` (pipeline IoT + SQL, sin licencia),
+`ChargerPulse/ChargerPulse-Dashboard` (sin licencia, 2026-11-23),
+`itsViru/EV_Charging_Infrastructure_Analysis_Tool` (Tableau sobre la brecha alemana, 1★),
+`heihal/charger_comparison_app` (Finlandia, combina datos AFIR de Fintraffic con Open Charge Map),
+`Sascha88mh/adhoc-charging-app` (disponibilidad y precios ad-hoc AFIR en tiempo real, **sin
+licencia**, 2 refs, `main`). **Ninguno emite el expediente regulado.**
+
 ## 2026-12-04 — pase 30 (**`pushed_at` de hoy + rama por defecto de hace 14 meses = un bot de dependencias tapando un repo abandonado**; y el repo más estrellado del plano está ARCHIVADO)
 
 **★★★ EL HALLAZGO DE MÉTODO DEL PASE, Y MEJORA LA REGLA DEL PASE 8 EN VEZ DE REPETIRLA.** El pase 8

@@ -1701,3 +1701,78 @@ obligación»): aquí registran el **kWh facturado** y nunca **el atributo retir
 *app store* de Odoo ni de OFBiz para gestión de certificados o GOs, ni revisé si alguna de las 30
 *issuing bodies* de la AIB publica su registro nacional como código abierto. **Son dos lecturas
 pendientes para el próximo pase de energy.**
+
+## Pase 31 (2026-12-04) — la vertical de la prueba de recarga **es una software de transparencia, es AGPL-3.0 y en Alemania está CERTIFICADA**; y la **decimotercera** confirmación de que no hay ERP de utility abierto
+
+> Medido por bytes y por `ls-remote` sobre cada repo, no inferido de la descripción.
+
+### El incumbente de la vertical, y por primera vez en este plano hay uno vivo
+
+**Candidato incumbente:** [`OpenChargingCloud/ChargyDesktopApp`](https://github.com/OpenChargingCloud/ChargyDesktopApp)
+— **AGPL-3.0** (`LICENSE` 34.465 B en rama `master`; normalizado 33.498 B `f542f5ceda38`),
+**11★**, 3 forks, 14 issues abiertos, push **2026-12-04 (hoy)**. Es *Chargy*, la **software de
+transparencia** del régimen alemán: toma los valores de contador firmados que emite la estación
+y **verifica la firma extremo a extremo hasta la línea de factura**, que es literalmente el
+artefacto que la metrología legal exige poner a disposición del cliente.
+
+**La familia completa, porque la vertical se despliega por superficie y no por un solo binario:**
+
+| Pieza | Licencia | Superficie | Push |
+|---|---|---|---|
+| `ChargyDesktopApp` | AGPL-3.0 | Windows / macOS / Linux (Electron) | 2026-12-04 |
+| `ChargyMobileApp` | AGPL-3.0 | iOS / Android | 2026-12-04 |
+| `ChargyWebApp` | AGPL-3.0 | Navegador | 2026-12-04 |
+| `ChargyCore.TS` | AGPL-3.0 | Librería núcleo TypeScript | 2026-12-04 |
+| `ChargyGUI.TS` | AGPL-3.0 | Librería de GUI compartida | 2026-12-04 |
+| `ChargyCore.NET` | AGPL-3.0 | Núcleo C#/.NET | 2026-12-04 |
+| `WWCP_OCPI` | AGPL-3.0 | Puente WWCP ↔ OCPI (29★) | 2026-12-03 |
+
+**Las seis piezas empujadas el mismo día, hoy.** Es una vertical **mantenida**, no un repositorio
+de museo: contrasta con el patrón del pase 30, donde `pushed_at` de hoy escondía trabajo humano
+parado desde hacía 14 meses. Aquí el mantenimiento es real y distribuido en siete repos.
+
+### Qué conceptos del deber contiene la vertical, y qué NO — contado, no supuesto
+
+| Capa del deber | ¿Existe en abierto? | Con qué | Licencia |
+|---|---|---|---|
+| **Formato** del valor firmado | ✅ Sí | Especificación OCMF (S.A.F.E. e.V.) | 🔴 **sin licencia** |
+| **Emisión** del valor firmado | ✅ Sí, parcial | `steve-community/steve` PR #2166 añade OCMF a SteVe; `SAP/e-mobility-charging-stations-simulator` para pruebas | GPL-3.0 / Apache-2.0 |
+| **Verificación** de la firma | ✅ Sí, completa | **Chargy** (y `emob-eichrecht` en Rust) | **AGPL-3.0** / MIT-OR-Apache |
+| **Cálculo del precio** a mostrar | ✅ Sí | `tandemdrive/ocpi-tariffs` (40★) | 🔴 **sin licencia** |
+| **Publicación** del precio ad-hoc | ✅ Sí, regional | `ladepreis-api` (DE), `ChargingPrices` (DK) | MIT |
+| **Cómputo de disponibilidad con EXCLUSIONES legales** | ❌ **No** | — | — |
+| **Emisión del expediente al regulador** (NEVI / AFIR / Inmetro) | ❌ **No** | — | — |
+
+**Las dos últimas filas son la vertical que falta, y es la vendible.** Todo lo de arriba de ellas
+está construido. Lo que no existe en ninguna región es **la pieza que convierte telemetría en un
+número defendible ante un regulador**: el libro de exclusiones (corte de red, vandalismo,
+mantenimiento programado) con su prueba adjunta, y el informe periódico. Medido en cinco consultas
+con `total_count` **0** (ver `agents/trending.md`).
+
+### El riesgo de licencia de esta vertical, dicho antes de empezar
+
+**La vertical incumbente es AGPL-3.0 y se entrega AL CLIENTE FINAL del cargador.** Eso es
+exactamente el caso que la AGPL contempla: si Chargy se modifica y se sirve por red para que el
+conductor verifique su ticket, **la obligación de ofrecer el fuente correspondiente se activa**.
+Dos salidas limpias, y las dos están en los repos de este pase:
+
+1. **Desplegar Chargy sin modificar** y poner la capa propia *fuera* de su proceso — es la regla
+   de arquitectura que atraviesa esta KB desde el primer pase.
+2. **Construir sobre el carril dual de Rust** (`hupe1980/emob` + `hupe1980/ocmf`, **MIT OR
+   Apache-2.0**, byte-verificado), que cubre firma → factura sin tocar AGPL. Es la **única ruta
+   100 % permisiva de la vertical**, y la API de GitHub no la muestra: reporta `Apache-2.0` a
+   secas para `hupe1980/ocmf` y **oculta que la disyunción MIT también está disponible**.
+
+### Decimotercera confirmación: sigue sin haber ERP/CRM de utility abierto
+
+Se volvió a correr la consulta canónica de esta KB (`open source platform energy ERP CRM MIT
+Apache`) y el resultado **no cambia por decimotercera vez**: no existe ninguna plataforma que
+combine gestión de energía con ERP/CRM bajo MIT o Apache. Lo que devuelve son generalistas
+—**Apache OFBiz** (Apache-2.0, ERP/CRM/SCM/MRP), **MyCompany ERP** (Apache-2.0), **Epesi**
+(MIT, CRM y base para ERP a medida), **Krayin** (MIT)— más los de licencia incompatible con la
+premisa: **ERPNext** (GPL-3.0) y **Twenty** (BUSL-1.1, *source-available*, **no es open source**).
+**`opentaps` sigue siendo el único que pivotó explícitamente de ERP a *Smart Energy*, y su anuncio
+de pivote está fechado en 2019 y su licencia no se pudo determinar** — séptimo pase consecutivo
+en que aparece como promesa sin sustrato verificable. La respuesta operativa del cuarto pase se
+mantiene: **se compone un ERP/CRM generalista permisivo con una capa de datos energética; no se
+busca un «Odoo de la energía» porque no existe.**

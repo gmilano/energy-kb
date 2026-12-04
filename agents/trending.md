@@ -9,6 +9,83 @@ updated: 2026-12-04
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-04 — pase 31 (**la métrica central del plano tiene 18 implementaciones en una prueba técnica de empleo y CERO en producción**; y el acrónimo del plano está ocupado al 42 % por una granja de nombres)
+
+**Lo nuevo de este pase, medido hoy.** La capa agéntica del plano del punto de recarga regulado es
+**de tamaño dos**, las dos piezas **sin licencia**, y la segunda **no tiene ni un commit**:
+`umutzbk/phantom-uptime` (sin licencia, 0★, 2026-10-10, EMEA/TR, 2 refs reales) y
+`laporte-0/EV_Charging_RAG_Assistant` (sin licencia, 0★, 2026-04-17, EMEA/FR, **`size=0 KB`,
+cero refs**). Detalle en `agents/top.md`.
+
+**★★★ EL HALLAZGO DEL PASE, Y ES UNA CLASE DE RUIDO NUEVA PARA ESTA KB: LA PRUEBA TÉCNICA DE
+EMPLEO COMO CONTAMINANTE DEL CORPUS.** La consulta por la métrica central del plano,
+`charger uptime`, devuelve **32 repositorios**. **18 de los 32 (56 %) son la MISMA prueba técnica
+de contratación** — el *coding challenge* «charger uptime» de la empresa Electric Era — subida por
+18 candidatos distintos, con nombres como `coding-challenge-charger-uptime`,
+`electric-era-charger-uptime` y `coding-challenge-charger-uptime-main`:
+
+| Cohorte en `charger uptime` (32 indexados) | n | Qué es |
+|---|---|---|
+| Prueba técnica de Electric Era (nombre o descripción lo dicen) | **18** | El mismo enunciado resuelto 18 veces |
+| Homónimo de dominio equivocado (`charger` = cargador de móvil) | **2** | Monitor de batería de Termux; informe Telegram de un ESP8266 |
+| `size=0 KB` (sin commits) | **2** | — |
+| Señal real del plano | **≤ 10** | Y de esos, ninguno produce el artefacto regulado |
+
+**Por qué importa y no es anécdota:** el enunciado de esa prueba es *«calcula el uptime de una
+estación a partir de informes de disponibilidad»*, que es **literalmente el deber regulatorio**
+de 23 CFR 680. Es decir: **el único sitio donde el cálculo del plano está implementado dieciocho
+veces es una entrevista de trabajo, y en el mundo regulado hay cero productores.** Un censo que
+ordene `charger uptime` por estrellas o por recencia leerá 18 copias de un ejercicio como «la
+comunidad del plano».
+
+**EL CERO DE PRODUCTORES, MEDIDO EN CINCO CONSULTAS Y NO INFERIDO.** Ningún repositorio abierto
+emite el expediente que el regulador pide:
+
+| Consulta | `total_count` |
+|---|---|
+| `23 CFR 680` | **0** |
+| `charger uptime exclusion outage` | **0** |
+| `AFIR compliance report` | **0** |
+| `uptime excluded downtime EV` | **0** |
+| `NEVI reporting` | 3 → **2 son substring** (`sales-nevigator-dashborad`, `IMF_St_Kitts_Nevis_Analysis`); **el único real** (`jaksanders/NEVI-self-reporting-gap`, 0★, sin licencia) **ANALIZA la brecha de reporte, no la produce** |
+
+**La parte difícil no es el porcentaje: son las EXCLUSIONES.** 23 CFR 680 exige >97 % de uptime
+**por puerto**, calculado mensualmente sobre los doce meses previos, y permite descontar cortes
+de red, vandalismo y mantenimiento programado. **Lo que no existe en abierto es el libro de
+exclusiones con su prueba** — que es justo donde se decide si el número cumple o no.
+
+**SEGUNDO HALLAZGO DE MÉTODO: LA GRANJA DE NOMBRES CORTOS, Y REFINA LA REGLA `topic:` DEL PASE 24
+DE automotive EN VEZ DE REPETIRLA.** Aquella regla decía: usa `topic:` cuando la etiqueta es un
+**acrónimo de dominio**, desconfía cuando es una **palabra común con homónimo técnico**. Este pase
+encuentra un **tercer modo de fallo, que le cae encima al caso «acrónimo» que la regla declaraba
+seguro**: un acrónimo **corto** (≤4 caracteres) es *terreno de okupación de nombres*.
+
+| Canal | total | Repos de granja | % |
+|---|---|---|---|
+| `ocmf` (acrónimo desnudo, texto libre) | 33 | **14** | **42 %** |
+| `open charge metering format` (nombre desplegado) | 9 | **0** | **0 %** |
+| `topic:ocmf` | 6 | **0** | **0 %** |
+| `topic:eichrecht` | 12 | **0** | 0 % |
+| `topic:ocpp` | 322 | **0** | 0 % |
+
+La firma de la granja es un **triple**, y ni las estrellas ni el tamaño la detectan sola: nombre
+`ocmf` + 1-4 letras aleatorias (`ocmfc`, `ocmfj`, `ocmfo`, `ocmft`, `ocmfh`, `ocmfqg`, `ocmfee`,
+`ocmfyr`, `ocmfbj`, `ocmfkx`, `ocmfvusd`), **propietario desechable**, y descripción **exactamente
+`content`** en 6 de los 14. **No están vacíos: cargan entre 1,6 MB y 8,6 MB** — GitHub usado como
+almacenamiento, indexado bajo el acrónimo del plano. Creados todos entre 2026-06 y 2026-10.
+**Formulación para la flota: para un acrónimo de ≤4 caracteres, no uses el texto libre; usa
+`topic:<acrónimo>` o el nombre desplegado, que miden 0 % de granja.**
+
+**TERCER HALLAZGO: `AFIR` ERA UN SUBSTRING DENTRO DE ESTA PROPIA KB, Y CASI FABRICA UN FALSO
+«YA CUBIERTO».** El censo de ancla con `grep -ri afir` dio **91 aciertos** en los ficheros de
+energy-kb, lo que habría declarado el plano «ya cubierto» y lo habría descartado. Con `-w`:
+**0**. Los 91 eran castellano — `afirmación` ×27, `afirmar` ×19, `afirma` ×16, `afirmaciones` ×6,
+`afirmado` ×5, `afirmó` ×4, `afirmaba` ×4, `afirmarlo` ×2, `afirmadas` ×2, `afirmarse` ×1.
+Lo mismo con `NEVI` (raw 1 / word 0). **REGLA: el censo de ancla de una KB escrita en castellano
+se corre SIEMPRE con `-w`; un acrónimo de 3-5 letras tiene alta probabilidad de vivir dentro de
+una conjugación española.** Es el primer caso en que el instrumento de *autodefensa* de la KB
+—el censo que evita revender un plano— es el que falla, y falla hacia **descartar lo virgen**.
+
 ## 2026-12-04 — pase 30 (el plano del certificado de atributo energético: **la capa agéntica son dos repos y el único permisivo es 1 de un catálogo MIT de 274**; y el acrónimo central del plano, `I-REC`, devuelve 44.034 repos de widgets Android)
 
 **Lo nuevo de este pase, medido hoy.** La capa agéntica del plano existe y es **de tamaño dos**:

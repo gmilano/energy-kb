@@ -1917,3 +1917,63 @@ libre y rechaza las consultas de sólo cualificadores con **422 «Search text is
 searching commits»**; y **los feeds `.atom` de commits vienen vacíos a través de este proxy**. El
 único instrumento que sí funciona para fechar commits de verdad es **`git clone --bare --depth 1`
 (con `--filter=blob:none` para los grandes)**, y es el que produjo los hallazgos de T153.
+
+## Pase 31 (2026-12-04) — el punto de recarga como punto de venta regulado: **la capa agéntica son DOS repos, los dos sin licencia, y uno tiene CERO COMMITS**
+
+> **Plano**: el cargador público como *punto de venta sujeto a prueba* — el deber de demostrar
+> (a) que estuvo **disponible**, (b) a qué **precio**, y (c) que el **kWh facturado está medido
+> legalmente**. No es el plano del protocolo de carga: es el plano del expediente probatorio.
+>
+> Censo de ancla **antes** de buscar, sobre las 25.741 líneas de esta KB:
+> `uptime` **0**, `price transparency` **0**, `NEVI` **0**, `AFIR` **0**, `OCMF` **0**,
+> `Eichrecht` **0**, `Chargy` **0**, `ocpi-tariffs` **0**, `battery passport` **0**,
+> `white certificate` **0**. **Plano virgen.**
+>
+> **Y se declara lo que NO era virgen, en vez de revenderlo:** el sustrato de protocolo ya
+> estaba inventariado y por eso **no** se presenta como hallazgo — `evcc` **47** menciones,
+> `SteVe` **40**, `EVerest` **29**, `CitrineOS` **23**, `OCPI` **13**, `mobilityhouse` **12**,
+> `MicroOcpp` **11**, `roaming` **11**, `OCPP.Core` **9**, `ocpi-toolkit` **6**, `ocpp-go` **6**.
+> El pase 7 ya cerró «el Odoo de la carga de VE es EVerest + CitrineOS». **Lo nuevo de este pase
+> es exclusivamente la capa de PRUEBA (metrología legal, precio y disponibilidad), no la de carga.**
+
+### ⚠️ Advertencia de conteo: este plano tiene DOS agentes, y se publican DOS filas
+
+La cuota de «mínimo 5 agentes» **no se rellena**. El universo agéntico medido del plano es de
+tamaño **dos**, y uno de los dos no tiene código. Se dice, se mide y se publica tal cual.
+
+| Agente | Repo | Licencia (**bytes**) | ★ | Último push | Región | Veredicto medido |
+|---|---|---|---|---|---|---|
+| **phantom-uptime** | [umutzbk/phantom-uptime](https://github.com/umutzbk/phantom-uptime) | ⚠️ **sin licencia** (0 ficheros de licencia en 4 rutas probadas) | 0 | 2026-10-10 | EMEA (TR) | *«Agentic reliability copilot that finds the EV chargers your alerts never see»*. FastAPI + *tool calling* + capa semántica Cube + DuckDB. **Existe: `git ls-remote` devuelve 2 refs.** Es el único agente del plano con código. **Inlicenciable** |
+| **EV_Charging_RAG_Assistant** | [laporte-0/EV_Charging_RAG_Assistant](https://github.com/laporte-0/EV_Charging_RAG_Assistant) | ⚠️ **sin licencia** | 0 | 2026-04-17 | EMEA (FR) | RAG sobre especificaciones OCPP + **regulación AFIR** + documentación de fabricante. **`size=0 KB` y `git ls-remote` devuelve CERO REFS: el repositorio NO TIENE NI UN COMMIT.** La descripción de 232 caracteres (FastAPI, Elasticsearch, Azure AKS, Terraform, Helm, Argo CD) **es el artefacto completo** |
+
+**El hallazgo agéntico del pase es el segundo repo, y es de método, no de producto.** Es el primer
+caso de esta KB de **repositorio descrito y no commiteado**: la API de búsqueda lo indexa, le
+asigna descripción, fecha y propietario, y lo devuelve en la misma página de resultados que el
+código real. **La prueba es barata y viaja dentro de la propia respuesta de búsqueda: el campo
+`size` vale 0.** Es una clase distinta del «catálogo de agentes fabricado en serie» del pase 30
+(allí había código real, bien estructurado, con `tests/`): aquí **no hay nada que licenciar
+porque no hay nada**.
+
+### La capa que SÍ está construida, y no es agéntica — dicho para que nadie la cuente como agente
+
+Lo que existe en este plano es **verificación determinista de firma**, que es exactamente lo que
+el deber probatorio pide y lo contrario de un agente. Se lista aparte a propósito:
+
+| Repo | Licencia (**bytes leídos**) | Qué hace | ★ | Último push | Región |
+|---|---|---|---|---|---|
+| [OpenChargingCloud/ChargyDesktopApp](https://github.com/OpenChargingCloud/ChargyDesktopApp) | **AGPL-3.0** (34.465 B; normalizado 33.498 B `f542f5ceda38`) | *Chargy*: la **software de transparencia** que verifica valores de contador firmados de extremo a extremo. Rama `master` | 11 | **2026-12-04** (hoy) | EMEA (DE) |
+| [OpenChargingCloud/ChargyWebApp](https://github.com/OpenChargingCloud/ChargyWebApp) | **AGPL-3.0** | Chargy como WebApp. Rama `master` | 2 | **2026-12-04** | EMEA (DE) |
+| [OpenChargingCloud/ChargyCore.TS](https://github.com/OpenChargingCloud/ChargyCore.TS) | **AGPL-3.0** | Núcleo TypeScript compartido entre Desktop/Web/Mobile | 2 | **2026-12-04** | EMEA (DE) |
+| [BSVKey/ocmf-kit](https://github.com/BSVKey/ocmf-kit) | **Apache-2.0** (11.360 B; cuerpo canónico, ver abajo) | Genera **y comprueba** lecturas OCMF firmadas; incluye contador simulado que emite **registros deliberadamente defectuosos** para probar la ruta de rechazo | 1 | 2026-10-29 | EMEA |
+| [road-labs/ocmf-js](https://github.com/road-labs/ocmf-js) | **MIT** (1.073 B; normalizado **1.020 B `fe2a9817987f`**) | Implementación TS/JS de la especificación OCMF | 3 | 2026-11-13 | EMEA (NL) |
+| [paul-ww/pyocmf](https://github.com/paul-ww/pyocmf) | **MIT** (1.073 B → 1.020 B `fe2a9817987f`) | Parseo, validación y **verificación de firma** OCMF en Python | 0 | 2026-10-26 | EMEA (DE) |
+| [hupe1980/ocmf](https://github.com/hupe1980/ocmf) | **MIT OR Apache-2.0** (dual: `LICENSE-MIT` **y** `LICENSE-APACHE`, los dos HTTP 200) | OCMF en Rust, *«read without disturbing the bytes its signature covers»* | 0 | 2026-11-20 | EMEA (DE) |
+| [hupe1980/emob](https://github.com/hupe1980/emob) | **MIT OR Apache-2.0** (dual, byte-verificado) | Stack de e-movilidad en Rust; el *crate* `emob-eichrecht` lleva el valor firmado **desde la firma de la estación hasta la línea de factura** | 0 | **2026-12-04** | EMEA (DE) |
+
+> **Nota de licencia que cambia una decisión, y la API de GitHub no la da:** para
+> `hupe1980/ocmf` la API reporta **únicamente `Apache-2.0`**. Los bytes dicen **doble licencia
+> MIT *OR* Apache-2.0** (convención Rust), que es *más* permisiva que lo que la API declara.
+> Es el caso simétrico de los `NOASSERTION` de los pases 28-30: allí la API ocultaba una licencia
+> **peor** (BUSL-1.1, LGPL); aquí oculta una **mejor**. **El campo de licencia de la API elige UNO
+> de los términos de una disyunción y no avisa de que había dos.** Verificar por bytes en ambas
+> direcciones, no sólo cuando se sospecha lo malo.

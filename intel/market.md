@@ -1290,6 +1290,56 @@ horario», es «**cuánto me cuesta estar preparado para una norma que puede no 
 declarado) y, para quien ya tiene 45V en juego, la ruta horaria obligatoria de 2030 **sin derecho
 adquirido**, que es la única fecha firme de la región.
 
+
+#### 🆕 Pase 31 (2026-12-04) — North America · el punto de recarga como punto de venta: **el deber está escrito con un número exacto, el sector está 3,1 puntos por debajo de él, y no hay software que lo calcule**
+
+**El deber, con su número y su mecánica.** **23 CFR 680** (regla final NEVI, Federal Register
+2023-02-28) obliga a que **cada puerto** de carga financiado con fondos del Título 23 mantenga
+un **uptime medio anual superior al 97 %**, y la mecánica es la parte difícil: **se calcula
+mensualmente sobre los doce meses previos** (ventana móvil), y **permite descontar** cortes de la
+red eléctrica, vandalismo y mantenimiento programado. Las fuentes secundarias discrepan sobre la
+**cadencia de reporte** (una dice trimestral vía §680.112, otra lo describe como fichero
+trimestral con prueba de las exclusiones) y sobre si la ventana es móvil o de año natural:
+**esa discrepancia se declara, no se resuelve**, porque el texto del eCFR no se pudo leer en este
+pase (ver hueco de canal).
+
+**La brecha, medida contra el propio número.** El índice de Paren sitúa la fiabilidad nacional
+estadounidense en **93,9 sobre 100 en el 3T de 2026** — **3,1 puntos por debajo** del 97 % que la
+norma exige. **El deber no es aspiracional y el sector no lo cumple de media**, y ahí vive el
+encargo.
+
+**Lo que cambió en 2026 y acota el alcance comercial.** La guía provisional de la FHWA de **agosto
+de 2025** **mantuvo** los estándares mínimos (potencia, número de puertos, **uptime**, pago, datos
+y reporte, interoperabilidad) y lo que hizo fue estrechar qué revisan las oficinas de división
+sobre los planes estatales. **No se encontró ninguna propuesta de derogación del requisito de
+uptime**: lo único que la FHWA rescindió en 2026 (regla final de mayo, efectiva 2026-06-10) es el
+uso obligatorio del formulario FHWA-1273 de 1987, que **no toca la Parte 680**. En cambio, una ley
+de asignaciones de **febrero de 2026 redirigió ~879 M USD** de fondos NEVI no comprometidos, lo
+que **reduce la flota de cargadores cubierta por la regla** — menos puertos obligados, mismo deber
+por puerto.
+
+**El segundo régimen, estatal, y sus fechas en disputa.** California añade su propia capa: la
+**CEC** adoptó estándares de fiabilidad y de datos de cargador, y aquí las fuentes **no
+concuerdan** — una los da adoptados en octubre de 2025 con efecto **2026-04-01**, otra sitúa el
+arranque del requisito de uptime en **2026-09-28**, y la propia página de la CEC dice que el
+reporte aplica a estaciones instaladas **a partir del 2026-09-28**; una tercera lo describe como
+97 % por año natural durante los seis primeros años tras la instalación. **Tres lecturas, una
+fecha que decide quién está dentro: se declara la dispersión.** Colorado, Florida y Maryland
+están explorando estándares y **no** han adoptado regulación formal.
+
+**El mapa de software de la región en este plano: CERO.** De las 14 piezas de la capa de prueba
+inventariadas hoy, **ninguna es de origen norteamericano**. El único repo de la región que toca el
+asunto (`jaksanders/NEVI-self-reporting-gap`, 0★, sin licencia, 2026-07-20) **analiza la brecha de
+autorreporte que ChargerHelp identificó, y no produce el informe**. **La región que escribió el
+número exacto es la que no escribió el software para calcularlo.**
+
+**Oportunidad, y es la más clara del pase.** Un **motor de uptime conforme a 23 CFR 680** con tres
+propiedades que hoy no existen en abierto: (a) cálculo **por puerto**, mensual sobre ventana de 12
+meses, con **la edición de la norma y la cadencia como parámetros fechados** (el patrón que esta
+KB ya usó para los indicadores de continuidad en el pase 26); (b) **libro de exclusiones** con
+prueba adjunta por evento —corte de red, vandalismo, mantenimiento— que es la pieza litigable;
+(c) **doble salida** NEVI federal y CEC californiana desde el mismo almacén de eventos, porque
+los dos regímenes conviven sobre el mismo cargador y sus fechas no coinciden. Receta P101.
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -2775,6 +2825,56 @@ decreto español de *data centers*, que es el punto donde este plano toca la tes
 señalar que **el GO no vale para RFNBO** (balance de masas, no *book-and-claim*) es la corrección
 que más dinero ahorra en fase de diseño.
 
+
+#### 🆕 Pase 31 (2026-12-04) — EMEA · el punto de recarga como punto de venta: **la única región del mundo que exige que el kWh esté FIRMADO, y por eso es la única que escribió el software**
+
+**El deber de precio, con artículo y umbral.** El **Reglamento (UE) 2023/1804 (AFIR)**, aplicable
+desde el **2024-04-13**, obliga en su **artículo 5**: en puntos de acceso público **de ≥50 kW**,
+el **precio ad hoc debe basarse en el precio por kWh** de la electricidad entregada, y el operador
+debe **mostrar ese precio por kWh —y cualquier tasa de ocupación por minuto— ANTES de que el
+usuario inicie la sesión**, de modo que la comparación sea posible. **Por debajo de 50 kW** no hay
+obligación de facturar por kWh, pero **sí de revelar los componentes en un orden fijo**: precio
+por kWh, luego por minuto, luego por sesión, luego el resto. Y las diferencias de precio entre
+usuario final y proveedor de servicios de movilidad deben ser **proporcionadas y objetivamente
+justificadas**.
+
+**El deber de medida, que es lo que hace a esta región única.** La metrología legal alemana
+(*Mess- und Eichrecht*, «Eichrecht») va un paso más allá del precio: exige que el **valor de
+contador esté FIRMADO criptográficamente** en el inicio y el fin de la transacción, y que el
+cliente pueda **verificarlo por su cuenta** con una software de transparencia. La Open Charge
+Alliance lo documenta explícitamente: *«las leyes Eichrecht alemanas exigen que los CDR incluyan
+valores de contador firmados para el inicio y el final de la transacción»*. El formato es **OCMF**.
+
+**Y aquí está la correlación limpia del pase: el software nace donde está la obligación.**
+**14 de 14** piezas de la capa de prueba inventariadas hoy son **EMEA** (Alemania ×8, Países Bajos
+×2, Dinamarca, Eslovenia). La verificación completa —*Chargy*, siete repos **AGPL-3.0** empujados
+todos **hoy 2026-12-04**— es alemana. El carril permisivo (`hupe1980/emob` + `hupe1980/ocmf`,
+**MIT OR Apache-2.0**) es alemán. La publicación de precios ad-hoc (`ladepreis-api`) es alemana;
+la danesa (`zipel/ChargingPrices`) es su equivalente nacional. **Ninguna otra región tiene una
+sola pieza.**
+
+**La grieta de la región, y no es técnica.** El **BEUC** (federación europea de consumidores)
+publica en 2026 una nota de política que sostiene que **la transparencia sigue fallando en la
+práctica** pese a AFIR: información de precios **fragmentada, difícil de interpretar o
+excesivamente técnica**, y una amplia dispersión de precios ad hoc documentada en los Países
+Bajos; propone una hoja de ruta para endurecer las disposiciones de precio. **La norma existe,
+la capa de datos existe, y el resultado para el consumidor sigue siendo ilegible.** Eso es un
+encargo de producto, no de cumplimiento.
+
+> ⚠️ **No verificado, y se marca como tal:** una fuente secundaria afirma que un tribunal de
+> **Múnich** resolvió en **octubre de 2026** sobre un recargo de *roaming* no explicado,
+> aplicando la prueba de proporcionalidad del art. 5. **No se pudo confirmar en fuente primaria
+> ni en prensa judicial.** Se registra como **claim de blog**, no como jurisprudencia. Precedente
+> del pase 24 de automotive: una posición legislativa se dio la vuelta en 48 horas; no se arrastra
+> un fallo sin confirmar.
+
+**Oportunidad.** Dos encargos distintos y los dos tienen sustrato hoy: (a) **expediente Eichrecht
+por el carril permisivo** —firma → verificación → línea de factura sobre el dual MIT/Apache de
+Rust, sin tocar la AGPL de Chargy, con Chargy desplegado **sin modificar** como verificador de
+referencia (receta P102); (b) **capa de legibilidad de precio AFIR** que convierta los componentes
+que el art. 5 obliga a revelar en una comparación que el conductor entienda antes de enchufar,
+apoyada en `ocpi-tariffs` para el cálculo —**con su ausencia de licencia resuelta antes de
+empezar, porque con 40★ es la pieza más usada del plano y no se puede redistribuir** (receta P103).
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -4206,6 +4306,71 @@ región con su propio ecosistema de alojamiento.
 única con un **encargo de desmantelamiento** (Corea: migrar de certificados a contratos antes de
 2029-12-31).
 
+
+#### 🆕 Pase 31 (2026-12-04) — APAC · el punto de recarga como punto de venta: **China legisla la EFICIENCIA del cargador y no su disponibilidad; India pide el dato trimestral y nadie lo convierte en software**
+
+**China: el instrumento es una norma obligatoria de eficiencia, y entró en vigor hace cinco
+semanas.** **GB 46519-2025**, *«Valores límite de eficiencia energética y grados de eficiencia
+energética de los equipos de alimentación de vehículos eléctricos»*, es de aplicación
+**obligatoria desde el 2026-11-01**. **Es un deber sobre el EQUIPO, no sobre el servicio**: fija
+eficiencia mínima y clases, y su efecto de mercado es la **retirada de cargadores viejos e
+ineficientes**, no la prueba de disponibilidad. Esta leg se encontró **sólo en chino**
+(`充电桩 可用率 国家标准 2026`); ninguna consulta en inglés la devolvió.
+
+**Lo que China mueve en disponibilidad lo mueve por DINERO, no por norma.** El programa de pilotos
+«补短板» de ámbito de condado (*xiàn*) cerró su año final en 2026 con **45 M CNY de premio**, y
+varios análisis coinciden en que el criterio de evaluación **se desplazó de cuántos postes se
+construyen a si los postes se usan** — utilización de potencia como base del subsidio. **Es un
+incentivo de utilización, no una obligación de uptime**, y la diferencia importa: no genera
+expediente probatorio.
+
+> ⚠️ **Dos cifras que circulan y NO se pudieron verificar en fuente autoritativa**, se marcan:
+> (a) una respuesta divulgativa atribuye a un «*Reglamento de gestión de operación de
+> infraestructura de recarga de vehículos de nueva energía*» con vigencia 2026-04-01 un **plazo de
+> respuesta a fallo de 2 horas** y un **techo de inactividad del 10 %** — no se localizó el texto
+> ni su nombre oficial; (b) informes de sector dan **12-15 %** de utilización diaria media de los
+> postes públicos y **80-85 % de disponibilidad real** en áreas de servicio, ambas declaradas como
+> estimaciones. **Para cualquier entregable hay que ir al NEA / MIIT / SAC.**
+
+**India: el deber de dato existe, es trimestral, y el software no.** Las directrices del
+**Ministerio de Energía (MoP)** para instalación y operación de infraestructura de recarga
+establecen que operar un cargador público **no requiere licencia de distribución**, fijan cobertura
+indicativa de **una estación por cuadrícula de 3 km × 3 km** en zona urbana, exigen cumplimiento
+de normas **BIS** y **≥7,4 kW**, y —lo decisivo para este plano— obligan al CPO a **compartir
+trimestralmente datos de energía vendida, tiempo de indisponibilidad (*downtime*) y cargos de
+servicio a través de las agencias nodales estatales**. Los cargos de servicio están **topados**:
+hasta **₹3,5/unidad** en carga lenta y hasta **₹12/unidad** en rápida. **Y los protocolos son
+RECOMENDADOS, no obligatorios**: las directrices dicen que se recomiendan estándares abiertos y
+que el CPO *puede* adoptar OCPP, OCPI, UEI u OpenADR. **Esa es la causa mecánica de que no haya
+expediente reproducible: sin protocolo obligatorio no hay esquema de datos común que reportar.**
+
+> ⚠️ **Cifra no verificada:** una nota sectorial de Rubix de septiembre de 2026 atribuye a las
+> directrices un **uptime mínimo mensual del 98 % con exclusión de fallos de suministro**. **No se
+> confirmó contra el documento oficial del MoP** y se registra como secundaria. Si fuera exacta,
+> India tendría **un umbral más estricto que el 97 % estadounidense** y ningún software que lo
+> calcule.
+
+**Vietnam, como dato adyacente ya medido:** tarifa de dos partes para almacenamiento en baterías
+desde enero de 2026 (capacidad + energía separadas) — es contexto de flexibilidad, no de recarga.
+
+**El software de la región en este plano: UNO, y está vacío.**
+`xiaokun0920/OpenChargeMeteringFormat-java` («un pequeño útil OCMF en JAVA», 2025-05-29) mide
+**`size=0 KB`**, es decir **sin commits**. **APAC tiene el mercado más grande de recarga del
+mundo, el único régimen obligatorio de eficiencia de cargador, el deber de reporte trimestral más
+detallado — y cero líneas de código abierto de la capa de prueba.**
+
+**Huecos declarados de la región:** **Japón, Corea del Sur, Australia y Nueva Zelanda NO se
+midieron en este plano** — se corrió la leg en chino y no en japonés ni coreano, y la consulta
+comparada regional (`EV charging station reliability uptime regulation India China Japan Australia
+2026`) **no devolvió nada de esos cuatro países**, lo que es ausencia de resultado, no ausencia de
+regulación. Una fuente secundaria menciona un estándar británico de **99 % de fiabilidad** para
+puntos rápidos que tampoco se verificó.
+
+**Oportunidad.** El encargo indio es el más nítido y el más barato de empezar: **un emisor del
+reporte trimestral del MoP** (energía vendida, *downtime*, cargos de servicio) **con el techo
+tarifario como parámetro fechado** y alcance por agencia nodal estatal, construido **sobre un
+protocolo elegido y declarado** —porque las directrices no lo imponen— y con los parsers
+permisivos como capa de ingesta. Receta P104.
 ### LATAM
 
 #### 🆕 Pase 28 (2026-12-02) — LATAM · el hogar protegido: **la titularidad existe por ley y 10,4 M de familias no la reciben — el hueco es de INSCRIPCIÓN, no de modelado**
@@ -5815,6 +5980,64 @@ I-REC(E)/RENOVA** es un servicio concreto, con regla documentada y sin herramien
 cubra. Y sobre Brasil, el ángulo *curtailment* → certificado no emitido conecta este plano con la
 tesis central de la KB y con el pase de desvío (27).
 
+
+#### 🆕 Pase 31 (2026-12-04) — LATAM · el punto de recarga como punto de venta: **el precio de la recarga pública es LIBRE y el cargador está EXENTO de certificación metrológica — la región sin deber, y el reglamento se está escribiendo ahora**
+
+**La posición brasileña, y es la inversa de la europea.** Dos hechos que definen el plano:
+
+1. **El precio es libre.** La **ANEEL** permite que la recarga pública se cobre a **precio libre**:
+   no es una tarifa regulada como la cuenta residencial. **No existe obligación de transparencia
+   de precio por kWh equivalente al art. 5 de AFIR.**
+2. **El cargador no está certificado.** Los cargadores siguen la norma **ABNT NBR IEC 61851** y
+   están **dispensados de certificación obligatoria por el Inmetro hasta nueva orden**, conforme a
+   la **Portaria nº 148 de 2022**. **El kWh que se factura al conductor no tiene, hoy, garantía
+   metrológica legal.**
+
+**Y el reglamento está EN CONSTRUCCIÓN, con el expediente abierto.** La **Comisión Técnica de
+Metrología Legal** del Inmetro sobre *Sistemas de Abastecimento de Veículos Elétricos* se reunió
+en **abril de 2026** para debatir el **texto inicial del Reglamento Técnico Metrológico**. La
+regulación en construcción busca criterios más detallados de **medición, seguridad y
+responsabilidad**, y **la transparencia de tarifas es uno de los puntos que pretende abordar**.
+**Esta es la ventana del pase: la región está escribiendo ahora mismo el deber que EMEA ya tiene,
+y el software de EMEA es AGPL o inlicenciable.**
+
+**Lo que ANEEL sí movió en las últimas cuatro semanas, con fechas.**
+
+| Fecha | Instrumento | Qué hace |
+|---|---|---|
+| **2026-12-02** (hace dos días) | Reglas de transición tributaria del sector eléctrico | Alcanzan **los ingresos de las distribuidoras por estaciones de recarga**. Y se declara el malentendido: **no** implica un descuento directo del 30 % en el precio de la recarga |
+| **2026-11-09** | Propuesta **Tarifa Hora Certa** | Precios por horario. **Los nuevos eletropostos comerciales en baja tensión quedarían encuadrados de forma OBLIGATORIA**, sin posibilidad de migrar a la Tarifa Plana Temporária. **Aún sin aprobación definitiva** |
+| 2026 (cierre 2026-11-09) | **Consulta Pública 033/2026** | Conexión de cargas nuevas, incluidos vehículos eléctricos |
+
+**El número que decide el caso de negocio de Hora Certa**, en simulación de la propia agencia:
+coste por kilómetro de un coche medio **R$ 0,11 fuera de punta** frente a **R$ 0,14 en la tarifa
+convencional**, y **R$ 0,27 en punta**. **El diferencial punta/fuera de punta es de 2,45×**: a
+partir de su aprobación, *cuándo* se carga pesa más que *dónde*, y eso convierte el desplazamiento
+de carga en el producto, no en una optimización marginal.
+
+> ⚠️ **Dispersión de dato de parque declarada, no promediada:** una fuente da **29.866** puntos
+> públicos y semipúblicos en **agosto de 2026** citando a la **ABVE**; otra da **21.000** en
+> **febrero de 2026**. Las fechas difieren, así que puede ser crecimiento y no contradicción,
+> pero **no se promedian ni se elige una**.
+
+**El software de la región en este plano: CERO, y es coherente con el deber.** Ninguna de las 14
+piezas inventariadas es de origen LATAM. **A diferencia de otros planos de esta KB, aquí el cero
+NO es un hueco de madurez: es la consecuencia correcta de que no hay obligación que cumplir.**
+Es la **ley de oferta inversa** del pase 24 de automotive **leída al revés y confirmada**: allí la
+oferta abierta abundaba donde el deber era débil; aquí **no hay oferta porque no hay deber**, y la
+oferta aparecerá cuando el Inmetro publique. **Llegar antes de esa publicación es la ventaja.**
+
+**Huecos declarados de la región:** **México, Chile, Colombia, Argentina y Perú NO se midieron en
+este plano.** La leg regional se corrió en portugués sobre Brasil y devolvió material primario
+abundante; no se corrió en español sobre los otros cinco mercados. **Se declara como hueco, no se
+presenta Brasil como «LATAM».**
+
+**Oportunidad.** **Un expediente metrológico de recarga listo para el reglamento que el Inmetro
+está redactando**, construido en el carril permisivo (Rust dual MIT/Apache + parsers MIT) y
+**no** sobre Chargy AGPL, porque el encargo brasileño será de producto embarcado en el cargador y
+no de software de escritorio verificador. Y, mientras el reglamento no exista, **la pieza vendible
+hoy es la de Hora Certa**: desplazamiento de carga contra el diferencial 2,45× medido. Recetas
+P103 (variante LATAM) y P104.
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -6035,6 +6258,66 @@ consultoras.
 decreto más completo de la región y **ni un repositorio**. Nótese el contraste
 con el pase 28, donde LATAM sí tenía artefacto (un repo MIT de una persona para
 pobreza energética): **aquí no hay ni eso**.
+
+#### 🆕 Pase 31 (2026-12-04) — Global · el punto de recarga como punto de venta: **tres deberes, cuatro regiones, una sola región con software — y el cero de productores está medido, no supuesto**
+
+**El plano en una tabla.** Las tres capas del deber probatorio, por región, con lo medido hoy:
+
+| | **Disponibilidad** (uptime) | **Precio** (transparencia) | **Medida** (metrología del kWh) | **Software abierto de la región** |
+|---|---|---|---|---|
+| **North America** | ✅ **>97 %/puerto**, 23 CFR 680; + CEC California | ✅ precio por kWh transparente (NEVI) | ❌ sin régimen de firma | **0** piezas |
+| **EMEA** | ⚠️ sólo vía financiación pública | ✅ **AFIR art. 5**, ≥50 kW por kWh, pre-sesión | ✅ **Eichrecht: valor firmado** (único del mundo) | **14** piezas |
+| **APAC** | ⚠️ India: *downtime* trimestral (98 % no verificado) | ⚠️ India: techo tarifario ₹3,5/₹12 | ❌ China regula **eficiencia** (GB 46519-2025), no medida | **1**, y está **vacía** (`size=0`) |
+| **LATAM** | ❌ ninguno | ❌ **precio libre** | ❌ **exento** (Portaria 148/2022); reglamento **en redacción** | **0** piezas |
+
+**La regularidad que atraviesa las cuatro regiones, y es el hallazgo de fondo del pase: EL
+SOFTWARE ABIERTO DE UN DEBER PROBATORIO APARECE DONDE EL DEBER EXIGE UN ARTEFACTO VERIFICABLE POR
+EL CLIENTE, NO DONDE EXIGE UN NÚMERO REPORTADO AL REGULADOR.** EEUU exige un **número** (>97 %) y
+produjo **cero** repos. Alemania exige un **artefacto que el conductor pueda verificar él mismo**
+(el valor firmado, más una software de transparencia para comprobarlo) y produjo **catorce**,
+incluida una familia de siete mantenida el mismo día. **La diferencia no es el tamaño del mercado
+ni el PIB: es quién es el verificador.** Cuando el verificador es el regulador, basta una hoja de
+cálculo interna y el software se queda privado. **Cuando el verificador es el cliente final, hace
+falta una herramienta distribuible — y eso es lo que se abre.**
+
+Esto **refina** T37 («las cuatro regiones convergieron en el mismo instrumento: acceso
+condicional») con un segundo eje: **no es sólo si hay deber, es a quién se le debe la prueba.**
+
+**El cero de productores, medido en cinco consultas y no inferido.** `23 CFR 680` → **0**;
+`charger uptime exclusion outage` → **0**; `AFIR compliance report` → **0**;
+`uptime excluded downtime EV` → **0**; `NEVI reporting` → 3, de los que **2 son substring**
+(`nevigator`, `St_Kitts_Nevis`) y el único real **analiza** la brecha en vez de producir el
+informe. **Doce piezas LEEN, FIRMAN y VERIFICAN el dato; ninguna PRESENTA el expediente.** Es la
+misma forma de hueco que el pase 24 de automotive encontró en el Part 573 (doce repos leen
+registros de recall, ninguno presenta un informe): **segunda instancia de la clase «hay lectores,
+no hay declarantes», ahora en energía.**
+
+**El gradiente de licencia, global y decisorio.** La **norma** del plano (OCMF) **no tiene
+licencia**; el **cálculo del precio** (`ocpi-tariffs`, 40★, la segunda pieza más estrellada)
+**no tiene licencia**; la **verificación completa** (Chargy ×7) es **AGPL-3.0**; lo **permisivo
+son parsers** (MIT ×6, Apache ×2, dual MIT-OR-Apache ×2). **Las dos piezas sin licencia son las
+dos que un entregable necesita obligatoriamente**, y eso se resuelve antes de firmar, no después.
+
+**Contexto macro de IA y energía que atraviesa el plano.** La **IEA** describe una carrera por
+electricidad, conexiones de red, capacidad de fabricación y chips a lo largo de toda la cadena de
+valor de la IA, con escasez de memoria de alto ancho de banda. La **EIA** proyecta el consumo
+eléctrico estadounidense subiendo de **4.195 TWh en 2025** a **4.268 TWh en 2026** y **4.391 TWh
+en 2027**. La **NERC** proyecta **+224 GW** de pico de verano en Norteamérica en la próxima década
+(cifra que llega vía columna de opinión: se marca). Encuestas de sector (ADNOC/XRG/Microsoft,
+~400 directivos) sitúan la IA pasando de experimentación a uso cotidiano con retornos tangibles,
+mientras **BizTech** señala **deuda técnica y de datos** en las utilities como freno, y **BRG**
+añade ciberseguridad, disponibilidad de datos y falta de talento. **Para este plano concreto, la
+lectura útil es que la deuda de datos es exactamente el obstáculo: un uptime defendible por puerto
+con doce meses de historia y exclusiones probadas es un problema de datos, no de modelo.**
+
+**Hueco de canal, decimocuarto pase consecutivo de la flota sin texto regulatorio primario.**
+Todo lo regulatorio de este pase (23 CFR 680 y su cadencia, art. 5 de AFIR, Eichrecht,
+GB 46519-2025, directrices del MoP indio, Portaria 148/2022, Hora Certa, CP 033/2026) es
+**fragmento de búsqueda con fuente nombrada**, y **NO lectura de bytes del texto oficial**: el
+eCFR, EUR-Lex y los portales de Inmetro/ANEEL/NEA no se abrieron en este pase. **No se presenta
+como byte-read.** El control positivo (`raw.githubusercontent.com`, HTTP 200) y el control
+negativo (`curl -sI github.com` → 403 **tanto para un repo que existe como para uno inventado**)
+sí se corrieron, y acotan exactamente qué está verificado y qué no.
 ## Posicionamiento Globant
 
 1. **No competir con GridOS ni EcoStruxure.** Posicionarse como el integrador que pone una capa
