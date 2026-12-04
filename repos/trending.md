@@ -1,13 +1,100 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-04 — pase 30 (**`pushed_at` de hoy + rama por defecto de hace 14 meses = un bot de dependencias tapando un repo abandonado**; y el repo más estrellado del plano está ARCHIVADO)
+
+**★★★ EL HALLAZGO DE MÉTODO DEL PASE, Y MEJORA LA REGLA DEL PASE 8 EN VEZ DE REPETIRLA.** El pase 8
+registró que `pushed_at` puede divergir del último commit. Lo que faltaba es **la causa y el
+diagnóstico**, y aquí están medidos:
+
+| Repo | `pushed_at` | Último commit en la rama **por defecto** | Divergencia | Ramas | De bot (`renovate/`, `dependabot/`) |
+|---|---|---|---|---|---|
+| `project-origin/registry` | **2026-12-04** (hoy) | **2025-09-22** | **~14 meses** | 17 | **10 (59 %)** |
+| `energywebfoundation/origin` | 2026-12-02 | 2026-08-10 | ~4 meses | 69 | **34 (49 %)** |
+| `transition-zero/tza-google-cfe` | 2026-11-18 | 2025-11-06 | ~12 meses | 15 | 0 |
+| `singularity-energy/open-grid-emissions` | 2026-12-04 | **2026-12-03** | **~1 día** | 31 | **0** |
+| `Future-Energy-Associates/granular_certificate_registry` | 2026-10-23 | **2026-10-23** | **0** | — | — |
+
+**La formulación nueva: `pushed_at` es de TODO EL REPO, no de la rama por defecto, así que un bot
+de dependencias que empuja ramas `renovate/*` mantiene el repo "empujado hoy" para siempre
+mientras el trabajo humano está parado.** `project-origin/registry` es el caso puro: su `HEAD` de
+`main` (verificado con `ls-remote --symref`) es el commit **`f3028369` del 2025-09-22**, cuyo
+mensaje es `Update project-origin/.github digest to ff0fbbb (#728)` — **un bump de digest de bot,
+no trabajo humano** — y de sus 17 ramas **diez son `renovate/*`**
+(`renovate/dotnet-sdk-11.x`, `renovate/nuget`, `renovate/redis-21.x`…).
+
+**EL INSTRUMENTO, QUE ES BARATO Y REUTILIZABLE EN LAS DOCE INDUSTRIAS:**
+`git ls-remote --heads URL | grep -cE 'renovate/|dependabot/'` **contra el total de ramas**, junto
+con `git ls-remote --symref URL HEAD` para saber cuál es la rama por defecto y
+`git clone --bare --depth 1` para fecharla. **Un repo con `pushed_at` de hoy, rama por defecto de
+hace un año y mayoría de ramas de bot está ABANDONADO CON UN ROBOT ENCIMA.** El contraste valida
+el instrumento en los dos sentidos: `open-grid-emissions` tiene 31 ramas y **cero** de bot con
+commit de ayer (vivo de verdad), y `tza-google-cfe` demuestra que **la divergencia también ocurre
+sin bots** (12 meses, 0 ramas de bot) — luego el censo de ramas **explica** la divergencia, no la
+**detecta**: lo que la detecta es fechar la rama por defecto.
+
+**★★★ SEGUNDO HALLAZGO: EL AVISO DE OBSOLESCENCIA VIVE DONDE RENDERIZA LA DOCUMENTACIÓN, NO DONDE
+LEE LA API.** `energywebfoundation/origin` es **MIT, 109★, 60 forks, `archived=false`** y su
+descripción está **en presente** («Origin **is** a set of toolkits…»). Su README **no contiene
+ninguna** de las palabras `deprecat`, `archiv`, `no longer`, `sunset`, `discontinu` ni
+`not maintained` — lo medí. Pero `docs/index.md`, línea 5, dice:
+
+> `!!! important "Origin has been replaced by Green Proofs"`
+> *«Origin has been succeeded by Green Proofs by Energy Web, which shares much of the same
+> underlying DNA. **New implementations should use Green Proofs going forward; this documentation
+> is retained for reference only.**»*
+
+Y su **último commit (2026-08-10) se titula literalmente `Update documentation to reflect Origin
+replacement`.** Es decir: **el repo permisivo más estrellado del plano está formalmente sustituido
+y los cinco indicadores baratos dicen que está vivo** (`archived=false`, descripción en presente,
+README limpio, 109★, `pushed_at` de anteayer). **REGLA NUEVA PARA TODO BARRIDO DE CICLO DE VIDA DE
+LA FLOTA: hay que mirar `docs/index.md` (y la página de aterrizaje de MkDocs/Sphinx), no sólo
+README + `archived` + `pushed_at`.** El aviso estaba dentro de una admonición `!!!` de MkDocs, que
+renderiza en el sitio de documentación y es invisible para la API.
+
+**Y el sucesor no es un repo vivo: es un producto.** `"green proofs"` como consulta devuelve 369
+resultados y casi ninguno es el plano (ver `agents/trending.md` de este pase). El único artefacto
+real de Green Proofs es **`energywebfoundation/worker-contract` (MIT, 4★, `pushed_at` 2023-10-04)**,
+«Collection of packages from Energy Web to create Green Proof applications» — **parado hace tres
+años**. Nota estructural de la organización: **`origin` es MIT y los otros nueve repos más
+estrellados de `energywebfoundation` son GPL-3.0** (`ew-did-registry`, `switchboard-dapp`,
+`iam-client-lib`, `passport-did-auth`…). **El MIT era la excepción de la casa, y es justo el que
+quedó «sólo para referencia».**
+
+**TERCER HALLAZGO: ORDENAR POR ESTRELLAS ORDENA POR LO ARCHIVADO.** Los dos repos con más
+tracción del plano están **`archived=true`**:
+
+| Repo | Licencia | ★ | Forks | `archived` | `pushed_at` | Último commit |
+|---|---|---|---|---|---|---|
+| `hyperledger-labs/blockchain-carbon-accounting` | Apache-2.0 | **220** | 110 | **true** | 2025-12-05 | — |
+| `wattcarbon/open-eac-alliance` | Apache-2.0 | 7 | 6 | **true** | 2026-11-12 | 2026-11-11 |
+
+El segundo es el más engañoso que he medido: **`pushed_at` de hace tres semanas y, aun así,
+archivado** — se archivó prácticamente al día siguiente de su último commit
+(`Remove comment asterisks from approved methodologies`, 2026-11-11). **Un barrido que lea sólo
+`pushed_at` lo vendería como «mantenido este mes» cuando es de sólo lectura.** Y no es código:
+es el **repositorio de metodologías de un organismo de normalización** (OpenEAC Alliance), con
+proceso de comentario público de 30 días y PDFs aprobados en `approved_documents/`. **Archivar el
+repo del organismo de estándares es una señal sobre el plano, no sobre el repo.**
+
+**CALIBRACIÓN DE LICENCIAS (y esta vez el resultado es negativo y se dice).** Hash canónico de
+Apache-2.0 **`c71d239df917` (11.357 B) rederivado en TRES repos independientes** de este pase
+(`granular_certificate_registry`, `project-origin/registry`, `open-eac-alliance`) — ya acumulaba 13
+apariciones en la flota. **Cero ficheros `NOTICE` en los siete repos barridos** ⇒ **ningún defecto
+de ámbito añadido ni restado en este pase**, al contrario de retail 11 y enterprise 13. Y los
+cuatro MIT salieron con **cuatro tamaños distintos** (1.066 / 1.078 / 1.080 / 1.083 B), lo que
+**confirma en una segunda industria la explicación de enterprise 36**: en MIT lo único variable es
+la línea de copyright, así que **el tamaño es función de la longitud del nombre del titular y no
+discrimina nada**. `open-grid-emissions` usa **`LICENSE.md`**, no `LICENSE` ⇒ **el matcher con
+sufijos de retail vuelve a ganar su sitio**.
 
 ## 2026-12-03 — pase 29 (**el stack maduro del plano es todo copyleft y el permisivo vivo es UNO**; y la herramienta insignia del DOE para este plano NO ESTÁ EN GITHUB, por lo que un barrido de GitHub la pierde entera)
 

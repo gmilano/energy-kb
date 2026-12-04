@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -2503,3 +2503,84 @@ reproducibility, not model uniqueness or site safety». **Esa honestidad es la
 plantilla de entregable, no un detalle:** en un plano donde el regulador publica
 el resultado y retiene el modelo, el valor está en declarar qué se reprodujo y
 qué se supuso.
+
+## Pase 30 (2026-12-04) — la capa fundacional del certificado de atributo energético: **un registro vivo, cuatro congelados y un argumento arquitectónico con número**
+
+> Todas las filas verificadas hoy **2026-12-04**: metadatos vía `search/repositories`, URL
+> resuelta con `git ls-remote`, licencia por **bytes y sha256** del fichero crudo, y fecha real
+> del último commit por `git clone --bare --depth 1` de la **rama por defecto** (no `pushed_at`:
+> ver el hallazgo de `repos/trending.md` de este pase).
+
+| Repo | Licencia (verificada) | ★ / forks | `archived` | Último commit **real** | Qué es |
+|---|---|---|---|---|---|
+| [`Future-Energy-Associates/granular_certificate_registry`](https://github.com/Future-Energy-Associates/granular_certificate_registry) | **Apache-2.0** (11.357 B, `c71d239df917`) | 13 / 2 | false | **2026-10-23** | **El único registro de certificados granulares conforme a EnergyTag v2, permisivo y VIVO.** Única fila del plano con `pushed_at` == commit real |
+| [`project-origin/registry`](https://github.com/project-origin/registry) | **Apache-2.0** (11.357 B, `c71d239df917`) | 11 / 5 | false | **2025-09-22** ⚠️ | Registro **federado** de certificados granulares, de Energinet (TSO danés). `main` parado 14 meses bajo 10 ramas `renovate/*` |
+| [`project-origin/wallet`](https://github.com/project-origin/wallet) | Apache-2.0 | 5 / 7 | false | — | Monederos que contienen los certificados de los registros |
+| [`project-origin/stamp`](https://github.com/project-origin/stamp) | Apache-2.0 | 0 / 5 | false | — | Servicio de **emisión** para un emisor |
+| [`project-origin/chronicler`](https://github.com/project-origin/chronicler) | Apache-2.0 | 0 / 4 | false | — | Registra *claims* de un área para fines estadísticos |
+| [`energywebfoundation/origin`](https://github.com/energywebfoundation/origin) | **MIT** (1.078 B, `718f472c239c`) | **109 / 60** | false ⚠️ | **2026-08-10** | Toolkit de emisión y gestión de EACs. **FORMALMENTE SUSTITUIDO por Green Proofs**; el aviso sólo está en `docs/index.md` |
+| [`singularity-energy/open-grid-emissions`](https://github.com/singularity-energy/open-grid-emissions) | **MIT** (1.080 B, `a1b822e7a076`, en `LICENSE.md`) | 96 / 8 | false | **2026-12-03** | **El repo más vivo del plano** (31 ramas, **0 de bot**): datos horarios de generación y emisiones de las redes de EE. UU. |
+| [`PyPSA/247-cfe`](https://github.com/PyPSA/247-cfe) | **MIT** | 38 / 11 | false | 2026-04-21 | Impacto de los PPA **24/7 Carbon-Free Energy**. 10 ramas, 0 de bot |
+| [`transition-zero/tza-google-cfe`](https://github.com/transition-zero/tza-google-cfe) | **MIT** | 12 / 3 | false | **2025-11-06** ⚠️ | Proyecto 24/7 CFE de TransitionZero apoyado por Google.org. Divergencia de ~12 meses **sin** ramas de bot |
+| [`ranajahanzaib/hourly-renewable-energy-matcher`](https://github.com/ranajahanzaib/hourly-renewable-energy-matcher) | **MIT** (1.066 B, `db3dd31a4316`) | 3 / 0 | false | **2026-11-30** | Motor de **matching horario 24/7** + simulación de despacho de baterías. Rust (`Cargo.toml`) + FastAPI + alembic + CI + Docker |
+| [`Irieo/247-procurement-paper`](https://github.com/Irieo/247-procurement-paper) | MIT | 11 / 0 | false | 2024-12-13 | Código del paper de aprovisionamiento 24/7 CFE |
+| [`lisazeyen/hourly_vs_annually`](https://github.com/lisazeyen/hourly_vs_annually) | MIT | 6 / 2 | false | 2024-01-17 | Workflow comparando hidrógeno electrolítico con matching **horario vs anual** |
+| [`JoshuaElliott11/hourly-matching-studio`](https://github.com/JoshuaElliott11/hourly-matching-studio) | MIT | 0 / 0 | false | 2026-05-21 | Estudio de matching horario con *report card* |
+| [`wattcarbon/open-eac-alliance`](https://github.com/wattcarbon/open-eac-alliance) | **Apache-2.0** (`c71d239df917`) | 7 / 6 | **true** ⚠️ | 2026-11-11 | **Metodologías** de M&V de la OpenEAC Alliance (no código). **ARCHIVADO** |
+| [`hyperledger-labs/blockchain-carbon-accounting`](https://github.com/hyperledger-labs/blockchain-carbon-accounting) | Apache-2.0 | **220 / 110** | **true** ⚠️ | — | El más estrellado del plano. **ARCHIVADO** |
+| [`energywebfoundation/worker-contract`](https://github.com/energywebfoundation/worker-contract) | MIT | 4 / — | false | — (`pushed_at` **2023-10-04**) | El SDK de **Green Proofs**, el sucesor de Origin. Parado hace tres años |
+
+**Son 16 filas porque hay 16 repos reales verificados.** Las celdas con «—» son datos que no pude
+medir con el instrumento disponible (el endpoint `repos/{owner}/{repo}` está restringido en esta
+sesión y `search/commits` rechaza consultas de sólo cualificadores): **se dejan vacías en vez de
+rellenarlas**.
+
+### ★★★ El argumento arquitectónico del plano, y lo publica un TSO con las cifras puestas
+
+`project-origin/registry` no es un prototipo blockchain más: su README **razona por qué NO usa
+blockchain, con aritmética**, y es la pieza de inteligencia técnica más vendible del pase:
+
+> *«Ir a intervalos horarios o de 15 minutos para los **300 millones de contadores eléctricos**
+> de Europa daría como resultado **hasta 1.200 millones de transacciones por hora, u 11 billones
+> (10¹²) de transacciones al año**. Usar blockchains para esto sería **inviable**, ya que ninguna
+> blockchain puede gestionar esa cantidad de transacciones.»*
+
+Su diseño es, en consecuencia, **un sistema federado con registro inmutable y evidencia de
+manipulación (*tamper-evident*), sin consenso por transacción**, e identificadores de flujo
+federados (`federated stream id`), con **coreografía** para las transacciones entre registros
+(acepta latencia para no comprometer integridad ni rendimiento).
+
+**Y aquí está la ironía medida: la arquitectura correcta está congelada y la equivocada tiene las
+estrellas.** Todo el largo tail del plano es blockchain —`Tyrx95/GoO-blockchain`,
+`JonaAlbrecht/CrossGO-Hyperledger-Fabric-Guarantees-of-Origin`, `AdriianFdz/H2GO` (Hyperledger
+Fabric, **NOASSERTION**), `AniiketKumar/GoTrade_Colosseum2025` (Solana),
+`beesufahad/Decentralized-Energy-Attribute-Certificates`, varios `Tokenized-Energy-Attribute-
+Certificate-Trading` idénticos y sin licencia, `Consensys/UniversalToken` (354★, 2024)— y **el más
+estrellado de todos, `hyperledger-labs/blockchain-carbon-accounting` (220★), está ARCHIVADO.**
+**Los dos registros de grado productivo del plano (FEA y project-origin) son explícitamente NO
+blockchain, ambos Apache-2.0, y están respaldados uno por el comprador (Google + Quinbrook) y otro
+por un TSO (Energinet).**
+
+### Qué trae de verdad el registro vivo (leído en el README, no inferido)
+
+`Future-Energy-Associates/granular_certificate_registry` es **operable hoy**: `docker compose` con
+cuatro contenedores — la app **FastAPI** (`gc_registry`), un **EventStore** que registra los
+eventos del registro de forma secuencial e inmutable, y **dos Postgres separados para lectura y
+escritura** (se escribe en ambos simultáneamente para no degradar las lecturas concurrentes).
+Esquema gestionado con **alembic** (`make db.update`), documentación Swagger y Redoc en
+`/docs` y `/redoc`, y —el detalle que lo hace demostrable ante un cliente— **`make db.seed` siembra
+usuarios, cuentas, dispositivos y *GC Bundles* de ejemplo cortesía de Elexon**, el agregador de
+datos del sistema eléctrico británico. Las entidades del modelo son **User, Account, Device y
+GC Bundle**, con CRUD por entidad. **Es el punto de partida del plano y la única fila del cuadro
+sin divergencia entre `pushed_at` y commit real.**
+
+### La definición que hay que robarle al organismo archivado
+
+El glosario de `wattcarbon/open-eac-alliance` define el EAC de forma **más amplia que el
+certificado de generación**, y esto abre superficie comercial: un EAC se asigna a **un vatio-hora
+de energía o un gramo de CO2e** y especifica *todos* los atributos del recurso subyacente —**tipo
+de activo, tiempo de producción, ubicación precisa, intensidad de carbono local de la red, fecha
+de inicio de operación y requisitos de reporte**. Y sus metodologías cubren **intervenciones de
+demanda**: baterías, electrificación, respuesta de demanda y eficiencia energética. **Es decir: el
+certificado no es sólo del generador; el lado de la demanda también emite.** Que el repositorio que
+lo normaliza esté **archivado** es exactamente el síntoma que T155 explica.

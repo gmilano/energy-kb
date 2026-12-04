@@ -1,13 +1,59 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-04 — pase 30 (el plano del certificado de atributo energético: **la capa agéntica son dos repos y el único permisivo es 1 de un catálogo MIT de 274**; y el acrónimo central del plano, `I-REC`, devuelve 44.034 repos de widgets Android)
+
+**Lo nuevo de este pase, medido hoy.** La capa agéntica del plano existe y es **de tamaño dos**:
+`trantienit2015/agentic-star-renewable-energy-certificate-evidence-brief-agent` (**MIT**, 0★,
+commit 2026-09-28, APAC) y `karyacik12/ecoenergy-agent` (**sin licencia**, 1★, 2025-08-14, EMEA),
+y el segundo **es sólo un README de 22 KB** cuyo único commit se titula `Create README.md`. Se
+publican dos filas porque hay dos agentes, y se dice que son dos.
+
+**El hallazgo agéntico del pase, y es una advertencia de método, no un repo.** El único agente
+permisivo del plano pertenece a un propietario con **274 repositorios, todos `agentic-star-*`,
+todos MIT, todos 0★**, uno por caso de uso y por industria — desde compras farmacéuticas hasta
+gobernanza de prompts para la FSA japonesa. Su README se autoclasifica **«ENE-C2-064 · Cat 2 ·
+Industry: ENE»**. El código es real y bien estructurado (lo verifiqué en el árbol: nodos de
+validación, extracción, reconciliación y render, con `tests/` y `docs/03_test_spec.md`) y acierta
+los tres modos de fallo que el regulador persigue: `duplicate` (doble conteo), `period_mismatch`
+(correlación temporal) e `id_mismatch` (identidad del dispositivo). Pero **0★ y un commit no son
+validación, y una cuota de «mínimo 5 agentes» se puede rellenar entera desde este único
+propietario en las doce industrias de la flota.** Es el **catálogo de agentes fabricado en serie**,
+una clase nueva para esta KB: *la capa agéntica existe como entrada de catálogo, no como
+ecosistema*.
+
+**Cuatro homónimos en un solo plano, todos sobre su vocabulario propio — récord de la flota.** El
+plano se nombra con siglas y **todas están tomadas**:
+
+| Consulta | Total | Qué devuelve de verdad |
+|---|---|---|
+| `"I-REC" in:name,description,readme` | **44.034** | `IDCardRecognition` (1.716★), `idev-recipes` (2.887★), `IndexableRecyclerView` (1.316★), `InboxRecyclerView` (1.958★), `IQAudioRecorderController` (630★). **Los ocho primeros son widgets Android y grabadoras de audio** |
+| `"EECS" OR "Association of Issuing Bodies"` | **37.858** | `firrtl`, `cs-video-courses` (85.117★), `rocket-chip`, `chipyard`, `eecs489`. **EECS en GitHub es el DEPARTAMENTO de Electrical Engineering and Computer Science** |
+| `energytag in:name,description,readme` | 29 | Mayoritariamente limpio, pero incluye **`energytaggerdj-updates`: el feed de actualizaciones de un software de DJ** |
+| `"green proofs"` (el sucesor de Origin) | **369** | `nanobrew` (1.169★, gestor de paquetes de macOS), `redproof` (guardrails), `red-green-proof` (depuración), `ushell-skill` (Unreal Engine) |
+
+**Las consultas que SÍ funcionan en este plano son las frases de varias palabras**, no las siglas:
+`"granular certificate"` (52, limpio), `"energy attribute certificate"` (58, limpio),
+`"guarantee of origin"` (116, limpio). **REGLA: en un plano con vocabulario de siglas, la sonda de
+control tiene que ser la FRASE, y hay que muestrear los aciertos siempre.** Serie de la flota:
+retail 23 (`tenan`→multi-tenant), enterprise 35 (`egress`→red), enterprise 36 (`GloBE`→el icono),
+energy 29 (`CCS`→*Claude Code Stats*), **energy 30 (`I-REC`→RecyclerView, y van cuatro siglas en
+un mismo plano)**.
+
+**Capa MCP: cero, y eso contradice a T3 de esta propia KB.**
+`MCP certificate energy renewable` → **0**. Esta KB tiene registrado en T3 que «MCP se volvió el
+protocolo de integración de la ingeniería energética»; **al plano del certificado no llegó**.
+También cero: `scope 2 market-based agent LLM` → **0** y `RE100 CDP scope2 reporting` → **0**, es
+decir, **ni el cálculo de Alcance 2 ni el reporte corporativo que consume el certificado tienen
+tooling abierto**.
 
 ## 2026-12-03 — pase 29 (el plano del almacenamiento geológico de CO2: **la capa agéntica es cero medido con seis consultas**, y el acrónimo del plano en GitHub es *Claude Code Stats*)
 

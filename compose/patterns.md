@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -4230,3 +4230,142 @@ localicé regulación de almacenamiento geológico; de Chile sólo aparece traba
 reglas operativas del Artículo 6, que es mercado de carbono, NO almacenamiento —
 no presentarlo como tal.** **CAPA ABIERTA MEDIDA EN LATAM: CERO REPOSITORIOS
 on-plane.**
+
+## Recetas del pase 30 (2026-12-04) — el certificado de atributo energético
+
+> Regla de este plano, que modifica la regla de arquitectura general de este fichero: **aquí el
+> vertical NO es copyleft**. Los dos registros de grado productivo son **Apache-2.0**, así que por
+> primera vez en esta KB se puede empotrar el vertical completo en un entregable propietario. Lo
+> que hay que vigilar no es la licencia: es **el mantenimiento** (ver T153/T154).
+
+## Receta 97 — Registro de certificados granulares conforme a EnergyTag v2, **partiendo del único repo vivo** (Global, despliegue por región)
+
+**Para**: comercializadoras, emisores nacionales, grandes compradores corporativos y
+*data centers* que necesitan emitir, transferir y **cancelar** certificados con hora.
+
+**Cableado concreto:**
+
+1. **Base**: [`Future-Energy-Associates/granular_certificate_registry`](https://github.com/Future-Energy-Associates/granular_certificate_registry)
+   (**Apache-2.0**, commit real 2026-10-23). Se levanta con
+   `docker compose -f compose.override.yml up --build`: cuatro contenedores —FastAPI (`gc_registry`),
+   **EventStore** (log inmutable y secuencial de eventos del registro), y **dos Postgres, lectura y
+   escritura separadas**. Esquema con `make db.update` (alembic). **`make db.seed` siembra User,
+   Account, Device y GC Bundle con datos de Elexon**, lo que da una demo con datos reales del
+   sistema británico el primer día.
+2. **Especificación de la federación** (leer, no heredar):
+   [`project-origin/registry`](https://github.com/project-origin/registry) +
+   [`stamp`](https://github.com/project-origin/stamp) (emisión) +
+   [`wallet`](https://github.com/project-origin/wallet) (custodia) +
+   [`chronicler`](https://github.com/project-origin/chronicler) (estadística de *claims*), todos
+   **Apache-2.0**. Aportan el `federated stream id`, el patrón de **coreografía** entre registros y
+   el dimensionamiento del problema (**300 M de contadores → hasta 1,2 · 10⁹ tx/hora**).
+   ⚠️ **`main` congelado desde 2025-09-22: se copia el diseño, no se adopta la dependencia.**
+3. **Insumo de datos horarios** (sólo EE. UU.):
+   [`singularity-energy/open-grid-emissions`](https://github.com/singularity-energy/open-grid-emissions)
+   (**MIT**, commit 2026-12-03, **0 ramas de bot**) para intensidad de carbono horaria por red.
+4. **Capa de conciliación** antes de cancelar:
+   [`trantienit2015/agentic-star-...-evidence-brief-agent`](https://github.com/trantienit2015/agentic-star-renewable-energy-certificate-evidence-brief-agent)
+   (**MIT**) como **diseño de referencia** de los tres modos de fallo (`duplicate`,
+   `period_mismatch`, `id_mismatch`). **No adoptarlo como dependencia: 0★ y un commit.**
+
+**Entregable**: registro operable + API documentada + informe de conciliación por periodo.
+❌ **No partir de `energywebfoundation/origin` por sus 109★**: su propia `docs/index.md` dice que
+las implementaciones nuevas deben ir a Green Proofs, que **no es un repo vivo**.
+
+## Receta 98 — Expediente de *matching* horario **con la norma en disputa declarada** (NA + EMEA)
+
+**Para**: compradores corporativos y productores de hidrógeno que tienen que decidir **hoy** si
+construyen contabilidad horaria cuando la norma que la exigiría está siendo discutida.
+
+**El valor de esta receta no es el cálculo: es no vender una fecha como firme.** Se entrega una
+contabilidad que produce **las dos cifras en paralelo** —anual y horaria— sobre el mismo libro de
+certificados, y un anexo que declara qué régimen asume cada una.
+
+**Cableado:**
+
+1. **Motor de matching**: [`ranajahanzaib/hourly-renewable-energy-matcher`](https://github.com/ranajahanzaib/hourly-renewable-energy-matcher)
+   (**MIT**, commit 2026-11-30; Rust + FastAPI + alembic + CI) para el emparejamiento horario y el
+   despacho de baterías.
+2. **Cuantificación del delta**: [`PyPSA/247-cfe`](https://github.com/PyPSA/247-cfe) (**MIT**, 38★)
+   e [`Irieo/247-procurement-paper`](https://github.com/Irieo/247-procurement-paper) (**MIT**) para
+   el coste de pasar de anual a 24/7; [`lisazeyen/hourly_vs_annually`](https://github.com/lisazeyen/hourly_vs_annually)
+   (**MIT**) específicamente para hidrógeno electrolítico **horario vs anual**.
+3. **Anexo normativo obligatorio**, con las discrepancias nombradas: **45V** de EE. UU. exige
+   horario **desde 2030** (reglas finales de 3-ene-2025, que ampliaron dos años respecto a la
+   propuesta de 2028) y **sin cláusula de derecho adquirido** para plantas en servicio antes de la
+   transición; el acto delegado **RFNBO** de la UE es **mensual hasta final de 2029 y horario desde
+   2030**, con la opción de que un Estado miembro lo adelante a **julio de 2027** y con propuestas
+   de retraso a **2036 (CZ)**, **2038 (DE)** y **2040 (variante modelada por EDF)**; y el **GHG
+   Protocol** tiene el horario **en consulta y mayoritariamente rechazado**.
+   ⚠️ **Todas estas fechas son de fuentes secundarias: ver la advertencia de verificación al final.**
+
+**Entregable**: dos cifras, un anexo de régimen y un *falsador* por fecha. ❌ **Nunca presentar
+2030 como una fecha cerrada**: hay cuatro propuestas de retraso sobre la mesa.
+
+## Receta 99 — Conciliación de registro contra evidencia medida, **para prevenir doble conteo** (Global, con variante LATAM)
+
+**Para**: auditores, *issuing bodies* y compradores que tienen que firmar que un certificado
+cancelado corresponde a un MWh realmente generado y **no cancelado dos veces**.
+
+**El modelo de datos lo da gratis el agente permisivo del plano** (como diseño, no como
+dependencia): tres fuentes —`registry_export`, `generation_evidence`, `facility_master`— con clave
+compuesta **`facility_id` + `period` + `certificate_serial`**, y tres excepciones tipificadas:
+**`duplicate`** (misma clave dos veces en el export = doble conteo), **`period_mismatch`**
+(evidencia sin registro en el periodo = fallo de correlación temporal) e **`id_mismatch`**
+(instalación desconocida). La **validación de salida descarta toda cita no trazable al input y hace
+fallar la ejecución si descartó algo**: ese comportamiento *fail-closed* es el que hace el informe
+firmable, y es el que hay que replicar.
+
+**Variante LATAM, que es una regla de negocio real y no un detalle de implementación:** en **Chile**
+una instalación debe **elegir entre I-REC(E) y el sistema nacional RENOVA para la misma generación**,
+precisamente para que el mismo atributo no se registre dos veces. ⇒ **La conciliación chilena
+necesita una comprobación de exclusividad entre dos registros distintos, no sólo deduplicación
+dentro de uno.** Es el caso más limpio del plano para vender conciliación, porque el doble conteo
+es **inter-registro** y ningún sistema lo mira de oficio.
+
+**Entregable**: informe de excepciones con cita trazable por fila + comprobación de exclusividad
+entre registros. ❌ **El agente no retira certificados ni atesta cumplimiento** —así lo declara su
+propio README— y el entregable tampoco debe hacerlo: **decide una persona**.
+
+## Receta 100 — Cumplimiento de consumo renovable en China, **el único sitio donde el certificado es obligatorio** (APAC / China)
+
+**Para**: filiales de clientes industriales en China sujetas a cuotas de consumo renovable.
+
+**Por qué esta receta existe y las otras tres son voluntarias:** desde el **1-ago-2026**, la Orden
+nº 42 establece ratios mínimos obligatorios de consumo de energía renovable para provincias e
+industrias intensivas en energía, y el **GEC (Green Electricity Certificate) pasa a ser la prueba
+de cumplimiento reconocida**, no un credencial ESG voluntario. Además, **desde el 1-ene-2026 un GEC
+usado para afirmar consumo verde debe corresponder a electricidad generada en el mismo año
+natural** — es decir, **China ya introdujo correlación temporal, aunque sea anual y no horaria**.
+
+**Cableado:** no hay repo chino on-plane permisivo medido en este pase, así que la receta es de
+**integración, no de código base**: el registro de la Receta 97 (**Apache-2.0**, empotrable) como
+libro de certificados interno, con (a) un campo de **año natural de generación** obligatorio en la
+cancelación, (b) separación estricta entre inventario **GEC** e inventario **I-REC** —hay un piloto
+de convergencia anunciado, pero **no son intercambiables para cumplimiento**— y (c) trazabilidad de
+la cuota por entidad y provincia.
+
+⚠️ **Avisos, y son dos:** los objetivos **sectoriales** específicos se reportan pendientes (~Q4 2026)
+y el cumplimiento para renovables **no eléctricas** no se espera vinculante hasta ~2028, luego el
+alcance crecerá. Y **todo lo anterior procede de análisis secundarios** (Mysteel, consultoras):
+**el texto primario está en gov.cn y no se leyó en este pase.**
+
+## Qué **no** proponer en este plano (medido en el pase 30)
+
+- ❌ **No proponer blockchain.** El propio TSO lo descarta con aritmética en el README de
+  `project-origin/registry` (**11 billones de tx/año en Europa**), el repo blockchain más estrellado
+  del plano (`hyperledger-labs/blockchain-carbon-accounting`, 220★) **está archivado**, y el largo
+  tail blockchain del plano es **0★ y mayoritariamente sin licencia**
+  (`GoO-blockchain`, `CrossGO-Hyperledger-Fabric`, `GoTrade_Colosseum2025`,
+  `Tokenized-Energy-Attribute-Certificate-Trading` ×3, y `AdriianFdz/H2GO` con **NOASSERTION**).
+- ❌ **No prometer capa MCP.** `MCP certificate energy renewable` → **0**. T3 de esta KB no aplica
+  a este plano.
+- ❌ **No rellenar la capa agéntica con el catálogo `agentic-star-*`.** Un solo propietario tiene
+  **274 repos MIT de 0★**, uno por industria: **cinco filas de ahí no son un mercado**.
+- ❌ **No vender `wattcarbon/open-eac-alliance` como mantenido** por su `pushed_at` de hace tres
+  semanas: está **`archived=true`**.
+- ❌ **No citar como verificadas las fechas regulatorias de este pase.** Ni
+  **`ghgprotocol.org`** ni **`energytag.org`** resuelven desde esta red (ver la nota de cobertura en
+  `intel/market.md`), así que **las cifras de la consulta del GHG Protocol y los hitos de EnergyTag
+  provienen de resúmenes secundarios**. Se citan con su fuente y con su discrepancia; **antes de
+  cotizar, verificar en el sitio del normalizador.**

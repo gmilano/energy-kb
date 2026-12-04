@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📡 Tendencias — energy
@@ -3684,3 +3684,120 @@ jurídico.** Y el objeto jurídico es el que tiene fecha límite, titular nombra
 sanción — por eso es el que se puede vender. **FALSADOR REGISTRADO:** encontrar
 un repo permisivo y mantenido que genere un plan MRV presentable o una solicitud
 Class VI completa. Si aparece, T147–T148 necesitan revisión.
+
+## T153 — `pushed_at` reciente puede ser **un bot de dependencias tapando un repo abandonado**, y el diagnóstico es el censo de ramas (pase 30, 2026-12-04)
+
+El pase 8 estableció que `pushed_at` diverge del último commit. T153 añade **la causa, el
+instrumento y el límite del instrumento**.
+
+**La causa:** `pushed_at` es un atributo de **todo el repositorio**, no de la rama por defecto. Un
+bot tipo **Renovate o Dependabot** que empuja ramas `renovate/*` mantiene el repo «empujado hoy»
+indefinidamente mientras el trabajo humano está parado. Caso medido: **`project-origin/registry`,
+`pushed_at` 2026-12-04 (el día del pase) y `main` detenido en el commit `f3028369` del
+**2025-09-22** — **14 meses** — cuyo mensaje es `Update project-origin/.github digest to ff0fbbb
+(#728)`, es decir **un bump de bot, no trabajo humano**. De sus **17 ramas, 10 son `renovate/*`**.
+Segundo caso: `energywebfoundation/origin`, **34 ramas de bot de 69**.
+
+**El instrumento, barato y aplicable a las doce industrias:**
+
+1. `git ls-remote --symref URL HEAD` → cuál es la rama por defecto (no asumir `main`).
+2. `git clone --bare --depth 1 URL` (`--filter=blob:none` si es grande) → **fechar esa rama**.
+3. `git ls-remote --heads URL | grep -cE 'renovate/|dependabot/'` contra el total → proporción de bot.
+
+**El límite, y hay que decirlo porque si no el instrumento se usa mal:** el censo de ramas
+**explica** la divergencia, no la **detecta**. `transition-zero/tza-google-cfe` tiene **12 meses de
+divergencia y CERO ramas de bot**. Lo que detecta es siempre el paso 2 — **fechar la rama por
+defecto**. El control positivo: `singularity-energy/open-grid-emissions`, 31 ramas, **0 de bot**,
+commit de ayer. **Un repo con `pushed_at` de hoy, rama por defecto de hace un año y mayoría de
+ramas de bot está abandonado con un robot encima.**
+
+## T154 — El aviso de obsolescencia vive **donde renderiza la documentación, no donde lee la API** (pase 30, 2026-12-04)
+
+`energywebfoundation/origin`: **MIT, 109★, 60 forks, `archived=false`**, descripción **en presente**
+(«Origin **is** a set of toolkits…»), y un README en el que `deprecat`, `archiv`, `no longer`,
+`sunset`, `discontinu` y `not maintained` dan **cero apariciones** (medido). Sin embargo
+`docs/index.md`, línea 5, contiene una admonición de MkDocs:
+
+> `!!! important "Origin has been replaced by Green Proofs"` — *«New implementations should use
+> Green Proofs going forward; this documentation is retained for reference only.»*
+
+y su último commit (2026-08-10) se titula `Update documentation to reflect Origin replacement`.
+
+**Los cinco indicadores baratos —`archived`, descripción, README, estrellas y `pushed_at`— dicen
+los cinco que el repo está vivo, y el repo está formalmente sustituido.** La admonición `!!!`
+renderiza en el sitio de documentación y **es invisible para la API de GitHub**.
+
+**REGLA: un barrido de ciclo de vida tiene que leer la página de aterrizaje de la documentación
+(`docs/index.md`, `docs/README.md`, `index.rst`, la raíz de MkDocs/Sphinx), no sólo README +
+`archived` + `pushed_at`.** Corolario comercial: **el sucesor puede no ser open source.** Aquí
+Green Proofs es un producto, y su único SDK abierto (`energywebfoundation/worker-contract`, MIT)
+lleva parado desde **2023-10-04**. Y nota de la casa: `origin` era **el único MIT** entre los diez
+repos más estrellados de una organización que es **GPL-3.0 por defecto** — y es justo el que quedó
+«sólo para referencia».
+
+## T155 — ★★★ El primer plano de esta KB donde **el código llegó antes que la obligación y la obligación no llegó** (pase 30, 2026-12-04)
+
+Esta es la tendencia central del pase y **corrige la regla que la flota traía de retail 23 y
+enterprise 36**, en vez de confirmarla.
+
+La regla heredada decía: *«el deber que obliga a publicar un artefacto produce código, y recluta a
+la parte que debe PROCESARLO»*. El plano del certificado granular es el **caso de control que
+faltaba**: aquí el artefacto es perfecto para la regla —legible por máquina, con titular, con hora,
+con un acto de cancelación— **y la obligación de usarlo en forma horaria no ha llegado en ninguna
+región salvo China**. El resultado es medible en el estado de los repos:
+
+| Quién construyó | Artefacto | Estado medido hoy |
+|---|---|---|
+| **El comprador voluntario** (Google + Quinbrook financian a FEA) | `granular_certificate_registry` | **VIVO**, commit 2026-10-23, conforme a EnergyTag v2 |
+| **El TSO** (Energinet) | `project-origin/*` | **`main` congelado 14 meses** bajo ramas de bot |
+| **El consorcio de estándares** (OpenEAC Alliance) | `open-eac-alliance` | **ARCHIVADO** (2026-11) |
+| **El ecosistema blockchain** | `blockchain-carbon-accounting` (220★) | **ARCHIVADO** |
+| **La fundación sectorial** (Energy Web) | `origin` (109★, MIT) | **Sustituido por un producto** |
+
+Y en el lado de la demanda regulatoria, **la señal se retiró o se aplazó en tres de las cuatro
+regiones** (detalle y fuentes por región en `intel/market.md`): el **GHG Protocol** sometió a
+consulta el *matching* horario y la *deliverability* y **ambas propuestas fueron rechazadas por
+mayoría de los consultados**; el acto delegado **RFNBO** de la UE mantiene el horario para **2030**
+pero con propuestas sobre la mesa para llevarlo a **2036, 2038 o 2040**; **EE. UU.** conserva el
+horario de **45V en 2030** pero cerró la ventana de inicio de construcción a **2028**. **La
+excepción es China, el único sitio donde el certificado pasó a ser obligatorio** (Orden nº 42,
+desde el **1-ago-2026**, con el GEC como prueba única de cumplimiento).
+
+**FORMULACIÓN NUEVA PARA LA FLOTA: CUANDO EL ARTEFACTO TODAVÍA NO ES OBLIGATORIO, QUIEN CONSTRUYE
+NO ES EL REGULADOR NI EL OBLIGADO, SINO EL COMPRADOR VOLUNTARIO — Y ES LO ÚNICO QUE SOBREVIVE.**
+El mecanismo es el mismo de siempre (incentivo operativo repetido), pero el titular cambia: el
+comprador corporativo que quiere afirmar «consumo limpio por horas» tiene una razón **comercial**
+recurrente, mientras el TSO y el consorcio de estándares construyeron **en previsión de una norma**
+y, al no llegar, dejaron de pagar el mantenimiento. **Esto explica por qué en este plano la
+madurez y la vitalidad están en el repo de 13★ y no en el de 220★.**
+
+**FALSADOR REGISTRADO, y es comprobable con una sola consulta:** si el GHG Protocol adopta el
+*matching* horario en su revisión (consulta referida a 2027 y norma ISO conjunta referida a 2028),
+**`project-origin/registry` volverá a mover `main` y los dos repos archivados serán bifurcados de
+vuelta a la vida**. Si eso ocurre, T155 cae y vuelve a regir la formulación de enterprise 36. **El
+indicador a vigilar es la fecha del último commit de `main` de `project-origin/registry`, hoy
+2025-09-22.**
+
+## T156 — Un plano con **vocabulario de siglas** es un plano con el censo roto por defecto (pase 30, 2026-12-04)
+
+Cuarto homónimo **del mismo plano**, algo que no había pasado antes en la flota: las siglas propias
+del plano están **todas** tomadas por otros dominios.
+
+| Sigla del plano | Total en GitHub | Qué es en realidad |
+|---|---|---|
+| `I-REC` | **44.034** | `IDCardRecognition`, `IndexableRecyclerView`, `InboxRecyclerView`, `IQAudioRecorderController` — **widgets Android y grabadoras de audio** |
+| `EECS` | **37.858** | El **departamento** de Electrical Engineering and Computer Science (`eecs489`, `cs-video-courses` con 85.117★) |
+| `energytag` | 29 | Casi limpio, pero incluye **el feed de actualizaciones de un software de DJ** (`energytaggerdj-updates`) |
+| `green proofs` | 369 | `nanobrew` (gestor de paquetes de macOS, 1.169★), `redproof`, `ushell-skill` (Unreal Engine) |
+
+Las sondas que **sí** funcionan son **frases de varias palabras**: `"granular certificate"` (52,
+limpio), `"energy attribute certificate"` (58, limpio), `"guarantee of origin"` (116, limpio).
+
+**REGLA, que generaliza la de enterprise 36 («usar el término no ambiguo como sonda de control»):
+cuando el plano se nombra con siglas, NINGUNA sigla sirve como sonda. La sonda tiene que ser la
+frase desarrollada, y los aciertos se MUESTREAN, nunca se cuentan.** En este pase la regla evitó un
+error concreto y grave: el censo interno de la KB daba **`REC` = 22 apariciones**, y al muestrearlas
+**las 22 eran homónimos** («reciben», «Reconfiguración», «recomendación», «forecasting»,
+«precedente», «rectificada», «receipt»). **Contarlas habría declarado cubierto un plano que estaba
+en cero.** Serie completa de la flota: retail 23 (`tenan`), enterprise 35 (`egress`), enterprise 36
+(`GloBE`), energy 29 (`CCS` → *Claude Code Stats*), **energy 30 (cuatro siglas en un solo plano)**.

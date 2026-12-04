@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🎯 Agentes AI — energy
@@ -1841,3 +1841,79 @@ plano. El barrido debe aceptar sufijos: `^(licen[cs]e|copying|unlicense|notice)[
 estrellado del plano y **no tiene concesión alguna**: `LICENSE`, `LICENSE.md`,
 `COPYING`, `LICENCE`, `license.txt` y `NOTICE` devuelven 404 sobre `master`. 35★
 no son una licencia. No se puede tomar.
+
+## Pase 30 (2026-12-04) — el certificado de atributo energético: **la capa agéntica son DOS repos, y el único permisivo es UNA CELDA DE UN CATÁLOGO DE 274**
+
+> **El plano.** El certificado de atributo energético (GO en Europa, REC en NA, I-REC
+> internacional, GEC en China): quién lo emite, quién lo cancela y **a qué hora**. Es el
+> artefacto legible por máquina con titular y fecha que esta KB sabe explotar (T152), pero con
+> una propiedad que ningún plano anterior tenía y que se desarrolla en T153–T156.
+>
+> **Frontera declarada, porque hay dos planos vecinos y el solape habría sido fácil:** el pase 25
+> cubrió **la huella de producto / ACV** (el objeto es el producto y su PCF) y el pase 29 cubrió
+> **el almacenamiento geológico de CO2**. Este plano no es ninguno: el objeto es **el certificado
+> de un MWh**, con hora de generación, dispositivo emisor y un acto de **cancelación** que lo
+> retira. Censo anclado **antes** de buscar en web, sobre los ocho ficheros de esta KB:
+> `guarantee of origin` **0** · `garantía de origen` **0** · `I-REC` **0** · `EAC` **0** ·
+> `EnergyTag` **0** · `RFNBO` **0** · `EECS` **0** · `AIB` **0** · `GEC` **0** · `J-Credit` **0** ·
+> `additionality` **0** · `temporal correlation` **0** · `hourly matching` **0** · `24/7` **1**.
+>
+> ⚠️ **`REC` daba 22 apariciones y las 22 son homónimos**: «re**rec**iben», «**Rec**onfiguración»,
+> «**rec**omendación», «fo**rec**asting», «p**rec**edente», «**rect**ificada», «PENTESTING»,
+> «**rec**eipt». **Ninguna es un Renewable Energy Certificate.** Se muestrearon, no se contaron:
+> contarlas habría declarado cubierto el plano estando en cero.
+
+### La capa agéntica del plano: **dos repos, y se dice que son dos**
+
+No se rellena a cinco. Estas son las dos únicas piezas agénticas on-plane encontradas, ambas
+verificadas con `ls-remote` y leídas en el árbol:
+
+| Agente | Licencia | ★ | Último commit | Región | Qué hace realmente (verificado en el árbol, no en el README) |
+|---|---|---|---|---|---|
+| [`trantienit2015/agentic-star-renewable-energy-certificate-evidence-brief-agent`](https://github.com/trantienit2015/agentic-star-renewable-energy-certificate-evidence-brief-agent) | **MIT** (1.083 B, `a953ad384437`) | 0 | 2026-09-28 | APAC | Grafo de nodos reales (`input_validate_node`, `evidence_extract_node`, `reconcile_node`, `brief_render_node`, `output_validate_node`) + `schemas/state.py` + `tests/` + `docs/02_design.md` y `docs/03_test_spec.md`. Reconcilia **tres** fuentes (`registry_export`, `generation_evidence`, `facility_master`) por clave `facility_id`/`period`/`certificate_serial`. **La reconciliación es DETERMINISTA y el LLM es opcional** (sólo redacta el resumen). Declara explícitamente que **no** retira certificados ni atesta cumplimiento |
+| [`karyacik12/ecoenergy-agent`](https://github.com/karyacik12/ecoenergy-agent) | **NINGUNA** | 1 | 2025-08-14 | EMEA | «AI-powered assistant for purchasing renewable energy certificates». **22 KB y su único commit es `Create README.md`: es un README, no un agente.** Sin fichero de licencia ⇒ no se puede tomar |
+
+**★ HALLAZGO QUE VALE MÁS QUE LA FILA, Y ES UNA ADVERTENCIA PARA LA FLOTA ENTERA: el único
+agente permisivo del plano es UNA CELDA DE UN CATÁLOGO FABRICADO EN SERIE.** Su propietario
+tiene **274 repositorios**, *todos* nombrados `agentic-star-*`, *todos* MIT, *todos* 0★, uno por
+caso de uso y por industria (`...-medical-equipment-pharma-procurement-compliance-agent`,
+`...-manufacturing-engineering-skills-methodology-qa-agent`,
+`...-fsa-ai-model-risk-management-prompt-governance-qa-agent`…). Su README se autoclasifica con
+código de catálogo (**«ENE-C2-064», «Category: Cat 2», «Industry: ENE»**) y su único commit se
+titula «Initial public release of ENE-C2-064».
+
+**Las dos lecturas, y hay que dar las dos:**
+
+- ✅ **El código es real y el dominio está bien entendido.** Verificado leyendo el árbol: detecta
+  `duplicate` (= **doble conteo**, el riesgo central del plano), `period_mismatch` (= **correlación
+  temporal**, la obligación que discuten los reguladores) e `id_mismatch` (= identidad del
+  dispositivo). La validación de salida **descarta toda cita no trazable al input y hace fallar la
+  ejecución si tuvo que descartar algo**. Eso es exactamente la forma correcta del artefacto.
+- ❌ **0★ y un solo commit no son validación comunitaria**, y el mismo propietario tiene un repo
+  para *cualquier* plano de *cualquier* industria. **Encontrar «un agente para tu plano» en este
+  catálogo NO es prueba de que el plano tenga comunidad agéntica.**
+- ⚠️ **TRAMPA DE RELLENO PARA LA FLOTA, DICHA EXPLÍCITAMENTE: una cuota de «mínimo 5 agentes» se
+  puede satisfacer ENTERA desde este único propietario, en las doce industrias, sin que exista
+  ecosistema en ninguna.** Si un pase futuro publica cinco filas `agentic-star-*`, está publicando
+  un catálogo de un solo autor como si fuera un mercado. **Uso correcto: como DISEÑO DE
+  REFERENCIA gratuito y permisivo; nunca como prueba de madurez.**
+
+### Los ceros, medidos con consultas nombradas (no son silencio)
+
+| Consulta | Resultado | Lectura |
+|---|---|---|
+| `MCP certificate energy renewable in:name,description` | **0** | No hay capa MCP del plano. Rompe con T3 de esta KB (MCP como protocolo de integración energética): aquí no llegó |
+| `scope 2 market-based agent LLM in:name,description` | **0** | El cálculo de Alcance 2 basado en mercado no tiene capa agéntica |
+| `RE100 CDP scope2 reporting in:name,description` | **0** | El reporte corporativo que CONSUME el certificado no tiene tooling abierto |
+| `agent "renewable energy certificate" in:name,description,readme` | 59, **2 on-plane** | El resto son listas *awesome*, un paper de Energy Web (GPL-3.0, 2019) y simulación de agentes de NatLabRockies |
+| `"granular certificate" agent OR LLM OR MCP` | 52, **0 agénticos** | Devuelve los registros, no agentes: la palabra «agent» no aporta nada en este plano |
+
+### Nota de instrumento: **el endpoint directo sigue restringido, y esta vez costó un método**
+
+`gh api repos/{owner}/{repo}` devuelve **403 «GitHub access to this repository is not enabled for
+this session»** para todo repo no adjunto — ya estaba anotado en este fichero (línea 297) y se
+reconfirma. Lo nuevo: **`search/commits` NO sustituye al endpoint directo**, porque exige texto
+libre y rechaza las consultas de sólo cualificadores con **422 «Search text is required when
+searching commits»**; y **los feeds `.atom` de commits vienen vacíos a través de este proxy**. El
+único instrumento que sí funciona para fechar commits de verdad es **`git clone --bare --depth 1`
+(con `--filter=blob:none` para los grandes)**, y es el que produjo los hallazgos de T153.

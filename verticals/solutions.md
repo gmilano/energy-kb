@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -1653,3 +1653,51 @@ ERP/CRM de utility abierto; Apache OFBiz (Apache-2.0) y Odoo (Community LGPL-3.0
 comprobación: no busqué módulos de terceros de OFBiz ni del *app store* de Odoo
 para gestión de permisos ambientales. Es un hueco de mi cobertura, no una
 ausencia demostrada del producto.**
+
+## Pase 30 (2026-12-04) — la vertical del certificado **es un registro, y por primera vez en esta KB existe, es permisiva y se puede levantar con `docker compose`**
+
+**Rompe el patrón de los pases 26, 27 y 29.** En el plano de continuidad (26) la vertical **no
+existía**; en el del desvío (27) la vertical era **un protocolo, no una plataforma**; en el del
+almacenamiento geológico (29) **tampoco existía como plataforma**. Aquí **sí hay plataforma
+vertical, es Apache-2.0 y arranca en local**:
+
+| Vertical | Repo | Licencia | Estado medido | Qué cubre |
+|---|---|---|---|---|
+| **Registro de certificados granulares** | [`Future-Energy-Associates/granular_certificate_registry`](https://github.com/Future-Energy-Associates/granular_certificate_registry) | **Apache-2.0** | **Vivo** (commit 2026-10-23) | Entidades User / Account / Device / **GC Bundle** con CRUD, API FastAPI documentada (Swagger + Redoc), **EventStore inmutable**, Postgres de lectura y escritura separados, migraciones alembic y **semilla de datos reales de Elexon**. Conforme a **EnergyTag v2** |
+| **Registro federado entre emisores** | [`project-origin/registry`](https://github.com/project-origin/registry) + [`wallet`](https://github.com/project-origin/wallet) + [`stamp`](https://github.com/project-origin/stamp) + [`chronicler`](https://github.com/project-origin/chronicler) | **Apache-2.0** | ⚠️ **`main` congelado desde 2025-09-22** | La pila completa de un esquema nacional: emisión (`stamp`), custodia (`wallet`), verificación federada (`registry`), estadística de *claims* (`chronicler`). **Diseño de referencia excelente, mantenimiento parado** |
+| **Emisión y gestión de EACs (I-REC)** | [`energywebfoundation/origin`](https://github.com/energywebfoundation/origin) | **MIT** | ⚠️ **Sustituido por Green Proofs** («retained for reference only») | Monorepo con exchange, inbox de certificados, registro de dispositivos y guías de usuario. Trae **`origin.local.irec.yml` y `origin.release.irec.yml`**: manifiestos de despliegue **para el I-REC Standard** |
+| **Metodologías de M&V del lado de la demanda** | [`wattcarbon/open-eac-alliance`](https://github.com/wattcarbon/open-eac-alliance) | **Apache-2.0** | ⚠️ **ARCHIVADO** | Metodologías aprobadas (PDF + histórico de comentarios) para baterías, electrificación, respuesta de demanda y eficiencia. Proceso de **30 días de comentario público** |
+| **Datos horarios de red (el insumo del certificado)** | [`singularity-energy/open-grid-emissions`](https://github.com/singularity-energy/open-grid-emissions) | **MIT** | **Vivo** (commit 2026-12-03) | Generación y **emisiones horarias** de las redes de EE. UU. Es el dataset que convierte un certificado horario en una cifra de Alcance 2 defendible |
+
+**La lectura de arquitectura para el estudio: la vertical del plano está COMPLETA pero REPARTIDA
+entre un repo vivo y tres piezas congeladas o archivadas.** Lo accionable es concreto: **se parte
+de FEA (vivo, conforme a EnergyTag v2, Apache-2.0) y se usa `project-origin` como especificación
+de la federación** —que es donde está el pensamiento duro, incluido el argumento cuantitativo
+contra blockchain— **sin heredar su mantenimiento**. Lo que **no** se debe hacer es partir de
+`energywebfoundation/origin` por tener 109★: su propia documentación dice que las implementaciones
+nuevas deben ir a Green Proofs, y Green Proofs **no es un repo vivo sino un producto** cuyo SDK
+abierto (`worker-contract`) está parado desde 2023.
+
+### Decimotercera confirmación: **no hay ERP/CIS de utility abierto**, y este plano añade una arista nueva
+
+Los pases 27 y 29 dejaron la undécima y duodécima confirmación. Este pase la reconfirma **y
+precisa dónde está el agujero**, medido en web y en GitHub: no hay sistema de *meter-to-cash*
+abierto que emita, transfiera y **cancele** certificados contra el consumo de un cliente. Lo que
+existe es facturación genérica —**Kill Bill** (Apache-2.0, suscripciones y *usage metering*),
+**OpenMeter** (Apache-2.0, medición de uso, de Kong), **Apache OFBiz** (Apache-2.0, CRM y
+pedidos)— y ERP copyleft: **Opencell** (AGPL-3.0, que sí nombra energía entre sus sectores),
+**ERPNext** (GPL-3.0) con el módulo de terceros **`navariltd/utility-billing`** (AGPL-3.0, para
+agua, electricidad y gas), **Dolibarr** (GPL-3.0) y **Axelor** (AGPL-3.0).
+
+**La arista nueva, y es la que se vende: el acto que falta no es la facturación, es la
+CANCELACIÓN.** Un certificado se emite una vez y se **cancela** (retira) contra un consumo
+declarado, y ese acto es el que hace la afirmación verde irrepetible: **es el que previene el
+doble conteo**. Ninguna de las plataformas de facturación anteriores modela una cancelación con
+hora, titular y trazabilidad al contador. **Es el mismo patrón que T146 de esta KB** («los
+sistemas incumbentes registran el dinero y el ticket, nunca al sujeto protegido ni la
+obligación»): aquí registran el **kWh facturado** y nunca **el atributo retirado**.
+
+⚠️ **HUECO DECLARADO DE MI COBERTURA, no ausencia demostrada:** no busqué módulos de terceros del
+*app store* de Odoo ni de OFBiz para gestión de certificados o GOs, ni revisé si alguna de las 30
+*issuing bodies* de la AIB publica su registro nacional como código abierto. **Son dos lecturas
+pendientes para el próximo pase de energy.**

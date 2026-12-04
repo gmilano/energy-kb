@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -1239,6 +1239,57 @@ operativa en utilities** — el vacío regulatorio es del lado de la IA, no del 
 reconstruye un expediente de la EPA en lugar de producirlo. La herramienta de
 referencia del DOE/NETL, `NRAP-Open-IAM`, **no está en GitHub** (404 en
 `ls-remote`): vive en GitLab y en el EDX de NETL bajo petición por correo.
+#### 🆕 Pase 30 (2026-12-04) — North America · el certificado horario: **la norma que lo haría obligatorio fue rechazada por quienes tendrían que aplicarla**
+
+**El hecho que ordena la región, y es contraintuitivo.** El **GHG Protocol** —el estándar de
+contabilidad que usan de facto todas las grandes corporaciones— sometió a consulta pública dos
+cambios en su guía de Alcance 2 que convertirían el certificado horario en obligatorio: **matching
+horario** (aplicable siempre que se usen instrumentos contractuales por el método basado en
+mercado) y **deliverability** (que el certificado proceda de la región de red donde se consume).
+**Ambas fueron rechazadas por la mayoría de los consultados.**
+
+| Propuesta | Respuestas | Resultado reportado |
+|---|---|---|
+| *Matching* horario | **909** | **~70 % apoyo escaso o nulo** (otra fuente lo resume como ~22 % de apoyo medio) |
+| *Deliverability* | **875** | **59 % en contra** (otra fuente: ~30 % de apoyo) |
+
+Matices que sí constan: se contemplan **exenciones para organizaciones pequeñas**, **perfiles de
+carga** y una **implantación por fases** como medidas de viabilidad, y el horario **no se exigiría**
+cuando se usa un factor de emisión de mezcla residual. **Las dos propuestas siguen sobre la mesa** y
+**la guía actual sigue vigente** hasta que se publique y sea aplicable la nueva.
+⚠️ **Fechas en conflicto entre fuentes:** una indica cierre de consulta el **31-ene-2026**; otra
+refiere una consulta en **Q2 2027** y una norma ISO conjunta en **Q4 2028**. **No cotizar ninguna
+como firme.**
+
+**El otro vector, el fiscal, sí mantiene el horario pero con la puerta más estrecha.** El crédito
+**45V** de hidrógeno limpio: reglas finales de **3-ene-2025**, que **ampliaron dos años** la
+transición respecto a la propuesta (de 2028 a **2030**) y exigen **matching horario desde 2030 para
+todas las instalaciones**, **sin cláusula de derecho adquirido** para las que entren en servicio
+antes. La contabilidad horaria sólo se puede usar si la **media anual** del proceso no supera
+**4 kg CO2e/kg H2**. Y la **OBBB (4-jul-2025)** movió el inicio de construcción de 1-ene-2033 a
+**1-ene-2028**.
+
+**Mercado (rango con alcance nombrado, según la regla de esta KB).** El mercado REC de EE. UU. se
+estima en **~5,5 MM USD en 2026** (GMI), con demanda de **cumplimiento ~3,6 MM USD en 2025** y
+demanda **voluntaria proyectada a ~5 MM USD en 2035**. En el reparto global, Fortune Business
+Insights sitúa **NA segunda con ~10 MM USD en 2026**. **No son comparables entre sí: distintas
+bases y definiciones.**
+
+**Suministro abierto de la región: es el más vivo del plano.**
+[`singularity-energy/open-grid-emissions`](https://github.com/singularity-energy/open-grid-emissions)
+(**MIT**, 96★, **31 ramas y 0 de bot**, commit 2026-12-03) produce generación y **emisiones
+horarias** de las redes estadounidenses — es el insumo sin el que un certificado horario no se
+convierte en una cifra de Alcance 2 defendible. Y
+[`wattcarbon/open-eac-alliance`](https://github.com/wattcarbon/open-eac-alliance) (**Apache-2.0**),
+el repositorio de metodologías de M&V **del lado de la demanda** (baterías, electrificación,
+respuesta de demanda, eficiencia), **está ARCHIVADO** desde ~2026-11.
+
+**Oportunidad para Globant en NA**: la decisión que el cliente tiene **hoy** no es «implantar
+horario», es «**cuánto me cuesta estar preparado para una norma que puede no llegar**». Se vende
+**Receta 98** (contabilidad que emite la cifra anual y la horaria en paralelo, con el régimen
+declarado) y, para quien ya tiene 45V en juego, la ruta horaria obligatoria de 2030 **sin derecho
+adquirido**, que es la única fecha firme de la región.
+
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -2668,6 +2719,62 @@ stack permisivo, institucional y vivo es europeo:
 **dominio público**). **La región que tiene la obligación cuantificada es también
 la que tiene el software permisivo. Esa coincidencia no se repite en ningún otro
 plano de esta KB.**
+#### 🆕 Pase 30 (2026-12-04) — EMEA · el certificado horario: **la región que tiene el estándar, el registro y el aplazamiento a la vez**
+
+**EMEA aporta el marco institucional del plano.** El GO europeo tiene base obligatoria en la
+Directiva de Energías Renovables (**Art. 19**) y en **EN 16325**, mientras **EECS** —el sistema que
+operan los *issuing bodies*— es **voluntario**. La **AIB (Association of Issuing Bodies)** agrupa
+**30 miembros** emisores de GOs de electricidad y ha publicado un **Reflection Paper** sobre el
+marco post-2030 en el que presenta los GOs como **el instrumento principal para probar origen y
+titularidad**, pidiendo vínculo más estrecho con la **Union Database** y **supervisión más fuerte de
+las afirmaciones energéticas corporativas**. La AIB también respondió a la consulta de revisión de
+la **Directiva de Diseño del Mercado Eléctrico** y a un *position paper* de ENTSO-E sobre diseño de
+mercado de GOs.
+
+**Señal de granularidad, y hay que marcarla como débil:** se reporta que la AIB tiene calendario de
+implantación de **EECS 2.0** y que el cambio esperado para 2026 es la **granularidad horaria**, en
+sustitución de certificados anuales. ⚠️ **Esto viene de UNA fuente de comentario sectorial y no se
+pudo confirmar en publicaciones de la AIB: no citar como hecho.**
+
+**Señal de mercado que sí es nítida:** desde el **2-ene-2026**, Platts cambió sus evaluaciones de
+precio de «EU Guarantees of Origin» a **«AIB Guarantees of Origin»**, de modo que el precio de
+referencia refleja ahora certificados de **países miembros de la AIB certificados EECS**. Es un
+cambio de definición del subyacente, no de nivel de precio: **cualquier serie histórica de precio
+de GO cruza una discontinuidad en esa fecha.**
+
+**El aplazamiento, que es la noticia estructural de la región.** El acto delegado **RFNBO**
+(Reglamento Delegado 2023/1184) fija la correlación **mensual hasta final de 2029** y **horaria
+desde 2030**, permite a un Estado miembro adelantarla a **julio de 2027** y lleva incorporada una
+**revisión en 2028**. Sobre la mesa hay cuatro propuestas de retraso: **2036** (liderada por
+Chequia), **2038** (liderada por Alemania), **2040** (variante modelada en un estudio de impacto de
+EDF) y la posición de **BDEW**, que pide evitar el salto a horaria en 2030 o posponerlo a **2035**
+alineado con el escalonamiento de adicionalidad. Capstone esperaba la revisión **publicada para
+junio de 2026** con la transición movida a **2032-2033**. ⚠️ **No se pudo confirmar si la revisión
+fue adoptada ni su fecha final: verificar en el Diario Oficial.**
+**Nota jurídica que cambia el diseño del sistema:** bajo **RED III Art. 30** el modelo obligatorio
+de cadena de custodia para RFNBO es el **balance de masas**, y **no se admite *book-and-claim*** —
+que es la diferencia dura frente a un GO. **Un GO no sirve para certificar condición RFNBO.**
+
+**Suministro abierto de la región: es donde está el pensamiento, y está parado.**
+[`project-origin/*`](https://github.com/project-origin/registry) (**Apache-2.0**, de **Energinet**,
+el TSO danés) contiene el diseño federado y el argumento cuantitativo contra blockchain (**300 M de
+contadores europeos → hasta 1,2 · 10⁹ tx/hora, 11 · 10¹² tx/año**), pero su **`main` está congelado
+desde 2025-09-22** bajo **10 ramas `renovate/*` de 17**.
+[`Future-Energy-Associates/granular_certificate_registry`](https://github.com/Future-Energy-Associates/granular_certificate_registry)
+(**Apache-2.0**, Reino Unido, financiado por **Google y Quinbrook**) es **el único registro vivo**
+(commit 2026-10-23) y **siembra su demo con datos de Elexon**.
+[`energywebfoundation/origin`](https://github.com/energywebfoundation/origin) (**MIT**, 109★) está
+**formalmente sustituido por Green Proofs** (aviso sólo en `docs/index.md`). Piezas menores del
+Reino Unido: `bloomgithub/rego-tracker` y `TannerL22/uk-carbon-rego-monitor` (**ambos sin
+licencia**) para **REGO**. Y `pypsalabs/spain-datacenter-decree` (**sin licencia**, 5★) modela el
+decreto español de *data centers*, que es el punto donde este plano toca la tesis central de esta KB
+(la red como cuello de botella de la IA).
+
+**Oportunidad para Globant en EMEA**: el encargo defendible es **el expediente de doble régimen**
+(Receta 98) más **la integración con la Union Database** que la propia AIB pide; y, en hidrógeno,
+señalar que **el GO no vale para RFNBO** (balance de masas, no *book-and-claim*) es la corrección
+que más dinero ahorra en fase de diseño.
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -4029,6 +4136,76 @@ ciberseguridad**. ⚠️ Estas cifras son proyecciones de informes sectoriales.
 régimen más exigente del mundo —y con dos marcos nuevos en vigor en los últimos
 quince meses— **no tiene un solo repositorio de almacenamiento geológico**. Todo
 el tooling permisivo medido es noruego y británico.
+#### 🆕 Pase 30 (2026-12-04) — APAC · el certificado horario: **la única región del mundo donde el certificado se volvió OBLIGATORIO, y la única que desmantela su mercado**
+
+**APAC es el contraejemplo que sostiene T155: aquí sí llegó la obligación, y llegó en China.**
+
+**China — el certificado pasa de credencial voluntaria a coste de cumplimiento.** Desde el
+**1-ago-2026**, la **Orden nº 42** de la NEA establece **ratios mínimos obligatorios de consumo de
+energía renovable** para provincias e industrias intensivas en energía, y el **GEC (Green
+Electricity Certificate)** se convierte en **la prueba de cumplimiento reconocida** —no un sello
+ESG—, cumplible mediante autogeneración, conexión directa de energía verde o **comercio de GECs**.
+Y desde el **1-ene-2026**, un GEC usado para afirmar consumo verde debe corresponder a electricidad
+generada **en el mismo año natural**: **correlación temporal real, aunque anual y no horaria.**
+Pendiente: **objetivos sectoriales** específicos (~Q4 2026) y cumplimiento vinculante para
+renovables **no eléctricas** (~2028). Se anunció a finales de 2025 un **piloto de convergencia con
+el estándar I-REC**. ⚠️ Una nota de Norton Rose Fulbright de hace más de un año dice que **no** es
+obligatorio comprar y consumir GECs: **está desactualizada** frente a las medidas de 2026. ⚠️ Todo
+esto es análisis secundario (Mysteel y consultoras): **el texto primario está en gov.cn y no se
+leyó**. Dato de suministro relevante: **EnergyTag publicó en 2026-05 un informe propio sobre el
+sector eléctrico chino y la energía limpia *round-the-clock***, lo que indica que el estándar
+granular europeo está mirando explícitamente a China.
+
+**Corea — el único sitio donde el mercado de certificados se está CERRANDO.** Se reporta la
+derogación del **RPS** basado en certificados, vigente desde 2012, sustituido por **subastas
+lideradas por el gobierno con PPA a precio fijo a largo plazo desde el 1-ene-2027**; **enmienda
+aprobada en la Asamblea Nacional el 20-ago-2026**. Los proyectos nuevos deberían **cualificar para
+emisión de REC bajo las reglas antiguas antes del 31-dic-2026** (las fuentes describen esa fecha de
+dos maneras distintas) y el **mercado spot de REC cerraría el 31-dic-2029**. ⚠️ **Fechas de fuentes
+secundarias y con discrepancias: verificar en el texto oficial.** **Implicación directa de negocio:
+un sistema de certificados para Corea tiene fecha de caducidad conocida y necesita ruta de
+migración a contratos, no a certificados.**
+
+**Japón — tres certificados y la recomendación de unificarlos.** El esquema de **certificados no
+fósiles (NFC)** funciona como obligación de cartera: los comercializadores minoristas deben elevar
+su ratio de fuentes no fósiles, bajo la *Act on Sophisticated Methods*, y la negociación se hace en
+subastas del **JEPX** con rondas FIT y no-FIT. Un informe de reforma sostiene que Japón debería
+**unificar sus tres tipos de certificados** para tener un sistema creíble internacionalmente. **No
+se localizó ninguna decisión de reforma japonesa de 2026.**
+
+**India — mercado de intercambio, reactivado por reforma de reglas.** El REC se negocia en bolsas
+de energía (**IEX**), 1 REC = 1 MWh; se reporta un régimen reformado con **validez perpetua y
+precios desregulados** que reactivó volúmenes, con precios de compensación de **₹339 y ₹370 por
+REC** en sesiones de **abril de 2026**. **No se localizó un cambio de política indio específico de
+2026.**
+
+**Resto de la región, contexto de demanda:** Malasia emerge como nodo principal de *data centers*
+del Sudeste Asiático y Singapur reabrió capacidad con condiciones estrictas de sostenibilidad,
+apuntando a **medición avanzada a escala nacional en 2026**. Los ministros de energía de **APEC**
+emitieron recomendaciones voluntarias **2026-2030** sobre IA y energía, incluida la posibilidad de
+discutir **referencias y estándares IA-energía**. Un análisis de IBM señala que buena parte de las
+economías de la región siguen dependiendo de **monopolios de utilities respaldados por el Estado**,
+lentos en adoptar tarifas flexibles o compra por acceso abierto.
+
+**Mercado:** Fortune Business Insights sitúa **Asia-Pacífico como la región más grande** del mercado
+REC en 2026, y GMI también la reporta como región grande. **Cifra global del mercado REC 2026: ver
+el rango y su dispersión en la sección de tamaño de mercado de este documento.**
+
+**Suministro abierto de la región: prácticamente nulo, y lo que hay es una celda de catálogo.** El
+único artefacto agéntico permisivo del plano entero,
+[`trantienit2015/agentic-star-...-evidence-brief-agent`](https://github.com/trantienit2015/agentic-star-renewable-energy-certificate-evidence-brief-agent)
+(**MIT**, 0★), es de origen APAC — pero es **uno de 274 repos `agentic-star-*` del mismo
+propietario**, todos MIT y todos 0★. **No hay repo chino, coreano, japonés ni indio on-plane
+permisivo medido en este pase.** ⚠️ **Hueco declarado: no busqué en plataformas de código chinas
+(Gitee), donde el tooling de GEC podría existir fuera de GitHub.** Esta es la misma causa que T151
+("un censo que sólo mira GitHub subestima los planos financiados públicamente"), aplicada a una
+región con su propio ecosistema de alojamiento.
+
+**Oportunidad para Globant en APAC**: **es la única región con una obligación real que vender hoy**
+(Receta 100, China, con año natural obligatorio en la cancelación y separación GEC/I-REC), y la
+única con un **encargo de desmantelamiento** (Corea: migrar de certificados a contratos antes de
+2029-12-31).
+
 ### LATAM
 
 #### 🆕 Pase 28 (2026-12-02) — LATAM · el hogar protegido: **la titularidad existe por ley y 10,4 M de familias no la reciben — el hueco es de INSCRIPCIÓN, no de modelado**
@@ -5572,6 +5749,72 @@ liquidación**.
 **Argentina**, **Colombia** ni **México**; `CCEE MCP` ⇒ **total=0**; y no se halló **regulación
 específica de IA en energía** para ningún país de LATAM en esta ventana. **Se buscó y está
 vacío, que es información y no silencio.**
+#### 🆕 Pase 30 (2026-12-04) — LATAM · el certificado horario: **la región donde el doble conteo es INTER-REGISTRO, y eso es un encargo que no existe en las otras tres**
+
+**El hallazgo de la región, y es técnico, no político.** En **Chile**, el I-REC opera como **mercado
+voluntario sin regulación específica que limite su emisión**, pero existe una regla de exclusividad
+documentada: **desde la fase de prospección se informa a las empresas de que deben ELEGIR entre la
+certificación I-REC(E) y el sistema nacional RENOVA para la misma generación** — precisamente para
+que el mismo atributo no se registre en los dos sitios. *(Fuente: ITSF Country Assessment Report
+Chile, versión 2.0, 2026 — es una evaluación de país del propio estándar de trazabilidad, no un
+resumen de proveedor.)*
+
+**Por qué esto importa más de lo que parece: es el único sitio del plano donde el riesgo de doble
+conteo es ENTRE DOS REGISTROS DISTINTOS, no dentro de uno.** Toda la ingeniería del plano —incluida
+la del agente permisivo, que deduplica por `facility_id`+`period`+`certificate_serial`— busca
+duplicados **dentro de un export de registro**. La exclusividad chilena exige **una comprobación
+cruzada entre dos sistemas que no se hablan**, y ningún sistema la hace de oficio. **Es el encargo
+LATAM más limpio y defendible de este pase** (Receta 99, variante LATAM).
+
+**Brasil y Chile: precios y una discontinuidad de referencia.** Precios indicativos de I-REC
+publicados por una plataforma del sector: **Brasil ~0,09-0,11 USD/MWh (vintage 2025) y 0,13-0,17
+(2026)**; **Chile ~0,40-0,50 (2025) y 0,45-0,51 (2026)** — es decir, **el certificado chileno cuesta
+del orden de 3-4× el brasileño**. ⚠️ **Cifras de proveedor: indicativas.** Y un cambio de
+infraestructura de precios que sí es nítido: **S&P Global Platts discontinuó sus evaluaciones de
+I-REC de biomasa para Brasil, Chile y Vietnam con efecto 22-ene-2026**, por **baja emisión combinada
+con baja liquidez** en esa tecnología. **Cualquier serie de precio de I-REC de biomasa en esos tres
+países se corta en esa fecha.**
+
+**El vector de demanda regulatoria de la región es contable, no energético.** Se reporta que en
+Chile los requisitos de **NCG 519** e **IFRS S1/S2** aplican **desde el ejercicio fiscal 2026**, lo
+que empujaría demanda de certificados auditables. ⚠️ **Es un resumen de proveedor: verificar contra
+los documentos de la CMF.** En paralelo, el marco de IA de la región sigue abierto: el proyecto
+brasileño **PL 2.338/2023** sigue pendiente (un rastreador lo aplaza a **2027**), y el proyecto
+chileno avanzó en el legislativo con **plazo de enmiendas el 4 de diciembre**. **Ninguno de los dos
+regula certificados energéticos**: se anotan porque fijan el entorno de gobernanza del dato.
+
+**Contexto energético que condiciona el plano:** el operador brasileño **ONS** proyecta que **hacia
+2029 hasta el 96 % del *curtailment* vendrá de desequilibrio estructural entre oferta y demanda**.
+Eso es material para este plano y no se suele conectar: **la energía recortada es generación
+renovable que no llega a emitir certificado**, de modo que el *curtailment* estructural es
+simultáneamente una pérdida de ingreso de certificado y un argumento a favor de la granularidad
+horaria (que es la que hace visible **cuándo** sobra). Brasil tiene además dos medidas fiscales
+pendientes ligadas a *data centers* (**REDATA** y reglas de zona de procesamiento de exportación);
+**México** concentra en **Querétaro el 65 % de su capacidad instalada de *data center***; **Costa
+Rica** es descrita como fortaleza regional por su marco legal renovable; y **Argentina** ofrece
+incentivos a *data centers* **sin exigir reserva de capacidad de cómputo local ni divulgación de uso
+de energía y agua**.
+
+**Suministro abierto de la región: CERO repositorios on-plane.** Medido en este pase: **no existe
+ningún repositorio permisivo de origen latinoamericano para emisión, registro o conciliación de
+certificados de atributo energético.** Es un cero medido, no un silencio: ninguna de las consultas
+limpias del plano —`"granular certificate"` (52), `"energy attribute certificate"` (58),
+`"guarantee of origin"` (116)— devolvió un repo de propietario u organización latinoamericana. **Es
+la tercera industria consecutiva en que LATAM aporta la regla de negocio y no el código.**
+
+⚠️ **HUECOS DECLARADOS DE LATAM EN ESTE PLANO, explícitos para que no se lean como cobertura:**
+(a) **no se localizó** el estado de certificación de **México, Colombia, Perú, Uruguay, Argentina ni
+Centroamérica** en este plano —sólo Chile y Brasil tienen material—; (b) **no se leyó** el texto
+primario de **NCG 519** ni la documentación de **RENOVA**; (c) **no se verificó** si **Evident**
+(el registro I-REC) publica API o esquema utilizable; (d) **ninguna autoridad energética
+latinoamericana publica código ni esquema del plano**, al contrario de lo que hacen Energinet en
+EMEA o el ecosistema de datos de red en NA.
+
+**Oportunidad para Globant en LATAM**: la **comprobación de exclusividad inter-registro
+I-REC(E)/RENOVA** es un servicio concreto, con regla documentada y sin herramienta abierta que lo
+cubra. Y sobre Brasil, el ángulo *curtailment* → certificado no emitido conecta este plano con la
+tesis central de la KB y con el pase de desvío (27).
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -6029,6 +6272,38 @@ obligatorio:** **50 Mt/año de capacidad de inyección operativa en la UE para
 en **COM(2026) 252 (28-may-2026)** que el avance proyectado **no es suficiente**.
 Una obligación con sujeto y fecha mueve presupuesto de forma más predecible que
 un TAM.
+### Actualización del pase 30 (2026-12-04) — el mercado de certificados: **dispersión de ~2,3× entre seis firmas, y ninguna mide el software**
+
+Sexta confirmación en esta KB de la regla de rango con alcance nombrado. Para el **mercado global de
+Renewable Energy Certificates en 2026**, seis estimaciones de pago:
+
+| Firma | Estimación 2026 | Nota |
+|---|---|---|
+| Fortune Business Insights | **~32,3 MM USD** | Hasta ~65 MM USD en 2034; sitúa **APAC como región mayor** y NA segunda con ~10 MM USD |
+| Research and Markets | **~29,1 MM USD** | CAGR declarado 24,8 % hasta 2030 |
+| Custom Market Insights | **~26,6 MM USD** | — |
+| GMI | **~25,9 MM USD** | Reporta también APAC como región grande; EE. UU. **~5,5 MM USD** |
+| Grand View Research | **~17,5 MM USD** | — |
+| (firma no identificada en la fuente) | **~14,2 MM USD** | CAGR 5,0 % hasta 2034 |
+
+**Dispersión máxima/mínima: ~2,3×.** Desglose útil de GMI para EE. UU.: cumplimiento **~3,6 MM USD
+en 2025** frente a demanda **voluntaria ~5 MM USD proyectada a 2035** — es decir, **la parte
+voluntaria supera a la de cumplimiento en el horizonte**, que es exactamente lo que predice T155.
+
+**LO QUE NINGUNA DE LAS SEIS MIDE, Y ES LO QUE VENDE EL ESTUDIO: el gasto en SOFTWARE de registro,
+emisión y conciliación de certificados.** Todas dimensionan el valor de los **certificados
+negociados**, no la infraestructura que los administra. **No presentar ninguna de estas cifras como
+«el mercado de software de certificados».** Si el cliente pide dimensión, se mide **su** universo:
+dispositivos emisores × periodos de liquidación × registros en los que debe aparecer.
+
+⚠️ **NOTA DE COBERTURA DEL PASE 30, Y ES UN LÍMITE DURO: no hubo acceso a texto primario del
+normalizador.** Ni **`ghgprotocol.org`** ni **`energytag.org`** resuelven desde esta red
+(`getaddrinfo ENOTFOUND`), igual que `eur-lex.europa.eu` en pases anteriores de la flota. En
+consecuencia, **las cifras de la consulta de Alcance 2 (909 y 875 respuestas), el calendario de
+EECS 2.0 y los hitos de EnergyTag provienen de resúmenes secundarios y se citan con su
+discrepancia**. Es el **duodécimo pase consecutivo de la flota sin texto regulatorio o normativo
+primario**: hay que pedir que se habiliten esos dominios en la configuración de red de la sesión.
+
 ## Nota de método sobre las fuentes de este documento
 
 Lo verificado de **primera mano** en esta KB es exclusivamente lo que vive en GitHub: licencias,
