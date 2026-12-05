@@ -2084,3 +2084,66 @@ como agente, y la razón es medible:**
 3. **Y el corolario que corrige el instrumento (6) del pase 25 de `automotive`:** el sha de
    licencia es detector de clones **sólo en BRUTO**. Normalizado vale `fe2a9817987f` para los 14
    y por tanto no distingue nada. **En bruto sí funcionó**, y disparó: ver `repos/foundations.md`.
+
+## Pase 33 (2026-12-05) — el ahorro de energía como acto certificado y negociable: **la capa agéntica del plano es CERO medido, y lo más parecido es un repo de 450 MB sin licencia**
+
+> **Plano**: el **esquema de obligaciones de eficiencia energética** (EEOS) — el kilovatio-hora
+> *ahorrado* convertido en acto administrativo: quién está obligado a ahorrarlo, en qué unidad se
+> cuenta, qué título lo acredita, en qué registro vive y a qué precio se puede **pagar en vez de
+> ahorrarlo**. No es el plano del cálculo de eficiencia ni el del certificado del edificio
+> (pase 32): es el plano de la **obligación y su título negociable**.
+>
+> Censo de ancla **antes** de buscar, con `grep -rwF` (nunca `-i`) sobre las 27.965 líneas de
+> esta KB: `white certificate` **1** —y esa única mención es la declaración del **pase 31**, que
+> lo midió en 0 y lo dejó explícitamente abierto—, `certificados blancos` **0**, `CEE` **0**,
+> `TEE` **0**, `EMMY` **0**, `cumac` **0**, `ESCerts` **0**, `PAT` **0**, `EEOS` **0**,
+> `IPMVP` **0**, `deemed savings` **0**, `obligated party` **0**, `parte obligada` **0**,
+> `ESCO` **0**, `energy savings` **0**, `obligation scheme` **0**, `2023/1791` **0**,
+> `EED` **0**, `ECO4` **0**, `nmecr` **0**, `eeweather` **0**, `caltrack` (el repo, en
+> minúsculas) **0**, `GRIDmeter` **0**, `IPMVP` **0**. **Plano virgen, y virgen por decisión
+> declarada de otro pase, no por descuido.**
+>
+> **Y se declara lo que NO era virgen, en vez de revenderlo:** el **motor de medida** ya estaba
+> inventariado desde el **cuarto pase** — `opendsm` **23** menciones, `NMEC` **8**, `M&V` **6**,
+> `CalTRACK` **6** (siempre como *linaje*, nunca como repositorio propio),
+> `medición y verificación` **2**. El pase 4 ya cerró «el estándar abierto de ahorro medido es
+> `opendsm`». **Lo nuevo de este pase es exclusivamente el DEBER, el TÍTULO y el REGISTRO:** la
+> obligación expresada en TWh cumac o en ktep, el certificado que la descarga, el registro que
+> lo anota y el **precio administrativo exacto del kWh ahorrado**. El cálculo no se vuelve a
+> vender.
+
+### ⚠️ Advertencia de conteo: la capa agéntica de este plano es **CERO**, y se publican 4 filas de *vecinos*, no de agentes del plano
+
+La cuota de «mínimo 5 agentes» **no se rellena**. Medido con pares `total_count` / `stars:>=10`
+en `search/repositories`: `energy efficiency agent LLM` **4 / 0**, `mcp energy efficiency`
+**6 / 0**, `energy audit LLM agent` **1 / 0**, `energy savings measurement agent` **0 / 0**
+(**cero absoluto: la consulta no devuelve nada**), `energy efficiency program tracking` **9 / 0**,
+`utility program savings claim` **0 / 0** (**cero absoluto**). **No hay un solo agente, servidor
+MCP o *skill* sobre la obligación de ahorro, su certificado o su registro, en ninguna región.**
+Lo que sigue es lo **más cercano que existe**, con el veredicto de por qué cada uno **no** es del
+plano — se publica para que el próximo pase no lo vuelva a buscar.
+
+| Vecino medido | Repo | Licencia (**bytes** / `sha256_12`) | ★ | Último push | Por qué **no** es del plano |
+|---|---|---|---|---|---|
+| Agente LLM sobre datos de contador doméstico | [julescrst/LLM-agent_for_energy_efficiency_in_residential_housing](https://github.com/julescrst/LLM-agent_for_energy_efficiency_in_residential_housing) | ⚠️ **sin licencia** (404 en los 17 nombres) | 0 | 2026-01-13 | Analiza el **dato** del contador y produce consejo al cliente. No modela obligación, título ni registro. **449.783 KB: el repo es un volcado de datos, no código** |
+| Conjunto de *skills* de sostenibilidad para agentes | [jeremylongworth-source/AgentSustain](https://github.com/jeremylongworth-source/AgentSustain) | **MIT** (1.073 B `11f5e60786b8`) | 1 | 2026-12-05 | MRV ambiental **genérico**. Ningún *skill* conoce un cumac, un ktep, un CAE ni un TEE |
+| Servidor MCP de sistemas energéticos | [ecoailab/ecoai-efficiency](https://github.com/ecoailab/ecoai-efficiency) | **MIT** | 0 | 2026-02-02 | Simula y optimiza; no verifica un ahorro contra una línea base. **Creado 2026-01-31, último push 2026-02-02: dos días de vida y dormido desde entonces** |
+| Servidor MCP «de eficiencia energética» | [mmeinhar/SoftwareEnergyEfficiency-MCP-Server](https://github.com/mmeinhar/SoftwareEnergyEfficiency-MCP-Server) | **MIT** | 1 | 2025-08-21 | ⚠️ **HOMÓNIMO PURO: es *green coding*** — mide el consumo del **software**, no el del edificio ni el de la planta. En el espacio MCP, «energy efficiency» significa código eficiente |
+
+**Consecuencia para una oferta:** en este plano no se compone una capa agéntica existente, **se
+escribe**. Y el sustrato sobre el que escribirla **sí** existe y es permisivo: es el motor de
+ahorro medido (`opendsm` Apache-2.0, `kW-Labs/nmecr` MIT), que esta KB ya tenía y que **nadie ha
+conectado a un registro de obligación**. Ver Recetas 110-115.
+
+### El decoy de estrellas ya no es un fenómeno CJK — y esta es la tercera aparición del mismo repo
+
+Buscando el acrónimo español del título (`CAE`, Certificado de Ahorro Energético) ordenado por
+estrellas, el primer resultado es **[`Dujltqzv/Some-Many-Books`](https://github.com/Dujltqzv/Some-Many-Books)
+con 26.944 ★** — **el mismo repositorio, con el mismo número exacto de estrellas**, que encabezó
+`性犯罪歴` en education y `自賠責` / `交强险` en automotive. **`CAE` es latino y tiene tres letras.**
+==> La regla publicada dos veces por la flota como «no ordenes una consulta **CJK** corta por
+estrellas» **estaba mal atribuida: el idioma no es la variable. La longitud y la falta de señal
+lo son.** Regla corregida: **no ordenes por estrellas NINGUNA consulta corta, en ningún alfabeto;
+lee `total_count` y el recuento en plano.** El resto de `CAE`: `caesium-image-compressor`
+(6.534 ★), `caelestia-dots` (4.807 ★) y `OCCT` (3.250 ★, *computer-aided engineering*) — **el
+acrónimo del certificado español es incensable.**

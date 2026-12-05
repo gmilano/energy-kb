@@ -4133,3 +4133,152 @@ leídos por bytes con sha256 y un control positivo canónico exacto** (`apache/.
 `total_count` + `stars:>=10`; la auditoría de las dos granjas por recuento de repos del
 propietario y agrupamiento de `created_at`; y el censo `grep -rwF` sobre 26.722 líneas.
 
+
+## T172 — 🥇 **Un esquema publicado crea software sólo si especifica un CÓMPUTO; el que especifica una BÚSQUEDA EN TABLA no deja repositorio** (pase 33, 2026-12-05)
+
+El pase 32 estableció `T162`: *el software sigue al ESQUEMA, no al deber ni al canal*. Medido en
+el plano de la obligación de ahorro, **la regla se sostiene y estaba subespecificada**, y el
+contraejemplo es el catálogo de esquemas más rico del mundo:
+
+| Jurisdicción | Esquema publicado | Naturaleza del esquema | Oferta abierta en plano |
+|---|---|---|---|
+| **Francia** | **221 fiches d'opérations standardisées** (6ª periodo) | **BÚSQUEDA**: dado un equipo, qué cumac escribir | `cumac` **32 / 0**, **0 en plano** |
+| **Italia** | Schede tecniche + registro GME | **BÚSQUEDA** + proyecto | `certificati bianchi` **0 / 0** (cero absoluto) |
+| **España** | CAE con equivalencia financiera exacta | **TARIFA**: €/GWh fijado por orden | `certificado ahorro energetico` **1 / 0** |
+| **EE. UU.** | **CalTRACK / OpenEEmeter** | **CÓMPUTO**: cómo derivar el ahorro de una serie de contador | `opendsm` **245 ★**, `caltrack` **59 ★**, `eeweather` **52 ★**, `nmecr` **26 ★** |
+
+**Mecanismo, y es comprobable:** una fiche se resuelve con una multiplicación y una tabla — eso
+cabe en una hoja de cálculo y **no deja rastro en GitHub**. Un método de ahorro medido exige
+ingesta de intervalos, normalización climática, ajuste de línea base, intervalos de confianza y
+versionado del método — **eso es un motor, y un motor es un repositorio**.
+
+==> **Para un regulador: especificar la interchange schema vale más que ordenar el registro
+(`T162`), pero sólo si el esquema ordena un CÓMPUTO SOBRE DATOS QUE EL OBLIGADO YA TIENE. Un
+catálogo de valores tabulados no genera industria de software por mucho que sea exhaustivo —
+Francia lleva 221 fiches y cinco periodos de obligación como prueba.**
+
+🧪 **PREDICCIÓN PRE-REGISTRADA Y FALSABLE:** si Italia o España amplían la vía de **ahorro
+medido** frente a la vía tabulada, debe aparecer una capa de clientes en 12-24 meses **en esa vía
+y no en la tabulada**. Falsador: un repositorio permisivo por encima de 50 ★ que implemente el
+catálogo de fiches francés sin tocar datos de contador.
+
+## T173 — 🔴 **Decimoctava forma del defecto de licencia: el método es prosa (CC-BY-4.0) y la implementación es software (Apache-2.0), en la misma organización** (pase 33, 2026-12-05)
+
+`opendsm/caltrack` = **CC-BY-4.0**, 18.659 B `5eebefd3682e`. `opendsm/opendsm` = **Apache-2.0**,
+11.355 B `756b71ae407c`. Misma organización, mismo *stack*, y **sólo el lado no normativo concede
+patentes**; Creative Commons recomienda explícitamente no usar CC-BY para software.
+
+⚠️ **La regla previa de esta KB NO se contradice, se delimita.** El pase que leyó
+`hydro-power-database` (CC-BY-4.0, **18.649 B `95df2e956486`**) escribió que *CC-BY sobre datos es
+la convención correcta*. **Sigue siendo correcta.** Lo nuevo es el caso intermedio: **un MÉTODO DE
+CÁLCULO que el software debe implementar y que un regulador puede mandatar por referencia.** Ahí
+CC-BY deja sin paz de patentes precisamente la pieza que se vuelve obligatoria.
+
+==> **Clasificar el artefacto antes de juzgar su licencia: DATO (CC-BY correcto) · MÉTODO
+IMPLEMENTABLE (CC-BY insuficiente) · CÓDIGO (CC-BY inadecuado).** Y de paso: **dos cuerpos
+CC-BY-4.0 en esta KB a diez bytes uno de otro.**
+
+## T174 — 🔵 **Cuatro cuerpos Apache-2.0 en cinco bytes, los cuatro en una pasada, y dos dentro de la misma organización** (pase 33, 2026-12-05)
+
+11.355 `756b71ae407c` (`opendsm/opendsm`) · 11.357 `c71d239df917` (`apache/.github`, **control
+positivo exacto**) · 11.358 `cfc7749b96f6` (`yroussev/camber` **y** `shahvatsalofficial/WattSutra-AI`,
+byte a byte) · 11.359 `260125a5973d` (`opendsm/eeweather`).
+
+Los pases anteriores tenían **dos** cuerpos a un byte, hallados en industrias distintas y por eso
+siempre con la duda de la deriva entre pasadas. Esto es el caso fuerte: **cuatro cuerpos medidos
+en una sola pasada, y 11.355 frente a 11.359 están en la MISMA cuenta de GitHub.**
+==> **El recuento de bytes no identifica Apache-2.0 ni dentro de una organización. Comparar el
+`sha256`.** Y `WattSutra-AI` da **exactamente** la lectura del pase 32 veinticuatro horas después:
+**control longitudinal, pasado.**
+
+## T175 — 🔴 **El concedente como marcador de posición: un `<` en la línea de copyright invalida la trazabilidad de la concesión** (pase 33, 2026-12-05)
+
+`kW-Labs/koritsu` (MIT, 1.077 B `36102ac018ba`) dice literalmente
+`Copyright 2021 <Mahmoud Zalt>` — **con los ángulos del *boilerplate* intactos**— y ese nombre
+**no es el concedente del repo serio de la misma casa** (`nmecr` dice *kW Engineering*).
+
+No es copyleft oculto, ni ELv2 bajo nombre abierto, ni disyunción aplanada, ni limitación de
+alcance en otro idioma, ni dos entidades homónimas (pase 32): **es un concedente que es una
+plantilla ajena, publicado durante cuatro años.** ==> **Leer el NOMBRE del concedente, no sólo el
+campo SPDX. Cuesta un `head -c 120`.**
+
+## T176 — 🟢 **El homónimo tiene factura, y se puede poner el número: la trampa `EPC` del pase anterior costó un repositorio con el nombre exacto del plano** (pase 33, 2026-12-05)
+
+El pase 32 demostró que `EPC` es incensable (49 con `-i`, **1** con `-w`, y esa una es
+*Engineering-Procurement-Construction*). **`MODERATE-Project/EPC_MODERATE` (1 ★, sin licencia,
+vivo) lleva el acrónimo de aquel plano en su propio NOMBRE y aquel pase no lo encontró.**
+
+==> **La trampa homónima no sólo mete ruido: pierde hallazgos, y el coste es medible.** La
+contramedida ya estaba escrita (consultar los nombres de los REGISTROS y de las ORGANIZACIONES
+cuando el acrónimo falla) y aquí se confirma por tercera industria.
+
+## T177 — ⚠️ **El decoy de 26.944 ★ no es un fenómeno CJK: la regla de la flota estaba mal atribuida** (pase 33, 2026-12-05)
+
+`CAE` —acrónimo del certificado español, **tres letras, alfabeto latino**— ordenado por estrellas
+devuelve **`Dujltqzv/Some-Many-Books` con 26.944 ★** en primer lugar: **el mismo repositorio con
+el mismo recuento exacto** que encabezó `性犯罪歴` (education) y `自賠責` / `交强险` (automotive).
+
+==> **La variable no es el idioma: es la longitud y la falta de señal de la consulta. Regla
+corregida: NO ORDENAR POR ESTRELLAS NINGUNA CONSULTA CORTA, EN NINGÚN ALFABETO; leer
+`total_count` y el recuento en plano.** Resto del ruido de `CAE`: `caesium-image-compressor`
+(6.534 ★), `caelestia-dots` (4.807 ★), `OCCT` (3.250 ★, *computer-aided engineering*).
+
+## T178 — 🧪 **El detector de granjas devolvió NO HAY GRANJA, y ese negativo es lo que lo convierte en detector** (pase 33, 2026-12-05)
+
+Primera pasada desde su invención (pase 32, sobre una granja de **2.172** repos `mcp-*`) en la que
+**no dispara**. Controles: `jeremylongworth-source` 14 repos, `AgentSustain` creado 2026-10-09 /
+empujado 2026-12-05 / 9.444 KB → **real**; `kW-Labs` 6 repos, `nmecr` creado **2019-09-11** /
+14.271 KB → **real**; `opendsm` 4 repos, `caltrack` creado **2018-01-24** → **real**; `ecoailab`
+8 repos, creado 2026-01-31 y empujado 2026-02-02 → **stub muerto, no celda de granja**.
+
+==> **Un detector que sólo dispara no es un detector. Registrar sus negativos con los mismos tres
+campos, o el siguiente pase no sabrá si midió o si asumió.**
+
+## T179 — ⚠️ **La API puede fallar, y un fallo no es un cero medido** (pase 33, 2026-12-05)
+
+`ktep` devolvió **HTTP 500 `Server Error`** de `search/repositories`; **reintentada en la misma
+sesión, devolvió 31**. ==> **Reintentar una vez antes de publicar un cero, y distinguir en el
+texto «cero medido» de «consulta fallida». Un cero inventado por un 500 contamina la serie
+completa de un plano.**
+
+## T180 — 🥈 **El certificado de ahorro se está convirtiendo en un instrumento de CARBONO, y la migración es un cambio de UNIDAD, no un renombrado** (pase 33, 2026-12-05)
+
+| Jurisdicción | De | A | Unidad |
+|---|---|---|---|
+| **India** | **ESCert** (PAT) | **CCC** (CCTS) | **1 tep de energía ahorrada → 1 tCO₂e evitada** |
+| **Shanghái** | 能源利用状况报告 | **+ 温室气体排放报告**, ambos al **2026-06-30** | energía **y** carbono, mismo expediente |
+| **UE** | Art. 8 EED (ahorro) | — | **se mantienen separados** |
+
+En India el registro pasa a **Grid-India** y la negociación a bolsas reguladas por **CERC**
+(IEX, PXIL, HPX); el titular obligado no cambia, **cambia lo que mide el título**.
+==> **Modelar el instrumento con un campo de UNIDAD explícito y una tabla de conversión fechada.
+Un sistema que trate la migración como un renombrado producirá saldos sin sentido físico el día
+del corte.** ⚠️ Las fuentes discrepan sobre si el primer CCC ya se ha negociado (una dice
+julio 2026, otra que la primera negociación se espera a finales de 2026): **no se afirma.**
+
+## T181 — ★★★ **La obligación y el software van en direcciones opuestas a través del Atlántico, y eso invierte la venta** (pase 33, 2026-12-05)
+
+- **EMEA — el deber SUBE.** Art. 8 EED: **1,3 % (2024-2025) → 1,5 % (2026-2027) → 1,9 %
+  (2028-2030)**. Francia abre la **6ª periodo el 2026-01-01** con **1.050 TWh cumac/año** (+35 %
+  sobre la anterior, decreto n.º 2025-1048, *JO* 2025-11-04), **280 TWh cumac/año** reservados a
+  precariedad y penalización de **0,015 €/kWh cumac** (0,02 € en precariedad). España fija por
+  **Orden TED/133/2026** (BOE-A-2026-4522) un objetivo de **810 ktep = 9.420,28 GWh**, con
+  **mínimo del 8 % en efectivo** al FNEE y hasta **92 % descargable con CAE**. Italia prorroga
+  el mecanismo **hasta 2030**.
+- **NORTH AMERICA — el deber BAJA.** La **Arizona Corporation Commission derogó sus reglas de
+  eficiencia eléctrica por 4-0 el 2026-07-08**, con eliminación por fases de los recargos.
+  Florida, Indiana y Ohio lo han eliminado de hecho; New Hampshire, Ohio e Iowa lo derogaron.
+  **Y es la región que tiene todo el software del plano.**
+- **REINO UNIDO — el mecanismo se DESMANTELA.** No hay ECO5; ECO4 se extendió **sólo hasta
+  2026-12-31** (reglamento de 2026-03-25) y el sucesor anunciado el **2026-01-21**, el *Warm
+  Homes Plan*, **es una subvención, no una obligación sobre el suministrador**. El *Great British
+  Insulation Scheme* cerró el **2026-03-31**.
+
+==> **No se vende un plazo ni un endurecimiento: en EMEA el comprador ya está dentro del
+endurecimiento y en Norteamérica el deber se está yendo. Lo que se vende es la ASIMETRÍA: el
+motor de verificación vive donde la obligación se está retirando, y la obligación crece donde no
+hay motor. El activo transportable es el CÓMPUTO, no el expediente.**
+
+⚠️ **Conflicto registrado y NO resuelto:** cuántos estados de EE. UU. mantienen un EERS —
+**26 + DC** (Grist citando ACEEE) frente a **«más de 30»** (NCSL). Diferencias de definición;
+se declara el hecho de la derogación de Arizona, con fecha y votación, **no el recuento**.

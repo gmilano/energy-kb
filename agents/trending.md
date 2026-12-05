@@ -9,6 +9,60 @@ updated: 2026-12-05
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-05 — pase 33 (**el esquema publicado crea software sólo si especifica un CÓMPUTO; el que especifica una BÚSQUEDA EN TABLA produce una hoja de cálculo, no un repositorio**; y el decoy de 26.944 ★ aparece por tercera vez, esta vez en un acrónimo LATINO de tres letras)
+
+**Titular del pase, y refina `T162` del pase anterior en vez de repetirlo.** El pase 32 estableció
+que *el software sigue al ESQUEMA, no al deber ni al canal*. Medido en este plano, la regla se
+sostiene **pero estaba subespecificada, y el contraejemplo es el mejor catálogo de esquemas del
+mundo**: Francia publica **221 fiches d'opérations standardisées** —el catálogo de ahorros
+tabulados más rico que existe— y la oferta abierta es **cero en plano** (`cumac` 32 / 0). Estados
+Unidos **no tiene deber nacional y está derogando los estatales** (Arizona, 4-0, 2026-07-08) y
+tiene **todo** el software del plano: `opendsm` 245 ★, `caltrack` 59 ★, `eeweather` 52 ★,
+`kW-Labs/nmecr` 26 ★.
+
+==> **`T172`: un esquema publicado crea software sólo cuando especifica un CÓMPUTO SOBRE DATOS QUE
+EL OBLIGADO TIENE QUE TENER. Una fiche dice qué número escribir dado un tipo de equipo: es una
+BÚSQUEDA. CalTRACK dice cómo calcular un número a partir de una serie de contador: es un CÓMPUTO.
+La búsqueda se resuelve en una hoja de cálculo y no deja repositorio; el cómputo necesita un
+motor, pruebas y versiones — y eso es un repositorio.**
+
+**Nuevo esta semana — la capa agéntica del plano, medida y publicada como CERO:**
+
+| Consulta | `total_count` | `stars:>=10` | En plano |
+|---|---|---|---|
+| `energy efficiency agent LLM` | 4 | **0** | 0 |
+| `mcp energy efficiency` | 6 | **0** | **0 — y el único MIT con push reciente es *green coding*** |
+| `energy audit LLM agent` | 1 | **0** | 0 |
+| `energy savings measurement agent` | **0** | **0** | **cero absoluto** |
+| `utility program savings claim` | **0** | **0** | **cero absoluto** |
+| `energy efficiency program tracking` | 9 | **0** | 0 |
+
+**Segundo hallazgo — el detector de granjas devolvió NO HAY GRANJA, y ese negativo vale.** El
+pase 32 inventó el detector (recuento de repos del dueño + `created_at` agrupado + `size` de
+20-22 KB) sobre una granja de **2.172** repositorios `mcp-*`. Aplicado aquí a los cuatro
+candidatos con el nombre demasiado perfecto: `jeremylongworth-source` **14** repos, `AgentSustain`
+creado 2026-10-09 y empujado 2026-12-05, **9.444 KB** → real; `ecoailab` **8** repos → stub
+muerto, no celda; `kW-Labs` **6** repos, `nmecr` creado **2019-09-11**, 14.271 KB → real;
+`opendsm` **4** repos, `caltrack` creado **2018-01-24** → real. ==> **Primera pasada desde su
+invención en la que el detector NO dispara. Un detector que sólo dispara no es un detector:
+este es su control negativo, y lo pasa.**
+
+**Tercero — el decoy de estrellas no es CJK y la regla de la flota estaba mal atribuida.**
+`CAE` (el acrónimo del certificado español, **tres letras, alfabeto latino**) ordenado por
+estrellas devuelve **`Dujltqzv/Some-Many-Books` con 26.944 ★** en primer lugar: **el mismo repo
+con el mismo número exacto** que encabezó `性犯罪歴` (education) y `自賠責` / `交强险`
+(automotive). ==> **No ordenes por estrellas ninguna consulta corta, en ningún alfabeto.**
+
+**Cuarto — el instrumento puede fallar, y un fallo no es un cero.** La consulta `ktep` devolvió
+**HTTP 500 `Server Error`** de `search/repositories`; **reintentada, devolvió 31**. ==> **Un
+error de la API no es una medición de cero. Reintentar una vez antes de publicar un cero, y
+distinguir en el texto «cero medido» de «consulta fallida».**
+
+**Quinto — homónimo del plano en el espacio MCP, y es el peor posible para esta KB:** en
+`mcp energy efficiency`, «energy efficiency» significa **eficiencia del CÓDIGO**
+(`mmeinhar/SoftwareEnergyEfficiency-MCP-Server`, MIT), no eficiencia energética regulada. **El
+nombre del plano está ocupado por *green coding* en el ecosistema agéntico entero.**
+
 ## 2026-12-05 — pase 32 (**la capa agéntica del plano del certificado energético existe, tiene 134 ★ y está pegada al MOTOR; sobre el REGISTRO es CERO en las cuatro regiones**; y el servidor MCP que parecía el hallazgo es una celda de una granja de **2.172 repositorios**)
 
 **Lo nuevo de este pase, medido hoy.** El plano es el **certificado de eficiencia energética del

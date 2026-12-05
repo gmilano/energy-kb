@@ -1835,3 +1835,63 @@ modelo de dominio energético**, más `opentaps`, que **abandonó el ERP para ir
 energy*** y cuya licencia no se pudo determinar en este pase. **Ninguno modela un certificado,
 un parque edificado ni un organismo de control.** Catorce pases, catorce veces el mismo cero.
 
+
+## Pase 33 (2026-12-05) — la vertical del ahorro certificado **no es una plataforma ni un registro: es un LIBRO MAYOR DE OBLIGACIÓN, y ninguno de los siete esquemas medidos tiene implementación abierta**; y la **decimoquinta** confirmación de que no hay ERP de utility abierto
+
+### Qué forma tiene la vertical, y por qué no es la del pase 32
+
+El pase 32 concluyó que el certificado del edificio no es una plataforma sino un **registro de
+estado** (un hecho por inmueble). Este plano es distinto en un punto que decide la arquitectura:
+**el objeto no es un hecho, es un SALDO.** Un sujeto obligado tiene una cuota anual en una unidad
+administrativa (TWh cumac, ktep, toe, tCO₂e), la descarga con títulos que compra, genera o
+hereda, y puede **pagar en efectivo la parte que no cubra**. Eso es un **libro mayor con
+conversión de unidades, caducidad de títulos y una tasa de cambio fijada por norma** — no un
+CRUD de certificados.
+
+### Los siete esquemas, y su implementación abierta medida
+
+| Jurisdicción | Instrumento | Registro / canal | Implementación abierta |
+|---|---|---|---|
+| **Francia** | CEE, unidad **kWh cumac**, catálogo de **221 fiches** estandarizadas | Registre national (EMMY) | `cumac` **32 / 0** y **ninguno en plano**; `certificats economies energie` **3 / 0**; `EMMY certificats` **0 / 0** (cero absoluto) |
+| **Italia** | Certificati bianchi / **TEE** | **Registro Elettronico dei TEE del GME** + plataforma de intercambio | `certificati bianchi` **0 / 0** y `titoli efficienza energetica` **0 / 0** — **CEROS ABSOLUTOS: las consultas no devuelven nada** |
+| **España** | **CAE** + aportación al **FNEE** | Registro de CAE (MITECO) | `certificado ahorro energetico` **1 / 0**; `CAE ahorro energetico` **1 / 0**; `ahorro energetico obligacion` **0 / 0** (cero absoluto) |
+| **Reino Unido** | **ECO4** (en extinción) | Ofgem | `energy company obligation` **3 / 1**, y el único con >10 ★ es *spam* de marketing. **Cero en plano** |
+| **India** | **ESCert** → **CCC** (migración PAT→CCTS) | Registro en **Grid-India**, negociación en IEX / PXIL / HPX | `ESCert` **4 / 0**; `carbon credit trading scheme india` **6 / 0** |
+| **China** | 能源利用状况报告 de las 重点用能单位 | Portales provinciales (Shanghái, Pekín) | No medido por consulta de repos; ver el hueco declarado del plano |
+| **Chile** | Reporte de consumo + **SGE** obligatorio para CCGE | Ministerio de Energía / fiscaliza **SEC** | `energy efficiency obligation` **1 / 0**; nada regional |
+
+**Siete esquemas, con deber vigente, unidad definida y registro operativo. Implementación abierta
+de cualquiera de los siete: NINGUNA.** Y a diferencia del pase 32 —donde el cero era del
+registro— aquí **el cero es del LIBRO MAYOR: no existe código abierto que lleve la cuenta de una
+obligación de ahorro contra sus títulos.** `energy obligation ledger` **0 / 0** y
+`savings certificate registry` **0 / 0**, ambos ceros absolutos.
+
+### Lo instalable que sí existe, con su frontera dicha
+
+| Pieza | Repo | Licencia | Qué hace | 🔴 Qué **no** hace |
+|---|---|---|---|---|
+| Motor de ahorro medido (Python) | [opendsm/opendsm](https://github.com/opendsm/opendsm) | **Apache-2.0** | Consumo normalizado y ahorro medido con método publicado | No conoce obligación, título, caducidad ni unidad administrativa |
+| Motor de ahorro medido (R) | [kW-Labs/nmecr](https://github.com/kW-Labs/nmecr) | **MIT** | Lo mismo, con algoritmos revisados por pares, para sitio específico | Igual: calcula el ahorro, no lo **acredita** |
+| Normalización climática | [opendsm/eeweather](https://github.com/opendsm/eeweather) | **Apache-2.0** | La estación y la serie climática que el método exige | Es dependencia, no producto |
+| Ontología de puesta en marcha | [kW-Labs/xeto-cx](https://github.com/kW-Labs/xeto-cx) | ⚠️ **AFL-3.0** | Requisitos de proyecto legibles por máquina (Project Haystack) | ⚠️ **AFL-3.0 es incompatible con GPL**: aislar por API si hay copyleft en el mismo despliegue |
+
+🟢 **La pieza que falta es exactamente un cable, y los dos extremos son permisivos**: el motor que
+convierte una serie de contador en un **ahorro defendible** existe en dos lenguajes, y el registro
+que anota el **título** existe en siete jurisdicciones. **Nadie los ha unido.** Recetas 110-115.
+
+### Decimoquinta confirmación: no hay ERP de utility abierto, y el módulo que más se le acerca sigue siendo copyleft
+
+Re-comprobado este pase sin hallar novedad estructural: **OFBiz** (Apache-2.0, 1.176 ★),
+**ERPNext** (GPL-3.0), **Odoo** (LGPL-3.0), **Dolibarr**, **Kill Bill** (Apache-2.0, 5.886 ★),
+**OpenMeter** (Apache-2.0, 2.490 ★). Ninguno modela un sujeto obligado, una cuota de ahorro, un
+título de eficiencia ni un catálogo de operaciones estandarizadas.
+[`navariltd/utility-billing`](https://github.com/navariltd/utility-billing) (AGPL-3.0) sigue
+siendo el único módulo sectorial y **esta KB ya lo tenía leído por bytes**; el único dato nuevo es
+que hoy tiene **75 ★ y 87 forks — más forks que estrellas**, la firma de un módulo que se
+despliega y se personaliza en lugar de admirarse. **Factura el servicio; no lleva la obligación.**
+
+⚠️ **Y un «directorio» que no se debe confundir con software**:
+[`ishandutta2007/Awesome-Energy-Utilities-CRM`](https://github.com/ishandutta2007/Awesome-Energy-Utilities-CRM)
+(MIT, **0 ★**) aparece primero en la consulta de ERP/CRM energético. **Creado y empujado el mismo
+día, 2026-10-12, y nunca más tocado: es una lista, y la lista es de CRM de meter-to-cash, no de
+obligaciones.** Se registra para que no se cite como plataforma.

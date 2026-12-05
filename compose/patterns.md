@@ -4769,3 +4769,141 @@ DOE, el canal de las ordenanzas se mueve con él.**
 - **No construir sobre el supuesto de que el canal abierto genera ecosistema.** El Reino Unido
   es el contraejemplo medido: el mejor canal del mundo y diez repos de menos de 8 ★ (T162).
 
+
+## Recetas del pase 33 (2026-12-05) — el ahorro de energía como acto certificado y negociable
+
+**Hecho que ordena las seis recetas:** el **cómputo** del ahorro es abierto y permisivo en dos
+lenguajes (`opendsm` Apache-2.0 en Python, `kW-Labs/nmecr` MIT en R), y el **libro mayor de la
+obligación** no existe en ningún sitio — `energy obligation ledger` **0 / 0** y
+`savings certificate registry` **0 / 0**, ceros absolutos. **Las seis recetas son variantes de un
+mismo cable: motor de ahorro medido ↔ título administrativo.** Ninguna propone escribir el motor.
+
+## Receta 110 — Libro mayor de obligación de ahorro con unidad explícita (EMEA)
+
+**Problema.** Un sujeto obligado francés, español o italiano lleva su cuota en hoja de cálculo:
+cuota anual en una unidad administrativa, títulos de varias procedencias con caducidades
+distintas, y una opción de pago en efectivo con tasa fijada por norma. No hay software abierto
+que lleve ese saldo.
+
+**Montaje concreto.**
+1. **Modelo de dominio** con cuatro entidades y **un campo de unidad obligatorio en cada una**:
+   `ObligatedParty` · `Quota{valor, unidad ∈ {kWh cumac, ktep, GWh, toe, tCO₂e}, periodo}` ·
+   `Title{tipo ∈ {CEE, CAE, TEE, ESCert, CCC}, valor, unidad, caducidad, procedencia}` ·
+   `CashSettlement{tasa, moneda, fecha_de_norma}`. **La unidad nunca se infiere del tipo de
+   título** (ver `T180`).
+2. **Motor de verificación** para los títulos de la vía *medida*:
+   [`opendsm/opendsm`](https://github.com/opendsm/opendsm) (Apache-2.0) con
+   [`opendsm/eeweather`](https://github.com/opendsm/eeweather) (Apache-2.0) para la normalización
+   climática. **Sin `eeweather` el ahorro no es defendible ante un verificador.**
+3. **Segundo motor como control cruzado**: [`kW-Labs/nmecr`](https://github.com/kW-Labs/nmecr)
+   (MIT, R). Dos implementaciones independientes del mismo método sobre el mismo expediente es el
+   argumento más fuerte que se puede presentar a un organismo de control, y cuesta un contenedor.
+4. **Catálogo tabulado** (fiches francesas, schede italianas) como **tabla de datos versionada con
+   fecha de vigencia**, nunca como código: el catálogo cambia por decreto, el motor no.
+5. **Registro** por adaptador, uno por jurisdicción (EMMY, GME, registro de CAE), con el campo
+   `estado ∈ {borrador, presentado, inscrito, rechazado, caducado}`.
+
+⚠️ **Frontera:** esto **no** es un ERP ni se integra dentro de uno.
+[`navariltd/utility-billing`](https://github.com/navariltd/utility-billing) es AGPL-3.0: si se
+usa, **por API y en proceso separado**.
+
+## Receta 111 — Servicio de verificación de ahorro medido para la vía de proyecto italiana (EMEA)
+
+**Gancho regulatorio fechado.** El decreto direttoriale MASE **n.º 203 del 2026-07-28** aprobó la
+nueva Guía operativa del GSE, aplicación del D.M. **2025-07-21** a proyectos presentados desde el
+**2025-09-12**, con **proyectos agregados multi-sujeto hasta 50 tep/año** de ahorro adicional y el
+mecanismo prorrogado **hasta 2030**. ⚠️ Precio de referencia secundario: **250,06 €/TEE**
+(2026-05-26) — figura de prensa sectorial, **no texto del decreto**.
+
+**Montaje.** `opendsm` sobre las series de medida del proyecto agregado → cálculo de **ahorro
+adicional** por sitio → agregación por proyecto multi-sujeto → expediente con intervalos de
+confianza y la versión del método (`opendsm/caltrack`, **CC-BY-4.0 — se cita, no se copia dentro
+del producto**; ver `T173`) → inscripción en el **Registro Elettronico dei TEE del GME**.
+🟢 **Por qué esta vía y no la tabulada:** la agregación multi-sujeto es precisamente donde la
+hoja de cálculo se rompe y donde `T172` predice que aparece el cliente.
+
+## Receta 112 — Calculadora del punto de indiferencia español: CAE frente a efectivo al FNEE (EMEA)
+
+**El número que lo hace posible, y es de un BOE.** La **Orden TED/133/2026, de 25 de febrero**
+(BOE-A-2026-4522) fija para 2026 un objetivo de **810 ktep = 9.420,28 GWh**, una equivalencia
+financiera de **2,31 M€/ktep = 198.624,25 €/GWh**, un **mínimo del 8 %** de la cuota a pagar en
+efectivo al FNEE y hasta un **92 %** descargable con CAE (frente al 85 % del año anterior).
+Primer pago antes del **2026-03-31**. ⚠️ Cifra agregada de prensa sectorial, **no del BOE**:
+~**1.871 M€** de aportación total en 2026 (+83 %). ⚠️ **La propuesta en audiencia pública decía
+15 % en efectivo y el texto final dice 8 %: citar el BOE, nunca la propuesta.**
+
+**Montaje.** Un servicio de dos entradas y una salida: (a) coste marginal propio de generar un CAE
+por tipo de actuación —calculado con `opendsm`/`nmecr` sobre la cartera real, no con el
+catálogo—, (b) la tarifa legal de 198.624,25 €/GWh, y (c) el tope del 92 % y el piso del 8 % como
+restricciones. Salida: **cuántos GWh conviene ahorrar y cuántos conviene pagar.**
+🟢 **Es la receta más corta de vender del plano: el regulador publicó el precio del kWh ahorrado
+y no existe ni un repositorio que calcule contra él.**
+
+## Receta 113 — Puente ESCert → CCC con conversión de unidad auditada (APAC / India)
+
+**Gancho.** El ESCert del esquema PAT mide **1 tep de energía ahorrada**; el CCC del **CCTS** mide
+**1 tCO₂e evitada**; el registro pasa a **Grid-India** y la negociación a bolsas reguladas por
+**CERC** (IEX, PXIL, HPX); los primeros objetivos cubren **dos** años fiscales (2025-26 y
+2026-27), más cortos que los ciclos trienales del PAT. ⚠️ Fuentes secundarias en conflicto sobre
+la fecha del primer intercambio de CCC y sobre qué sectores migran: **se modela el conflicto, no
+se elige.**
+
+**Montaje.** Tabla de conversión **fechada y firmada** (factor de emisión por vector y por año) +
+`Title` con unidad explícita + un informe de reconciliación que, para cada saldo migrado, muestre
+**las dos cifras y el factor usado**. 🔴 **Regla de diseño no negociable: nunca almacenar el
+valor convertido sin el valor original y el factor.** Un saldo convertido sin trazabilidad es
+irrecuperable en una auditoría.
+
+## Receta 114 — Expediente único de 重点用能单位: informe de energía y de GEI en una sola presentación (APAC / China)
+
+**Gancho medido, y es la primera vez que esta KB alcanza fuente china en siete pasadas de la
+flota.** Shanghái: **930** unidades clave en 2025, obligadas a presentar el **informe de situación
+de utilización de energía** (能源利用状况报告) **y** el **informe de emisiones de GEI**
+(温室气体排放报告) de 2025 **antes del 2026-06-30**, bajo el nuevo régimen de **doble control de
+emisiones de carbono** (碳排放双控). Pekín: lista 2026 de **508** unidades clave, umbral **≥5.000
+tec**. Umbral nacional de la ley vigente: **≥10.000 tec**; variantes provinciales más bajas
+(Jiangxi **≥5.000 tec**).
+
+**Montaje.** Un recolector por planta que produzca **las dos salidas desde un único inventario de
+consumo**: balance energético en tec para el informe de energía, y el mismo balance multiplicado
+por factores de emisión fechados para el de GEI. `opendsm` entra donde la planta quiera acreditar
+**mejora** y no sólo nivel. ⚠️ **No se afirma qué portal provincial acepta qué formato: no se
+alcanzó ninguno.**
+
+## Receta 115 — Sistema de gestión de energía ligero para CCGE chilenos, con verificación medida (LATAM / Chile)
+
+**Gancho.** Ley **21.305**: los **CCGE** (consumo final > **50 Tcal/año**) deben reportar **y**
+implementar y mantener un **Sistema de Gestión de Energía**; la lista del proceso 2026 es la
+**Resolución Exenta N.º 53, publicada el 2026-08-07**; fiscaliza y sanciona la **SEC**.
+⚠️ Secundario y **no confirmado**: plazo de **12 meses** desde la inclusión en la lista, cobertura
+mínima del **80 %** del consumo, ventana de reporte de 90 días hábiles. ⚠️ **No se pudo verificar
+la cifra de 522 empresas añadidas en 2026** que aparece en un informe de mercado.
+
+**Montaje.** El SGE mínimo viable que la ley pide es: inventario de usos significativos de energía
++ línea base + indicadores + plan de mejora + revisión. **La línea base y el indicador son
+exactamente lo que `opendsm`/`nmecr` producen**, y producirlos con un método publicado convierte
+el SGE de documento en serie. 🟢 **Chile es la entrada más barata del plano en LATAM por la misma
+razón que en el pase 32: el acto caro —medir— ya está pagado por un mandato vigente, y el
+resultado se archiva en papel.**
+
+## Qué **no** proponer en este plano (medido en el pase 33)
+
+- ❌ **No proponer escribir un motor de ahorro medido.** Existen dos, permisivos y maduros
+  (`opendsm` Apache-2.0 245 ★ desde 2016, `kW-Labs/nmecr` MIT 26 ★ desde 2019). Reescribirlo es
+  perder el único argumento fuerte: **método publicado y revisado**.
+- ❌ **No partir de una capa agéntica existente: no hay ninguna.** `energy savings measurement
+  agent` **0 / 0** y `utility program savings claim` **0 / 0**, ceros absolutos; y en el espacio
+  MCP «energy efficiency» significa ***green coding***, no el deber regulado.
+- ❌ **No usar `opendsm/caltrack` como componente.** Es **CC-BY-4.0** (`T173`): se **cita** como
+  método y se **implementa** con `opendsm`, que es Apache-2.0. Copiarlo dentro del producto
+  arrastra una licencia de contenido sin concesión de patentes.
+- ❌ **No componer `kW-Labs/xeto-cx` con copyleft en el mismo binario**: es **AFL-3.0**,
+  incompatible con GPL. Aislar por API.
+- ❌ **No citar `NatLabRockies/IPMVP` como base.** 6 ★, **sin licencia bajo ninguno de los 17
+  nombres probados y sin descripción** — el protocolo global de M&V no tiene sustrato usable.
+- ❌ **No tomar código de `MODERATE-Project` por defecto**: **13 de sus 22 repos (59 %) no tienen
+  concesión usable** y 6 de los 9 restantes son EUPL-1.2.
+- ❌ **No vender un plazo.** En EMEA el comprador ya está dentro del endurecimiento (Art. 8 al
+  1,5 % en 2026-2027) y en Norteamérica el deber se retira (Arizona, 4-0, 2026-07-08). Lo que se
+  vende es la **asimetría** (`T181`).
+- ❌ **No ofrecer una cifra de mercado de este plano**: no existe (ver `intel/market.md`).

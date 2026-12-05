@@ -2815,3 +2815,117 @@ corta, el artefacto agéntico más importante del plano se publica como *sin lic
   `8486a10c4393`. UN BYTE DE DIFERENCIA Y sha DISTINTO — exactamente el patrón de la hermana de
   un byte de Apache-2.0, ahora replicado en AGPL-3.0. EL TAMAÑO NO IDENTIFICA LA LICENCIA NI EN
   COPYLEFT. COMPARAR EL sha. !!!***
+
+## Pase 33 (2026-12-05) — la capa fundacional del ahorro certificado: **el método normativo del plano está licenciado como PROSA y su implementación como SOFTWARE, en la misma organización**
+
+> Este plano **sí** tiene capa fundacional, y toda está en una sola región. Se publican **doce
+> repositorios reales**, de los cuales **once son nuevos en esta KB**; el duodécimo (`opendsm`)
+> ya estaba desde el cuarto pase y aquí sólo se **re-mide** y se le **leen los bytes de la
+> licencia por primera vez**.
+
+### El núcleo: dos motores de ahorro medido, en dos lenguajes, y el documento que los norma
+
+| Repo | Licencia (**bytes** / `sha256_12`) | ★ / forks | Creado | Último push | Qué es |
+|---|---|---|---|---|---|
+| [opendsm/opendsm](https://github.com/opendsm/opendsm) | **Apache-2.0** (11.355 B `756b71ae407c`) | **245** / 76 | 2016 | 2026-12-01 | El motor de referencia de consumo normalizado (NMEC) y ahorro medido. **Ya estaba en la KB a 244 ★; re-medido hoy a 245 ★** |
+| [opendsm/caltrack](https://github.com/opendsm/caltrack) | 🔴 **CC-BY-4.0** (18.659 B `5eebefd3682e`) | **59** / — | 2018-01-24 | 2026-11-12 | **El método normativo del plano**: documentación y pruebas de los métodos CalTRACK. **Licenciado como contenido, no como software** — ver el defecto abajo |
+| [opendsm/eeweather](https://github.com/opendsm/eeweather) | **Apache-2.0** (11.359 B `260125a5973d`) | **52** / — | — | 2026-12-01 | La normalización climática que el método exige: ISD/TMY3/CZ2010 por código postal. **Sin esta pieza el ahorro medido no es defendible** |
+| [kW-Labs/nmecr](https://github.com/kW-Labs/nmecr) | **MIT** (1.071 B `5905c3fab24a`) | **26** / 7 | 2019-09-11 | 2026-06-04 | 🟢 **El segundo motor NMEC del mundo, y está en R.** Algoritmos revisados por pares para ahorro específico de sitio. **Nuevo en esta KB** |
+| [impactlab/caltrack](https://github.com/impactlab/caltrack) | — | 6 / — | — | — | El repo **predecesor** del método, en la organización anterior (Impact Lab → Open Energy Efficiency → OpenDSM). Vive, y es la traza del linaje |
+
+### 🔴 DEFECTO DE LICENCIA, DECIMOCTAVA FORMA: el método es prosa y la implementación es software, y sólo una de las dos concede patentes
+
+`opendsm/caltrack` es **CC-BY-4.0** (18.659 B `5eebefd3682e`, primera línea
+`Attribution 4.0 International`). `opendsm/opendsm`, **de la misma organización y del mismo
+*stack***, es **Apache-2.0** (11.355 B `756b71ae407c`). CC-BY-4.0 **no concede licencia de
+patente** y Creative Commons recomienda expresamente no usarlo para software.
+
+**Y la distinción que hay que conservar, porque esta KB ya tenía una regla sobre CC-BY y la regla
+sigue siendo buena:** el pase que registró
+[`energy-modelling-toolkit/hydro-power-database`](https://github.com/energy-modelling-toolkit/hydro-power-database)
+(CC-BY-4.0, **18.649 B / `95df2e956486`**) escribió *«es dato: CC-BY sobre datos es la convención
+correcta, no un riesgo»*. **Eso sigue en pie.** Lo que este pase añade es el caso que **no** es
+dato: **un MÉTODO DE CÁLCULO que el software tiene que implementar, y que un regulador podría
+mandatar por referencia, licenciado como si fuera un artículo.** ==> **CC-BY sobre DATO:
+correcto. CC-BY sobre MÉTODO IMPLEMENTABLE: la parte que importa se queda sin paz de patentes.**
+⚠️ Nótese además: **dos cuerpos CC-BY-4.0 en esta KB, a DIEZ BYTES uno del otro**
+(18.649 `95df2e956486` vs 18.659 `5eebefd3682e`).
+
+### La organización `kW-Labs` completa (6 repos), y dos hallazgos de licencia dentro de ella
+
+| Repo | Licencia (**bytes** / `sha256_12`) | ★ | Último push | Nota medida |
+|---|---|---|---|---|
+| [kW-Labs/nmecr](https://github.com/kW-Labs/nmecr) | **MIT** (1.071 B `5905c3fab24a`) | 26 | 2026-06-04 | Concedente: **«kW Engineering»**. Es el repo serio de la casa |
+| [kW-Labs/xeto-cx](https://github.com/kW-Labs/xeto-cx) | ⚠️ **AFL-3.0** (10.314 B `4a17bc141877`) | 2 | 2026-11-10 | **Academic Free License 3.0 — familia de licencia que esta KB NO tenía (`AFL-3.0` censado en 0).** Ontología abierta de puesta en marcha para Project Haystack: OPR y requisitos legibles por máquina |
+| [kW-Labs/LBT](https://github.com/kW-Labs/LBT) | **BSD-2-Clause** (1.319 B `7dfc7e1f9cc1`) | 0 | 2019-12-02 | *Laboratory Benchmarking Tool*. Dormido desde 2019 |
+| [kW-Labs/koritsu](https://github.com/kW-Labs/koritsu) | 🔴 **MIT** (1.077 B `36102ac018ba`) | 1 | 2022-05-18 | **Concedente = `<Mahmoud Zalt>`, con los ángulos del *boilerplate* INTACTOS** — ver abajo |
+| [kW-Labs/query_ghcnh](https://github.com/kW-Labs/query_ghcnh) | ⚠️ **sin licencia** | 1 | 2025-10-14 | Consulta los parquet de GHCNh en S3. Utilidad climática, sin concesión |
+| [kW-Labs/dirtyRepo](https://github.com/kW-Labs/dirtyRepo) | ⚠️ **sin licencia** | 0 | 2026-09-07 | Sin descripción. Se registra para que no se cite por error |
+
+🔴 **DECIMONOVENA FORMA, Y ES LA MÁS PURA QUE HA VISTO LA FLOTA DE «NO SABER A QUIÉN SE LE PIDE
+PERMISO»:** `koritsu` dice literalmente `Copyright 2021 <Mahmoud Zalt>` — **con los ángulos del
+*template***, y ese nombre **no es el de la organización que publica `nmecr`** (`kW Engineering`).
+No es copyleft oculto, ni ELv2 bajo nombre de archivo abierto, ni una disyunción aplanada, ni una
+limitación de alcance en otro idioma (automotive 25), ni dos *Alliances* distintas (pase 32):
+**es un concedente que es un marcador de posición heredado de un *boilerplate* ajeno, publicado
+durante cuatro años.** ==> **Leer el nombre del concedente, no sólo el SPDX. Un `<` en la línea
+de copyright invalida la trazabilidad de la concesión.**
+
+### 🔴 La especificación normativa sin concesión, TERCERA PASADA CONSECUTIVA (confirma `T169`)
+
+| Repo | Licencia | ★ | Qué es |
+|---|---|---|---|
+| [NatLabRockies/IPMVP](https://github.com/NatLabRockies/IPMVP) | ⚠️ **SIN LICENCIA — 404 en los 17 nombres probados** | 6 | El repositorio del laboratorio nacional estadounidense llamado como **el protocolo global de medición y verificación**. **Sin licencia Y SIN DESCRIPCIÓN** |
+
+El pase 31 lo encontró en la norma de recarga; el pase 32 en `hpxmlwg/hpxml` (44 ★); este pase en
+`NatLabRockies/IPMVP` (6 ★). **Tres planos consecutivos, tres artefactos normativos estrellados,
+tres sin concesión. `T169` deja de ser patrón y pasa a ser expectativa por defecto: en un plano
+regulado, LA LICENCIA DEL ESQUEMA SE COMPRUEBA ANTES QUE LA DE LAS IMPLEMENTACIONES.**
+
+### El resto del nivel IPMVP, medido entero: 20 repos, ninguno por encima de 10 ★
+
+`IPMVP` → `total_count` **20** / `stars:>=10` **0**. El nivel completo, con los que tienen algo:
+
+| Repo | Licencia | ★ | Último push | Nota |
+|---|---|---|---|---|
+| [yroussev/camber](https://github.com/yroussev/camber) | **Apache-2.0** (11.358 B `cfc7749b96f6`) | 1 | — | Caja de herramientas Python neutral de analítica BAS: detección de fallos e IPMVP. **El único permisivo con ambición de producto** |
+| [adChong/ipmvp-calibration-example](https://github.com/adChong/ipmvp-calibration-example) | ⚠️ sin licencia | 2 | — | Ejemplo de **Opción D** con calibración bajo incertidumbre |
+| [ahmedjoubest/IPMVP-Modelisation](https://github.com/ahmedjoubest/IPMVP-Modelisation) | ⚠️ sin licencia | 2 | — | Modelización IPMVP. Sin descripción |
+| [Ottomagique/ipmvp-app](https://github.com/Ottomagique/ipmvp-app) | ⚠️ sin licencia | 1 | — | Aplicación IPMVP. Sin descripción |
+| [Rimas-Codes/IPMVP_Baseline](https://github.com/Rimas-Codes/IPMVP_Baseline) | ⚠️ sin licencia | 0 | 2026-05-31 | Línea base por aprendizaje automático para verificación de ahorro |
+| [cindynhm/OUTIL-IPMVP](https://github.com/cindynhm/OUTIL-IPMVP) | ⚠️ sin licencia | 0 | — | 🇫🇷 **El único artefacto francófono del plano, y es un proyecto de fin de estudios** |
+| [MODERATE-Project/Measurement-and-verification](https://github.com/MODERATE-Project/Measurement-and-verification) | ⚠️ **sin licencia** (404 en los 17 nombres) | 0 / 1 | 2025-05-13 | Modelos de línea base IPMVP de un proyecto **Horizon Europa** |
+
+**Lectura:** siete de los ocho repositorios IPMVP del mundo **no se pueden usar**. El protocolo
+global de medición y verificación tiene **un** repositorio permisivo con producto detrás, con
+**1 ★**.
+
+### 🔴 `MODERATE-Project` medido ENTERO: 59 % del código de un proyecto Horizon no tiene concesión usable
+
+Porque el pase 32 ya había tropezado con un repo sin licencia de esta misma organización
+(`geoclustering_sensitivity_analysis`), este pase midió **los 22 repositorios**:
+
+| Licencia | Repos |
+|---|---|
+| **sin licencia** | **12** |
+| `NOASSERTION` | 1 |
+| EUPL-1.2 | 6 |
+| Apache-2.0 | 1 |
+| MIT | 1 |
+| CC-BY-4.0 | 1 |
+
+**13 de 22 (59 %) sin concesión usable, y de los 9 restantes, 6 son EUPL-1.2 — copyleft europeo,
+fuera del conjunto permisivo sobre el que Globant construye.** Dos repos de esta organización se
+han medido ahora en **dos pases distintos y dos planos distintos**: deja de ser anécdota.
+==> **Un proyecto financiado con fondos públicos europeos no es, por defecto, una fuente de
+sustrato componible. Medir la organización entera cuesta UNA llamada y cambia la respuesta.**
+
+### 🟢 Y el precio medido del homónimo del pase anterior: la trampa `EPC` costó un repositorio
+
+`MODERATE-Project/EPC_MODERATE` (1 ★, **sin licencia**, vive) lleva **el acrónimo del plano del
+pase 32 en su propio NOMBRE** y el pase 32 no lo encontró — porque el mismo pase 32 demostró que
+`EPC` es incensable (49 coincidencias con `-i`, **1** con `-w`, y esa una es
+*Engineering-Procurement-Construction*). ==> **La trampa homónima no sólo produce ruido: tiene un
+coste medible en hallazgos perdidos, y aquí el coste es un repositorio con el nombre exacto del
+plano.** La contramedida ya estaba escrita por automotive 26 y aquí se confirma: **cuando el
+acrónimo falla, consultar los NOMBRES DE LOS REGISTROS Y DE LAS ORGANIZACIONES, no el acrónimo.**

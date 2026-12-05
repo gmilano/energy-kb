@@ -9,6 +9,66 @@ updated: 2026-12-05
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-05 — pase 33 (**el método normativo del plano está en CC-BY-4.0 y su implementación en Apache-2.0, en la MISMA organización — y sólo una de las dos concede patentes**; y CUATRO cuerpos Apache-2.0 distintos en una ventana de CINCO BYTES, los cuatro medidos en esta pasada)
+
+**Titular de repos del pase.** [`opendsm/caltrack`](https://github.com/opendsm/caltrack) (59 ★) es
+**el método normativo del ahorro medido** —lo que un regulador mandataría por referencia— y está
+licenciado **CC-BY-4.0** (18.659 B `5eebefd3682e`, primera línea `Attribution 4.0 International`).
+Su implementación, [`opendsm/opendsm`](https://github.com/opendsm/opendsm) (245 ★), **de la misma
+organización**, es **Apache-2.0** (11.355 B `756b71ae407c`). **CC-BY-4.0 no concede licencia de
+patente** y Creative Commons recomienda expresamente no aplicarlo a software. ==> **Decimoctava
+forma del defecto de licencia: la prosa y el código del mismo producto bajo dos familias, y la
+paz de patentes se queda en el lado que NO es normativo.** ⚠️ Y la regla previa de esta KB
+—«CC-BY sobre datos es la convención correcta»— **no se contradice: se delimita.** Dato: sí.
+**Método que hay que implementar: no.**
+
+**Nuevo esta semana — el registro de licencias leído por bytes, con control positivo canónico:**
+
+| Repo | Archivo | Bytes | `sha256_12` | Familia |
+|---|---|---|---|---|
+| [opendsm/opendsm](https://github.com/opendsm/opendsm) | `LICENSE` | **11.355** | `756b71ae407c` | Apache-2.0 — **NUEVO: baja el suelo Apache de esta KB en 2 bytes** |
+| [apache/.github](https://github.com/apache/.github) | `LICENSE` | **11.357** | `c71d239df917` | Apache-2.0 — **control positivo, EXACTO** |
+| [yroussev/camber](https://github.com/yroussev/camber) | `LICENSE` | **11.358** | `cfc7749b96f6` | Apache-2.0 — el hermano de un byte |
+| [shahvatsalofficial/WattSutra-AI](https://github.com/shahvatsalofficial/WattSutra-AI) | `LICENSE` | **11.358** | `cfc7749b96f6` | Apache-2.0 — **réplica EXACTA de la lectura del pase 32, 24 h después** |
+| [opendsm/eeweather](https://github.com/opendsm/eeweather) | `LICENSE` | **11.359** | `260125a5973d` | Apache-2.0 — **NUEVO, un byte por encima del hermano** |
+| [opendsm/caltrack](https://github.com/opendsm/caltrack) | `LICENSE` | **18.659** | `5eebefd3682e` | CC-BY-4.0 — **segundo cuerpo CC-BY de la KB** (el otro: 18.649 `95df2e956486`) |
+| [kW-Labs/xeto-cx](https://github.com/kW-Labs/xeto-cx) | `LICENSE` | **10.314** | `4a17bc141877` | ⚠️ **AFL-3.0 — familia NUEVA para esta KB** |
+| [kW-Labs/LBT](https://github.com/kW-Labs/LBT) | `LICENSE` | **1.319** | `7dfc7e1f9cc1` | BSD-2-Clause |
+| [kW-Labs/nmecr](https://github.com/kW-Labs/nmecr) | `LICENSE` | **1.071** | `5905c3fab24a` | MIT (concedente: *kW Engineering*) |
+| [jeremylongworth-source/AgentSustain](https://github.com/jeremylongworth-source/AgentSustain) | `LICENSE` | **1.073** | `11f5e60786b8` | MIT |
+| [kW-Labs/koritsu](https://github.com/kW-Labs/koritsu) | `LICENSE` | **1.077** | `36102ac018ba` | 🔴 MIT con concedente **`<Mahmoud Zalt>`**, ángulos del *template* intactos |
+| [expressjs/express](https://github.com/expressjs/express) | `LICENSE` | **1.249** | `95a5762890e5` | MIT — **control positivo, EXACTO** |
+
+🔵 **CUATRO CUERPOS APACHE-2.0 EN CINCO BYTES (11.355 · 11.357 · 11.358 · 11.359), LOS CUATRO
+MEDIDOS EN UNA SOLA PASADA, Y DOS DE LOS CUATRO DENTRO DE LA MISMA ORGANIZACIÓN DE GITHUB**
+(`opendsm`: 11.355 y 11.359). Los pases previos tenían dos cuerpos a un byte, encontrados en
+industrias distintas; esto es el caso fuerte. ==> **El recuento de bytes no identifica Apache-2.0
+NI DENTRO DE UNA MISMA ORGANIZACIÓN. Comparar el `sha256`, siempre.** Y `camber` ==
+`WattSutra-AI` **byte a byte**: distinto autor, distinto continente, distinto plano, concesión
+idéntica.
+
+🟢 **Banda MIT: sin sorpresa, y eso también es un resultado.** 1.071 / 1.073 / 1.077 B caen dentro
+de la ventana 1.065-1.101 B que el pase 32 midió con 14 lecturas. **El suelo MIT de esta KB no
+baja. La banda aguanta.**
+
+**Segundo — `MODERATE-Project` medido entero: 22 repos, 13 sin concesión usable (59 %).** 12 sin
+licencia + 1 `NOASSERTION`; de los 9 restantes, **6 son EUPL-1.2**. Dos repos de esta organización
+se han medido ahora en dos pases y dos planos distintos. ==> **El código de un proyecto Horizon
+no es, por defecto, sustrato componible — y medir la organización completa cuesta UNA llamada.**
+
+**Tercero — la trampa homónima del pase anterior tiene factura, y la factura es un repositorio.**
+[`MODERATE-Project/EPC_MODERATE`](https://github.com/MODERATE-Project/EPC_MODERATE) (1 ★, **sin
+licencia**, vivo) lleva **el acrónimo del plano del pase 32 en su propio nombre** y el pase 32 no
+lo vio, porque ese mismo pase demostró que `EPC` es incensable con `-w`. ==> **El homónimo no
+sólo mete ruido: pierde hallazgos, y se puede poner el número.**
+
+**Verificación de este pase:** **23 de 23** slugs citados re-resueltos con `git ls-remote` en el
+momento de publicar, **0 muertos**, más **2 controles negativos que devolvieron MUERTO
+correctamente**. 12 licencias leídas por bytes con `sha256` y **dos controles positivos exactos**
+(`apache/.github` 11.357 `c71d239df917`, `expressjs/express` 1.249 `95a5762890e5`). Tres sondas
+esperadas-nulas (`NatLabRockies/IPMVP`, `MODERATE-Project/Measurement-and-verification`,
+`julescrst/LLM-agent_…`) devolvieron **404 en los 17 nombres de archivo**, como se predijo.
+
 ## 2026-12-05 — pase 32 (**el software del plano no está donde está el deber ni donde está el canal: está donde hay un ESQUEMA — y el esquema del plano, 44 ★, NO TIENE LICENCIA**; y el renombrado del laboratorio llegó al texto de la concesión DESIGUAL)
 
 **EL HALLAZGO DE INVENTARIO DEL PASE, y adjudica entre dos reglas que la flota ya tenía en

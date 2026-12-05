@@ -1381,6 +1381,39 @@ la frontera de licencia resuelta y lo apunta a una ordenanza municipal concreta.
 estructural: esta región exporta el esquema. Quien publique el puente HPXML ↔ expediente europeo
 del art. 22 vende en las dos regiones a la vez** (Recetas 106 y 109).
 
+
+#### 🆕 Pase 33 (2026-12-05) — North America · el ahorro como acto certificado: **la región está DEROGANDO el deber y es la única que tiene el software — la asimetría más vendible del plano**
+
+**Lo que cambió, con fecha y votación.** La **Arizona Corporation Commission derogó sus reglas de
+eficiencia energética eléctrica por 4-0 el 2026-07-08**, acordando que *las reglas EEE ya no son de
+interés público*, en parte por los recargos sobre el cliente; los recargos se eliminan por fases.
+El estándar original de 2010 pedía **22 %** de ahorro acumulado para 2020 y los reguladores
+sostienen que las utilities ya lo superaron; los críticos señalan que **el propio análisis de la
+comisión admite que la derogación puede elevar costes a largo plazo**. Florida, Indiana y Ohio han
+eliminado de hecho sus programas EERS; New Hampshire, Ohio e Iowa los derogaron.
+⚠️ **Conflicto registrado y no resuelto:** **26 estados + DC** con EERS (Grist citando ACEEE)
+frente a **«más de 30»** (NCSL). Se declara la derogación de Arizona con fecha; **no el recuento**.
+
+**Y la paradoja que hay que llevar a una reunión.** La misma comisión de Arizona es, según
+comentario jurídico sectorial, **la única que ha abierto un examen formal sobre despliegue de IA
+en el sector energético (expediente AU-00000A-26-0060)**; y la **Public Service Commission de
+Nueva York ordenó el 2026-09-17 a 12 utilities de electricidad, gas y agua presentar un inventario
+de todos sus casos de uso de IA**. ⚠️ Fuentes de despacho y consultoría, con discrepancia entre
+ellas sobre si a octubre de 2026 existía ya guía formal estatal: se registra, no se afirma.
+
+**La oferta, que es toda de aquí.** `opendsm/opendsm` **Apache-2.0, 245 ★** (11.355 B
+`756b71ae407c`); `opendsm/caltrack` **CC-BY-4.0, 59 ★**; `opendsm/eeweather` **Apache-2.0, 52 ★**;
+`kW-Labs/nmecr` **MIT, 26 ★**, en R; `NatLabRockies/IPMVP` **6 ★ y sin licencia**. Y el detalle
+que decide la venta: **esa oferta es institucional y de laboratorio, no de mercado** — es `T47`
+de esta KB otra vez.
+
+🟢 **Oportunidad regional.** El activo transportable **no** es el expediente de cumplimiento
+—que aquí se está extinguiendo— sino el **cómputo**: un motor de ahorro medido con método
+publicado, exportable a las jurisdicciones donde el deber crece (ver EMEA). **Vender aquí el
+motor como producto de eficiencia operativa y de *pay-for-performance* privado; vender el mismo
+motor en EMEA como cumplimiento.** Mismo código, dos propuestas de valor, y la segunda tiene
+plazo legal.
+
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -2977,6 +3010,46 @@ por `Mele0/EPC` («*EPC Mirage*», **MIT**, 0 ★) y por nadie más.
 **⚠️ Reloj: el emplazamiento del 15-07-2026 da dos meses; el siguiente paso son dictámenes
 motivados. La ventana de «llegar antes del texto definitivo» se está cerrando por arriba.**
 
+
+#### 🆕 Pase 33 (2026-12-05) — EMEA · el ahorro como acto certificado: **tres países publican el precio exacto del kWh ahorrado y no existe UN SOLO repositorio que calcule contra ninguno de los tres**
+
+**El deber sube, y las fechas son de 2026.** Art. 8 de la EED **(UE) 2023/1791**: nuevos ahorros
+anuales del **1,3 % (2024-2025) → 1,5 % (2026-2027) → 1,9 % (2028-2030)** (media 1,49 %). Los
+ahorros de un periodo **no** cuentan para periodos anteriores, y los que sólo reflejan derecho
+obligatorio de la UE **no se pueden reclamar**. ⚠️ **No se halló información sobre procedimientos
+de infracción relativos al art. 8: se declara como no establecido, no como ausente.**
+
+| País | Instrumento 2026 | La cifra que lo ordena |
+|---|---|---|
+| **Francia** | **6ª periodo CEE, 2026-01-01 → 2030-12-31** (decreto **n.º 2025-1048**, *JO* 2025-11-04) | **1.050 TWh cumac/año** (+35 %), **280 TWh cumac/año** a precariedad, penalización **0,015 €/kWh cumac** (**0,02 €** en precariedad), **221 fiches** estandarizadas, tope de **500 TWh cumac** para programas |
+| **España** | **Orden TED/133/2026, de 25 de febrero** (BOE-A-2026-4522) | **810 ktep = 9.420,28 GWh**; **2,31 M€/ktep = 198.624,25 €/GWh**; **≥8 %** en efectivo al FNEE; **≤92 %** con CAE (85 % el año anterior); primer pago **2026-03-31** |
+| **Italia** | Guía operativa GSE aprobada por decreto direttoriale MASE **n.º 203 del 2026-07-28** (aplicación del D.M. 2025-07-21 a proyectos desde el 2025-09-12) | mecanismo **prorrogado a 2030**; **proyectos agregados multi-sujeto hasta 50 tep/año**; registro **electrónico de TEE del GME** |
+| **Reino Unido** | **ECO4 extendido sólo hasta 2026-12-31** (reglamento 2026-03-25) | **no hay ECO5**; sucesor **Warm Homes Plan** anunciado el **2026-01-21**, que es **subvención, no obligación sobre el suministrador**; GBIS cerrado **2026-03-31** |
+
+🥇 **El hecho central, y es de una sola frase.** **España publica el precio administrativo exacto
+de un gigavatio-hora ahorrado (198.624,25 €) y Francia publica la multa exacta por no ahorrarlo
+(0,015 €/kWh cumac), y la oferta abierta medida contra esos dos números es CERO**:
+`cumac` **32 / 0** y ninguno en plano (los 32 son configuraciones de *emacs*, un protocolo MAC
+submarino y CUDA en macOS); `certificats economies energie` **3 / 0**;
+`certificado ahorro energetico` **1 / 0**; `ahorro energetico obligacion` **0 / 0**;
+`EMMY certificats` **0 / 0**; y **`certificati bianchi` 0 / 0 junto con `titoli efficienza
+energetica` 0 / 0 — ceros absolutos para un mecanismo italiano de veinte años con un título que
+se negocia a ~250 €**.
+
+⚠️ **Conflictos registrados y no elegidos:** la obligación total de la 6ª periodo francesa aparece
+como **5.250 TWh cumac** (coherente con el decreto) y como **3.850 TWh cumac** en un sitio
+comercial — **se usa la del decreto y se descarta el otro**; una sola fuente afirma que el
+Conseil d'État rechazó los recursos contra el decreto el **2025-07-22**, **sin contrastar**; el
+**250,06 €/TEE** italiano es prensa sectorial, no texto normativo; la propuesta española en
+audiencia pública decía **15 %** en efectivo y el texto final **8 %** — **citar el BOE**.
+
+🟢 **Oportunidad regional.** El comprador es el **sujeto obligado**, no el regulador, y su dolor
+es un saldo en hoja de cálculo con conversión de unidades y caducidades (Recetas 110-112). La
+entrada más rápida es **España**, porque el punto de indiferencia entre certificado y efectivo es
+aritmética sobre un número publicado en el BOE. 🔴 **Oriente Medio y África: NO MEDIDOS en este
+plano. La búsqueda regional devolvió exclusivamente material europeo y estadounidense. Hueco
+declarado, no cobertura.**
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -4535,6 +4608,56 @@ públicos con horizonte 2030, y **cero oferta abierta**. El stack se importa de 
 (HPXML + EnergyPlus + calibración) y lo que se construye es el expediente NABERS/CBD.
 **Y la advertencia de método para quien lo haga: no se puede medir la madurez de este mercado
 buscando `NABERS` — hay que buscar el deber, no el acrónimo** (T167).
+
+
+#### 🆕 Pase 33 (2026-12-05) — APAC · el ahorro como acto certificado: **se alcanzó fuente china por primera vez en siete pasadas de la flota, y lo que dice corrige la premisa con la que se entró**
+
+🟢🟢 **EL HUECO CJK QUEDA PARCIALMENTE CERRADO, Y SE DICE CÓMO: la consulta se hizo en chino con
+los nombres de los INSTRUMENTOS (节约能源法, 重点用能单位, 能源利用状况报告), no con el acrónimo
+inglés.** Seis pasadas consecutivas de esta flota lo declararon como hueco; esta lo midió.
+
+- 🔴 **Corrección de premisa:** la **Ley de Conservación de Energía** (《节约能源法》) **vigente
+  sigue siendo la de 2007 con la enmienda de 2016**. El informe del grupo de inspección de
+  aplicación de la Comisión Permanente de la APN (**2025-12-26**) pide revisar las medidas
+  administrativas y **actualizar dinámicamente el censo de unidades clave**; y el documento
+  conjunto de las Oficinas Generales del Comité Central y del Consejo de Estado de **abril de
+  2026** todavía dice **«加快修改节约能源法»** (*acelerar la modificación de la ley*). ==> **A
+  abril de 2026 la reforma NO estaba terminada. Quien venda «la nueva ley china de 2026» está
+  vendiendo un borrador.**
+- **Umbral y censo, medidos.** Umbral nacional: **≥10.000 tec/año** de consumo energético
+  integral; variantes provinciales más bajas (**Jiangxi ≥5.000 tec**). **Pekín: lista 2026 de 508
+  unidades clave** con umbral **≥5.000 tec**. **Shanghái: 930 unidades clave en 2025**, obligadas
+  a presentar el **informe de situación de utilización de energía** *y* el **informe de emisiones
+  de GEI** de 2025 **antes del 2026-06-30**, bajo el nuevo régimen de **doble control de emisiones
+  de carbono (碳排放双控)**.
+- 🔴 **Hueco declarado dentro del hallazgo:** **用能权交易** (comercio de derechos de uso de
+  energía) y **节能量交易** (comercio de cantidad ahorrada) **no devolvieron nada**: no se puede
+  confirmar su estado. **Y el instrumento chino es un INFORME, no un título negociable** — lo
+  cual lo hace estructuralmente distinto de Europa y parecido a Chile.
+
+**India — la conversión del título, y es el hallazgo de diseño de la región.** El **ESCert** del
+esquema **PAT** (1 tep ahorrada) se sustituye por el **CCC** del **CCTS** (1 tCO₂e evitada); el
+registro pasa a **Grid-India** y la negociación a bolsas registradas por **CERC** (IEX, PXIL,
+HPX); los primeros objetivos cubren **dos** años fiscales (2025-26 y 2026-27), más cortos que los
+ciclos trienales del PAT; PAT está en su **séptimo ciclo**. ⚠️ **Conflictos no resueltos:** si el
+primer CCC ya se negoció (una guía dice «operativo desde julio de 2026», otra que las primeras
+operaciones se esperan a finales de 2026 — **se prefiere la segunda por coherencia interna y no se
+afirma ninguna**); y qué sectores migran (acero/cemento/aluminio sí, distribuidoras eléctricas
+seguirían en PAT). **Todas las fuentes son blogs de consultoría, no notificaciones de BEE ni de
+CERC.** Oferta: `ESCert` **4 / 0**, `carbon credit trading scheme india` **6 / 0**.
+
+**Japón y Corea — regulación de IA sí, deber de ahorro certificado no medido.** Corea: **AI Basic
+Act en vigor desde enero de 2026**, con multas de hasta **30 M de wones** y periodo de gracia de
+al menos un año; **KEPCO desarrolla un modelo de IA para optimizar la red**. Japón: **AI Promotion
+Act** vigente desde junio de 2025 **sin sanciones**, y **segundo Plan Básico de IA aprobado en
+julio de 2026** (documento de estrategia, no norma). 🔴 **Hueco declarado: NO se midió el régimen
+japonés ni coreano de obligación de ahorro energético (省エネ法 / Top Runner, y el equivalente
+coreano). No se alcanzó fuente japonesa ni coreana sobre este plano.**
+
+🟢 **Oportunidad regional.** Dos productos distintos y no intercambiables: en **India**, el
+**puente de unidad auditado** ESCert→CCC (Receta 113), que es un problema de trazabilidad, no de
+cálculo; en **China**, el **expediente único** energía+GEI desde un solo inventario (Receta 114),
+cuya fecha dura ya está puesta (**2026-06-30** en Shanghái).
 
 ### LATAM
 
@@ -6263,6 +6386,45 @@ Inmetro va a fiscalizar). El stack se importa del lado norteamericano —HPXML +
 una ventaja que las otras regiones no tienen: **en Brasil la consulta pública está abierta, así
 que el alcance todavía se puede informar.**
 
+
+#### 🆕 Pase 33 (2026-12-05) — LATAM · el ahorro como acto certificado: **Chile tiene el deber, la lista nominal, el plazo y el fiscalizador — y el instrumento NO es un certificado, lo que cambia el producto**
+
+**Chile, medido.** Ley **21.305** de eficiencia energética, con dos niveles de sujeto: los
+**grandes consumidores**, que reportan consumo e intensidad energética, y los **CCGE**
+(*Consumidores con Capacidad de Gestión de Energía*, consumo final > **50 Tcal** en el año
+anterior), que además deben **implementar y mantener un Sistema de Gestión de Energía (SGE)**.
+La lista del proceso 2026 es la **Resolución Exenta N.º 53, publicada el 2026-08-07**. Fiscaliza y
+sanciona la **Superintendencia de Electricidad y Combustibles (SEC)**.
+⚠️ **Secundario y NO confirmado** (guías comerciales, no texto oficial): plazo de **12 meses**
+desde la inclusión en la lista para implantar el SGE; cobertura mínima del **80 %** del consumo;
+reporte dentro de los primeros **90 días hábiles** del año por el sistema del Balance Nacional de
+Energía; periodo reportado 2026 = **2024-11-01 a 2025-10-31**. ⚠️ **La cifra de 522 empresas
+añadidas en 2026 proviene de un informe de mercado y NO pudo verificarse en fuente oficial: no se
+usa como dato.**
+
+🔵 **La diferencia estructural que decide el producto, y conviene no copiar la plantilla europea:**
+el instrumento chileno **no es un título negociable**, es una **obligación de capacidad** (tener
+un sistema de gestión) más un **reporte**. No hay certificado, no hay registro de títulos y no hay
+precio. ==> **En Chile no se vende un libro mayor de obligación: se vende el SGE convertido en
+serie temporal (Receta 115). El mismo motor, otro envoltorio.**
+
+**El resto de la región, y aquí no hay adorno.** 🔴 **HUECO DECLARADO Y ES LA MAYOR PARTE DE
+LATAM: México, Brasil, Colombia, Argentina, Perú, Uruguay, Paraguay, Ecuador, Bolivia, Venezuela,
+Centroamérica y el Caribe NO FUERON MEDIDOS en este plano.** Lo único que la pasada regional
+alcanzó, y es contexto del sector y no del plano: **Ley 15.042/2024** de Brasil crea la obligación
+de inventario anual de GEI para quien emita **> 10.000 t CO₂e/año**; el *curtailment* brasileño
+alcanzó el **20,6 %** de la generación eólica y solar en 2025; Chile integra previsión renovable
+con IA; **Ley 21.719** de protección de datos chilena entra en vigor el **2026-12-01**; y las
+cifras de mix renovable brasileño discrepan entre fuentes (**89 %** según el Ministerio de Minas y
+Energía citado por CNBC frente a **85 %** en otro medio). **Chile solo NO es «LATAM» y no se
+presenta como tal.**
+
+🟢 **Oportunidad regional.** La misma que el pase 32 encontró en el plano del certificado del
+edificio, y por octava vez en esta flota: **el acto caro ya está pagado por un mandato vigente y
+el resultado se archiva.** Chile obliga a **medir y gestionar**; nadie convierte esa obligación en
+una serie con línea base y método publicado. La entrada cuesta un adaptador y dos motores que ya
+son permisivos.
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -6603,6 +6765,52 @@ certificado CALCULADO en un certificado VERIFICADO, y existe, permisiva, sin usa
 `OpenStudio-HPXML-Calibration` calibra el modelo contra facturas reales.** Ese cable es el
 producto (Recetas 105-109).
 
+
+#### 🆕 Pase 33 (2026-12-05) — Global · el ahorro como acto certificado: **siete esquemas con deber vigente, unidad definida y registro operativo; implementación abierta de cualquiera de los siete: NINGUNA — y el software vive en la única región que está derogando el deber**
+
+**El mapa en una tabla.**
+
+| Región | Dirección del deber en 2026 | Instrumento | Oferta abierta en plano |
+|---|---|---|---|
+| **EMEA** | ⬆️ **sube** (Art. 8 al 1,5 % en 2026-2027; Francia +35 %; Italia a 2030) | **título negociable** (CEE, TEE, CAE) con precio público | **0** |
+| **North America** | ⬇️ **baja** (Arizona 4-0, 2026-07-08; FL/IN/OH de hecho; NH/OH/IA derogado) | sin deber federal; EERS estatal en retirada | **todo** (245 / 59 / 52 / 26 ★) |
+| **Reino Unido** | ⬇️ **se desmantela** (sin ECO5; ECO4 hasta 2026-12-31; sucesor = subvención) | pasa de obligación a **subvención** | **0** |
+| **APAC** | ↔️ **se CONVIERTE** (India ESCert→CCC; Shanghái energía+GEI) | de energía a **carbono** | **0** |
+| **LATAM** | ⬆️ **sube** (Chile: lista nominal 2026-08-07, SGE, SEC) | **obligación de capacidad**, sin título | **0** |
+
+🥇 **Hallazgo global, y es la refinación de `T162` del pase anterior (ver `T172`): un esquema
+publicado crea software sólo cuando especifica un CÓMPUTO SOBRE DATOS QUE EL OBLIGADO TIENE QUE
+TENER.** Francia publica **221 fiches** —el catálogo tabulado más rico del mundo— y produce
+**cero**; Estados Unidos no tiene deber nacional y publica un **método de cálculo sobre series de
+contador**, y produce **todo**. **La búsqueda en tabla se resuelve en una hoja de cálculo; el
+cómputo necesita un motor, y un motor es un repositorio.**
+
+★★★ **Y la consecuencia comercial, que es lo contrario de lo que sugiere el instinto:** el
+artefacto transportable **no** es el expediente de cumplimiento —que es local, cambia por decreto
+y no existe en código— **sino el CÓMPUTO, que es universal y ya es permisivo**. El mismo
+`opendsm`/`nmecr` se vende en Norteamérica como eficiencia operativa y en EMEA como cumplimiento
+con plazo legal. **Un solo activo técnico, dos propuestas de valor, y la segunda tiene fecha.**
+
+### 🔴 Huecos declarados del pase 33 (que no se confundan con cobertura)
+
+- **Oriente Medio y África: no medidos en este plano.** La búsqueda regional devolvió
+  exclusivamente material europeo y estadounidense.
+- **Japón y Corea: no medido su régimen de obligación de ahorro** (省エネ法 / Top Runner y el
+  equivalente coreano). Sí se midió su regulación de IA, que es otra cosa.
+- **用能权交易 / 节能量交易 en China: consulta sin resultados.** No se puede afirmar si existe
+  mercado de derechos de uso de energía o de cantidad ahorrada.
+- **Diez mercados de LATAM sin medir** (México, Brasil, Colombia, Argentina, Perú, Uruguay,
+  Paraguay, Ecuador, Bolivia, Venezuela, Centroamérica y Caribe).
+- **Procedimientos de infracción por el art. 8 de la EED: no establecido.** La búsqueda no
+  devolvió nada sobre ejecución; **se declara como no hallado, no como ausente** — a diferencia
+  del pase 32, donde las 27 cartas de emplazamiento del EPBD **sí** tenían fecha.
+- **Ningún texto normativo primario leído por bytes.** Decimosexta pasada consecutiva de la flota
+  en esa condición (ver `T171` del pase 32): las referencias a BOE, *Journal officiel*, decretos
+  MASE, resoluciones MINVU/SEC y documentos de la APN provienen de **resultados de búsqueda con
+  fuente nombrada**, no de documentos descargados. **Lo que sí es de primera mano es la OFERTA:
+  todas las métricas de repositorio, los 12 archivos de licencia leídos por bytes con `sha256`,
+  los 23 `git ls-remote` con 2 controles negativos y el censo `grep -rwF` sobre esta KB.**
+
 ## Posicionamiento Globant
 
 1. **No competir con GridOS ni EcoStruxure.** Posicionarse como el integrador que pone una capa
@@ -6905,6 +7113,39 @@ y las cifras adyacentes que circulan **miden otra cosa**. Se declara en vez de r
 `building renovation passport` **3 / 0**, `smart readiness indicator` **5 / 0**,
 `calificacion energetica vivienda` **3 / 0**, `etiqueta ENCE edificacao` **0 / 0**,
 `BELS 建築物省エネ` **0 / 0**. **Contra `HPXML` 18 / 4.**
+
+
+### Actualización del pase 33 (2026-12-05) — el plano del ahorro certificado **rechaza una cifra de mercado, y es la décima pasada consecutiva de la flota que lo hace; los denominadores reales son administrativos**
+
+**No existe cifra de mercado para software de obligaciones de eficiencia energética.** Las
+categorías adyacentes miden otra cosa: el mercado de **servicios energéticos / ESCO** (contratos
+de obra y ahorro garantizado, no software), el de **gestión de energía** genérico, y las cifras de
+**IA y energía** ya presentes en este documento, que miden el **sector** y no este deber. **No se
+cita ninguna de ellas para este plano.**
+
+**Los denominadores que sí ordenan el plano, y son todos administrativos:**
+
+| Magnitud | Valor | Fuente / fecha |
+|---|---|---|
+| Obligación anual francesa, 6ª periodo | **1.050 TWh cumac/año** (+35 %); **280** a precariedad | decreto n.º 2025-1048, *JO* 2025-11-04 |
+| Penalización francesa por incumplimiento | **0,015 €/kWh cumac** (**0,02 €** en precariedad) | Code de l'énergie, art. R. 222-2 |
+| Catálogo tabulado francés | **221 fiches** de operaciones estandarizadas | guía sectorial de la 6ª periodo |
+| Objetivo español 2026 | **810 ktep = 9.420,28 GWh** | Orden TED/133/2026, BOE-A-2026-4522 |
+| **Precio administrativo del ahorro en España** | **2,31 M€/ktep = 198.624,25 €/GWh** | ídem |
+| Reparto español | **≥8 %** en efectivo al FNEE · **≤92 %** con CAE (85 % el año anterior) | ídem |
+| Aportación agregada española 2026 | ~**1.871 M€** (+83 %), hasta ~1.721 M€ compensables | ⚠️ prensa sectorial, no BOE |
+| Precio de referencia del TEE italiano | **250,06 €** (al 2026-05-26) | ⚠️ prensa sectorial, no decreto |
+| Umbral italiano de proyecto agregado | **50 tep/año** de ahorro adicional | decreto MASE n.º 203, 2026-07-28 |
+| Escalón europeo de ahorro nuevo | **1,3 % → 1,5 % (2026-2027) → 1,9 % (2028-2030)** | Art. 8, (UE) 2023/1791 |
+| Umbral chino de unidad clave | **≥10.000 tec/año** (nacional); **≥5.000** en Pekín y Jiangxi | ley vigente + listas provinciales |
+| Censo chino medido | **930** unidades en Shanghái (2025) · **508** en Pekín (2026) | listas provinciales |
+| Umbral chileno de CCGE | **> 50 Tcal/año** de consumo final | Ley 21.305 |
+| Estándar derogado en Arizona | **22 %** de ahorro acumulado para 2020, derogado **4-0** el **2026-07-08** | Arizona Corporation Commission |
+
+🔵 **Y el único número de oferta que decide una conversación: el mundo entero tiene CUATRO
+repositorios por encima de 25 ★ en este plano (245 · 59 · 52 · 26), los cuatro de la misma región
+y de origen institucional, y el nivel del protocolo global de medición y verificación (`IPMVP`)
+son 20 repositorios de los que NINGUNO pasa de 10 ★ y siete de ocho no tienen licencia usable.**
 
 ## Nota de método sobre las fuentes de este documento
 
