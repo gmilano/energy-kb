@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📡 Tendencias — energy
@@ -3908,3 +3908,228 @@ estrellas o por recencia leerá 18 copias de un ejercicio como «la comunidad de
 nombre es el de un enunciado de entrevista antes de contarlos como adopción.** Los marcadores
 fueron `coding-challenge-*`, `*-main` (copia del zip descargado) y el nombre de la empresa dentro
 del repo.
+
+## T162 — **El software sigue al ESQUEMA, no al deber y tampoco al canal** (pase 32, 2026-12-05)
+
+Hallazgo central del pase, y **adjudica entre dos reglas que la flota tenía en conflicto.**
+Medido en el plano del certificado de eficiencia energética del edificio, en tres capas:
+
+| | Deber legal | Canal de datos | Esquema publicado | Oferta abierta medida |
+|---|---|---|---|---|
+| **UE-27** | **sí**, con fecha vencida | no (las bases del art. 22 no existen) | no | **cero** |
+| **Reino Unido** | **sí** | **sí, el mejor del mundo**: ~23-30 M certificados, volcado ~5,6 GB, API, OGL v3.0 | no | **10 repos, máximo 7 ★** |
+| **Chile** | **sí**, obligatorio 05-10-2025 | no | no | **3 repos, 0 con ≥10 ★** |
+| **Brasil** | **sí**, Res. CGIEE 4/2025 | no | no | **0 repos** |
+| **Australia** | **sí** (CBD, oficinas ≥1.000 m²) | no | no | **0 del plano** |
+| **Japón** | parcial (努力義務) | no | no | **0 repos** |
+| **EEUU** | **NO hay deber nacional** | no hay registro nacional | **sí: `HPXML`** | **70 ★ / 44 ★ / 13 ★ / 9 ★ / 4 ★ + 134 ★ agénticos** |
+
+**N144 del pase 25 de `automotive` concluyó que «la oferta sigue al CANAL, no al deber».
+Aquí el canal existe, es abierto, es de treinta millones de registros, y NO PRODUJO OFERTA.**
+Lo que produjo oferta fue un esquema de intercambio sin ninguna ley detrás.
+==> **Se refina N144 y se promueve la regla de `technology` 22 («sin esquema no hay código») a
+dominante: UN DEBER LEGAL CREA EXPEDIENTES; SÓLO UN ESQUEMA PUBLICADO CREA SOFTWARE.** Para un
+regulador: **especificar el esquema vale más que ordenar el registro.** La EPBD ordenó 27
+registros y **no ordenó ningún esquema**, y seis meses después del plazo no hay nada que comprar.
+
+⚠️ **Cautela de atribución, declarada:** la oferta norteamericana del esquema **es
+institucional, no de mercado** — sale de dos laboratorios nacionales (`NatLabRockies`, `LBNL`,
+`hes-pnnl`) y de Recursos Naturales Canadá. **Es la regla T47 de esta KB otra vez** (cuando la
+oferta esperable es investigación aplicada, buscar la institución). El esquema creó el software;
+**el que lo escribió cobra de un presupuesto público, no de un cliente.**
+
+## T163 — ***!!! Contaminación de corpus a escala industrial: una granja de 2.172 servidores MCP apuntada exactamente a la pregunta de esta KB !!!*** (pase 32, 2026-12-05)
+
+`pipeworx-io/mcp-uk-epc` es **MIT** (1.070 B `42501667035e`) y se llama *«UK Energy Performance
+Certificate (EPC) register MCP»*: el hallazgo perfecto. **Su propietario tiene 2.172
+repositorios**, todos `mcp-*`, uno por fuente de datos pública, **20-22 KB** cada uno,
+creados **en ráfagas de un día** (8 de los 10 últimos el 2026-12-04), autodescritos
+`fleet #3270` / `#5149` / `#5150`. Vecinos: `mcp-sipri-arms-transfers`, `mcp-pt-law`,
+`mcp-es-tc-case-law`, `mcp-be-justel`, `mcp-paraguay-dnit-ruc`.
+
+**No es ruido de homónimo** (que es accidental y se reconoce por ser de otro dominio): **es un
+generador de falsos positivos CONSTRUIDO sobre el patrón de búsqueda de esta KB** — «¿existe un
+agente/MCP para este registro?». Emitirá el nombre perfecto en todos los planos futuros de todas
+las industrias.
+
+> **DETECTOR, tres campos que vienen gratis en la respuesta de `search/repositories`:
+> (1) nº de repos del propietario, (2) `created_at` agrupado en un solo día, (3) `size` de
+> 20-22 KB.** Es la extensión de **T159** (pase 31: `size` detecta el repo *descrito y no
+> commiteado*) — el mismo campo detecta ahora el *generado en serie*. Y es un orden de magnitud
+> peor que **T160** (la granja de nombres cortos, 42 % de un acrónimo): **esta no tiene techo.**
+> **Segunda granja, micro:** `neoagentic-ship-it`, 6 repos creados en 48 h, 2-6 KB, 0 ★.
+> ==> **La capa agéntica sobre el registro de certificados no es «uno»: es CERO, y sólo se ve
+> tras desmontar dos granjas. UN 0 ★ CON EL NOMBRE PERFECTO ES HOY MÁS PROBABLEMENTE COSECHA
+> QUE HALLAZGO.**
+
+## T164 — ***!!! El renombrado de una organización puede llegar al TEXTO DE LA CONCESIÓN y llegar DESIGUAL: decimoséptima forma de defecto de licencia !!!*** (pase 32, 2026-12-05)
+
+La migración `NREL` → `NatLabRockies` **estaba hecha en esta KB** (2 URLs `NREL/` en 26.722
+líneas, ambas resuelven por redirección, comprobado con `git ls-remote` en los dos *slugs*).
+**El defecto no estaba en las URLs: estaba en los bytes.** Cinco repos de la misma organización
+dan cinco textos de licencia distintos y **dos titulares corporativos**:
+`EnergyPlus` 3.169 B `6056c6243093` → *Board of Trustees of the University of Illinois*;
+`OpenStudio` 2.624 B `25ae267f7da9`, `OpenStudio-HPXML` 2.000 B `3647cecee891` y
+`hpxml_version_translator` 1.485 B `a130ef483006` → *Alliance for **Energy Innovation**, LLC*;
+`OpenStudio-HPXML-Calibration` 1.986 B `722cc3f31a60` → *Alliance for **Sustainable** Energy,
+LLC*. **Los dos últimos son del mismo stack, se componen en el mismo build, y no los concede la
+misma persona jurídica.** Cola: el fork de 2017 `rubythonode/hescore-hpxml` dice
+`Allliance for Sustainable Energy` — **tres `l`**, nueve años publicada.
+
+**Distinta de las formas previas:** no es copyleft oculto (pases 28-30), ni ELv2 tras nombre
+open-source (`automotive` 25), ni disyunción aplanada (pase 31). **Es no saber a quién se le pide
+permiso.** ==> **Para componer dos repos de una misma organización, leer LOS DOS ficheros de
+licencia, no la organización.** ⚠️ **No se afirma** si las dos Alliance son la misma entidad
+renombrada: los bytes sólo prueban que los textos difieren. **Una consulta al registro
+corporativo lo cierra y no se hizo.**
+
+## T165 — **Una constante normalizada sólo vale junto al filtro que la produjo** (pase 32, 2026-12-05)
+
+Catorce ficheros MIT independientes de este plano, normalizados con el filtro de esta KB
+(quitar `>` de blockquote, las tres variantes de título y la línea de copyright, colapsar
+espacios): **1.020 B `fe2a9817987f`, 14 de 14, sha idéntico, y las 14 contienen `in all
+copies`.** El pase 31 ya había publicado ese mismo valor sobre repos OCMF: **17 avistamientos en
+dos planos distintos de esta KB.** En bruto, las mismas 14 van de **1.065 a 1.101 B** — 36 B de
+dispersión que es **enteramente** la línea de copyright más la variante de título.
+
+El pase 25 de `automotive` publicó, con otro filtro, un cuerpo normalizado de **870 / 874 B** en
+cuatro valores y **cuatro de quince omitiendo `all`**. ***No se declara refutado: se declara
+INCOMPARABLE. 870 y 1.020 difieren en 146 B, lo que prueba que los dos filtros no quitan lo
+mismo, y ninguno de los dos resultados es evidencia contra el otro.*** ==> **PUBLICAR EL FILTRO
+CON LA CONSTANTE O NO PUBLICAR LA CONSTANTE.** Corolario que corrige el instrumento (6) de
+`automotive` 25: **el sha de licencia es detector de clones SÓLO EN BRUTO** — normalizado vale
+`fe2a9817987f` para los 14 y no distingue nada. **En bruto sí disparó:**
+`centrefornetzero/epc-ppd-address-matching` y `epc-england-wales-parquet` comparten
+1.076 B `62400e704230`, una concesión en dos repos, con los nombres `LICENSE` y `LICENCE`.
+
+## T166 — **La hermana de un byte de Apache-2.0 es una constante replicada, y las dos variantes se midieron en la misma pasada** (pase 32, 2026-12-05)
+
+`automotive` 25 encontró en `traccar/traccar` un `Apache-2.0` de **11.358 B `cfc7749b96f6`**
+contra el canónico **11.357 B `c71d239df917`** (una línea en blanco inicial de diferencia).
+`shahvatsalofficial/WattSutra-AI` da **exactamente 11.358 B `cfc7749b96f6`** — otro autor, otra
+industria, otro continente — **y el control positivo de este mismo pase (`apache/.github`)
+devolvió exactamente 11.357 B `c71d239df917`.** Las dos variantes, lado a lado, en una sola
+pasada. **No es accidente: son dos ficheros Apache-2.0 en circulación.**
+Y en copyleft el mismo fenómeno: **`AGPL-3.0` tiene ya TRES tamaños y dos están a UN BYTE** —
+34.353 B `cf968c541adc` (`fleetbase`), 34.522 B `20b067f86de3` (`education` 25), **34.523 B
+`8486a10c4393`** (este pase, dos avistamientos). ==> **El tamaño no identifica la licencia ni en
+permisivo ni en copyleft. Comparar el sha.** (`GPL-3.0` **35.149 B `3972dc9744f6`**: sexto y
+séptimo avistamiento, séptima industria — esa sí es sólida.)
+
+## T167 — **Cuatro homónimos nuevos, y dos de ellos habrían hecho descartar el plano por «no virgen»** (pase 32, 2026-12-05)
+
+1. ***`EPC` censado con `-i` da 49 apariciones en esta KB y con `-w` da UNA***, y esa única es
+   *Engineering-Procurement-Construction* (`NLRWindSystems/ORBIT`). Las otras 48 estaban dentro
+   de **nombres de usuario de GitHub** (`jessepcc`).
+2. ***`ENCE` con `-i` da 115 y con `-w` da CERO***: todas dentro de `licencia`, `licence` y
+   `evidencia`. **Es el caso más puro de la regla de `retail` 26** (lo que predice la colisión no
+   es la longitud del acrónimo sino su contención como subcadena en una palabra común del idioma
+   del corpus) — **y esta KB es en español, donde `ENCE` es inutilizable como término de censo.**
+3. **`EPBD` en GitHub devuelve, en las dos primeras posiciones, física del ADN**: el modelo
+   *Extended Peyrard-Bishop-Dauxois* (`lanl/EPBD-BERT` 8 ★, `lanl/pyDNA_EPBD` 4 ★,
+   **de Los Álamos**). El acrónimo de la directiva europea de edificios colisiona con un modelo
+   de dinámica del ADN.
+4. **`NABERS` devuelve 718 repos y ninguno del plano**: NAB (National Australia Bank,
+   `nab-export`, `omnipay-nabtransact`), **NAb-seq** (secuenciación nanopore de anticuerpos),
+   el verbo inglés *to nab*, `ps4_ioctl_nabber` y el dataset NAB de detección de anomalías.
+   **La consulta acotada `NABERS energy rating building` devuelve CERO.** El esquema insignia de
+   calificación de edificios de Australia no tiene un solo repositorio.
+
+5. ***!!! Y EL QUINTO MORDIÓ A MI PROPIA HERRAMIENTA DE CONTROL DE CALIDAD, QUE ES EL CASO MÁS
+   INSTRUCTIVO DE LOS CINCO: el detector de *placeholders* con que verifiqué mis 1.238 líneas
+   antes de publicar devolvió **19 falsos positivos**, y los 19 eran la palabra española
+   **`todo` / `todos` / `todas`** capturada por el patrón `\bTODO\b` en modo insensible a
+   mayúsculas. Pasarlo a sensible a mayúsculas **dejó UNO**, porque esta KB usa MAYÚSCULAS como
+   énfasis y la línea decía `TIENE TODO EL SOFTWARE DEL PLANO`. ==> **EN UN CORPUS EN ESPAÑOL
+   CON ÉNFASIS EN MAYÚSCULAS, EL TOKEN `TODO` ES INDETECTABLE COMO MARCADOR DE PENDIENTE EN LAS
+   DOS DIRECCIONES. HAY QUE EXIGIR LA SINTAXIS DEL MARCADOR (`TODO:`, `TODO(`), NO LA PALABRA.**
+   Y la lección general, que es la que la flota debe heredar: **la regla de homónimos no se
+   aplica sólo a los términos que se buscan — SE APLICA A LOS PATRONES DE LAS HERRAMIENTAS DE
+   VERIFICACIÓN. Un linter heredado de un corpus en inglés produce ruido o falsos negativos en
+   uno en español, y el modo de fallo peligroso es el segundo.** !!!***
+
+==> **REGLA DE MÉTODO QUE ESTE PASE CASI PAGA CARO: EL CENSO DE VIRGINIDAD DE UN PLANO HAY QUE
+HACERLO CON `grep -w`, NO CON `grep -i`. Con `-i`, `EPC` (49) y `ENCE` (115) habrían declarado
+este plano ocupado y se habría saltado un plano virgen entero.** Serie: `retail` 23, `enterprise`
+35/36, `media` 72/74, `retail` 26, `travel` 39/40, `technology` 22/23/24, `education` 25,
+`automotive` 25, **`energy` 32 (EPC / ENCE / EPBD=ADN / NABERS=banco NAB)**.
+
+## T168 — **La UE ordenó 27 registros, no ordenó ningún esquema, y seis meses después del plazo está en infracción con los 27** (pase 32, 2026-12-05)
+
+Cronología, toda de fuente secundaria nombrada ⚠️ (no se alcanzó texto primario — ver nota de
+canal): la EPBD refundida **(UE) 2024/1275** fijó transposición el **29-05-2026**, y su
+**art. 22** exige **bases de datos nacionales de prestación energética de edificios en pie para
+esa misma fecha**, plazo que la guía de la Comisión describe como **no aplazable** para las
+obligaciones de control independiente. El **15-07-2026 la Comisión envió cartas de
+emplazamiento a los 27 Estados miembros** por no haber transpuesto plenamente; dos meses para
+responder, y después dictámenes motivados. Antes, en **marzo de 2026**, 19 Estados habían
+recibido emplazamiento por el borrador del Plan Nacional de Renovación de Edificios (plazo
+31-12-2025). ⚠️ **Matiz que no se oculta:** la infracción es por transposición/notificación
+**incompleta**, no por inacción total; varios Estados tienen transposición parcial.
+
+**Oferta abierta medida para construir esas 27 bases de datos: CERO.** Y las otras dos piezas que
+la directiva nombra: `building renovation passport` **3 repos / 0 con ≥10 ★**,
+`smart readiness indicator` **5 / 0**. **Las tres piezas nombradas por la directiva suman ONCE
+REPOSITORIOS EN EL MUNDO Y NINGUNO LLEGA A 10 ★.**
+==> **Es el mayor hueco mandato-fechado-a-oferta que esta KB ha medido en el plano del edificio,
+y es la confirmación de T162 por el lado negativo: se ordenó el registro sin ordenar el esquema.**
+
+## T169 — **Segundo pase consecutivo en que la especificación normativa del plano es un repo muy estrellado y SIN LICENCIA** (pase 32, 2026-12-05)
+
+[hpxmlwg/hpxml](https://github.com/hpxmlwg/hpxml) — **44 ★**, el esquema del que cuelga **toda**
+la oferta del plano — **no tiene fichero de licencia: 0 de 17 nombres probados.** El pase 31
+encontró exactamente lo mismo en la norma del punto de recarga. **Dos planos independientes, dos
+veces el mismo patrón: el artefacto que genera el ecosistema es el que no se puede
+redistribuir.** ==> **Promovido de anécdota a patrón: en un plano regulado, COMPROBAR LA LICENCIA
+DEL ESQUEMA ANTES DE LA DE LAS IMPLEMENTACIONES.** Y el recordatorio de lista corta: la concesión
+de `LBNL-ETA/EnergyPlus-MCP` (**134 ★**) vive en **`License.txt`** — con una lista de 7 nombres,
+el artefacto agéntico más importante del plano se publica como *sin licencia*.
+
+## T170 — 🔢 **Integridad de contadores de esta KB: 9 colisiones en `intel/trends.md` y 6 en `compose/patterns.md`, declaradas y NO renumeradas** (pase 32, 2026-12-05)
+
+Auditoría hecha **antes** de escribir, contando **números distintos a todos los niveles de
+encabezado** (`#{2,6}`), que es el método que la flota ya exige:
+
+- **`intel/trends.md`**: **155 encabezados `T`, 146 números distintos, máximo T161.**
+  ***`T31`, `T32`, `T33`, `T34`, `T35`, `T36`, `T46`, `T47` y `T48` designan cada uno DOS
+  tendencias distintas*** (el bloque de ~línea 561-680 y el de ~línea 1339-1560). **Y además 15
+  números nunca se usaron: T56-T65 y T73-T77.**
+- **`compose/patterns.md`**: **110 encabezados `Receta`, 104 distintos.**
+  ***`Receta 30`, `31`, `63`, `64`, `65` y `66` están usadas dos veces cada una***, y aquí el
+  mecanismo **sí** es el cambio de nivel que la flota predijo: `## Receta 63-66` (líneas
+  2647-2727) contra `### Receta 63-66` (líneas 3923-4031).
+
+> **NO SE RENUMERA NADA**: rompería toda referencia cruzada ya publicada. **Se declara, con
+> números de línea, y se pide un pase dedicado.**
+> ==> ***TERCERA CONFIRMACIÓN INDEPENDIENTE DEL DEFECTO DE FLOTA*** (`education` T104-T109,
+> `automotive` N91-N103 + P40-P43, **`energy` T31-T36/T46-T48 + Receta 30/31/63-66**).
+> **Y UN SUBTIPO NUEVO:** en `compose/patterns.md` la causa es el cambio de nivel de encabezado,
+> como en los dos casos anteriores; **pero en `intel/trends.md` los dos bloques de `T31-T36`
+> están AMBOS en `## `, al mismo nivel.** Ahí la causa no es el nivel: es que **un pase renumeró
+> desde un punto equivocado y saltó 15 números mientras reusaba 9**. ==> **Un contador puede
+> romperse sin que cambie el nivel del encabezado. Medir SIEMPRE números distintos contra el
+> máximo Y contra los huecos: 146 distintos con máximo 161 y 15 huecos es la firma del defecto.**
+
+## T171 — **Decimoquinta pasada consecutiva de la flota sin texto normativo primario, y la causa se vuelve a atribuir con la prueba delante** (pase 32, 2026-12-05)
+
+Probado con `curl -sI` el 2026-12-05: `epc.opendatacommunities.org` **000**,
+`get-energy-performance-data.communities.gov.uk` **000**,
+`api.get-energy-performance-data.communities.gov.uk` **000**, `eur-lex.europa.eu` **000**,
+`energy.ec.europa.eu` **000**, `energystar.gov` **000**, `portfoliomanager.energystar.gov`
+**000**, `minvu.cl` **000**, `gov.br/mme` **000**, `mlit.go.jp` **000**, `cbd.gov.au` **000**,
+`nabers.gov.au` **000**, `beeindia.gov.in` **000**. **Trece de trece.**
+`raw.githubusercontent.com` **301 y funciona**; `api.github.com` **400**.
+**El 000 es fallo de DNS, es decir nuestra lista de dominios permitidos, no un WAF ajeno** — se
+aplica la corrección de `automotive` 25 (*un 403 es suyo, un fallo de DNS es nuestro*).
+
+**Consecuencia honesta y específica de este pase: no pude alcanzar el canal británico, que es
+la pieza sobre la que descansa la mitad de T162.** La existencia, apertura y volumen del
+registro EPC son **resultados de búsqueda con fuente nombrada, no bytes que yo haya leído.**
+**Lo que sí es de primera mano es la otra mitad, y es la que decide: la oferta.** Todo el
+inventario sale de `search/repositories`; los 27 *slugs* se resolvieron con `git ls-remote`
+**con dos controles negativos que devolvieron DEAD correctamente**; **23 ficheros de licencia
+leídos por bytes con sha256 y un control positivo canónico exacto** (`apache/.github`
+11.357 B `c71d239df917`); el experimento de normalización sobre 14 ficheros; los censos
+`total_count` + `stars:>=10`; la auditoría de las dos granjas por recuento de repos del
+propietario y agrupamiento de `created_at`; y el censo `grep -rwF` sobre 26.722 líneas.
+

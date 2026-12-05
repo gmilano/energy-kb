@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🎯 Agentes AI — energy
@@ -1977,3 +1977,110 @@ el deber probatorio pide y lo contrario de un agente. Se lista aparte a propósi
 > **peor** (BUSL-1.1, LGPL); aquí oculta una **mejor**. **El campo de licencia de la API elige UNO
 > de los términos de una disyunción y no avisa de que había dos.** Verificar por bytes en ambas
 > direcciones, no sólo cuando se sospecha lo malo.
+
+## Pase 32 (2026-12-05) — el certificado de eficiencia energética del edificio: **la capa agéntica del plano existe, tiene 134 ★ y está pegada al MOTOR; sobre el REGISTRO no hay nada en ninguna región**
+
+> **Plano**: el **certificado de eficiencia energética del edificio como acto administrativo
+> registrado** — quién emite la calificación, dónde queda inscrita, y **quién puede leerla**. No
+> es el plano de la simulación térmica (esta KB ya lo tiene: `EnergyPlus` **74** menciones,
+> `OpenStudio` **26**, `CityLearn` **32**): es el plano del **expediente** que la simulación
+> produce y que una autoridad guarda.
+>
+> Censo de ancla **antes** de buscar, con `grep -riF` sobre las **26.722 líneas** de esta KB:
+> `EPBD` **0**, `energy performance certificate` **0**, `certificado energético` **0**,
+> `EPREL` **0**, `etiqueta energética` **0**, `energy label` **0**, `NABERS` **0**,
+> `NatHERS` **0**, `BELS` **0**, `Eco-Niwas` **0**, `HPXML` **0**, `ASHRAE` **0**,
+> `RESNET` **0**, `Home Energy Score` **0**, `building stock` **0**, `renovation` **0**,
+> `renovación` **0**, `auditoría energética` **0**, `ISO 50001` **0**, `BREEAM` **0**.
+> **Plano virgen.**
+>
+> ⚠️ **Y DOS ANCLAS QUE PARECÍAN NO VIRGENES Y LO ERAN — medidas con `-w`, no con `-i`:**
+> `EPC` daba **49** apariciones y con frontera de palabra da **1**, y esa única es
+> *Engineering-Procurement-Construction* (`NLRWindSystems/ORBIT`, coste de instalación del EPC
+> eólico). `ENCE` daba **115** y con frontera de palabra da **0**: las 115 estaban dentro de
+> `licencia`, `licence` y `evidencia`. **Un censo de virginidad hecho con `-i` habría declarado
+> este plano ocupado y se habría saltado. Censar SIEMPRE con `-w`, y cuando el término es corto,
+> leer las apariciones antes de creerlas.**
+
+### ⚠️ Advertencia de conteo: la cuota de 5 agentes se cumple, pero NINGUNO es del plano del registro
+
+Se publican **siete** filas reales. **Ninguna** de las siete opera sobre un registro de
+certificados de ningún país. Las dos de arriba operan sobre el **motor de simulación**, y es ahí
+—y sólo ahí— donde esta capa tiene tracción medida. **Se dice antes de la tabla para que nadie
+lea la tabla como cobertura del plano.**
+
+| Agente | Repo | Licencia (**bytes leídos**) | ★ | Último push | Región | Veredicto medido |
+|---|---|---|---|---|---|---|
+| **EnergyPlus-MCP** | [LBNL-ETA/EnergyPlus-MCP](https://github.com/LBNL-ETA/EnergyPlus-MCP) | ⚠️ **licencia bespoke**: `License.txt` **2.474 B** `107827bf9e23`, abre `*** License Agreement ***`. **NO es un texto SPDX estándar.** La API decía `NOASSERTION` | **134** | 2026 | North America (LBNL) | *«The first open-source Model Context Protocol server enabling AI assistants»* a conducir EnergyPlus. **El artefacto agéntico más estrellado del plano por un factor de 8×.** 6.292 KB de código real. **Opera sobre el MOTOR, no sobre ningún registro** |
+| **idfkit-mcp** | [idfkit/idfkit-mcp](https://github.com/idfkit/idfkit-mcp) | **MIT** (1.082 B `c62535c3ed92`; normalizado **1.020 B `fe2a9817987f`**) | 14 | 2026 | Global | Servidor MCP para simulación EnergyPlus. 10.650 KB. Autor: Samuel Letellier-Duchesne. **Segundo y último artefacto agéntico del plano por encima de 10 ★ — y también es del motor** |
+| **hvac-loads-skill** | [vinnividivicci/hvac-loads-skill](https://github.com/vinnividivicci/hvac-loads-skill) | **MIT** (1.072 B `d00bbd1d6d34` → **1.020 B `fe2a9817987f`**) | 17 | 2026-10-01 | North America (CA) | *Skill* de cálculo de cargas HVAC. **Es el tercer agente del plano por estrellas y es una `skill`, no un servicio** — cuarta vez que esta KB encuentra que el artefacto agéntico fuerte de un plano es una *skill* (cf. pase 24) |
+| **WattSutra-AI** | [shahvatsalofficial/WattSutra-AI](https://github.com/shahvatsalofficial/WattSutra-AI) | **Apache-2.0** (**11.358 B `cfc7749b96f6`** — ver nota de licencias) | 6 | **2026-12-05** (hoy) | APAC (IN) | *«Offline performance-evidence CLI + 20 agent skills»*. **Explícitamente orientado a EXPEDIENTE PROBATORIO (`performance-evidence`)**, que es exactamente el vocabulario del plano, y es de origen indio. Creado 2026-11-15: **tres semanas de vida**. 419 KB |
+| **building-energy-audit-carbon-agent-skill** | [dungnotnull/building-energy-audit-carbon-agent-skill](https://github.com/dungnotnull/building-energy-audit-carbon-agent-skill) | ⚠️ **sin licencia** (0 de 17 nombres probados) | 5 | 2026-06-22 | Global | *«Production-grade green building engine»*. 113 KB de código real. **Inlicenciable** |
+| **OpenGov-BuildingDesign** | [llamasearchai/OpenGov-BuildingDesign](https://github.com/llamasearchai/OpenGov-BuildingDesign) | **MIT** (1.065 B `320314e49c77` → **1.020 B `fe2a9817987f`**) | 1 | 2025-10-09 | North America | Diseño mecánico de edificios **y cumplimiento normativo**. 1.601 KB. Es el único de la tabla que nombra *compliance* en su propósito. **Sin push en 14 meses** |
+| **BER** | [Guanying-Huang/BER](https://github.com/Guanying-Huang/BER) | ⚠️ **sin licencia** (0 de 17) | 0 | 2026-11-19 | APAC | *«LLM-driven multi-agent framework for building energy retrofit»*. 37 KB. **El único artefacto del corpus que es multi-agente Y de rehabilitación. Inlicenciable** |
+
+### ❌ La fila que NO se publica como agente, y por qué — el hallazgo de contaminación del pase
+
+`pipeworx-io/mcp-uk-epc` **existe**, es **MIT** (1.070 B `42501667035e`), se llama exactamente
+*«UK Energy Performance Certificate (EPC) register MCP»* y es **el único servidor MCP del mundo
+para el registro de certificados del Reino Unido**. Sería el hallazgo del pase. **No se publica
+como agente, y la razón es medible:**
+
+| Prueba | Resultado |
+|---|---|
+| Repos del propietario `pipeworx-io` | ***2.172*** |
+| Nombres | **todos** `mcp-*`, uno por fuente de datos pública |
+| Autodescripción | `fleet #3270` — y hay descripciones con `fleet #5149`, `fleet #5150` |
+| Tamaño típico de la cosecha | **20-22 KB** |
+| Creación | **en ráfagas**: 8 de los 10 últimos creados el **2026-12-04**, el mismo día |
+| `mcp-uk-epc` concreto | 0 ★, 0 forks, 55 KB, JS, creado 2026-10-18 |
+| Titular del copyright | `Mojibake Inc.` |
+| Vecinos de cosecha | `mcp-sipri-arms-transfers`, `mcp-pt-law`, `mcp-es-tc-case-law`, `mcp-be-justel`, `mcp-paraguay-dnit-ruc`, `mcp-eu-supervisory-guidance`… |
+
+> ***!!! Esto es una GRANJA SEMÁNTICA de 2.172 repositorios que emite un servidor MCP por fuente
+> de datos pública del planeta. No es ruido de homónimo: es un generador de FALSOS POSITIVOS
+> APUNTADO EXACTAMENTE AL PATRÓN DE BÚSQUEDA DE ESTA KB («¿existe un agente/MCP para este
+> registro?»). Aparecerá en TODOS los planos futuros de TODAS las industrias, siempre con 0 ★,
+> siempre ~20 KB, siempre MIT, siempre con el nombre perfecto. !!!***
+>
+> **DETECTOR, y es de tres campos que vienen gratis en la respuesta de búsqueda:**
+> **(1) el número de repos del propietario**, **(2) el agrupamiento de `created_at` en un solo
+> día**, y **(3) `size` en el rango 20-22 KB**. Si los tres coinciden, es cosecha.
+> **Es la extensión natural del hallazgo T159 del pase 31** (el campo `size` detecta el
+> «repositorio descrito y no commiteado»): el mismo campo detecta ahora el repositorio
+> *generado en serie*. Y es un orden de magnitud peor que la «granja de nombres cortos» del
+> pase 31, que ocupaba el 42 % de un acrónimo: **esta ocupa una fuente de datos por repo y no
+> tiene techo.**
+>
+> **Segunda granja, micro, encontrada en el mismo barrido:** `neoagentic-ship-it` — **6 repos,
+> los 6 creados entre el 2026-02-10 y el 2026-02-11**, todos de energía del Reino Unido,
+> de **2 a 6 KB** cada uno, 0 ★ todos. `uk-epc-rating-checker` (**MIT**, 1.072 B
+> `dfbb327d2f8e`, 5 KB) es uno de ellos. **Tampoco se publica como agente.**
+>
+> ==> **CONSECUENCIA HONESTA PARA EL CONTEO DEL PLANO: la capa agéntica sobre el registro de
+> certificados no es «uno», es CERO. Y el cero sólo se ve después de desmontar dos granjas.**
+
+### Nota de licencias de esta tabla — dos constantes replicadas y una resuelta
+
+1. ***!!! `Apache-2.0` a 11.358 B `cfc7749b96f6` REPLICA EN UNA SEGUNDA INDUSTRIA.*** El pase 25
+   de *automotive* la midió en `traccar/traccar` y la describió como hermana de un byte del
+   canónico (11.357 B `c71d239df917`, una línea en blanco inicial de diferencia).
+   `shahvatsalofficial/WattSutra-AI` **da exactamente 11.358 B `cfc7749b96f6`**, otro autor, otra
+   industria, otro continente. **Y en este mismo pase mi control positivo (`apache/.github`)
+   devolvió exactamente 11.357 B `c71d239df917`. Las dos variantes medidas lado a lado en una
+   sola pasada: la hermana de un byte es una CONSTANTE REPLICADA, no un accidente.**
+2. ***!!! EL CUERPO MIT NORMALIZADO DE ESTA KB SE CONFIRMA A 14 DE 14, Y ESO RESUELVE LA DISPUTA
+   CON `automotive`.*** Normalizando 14 ficheros MIT independientes de este plano (quitar
+   `>` de blockquote, las tres variantes de título y la línea de copyright, colapsar espacios):
+   **1.020 B `fe2a9817987f`, 14 de 14, sha idéntico, y las 14 contienen `in all copies`.**
+   El pase 31 de esta misma KB ya publicó `1.020 B fe2a9817987f` sobre repos OCMF: **son 17
+   avistamientos en dos planos distintos.** El pase 25 de *automotive* publicó, en cambio, un
+   cuerpo normalizado de **870 / 874 B** repartido en cuatro valores y **cuatro de quince
+   omitiendo la palabra `all`**. ***No se declara refutado: se declara INCOMPARABLE. 870 y 1.020
+   difieren en 146 B, lo que demuestra que los dos filtros no quitan lo mismo. UNA CONSTANTE
+   NORMALIZADA SÓLO VALE JUNTO AL FILTRO QUE LA PRODUJO; PUBLICAR EL FILTRO O NO PUBLICAR LA
+   CONSTANTE.*** En bruto, las 14 medidas MIT de este pase van de **1.065 a 1.101 B** (36 B de
+   dispersión), y toda la dispersión es la línea de copyright más la variante de título.
+3. **Y el corolario que corrige el instrumento (6) del pase 25 de `automotive`:** el sha de
+   licencia es detector de clones **sólo en BRUTO**. Normalizado vale `fe2a9817987f` para los 14
+   y por tanto no distingue nada. **En bruto sí funcionó**, y disparó: ver `repos/foundations.md`.

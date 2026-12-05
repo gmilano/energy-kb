@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -4569,3 +4569,203 @@ reutilizable. La receta convierte eso en una decisión explícita del proyecto.
   NEA **no se abrieron**: todo es fragmento de búsqueda con fuente nombrada. Y **no usar
   `curl -sI github.com` como verificación de existencia**: devuelve **403 tanto para un repo real
   como para uno inventado**.
+
+## Recetas del pase 32 (2026-12-05) — el certificado de eficiencia energética del edificio como acto administrativo registrado
+
+> **Regla de arquitectura de este plano, y sale medida de T162.** El software de este plano no
+> está donde está el deber (UE-27, UK, Chile, Brasil, Australia, Japón, India) ni donde está el
+> canal (el registro abierto británico, ~30 M de certificados): **está donde hay un esquema
+> publicado, y el único esquema del mundo es `HPXML`, que es norteamericano y no tiene ninguna
+> ley detrás.** Por tanto **todas** las recetas que siguen comparten la misma decisión de
+> entrada: **se importa el ESQUEMA y el MOTOR del lado norteamericano, y se construye el
+> EXPEDIENTE del lado del deber.** Lo contrario —empezar por el registro— es lo que han hecho
+> los 27 Estados miembros y llevan seis meses sin entregar.
+>
+> ⚠️ **Y la frontera de licencia de este plano hay que fijarla ANTES de cablear, porque es
+> inusualmente sucia:** `hpxmlwg/hpxml` (el esquema, 44 ★) **no tiene licencia**;
+> `LBNL-ETA/EnergyPlus-MCP` (134 ★) tiene una **concesión bespoke** en `License.txt`
+> (2.474 B `107827bf9e23`) que **no es un texto SPDX** y hay que leer; y los repos de
+> `NatLabRockies` **declaran dos titulares corporativos distintos entre hermanos del mismo
+> stack** (T164). **La única pieza permisiva limpia de toda la capa del esquema es
+> `NatLabRockies/hpxml_version_translator` (BSD-3-Clause, 1.485 B `a130ef483006`).**
+
+## Receta 105 — Expediente de rehabilitación **auditable** sobre el registro EPC británico, con la calibración contra factura como núcleo (EMEA / Reino Unido)
+
+**El encargo, y es el único del plano donde el canal ya existe.** El registro de England & Wales
+publica ~23-30 M de certificados con volcado masivo (~5,6 GB) y API de desarrollador, OGL v3.0
+en los campos no-dirección ⚠️(fuente secundaria; no pude alcanzar el host — T171). **Y pese a
+eso, toda la oferta abierta sobre él son diez repos de los que ninguno pasa de 7 ★, y ninguno
+hace lo que sigue.** El hueco está nombrado por un repo de 0 ★ del propio plano:
+`Mele0/EPC` («*EPC Mirage*», **MIT** 1.101 B `051f69c35a31`, 2026-09-05) documenta que **la
+descarbonización de la red SOBREESTIMA el progreso de rehabilitación** — es decir, el
+certificado mejora sin que el edificio mejore. **Eso es el producto: separar la mejora del
+edificio de la mejora del factor de red.**
+
+**Cableado.**
+
+1. **Ingesta del registro** — `centrefornetzero/epc-england-wales-parquet` (**MIT**, 1.076 B
+   `62400e704230`) convierte el volcado CSV a Parquet. ⚠️ **Sin push desde 2021**: se usa como
+   referencia de esquema de columnas, no como dependencia viva.
+2. **Resolución de identidad del inmueble** — `centrefornetzero/epc-ppd-address-matching`
+   (**MIT**, 7 ★, el repo más estrellado de la capa del registro **en el mundo**) cruza
+   certificados con el *Price Paid Data*. ⚠️ **Es el MISMO fichero de licencia que (1), byte a
+   byte: una concesión, dos repos** — el detector de clones lo marcó (T165). Se cita una vez.
+3. **Certificado de edificio público** — `PlaceBasedCarbonCalculator/EPC` (**AGPL-3.0**,
+   34.523 B `8486a10c4393`, push 2026-09-06) es **el único que parsea también los `DEC`
+   (*Display Energy Certificates*)**. 🔴 **Decisión de licencia obligatoria: AGPL en un servicio
+   alojado contamina el servicio.** Se aísla detrás de un proceso con frontera de red, o se
+   reimplementa el parseo de DEC (patrón «agente reimplementado, no importado»).
+4. ***El núcleo, y es la pieza que nadie ha conectado:*** `NatLabRockies/OpenStudio-HPXML-Calibration`
+   (bespoke 1.986 B `722cc3f31a60`, 9 ★) **calibra un modelo HPXML contra facturas reales**.
+   Cableado contra la serie de consumo medido del inmueble, **convierte un certificado
+   *calculado* en un certificado *verificado*** — que es exactamente lo que la EPBD pide a los
+   «sistemas de control independiente» y lo que el canal británico no ofrece.
+   ⚠️ Leer su licencia: declara **`Alliance for Sustainable Energy, LLC`** mientras su hermano
+   `OpenStudio-HPXML` declara **`Alliance for Energy Innovation, LLC`** (T164).
+5. **Motor** — `NatLabRockies/OpenStudio-HPXML` (70 ★, push diario) sobre
+   `NatLabRockies/EnergyPlus`. **Versionado del esquema** con
+   `NatLabRockies/hpxml_version_translator` (**BSD-3-Clause**) — la única pieza permisiva limpia,
+   y la que evita que el expediente caduque cuando HPXML suba de versión.
+6. **Capa agéntica** — `LBNL-ETA/EnergyPlus-MCP` (**134 ★**) para que el analista interrogue el
+   modelo en lenguaje natural, **o** `idfkit/idfkit-mcp` (**MIT** 1.082 B `c62535c3ed92`, 14 ★)
+   si se exige una licencia estándar: **es la única de las dos con un SPDX legible.**
+7. **Presentación** — `gemmadlou/epc-rating` (**MIT**, 1.068 B `b594a3773ffc`) dibuja la etiqueta
+   escalable.
+
+**Entregable vendible.** El informe que dice, por inmueble: *cuánto de la mejora de letra es
+obra y cuánto es factor de red* — con la calibración contra factura como prueba. **Nadie lo
+vende y el dato de entrada es público.**
+
+## Receta 106 — *Starter kit* de base de datos del **art. 22 EPBD**, esquema primero (EMEA / UE-27)
+
+**El encargo, con fecha y con infracción.** La EPBD refundida **(UE) 2024/1275** exigía las
+bases de datos nacionales **en pie el 29-05-2026**; el **15-07-2026 la Comisión emplazó a los 27
+Estados miembros** ⚠️(fuente secundaria nombrada; matiz: la infracción es por transposición
+**incompleta**, varios tienen transposición parcial). **Oferta abierta para construirlas: cero.
+Las tres piezas que la directiva nombra —base de datos, pasaporte de renovación e indicador de
+preparación inteligente— suman ONCE repos en el mundo y ninguno llega a 10 ★.**
+
+**Cableado, y el orden importa porque es la tesis de T162.**
+
+1. ***Primero el esquema, no la base de datos.*** Se adopta **`HPXML`** como formato de
+   intercambio del expediente. 🔴 **`hpxmlwg/hpxml` (44 ★) NO TIENE LICENCIA (0 de 17 nombres):
+   se usa el esquema como *especificación a implementar*, no como artefacto a redistribuir**, y
+   se documenta esa decisión en el entregable. **Es la pieza que la directiva olvidó ordenar.**
+2. **Cálculo conforme a norma europea** — `EURAC-EEBgroup/pyBuildingEnergy` (**BSD-3-Clause**,
+   `LICENSE.md` 1.520 B `78f5fa2ecdbe`, **65 ★**, push 2026-12-02), que implementa **ISO 52000**,
+   la norma que la EPBD referencia. **Es la mejor pieza europea del plano y es permisiva.**
+   ⚠️ Frontera: **calcula la prestación; no emite, no inscribe, no modela el expediente.**
+3. **Puente al motor** — el modelo se expresa en HPXML y se ejecuta en
+   `OpenStudio-HPXML` → `EnergyPlus`, con `hpxml_version_translator` (**BSD-3-Clause**) fijando
+   la migración de versiones.
+4. **Control independiente** — `OpenStudio-HPXML-Calibration` contra consumo medido, que es la
+   obligación de control que la guía de la Comisión describe como **no aplazable**.
+5. **Lo que NO se importa** — los dos implementadores españoles de ISO 52000-1,
+   `pachi/epbdjs` (**MIT**) y `energiacte/epbdcalc`, están **ARCHIVADOS y autodeclarados
+   `OBSOLETE`/`OBSOLETO`**. Se citan como precedente y **no se cablean**.
+
+**Posición comercial.** Vender **el esquema y el control**, no el CRUD. Veintisiete Estados
+necesitan lo mismo y ninguno tiene oferta abierta: **el primer esquema de intercambio nacional
+que se publique fija el estándar de facto de los otros veintiséis.**
+
+## Receta 107 — Expediente **CEV** para la puerta de la Dirección de Obras Municipales (LATAM / Chile)
+
+**El encargo, y es el deber más limpio de LATAM en este plano.** La **Calificación Energética de
+Viviendas** es **obligatoria desde el 05-10-2025** (Ley **21.305** + **Decreto N°5 de 2024** del
+MINVU) ⚠️(fuentes secundarias concordantes; una fuente comercial dice 2024 y está peor
+soportada). La escala va de **A+ a G** y **el permiso de edificación no se aprueba sin la
+calificación**: la puerta está en la **DOM**, y además se exige **letra E como mínimo** junto a
+la nueva reglamentación térmica. **Oferta abierta medida: `calificacion energetica vivienda` = 3
+repos, 0 con ≥10 ★.**
+
+**Cableado.** `pyBuildingEnergy` (**BSD-3-Clause**) para el cálculo de envolvente; HPXML como
+formato del expediente; `OpenStudio-HPXML` + `EnergyPlus` como motor; y **la capa que de verdad
+se vende aquí no es el cálculo sino el TRÁMITE**: un expediente que entra a la DOM completo a la
+primera, con la letra, la memoria de envolvente y la trazabilidad del modelo. La capa agéntica
+(`EnergyPlus-MCP`, 134 ★, ⚠️ licencia bespoke) se usa para **la iteración de diseño contra el
+umbral E**: *qué cambio mínimo de envolvente sube la letra*.
+
+> **Por qué Chile es la entrada más barata del plano en el mundo: el acto de medición YA ESTÁ
+> PAGADO POR UN MANDATO EXISTENTE y el resultado se descarta.** Es la séptima vez que esta flota
+> encuentra a LATAM por delante de su propio relato: la calificación se emite, se exige y se
+> archiva en papel administrativo — **lo que falta no es la norma ni la medición, es la SERIE y
+> un endpoint.**
+
+## Receta 108 — Emisor de **ENCE de Projeto y de Edifício Construído** para alvará y habite-se (LATAM / Brasil)
+
+**El encargo, con norma federal fechada.** La **Resolución CGIEE n° 4, de 26-09-2025** (MME)
+establece índices mínimos de eficiencia energética de edificaciones, con comprobación vía
+**PBE Edifica** en **dos etiquetas**: **ENCE Geral de Projeto** y **ENCE Geral de Edifício
+Construído**. Según la página del MME, **las prefeituras deben exigir ambas como documentos
+obligatorios**, y las **licitaciones** de obra y proyecto público también, **incluida la vivienda
+de interés social**. Fiscalización del **Inmetro**, con multas de la **Ley 9.933/1999**
+(**R$ 100 a R$ 1,5 millones**) ⚠️(cifra de divulgación). ⚠️ **Conflicto registrado y no
+resuelto:** varias guías siguen describiendo el PBE Edifica como **voluntario** — parecen
+anteriores a la Resolución 4/2025. **Y hay una `CONSULTA PÚBLICA n° 6 de 23-02-2026` en curso:
+el alcance exacto y los plazos escalonados NO se pudieron fijar.**
+
+**Cableado.** Igual que la 107 en el motor, **distinto en el producto**: aquí el entregable son
+**dos** expedientes con **dos momentos** (proyecto y obra terminada) y **la conciliación entre
+ellos** — lo construido frente a lo proyectado — que es precisamente donde
+`OpenStudio-HPXML-Calibration` encaja y donde el Inmetro va a fiscalizar.
+**Oferta abierta medida: `etiqueta ENCE edificacao` devuelve CERO repositorios. La consulta no
+devuelve nada en absoluto.** ==> **Hueco absoluto con mandato federal vigente y multa nombrada.
+Es el encargo con mejor relación deber/oferta de todo el pase.**
+
+> ⚠️ **Y la trampa de censo que este plano regala, anotada para quien construya aquí:** `ENCE`
+> **no se puede censar en un corpus en español** — devuelve 115 falsos positivos dentro de
+> `licencia`, `licence` y `evidencia`, y **cero** con frontera de palabra (T167). Censar
+> `PBE Edifica` o `etiquetagem energética`, nunca `ENCE`.
+
+## Receta 109 — Banco agéntico de auditoría energética sobre el esquema, con la frontera de licencia en el diagrama (North America)
+
+**El encargo.** EEUU **no tiene deber nacional de certificado**, pero tiene **el esquema, el
+motor, los laboratorios y las ordenanzas municipales de *benchmarking*** (Chicago, DC, Ann Arbor,
+San Diego, Nueva Orleans desde **01-01-2026** para ≥50.000 ft²), todas escritas alrededor de
+**ENERGY STAR Portfolio Manager** ⚠️(guías de proveedor, no páginas oficiales). **Dato
+institucional fechado y vivo: en enero de 2026 el Congreso asignó ≥USD 33 M a ENERGY STAR para
+el año fiscal 2026, y en marzo de 2026 se anunció su traslado de la EPA al DOE — traslado NO
+confirmado como efectivo.** ⚠️ Es exactamente el tipo de cambio que el pase 26 de esta KB ya
+señaló (una organización entera del DOE ausente durante 25 pases): **si el programa se mueve al
+DOE, el canal de las ordenanzas se mueve con él.**
+
+**Cableado, y es la receta más barata del pase porque todo existe y es institucional.**
+
+1. **Esquema** `HPXML` (🔴 sin licencia: implementar, no redistribuir) ·
+   **traductor de versión** `hpxml_version_translator` (**BSD-3-Clause**, la pieza limpia).
+2. **Motor** `OpenStudio-HPXML` (70 ★) → `EnergyPlus` (1.639 ★).
+3. **Calibración contra factura** `OpenStudio-HPXML-Calibration` (9 ★).
+4. **Entrada canadiense si el parque lo es** — `canmet-energy/h2k-hpxml` (**GPL-3.0**,
+   35.149 B `3972dc9744f6`, 13 ★, NRCan) traduce HOT2000 → HPXML. 🔴 **GPL-3.0: se ejecuta como
+   proceso separado, no se enlaza.**
+5. **Capa agéntica** `LBNL-ETA/EnergyPlus-MCP` (**134 ★**, ⚠️ bespoke `License.txt` 2.474 B
+   `107827bf9e23` — **leer antes de firmar**) o `idfkit/idfkit-mcp` (**MIT**) si el cliente
+   exige SPDX estándar.
+6. **Skills de cálculo** `vinnividivicci/hvac-loads-skill` (**MIT**, 1.072 B `d00bbd1d6d34`,
+   17 ★) para cargas HVAC.
+7. **Lo que NO se cablea** — `hes-pnnl/hes-common` está **vivo (2026-10-22) y es de PNNL** pero
+   **no tiene licencia** (0 de 17); `rubythonode/hescore-hpxml` (**BSD-2-Clause**) está congelado
+   desde 2017. **El traductor al *Home Energy Score* del DOE es, hoy, inlicenciable o
+   abandonado: si el encargo lo necesita, se pide licencia por correo — es una de las tres
+   consultas de un correo que desbloquearían artefactos en este pase.**
+
+## Qué **no** proponer en este plano (medido en el pase 32)
+
+- **No proponer «la plataforma de registro de certificados» como producto de catálogo.** No
+  existe implementación abierta de **ninguno** de los siete registros del mundo (UK, UE-27,
+  Chile, Brasil, Australia, Japón, India). Lo que se vende es **el esquema y el control**, no
+  el CRUD.
+- **No proponer un agente sobre el registro apoyándose en `pipeworx-io/mcp-uk-epc`.** Es una
+  celda de una granja de **2.172 repositorios**, 0 ★, 55 KB, `fleet #3270` (T163).
+  **La capa agéntica sobre registros es CERO, no uno.**
+- **No prometer NABERS ni BELS sobre base abierta.** `NABERS` devuelve 718 repos y **ninguno del
+  plano**; la consulta acotada devuelve **cero**. `BELS` devuelve **cero**. Y el deber japonés
+  del art. 7 es **努力義務 (deber de esfuerzo)**, no obligación plena: **no se vende como
+  cumplimiento obligatorio.**
+- **No citar `pachi/epbdjs` ni `energiacte/epbdcalc`** como implementaciones vivas de
+  ISO 52000-1: ambas **archivadas y autodeclaradas obsoletas**.
+- **No asumir la licencia de un repo de `NatLabRockies` por la de su hermano** (T164): dos
+  titulares corporativos distintos dentro del mismo stack.
+- **No construir sobre el supuesto de que el canal abierto genera ecosistema.** El Reino Unido
+  es el contraejemplo medido: el mejor canal del mundo y diez repos de menos de 8 ★ (T162).
+

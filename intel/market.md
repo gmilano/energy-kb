@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -1340,6 +1340,47 @@ KB ya usó para los indicadores de continuidad en el pase 26); (b) **libro de ex
 prueba adjunta por evento —corte de red, vandalismo, mantenimiento— que es la pieza litigable;
 (c) **doble salida** NEVI federal y CEC californiana desde el mismo almacén de eventos, porque
 los dos regímenes conviven sobre el mismo cargador y sus fechas no coinciden. Receta P101.
+
+#### 🆕 Pase 32 (2026-12-05) — North America · el certificado energético del edificio: **la única región del mundo SIN deber nacional, y la única que tiene todo el software del plano — porque tiene el ESQUEMA**
+
+**El resultado regional es una inversión completa del patrón de esta KB, y está medido.** No
+existe certificado de eficiencia energética obligatorio a escala federal. Lo que existe es:
+
+- **Un esquema de intercambio publicado, `HPXML`** — y de él cuelga **toda** la oferta abierta
+  del plano en el mundo: `NatLabRockies/OpenStudio-HPXML` **70 ★** (push diario),
+  `hpxmlwg/hpxml` **44 ★**, `canmet-energy/h2k-hpxml` **13 ★** (NRCan),
+  `OpenStudio-HPXML-Calibration` **9 ★**, `hpxml_version_translator` **4 ★**.
+- **La única capa agéntica del plano con tracción real**: `LBNL-ETA/EnergyPlus-MCP` **134 ★**.
+- **Ordenanzas municipales de *benchmarking*** escritas alrededor de **ENERGY STAR Portfolio
+  Manager**: Chicago y Washington DC (reporte anual al 1 de junio), Ann Arbor (plazo
+  **01-06-2026 vencido**, ciudad **preparando acción de cumplimiento**), San Diego, y
+  **Nueva Orleans desde el 01-01-2026** para ≥50.000 ft², con los inmuebles menores en 2027.
+  ⚠️ **Todo esto de guías de proveedor y páginas de ciudad, no de fuente federal: no pude
+  alcanzar `energystar.gov` ni `portfoliomanager.energystar.gov` (000, T171).**
+
+> 🟢 **DATO INSTITUCIONAL FECHADO Y VIVO, Y ES EL QUE HAY QUE VIGILAR:** en **enero de 2026** el
+> Congreso asignó **≥ USD 33 millones** a ENERGY STAR para el ejercicio 2026, y en **marzo de
+> 2026** se anunció **el traslado del programa de la EPA al DOE**. ⚠️ **El traslado NO está
+> confirmado como efectivo.** Portfolio Manager sigue operativo y sigue siendo la herramienta
+> sobre la que están escritas las ordenanzas. ==> **Si el programa se mueve al DOE, el canal de
+> todas las ordenanzas municipales se mueve con él.** Engancha con el hallazgo del pase 26 de
+> esta KB (una organización entera del DOE llevaba 25 pases ausente): **es la misma casa.**
+
+**Riesgo de licencia concentrado y poco habitual, medido por bytes** (ver T164 y
+`repos/foundations.md`): el esquema `hpxmlwg/hpxml` **no tiene licencia** (0 de 17 nombres
+probados); `EnergyPlus-MCP` tiene **concesión bespoke** (`License.txt` 2.474 B `107827bf9e23`,
+**no es SPDX**); y cinco repos de `NatLabRockies` **declaran dos titulares corporativos
+distintos** — `Alliance for Energy Innovation, LLC` y `Alliance for Sustainable Energy, LLC` —
+**entre hermanos del mismo stack**. `hes-pnnl/hes-common`, **vivo y de PNNL**, es
+**inlicenciable**. **La única pieza permisiva limpia de toda la capa es
+`hpxml_version_translator` (BSD-3-Clause).**
+
+**Oportunidad.** **Banco agéntico de auditoría energética sobre el esquema** (Receta 109): todo
+el stack existe, es institucional y está vivo; lo que no existe es el producto que lo compone con
+la frontera de licencia resuelta y lo apunta a una ordenanza municipal concreta. **Y la jugada
+estructural: esta región exporta el esquema. Quien publique el puente HPXML ↔ expediente europeo
+del art. 22 vende en las dos regiones a la vez** (Recetas 106 y 109).
+
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -2875,6 +2916,67 @@ referencia (receta P102); (b) **capa de legibilidad de precio AFIR** que convier
 que el art. 5 obliga a revelar en una comparación que el conductor entienda antes de enchufar,
 apoyada en `ocpi-tariffs` para el cálculo —**con su ausencia de licencia resuelta antes de
 empezar, porque con 40★ es la pieza más usada del plano y no se puede redistribuir** (receta P103).
+
+#### 🆕 Pase 32 (2026-12-05) — EMEA · el certificado energético del edificio: **la región ordenó 27 registros, no ordenó ningún esquema, y seis meses después del plazo está en infracción con los 27**
+
+**La región con el deber más fuerte del mundo en este plano y con la oferta abierta más
+desproporcionadamente pequeña respecto a él.** Cronología, toda de fuente secundaria nombrada
+⚠️ (no se alcanzó texto primario: `eur-lex.europa.eu` y `energy.ec.europa.eu` devuelven **000**,
+T171):
+
+- **EPBD refundida (UE) 2024/1275**: transposición el **29-05-2026**. Su **art. 22** exige
+  **bases de datos nacionales de prestación energética de edificios en pie para esa fecha**, y
+  la guía de la Comisión describe el plazo como **no aplazable** para las obligaciones de
+  **sistema de control independiente**. Alcance previsto de la base: certificados, **pasaportes
+  de renovación**, **indicador de preparación inteligente** e inspecciones, con acceso para
+  propietarios, autoridades y entidades financieras.
+- **15-07-2026: la Comisión envía cartas de emplazamiento a los 27 Estados miembros** por no
+  haber transpuesto plenamente. Dos meses para responder; después, dictámenes motivados.
+  ⚠️ **Matiz que no se oculta: la infracción es por transposición/notificación INCOMPLETA, no
+  por inacción; varios Estados tienen transposición parcial.**
+- **Marzo de 2026**: 19 Estados ya habían recibido emplazamiento por el borrador del **Plan
+  Nacional de Renovación de Edificios** (plazo 31-12-2025).
+- Excepción de calendario registrada: el **art. 17(15)** (prohibición de incentivos a calderas
+  de combustible fósil) vencía antes, el **01-01-2025**.
+
+> ***!!! LA OFERTA ABIERTA PARA CONSTRUIR ESAS 27 BASES DE DATOS ES CERO. Y LAS OTRAS DOS PIEZAS
+> QUE LA PROPIA DIRECTIVA NOMBRA ESTÁN IGUAL: `building renovation passport` 3 repos / 0 con
+> ≥10 ★, `smart readiness indicator` 5 / 0. LAS TRES PIEZAS NOMBRADAS POR LA DIRECTIVA SUMAN
+> ONCE REPOSITORIOS EN EL MUNDO Y NINGUNO LLEGA A 10 ★. !!!***
+
+**🇬🇧 Y el contraejemplo que decide la tesis del pase está DENTRO de esta región.** El Reino
+Unido (fuera de la UE) tiene **el mejor canal del mundo en este plano**: registro público de
+England & Wales con ~**23-30 millones** de certificados, **volcado masivo de ~5,6 GB**, **API de
+desarrollador** y **OGL v3.0** sobre los campos no-dirección; acceso vía cuenta **GOV.UK One
+Login** con *bearer token*, volcado mensual y API diaria. ⚠️ Una fuente sitúa la **retirada del
+sitio `opendatacommunities` el 30-05-2026** con migración a `get-energy-performance-data.communities.gov.uk`
+— **no confirmado, y no pude probar ninguno de los dos hosts (000).** La **Regulación 30A**
+prohíbe publicar en el volcado el nombre de una persona o los datos con *opt-out*; una fuente
+afirma que la reforma retirará ese *opt-out* — **sin confirmar**.
+==> ***TODA LA OFERTA ABIERTA SOBRE ESE CANAL SON DIEZ REPOS Y NINGUNO PASA DE 7 ★*** (el mayor,
+`centrefornetzero/epc-ppd-address-matching`, **MIT**, es además **el repo más estrellado de la
+capa del registro en el mundo entero**). Cuatro de los diez están **archivados o autodeclarados
+obsoletos** —incluida la calculadora **del propio ministerio británico**,
+`UKGovernmentBEIS/beis-business-energy-efficiency-sme-alpha`— y cinco **no tienen licencia**.
+
+**La mejor pieza europea, y hay que decir qué no es.**
+`EURAC-EEBgroup/pyBuildingEnergy` (**BSD-3-Clause**, `LICENSE.md` 1.520 B `78f5fa2ecdbe`,
+**65 ★**, push **2026-12-02**), de EURAC Research: implementa **ISO 52000**, la norma de cálculo
+que la EPBD referencia. ⚠️ **Calcula la prestación; no emite el certificado, no lo inscribe y no
+modela el expediente administrativo.** Y los dos implementadores españoles de ISO 52000-1
+(`pachi/epbdjs` **MIT**, `energiacte/epbdcalc`) están **archivados y autodeclarados obsoletos**.
+`CarlosBeltranVelamazan/NBEM` (**MIT**, 1.083 B `e8d55636a3b3`, 6 ★, ES) construye modelos de
+parque **a escala nacional a partir de certificados** — es el precedente más cercano a lo que el
+art. 22 quiere.
+
+**Oportunidad.** **Vender el esquema y el control, no el CRUD** (Receta 106): 27 Estados
+necesitan lo mismo, ninguno tiene oferta abierta, y **el primer esquema nacional de intercambio
+que se publique fija el estándar de facto de los otros veintiséis**. Y en el Reino Unido, la
+Receta 105: **separar la mejora del edificio de la mejora del factor de red** — hueco nombrado
+por `Mele0/EPC` («*EPC Mirage*», **MIT**, 0 ★) y por nadie más.
+**⚠️ Reloj: el emplazamiento del 15-07-2026 da dos meses; el siguiente paso son dictámenes
+motivados. La ventana de «llegar antes del texto definitivo» se está cerrando por arriba.**
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -4371,6 +4473,69 @@ reporte trimestral del MoP** (energía vendida, *downtime*, cargos de servicio) 
 tarifario como parámetro fechado** y alcance por agencia nodal estatal, construido **sobre un
 protocolo elegido y declarado** —porque las directrices no lo imponen— y con los parsers
 permisivos como capa de ingesta. Receta P104.
+
+#### 🆕 Pase 32 (2026-12-05) — APAC · el certificado energético del edificio: **tres regímenes maduros y CERO repositorios entre los tres; y el esquema insignia de Australia no tiene un solo repo porque su acrónimo es un banco**
+
+**La región con más años de etiquetado de edificios del mundo y sin una línea de software
+abierto.** Los tres regímenes, con lo que se pudo fijar y lo que no:
+
+- **🇦🇺 AUSTRALIA — el deber está en vigor y es el más antiguo del plano.** El programa
+  **Commercial Building Disclosure (CBD)** exige una **calificación NABERS de energía vigente**
+  cuando se vende, arrienda o subarrienda oficina de **≥1.000 m²**, con exenciones. La **hoja de
+  ruta del CBD** (septiembre de 2025) extendería la obligación a **todas las plantas de oficina
+  arrendadas, hoteles, centros de datos y edificios públicos**, con horizonte **2030**, y dice
+  que la **reforma legislativa se priorizaría para 2025-26**. ⚠️ **No se encontró ninguna ley,
+  reglamento ni fecha de entrada en vigor de 2026: la expansión sigue siendo propuesta.**
+  ⚠️ Las cifras de financiación **se contradicen** entre fuentes: **AUD 9 M en cuatro años**
+  frente a **AUD 20 M** — registrado, no resuelto. En residencial, el marco **NatHERS** de
+  divulgación estaría «listo para implementación desde 2026», con **doble evaluación** para
+  apartamentos (NatHERS a la vivienda + NABERS al edificio base). ⚠️ Sin confirmar.
+  ***!!! Y EL DATO DE OFERTA: `NABERS` DEVUELVE 718 REPOSITORIOS Y NI UNO ES DEL PLANO. Son NAB
+  (National Australia Bank), NAb-seq (secuenciación de anticuerpos), el verbo inglés «to nab»,
+  `ps4_ioctl_nabber` y el dataset NAB de detección de anomalías. La consulta acotada
+  `NABERS energy rating building` DEVUELVE CERO. `NatHERS`: 15 repos, 0 con ≥10 ★. El esquema
+  insignia de calificación de edificios de Australia no tiene un solo repositorio, y su
+  acrónimo es inutilizable como término de búsqueda. !!!***
+- **🇯🇵 JAPÓN — el matiz legal que decide si esto se vende como cumplimiento o no.** **BELS**
+  (*Building-housing Energy-efficiency Labeling System*) existe **desde abril de 2014** y pasó a
+  **siete niveles el 01-04-2024**. El deber de exhibir prestación del **art. 7** de la Ley de
+  Ahorro Energético en Edificios es, según documento del **MLIT**, un **努力義務 — deber de
+  ESFUERZO**, no obligación plena, y admite BELS **o autoevaluación**. ⚠️ **Conflicto registrado:
+  una fuente de REIT afirma que las inmobiliarias «están obligadas» desde abril de 2016, y una
+  guía dice que «desde 2024 los edificios nuevos deben exhibir» — el documento del MLIT es más
+  autorizado y se prefiere, pero NO se afirma ninguna de las dos.** Lo que **sí** es obligación
+  plena y es otra cosa: **desde el 01-04-2025 todo edificio nuevo debe cumplir los estándares de
+  ahorro energético** — eso es código de construcción, no etiqueta. Una fuente secundaria afirma
+  que **el 87 % del parque residencial queda fuera de ese código** ⚠️ sin confirmar.
+  **Oferta: `BELS` devuelve CERO repositorios.**
+- **🇮🇳 INDIA — el código existe, el sucesor está en borrador y el registro no existe.**
+  **ECBC** es **obligatorio para edificios comerciales** (con `ECBC+` y `Super ECBC`
+  voluntarios); **Eco-Niwas Samhita (ENS)**, el código residencial, se lanzó en **diciembre de
+  2018** (envolvente) con una parte 2 en **2021** (servicios y renovables). La **BEE** tiene
+  redactado el **Energy Conservation and Sustainable Building Code (ECSBC)** para sustituir a
+  ambos. ⚠️ **No se pudo confirmar que el ECSBC esté notificado ni sea obligatorio en 2026, y no
+  se encontró evidencia de ninguna calificación por estrellas de la BEE para edificios.**
+  **Oferta: `Eco-Niwas` 0 menciones y 0 repos.** 🟢 **Lo único vivo de origen regional en todo
+  el plano es indio y nació hace tres semanas:**
+  `shahvatsalofficial/WattSutra-AI` (**Apache-2.0**, **11.358 B `cfc7749b96f6`**, 6 ★, creado
+  **2026-11-15**, push **hoy**), *«Offline performance-evidence CLI + 20 agent skills»* — **el
+  único artefacto del corpus cuyo nombre declara `performance-evidence`**, el vocabulario exacto
+  del plano. Y `Guanying-Huang/BER` (⚠️ **sin licencia**, 0 ★), el único multi-agente de
+  rehabilitación que existe, también es de la región.
+
+> 🔴 **CHINA: HUECO DECLARADO, Y ES EL MISMO DE SIEMPRE.** La consulta bilingüe que incluía
+> **建筑能效标识** (etiquetado de eficiencia energética de edificios) **devolvió material de
+> India en todos los resultados**. No se alcanzó ninguna fuente china. **Sexto pase consecutivo
+> de esta flota con el mismo hueco de fuentes en chino/japonés/coreano, y sigue siendo la
+> nominación APAC de mayor valor.** No se alcanzaron tampoco **Corea, Singapur ni ASEAN**.
+
+**Oportunidad.** **Australia es el encargo más definido de la región y el más desatendido:** un
+deber en vigor desde hace años, una expansión propuesta a hoteles, centros de datos y edificios
+públicos con horizonte 2030, y **cero oferta abierta**. El stack se importa de North America
+(HPXML + EnergyPlus + calibración) y lo que se construye es el expediente NABERS/CBD.
+**Y la advertencia de método para quien lo haga: no se puede medir la madurez de este mercado
+buscando `NABERS` — hay que buscar el deber, no el acrónimo** (T167).
+
 ### LATAM
 
 #### 🆕 Pase 28 (2026-12-02) — LATAM · el hogar protegido: **la titularidad existe por ley y 10,4 M de familias no la reciben — el hueco es de INSCRIPCIÓN, no de modelado**
@@ -6038,6 +6203,66 @@ está redactando**, construido en el carril permisivo (Rust dual MIT/Apache + pa
 no de software de escritorio verificador. Y, mientras el reglamento no exista, **la pieza vendible
 hoy es la de Hora Certa**: desplazamiento de carga contra el diferencial 2,45× medido. Recetas
 P103 (variante LATAM) y P104.
+
+#### 🆕 Pase 32 (2026-12-05) — LATAM · el certificado energético del edificio: **DOS mandatos nacionales en vigor con puerta administrativa y multa nombrada, y CERO software — la entrada más barata del plano en el mundo**
+
+**Por primera vez en este plano, LATAM no es el hueco: es la región con los deberes más
+limpiamente fechados y con la puerta de cumplimiento más concreta.** Y la oferta es cero.
+
+**🇨🇱 CHILE — el deber más limpio de la región, y la puerta está en el mostrador municipal.**
+La **Calificación Energética de Viviendas (CEV)** es **obligatoria desde el 05-10-2025** para
+toda construcción nueva, por **Decreto N°5 de 2024 del MINVU**, que aprueba el reglamento del
+sistema, al amparo de la **Ley 21.305 de eficiencia energética**. La solicitud de permiso **debe
+incluirla**, y **las Direcciones de Obras Municipales sólo pueden aprobar la obra con ella
+incorporada**. Escala de **8 niveles, de A+ (más eficiente) a G**. En paralelo entró una
+**reglamentación térmica más estricta**, y una fuente añade que el proyecto debe alcanzar **letra
+E como mínimo** para obtener permiso y recepción final. ⚠️ **Discrepancia registrada:** un sitio
+comercial afirma obligatoriedad **desde 2024**, peor soportado que la fecha de octubre de 2025, y
+otra fuente señala una ventana del **6 de octubre al 28 de noviembre** en que la calificación ya
+era obligatoria pero regía la norma térmica antigua. **No se resuelve: se registra.**
+**Oferta: `calificacion energetica vivienda` = 3 repos, 0 con ≥10 ★.**
+
+**🇧🇷 BRASIL — norma federal de 2025, dos etiquetas, puerta en la prefeitura y multa con cifra.**
+La **Resolución CGIEE n° 4, de 26-09-2025** (Ministerio de Minas y Energía) fija índices mínimos
+de eficiencia energética de edificaciones, con comprobación mediante evaluación formal del
+**PBE Edifica** en **dos etiquetas**: **ENCE Geral de Projeto** y **ENCE Geral de Edifício
+Construído**. Según la página del MME, **las prefeituras deben exigir ambas como documentos
+obligatorios**, y **las licitaciones de obra y proyecto público también, incluida la vivienda de
+interés social**. Fiscalización del **Inmetro**; uso indebido de etiquetas sancionado por la
+**Ley 9.933/1999**, con multas de **R$ 100 a R$ 1,5 millones** ⚠️(cifra de texto de
+divulgación). ⚠️ **Conflicto registrado y NO resuelto:** varias guías de certificación siguen
+describiendo el PBE Edifica como **programa voluntario** a nivel federal — parecen anteriores a
+la Resolución 4/2025. ⚠️ Un blog especializado extiende la exigencia a **alvarás de construcción
+y habite-se** de edificaciones públicas, comerciales, de servicios y residenciales nuevas, **pero
+no se localizó el texto oficial que lo confirme ni los plazos escalonados**. 🟡 **Y hay proceso
+abierto: `CONSULTA PÚBLICA n° 6 de 23-02-2026`** — el alcance exacto se está decidiendo ahora.
+***!!! Oferta: `etiqueta ENCE edificacao` devuelve CERO REPOSITORIOS — la consulta no devuelve
+nada en absoluto. Mandato federal vigente, puerta administrativa, multa nombrada, y cero
+software. Es la mejor relación deber/oferta de todo el pase. !!!***
+
+> ⚠️ **TRAMPA DE CENSO QUE ESTA REGIÓN REGALA Y QUE HAY QUE HEREDAR:** **`ENCE` es
+> incensurable en un corpus en español.** Devuelve **115** apariciones en esta KB con `grep -i`
+> y **CERO** con frontera de palabra: las 115 están dentro de `licencia`, `licence` y
+> `evidencia`. **Censar `PBE Edifica` o `etiquetagem energética`, nunca `ENCE`** (T167).
+
+> 🔴 **HUECOS DECLARADOS DE LA REGIÓN, Y SON LA MAYORÍA DE ELLA.** **México, Colombia,
+> Argentina, Perú, Uruguay, Paraguay, Ecuador, Bolivia, Venezuela, Centroamérica y el Caribe
+> NO SE MIDIERON EN ESTE PLANO.** La leg regional se corrió sobre **Chile en español** y
+> **Brasil en portugués**, y las dos devolvieron material fechado y abundante; **no se corrió
+> sobre los demás mercados. Se declara como hueco y no se presenta Chile+Brasil como «LATAM».**
+
+**Oportunidad, y es la tesis regional de este pase.** **El acto de medición ya está pagado por un
+mandato existente y el resultado se archiva en papel.** Chile califica cada vivienda nueva en la
+DOM; Brasil exige dos etiquetas en la prefeitura y en cada licitación pública. **Lo que falta no
+es la norma, ni la medición, ni el inspector: falta la SERIE y un endpoint.** Recetas **107**
+(expediente CEV para la puerta de la DOM, con iteración de diseño contra el umbral E) y **108**
+(emisor de las dos ENCE con conciliación proyecto↔obra construida, que es exactamente donde el
+Inmetro va a fiscalizar). El stack se importa del lado norteamericano —HPXML + EnergyPlus +
+`OpenStudio-HPXML-Calibration`— y **lo que se construye y se vende es el trámite.**
+==> **Séptima vez que esta flota encuentra a LATAM por delante de su propio relato.** Y aquí con
+una ventaja que las otras regiones no tienen: **en Brasil la consulta pública está abierta, así
+que el alcance todavía se puede informar.**
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -6318,6 +6543,66 @@ eCFR, EUR-Lex y los portales de Inmetro/ANEEL/NEA no se abrieron en este pase. *
 como byte-read.** El control positivo (`raw.githubusercontent.com`, HTTP 200) y el control
 negativo (`curl -sI github.com` → 403 **tanto para un repo que existe como para uno inventado**)
 sí se corrieron, y acotan exactamente qué está verificado y qué no.
+
+#### 🆕 Pase 32 (2026-12-05) — Global · el certificado energético del edificio: **siete regímenes con deber y cero implementación abierta; la única jurisdicción sin deber tiene todo el software, y la variable medida es el ESQUEMA**
+
+**El resultado transversal del pase, en una tabla, y es la evidencia de T162:**
+
+| Jurisdicción | Deber de certificado | Canal de datos abierto | Esquema publicado | Oferta abierta medida |
+|---|---|---|---|---|
+| 🇪🇺 **UE-27** | **sí** — art. 22 EPBD, plazo **29-05-2026 vencido**; **infracción contra los 27 el 15-07-2026** | no (las bases no existen) | **no** | **CERO** |
+| 🇬🇧 **Reino Unido** | **sí** | ***sí — el mejor del mundo***: ~23-30 M certificados, volcado ~5,6 GB, API, OGL v3.0 | **no** | **10 repos, máximo 7 ★** |
+| 🇨🇱 **Chile** | **sí** — CEV obligatoria **05-10-2025**, puerta en la DOM | no | **no** | **3 repos, 0 con ≥10 ★** |
+| 🇧🇷 **Brasil** | **sí** — Res. CGIEE **4/2025**, dos ENCE, multa hasta **R$ 1,5 M** | no | **no** | ***CERO: la consulta no devuelve nada*** |
+| 🇦🇺 **Australia** | **sí** — CBD, oficinas **≥1.000 m²** | no | **no** | **CERO del plano** (`NABERS` = 718 repos, ninguno) |
+| 🇯🇵 **Japón** | **parcial** — BELS desde 2014; art. 7 es **努力義務** | no | **no** | **CERO** |
+| 🇮🇳 **India** | **sí** en comercial (ECBC); ECSBC en borrador | no | **no** | **CERO del registro** |
+| 🇺🇸 **EEUU** | 🔴 ***NINGUNO a escala federal*** | no hay registro nacional | ***sí: `HPXML`*** | ***70 ★ / 44 ★ / 13 ★ / 9 ★ / 4 ★ + 134 ★ agénticos*** |
+
+> ***!!! LAS SIETE FILAS CON DEBER TIENEN CERO O CASI CERO. LA ÚNICA FILA SIN DEBER NINGUNO TIENE
+> TODA LA OFERTA DEL PLANO. Y EL REINO UNIDO FALSA LA HIPÓTESIS DEL CANAL POR SÍ SOLO: TIENE EL
+> MEJOR CANAL ABIERTO DEL MUNDO EN ESTE PLANO —TREINTA MILLONES DE CERTIFICADOS CON API Y
+> LICENCIA ABIERTA— Y SU OFERTA SON DIEZ REPOS DE MENOS DE 8 ★, CUATRO DE ELLOS ARCHIVADOS Y
+> CINCO SIN LICENCIA. !!!***
+>
+> ==> **UN DEBER LEGAL CREA EXPEDIENTES; UN CANAL ABIERTO CREA CONSULTAS; SÓLO UN ESQUEMA
+> PUBLICADO CREA SOFTWARE.** Esto **refina N144** del pase 25 de `automotive` («la oferta sigue
+> al canal, no al deber» — aquí el canal existe y no produjo oferta) y **promueve a dominante la
+> regla de `technology` 22** («sin esquema no hay código»). **Para un regulador, la conclusión
+> es operativa y barata: especificar el esquema de intercambio vale más que ordenar el registro.
+> La EPBD ordenó veintisiete registros y no ordenó ningún esquema.**
+>
+> ⚠️ **Cautela de atribución, declarada:** la oferta norteamericana **es institucional, no de
+> mercado** — `NatLabRockies`, `LBNL`, `hes-pnnl`, Recursos Naturales Canadá. **El esquema creó
+> el software; quien lo escribió cobra de presupuesto público.** Es la regla **T47** de esta KB
+> otra vez.
+
+**Riesgo de licencia global del plano, y es peor de lo habitual** (todo leído por bytes,
+23 ficheros con sha256 y control positivo canónico exacto): **el esquema del que depende todo,
+`hpxmlwg/hpxml` (44 ★), NO TIENE LICENCIA** — segundo pase consecutivo de esta KB en que la
+especificación normativa de un plano es un repo muy estrellado y sin concesión (T169). **El
+artefacto agéntico más importante, `LBNL-ETA/EnergyPlus-MCP` (134 ★), tiene licencia bespoke**
+(`License.txt` 2.474 B `107827bf9e23`, **no es SPDX**) — y vive en un nombre de fichero que una
+lista de sondeo corta no prueba. **Y cinco repos de una misma organización declaran dos titulares
+corporativos distintos entre hermanos del mismo stack** (T164). **La única pieza permisiva limpia
+de toda la capa del esquema es `NatLabRockies/hpxml_version_translator` (BSD-3-Clause).**
+
+**Contaminación de corpus que afecta a TODAS las regiones y a todos los planos futuros**
+(T163): el servidor MCP que parecía el hallazgo del pase —`pipeworx-io/mcp-uk-epc`, MIT, el único
+MCP del mundo para el registro británico— es **una celda de una granja de 2.172 repositorios**
+que emite un MCP por fuente de datos pública del planeta, ~20 KB cada uno, creados en ráfagas de
+un día, autodescritos `fleet #NNNN`. **Detector: nº de repos del propietario + agrupamiento de
+`created_at` + `size` de 20-22 KB.** ==> **La capa agéntica sobre registros de certificados es
+CERO, no uno — y el cero sólo aparece tras desmontar dos granjas.**
+
+**Posicionamiento.** La jugada global no es por región, es **el puente**: **quien publique el
+esquema de intercambio que conecte `HPXML` con el expediente del art. 22 europeo vende en las
+dos regiones a la vez**, y de paso en Chile y Brasil, cuyos deberes piden exactamente el mismo
+expediente con otra carátula. **Lo que ninguna región tiene hoy es la pieza que convierte un
+certificado CALCULADO en un certificado VERIFICADO, y existe, permisiva, sin usar para esto:
+`OpenStudio-HPXML-Calibration` calibra el modelo contra facturas reales.** Ese cable es el
+producto (Recetas 105-109).
+
 ## Posicionamiento Globant
 
 1. **No competir con GridOS ni EcoStruxure.** Posicionarse como el integrador que pone una capa
@@ -6586,6 +6871,40 @@ consecuencia, **las cifras de la consulta de Alcance 2 (909 y 875 respuestas), e
 EECS 2.0 y los hitos de EnergyTag provienen de resúmenes secundarios y se citan con su
 discrepancia**. Es el **duodécimo pase consecutivo de la flota sin texto regulatorio o normativo
 primario**: hay que pedir que se habiliten esos dominios en la configuración de red de la sesión.
+
+
+### Actualización del pase 32 (2026-12-05) — el certificado energético de edificios: **el plano RECHAZA una cifra de mercado, y es la novena vez consecutiva que esta flota lo encuentra**
+
+**No existe cifra de tamaño de mercado para software de certificación energética de edificios**,
+y las cifras adyacentes que circulan **miden otra cosa**. Se declara en vez de rellenar:
+
+- **Lo que NO se puede usar para este plano.** Las cifras generales de IA-y-energía recogidas en
+  este documento (demanda eléctrica de datacenters, mercado de *AI-powered energy management*,
+  etc.) **miden el sector, no este deber**. Tampoco sirven las de certificación verde comercial
+  (LEED/BREEAM): son un mercado de certificación **voluntaria** y de pago, mientras este plano es
+  el del certificado **obligatorio** emitido contra una norma de cálculo.
+- **Las unidades de cuenta que SÍ son sólidas son administrativas, no monetarias** — y es el
+  mismo patrón que el pase 25 de `automotive` encontró en el odómetro:
+  **~23-30 millones** de certificados en el registro de England & Wales ⚠️(fuente secundaria);
+  **volcado de ~5,6 GB**; **27** bases de datos nacionales ordenadas y no entregadas;
+  **27** cartas de emplazamiento el **15-07-2026**; **19** emplazamientos en marzo de 2026 por el
+  Plan Nacional de Renovación; **8 niveles** en la escala CEV chilena (A+ a G) y **letra E** como
+  mínimo de permiso; **2** etiquetas ENCE exigibles por prefeitura en Brasil, con multa de
+  **R$ 100 a R$ 1,5 M**; **≥1.000 m²** el umbral australiano del CBD; **7 niveles** BELS desde
+  el 01-04-2024; **≥ USD 33 M** asignados a ENERGY STAR para el ejercicio 2026.
+  **Son expedientes, umbrales y plazos — y son los denominadores reales de este plano.**
+- **Y la única cifra de oferta que importa, porque es la que decide un encargo:** **ONCE
+  repositorios en el mundo** para las tres piezas que la EPBD nombra (base de datos, pasaporte de
+  renovación, indicador de preparación inteligente), **y ninguno llega a 10 ★**.
+
+⚠️ **Nota de método, heredada y vigente:** `total_count` **no mide oferta**; sólo el par
+`total_count` + `stars:>=10` lo hace, **y la diferencia es el hallazgo**. En este plano:
+`energy performance certificate` **80 / 0**, `EPBD` **50 / 1** (y el 1 es física del ADN),
+`building energy certificate` **69 / 0**, `epc rating` **32 / 0**, `epc register` **9 / 0**,
+`NatHERS` **15 / 0**, `certificado energetico` **11 / 0**,
+`building renovation passport` **3 / 0**, `smart readiness indicator` **5 / 0**,
+`calificacion energetica vivienda` **3 / 0**, `etiqueta ENCE edificacao` **0 / 0**,
+`BELS 建築物省エネ` **0 / 0**. **Contra `HPXML` 18 / 4.**
 
 ## Nota de método sobre las fuentes de este documento
 

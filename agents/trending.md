@@ -1,13 +1,111 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-05 — pase 32 (**la capa agéntica del plano del certificado energético existe, tiene 134 ★ y está pegada al MOTOR; sobre el REGISTRO es CERO en las cuatro regiones**; y el servidor MCP que parecía el hallazgo es una celda de una granja de **2.172 repositorios**)
+
+**Lo nuevo de este pase, medido hoy.** El plano es el **certificado de eficiencia energética del
+edificio como acto administrativo registrado**. La capa agéntica se midió con nueve consultas
+pareadas (`total_count` + `stars:>=10`) y el resultado es una asimetría de orden de magnitud
+**entre el esquema y el registro**:
+
+| Consulta | `total_count` | `stars:>=10` |
+|---|---|---|
+| `mcp building energy` | 50 | **2** |
+| `building energy agent LLM` | 42 | **0** |
+| `energy audit agent AI` | 14 | **0** |
+| `building code compliance LLM` | 7 | **1** |
+| `retrofit copilot` | 7 | **0** |
+| `mcp energy performance` | 4 | **0** |
+| `EPC agent LLM` | 2 | **0** |
+| `building retrofit LLM agent` | 1 | **0** |
+| `energy certificate automation agent` | **0** | **0** |
+
+Los **dos** artefactos que pasan de 10 ★ en todo el plano son
+[LBNL-ETA/EnergyPlus-MCP](https://github.com/LBNL-ETA/EnergyPlus-MCP) (**134 ★**, licencia
+bespoke `License.txt` 2.474 B `107827bf9e23`) y
+[idfkit/idfkit-mcp](https://github.com/idfkit/idfkit-mcp) (14 ★, MIT 1.082 B `c62535c3ed92`).
+**Los dos conducen EnergyPlus. Ninguno toca un registro de certificados.** El tercero por
+estrellas, [vinnividivicci/hvac-loads-skill](https://github.com/vinnividivicci/hvac-loads-skill)
+(17 ★, MIT 1.072 B `d00bbd1d6d34`), **es una `skill`** — cuarta vez que el artefacto agéntico
+fuerte de un plano de esta KB resulta ser una *skill* y no un servicio.
+
+### 🆕 Nuevo en el inventario agéntico de este pase
+
+- [shahvatsalofficial/WattSutra-AI](https://github.com/shahvatsalofficial/WattSutra-AI) —
+  **Apache-2.0** (**11.358 B `cfc7749b96f6`**), 6 ★, creado **2026-11-15**, push **hoy**.
+  *«Offline performance-evidence CLI + 20 agent skills»*. **Origen indio, y el único artefacto
+  del corpus cuyo propio nombre declara `performance-evidence`** — el vocabulario exacto del
+  plano. Tres semanas de vida.
+- [Guanying-Huang/BER](https://github.com/Guanying-Huang/BER) — ⚠️ **sin licencia**, 0 ★,
+  2026-11-19. *LLM-driven multi-agent framework for building energy retrofit*. **El único
+  multi-agente de rehabilitación que existe, y es inlicenciable.**
+- [dungnotnull/building-energy-audit-carbon-agent-skill](https://github.com/dungnotnull/building-energy-audit-carbon-agent-skill)
+  — ⚠️ **sin licencia**, 5 ★, 113 KB de código real.
+- [Haifawaeedd/building-data-ai-agent](https://github.com/Haifawaeedd/building-data-ai-agent) —
+  ⚠️ **sin licencia**, 0 ★. *Text-to-SQL auditable con LangGraph sobre instalaciones del
+  Gobierno de Canadá.* **Es el único agente del corpus apuntado a un parque público real.**
+- [llamasearchai/OpenGov-BuildingDesign](https://github.com/llamasearchai/OpenGov-BuildingDesign)
+  — **MIT** (1.065 B `320314e49c77`), 1 ★, sin push en 14 meses.
+
+### ***!!! EL HALLAZGO DEL PASE Y ES DE CONTAMINACIÓN DE CORPUS: UNA GRANJA DE 2.172 SERVIDORES MCP !!!***
+
+`pipeworx-io/mcp-uk-epc` es **MIT** (1.070 B `42501667035e`), se llama *«UK Energy Performance
+Certificate (EPC) register MCP»* y **sería el único servidor MCP del mundo para el registro
+británico de certificados**. No se publica como agente porque su propietario tiene ***2.172
+repositorios***, todos `mcp-*`, todos de **20-22 KB**, muchos creados **el mismo día**
+(8 de los 10 últimos el 2026-12-04), y cada uno se autodescribe como `fleet #NNNN` — se han
+visto `fleet #3270`, `#5149`, `#5150`. Vecinos de cosecha: `mcp-sipri-arms-transfers`,
+`mcp-pt-law`, `mcp-es-tc-case-law`, `mcp-be-justel`, `mcp-paraguay-dnit-ruc`,
+`mcp-eu-supervisory-guidance`.
+
+> **Es un generador industrial de falsos positivos apuntado EXACTAMENTE a la pregunta que esta
+> KB hace en cada plano** («¿existe un agente/MCP para este registro?»). Emite un MCP por fuente
+> de datos pública del planeta, así que **aparecerá en todos los planos futuros de todas las
+> industrias**, siempre con el nombre perfecto, 0 ★ y ~20 KB.
+>
+> **DETECTOR, tres campos gratis en la respuesta de búsqueda: (1) nº de repos del propietario,
+> (2) `created_at` agrupado en un día, (3) `size` de 20-22 KB.** Extiende T159 del pase 31
+> (`size` detectaba el repo *descrito y no commiteado*; ahora detecta el *generado en serie*) y
+> es un orden de magnitud peor que la «granja de nombres cortos» del pase 31, que ocupaba el
+> 42 % de **un** acrónimo: **esta no tiene techo.**
+>
+> **Segunda granja, micro:** `neoagentic-ship-it`, **6 repos creados en 48 h** (2026-02-10/11),
+> todos de energía UK, 2-6 KB, 0 ★ — incluido `uk-epc-rating-checker` (MIT 1.072 B
+> `dfbb327d2f8e`, 5 KB).
+>
+> ==> **La capa agéntica sobre el registro de certificados no es «uno»: es CERO. Y sólo se ve
+> después de desmontar dos granjas.**
+
+### Nota de licencias de este pase, de interés para toda la flota
+
+**(1)** `Apache-2.0` **11.358 B `cfc7749b96f6`** (la hermana de un byte del canónico) **replica
+en una segunda industria** vía `WattSutra-AI`, y en este mismo pase el control positivo
+`apache/.github` devolvió el canónico **11.357 B `c71d239df917`**: las dos variantes medidas
+lado a lado. **(2)** El cuerpo MIT normalizado de esta KB, **1.020 B `fe2a9817987f`**, se
+confirma **14 de 14** sobre ficheros de este plano y las 14 contienen `in all copies` — con los
+3 del pase 31 son **17 avistamientos en dos planos**. El pase 25 de *automotive* publicó
+870/874 B con cuatro omitiendo `all`: ***no se declara refutado, se declara INCOMPARABLE — 146 B
+de diferencia prueban que los filtros no quitan lo mismo. PUBLICAR EL FILTRO CON LA CONSTANTE.***
+**(3)** Y por tanto el sha de licencia es detector de clones **sólo en bruto**: normalizado vale
+`fe2a9817987f` para los 14 y no distingue nada.
+
+### Huecos agénticos declarados de este pase
+
+**CHINA: cero resultados** en la capa agéntica del plano; `建筑能效标识` no se alcanzó en
+ninguna consulta y la leg china devolvió material de India. **Sexto pase consecutivo de la flota
+con el mismo hueco de fuentes en chino/japonés/coreano.** **JAPÓN:** `BELS` da **0** repos.
+**AUSTRALIA:** `NABERS` da 718 repos y **ninguno del plano** (ver `intel/trends.md`, homónimo).
+**LATAM:** `calificacion energetica vivienda` **3 / 0 ★**, `etiqueta ENCE edificacao` **0 / 0**
+— **cero absoluto, la consulta no devuelve nada**. **ÁFRICA: no se buscó.**
+
 
 ## 2026-12-04 — pase 31 (**la métrica central del plano tiene 18 implementaciones en una prueba técnica de empleo y CERO en producción**; y el acrónimo del plano está ocupado al 42 % por una granja de nombres)
 

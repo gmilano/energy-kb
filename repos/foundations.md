@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -2692,3 +2692,126 @@ no se pudo listar por API: todo lo de este pase sale de `raw`, `ls-remote` y `se
 > `ref:` porque **no hay HEAD que resolver**. **Un `--symref` vacío diagnostica repo sin commits;
 > NO diagnostica repo inexistente, y un solo fallo de `ls-remote` no prueba ausencia: hay que
 > reintentar.**
+
+## Pase 32 (2026-12-05) — la capa fundacional del certificado de eficiencia energética: **el esquema produjo todo el software del plano, y el esquema NO TIENE LICENCIA**
+
+> **Resultado de inventario del pase, en una frase:** en este plano el software no está donde
+> está el deber legal, ni donde está el canal de datos abierto — **está donde hay un ESQUEMA
+> PUBLICADO.** Las tres capas se midieron por separado y la asimetría es de orden de magnitud.
+
+### 🅰️ La capa del ESQUEMA — donde está todo el software, y es norteamericana
+
+| Repo | Licencia (**bytes leídos**) | ★ | Último push | Región | Papel |
+|---|---|---|---|---|---|
+| [hpxmlwg/hpxml](https://github.com/hpxmlwg/hpxml) | 🔴 ***SIN LICENCIA*** — **0 de 17 nombres probados** | **44** | 2026-11-20 | North America | **`Home Performance XML`: EL ESQUEMA NORMATIVO DEL PLANO.** Es el formato de intercambio del que cuelgan todos los demás |
+| [NatLabRockies/OpenStudio-HPXML](https://github.com/NatLabRockies/OpenStudio-HPXML) | ⚠️ **bespoke** `LICENSE.md` **2.000 B** `3647cecee891` — abre `OpenStudio® HPXML, Copyright (c) 2008-2026, Alliance for Energy Innovation, LLC`. API: `NOASSERTION` | **70** | **2026-12-05** (hoy) | North America | Modela edificios residenciales en EnergyPlus vía HPXML. **El repo más estrellado del plano** |
+| [canmet-energy/h2k-hpxml](https://github.com/canmet-energy/h2k-hpxml) | **GPL-3.0** (**35.149 B `3972dc9744f6`**) | 13 | 2026-12-02 | North America (CA) | Puente HOT2000 → HPXML. **Recursos Naturales Canadá.** Vivo |
+| [NatLabRockies/OpenStudio-HPXML-Calibration](https://github.com/NatLabRockies/OpenStudio-HPXML-Calibration) | ⚠️ **bespoke** `LICENSE.md` **1.986 B** `722cc3f31a60` — `Alliance for **Sustainable** Energy, LLC` | 9 | 2026-12-04 | North America | **Calibra un modelo HPXML contra facturas reales.** Es la pieza que convierte una simulación en evidencia |
+| [NatLabRockies/hpxml_version_translator](https://github.com/NatLabRockies/hpxml_version_translator) | **BSD-3-Clause** (1.485 B `a130ef483006`, `Copyright 2022-2026 Alliance for Energy Innovation, LLC`) | 4 | 2026-09-10 | North America | Migra un fichero HPXML a una versión más nueva. **La única pieza permisiva limpia de la capa** |
+| [canmet-energy/community-energy-orchestrator](https://github.com/canmet-energy/community-energy-orchestrator) | **AGPL-3.0** (**34.523 B `8486a10c4393`**) | 1 | 2026-04-14 | North America (CA) | Orquesta modelado a escala comunitaria sobre HOT2000 + EnergyPlus |
+| [rubythonode/hescore-hpxml](https://github.com/rubythonode/hescore-hpxml) | **BSD-2-Clause** (1.317 B `00bd7bc448ce`) | 0 | 2017-01-25 | North America | Traductor HPXML → *Home Energy Score* del DOE. **Congelado desde 2017** |
+
+### 🅱️ La capa del MOTOR — ya inventariada por esta KB, listada sólo para fijar la frontera
+
+[NatLabRockies/EnergyPlus](https://github.com/NatLabRockies/EnergyPlus) (**1.639 ★**,
+`LICENSE.txt` **3.169 B `6056c6243093`**) y
+[NatLabRockies/OpenStudio](https://github.com/NatLabRockies/OpenStudio) (**667 ★**,
+`LICENSE.md` **2.624 B `25ae267f7da9`**). **No son hallazgo de este pase** (`EnergyPlus` ya
+tenía 74 menciones en esta KB). Se listan porque **son el sustrato del que cuelga la capa
+agéntica de 134 ★**, y porque sus bytes de licencia son la prueba del hallazgo que sigue.
+
+### ***!!! 🔴 EL HALLAZGO DE LICENCIAS DEL PASE: EL RENOMBRADO DEL LABORATORIO LLEGÓ AL TEXTO DE LA CONCESIÓN, Y LLEGÓ DESIGUAL !!!***
+
+Esta KB ya tenía registrado (pase 23) que el laboratorio se renombró a `NatLabRockies`, y la
+migración de URLs está **hecha**: sólo quedan **2** apariciones de `github.com/NREL/` en 26.722
+líneas, y las dos resuelven por redirección (`git ls-remote` LIVE en `NREL/EnergyPlus` **y** en
+`NatLabRockies/EnergyPlus`). **Eso no era el problema.** Leyendo los **bytes** de cinco ficheros
+de licencia de **la misma organización**:
+
+| Repo (misma org) | Bytes | sha256 | Titular declarado en la primera línea |
+|---|---|---|---|
+| `NatLabRockies/EnergyPlus` | 3.169 | `6056c6243093` | **The Board of Trustees of the University of Illinois** |
+| `NatLabRockies/OpenStudio` | 2.624 | `25ae267f7da9` | **Alliance for Energy Innovation, LLC** (nombre NUEVO) |
+| `NatLabRockies/OpenStudio-HPXML` | 2.000 | `3647cecee891` | **Alliance for Energy Innovation, LLC** (NUEVO) |
+| `NatLabRockies/OpenStudio-HPXML-Calibration` | 1.986 | `722cc3f31a60` | **Alliance for Sustainable Energy, LLC** (nombre VIEJO) |
+| `NatLabRockies/hpxml_version_translator` | 1.485 | `a130ef483006` | **Alliance for Energy Innovation, LLC** (NUEVO) |
+
+> ***CINCO REPOS DE UNA SOLA ORGANIZACIÓN, CINCO TEXTOS DE LICENCIA DISTINTOS, Y DOS TITULARES
+> CORPORATIVOS DIFERENTES. `OpenStudio-HPXML` y `OpenStudio-HPXML-Calibration` son del mismo
+> stack, se componen en el mismo build, y NO LOS CONCEDE LA MISMA PERSONA JURÍDICA.*** El
+> renombrado alcanzó el *slug* de GitHub y alcanzó **unos** ficheros de licencia, no todos.
+> Y la cola es más larga: el fork de 2017 `rubythonode/hescore-hpxml` dice
+> `Allliance for Sustainable Energy` — **con tres `l`**, una errata en el titular del copyright
+> que lleva nueve años publicada.
+>
+> ==> **DECIMOSÉPTIMA FORMA DE DEFECTO DE LICENCIA DE ESTA KB, Y ES NUEVA DE VERDAD:
+> `NOASSERTION` + CONCESIÓN BESPOKE + TITULAR INCONSISTENTE ENTRE HERMANOS. No es copyleft
+> oculto (pases 28-30), no es ELv2 tras un nombre open-source (automotive 25), no es disyunción
+> aplanada (pase 31): es QUE NO SE SABE A QUIÉN SE LE PIDE PERMISO. Para un encargo que componga
+> dos repos de esta org hay que leer LOS DOS ficheros, no la org.**
+>
+> ⚠️ **Lo que NO se afirma:** no se ha investigado si `Alliance for Energy Innovation, LLC` y
+> `Alliance for Sustainable Energy, LLC` son la misma entidad renombrada o dos entidades. **Los
+> bytes sólo prueban que los textos difieren.** Es el ítem abierto más barato del pase: una
+> consulta al registro corporativo lo cierra.
+
+### 🅲 La capa del REGISTRO — el deber vive aquí, y aquí no hay nada
+
+Todo lo que existe sobre registros de certificados, en el mundo entero, medido con nueve
+consultas. **Ninguno pasa de 7 ★.**
+
+| Repo | Licencia (**bytes leídos**) | ★ | Último push | Región | Qué hace |
+|---|---|---|---|---|---|
+| [EURAC-EEBgroup/pyBuildingEnergy](https://github.com/EURAC-EEBgroup/pyBuildingEnergy) | **BSD-3-Clause** (`LICENSE.md` 1.520 B `78f5fa2ecdbe`) | **65** | **2026-12-02** | EMEA (IT) | Implementa **ISO 52000 (EPBD)** en Python. **La pieza más fuerte del lado europeo — y es el CÁLCULO, no el registro** |
+| [centrefornetzero/epc-ppd-address-matching](https://github.com/centrefornetzero/epc-ppd-address-matching) | **MIT** (1.076 B `62400e704230` → 1.020 B `fe2a9817987f`) | 7 | 2022-03-24 | EMEA (UK) | Cruza certificados EPC con el *Price Paid Data* del registro de la propiedad |
+| [CarlosBeltranVelamazan/NBEM](https://github.com/CarlosBeltranVelamazan/NBEM) | **MIT** (1.083 B `e8d55636a3b3`) | 6 | 2024-07-11 | EMEA (ES) | Modelos de energía de edificios **a escala nacional construidos a partir de certificados** |
+| [PlaceBasedCarbonCalculator/EPC](https://github.com/PlaceBasedCarbonCalculator/EPC) | **AGPL-3.0** (**34.523 B `8486a10c4393`**) | 1 | **2026-09-06** | EMEA (UK) | Parsea certificados EPC **y DEC** (*Display Energy Certificates*, el certificado de edificio público) del Reino Unido |
+| [centrefornetzero/epc-england-wales-parquet](https://github.com/centrefornetzero/epc-england-wales-parquet) | **MIT** (1.076 B `62400e704230`) — fichero `LICENCE` | 2 | 2021-12-15 | EMEA (UK) | Convierte el volcado CSV de certificados a Parquet |
+| [gemmadlou/epc-rating](https://github.com/gemmadlou/epc-rating) | **MIT** (1.068 B `b594a3773ffc`) | 2 | 2024-09-03 | EMEA (UK) | Componente Vue que dibuja la etiqueta EPC escalable |
+| [eco-watch/ecolookuptool](https://github.com/eco-watch/ecolookuptool) | **MIT** (1.066 B `5cc509f220b2`) | 2 | 2023-03-01 | EMEA (UK) | Front-end contra el canal abierto `opendatacommunities` |
+| [creds2/EPC](https://github.com/creds2/EPC) | **GPL-3.0** (**35.149 B `3972dc9744f6`**) | 2 | 2022-12-11 | EMEA (UK) | Análisis de certificados en R |
+| [Mele0/EPC](https://github.com/Mele0/EPC) | **MIT** (1.101 B `051f69c35a31`) | 0 | **2026-09-05** | EMEA (UK) | *«EPC Mirage»*: **cómo la descarbonización de la red SOBREESTIMA el progreso de rehabilitación**. Hallazgo real, 0 ★ |
+| [frozensheep/EPCGenerator](https://github.com/frozensheep/EPCGenerator) | **MIT** (1.078 B `2a8c47286075`) | 1 | 2016-04-06 | EMEA (UK) | Librería PHP que **genera** certificados. Congelada 10 años |
+| [pachi/epbdjs](https://github.com/pachi/epbdjs) | **MIT** (1.087 B `4057cf874e87`) | 1 | 2018-08-21 | EMEA (ES) | 🔴 **ARCHIVADO**, autodeclarado `OBSOLETE`. EN ISO 52000-1 en JS |
+| [energiacte/epbdcalc](https://github.com/energiacte/epbdcalc) | ⚠️ `NOASSERTION` | 1 | 2016-09-16 | EMEA (ES) | 🔴 **ARCHIVADO**, autodeclarado `OBSOLETO`. ISO/DIS 52000-1 para el CTE DB-HE español |
+| [rajeshprasadgupta/EpcOpenDataViewer](https://github.com/rajeshprasadgupta/EpcOpenDataViewer) | ⚠️ **sin licencia** (0 de 17) | 1 | 2023-03-04 | EMEA (UK) | Buscador ASP.NET de certificados |
+| [UKGovernmentBEIS/beis-business-energy-efficiency-sme-alpha](https://github.com/UKGovernmentBEIS/beis-business-energy-efficiency-sme-alpha) | ⚠️ **sin licencia** | 1 | 2018-07-25 | EMEA (UK) | 🔴 **ARCHIVADO.** Calculadora de recomendaciones EPC **del propio ministerio británico** |
+| [MODERATE-Project/geoclustering_sensitivity_analysis](https://github.com/MODERATE-Project/geoclustering_sensitivity_analysis) | ⚠️ **sin licencia** | 1 | 2025-05-18 | EMEA | Agrupa datos de certificados (proyecto UE `MODERATE`) |
+| [hes-pnnl/hes-common](https://github.com/hes-pnnl/hes-common) | ⚠️ **sin licencia** (0 de 17) | 1 | 2026-10-22 | North America | Ficheros compartidos del *Home Energy Score*. **Es de PNNL y está VIVO (push de hace 6 semanas) y es inlicenciable** |
+
+> ***!!! EL DETECTOR DE CLONES DISPARÓ EN BRUTO Y HAY QUE DESCONTARLO DEL CONTEO:
+> `centrefornetzero/epc-ppd-address-matching` y `centrefornetzero/epc-england-wales-parquet`
+> tienen el MISMO fichero de licencia byte a byte — 1.076 B `62400e704230` — y uno lo llama
+> `LICENSE` y el otro `LICENCE`. Misma org, dos repos, UNA concesión. !!!***
+> **Y la grafía británica `LICENCE` volvió a pagar**: es la ampliación de lista que hizo el pase
+> 25 de *education*, que ya se cobró sola en *automotive* 25, y **se cobra aquí por tercera vez
+> en una tercera industria.** Con una lista de 7 nombres, `epc-england-wales-parquet` se habría
+> publicado como **sin licencia**.
+>
+> **Conteo honesto de la capa del registro: 16 filas, 15 artefactos distintos** (menos el clon),
+> de los cuales **4 archivados o autodeclarados obsoletos**, **5 sin licencia**, **1 el máximo a
+> 7 ★** si se excluye `pyBuildingEnergy` (que es cálculo, no registro). **Cero por encima de
+> 10 ★ en la capa del registro, contra 134 ★ / 70 ★ / 44 ★ / 17 ★ / 14 ★ / 13 ★ en la capa del
+> esquema y del motor.**
+
+### Lista de nombres de licencia — **SIN CAMBIOS, 17, y sigue siendo suficiente**
+
+`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `license.txt`, `license`, `licence`, `LICENCE`,
+`LICENCE.md`, `COPYING`, `COPYING.txt`, `COPYING.LESSER`, `license.md`, `License.txt`,
+`LICENSE-MIT`, `LICENSE_SOURCE`, `LICENSE_RELEASE`, `APACHE_LICENSETEXT.md`.
+**Dos de los 17 se cobraron en este pase y no son los habituales:** `LICENCE` (el clon de
+Centre for Net Zero) y **`License.txt` con `L` y `t` mayúsculas** — que es donde
+`LBNL-ETA/EnergyPlus-MCP`, el repo de **134 ★**, esconde su concesión bespoke. Con una lista
+corta, el artefacto agéntico más importante del plano se publica como *sin licencia*.
+
+### Constantes de copyleft medidas en este pase
+
+- **`GPL-3.0` = 35.149 B `3972dc9744f6`** — **sexto y séptimo avistamiento** (`creds2/EPC`,
+  `canmet-energy/h2k-hpxml`), ya en **siete industrias**. Constante sólida.
+- **`AGPL-3.0` = 34.523 B `8486a10c4393`** — dos avistamientos nuevos
+  (`PlaceBasedCarbonCalculator/EPC`, `canmet-energy/community-energy-orchestrator`).
+  ***!!! Y ES UN TERCER TAMAÑO DE AGPL, A UN SOLO BYTE DEL SEGUNDO: `education` 25 midió
+  34.522 B `20b067f86de3`, `fleetbase` 34.353 B `cf968c541adc`, y esto es 34.523 B
+  `8486a10c4393`. UN BYTE DE DIFERENCIA Y sha DISTINTO — exactamente el patrón de la hermana de
+  un byte de Apache-2.0, ahora replicado en AGPL-3.0. EL TAMAÑO NO IDENTIFICA LA LICENCIA NI EN
+  COPYLEFT. COMPARAR EL sha. !!!***

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -1776,3 +1776,62 @@ de pivote está fechado en 2019 y su licencia no se pudo determinar** — sépti
 en que aparece como promesa sin sustrato verificable. La respuesta operativa del cuarto pase se
 mantiene: **se compone un ERP/CRM generalista permisivo con una capa de datos energética; no se
 busca un «Odoo de la energía» porque no existe.**
+
+## Pase 32 (2026-12-05) — la vertical del certificado energético **no es una plataforma: es un REGISTRO DE ESTADO, y ninguno de los siete del mundo tiene implementación abierta**; y la **decimocuarta** confirmación de que no hay ERP de utility abierto
+
+> **La vertical de este plano es un registro público de certificados de edificios.** No es un
+> producto que se instale: es un sistema de registro que una autoridad opera. Se buscó la
+> implementación abierta de **siete** registros reales y el resultado es homogéneo.
+
+| Registro / esquema | Jurisdicción | Estado del registro | Implementación abierta medida |
+|---|---|---|---|
+| **Registro EPC** (England & Wales) | 🇬🇧 UK | **VIVO**: ~23-30 M de certificados, volcado masivo ~5,6 GB, API de desarrollador, OGL v3.0 en campos no-dirección ⚠️(fuente secundaria) | 🔴 **NINGUNA.** Diez repos *consumidores*, el mayor a **7 ★**. Cero implementaciones del registro |
+| **Bases de datos del art. 22 EPBD** | 🇪🇺 UE-27 | 🔴 **NO EXISTEN**: plazo **29-05-2026 vencido**; el **15-07-2026** la Comisión abrió procedimiento de infracción **contra los 27** | 🔴 **NINGUNA en ninguno de los 27** |
+| **CEV** | 🇨🇱 Chile | **VIVO y obligatorio** desde **05-10-2025** (Ley 21.305 + Decreto N°5/2024 MINVU); puerta en la **Dirección de Obras Municipales** | 🔴 **NINGUNA.** `calificacion energetica vivienda` = **3 repos, 0 con ≥10 ★** |
+| **ENCE / PBE Edifica** | 🇧🇷 Brasil | **VIVO**: Resolución CGIEE **n°4 de 26-09-2025**; ENCE de Projeto **y** de Edifício Construído exigibles por prefeituras y licitaciones | 🔴 **NINGUNA.** `etiqueta ENCE edificacao` = **0 repos: la consulta no devuelve nada** |
+| **NABERS / CBD** | 🇦🇺 Australia | **VIVO y obligatorio** para oficinas ≥1.000 m² en venta/arriendo | 🔴 **NINGUNA.** `NABERS` = 718 repos y **ni uno del plano** (homónimo del banco NAB) |
+| **BELS** | 🇯🇵 Japón | **VIVO desde 2014**, 7 niveles desde 01-04-2024; el deber de exhibir del art. 7 es **努力義務 (deber de esfuerzo)**, no obligación plena | 🔴 **NINGUNA.** `BELS` = **0 repos** |
+| **HPXML** | 🇺🇸 EEUU | **NO es un registro: es un ESQUEMA.** Sin deber nacional detrás | 🟢 **TODA la oferta del plano** — 70 ★ / 44 ★ / 13 ★ / 9 ★ / 4 ★, y la capa agéntica de **134 ★** |
+
+> ***!!! LA LECTURA DE LA TABLA ES EL HALLAZGO DEL PASE: LAS SEIS FILAS CON DEBER LEGAL TIENEN
+> CERO IMPLEMENTACIÓN ABIERTA. LA ÚNICA FILA SIN DEBER NINGUNO TIENE TODA LA OFERTA. LA VARIABLE
+> NO ES LA OBLIGACIÓN, Y TAMPOCO ES EL CANAL — EL REINO UNIDO TIENE EL MEJOR CANAL ABIERTO DEL
+> MUNDO EN ESTE PLANO Y SU OFERTA SON DIEZ REPOS DE MENOS DE 8 ★. LA VARIABLE ES EL ESQUEMA
+> PUBLICADO. !!!***
+
+### Lo más parecido a una vertical instalable, y hay que decir qué NO es
+
+[EURAC-EEBgroup/pyBuildingEnergy](https://github.com/EURAC-EEBgroup/pyBuildingEnergy) —
+**BSD-3-Clause** (`LICENSE.md` 1.520 B `78f5fa2ecdbe`), **65 ★**, push **2026-12-02**, de
+EURAC Research (Bolzano). Implementa **ISO 52000**, la norma de cálculo que la EPBD referencia.
+**Es el mejor punto de partida europeo del plano y es permisivo.**
+⚠️ **Frontera, dicha explícitamente para que no se venda de más:** calcula la **prestación
+energética**; **no** emite un certificado, **no** lo inscribe, **no** modela un expediente
+administrativo, **no** tiene noción de organismo de control independiente ni de validez temporal
+del certificado. **Es la calculadora, no el registro.**
+
+Y la pieza de calibración que nadie está usando para esto:
+[NatLabRockies/OpenStudio-HPXML-Calibration](https://github.com/NatLabRockies/OpenStudio-HPXML-Calibration)
+(bespoke 1.986 B `722cc3f31a60`, 9 ★) **calibra un modelo contra facturas reales** — es
+exactamente el mecanismo que convertiría un certificado *calculado* en un certificado
+*verificado*, que es el agujero que la EPBD pide tapar con «sistemas de control independiente».
+**Nadie lo ha conectado a un registro: ese cable es el producto.**
+
+### El sistema de control independiente — el hueco de plataforma más concreto del plano
+
+La EPBD refundida exige, junto a la base de datos del art. 22, **sistemas de control
+independiente de los certificados**, y el plazo **no era aplazable** ⚠️(según la guía de la
+Comisión, fuente secundaria). Censo: `smart readiness indicator` **5 repos / 0 con ≥10 ★**,
+`building renovation passport` **3 / 0**. **Las tres piezas que la directiva nombra —
+base de datos, pasaporte de renovación e indicador de preparación inteligente — suman ONCE
+REPOSITORIOS EN EL MUNDO Y NINGUNO LLEGA A 10 ★.**
+
+### 🔴 Decimocuarta confirmación: sigue sin existir un ERP de utility abierto
+
+Se volvió a comprobar en el barrido de este plano (`open source platform energy ERP CRM
+MIT Apache`) y el resultado es el de siempre: lo que aparece son ERP genéricos
+(`Apache OFBiz`, `Dolibarr`, `ERPNext` GPL-3.0, `Odoo` LGPL-3.0, `Epesi` MIT) **sin un solo
+modelo de dominio energético**, más `opentaps`, que **abandonó el ERP para irse a *smart
+energy*** y cuya licencia no se pudo determinar en este pase. **Ninguno modela un certificado,
+un parque edificado ni un organismo de control.** Catorce pases, catorce veces el mismo cero.
+

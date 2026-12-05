@@ -1,13 +1,125 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-05 — pase 32 (**el software del plano no está donde está el deber ni donde está el canal: está donde hay un ESQUEMA — y el esquema del plano, 44 ★, NO TIENE LICENCIA**; y el renombrado del laboratorio llegó al texto de la concesión DESIGUAL)
+
+**EL HALLAZGO DE INVENTARIO DEL PASE, y adjudica entre dos reglas que la flota ya tenía en
+conflicto.** El plano del certificado de eficiencia energética del edificio se midió en tres
+capas separadas, y el software está concentrado en una sola:
+
+| Capa | Dónde vive el deber legal | Artefacto más estrellado | ★ |
+|---|---|---|---|
+| **Esquema** (`HPXML`, `IDF/epJSON`) | **en ninguna parte — no hay deber** | `NatLabRockies/OpenStudio-HPXML` | **70** |
+| **Motor** (EnergyPlus / OpenStudio) | en ninguna parte | `NatLabRockies/EnergyPlus` | **1.639** |
+| **Agentes sobre el esquema** | en ninguna parte | `LBNL-ETA/EnergyPlus-MCP` | **134** |
+| **Registro de certificados** | **UE-27, UK, Chile, Brasil, Australia, Japón, India** | `centrefornetzero/epc-ppd-address-matching` | **7** |
+
+> ***!!! EL REINO UNIDO TIENE EL MEJOR CANAL DEL MUNDO EN ESTE PLANO — registro público,
+> ~23-30 M de certificados, volcado masivo de ~5,6 GB, API de desarrollador y licencia OGL v3.0
+> sobre los campos no-dirección — Y TODA SU OFERTA ABIERTA SON DIEZ REPOS DE LOS QUE NINGUNO
+> PASA DE 7 ★. LA UE ORDENÓ 27 REGISTROS Y TIENE CERO. ESTADOS UNIDOS NO TIENE DEBER NACIONAL
+> NINGUNO Y TIENE TODO EL SOFTWARE DEL PLANO, PORQUE TIENE `HPXML`. !!!***
+>
+> ==> **EL SOFTWARE SIGUE AL ESQUEMA, NO AL DEBER Y TAMPOCO AL CANAL.** Esto **refina** N144 del
+> pase 25 de *automotive* («la oferta sigue al CANAL, no al deber»): aquí el canal existe,
+> es abierto, es de 30 millones de registros, **y no produjo oferta.** Y **confirma** la regla
+> de `technology` 22 («sin esquema no hay código»), que pasa a ser la dominante de las dos.
+> **Un deber legal crea EXPEDIENTES; sólo un esquema publicado crea SOFTWARE.**
+
+### 🔴 Y el remate, que es el riesgo de licencia del plano entero
+
+[hpxmlwg/hpxml](https://github.com/hpxmlwg/hpxml) — **44 ★**, el esquema normativo del que
+cuelga todo lo anterior — **NO TIENE FICHERO DE LICENCIA: 0 de 17 nombres probados.**
+**Segundo pase consecutivo de esta KB en que la especificación normativa del plano es un repo
+muy estrellado y sin licencia** (el pase 31 lo encontró en la norma del punto de recarga).
+**El esquema generó toda la oferta del plano y no se puede redistribuir.**
+
+### 🆕 Nuevo en el inventario de repos de este pase
+
+**Capa del esquema (North America, y es donde está la tracción):**
+[hpxmlwg/hpxml](https://github.com/hpxmlwg/hpxml) 44 ★ 🔴 sin licencia ·
+[NatLabRockies/OpenStudio-HPXML](https://github.com/NatLabRockies/OpenStudio-HPXML) 70 ★
+bespoke 2.000 B `3647cecee891`, push **hoy** ·
+[canmet-energy/h2k-hpxml](https://github.com/canmet-energy/h2k-hpxml) 13 ★ **GPL-3.0**
+35.149 B `3972dc9744f6` (NRCan) ·
+[NatLabRockies/OpenStudio-HPXML-Calibration](https://github.com/NatLabRockies/OpenStudio-HPXML-Calibration)
+9 ★ bespoke 1.986 B `722cc3f31a60` — **calibra el modelo contra facturas reales, la pieza que
+convierte simulación en evidencia** ·
+[NatLabRockies/hpxml_version_translator](https://github.com/NatLabRockies/hpxml_version_translator)
+4 ★ **BSD-3-Clause** 1.485 B `a130ef483006` — **la única pieza permisiva limpia de la capa** ·
+[canmet-energy/community-energy-orchestrator](https://github.com/canmet-energy/community-energy-orchestrator)
+1 ★ **AGPL-3.0** 34.523 B `8486a10c4393` ·
+[rubythonode/hescore-hpxml](https://github.com/rubythonode/hescore-hpxml) 0 ★ **BSD-2-Clause**
+1.317 B `00bd7bc448ce`, congelado desde 2017 ·
+[hes-pnnl/hes-common](https://github.com/hes-pnnl/hes-common) ⚠️ sin licencia, **vivo
+(2026-10-22) y de PNNL**.
+
+**Capa del registro (EMEA casi en exclusiva):**
+[EURAC-EEBgroup/pyBuildingEnergy](https://github.com/EURAC-EEBgroup/pyBuildingEnergy) **65 ★
+BSD-3-Clause** (`LICENSE.md` 1.520 B `78f5fa2ecdbe`), push **2026-12-02** — ISO 52000 (EPBD) en
+Python, **la pieza europea más fuerte y es cálculo, no registro** ·
+[centrefornetzero/epc-ppd-address-matching](https://github.com/centrefornetzero/epc-ppd-address-matching)
+7 ★ MIT ·
+[CarlosBeltranVelamazan/NBEM](https://github.com/CarlosBeltranVelamazan/NBEM) 6 ★ MIT 1.083 B
+`e8d55636a3b3` (ES) ·
+[PlaceBasedCarbonCalculator/EPC](https://github.com/PlaceBasedCarbonCalculator/EPC) 1 ★
+**AGPL-3.0**, push 2026-09-06 — **el único que parsea también los `DEC` (certificado de edificio
+público)** ·
+[Mele0/EPC](https://github.com/Mele0/EPC) 0 ★ MIT 1.101 B `051f69c35a31`, 2026-09-05 —
+*«EPC Mirage»*, **cómo la descarbonización de la red sobreestima el progreso de rehabilitación:
+un hallazgo real con cero estrellas**.
+
+### ***!!! 🔴 EL RENOMBRADO DEL LABORATORIO ALCANZÓ EL TEXTO DE LA CONCESIÓN, Y DESIGUAL !!!***
+
+Esta KB ya tenía la migración de `NREL` → `NatLabRockies` **hecha** (sólo 2 `github.com/NREL/`
+en 26.722 líneas, y las dos resuelven por redirección — comprobado con `git ls-remote` en ambos
+*slugs*). **El defecto no estaba en las URLs: está en los bytes.** Cinco repos de **la misma
+organización**:
+
+| Repo | Bytes | sha256 | Titular en la primera línea |
+|---|---|---|---|
+| `NatLabRockies/EnergyPlus` | 3.169 | `6056c6243093` | **Board of Trustees of the University of Illinois** |
+| `NatLabRockies/OpenStudio` | 2.624 | `25ae267f7da9` | **Alliance for Energy Innovation, LLC** |
+| `NatLabRockies/OpenStudio-HPXML` | 2.000 | `3647cecee891` | **Alliance for Energy Innovation, LLC** |
+| `NatLabRockies/OpenStudio-HPXML-Calibration` | 1.986 | `722cc3f31a60` | **Alliance for *Sustainable* Energy, LLC** |
+| `NatLabRockies/hpxml_version_translator` | 1.485 | `a130ef483006` | **Alliance for Energy Innovation, LLC** |
+
+**Cinco textos distintos y DOS titulares corporativos.** `OpenStudio-HPXML` y
+`OpenStudio-HPXML-Calibration` son del mismo stack, se componen en el mismo build, **y no los
+concede la misma persona jurídica.** Cola larga: el fork de 2017 `rubythonode/hescore-hpxml`
+dice `Allliance for Sustainable Energy` — **con tres `l`**, nueve años publicada.
+**Decimoséptima forma de defecto de licencia de esta KB: `NOASSERTION` + concesión bespoke +
+titular inconsistente entre hermanos. Para componer dos repos de esta org hay que leer LOS DOS
+ficheros, no la org.** ⚠️ **No se afirma** si las dos Alliance son la misma entidad renombrada:
+los bytes sólo prueban que los textos difieren.
+
+### Detector de clones, grafía británica y la lista de 17 — todo se cobró en este pase
+
+`centrefornetzero/epc-ppd-address-matching` y `centrefornetzero/epc-england-wales-parquet`
+comparten el fichero **byte a byte (1.076 B `62400e704230`)** y uno lo llama `LICENSE` y el otro
+**`LICENCE`**: una concesión, dos repos — **descontado del conteo**. La grafía británica es la
+ampliación del pase 25 de *education* y **se cobra por tercera vez en una tercera industria**.
+Y **`License.txt`** (con `L` y `t` mayúsculas) es donde `LBNL-ETA/EnergyPlus-MCP`, **134 ★**,
+esconde su concesión: con una lista corta de nombres, el artefacto agéntico más importante del
+plano se publica como *sin licencia*. **Lista sin cambios, 17 nombres, y sigue siendo
+suficiente.**
+
+### Constantes de copyleft
+
+`GPL-3.0` **35.149 B `3972dc9744f6`**: **sexto y séptimo avistamiento, séptima industria** —
+constante sólida. `AGPL-3.0` **34.523 B `8486a10c4393`**: ***tercer tamaño de AGPL y a UN BYTE
+del segundo*** (`education` 25 midió 34.522 B `20b067f86de3`; `fleetbase` 34.353 B
+`cf968c541adc`). **Un byte, sha distinto: el patrón de la hermana de un byte de Apache-2.0,
+replicado ahora en AGPL-3.0. El tamaño no identifica la licencia ni en copyleft.**
+
 
 ## 2026-12-04 — pase 31 (**el repo más estrellado del plano es su propia norma y no tiene licencia**; y la granja de nombres cortos ocupa el 42 % del acrónimo)
 
