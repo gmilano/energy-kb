@@ -1,13 +1,48 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-06 — pase 34 (**la oferta abierta de este plano implementa el modelo de cadena de custodia que la norma EXCLUYE: la ley exige balance de masas y lo que hay en GitHub es *book-and-claim* tokenizado**; y el cómputo normativo está licenciado CONTRA su reutilización — `GREET` es CC BY-NC sin derecho de modificación, y la versión que adoptó el Tesoro de EEUU no es la que se descarga)
+
+- 🥇 **La asimetría legal del plano, y es el hallazgo del pase.** La norma europea exige **balance de
+  masas** y **no admite *book-and-claim*** para RFNBO —algo que esta KB ya había escrito en el pase
+  30 como nota al pie—. La oferta abierta que aparece sobre combustibles sostenibles es, medida:
+  `OAC-Fuel-Vault` (MIT, *«liquidity protocol»*), `OpenAeroCarbon` (*«decentralized settlement
+  protocol»*) y `GreenWing` (credenciales verificables, sin licencia, dormido desde 2023). **Las tres
+  implementan carteras transferibles.** ⇒ No falta software: el software que hay está construido
+  sobre la figura jurídica equivocada.
+- 🔴 **Capa agéntica del plano: CERO, con trece consultas a cero.** `mass balance biofuel` GH:0,
+  `chain of custody biofuel` GH:0, `Union Database biofuels` GH:0, `EMTS RIN reporting` GH:0,
+  `LCFS carbon intensity` GH:0, `ISCC EU` GH:0, entre otras. **Techo de estrellas de todo el plano:
+  1 ★, y es un homónimo.**
+- 🥈 **La única implementación de balance de masas del mundo abierto es de una persona, es un encargo
+  de cliente y no tiene licencia.** `namqi14/ISCC-Mass-Balancer` (TypeScript, 10.509 KB, creada
+  2026-09-30, push 2026-11-30, 0 ★, ausencia de licencia comprobada 10/10 en `main`). 🟢 **Su README
+  es la especificación del plano: ocho reglas de auditoría ISCC hechas cumplir en el servidor**,
+  incluidas las tres que ningún registro de certificados puede modelar (período cerrado de máximo 3
+  meses, arrastre limitado por stock físico en ISCC EU y libre en ISCC PLUS, y transferencia
+  asimétrica EU→PLUS).
+- 🔵 **`hashgraph/guardian` entra en esta KB por primera vez en 34 pases, y llegaba tarde.**
+  Apache-2.0, 147 ★, 192 forks, 917.474 KB, **push el mismo día de esta pasada**, con badge OpenSSF
+  Best Practices. Censo previo: `Guardian` **KB:0**, `hashgraph` **KB:0**, `Hedera` **KB:0** — pese a
+  que esta KB lleva cuatro planos de certificados (pases 25, 30, 32 y 33). **El motor de flujo dMRV
+  permisivo más grande que existe no estaba inventariado.**
+- ⚠️ **Dos especies de ruido nuevas, las dos diagnósticas.** (1) **El acrónimo que es un verbo inglés
+  corriente**: `GREET model` GH:89, techo 287 ★, y **ninguno de los doce primeros es el modelo de
+  Argonne** — son saludos (reconocimiento facial que saluda, `greet-cli`, `Egg-Quality-Greeting`).
+  (2) **El término jurídico capturado por la convención de nombres de los mecanismos de consenso**:
+  `proof of sustainability` —que en este plano es un documento legal que acompaña al lote— devuelve
+  GH:107 dominado por *proof-of-stake*, *proof-of-capacity*, *proof-of-learning* y bonos verdes.
+  (3) Y el complemento de `T141`: **el nombre del proveedor que no devuelve nada del proveedor** —
+  `bioledger` GH:22, cero de la empresa de trazabilidad, todo colisión del prefijo *bio-*
+  (bioinformática, residuos sanitarios, nutrición, biotecnología Web3).
 
 ## 2026-12-05 — pase 33 (**el esquema publicado crea software sólo si especifica un CÓMPUTO; el que especifica una BÚSQUEDA EN TABLA produce una hoja de cálculo, no un repositorio**; y el decoy de 26.944 ★ aparece por tercera vez, esta vez en un acrónimo LATINO de tres letras)
 

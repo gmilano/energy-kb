@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -2929,3 +2929,131 @@ pase 32 en su propio NOMBRE** y el pase 32 no lo encontró — porque el mismo p
 coste medible en hallazgos perdidos, y aquí el coste es un repositorio con el nombre exacto del
 plano.** La contramedida ya estaba escrita por automotive 26 y aquí se confirma: **cuando el
 acrónimo falla, consultar los NOMBRES DE LOS REGISTROS Y DE LAS ORGANIZACIONES, no el acrónimo.**
+
+## Pase 34 (2026-12-06) — la capa fundacional de la certificación de sostenibilidad del combustible: **el cómputo normativo se publica como HOJA DE CÁLCULO o como BINARIO NO COMERCIAL, y por eso no hay implementación abierta**
+
+El pase 33 dejó una ley: *un esquema publicado crea software sólo si especifica un **cómputo**; el que
+especifica una **búsqueda en tabla** produce una hoja de cálculo, no un repositorio*. 🔴 **Este plano
+es el primer CONTRAEJEMPLO de esa ley, y la refina: aquí el esquema SÍ especifica un cómputo —
+intensidad de carbono por vía de producción, con factores, asignación y conversión de unidades— y
+AUN ASÍ no hay implementación abierta. La razón no es la forma del esquema: es que el cómputo
+normativo está licenciado CONTRA su reutilización.** Las dos pruebas, medidas:
+
+### 🔴 Prueba 1 — `GREET`, el modelo que el Tesoro de EEUU adoptó, no es open source y no se puede modificar
+
+El modelo **GREET** de Argonne National Laboratory es el cómputo de referencia del ciclo de vida de
+combustibles en Norteamérica. Medido en su propia página de copyright: el **R&D GREET** se distribuye
+bajo una licencia **basada en Creative Commons Attribution-NonCommercial 4.0 International con la
+definición modificada**, el copyright es de **UChicago Argonne, LLC**, y **no se permite la
+modificación ni la descompilación inversa del código fuente**; el uso comercial exige acuerdo
+separado con el laboratorio. Se distribuye en **dos plataformas: Excel y .NET**. 🔴 **Y la versión que
+la norma usa NO es la que se descarga: `40BSAF-GREET` es la versión adoptada por el Departamento del
+Tesoro para el crédito fiscal de SAF, y Argonne advierte explícitamente que el R&D GREET puede no ser
+la versión adoptada por un programa regulatorio.** ⇒ **Tres barreras acumuladas sobre el mismo
+cómputo: no comercial, no modificable, y la versión vinculante es otra.** Para Globant esto no es un
+detalle de licencia: es que **el motor de cálculo del plano no se puede meter en un producto**.
+
+⚠️ **Y el nombre lo hace además inencontrable:** `GREET model` devuelve **GH:89** y **ninguno de los
+doce primeros es el modelo de Argonne** — el techo son 287 ★ de un repo de scrape de documentación, y
+el resto son *saludos*: reconocimiento facial que saluda, generadores de felicitaciones, `greet-cli`,
+`Egg-Quality-Greeting`. **El acrónimo colisiona con un verbo inglés corriente** (`T188`).
+
+### 🔴 Prueba 2 — el repositorio del Estado existe, es público, no tiene licencia y murió en 34 días
+
+[`coteaibict/renovacalc`](https://github.com/coteaibict/renovacalc) — **el RenovaCalc institucional**,
+declarado en su propio README como *«Projeto em parceria com Embrapa, CTBE, MME e ANP»*. Java +
+Angular, **39.817 KB**, artefactos `anp-renovacalc-service-1.0.0.war` y `anp-renovacalc-client`.
+**Creado 2018-04-18, último push 2018-05-22: treinta y cuatro días de vida, y ocho años parado.**
+🔴 **Sin fichero de licencia: ausencia comprobada 10/10 variantes sobre la rama `master` que
+`ls-remote` devuelve.** Mientras tanto, la herramienta que la ANP publica y que el mercado usa de
+verdad para calcular la **Nota de Eficiência Energético-Ambiental (NEEA)** es una **planilla de
+cálculo**, sometida a consulta pública como planilla (`PS/RenovaCalc/01/RENOVABIO/2026`, abierta el
+17-08-2026, plazo prorrogado del 16-09 al **16-10-2026**). ⇒ **El cómputo de carbono de todo el
+mercado brasileño de combustibles se opera en una hoja de cálculo, y su implementación en código
+está pública, sin licencia y abandonada desde 2018.**
+
+### 🥇 El núcleo real del plano: UNA implementación de balance de masas, de una persona, sin licencia
+
+[`namqi14/ISCC-Mass-Balancer`](https://github.com/namqi14/ISCC-Mass-Balancer) — **la única
+implementación de balance de masas que existe en el mundo abierto.** TypeScript (Node, Express,
+Prisma, MySQL + React/Vite), **10.509 KB**, creada **2026-09-30**, último push **2026-11-30** (seis
+días antes de esta pasada), **0 ★, 0 forks**. 🔴 **Sin licencia: ausencia comprobada 10/10 variantes
+sobre `main`.** Es, por su propio README, un **encargo de cliente** («project proposal & quotation»,
+«client-supplied interactive mockup») que *«reemplaza la contabilidad manual de balance de masas ISCC
+EU / ISCC PLUS en Excel para biometano y BioLNG, y hace cumplir en el punto de entrada las reglas que
+una auditoría ISCC comprueba»*.
+
+🟢 **Y su README es la ESPECIFICACIÓN del plano — es el artefacto más valioso que esta pasada
+encontró.** Las ocho reglas que declara hacer cumplir **en el servidor, no en la interfaz**, leídas de
+primera mano, son exactamente lo que distingue un libro mayor de balance de masas de un registro de
+certificados:
+
+| Regla del esquema | Dónde la hace cumplir |
+|---|---|
+| No se pueden mancomunar créditos entre sitios sin autorización | `Site.multiSiteBalancingEnabled`, comprobado en `mergeBatches` |
+| Períodos de balance: sin huecos, máximo 3 meses | `openNewPeriod` |
+| El volumen de entrada exige ticket de báscula o albarán | `recordTransaction` |
+| La salida nunca puede exceder lo disponible | comprobación en vivo en `recordTransaction` + el chequeo formal `B ≥ C` en `closePeriod` |
+| Arrastre de crédito ISCC EU **limitado por el stock físico**; ISCC PLUS **sin límite** | `calculateCreditCarryForward` |
+| Los lotes fusionados toman el valor GEI **MÁXIMO, no el promedio** | `mergeBatches` / `assignMergedGhgValue` |
+| Stock contable frente a stock físico: tolerancia **0,5 %** | `checkStockTolerance` |
+| Transferencia **sólo ISCC EU → ISCC PLUS, nunca al revés** | `createSchemeTransfer` |
+
+⇒ 🔵 **Estas ocho reglas son la razón por la que un registro de certificados no sirve en este plano:
+el período acotado, el límite por stock físico, el MÁXIMO en la fusión y la asimetría entre esquemas
+son propiedades de un balance sobre moléculas, no de un saldo transferible.** **Lo vendible es la
+especificación; el repositorio no se puede tomar.**
+
+### 🔴 DEFECTO DE LICENCIA, DECIMONOVENA FORMA: la especificación pública sin concesión, por CUARTA pasada consecutiva
+
+Tres de los cuatro artefactos centrales del plano —el motor de balance de masas, el calculador del
+Estado brasileño y el framework `alvarocoutinho/PPGI-EA-FAPESP` («Framework RenovaBio»,
+NOASSERTION)— **son públicos y no conceden nada**, con ausencia comprobada variante por variante. Y
+el cuarto (`GREET`) concede explícitamente **menos** que el silencio: prohíbe la modificación. ⇒
+**Confirma `T169` por cuarta pasada seguida y añade la forma nueva: no es sólo la especificación sin
+concesión, es el cómputo con concesión NEGATIVA.**
+
+### 🟢 Lo que sí es tomable: cuatro paquetes de replicación MIT sobre el esquema brasileño
+
+Un solo investigador (`alvarocoutinho`, **12 repos, 6 MIT**) publicó la única familia permisiva del
+plano. Son paquetes de replicación de una tesis multimétodo sobre RenovaBio — **evaluación de
+política de certificación, no operación de la certificación** — y por eso son útiles exactamente para
+lo que una consultora necesita primero: medir si el esquema funciona.
+
+| Repo | Licencia (medida) | ★ | Push | Qué contiene |
+|---|---|---|---|---|
+| [`alvarocoutinho/renovabio-dissertacao`](https://github.com/alvarocoutinho/renovabio-dissertacao) | MIT, **1.082 B**, sha256 `3f321969bf16` | 0 | 2026-07-27 | Repo de integración: modelo multimétodo de evaluación de sostenibilidad de políticas |
+| [`alvarocoutinho/renovabio-art1-spatial`](https://github.com/alvarocoutinho/renovabio-art1-spatial) | MIT, **1.082 B**, sha256 `3f321969bf16` | 0 | 2026-07-28 | *Territorial Signatures of a Bimetric Certification Policy*: diagnóstico espacial |
+| [`alvarocoutinho/renovabio-art2-causal`](https://github.com/alvarocoutinho/renovabio-art2-causal) | MIT, **1.082 B**, sha256 `3f321969bf16` | 0 | 2026-07-29 | *Intensity Gains, Scale Effects*: inferencia causal del impacto en emisiones |
+| [`alvarocoutinho/renovabio-art3-governanca`](https://github.com/alvarocoutinho/renovabio-art3-governanca) | MIT, **1.082 B**, sha256 `3f321969bf16` | 0 | 2026-07-30 | Governanza histórica y selección: de la frontera mecanizada al carbono certificado |
+
+### 🔵 `N188` EXTENDIDO: un mismo concedente natural produce TRES recuentos de bytes distintos
+
+Los cuatro MIT de arriba comparten **recuento y sha256** (1.082 B / `3f321969bf16`): texto idéntico,
+concedente *«Alvaro Luz Alves Coutinho»*, 2026. Pero en la misma cuenta, `terrdiag` mide **1.079 B**
+(sha256 `de3c33b18148`) porque el nombre está escrito *«Álvaro L. A. Coutinho»* —con tilde y
+abreviado— y `IEEE-Access-Framework` mide **1.071 B** (sha256 `fd134019a5a8`) porque el concedente es
+el **handle de GitHub**, `alvarocoutinho`, y el año es 2025. ⇒ 🔴 **automotive (`N188`) encontró un
+recuento con tres textos dentro de una organización. Esto es el caso inverso y más incómodo: UN
+CONCEDENTE, UNA PERSONA, TRES RECUENTOS — porque la grafía del nombre es parte del texto. La cadena
+del concedente tampoco es un identificador estable.**
+
+🟢 **Controles positivos en el MISMO bucle, exactos:** `rust-lang/rust` LICENSE-MIT **1.068 B**
+sha256 `b71bd43a069c` y `apache/.github` LICENSE **11.357 B** sha256 `c71d239df917` reprodujeron las
+constantes de la flota ⇒ **sin desvío de normalizador; todas las cifras de esta pasada son
+directamente comparables con las de los 13 pases anteriores.** Banda MIT de esta pasada: **1.062 –
+1.084 B**, dentro de la banda histórica 1.048–1.184.
+
+### 🧪 La excursión POR DEBAJO de la banda, leída y no inferida — y es el control positivo de `T175`
+
+`hashgraph/guardian` mide **11.351 B** de Apache-2.0: **6 bytes MENOS** que la constante
+`apache/.github` de la flota. Toda la serie de la flota ha leído excursiones **por encima** de la
+banda (`N189`); esta es la primera **por debajo**, y se diffeó en lugar de suponerla. El delta se
+descompone **exactamente** en dos ediciones de signo opuesto: **+1 B** por una línea en blanco
+añadida al principio del fichero, y **−7 B** porque el apéndice tiene el concedente **relleno**:
+`Copyright [yyyy] [name of copyright owner]` (44 B) sustituido por `Copyright 2020 Hedera Hashgraph
+LLC` (37 B). ⇒ 🔵 **Un delta NETO es una SUMA de ediciones, no una edición: −6 podía ser un borrado y
+eran dos cambios que casi se cancelan. El recuento clasifica, el sha256 identifica (`N188`), y el
+delta no acota ni siquiera el NÚMERO de ediciones.** 🟢 **Y es el control positivo de `T175` del pase
+33** (el concedente como marcador de posición invalida la trazabilidad): aquí el marcador **sí** está
+relleno, con entidad y año, y el test de `T175` lo distingue correctamente.

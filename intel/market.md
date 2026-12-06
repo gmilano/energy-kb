@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -1413,6 +1413,44 @@ publicado, exportable a las jurisdicciones donde el deber crece (ver EMEA). **Ve
 motor como producto de eficiencia operativa y de *pay-for-performance* privado; vender el mismo
 motor en EMEA como cumplimiento.** Mismo código, dos propuestas de valor, y la segunda tiene
 plazo legal.
+
+#### 🆕 Pase 34 (2026-12-06) — North America · la certificación de sostenibilidad del combustible: **el régimen de verificación más codificado del mundo, con plazos numéricos en el reglamento y CERO software abierto que los implemente**
+
+Es la región donde el deber de verificar está escrito con reloj. En **40 CFR parte 80, subparte M**,
+el **auditor tercero independiente** debe **registrarse ante la EPA y obtener un identificador de
+empresa antes de realizar auditorías** (§ 80.1471) y presentar **un QAP general y al menos un QAP
+específico de vía** para aprobación (§ 80.1472). Los plazos de **EMTS** son el corazón operativo: la
+información de lote se presenta **dentro de 5 días hábiles** desde la asignación del RIN; ventas,
+separaciones y retiros, **5 días hábiles**; compras, **10**. Un **RIN problemático (PIR)** se notifica
+a la EPA por la línea de soporte de EMTS y al generador por escrito **dentro de 5 días hábiles** desde
+su identificación, con explicación inicial de por qué se cree inválido.
+
+**Lo que cambió en 2026, con instrumento:** la regla de estándares del RFS para 2026 y 2027 publicada
+el **1 de abril de 2026** (*Federal Register* **2026-06275**, 91 FR 16388-16500) traslada el registro
+del auditor de anual a **bienal** —el texto razona que no es necesario exigir renovación anual y que
+un período de dos años es más apropiado— y **relaja la frecuencia de visitas a agregadores de materia
+prima** respecto del requisito previo de **200 días**. Y el **Inspector General de la EPA** recomendó
+reducir el **riesgo de conflicto de interés del auditor QAP** durante las revisiones y comunicar los
+requisitos para que sea menos probable que verifiquen RINs inválidos.
+
+🔴 **El contraste con la oferta es el dato de la región:** `EMTS RIN reporting` **GH:0**,
+`renewable identification number RIN` **GH:0**, `LCFS carbon intensity` **GH:0**. **Cada obligación
+tiene un plazo citable y no existe una sola implementación abierta.** Y el cómputo de referencia está
+cerrado por licencia: **`GREET`** (copyright de **UChicago Argonne, LLC**) se distribuye bajo licencia
+**basada en CC BY-NC 4.0 con la definición modificada**, **prohíbe modificar y descompilar el código
+fuente**, exige acuerdo separado para uso comercial, y se publica en **Excel y .NET**; además la
+versión que el **Departamento del Tesoro** adoptó para el crédito fiscal de SAF es **`40BSAF-GREET`**,
+y Argonne advierte que el R&D GREET **puede no ser** la versión de un programa regulatorio.
+
+🟢 **Oportunidad regional.** No es un calculador: es **una máquina de plazos y un expediente de
+independencia**. Se vende la **prueba de cumplimiento** —reloj de días hábiles, generación del QAP
+general y por vía, detección y notificación de PIR, y registro de independencia por encargo que
+responde directamente al hallazgo del Inspector General— porque es el único régimen del plano donde
+el software puede *demostrar* cumplimiento en lugar de describirlo (**Receta 118**). El cómputo, en
+cambio, **se reimplementa desde el método publicado y nunca se toma del binario** (`T183`, `T184`).
+Lo permisivo que hay en la región es institucional pero lateral: **`sandialabs/BenSAF`**
+(BSD-3-Clause, **1.515 B**, sha256 `71db791d0d42`, 0 ★, push 2026-07-13), de un laboratorio nacional,
+evalúa beneficios de SAF y **no lleva cadena de custodia**.
 
 ### EMEA
 
@@ -3050,6 +3088,55 @@ aritmética sobre un número publicado en el BOE. 🔴 **Oriente Medio y África
 plano. La búsqueda regional devolvió exclusivamente material europeo y estadounidense. Hueco
 declarado, no cobertura.**
 
+#### 🆕 Pase 34 (2026-12-06) — EMEA · la certificación de sostenibilidad del combustible: **la región que convirtió el balance de masas en una base de datos central obligatoria, y la única con una ventana de doble reporte con fecha**
+
+**El instrumento, con sus tres bases legales:** la **Union Database (UDB)** es el sistema digital
+centralizado de la UE para la trazabilidad de los combustibles gaseosos y líquidos del transporte, y
+se apoya en el **art. 28(2) y (4) de la Directiva (UE) 2018/2001**, el **art. 18 del Reglamento de
+Ejecución (UE) 2022/996** y el **art. 31a de la Directiva (UE) 2023/2413**. Todos los operadores
+económicos de la cadena —materias primas, productos intermedios y combustibles— registran sus
+transacciones, y la base actúa como **balance de masas global centralizado**. 🔵 **Y lo que la
+convierte en un plano de software y no en un portal: las auditorías inicial y de seguimiento
+comprueban el uso que el operador hace de la UDB y el balance de masas correspondiente a las
+transacciones cerradas en la plataforma.** La aplicación de combustibles líquidos abrió el
+**15-01-2024**; para gaseosos no hubo sanción inmediata tras el **21-11-2024**. Un operador con
+*onboarding* incompleto queda marcado inactivo y **el esquema puede suspender el certificado**.
+
+**La capa nacional, y es la ventana vendible:** el **Real Decreto 611/2026, de 22 de julio** (BOE
+23-07-2026, **en vigor el 1 de enero de 2027**) transpone parcialmente RED III y crea el **SICCRE**,
+plataforma digital y marco único español de trazabilidad, origen y sostenibilidad de los combustibles
+renovables del transporte, **en sustitución del SICBIOS**; su disposición transitoria regula la
+remisión de información **a la UDB y al SICCRE**. Su aritmética: comparador fósil **94 gCO2eq/MJ**,
+cultivos alimentarios y forrajeros topados en el **7 %** de la energía suministrada al transporte,
+anexo I parte B limitado al **1,7 %**, y subobjetivos de avanzados del **4 % (2027)**, **5,5 %
+(2030)** y **11 % (2040)**.
+
+**La escala del deber, de la fuente del propio esquema:** ISCC declara **más de 16.500 certificados
+válidos** a **1-10-2026** en **134 países** (desglose publicado: 16.513 = 8.950 + 6.609 + 861), frente
+a **más de 13.800** a 1-03-2025; **ISCC PLUS** superó los **6.000** certificados válidos. ⚠️ **La base
+de datos de certificados de ISCC lista 98.989 ENTRADAS: es un recuento de registros, no de
+certificados válidos, y no se compara con las cifras anteriores.** Las líneas de certificación
+incluyen **ISCC EU, ISCC EU RFNBO, ISCC PLUS e ISCC CORSIA**, y es **ISCC EU RFNBO** la que
+materializa lo que esta KB escribió en el pase 30: para RFNBO, **balance de masas y no
+*book-and-claim***.
+
+🟢 **Oportunidad regional.** Dos productos, y el primero es el del plano entero: el **libro mayor de
+balance de masas por sitio y período** con las ocho reglas en el servidor (**Receta 116**), porque
+16.513 entidades certificadas llevan hoy esa contabilidad en Excel y el techo de estrellas de todo el
+software abierto del plano es **1 ★**. El segundo es la ventana con fecha: el **adaptador de doble
+asiento UDB + SICCRE con informe de conciliación** (**Receta 117**), que existe sólo porque España
+obliga a reportar el mismo hecho dos veces hasta que los sistemas se interconecten. ⚠️ **Frontera
+declarada: la orden ministerial que desarrolla el SICCRE estaba en BORRADOR a audiencia pública de
+MITECO, con alegaciones cerradas el 15-09-2026; el esquema de datos final NO se ha leído.** Y el
+antecedente de mercado existe: **EWABA** lanzó un **segundo piloto** de la UDB con sus miembros junto
+a **Bioledger**, es decir, la integración ya se pilotó comercialmente y no hay equivalente abierto.
+
+🔴 **África, dentro de EMEA: medida por una sola pieza y se dice así.** El único artefacto africano
+que este plano produjo es **`eteka/biojet-intel-node`** (MIT, **1.062 B**, sha256 `a4bf1ccf5517`, 0 ★,
+push **2026-12-05**), *«Nigeria's first SAF Market Intelligence Platform»* — **inteligencia de
+mercado, no trazabilidad**. Ningún régimen africano de certificación de sostenibilidad de
+combustibles se midió en esta pasada. **Hueco declarado, no cobertura.**
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -4658,6 +4745,51 @@ coreano). No se alcanzó fuente japonesa ni coreana sobre este plano.**
 **puente de unidad auditado** ESCert→CCC (Receta 113), que es un problema de trazabilidad, no de
 cálculo; en **China**, el **expediente único** energía+GEI desde un solo inventario (Receta 114),
 cuya fecha dura ya está puesta (**2026-06-30** en Shanghái).
+
+#### 🆕 Pase 34 (2026-12-06) — APAC · la certificación de sostenibilidad del combustible: **la región se parte en dos dentro del mismo plano — uno de sus dos mayores mercados NO tiene el deber y el otro acaba de crearlo con fecha**
+
+Es el contraste más limpio que esta pasada encontró, y sirve para no vender lo mismo en los dos sitios.
+
+**India NO tiene el deber.** Según el informe anual de biocombustibles del **USDA FAS** de julio de
+2026 (**IN2026-0039**), **India no tiene requisitos obligatorios de certificación de intensidad de
+carbono para los biocombustibles puestos en el mercado interno**, y además **prohíbe la importación
+de biocombustibles destinados a mezcla** con su suministro doméstico, tanto etanol como biodiésel. El
+mismo informe menciona una **propuesta** para que las plantas certifiquen la intensidad de carbono
+por sistemas propios o por terceros, pero el extracto está truncado y **no se pudo confirmar si se
+adoptó**. Sobre la mezcla: las fuentes **no concuerdan en la fecha** en que se alcanzó el **E20**
+—mayo de 2025 según el USDA, noviembre de 2025 según otra, o el año de suministro 2025-26—, el
+**BIS** ha emitido normas técnicas para **E22, E25, E27 y E30** que **no son un mandato**, y una
+aclaración gubernamental de julio de 2026 indica que **no se había decidido** subir la mezcla
+nacional por encima del 20 %. ⇒ 🔴 **Sin deber de certificar no hay plano de software. Se declara, no
+se rellena.**
+
+**Indonesia acaba de crearlo, y nace con plazo.** El **Reglamento ESDM 3/2026** hace **obligatoria la
+certificación ISPO** para los productores de biodiésel y de las demás bioenergías de base palma
+—alcance declarado: **biodiésel, biogás y biomasa**—. Entró en vigor con su promulgación y la
+exigencia de certificación es **plenamente exigible el 20 de marzo de 2027**. El gobierno declara
+además que busca **fortalecer el reconocimiento internacional** de su certificación. Escala: ISPO
+cubría ~**6,5 millones de hectáreas**, ~**39 %** del área plantada (dato a mayo de 2025), y la
+asignación de biodiésel de palma de 2026 se fijó en **15,65 millones de kilolitros**.
+
+⚠️ **Conflicto de fuentes que NO se promedia y que no afecta al deber:** sobre el nivel de mezcla, un
+informe del USDA FAS sostiene que el mandato se elevó de **B40 a B50 en julio de 2026**; reportes de
+enero de 2026 afirman que **B50 se descartó** para el año y que se mantiene **B40**; y un análisis
+posterior sostiene que en 2026 continuó el **programa B40 obligatorio sin implementar B50 a escala
+nacional**. **No se promedia y no se cita un nivel.** La obligación de **certificar** no depende del
+nivel de mezcla, y es ella la que crea el plano.
+
+🟢 **Oportunidad regional.** Un solo producto y una sola plaza: el **expediente ISPO con trazabilidad
+hasta la parcela y calendario de exigibilidad** para Indonesia (**Receta 120**), que es el libro mayor
+de la **Receta 116** con el esquema ISPO como **parámetro**, no un producto distinto. **En India no se
+vende certificación: no existe el deber.** Lo vendible allí, si algo, es la propuesta aún no
+confirmada —y eso es prospección, no una oportunidad medida.
+
+🔴 **Huecos declarados de la región, para que el silencio no se lea como cobertura:** **China, Japón,
+Corea del Sur, Australia y Nueva Zelanda NO se midieron en este plano.** No se buscaron sus
+instrumentos de certificación de sostenibilidad de combustibles, ni su oferta de software. La única
+mención de Japón que aparece es indirecta y ajena al deber: ISCC señala que su recuento total de
+certificados incluye certificados de otros esquemas, **por ejemplo el FIT japonés**. Eso no es
+cobertura de Japón.
 
 ### LATAM
 
@@ -6425,6 +6557,56 @@ el resultado se archiva.** Chile obliga a **medir y gestionar**; nadie convierte
 una serie con línea base y método publicado. La entrada cuesta un adaptador y dos motores que ya
 son permisivos.
 
+#### 🆕 Pase 34 (2026-12-06) — LATAM · la certificación de sostenibilidad del combustible: **Brasil tiene el esquema más completo de la región y su cómputo es una planilla; en el resto de la región el deber es una RECOMENDACIÓN o llega impuesto desde EMEA**
+
+**Brasil, el esquema completo y la aritmética publicada.** `RenovaCalc` calcula la intensidad de
+carbono del biocombustible y determina la **Nota de Eficiência Energético-Ambiental (NEEA)** de las
+unidades productoras e importadoras que participan en RenovaBio, y la NEEA fija el factor de emisión
+del CBIO:
+**`Fator de Emissão de CBIO = NEEA × % Vol. Elegível × Massa Específica × PCI`**. La **meta nacional
+de 2026 es de 48,09 millones de CBIOs**, repartida entre distribuidores, con descuentos por contratos
+de largo plazo y arrastre de saldos de 2025; el cumplimiento de las metas individuales de 2026 vence
+el **31 de diciembre de 2026**. La ANP abrió participación social sobre las **nuevas versiones de la
+RenovaCalc** (`PS/RenovaCalc/01/RENOVABIO/2026`, abierta el **17-08-2026**, plazo prorrogado del
+16-09 al **16-10-2026**).
+
+🔴 **Y aquí está el hallazgo de la región, que es un defecto de concesión del propio Estado:**
+`coteaibict/renovacalc` —README propio: *«Projeto em parceria com Embrapa, CTBE, MME e ANP»*— es el
+RenovaCalc **implementado en código**: Java + Angular, **39.817 KB**, artefactos
+`anp-renovacalc-service-1.0.0.war` y `anp-renovacalc-client`. **Creado 2018-04-18, último push
+2018-05-22: treinta y cuatro días de vida y ocho años parado, y sin fichero de licencia** —ausencia
+comprobada **10/10 variantes** sobre la rama `master` que `ls-remote` devuelve—. **El instrumento
+vivo del mercado brasileño de combustibles es, por tanto, una planilla de cálculo, mientras su
+implementación en código está pública, sin conceder nada y abandonada** (`T185`).
+
+🟢 **Lo único permisivo del plano en toda la región, y es de una persona:** `alvarocoutinho` (12
+repos, 6 MIT) publicó cuatro paquetes de replicación **MIT** sobre RenovaBio —`renovabio-dissertacao`,
+`renovabio-art1-spatial` (*Territorial Signatures of a Bimetric Certification Policy*),
+`renovabio-art2-causal` (*Intensity Gains, Scale Effects*) y `renovabio-art3-governanca`—, los cuatro
+de **1.082 B / sha256 `3f321969bf16`**, los cuatro **0 ★**, empujados en cuatro días consecutivos de
+julio de 2026. **Evalúan si la política de certificación funciona; no operan la certificación.** Es
+la capa de *policy analytics* del plano y no tiene competencia abierta.
+
+🔴 **El resto de la región: el deber NO es doméstico, y se escribe para que no se lea como
+cobertura.** En **Colombia**, la mezcla obligatoria se rige por la **Resolución 40447 de 2022** y la
+acreditación **RSB o ISCC** aparece como **recomendación de OLADE a los productores**, no como
+exigencia legal. En **Argentina**, la mezcla se rige por la **Ley 27.640 de 2021** y **las fuentes se
+contradicen** sobre si existe una norma cuyo objetivo sea la reducción de emisiones: no se promedia y
+no se concluye. En **Chile**, la **Ley 21.499** se refiere sobre todo a **biomasa sólida** (leña,
+pellet, chip) y la certificación de los **Centros de Procesamiento de Biomasa** pasa de voluntaria a
+obligatoria con la ley —fuente de varios años, **no verificada contra el texto vigente**—; y el plazo
+de 2026 que aparece asociado a Chile es el de un **reglamento europeo** que afecta a sus
+**exportadores** de SAF, no una obligación chilena.
+
+🟢 **Oportunidad regional.** Una sola, y es Brasil: la **reimplementación auditada del cómputo
+RenovaCalc desde la planilla y la documentación de la consulta pública**, con prueba de equivalencia
+planilla↔código caso por caso e informe de divergencias (**Receta 119**), más la capa de *policy
+analytics* tomada de los cuatro paquetes MIT. 🔵 **Y el patrón regional invertido respecto de los
+pases 32 y 33: allí LATAM tenía el deber y nadie lo instrumentaba; aquí sólo UN país de la región
+tiene el deber, y los demás reciben la exigencia como condición de EXPORTACIÓN impuesta desde EMEA.
+Una venta de cumplimiento en Colombia o Argentina hoy es una venta de acceso a mercado europeo, no
+de cumplimiento local, y conviene decirlo en esos términos.**
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -6811,6 +6993,101 @@ con plazo legal. **Un solo activo técnico, dos propuestas de valor, y la segund
   todas las métricas de repositorio, los 12 archivos de licencia leídos por bytes con `sha256`,
   los 23 `git ls-remote` con 2 controles negativos y el censo `grep -rwF` sobre esta KB.**
 
+#### 🆕 Pase 34 (2026-12-06) — Global · la certificación de sostenibilidad del combustible: **siete regímenes con deber, un modelo de cadena de custodia que la física impone, y una oferta abierta que implementa el modelo contrario**
+
+**El mapa del deber, en una línea por régimen.** **UE**: UDB obligatoria con base en el art. 28(2) y
+(4) de la Directiva (UE) 2018/2001, el art. 18 del Reglamento de Ejecución (UE) 2022/996 y el art.
+31a de la Directiva (UE) 2023/2413; esquemas voluntarios reconocidos (ISCC EU, ISCC EU RFNBO, ISCC
+PLUS, ISCC CORSIA, REDcert, 2BSvs) que auditan. **España**: RD 611/2026 y SICCRE, en vigor 1-01-2027.
+**EEUU**: RFS con 40 CFR 80 subparte M, auditor tercero registrado, QAP general y por vía, y plazos
+de EMTS de 5 y 10 días hábiles; regla de estándares del 1-04-2026 que pasa el registro del auditor a
+bienal. **Brasil**: RenovaBio, NEEA vía RenovaCalc, meta 2026 de 48,09 millones de CBIOs.
+**Indonesia**: ESDM 3/2026, ISPO obligatoria, exigible 20-03-2027. **India**: **sin** deber de
+certificación de intensidad de carbono en mercado interno. **Colombia / Argentina / Chile**:
+recomendación, contradicción documental, o biomasa sólida.
+
+🔴 **La ley transferible del pase, y es la más vendible de la serie de certificados: cuando la norma
+exige BALANCE DE MASAS, la oferta abierta que aparece implementa *BOOK-AND-CLAIM*.** El modelo
+obligatorio de cadena de custodia para RFNBO es el balance de masas y el *book-and-claim* no se
+admite —esta KB lo escribió en el pase 30 y lo dejó como nota al pie—. Medida la oferta:
+`ChenAtomicArchitect/OAC-Fuel-Vault` (MIT, 1.084 B, sha256 `491c72f01cc6`, *«liquidity protocol»*),
+`ChenAtomicArchitect/OpenAeroCarbon` (*«decentralized settlement protocol»*) y `mrpejker/GreenWing`
+(credenciales verificables, **sin fichero de licencia**, dormido desde 2023-02-20). **Las tres son
+carteras transferibles.** ⇒ **El problema no es la escasez de software, es que el software disponible
+está construido sobre la figura jurídica que la norma excluye. Para un cliente regulado, adoptar
+cualquiera de los tres es empezar por una arquitectura inadmisible** (`T182`).
+
+🧭 **Por qué la física obliga a esta arquitectura, y no es una preferencia de diseño.**
+
+Las ocho reglas leídas de la única implementación real del plano (`namqi14/ISCC-Mass-Balancer`)
+muestran que **tres** de ellas no se pueden expresar en un registro de certificados: el **período que
+se cierra con aritmética** (`B ≥ C`, sin huecos, máximo 3 meses), el **arrastre limitado por el stock
+FÍSICO** en ISCC EU frente a ilimitado en ISCC PLUS, y la **transferencia asimétrica** (sólo EU →
+PLUS, nunca al revés). A ellas se suman el **ticket de báscula** como condición de entrada, la
+**fusión por el MÁXIMO** del valor GEI y la **tolerancia del 0,5 %** entre stock contable y físico.
+⇒ 🔵 **El certificado de este plano no se puede separar de la molécula, y por eso la vertical es un
+software de BÁSCULA Y PERÍODO, no de cartera. Es el primer plano de la serie de certificados de esta
+KB en que la unidad tiene masa** (`T190`).
+
+🔵 **Quién tiene este plano.**
+
+**Nadie, en abierto, y eso es literal.** Los números, medidos con `search/repositories`:
+`mass balance biofuel` **GH:0**, `chain of custody biofuel` **GH:0**, `Union Database biofuels`
+**GH:0**, `proof of sustainability biofuel` **GH:0**, `EMTS RIN reporting` **GH:0**, `LCFS carbon
+intensity` **GH:0**, `ISCC EU` **GH:0**, `biomethane mass balance` **GH:0**, `GHG calculation
+biofuel` **GH:0**, `voluntary scheme audit sustainability` **GH:0**; y donde hay algo es de una cifra:
+`ISCC mass balance` **GH:1**, `biofuel certification` **GH:1**, `RED III compliance` **GH:2**,
+`biofuel traceability` **GH:3**, `RenovaCalc` **GH:5**, `RenovaBio` **GH:10**. 🔴 **El techo de
+estrellas de todo el plano es 1 ★ y es un homónimo** (`BrunaDewes/renovabio`, control de residuos
+orgánicos). **Siete regímenes obligatorios, 16.513 certificados ISCC válidos en 134 países, y una
+estrella.** El lado comercial sí existe y está cerrado: Bioledger (que pilotó la UDB con EWABA),
+Noviqtech *Fuel Central* y FuelFWD — **ninguno abierto**.
+
+🧱 **La frontera de licencia del plano, graduada y medida.**
+
+**Tomable:** `hashgraph/guardian` (Apache-2.0, 11.351 B, sha256 `e10c8402588f`, 147 ★, 192 forks,
+917.474 KB, push 2026-12-06) para el **flujo dMRV**, y los cuatro paquetes MIT de `alvarocoutinho`
+(1.082 B / `3f321969bf16`) para **evaluación de política**. También permisivos pero laterales:
+`sandialabs/BenSAF` (BSD-3-Clause, 1.515 B, `71db791d0d42`), `BasemEr/SAF_GNN` (MIT, 1.064 B,
+`3920c2eb63c0`), `eteka/biojet-intel-node` (MIT, 1.062 B, `a4bf1ccf5517`).
+**No tomable y hay que decirlo:** `namqi14/ISCC-Mass-Balancer` y `coteaibict/renovacalc`, **ambos
+públicos y sin licencia** (ausencia comprobada 10/10 variantes cada uno), y `alvarocoutinho/PPGI-EA-FAPESP`
+y `mrpejker/GreenWing`, sin fichero de licencia en la sonda de 6 variantes.
+**Concesión NEGATIVA, el caso peor:** `GREET` prohíbe modificar y descompilar, y es no comercial
+(`T183`). ⇒ **Única banda MIT de la pasada: 1.062 – 1.084 B, dentro de la banda histórica de la flota
+(1.048 – 1.184). Controles positivos exactos en el mismo bucle: `rust-lang/rust` 1.068 B
+`b71bd43a069c` y `apache/.github` 11.357 B `c71d239df917`.**
+
+### 🔴 Huecos declarados del pase 34 (que no se confundan con cobertura)
+
+- **Ningún texto normativo primario se descargó, y por decimoséptima pasada consecutiva es una
+  restricción del entorno, no un descuido.** Las referencias al BOE (RD 611/2026), al *Federal
+  Register* (2026-06275), al eCFR (40 CFR 80 subparte M), a los reglamentos de la UE (2018/2001,
+  2022/996, 2023/2413), al ESDM 3/2026 indonesio, a las resoluciones de la ANP y a la Resolución
+  40447 colombiana **provienen de resultados de búsqueda con fuente nombrada, no de documentos
+  leídos**. Se nombra el instrumento y se dice que no se leyó.
+- **`greet.anl.gov` no se descargó.** Los términos de licencia de GREET se citan desde la página de
+  copyright tal como la devolvió la búsqueda; **el fichero de licencia no se leyó por bytes**, a
+  diferencia de los 13 que sí.
+- **El esquema de datos final del SICCRE no existe aún como texto leído:** la orden ministerial
+  estaba en borrador a audiencia pública (alegaciones cerradas 15-09-2026).
+- **El intervalo que sustituye a los 200 días** de visitas a agregadores en la regla del RFS de 2026
+  **no se leyó**; se registra el cambio, no el número.
+- **La propuesta india de certificación de intensidad de carbono** aparece truncada en el informe del
+  USDA FAS y **no se pudo confirmar si fue adoptada**.
+- **El nivel de mezcla de Indonesia (B40 frente a B50) queda en conflicto y NO se promedia.**
+- **China, Japón, Corea del Sur, Australia y Nueva Zelanda: no medidos en este plano.** **África: una
+  sola pieza (`eteka/biojet-intel-node`) y ningún régimen medido.**
+- **El texto vigente de la Ley 21.499 chilena no se verificó**; la fuente disponible tiene varios años.
+- **No se ejecutó código de terceros:** toda la lectura fue estática (`ls-remote`,
+  `search/repositories`, `raw.githubusercontent.com`). `namqi14/ISCC-Mass-Balancer` **no se clonó ni
+  se ejecutó**: sus ocho reglas se leyeron de su README, no se comprobaron contra su código.
+- ⚠️ **Y el aviso de método heredado que se cumplió: `curl -sI https://github.com/...` devuelve 403
+  para todo a través del proxy de esta sesión, así que la instrucción literal del encargo
+  («verificar cada URL con `curl -sI`; un 404 no es un hallazgo») NO verifica nada aquí.** Se
+  sustituyó por **`git ls-remote` + `search/repositories` + `raw.githubusercontent.com`**, con **2
+  controles negativos inventados que salieron correctamente muertos**.
+
 ## Posicionamiento Globant
 
 1. **No competir con GridOS ni EcoStruxure.** Posicionarse como el integrador que pone una capa
@@ -7146,6 +7423,40 @@ cita ninguna de ellas para este plano.**
 repositorios por encima de 25 ★ en este plano (245 · 59 · 52 · 26), los cuatro de la misma región
 y de origen institucional, y el nivel del protocolo global de medición y verificación (`IPMVP`)
 son 20 repositorios de los que NINGUNO pasa de 10 ★ y siete de ocho no tienen licencia usable.**
+
+### Actualización del pase 34 (2026-12-06) — la certificación de sostenibilidad del combustible **rechaza una cifra de software, y por primera vez en once pasadas aparece una que pone precio al lado del VERIFICADOR**
+
+🔴 **No existe cifra para el software de trazabilidad y cadena de custodia de combustible renovable**,
+que es el objeto de este plano. Se buscó y lo que hay mide otras cosas. Las adyacentes, con su
+dispersión, para que nadie las confunda con el plano:
+
+| Segmento medido por la casa | Cifra | Horizonte y CAGR |
+|---|---|---|
+| Servicios de ensayo de biocombustibles | **USD 3,08 Bn (2026)** | → USD 4,23 Bn (2030), **8,2 %** |
+| Ensayo e inspección de biocombustibles | **USD 889,1 M (2025)** | → USD 1.633,51 M (2033), **7,9 %** |
+| Servicios de **auditoría de sostenibilidad** de biocombustibles | **USD 1.120 M (2025)** · **USD 1.192 M (2026)** | → USD 2.090 M (2035) |
+| Plataformas de comercio de certificados de biometano | **USD 222,0 M (2026)** | → USD 1,395 Bn (2036) |
+
+🔴 **La dispersión es de ~3,5× entre «servicios de ensayo» (3,08 Bn) y «ensayo e inspección»
+(889,1 M) en años contiguos, y las dos pretenden medir el ensayo de biocombustibles.** Se registran
+las dos y no se promedian.
+
+🥈 **Y la novedad metodológica, que importa más que las cifras: la línea de *servicios de auditoría de
+sostenibilidad* (USD 1.192 M para 2026) es la PRIMERA cifra en once pasadas de esta flota que pone
+precio al lado del VERIFICADOR en vez del proveedor de software.** La flota lleva diez pasadas
+consecutivas declarando que las casas dimensionan al vendedor y nadie dimensiona ni al obligado ni al
+verificador. Esta rompe el patrón — **a medias**. 🔴 **Procede de la clase de fuente de menor calidad
+que esta KB ha registrado (Verified Market Reports / Market Research Intellect) y no tiene segunda
+fuente independiente. Se registra como hallazgo y se etiqueta como no corroborada; no se cita a un
+cliente sin decir de dónde viene** (`T191`).
+
+🟢 **La cifra que sí es de la fuente del propio esquema, y es la que se usa para dimensionar el
+deber:** **16.513 certificados ISCC válidos a 1-10-2026 en 134 países** (desglose publicado
+8.950 + 6.609 + 861), frente a **más de 13.800** a 1-03-2025 — y **ISCC PLUS** por encima de **6.000**.
+⚠️ **La base de datos de certificados de ISCC lista 98.989 ENTRADAS: es un recuento de registros, no
+de certificados válidos, y NO se compara con las anteriores.** ⇒ **Para dimensionar este plano se
+cuentan obligados y certificados, no dólares de licencia: 16.513 entidades que hoy llevan su balance
+de masas en Excel es el mercado, y la cifra es verificable en la fuente del esquema.**
 
 ## Nota de método sobre las fuentes de este documento
 

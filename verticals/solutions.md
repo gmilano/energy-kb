@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -1895,3 +1895,57 @@ despliega y se personaliza en lugar de admirarse. **Factura el servicio; no llev
 (MIT, **0 ★**) aparece primero en la consulta de ERP/CRM energético. **Creado y empujado el mismo
 día, 2026-10-12, y nunca más tocado: es una lista, y la lista es de CRM de meter-to-cash, no de
 obligaciones.** Se registra para que no se cite como plataforma.
+
+## Pase 34 (2026-12-06) — la vertical de la certificación de combustible **no es una plataforma, ni un registro, ni un libro mayor: es una CADENA DE CUSTODIA CON BÁSCULA**, y la decimosexta confirmación de que no hay ERP de utility abierto
+
+El pase 30 encontró que la vertical del certificado **es un registro**. El pase 32, que el certificado
+del edificio **es un registro y no una plataforma**. El pase 33, que el ahorro certificado **es un
+libro mayor de obligación**. 🔴 **Este plano es el primero de la serie en que la vertical no puede ser
+ninguna de las tres, y la razón es física: el certificado no se puede separar de la molécula.** El
+objeto de negocio no es un saldo ni un asiento: es **un lote, en un sitio, dentro de un período
+cerrado, con un ticket de báscula detrás y un valor GEI que se propaga por el MÁXIMO al fusionarse**.
+
+### Qué forma tiene la vertical, y por qué ninguna de las anteriores sirve
+
+Las ocho reglas leídas en `namqi14/ISCC-Mass-Balancer` (ver `repos/foundations.md` de este pase) son
+la especificación de la vertical. Tres de ellas son estructuralmente imposibles en un registro de
+certificados:
+
+- **El período acotado sin huecos, máximo 3 meses.** Un registro de certificados no tiene períodos:
+  tiene emisión y cancelación. Aquí el período **se cierra** y el cierre es un acto con aritmética
+  (`B ≥ C`).
+- **El arrastre limitado por el stock FÍSICO en ISCC EU y sin límite en ISCC PLUS.** El mismo dato,
+  dos esquemas, dos reglas de arrastre. Ninguna plataforma de certificados modela eso.
+- **La asimetría de transferencia (ISCC EU → ISCC PLUS, nunca al revés).** Es una regla de
+  *degradación* de régimen: la información sólo fluye hacia el esquema menos exigente.
+
+⇒ **La vertical es un software de BÁSCULA Y PERÍODO, no de cartera.** Y eso explica el vacío de
+oferta: los productos abiertos que existen alrededor son de cartera (`OAC-Fuel-Vault`,
+`OpenAeroCarbon`, `GreenWing`) y están construidos sobre *book-and-claim*, que es el modelo que la
+norma europea excluye para RFNBO.
+
+### Lo instalable que sí existe, con su frontera dicha
+
+| Plataforma | Licencia | Qué cubre de esta vertical | Frontera, dicha explícitamente |
+|---|---|---|---|
+| [`hashgraph/guardian`](https://github.com/hashgraph/guardian) | Apache-2.0 (**11.351 B**, sha256 `e10c8402588f`), 147 ★, 192 forks, **917.474 KB**, push 2026-12-06 | El **flujo**: su Policy Workflow Engine digitaliza el requisito de una metodología en un proceso dMRV con rastro de auditoría, roles y emisión de activos. Cubre bien *quién declaró qué, cuándo y con qué prueba*. | 🔴 **No cubre el balance.** Su unidad es un activo digital transferible sobre una capa de confianza distribuida; no tiene período de balance, ni límite por stock físico, ni fusión por el máximo. **Se puede usar para el expediente y la auditoría, nunca para el saldo.** |
+| [`coteaibict/renovacalc`](https://github.com/coteaibict/renovacalc) | 🔴 **ninguna** (ausencia comprobada 10/10 en `master`) | El **cómputo** brasileño: servicio Java + cliente Angular del RenovaCalc institucional (Embrapa, CTBE, MME, ANP). | 🔴 **Parado desde 2018-05-22 y sin concesión.** Sirve como documentación del cómputo, no como base de producto. |
+| [`namqi14/ISCC-Mass-Balancer`](https://github.com/namqi14/ISCC-Mass-Balancer) | 🔴 **ninguna** (ausencia comprobada 10/10 en `main`) | El **balance** completo, con las ocho reglas en el servidor. | 🔴 **Sin concesión, y es un encargo de cliente.** **Es la especificación, no el punto de partida.** |
+
+### 🟢 La vertical que sí se puede construir, y es un hueco limpio
+
+**No existe una plataforma abierta de cadena de custodia de combustible renovable.** Lo que existe es:
+el flujo (Guardian, Apache-2.0, tomable), la especificación de las reglas (leída y transcrita en esta
+KB), y el cómputo (documentado, pero con la concesión en contra). ⇒ **El producto es el libro mayor de
+balance de masas por sitio y período, con el flujo de Guardian por encima y el cómputo
+reimplementado desde el método publicado en vez de tomado del binario.** Eso es trabajo de
+ingeniería, no de integración, y es exactamente lo que ninguna de las 16.513 entidades certificadas
+puede comprar hoy.
+
+### Decimosexta confirmación: sigue sin haber ERP de utility abierto
+
+El censo de esta pasada volvió a buscar la pieza comercial de la vertical y volvió a no encontrarla:
+`sustainability certification fuel` **GH:4** y las cuatro son artefactos de *hackathon* o perfiles de
+API (`EcoJet-Certificates---Vibe-Coding-Hackathon`, `carbonleap_challenge-`, `079e4cdd-sustainability-green-invoice`,
+`ceezer`), ninguna con licencia declarada. ⇒ **Decimosexta pasada consecutiva sin ERP/CIS de utility
+abierto, y aquí ni siquiera aparece el candidato copyleft que aparecía en otros planos.**

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📡 Tendencias — energy
@@ -4282,3 +4282,139 @@ hay motor. El activo transportable es el CÓMPUTO, no el expediente.**
 ⚠️ **Conflicto registrado y NO resuelto:** cuántos estados de EE. UU. mantienen un EERS —
 **26 + DC** (Grist citando ACEEE) frente a **«más de 30»** (NCSL). Diferencias de definición;
 se declara el hecho de la derogación de Arizona, con fecha y votación, **no el recuento**.
+
+## T182 — ★★★ **Cuando la ley exige BALANCE DE MASAS, la oferta abierta que aparece implementa *BOOK-AND-CLAIM*: el software existente está construido sobre la figura jurídica que la norma excluye** (pase 34, 2026-12-06)
+
+La ley transferible del pase, y la más vendible. El modelo obligatorio de cadena de custodia para
+RFNBO en la UE es el **balance de masas**, y el *book-and-claim* **no se admite** —una nota que esta
+propia KB escribió en el pase 30 y dejó como pie de página del plano del certificado de atributo—.
+Medida la oferta abierta de este plano: `ChenAtomicArchitect/OAC-Fuel-Vault` (MIT, *«liquidity
+protocol»* para SAF), `ChenAtomicArchitect/OpenAeroCarbon` (*«decentralized settlement protocol»* para
+créditos de SAF) y `mrpejker/GreenWing` (credenciales verificables de cadena de suministro de SAF, sin
+licencia, dormido desde 2023-02-20). **Las tres modelan una cartera transferible.** ⇒ **El diagnóstico
+no es «falta software»: es «el software disponible implementa el modelo equivocado». Para un cliente
+regulado, tomar cualquiera de los tres es empezar por una arquitectura inadmisible.** Companion de
+`N194` de automotive (cuando la única interfaz del obligado es una cola, la oferta abierta es un
+cazador de huecos): **la oferta abierta no resuelve el deber, resuelve lo que es fácil de modelar.**
+
+## T183 — 🥇 **El contraejemplo de `T172`, que lo refina: el esquema puede especificar un CÓMPUTO y aun así no producir software, si el cómputo está licenciado CONTRA su reutilización** (pase 34, 2026-12-06)
+
+`T172` (pase 33) estableció que *un esquema publicado crea software sólo si especifica un cómputo; el
+que especifica una búsqueda en tabla produce una hoja de cálculo*. Este plano especifica un cómputo
+—intensidad de carbono por vía de producción, con factores, asignación y conversión de unidades— y la
+oferta abierta es cero. **La razón es la licencia del cómputo, no su forma.** `GREET` (Argonne
+National Laboratory, copyright de **UChicago Argonne, LLC**): licencia **basada en CC BY-NC 4.0 con
+la definición modificada**, **no se permite modificar ni descompilar el código fuente**, uso
+comercial sólo por acuerdo separado, y distribución en **Excel y .NET**. ⇒ 🔴 **`T172` se mantiene
+pero gana una condición: hay que preguntar no sólo *qué forma tiene el esquema* sino *qué concede el
+cómputo*. Un cómputo con concesión NEGATIVA es peor que un esquema sin software: bloquea
+activamente.**
+
+## T184 — 🔴 **La versión vinculante no es la versión descargable: el regulador adopta un fork del modelo y lo dice** (pase 34, 2026-12-06)
+
+`40BSAF-GREET` es la versión de GREET **adoptada por el Departamento del Tesoro de EEUU** para el
+crédito fiscal de combustible de aviación sostenible, y Argonne advierte explícitamente que el **R&D
+GREET puede no ser la versión adoptada por un programa regulatorio independiente**. ⇒ **Forma nueva
+de defecto de trazabilidad para esta flota: no es licencia ausente ni contradictoria, es
+BIFURCACIÓN NORMATIVA DECLARADA. El número que el cliente debe declarar sale de un binario distinto
+del que puede obtener. Antes de prometer un cálculo, hay que identificar la VERSIÓN que la norma
+nombra, y comprobar si es pública.**
+
+## T185 — 🥈 **El repositorio del Estado existe, es público, no concede nada y murió en 34 días — mientras el instrumento vivo es una planilla** (pase 34, 2026-12-06)
+
+`coteaibict/renovacalc`, declarado en su README *«Projeto em parceria com Embrapa, CTBE, MME e ANP»*:
+Java + Angular, **39.817 KB**, artefactos `anp-renovacalc-service-1.0.0.war` y `anp-renovacalc-client`,
+**creado 2018-04-18 y último push 2018-05-22**. Ausencia de licencia **comprobada 10/10 variantes
+sobre la rama `master` que `ls-remote` devuelve**. En paralelo, la herramienta operativa que la ANP
+publica para calcular la **Nota de Eficiência Energético-Ambiental (NEEA)** es una **planilla de
+cálculo**, y se somete a consulta pública *como planilla* (`PS/RenovaCalc/01/RENOVABIO/2026`, abierta
+el 17-08-2026, plazo prorrogado del 16-09 al **16-10-2026**). ⇒ 🔵 **Quinta confirmación de la flota
+de que el acto caro ya está pagado y el resultado se archiva — con una vuelta de tuerca: aquí el
+Estado SÍ escribió el software, lo publicó, y lo dejó morir sin concesión. La planilla ganó.**
+
+## T186 — 🔵 **`N188` invertido: UN concedente natural produce TRES recuentos de bytes, porque la grafía del nombre es parte del texto** (pase 34, 2026-12-06)
+
+`N188` (automotive) encontró **un** recuento de 1.090 B conteniendo **tres** textos distintos dentro
+de una organización (el año del copyright). Este es el caso inverso, dentro de **una sola cuenta
+personal**: cuatro repos `renovabio-*` miden **1.082 B / sha256 `3f321969bf16`** (concedente *«Alvaro
+Luz Alves Coutinho»*, 2026); `terrdiag` mide **1.079 B / `de3c33b18148`** (*«Álvaro L. A. Coutinho»*,
+con tilde y abreviado); `IEEE-Access-Framework` mide **1.071 B / `fd134019a5a8`** (concedente = el
+handle `alvarocoutinho`, año 2025). ⇒ 🔴 **Ni el recuento ni la cadena del concedente identifican. El
+recuento clasifica, el sha256 identifica, y el nombre del concedente es un campo libre que la misma
+persona escribe de tres formas. Registrar SIEMPRE recuento + sha256, nunca el nombre como clave.**
+
+## T187 — 🧪 **La primera excursión POR DEBAJO de la banda, y la lección es que un delta NETO es una SUMA de ediciones** (pase 34, 2026-12-06)
+
+`N189` enseñó a leer el exceso cuando un fichero de licencia mide **por encima** de la banda. Esta es
+la primera lectura **por debajo** en toda la serie: `hashgraph/guardian` mide **11.351 B** de
+Apache-2.0 contra la constante de la flota **11.357 B** (`apache/.github`, sha256 `c71d239df917`),
+es decir **−6 B**. Se diffeó en vez de suponerse, y el delta se descompone **exactamente** en dos
+ediciones de signo opuesto: **+1 B** por una línea en blanco añadida al inicio, y **−7 B** porque el
+apéndice tiene el concedente relleno — `Copyright [yyyy] [name of copyright owner]` (44 B) sustituido
+por `Copyright 2020 Hedera Hashgraph LLC` (37 B). ⇒ 🔵 **Un −6 podía ser un borrado de seis bytes y
+eran DOS cambios que casi se cancelan. El delta no acota ni siquiera el NÚMERO de ediciones. Leer
+siempre el diff, en los dos sentidos de la banda.** 🟢 **Y es el control positivo de `T175`** (el
+concedente como marcador de posición invalida la trazabilidad): aquí el marcador **sí** está relleno,
+con entidad y año, y el test de `T175` lo clasifica correctamente.
+
+## T188 — ⚠️ **Dos especies de ruido nuevas, las dos con diagnóstico de una sola consulta** (pase 34, 2026-12-06)
+
+**(1) El acrónimo que es un verbo inglés corriente.** `GREET model` devuelve **GH:89** y **ninguno de
+los doce primeros resultados es el modelo de Argonne**: el techo son 287 ★ de un repo de scrape de
+documentación, y el resto son *saludos* — reconocimiento facial que saluda y mueve un servo,
+generadores de felicitaciones, `greet-cli`, `Egg-Quality-Greeting`, una tarjeta de aniversario en
+OpenGL. ⇒ **El modelo computacional más importante del plano es inencontrable por nombre.** Distinto
+de la colisión de acrónimo (`ADR`, `IMDG`) porque el colisionante no es otro acrónimo: es una palabra
+común del idioma de búsqueda.
+**(2) El término jurídico capturado por la convención de nombres de los mecanismos de consenso.**
+`proof of sustainability` —que en este plano es **un documento legal que acompaña físicamente al
+lote**— devuelve **GH:107** dominado por *proof-of-stake*, *proof-of-capacity*, *proof-of-learning*,
+*proof-of-agent-work*, bonos verdes en Solidity y cadenas de créditos de carbono. ⇒ **El patrón
+`proof of X` pertenece a la criptografía, que lo inunda; el término legal homónimo no sobrevive a la
+consulta.**
+**(3) Y el complemento de `T141`, por si acaso:** el nombre del proveedor **no** devuelve nada del
+proveedor. `bioledger` **GH:22** y ninguno es la empresa de trazabilidad de biocombustibles: es una
+monocultura del prefijo *bio-* (bioinformática, residuos sanitarios, nutrición, biotecnología Web3,
+un cuaderno de campo naturalista). **`T141` dice que el nombre del producto del proveedor funciona
+como consulta; aquí falla, y falla por prefijo genérico.**
+
+## T189 — 🔵 **El motor dMRV permisivo más grande que existe no estaba en esta KB, después de cuatro planos de certificados y 33 pases** (pase 34, 2026-12-06)
+
+Censo previo, sobre los 8 ficheros seguidos: `Guardian` **KB:0**, `hashgraph` **KB:0**, `Hedera`
+**KB:0**. `hashgraph/guardian`: **Apache-2.0** (11.351 B, sha256 `e10c8402588f`), **147 ★, 192 forks,
+917.474 KB**, TypeScript, creado 2021-10-11, **push 2026-12-06 — el mismo día de esta pasada**, con
+badge de OpenSSF Best Practices. Su núcleo es un **Policy Workflow Engine** que convierte los
+requisitos de una metodología en un flujo **dMRV** y emite activos ambientales (créditos de carbono,
+certificados de energía renovable, certificaciones, divulgaciones). ⇒ 🔴 **Esta KB lleva cuatro planos
+de certificados (pases 25, 30, 32 y 33) y no tenía inventariado el mayor motor de flujo de
+verificación permisivo del mercado. La lección de método: censar el NOMBRE PROPIO de los motores de
+flujo, no sólo el vocabulario del deber.** 🟢 Y es tomable: **sirve para el expediente y la auditoría
+del plano, nunca para el saldo** (ver `T190`).
+
+## T190 — 🥇 **Las ocho reglas que hacen que un registro de certificados NO pueda servir en este plano, leídas de una implementación real** (pase 34, 2026-12-06)
+
+`namqi14/ISCC-Mass-Balancer` (TypeScript, **10.509 KB**, creada 2026-09-30, push **2026-11-30**,
+**0 ★, 0 forks**, **sin licencia** con ausencia comprobada 10/10 en `main`) es la única
+implementación de balance de masas del mundo abierto, y es un encargo de cliente. Su README declara
+ocho reglas hechas cumplir **en el servidor**: no mancomunar créditos entre sitios sin autorización;
+períodos de balance sin huecos y de **máximo 3 meses**; entrada que exige **ticket de báscula o
+albarán**; salida nunca superior a lo disponible más el chequeo formal **`B ≥ C`** al cierre;
+arrastre **limitado por el stock físico en ISCC EU y SIN límite en ISCC PLUS**; lotes fusionados que
+toman el valor GEI **MÁXIMO y no el promedio**; tolerancia de **0,5 %** entre stock contable y
+físico; y transferencia **sólo ISCC EU → ISCC PLUS, nunca al revés**. ⇒ 🔵 **Tres de las ocho son
+estructuralmente imposibles en un registro de certificados: el período que se CIERRA con aritmética,
+el límite por stock FÍSICO y la asimetría de degradación entre esquemas. Por eso la vertical de este
+plano es un software de BÁSCULA Y PERÍODO, no de cartera — y por eso `T182` ocurre.** **Lo vendible
+es esta especificación; el repositorio no se puede tomar.**
+
+## T191 — 🥈 **Por primera vez en once pasadas hay una cifra que pone precio al lado del VERIFICADOR, y viene de la clase de fuente más débil de esta KB** (pase 34, 2026-12-06)
+
+La flota lleva diez pasadas consecutivas rechazando cifras porque las casas dimensionan **al
+proveedor de software** y nadie dimensiona **al obligado ni al verificador**. Este plano rompe el
+patrón a medias: existe una línea de *servicios de auditoría de sostenibilidad de biocombustibles*
+estimada en **USD 1.120 M (2025)** → **USD 2.090 M (2035)**, con **USD 1.192 M para 2026** — es decir,
+**el coste de OPERAR la verificación, no el precio del software**. 🔴 **Pero la cifra proviene de las
+casas de market-research de menor calidad que esta KB ha registrado (Verified Market Reports /
+Market Research Intellect), y no hay segunda fuente independiente.** ⇒ **Se registra como la primera
+cifra del lado del verificador en once pasadas Y se etiqueta como no corroborada. No se cita a un
+cliente sin decir de dónde viene.**

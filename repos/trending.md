@@ -1,13 +1,53 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-06 — pase 34 (**el cómputo normativo del plano está licenciado CONTRA su reutilización: `GREET` es CC BY-NC 4.0 modificada, prohíbe la modificación y la descompilación, y la versión vinculante (`40BSAF-GREET`, adoptada por el Tesoro de EEUU) no es la que se descarga**; y el repositorio del Estado brasileño existe, es público, no concede nada y murió en 34 días)
+
+- 🥇 **El contraejemplo de la ley del pase 33, y la refina.** El pase 33 estableció que un esquema
+  publicado crea software sólo si especifica un **cómputo** y no una búsqueda en tabla. Aquí el
+  esquema **sí** especifica un cómputo —intensidad de carbono por vía, con factores, asignación y
+  conversión de unidades— **y aun así no hay implementación abierta**. ⇒ **La forma del esquema no
+  basta: hay que mirar la licencia DEL CÓMPUTO. `GREET` (UChicago Argonne, LLC) se distribuye bajo
+  licencia basada en CC BY-NC 4.0 con definición modificada, no permite modificar ni descompilar el
+  código, y el uso comercial exige acuerdo separado. Se publica en Excel y .NET.**
+- 🔴 **Y la versión que la norma usa no es la que se descarga.** `40BSAF-GREET` es la versión adoptada
+  por el Departamento del Tesoro de EEUU para el crédito fiscal de SAF, y Argonne advierte que el
+  R&D GREET puede no ser la versión adoptada por un programa regulatorio. **Tres barreras sobre el
+  mismo cómputo: no comercial, no modificable, y la vinculante es otra.**
+- 🔴 **`coteaibict/renovacalc`: el calculador del Estado, público, sin licencia, muerto en 34 días.**
+  README propio: *«Projeto em parceria com Embrapa, CTBE, MME e ANP»*. Java + Angular, **39.817 KB**,
+  artefactos `anp-renovacalc-service-1.0.0.war` y `anp-renovacalc-client`. **Creado 2018-04-18,
+  último push 2018-05-22.** Ausencia de licencia comprobada 10/10 variantes sobre `master`. Mientras
+  tanto el instrumento vivo que la ANP publica es una **planilla** (consulta
+  `PS/RenovaCalc/01/RENOVABIO/2026`, abierta 17-08-2026, plazo prorrogado 16-09 → **16-10-2026**).
+- 🟢 **Lo único permisivo y tomable del plano son cuatro paquetes de replicación MIT de un solo
+  investigador** (`alvarocoutinho`, 12 repos / 6 MIT): `renovabio-dissertacao`, `renovabio-art1-spatial`,
+  `renovabio-art2-causal`, `renovabio-art3-governanca`, los cuatro **1.082 B / sha256 `3f321969bf16`**,
+  los cuatro 0 ★, empujados en cuatro días consecutivos de julio de 2026. **Evalúan si la política de
+  certificación funciona; no operan la certificación.**
+- 🔵 **`N188` invertido y peor: un solo concedente natural, tres recuentos de bytes.** Los cuatro MIT
+  de arriba comparten recuento y sha (concedente *«Alvaro Luz Alves Coutinho»*), pero `terrdiag` mide
+  **1.079 B** (`de3c33b18148`, *«Álvaro L. A. Coutinho»*) e `IEEE-Access-Framework` mide **1.071 B**
+  (`fd134019a5a8`, concedente = el handle de GitHub, año 2025). **La grafía del nombre es parte del
+  texto, así que la cadena del concedente tampoco identifica.**
+- 🧪 **Primera excursión POR DEBAJO de la banda en toda la serie, diffeada en vez de supuesta.**
+  `hashgraph/guardian` mide **11.351 B** de Apache-2.0, **−6 B** contra la constante de la flota
+  (11.357 B / `c71d239df917`). El diff da dos ediciones de signo opuesto: **+1 B** (línea en blanco
+  inicial) y **−7 B** (`Copyright [yyyy] [name of copyright owner]`, 44 B → `Copyright 2020 Hedera
+  Hashgraph LLC`, 37 B). ⇒ **Un delta neto es una suma de ediciones, no una edición.**
+- 🟢 **Controles en el mismo bucle, exactos:** `rust-lang/rust` **1.068 B** `b71bd43a069c` y
+  `apache/.github` **11.357 B** `c71d239df917`. **13 ficheros de licencia leídos por bytes con
+  sha256; 19 slugs distintos pasados por `ls-remote` (17 reales + 2 controles negativos inventados,
+  los dos correctamente muertos); 3 ausencias de licencia comprobadas con la sonda de 10 variantes y
+  2 más con la de 6.**
 
 ## 2026-12-05 — pase 33 (**el método normativo del plano está en CC-BY-4.0 y su implementación en Apache-2.0, en la MISMA organización — y sólo una de las dos concede patentes**; y CUATRO cuerpos Apache-2.0 distintos en una ventana de CINCO BYTES, los cuatro medidos en esta pasada)
 

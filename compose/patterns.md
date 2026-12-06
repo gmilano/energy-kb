@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -4907,3 +4907,164 @@ resultado se archiva en papel.**
   1,5 % en 2026-2027) y en Norteamérica el deber se retira (Arizona, 4-0, 2026-07-08). Lo que se
   vende es la **asimetría** (`T181`).
 - ❌ **No ofrecer una cifra de mercado de este plano**: no existe (ver `intel/market.md`).
+
+## Recetas del pase 34 (2026-12-06) — la certificación de sostenibilidad del combustible renovable: el certificado que no se puede separar de la molécula
+
+**Regla de arquitectura que atraviesa las seis recetas:** el **flujo** se puede tomar prestado
+(`hashgraph/guardian`, Apache-2.0), el **cómputo** se debe reimplementar desde el método publicado
+(nunca tomar `GREET`: CC BY-NC 4.0 modificada, sin derecho de modificación) y el **saldo** se debe
+escribir (no existe implementación tomable: la única, `namqi14/ISCC-Mass-Balancer`, no tiene
+licencia). 🔴 **Y la prohibición transversal: no construir sobre *book-and-claim*. La norma europea no
+lo admite para RFNBO, y los tres repos abiertos del plano lo implementan (`T182`).**
+
+## Receta 116 — Libro mayor de balance de masas por sitio y período (EMEA)
+
+**El producto central del plano.** Qué se construye: un libro mayor que no es una cartera.
+
+- **Modelo de datos:** entidades `Sitio`, `Período` (sin huecos, máximo 3 meses), `Lote`,
+  `Transacción` y `Conversión`, con el **valor GEI por lote** como atributo propagable. Tomado de la
+  especificación leída en `namqi14/ISCC-Mass-Balancer` (ver `repos/foundations.md` del pase 34) —
+  **la especificación, no el código: el repo no tiene licencia.**
+- **Las ocho reglas, en el servidor y nunca en la interfaz:** autorización explícita para mancomunar
+  entre sitios; entrada que exige ticket de báscula o albarán; salida ≤ disponible en vivo; chequeo
+  formal `B ≥ C` al cerrar el período; arrastre limitado por stock físico en **ISCC EU** y sin límite
+  en **ISCC PLUS**; fusión que toma el **MÁXIMO** GEI y no el promedio; tolerancia **0,5 %** entre
+  stock contable y físico; transferencia **sólo EU → PLUS**.
+- **Cómo se cablea con lo permisivo:** el expediente de auditoría y el flujo de aprobación van sobre
+  el **Policy Workflow Engine de `hashgraph/guardian`** (Apache-2.0, 11.351 B, sha256
+  `e10c8402588f`); el **saldo** vive en el libro mayor propio y **no se tokeniza**. Guardian aporta
+  *quién declaró qué, cuándo y con qué prueba*; el libro mayor aporta *cuánto hay*.
+- **Por qué se vende:** hay **16.513 certificados ISCC válidos en 134 países** (dato de ISCC a
+  2026-10-01) y la contabilidad que todos ellos deben llevar se hace hoy en Excel. **El techo de
+  estrellas de todo el software abierto del plano es 1 ★.**
+
+## Receta 117 — Puente de doble reporte UDB + SICCRE para el operador español (EMEA / España)
+
+**La única ventana con fecha dura y obligación de reportar DOS VECES el mismo hecho.**
+
+- **El deber:** la **Union Database (UDB)** de la UE es el sistema centralizado de trazabilidad de
+  combustibles líquidos y gaseosos del transporte, con base en el **art. 28(2) y (4) de la Directiva
+  (UE) 2018/2001**, el **art. 18 del Reglamento de Ejecución (UE) 2022/996** y el **art. 31a de la
+  Directiva (UE) 2023/2413**. Todos los operadores económicos de la cadena registran sus
+  transacciones, y **las auditorías inicial y de seguimiento comprueban el uso de la UDB y el balance
+  de masas correspondiente a las transacciones cerradas en la plataforma**.
+- **La capa nacional:** el **Real Decreto 611/2026, de 22 de julio** (BOE 23-07-2026, **en vigor el
+  1 de enero de 2027**) crea el **SICCRE**, plataforma única española de trazabilidad, origen y
+  sostenibilidad de los combustibles renovables del transporte, **en sustitución del SICBIOS**. Su
+  disposición transitoria regula la remisión de información **a la UDB y al SICCRE**.
+- **Qué se construye:** un adaptador de doble asiento con **conciliación** — un hecho, dos destinos,
+  y un informe de divergencias que es el entregable que el operador no tiene. Más la aritmética del
+  RD: comparador fósil **94 gCO2eq/MJ**, tope de cultivos alimentarios y forrajeros en el **7 %** de
+  la energía suministrada al transporte, anexo I parte B limitado al **1,7 %**, y subobjetivos de
+  avanzados del **4 % (2027)**, **5,5 % (2030)** y **11 % (2040)**.
+- ⚠️ **Frontera declarada:** la orden ministerial que desarrolla el SICCRE estaba en **borrador** a
+  audiencia pública (MITECO), con alegaciones cerradas el **15-09-2026**; el esquema de datos final
+  **no se ha leído**. Vender el adaptador con el esquema como parámetro, no como constante.
+
+## Receta 118 — Expediente del auditor tercero independiente con los plazos de EMTS en código (North America)
+
+**La región con el régimen de verificación más codificado del mundo, y `EMTS RIN reporting` = GH:0.**
+
+- **Los roles y el deber, en 40 CFR 80 subparte M:** el **auditor tercero independiente** debe
+  registrarse ante la EPA y **obtener un identificador de empresa antes de auditar** (§ 80.1471), y
+  presentar **un QAP general y al menos un QAP específico de vía** para aprobación (§ 80.1472).
+- **Los plazos, que son el producto:** la información de lote se presenta en **EMTS dentro de 5 días
+  hábiles** desde la asignación del RIN; ventas, separaciones y retiros, **5 días hábiles**; compras,
+  **10**. Un **RIN problemático (PIR)** se notifica a la EPA por la línea de soporte de EMTS y al
+  generador por escrito **dentro de 5 días hábiles** desde su identificación, con explicación inicial.
+- **Qué cambió en 2026:** la regla de estándares publicada el **1 de abril de 2026** (*Federal
+  Register* 2026-06275, 91 FR 16388-16500) pasa el registro del auditor de anual a **bienal** por
+  considerarlo más apropiado, y relaja la frecuencia de visitas a agregadores de materia prima
+  respecto del requisito previo de **200 días**.
+- **Qué se construye:** una máquina de estados de plazos con reloj de días hábiles, generación del
+  expediente QAP y detección de PIR — y, por el hallazgo del **Inspector General de la EPA** sobre
+  **riesgo de conflicto de interés del auditor QAP**, un registro de independencia por encargo.
+- 🟢 **Por qué aquí:** es el único régimen del plano donde cada obligación tiene un plazo numérico
+  citable, y por tanto el único donde el software puede *probar* cumplimiento en vez de describirlo.
+- ⚠️ **Frontera:** el intervalo exacto que sustituye a los 200 días **no se leyó** del texto de la
+  regla; se cita el cambio, no el número nuevo.
+
+## Receta 119 — Reimplementación auditada del cómputo RenovaCalc, desde el método publicado (LATAM / Brasil)
+
+**El único esquema completo de la región, y su cómputo es una planilla.**
+
+- **El deber y su aritmética:** `RenovaCalc` calcula la intensidad de carbono del biocombustible y
+  determina la **Nota de Eficiência Energético-Ambiental (NEEA)** de las unidades productoras e
+  importadoras. El factor de emisión del CBIO se obtiene como
+  **`Fator de Emissão de CBIO = NEEA × % Vol. Elegível × Massa Específica × PCI`**.
+- **La escala:** meta nacional **2026 de 48,09 millones de CBIOs**, repartida entre distribuidores,
+  con descuentos por contratos de largo plazo y arrastre de saldos de 2025; el cumplimiento de las
+  metas individuales de 2026 vence el **31 de diciembre de 2026**.
+- **Qué se construye:** el cómputo **reimplementado desde la planilla y la documentación de la
+  consulta pública** (`PS/RenovaCalc/01/RENOVABIO/2026`, abierta 17-08-2026, plazo prorrogado del
+  16-09 al **16-10-2026**), con prueba de equivalencia planilla↔código caso por caso y un informe de
+  divergencias. 🔴 **No se parte de `coteaibict/renovacalc`** (Embrapa/CTBE/MME/ANP, Java+Angular,
+  39.817 KB): **no tiene licencia** —ausencia comprobada 10/10 en `master`— y está **parado desde
+  2018-05-22**. Sirve como documentación del cómputo, no como base.
+- **Lo que sí se toma:** los cuatro paquetes de replicación **MIT** de `alvarocoutinho`
+  (`renovabio-dissertacao`, `renovabio-art1-spatial`, `renovabio-art2-causal`,
+  `renovabio-art3-governanca`, los cuatro 1.082 B / sha256 `3f321969bf16`) para **evaluar si el
+  esquema funciona** — diagnóstico espacial, inferencia causal del impacto en emisiones y
+  gobernanza. Es la capa de *policy analytics*, vendible al regulador y al gran emisor.
+
+## Receta 120 — Expediente ISPO para bioenergía de palma, con la fecha dura puesta (APAC / Indonesia)
+
+**La obligación más nueva del plano, y nace con plazo.**
+
+- **El deber:** el **Reglamento ESDM 3/2026** hace **obligatoria la certificación ISPO** para los
+  productores de biodiésel y demás bioenergía de base palma (alcance declarado: biodiésel, biogás y
+  biomasa). Vigente desde su promulgación y **plenamente exigible el 20 de marzo de 2027**.
+- **La escala:** ISPO cubría ~**6,5 millones de hectáreas**, ~**39 %** del área plantada (dato a mayo
+  de 2025); la asignación de biodiésel de palma para 2026 se fijó en **15,65 millones de kilolitros**.
+- **Qué se construye:** el expediente de certificación con trazabilidad hasta la parcela y el
+  calendario de exigibilidad — el mismo libro mayor de la Receta 116 con el esquema ISPO como
+  parámetro, no un producto distinto.
+- ⚠️ **Frontera declarada y NO promediada:** el nivel de mezcla está **en conflicto entre fuentes** —
+  un informe del USDA FAS sostiene que el mandato se elevó de **B40 a B50 en julio de 2026**,
+  reportes de enero de 2026 dicen que **B50 se descartó** para el año, y un análisis posterior afirma
+  que en 2026 continuó el **B40 obligatorio sin B50 nacional**. **No se promedia y no se cita un
+  nivel: se cita el deber de certificar, que no depende del nivel de mezcla.**
+
+## Receta 121 — Capa de flujo dMRV sobre Guardian, con el saldo deliberadamente FUERA (Global)
+
+**La receta de arquitectura, y la que evita el error que `T182` describe.**
+
+- **Qué se toma:** `hashgraph/guardian` (Apache-2.0, **11.351 B**, sha256 `e10c8402588f`, 147 ★, 192
+  forks, 917.474 KB, push 2026-12-06, badge OpenSSF Best Practices). Su **Policy Workflow Engine**
+  convierte los requisitos de una metodología en un flujo **dMRV** con roles, evidencias y rastro de
+  auditoría. **Entra en esta KB en este pase: censo previo `Guardian`/`hashgraph`/`Hedera` = KB:0.**
+- **Qué NO se le pide:** llevar el saldo. Guardian emite **activos digitales transferibles**; este
+  plano exige **balance de masas por sitio y período con límite por stock físico**. 🔴 **Montar el
+  saldo del plano sobre un activo transferible reproduce exactamente el error de `OAC-Fuel-Vault`,
+  `OpenAeroCarbon` y `GreenWing`, y produce una arquitectura que la norma europea no admite.**
+- **La frontera, dicha al cliente en una frase:** *Guardian certifica el expediente; el libro mayor
+  certifica la molécula.* Dos componentes, dos licencias, una integración — y la integración es el
+  entregable.
+- **Y el aviso de provenencia que vale para las tres regiones con esquema:** registrar por lote el
+  **identificador original del documento de la autoridad, la URL de la fuente y el SHA-256 de ese
+  fichero**, como hace el `DATA_NOTICE.md` que la flota ya premió en automotive. **Es lo que
+  convierte material público disperso en algo que un cliente regulado puede usar.**
+
+## Qué **no** proponer en este plano (medido en el pase 34)
+
+- 🔴 **Nada construido sobre *book-and-claim* para RFNBO.** La norma europea no lo admite; es la
+  arquitectura de los tres repos abiertos del plano. (`T182`)
+- 🔴 **No tomar `GREET` como motor.** CC BY-NC 4.0 **modificada**, copyright de UChicago Argonne LLC,
+  **sin derecho de modificación ni descompilación**, uso comercial por acuerdo separado. Y la versión
+  que la norma estadounidense nombra para el crédito de SAF (`40BSAF-GREET`) **no es la que se
+  descarga**. (`T183`, `T184`)
+- 🔴 **No tomar `namqi14/ISCC-Mass-Balancer` ni `coteaibict/renovacalc` como punto de partida.** Los
+  dos son públicos y **sin licencia**, con ausencia comprobada variante por variante. Del primero se
+  toma la **especificación**; del segundo, la **documentación del cómputo**.
+- 🔴 **No prometer una cifra de mercado del plano.** No existe para el software de trazabilidad. Las
+  adyacentes miden otra cosa y dispersan: ensayos de biocombustibles **USD 3,08 Bn (2026)** → 4,23 Bn
+  (2030) al 8,2 %; ensayo e inspección **USD 889,1 M (2025)** → 1.633,51 M (2033) al 7,9 %;
+  plataformas de comercio de certificados de biometano **USD 222,0 M (2026)**. (`T191`)
+- 🔴 **No vender certificación obligatoria donde no existe.** En **India** no hay requisito
+  obligatorio de certificación de intensidad de carbono para biocombustibles puestos en el mercado
+  interno (USDA FAS, informe de julio de 2026), y la importación de biocombustibles para mezcla está
+  **prohibida**. En **Colombia** la acreditación RSB/ISCC aparece como **recomendación** de OLADE, no
+  como exigencia legal.
+- ⚠️ **No tratar el nombre del concedente como clave de trazabilidad.** Una sola persona produjo tres
+  recuentos de bytes distintos según cómo escribió su nombre. Registrar recuento **y** sha256.
+  (`T186`)

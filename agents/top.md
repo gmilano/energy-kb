@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🎯 Agentes AI — energy
@@ -2147,3 +2147,64 @@ lo son.** Regla corregida: **no ordenes por estrellas NINGUNA consulta corta, en
 lee `total_count` y el recuento en plano.** El resto de `CAE`: `caesium-image-compressor`
 (6.534 ★), `caelestia-dots` (4.807 ★) y `OCCT` (3.250 ★, *computer-aided engineering*) — **el
 acrónimo del certificado español es incensable.**
+
+## Pase 34 (2026-12-06) — la certificación de sostenibilidad del combustible renovable: **la capa agéntica es CERO medido, y la oferta abierta que sí existe implementa el modelo de cadena de custodia que la norma EXCLUYE**
+
+> Se declara lo que **no** era virgen en vez de revenderlo: `methane` KB:6, `OGMP` KB:6 y `LDAR` KB:1
+> ya estaban (planos del pase 28 y del upstream), y la **hoja de ruta europea `COM(2026) 501`** del 3
+> de junio de 2026 está en esta KB desde el sexto pase, con su número de documento y sus tres
+> pilares (`hoja de ruta` KB:39). **Nada de eso se revende aquí.**
+> Lo virgen, medido ANTES de buscar y sobre los 8 ficheros seguidos: `biofuel` **KB:0**,
+> `biocombustibles` **KB:0**, `ISCC` **KB:0**, `biodiesel` **KB:0**, `HVO` **KB:0**, `SAF` **KB:0**,
+> `feedstock` **KB:0**, `GREET` **KB:0**, `BioGrace` **KB:0**, `ILUC` **KB:0**, `RenovaBio` **KB:0**,
+> `CBIO` **KB:0**, `RFS` **KB:0**, `RIN` **KB:0**, `LCFS` **KB:0**, `UDB` **KB:0**, `EUDR` **KB:0**,
+> `biometano` **KB:0**, `FuelEU` **KB:0**, `CORSIA` **KB:0**, `ReFuelEU` **KB:0**, `mass balance`
+> **KB:0**, `chain of custody` **KB:0**, `esquema voluntario` **KB:0**, `organismo acreditado`
+> **KB:0**, `acreditación` **KB:0**, `inspection body` **KB:0**.
+> ⚠️ **Y la corrección que casi mató el plano, y fue un PLURAL:** `balance de masa` KB:0 — pero
+> **`balance de masas` KB:2** y **`book-and-claim` KB:2**, las cuatro en las MISMAS DOS LÍNEAS
+> (`intel/market.md:2879` y `:2899`), escritas en el **pase 30** como nota jurídica del plano del
+> *certificado de atributo*: «el modelo obligatorio de cadena de custodia para RFNBO es el **balance
+> de masas**, y **no se admite *book-and-claim***». ⇒ **El plano estaba virgen COMO DEBER y cubierto
+> COMO NOTA AL PIE del plano vecino. Censar sólo el singular habría devuelto cero y habría sido
+> falso.** (Compañero del `N197` de automotive: un deber sin oferta propia ya suele ser un campo del
+> esquema del deber vecino.)
+
+### ⚠️ Advertencia de conteo: la capa agéntica de este plano es **CERO**, y lo que sigue son *vecinos*
+
+**No hay un solo agente de este plano.** Medido con `search/repositories`, cada cifra `GH:`:
+`mass balance biofuel` **GH:0**, `chain of custody biofuel` **GH:0**, `Union Database biofuels`
+**GH:0**, `proof of sustainability biofuel` **GH:0**, `LCFS carbon intensity` **GH:0**,
+`renewable identification number RIN` **GH:0**, `EMTS RIN reporting` **GH:0**, `biomethane mass
+balance` **GH:0**, `GHG calculation biofuel` **GH:0**, `voluntary scheme audit sustainability`
+**GH:0**, `ISCC EU` **GH:0**, `biomethane certificate` **GH:0**, `CBIO biocombustivel` **GH:0**.
+Y donde hay algo, es de una sola cifra: `ISCC mass balance` **GH:1**, `biofuel certification`
+**GH:1**, `carbon intensity fuel pathway` **GH:1**, `RED II compliance` **GH:1**, `RED III
+compliance` **GH:2**, `biofuel traceability` **GH:3**, `RenovaCalc` **GH:5**, `RenovaBio` **GH:10**.
+🔴 **El techo de estrellas de TODO el plano es 1 ★ — y ese 1 ★ es un homónimo** (`BrunaDewes/renovabio`,
+una app de control de residuos orgánicos que sólo comparte el nombre). **Siete esquemas nacionales o
+supranacionales obligatorios, 16.513 certificados ISCC válidos en 134 países, y un techo de una
+estrella.**
+
+Las cuatro filas siguientes son **vecinas del plano, no agentes del plano**, y se publican como
+vecinas:
+
+| Repo | Licencia (medida por bytes) | ★ | Último push | Qué es, y por qué es vecino y no del plano |
+|---|---|---|---|---|
+| [`hashgraph/guardian`](https://github.com/hashgraph/guardian) | Apache-2.0, **11.351 B**, sha256 `e10c8402588f` | 147 | 2026-12-06 | **Policy Workflow Engine** que convierte el requisito de una metodología en un flujo **dMRV** (medición, reporte y verificación digital) y emite activos ambientales. Es el motor permisivo más grande que toca este plano — pero su modelo es el **activo digital transferible**, no el balance de masas por sitio y período. |
+| [`sandialabs/BenSAF`](https://github.com/sandialabs/BenSAF) | BSD-3-Clause, **1.515 B**, sha256 `71db791d0d42` | 0 | 2026-07-13 | *Benefits of Sustainable Aviation Fuel*, de un **laboratorio nacional** (Sandia). Permisivo e institucional, pero evalúa beneficios: no lleva cadena de custodia. |
+| [`BasemEr/SAF_GNN`](https://github.com/BasemEr/SAF_GNN) | MIT, **1.064 B**, sha256 `3920c2eb63c0` | 1 | 2026-08-25 | Red neuronal de grafos multi-tarea para **predecir propiedades** de SAF. Es química computacional, no certificación. |
+| [`eteka/biojet-intel-node`](https://github.com/eteka/biojet-intel-node) | MIT, **1.062 B**, sha256 `a4bf1ccf5517` | 0 | 2026-12-05 | Plataforma de inteligencia de mercado de SAF **de Nigeria**. 🟢 **Único artefacto de ÁFRICA que este plano produjo**, y se publicó el día anterior a esta pasada. Es inteligencia de mercado, no trazabilidad. |
+
+### 🔴 El hallazgo agéntico del pase es una ASIMETRÍA LEGAL, no una ausencia
+
+La oferta abierta que sí aparece sobre combustibles sostenibles **implementa *book-and-claim*
+tokenizado**: [`ChenAtomicArchitect/OAC-Fuel-Vault`](https://github.com/ChenAtomicArchitect/OAC-Fuel-Vault)
+(MIT, **1.084 B**, sha256 `491c72f01cc6`, 1 ★) se describe como *«liquidity protocol»* para oferta de
+SAF, su hermano `OpenAeroCarbon` como *«decentralized settlement protocol»* para créditos de SAF, y
+[`mrpejker/GreenWing`](https://github.com/mrpejker/GreenWing) (**sin fichero de licencia**, ausencia
+comprobada en `main`, 2 ★, dormido desde 2023-02-20) como credenciales verificables de cadena de
+suministro de SAF. 🔴 **Y esta KB ya tenía escrito, desde el pase 30, que para RFNBO el
+*book-and-claim* NO SE ADMITE.** ⇒ **La oferta abierta de este plano implementa justamente el modelo
+que la norma excluye. No es que falte software: es que el software que hay está construido sobre la
+figura jurídica equivocada.** Se escribe como `T182`.
