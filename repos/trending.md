@@ -9,6 +9,73 @@ updated: 2026-12-07
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-07 — pase 36 (**el canal que la ley obliga está correctamente licenciado Apache-2.0 y ARCHIVADO; el bypass que la ley no contempla está vivo, es 5,1× mayor y su cumbre está cerrada por dos razones NUEVAS — un CC BY-NC de 499 ★ y una licencia con TOPE DE 5 USUARIOS**; y la capa tomable no está en las estrellas sino en el PARSER)
+
+### El censo, y la forma es el hallazgo
+
+| | Censo | Techo ★ | Licencia del techo | Referencia |
+|---|---|---|---|---|
+| **Canal sancionado** (`greenbutton` 97 + `OpenESPI` 27 + `consumer data right energy` 5) | **129** | 40 ★ | GPL-3.0 (y es un **scraper**) | 🔴 **archivada** |
+| **Bypass** (`dsmr` 446 + `P1 smart meter` 207) | **653** | **499 ★** | 🔴 **CC BY-NC 4.0** | 🟢 push de hoy y ayer |
+
+**5,1× en volumen · 12,5× en techo.** Y `ndokter/dsmr_parser` **solo** (133 ★) supera a **toda la
+organización del estándar sumada** (Green Button Alliance, 16 repos, **113 ★**).
+
+### Lo nuevo de este pase, por orden de importancia
+
+**1. 🔴 Dos formas de cierre comercial NUEVAS en la cumbre, 972 ★ sumados, ambas movidas en 48 h.**
+
+| Repo | ★ | Licencia **leída en bytes** |
+|---|---|---|
+| [dsmrreader/dsmr-reader](https://github.com/dsmrreader/dsmr-reader) | **499** | **CC BY-NC 4.0** — 13.754 B / `sha256 603a3d10a306` |
+| [UtilitechAS/amsreader-firmware](https://github.com/UtilitechAS/amsreader-firmware) | **473** | **Fair Source License 0.9**, «**Use Limitation: 5 users**» — 1.905 B / `sha256 3d1aa1d0fe46` |
+
+**`CC BY-NC` sobre código es la TERCERA aparición en esta flota** (`GREET` en el pase 34,
+`tire-tread-depth-estimator` en automotive) y **la primera en el repo nº 1 de un plano entero**.
+⇒ Confirma `1075-R1` a escala nueva: **es PEOR que no tener licencia, porque un escáner lo registra
+como "licenciado" y el build pasa.**
+★★ Y Fair Source 0.9 aporta la **séptima forma de la taxonomía: `CAPS` — la permisión es un
+ESCALAR** (`T211`). Indetectable por `license.spdx_id` (devuelve `NOASSERTION`); **hay que leer el
+número**.
+
+**2. 🔴 La organización del estándar se archivó a sí misma, y la secuencia de fechas prueba que fue
+deliberado.** `OpenESPI-GreenButton-Java` **creado 2025-06-30** → los tres Java núcleo
+**archivados 2025-07-01**, un día después. Resultado a 17 meses: `OpenESPI-Common-java` (archivado)
+**30 ★ / 59 forks** contra el sucesor **4 ★ / 2 forks** — **29,5× menos forks**. ⇒ **La comunidad
+quedó en los muertos y los tutoriales apuntan ahí** (`T209`).
+
+**3. 🟢 La regla de compra, y es nueva en esta KB: en el bypass, tomar del MEDIO de la distribución.**
+Del 133 ★ hacia abajo son **parsers y bibliotecas** —sin producto alrededor, sin nada que
+monetizar— y **7 de 9 son MIT o Apache-2.0**: `ndokter/dsmr_parser` 133 ★ MIT (1.089 B /
+`30d74a38563c`) · `mmakaay/dsmr-reader-for-esphome` 83 ★ MIT · `lvzon/dsmr-p1-parser` 60 ★
+**Apache-2.0** (11.357 B / `b40930bbcf80`) · `nrocco/smeterd` 32 ★ MIT (1.059 B / `701db7bea86e`) ·
+`svrooij/smartmeter2mqtt` 31 ★ MIT (1.074 B / `7a87a4d246d6`) · `mp3llll/iec-p1-esphome-3phase` 31 ★
+MIT (1.096 B / `65903ca40507`) · `ruudverheijden/node-p1-reader` 29 ★ MIT (1.082 B / `bea13f4c8fa0`).
+⇒ **La capa abierta no está donde están las estrellas** (`T212`).
+
+**4. ⚠️ Sin licencia en el medio alto, y con forks que no lo comprobaron.**
+`zuidwijk/dsmr` 227 ★ y `matthijskooijman/arduino-dsmr` 145 ★ **con 125 forks**: ausencia probada con
+**10 sondas cada uno** (5 nombres de fichero × 2 ramas) en `raw.githubusercontent.com`.
+
+**5. 🟢 Cuarta confirmación de que el byte no es identidad — y ahora en la banda APACHE, en su
+longitud canónica.** Dos cuerpos de **11.357 B EXACTOS** con `sha256` distinto
+(`b40930bbcf80` ≠ `c71d239df917`) más un tercero a un byte (`11.358` / `cfc7749b96f6`).
+**La banda Apache de este pase contiene tres cuerpos distintos. Citar el `sha256` o no citar nada**
+(`T213`).
+
+**6. ★★ El Estado australiano mantiene la BANCA y archivó la ENERGÍA, en el mismo org y con la misma
+licencia.** `ConsumerDataRight` (Commonwealth of Australia, MIT): seis repos vivos con push
+2026-10-15 y **`mock-data-holder-energy` archivado el 2023-11-29**, 4× menos estrellas que el
+bancario. ⇒ **Comprobar `archived` por REPO, nunca por organización** (`T214`, y refina `N240` de
+automotive).
+
+**7. ⚠️ LATAM: el censo de `ANEEL` (691) es engañoso y hay que decirlo.** Atribuido por estrellas, es
+un censo de **TARIFAS**, no de acceso a datos: `vodikus/ha_tarifas_energia_brasil` 36 ★
+(`NOASSERTION`), `clyra/tarifa-energia-br` 12 ★ sin licencia, `manbomb/valor-medio-kwh-aneel` 7 ★ sin
+licencia, `mpfarias/tarifas-energia-api` 6 ★ sin licencia. **Todo consume el dato PÚBLICO de tarifas;
+nada toca el dato PRIVADO de consumo** — porque la `REN 1.175/2026` aún no vence.
+`open energy aneel` → **2 repositorios**.
+
 ## 2026-12-07 — pase 35 (**el registro público con API de lectura produce MUCHOS repositorios PEQUEÑOS, no pocos grandes: 35 reales con techo de 5 ★ — la forma exactamente inversa de la que automotive midió para un deber que EMITE**; y `NOASSERTION` resuelve a una licencia cuyo estado POR OMISIÓN es propietario)
 
 - 🥇 **La forma de la oferta es el hallazgo, y sólo se ve comparando dos KB de la flota.** El pase 31

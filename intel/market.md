@@ -1491,6 +1491,50 @@ energética y dos regímenes de obligatoriedad**. No existe ninguna pieza abiert
 el terreno donde la UE ya tiene datos declarados y vigilantes que los auditan** (los tres `*-watch`
 de este pase). El estudio que ya sepa leer EPREL llega con la pieza escrita.
 
+
+#### 🆕 Pase 36 (2026-12-07) — North America · el acceso al dato de consumo: **el deber es AMBIGUO POR DISEÑO — una utility puede decir «Green Button» con verdad ofreciendo sólo un botón de descarga**
+
+**El estándar.** «Green Button» es el nombre comercial de **NAESB REQ.21 ESPI**, versión **v3.3
+(septiembre de 2022)**, con certificación complementaria **DOE DataGuard** para manejo de datos.
+
+🔴 **El hallazgo regulatorio de la región, y es una ambigüedad explotada:** el estándar tiene **dos
+formas** y ambas se anuncian con el mismo nombre.
+
+| Forma | Qué es | Qué permite a un tercero |
+|---|---|---|
+| **Download My Data (DMD)** | el titular **descarga un fichero** XML | **nada automatizable**: el tercero depende de que el cliente le mande un adjunto |
+| **Connect My Data (CMD)** | **API OAuth 2.0** con autorización delegada | acceso programático continuo, revocable |
+
+★★ **Una utility puede afirmar literalmente que «ofrece Green Button» implementando sólo DMD.** El
+nombre no distingue el fichero de la API. ⇒ **Para un *engagement* en esta región, la primera
+pregunta de descubrimiento no es «¿tiene Green Button?» sino «¿tiene CMD en producción, con
+*sandbox* y registro de terceros?».** La diferencia entre las dos respuestas es la diferencia entre
+un producto y un formulario.
+
+**No hay deber federal.** El acceso al dato de consumo se manda por **comisión estatal**, utility por
+utility. ⇒ **Aplica directamente `N236` de automotive (pase 31): federal ⇒ una regla y un artefacto
+nacional; estatal ⇒ 50 esquemas y el censo se desploma.** Aquí es estatal, y el censo del canal
+sancionado es **129 repos con techo de 40 ★**, consistente con la predicción.
+
+**Estado del despliegue, y es desigual hasta dentro de un mismo grupo** (fuente: guías de un vendedor
+de acceso a datos, *secundaria y con fechas inconsistentes* — se registra como indicio, no como
+hecho):
+- **Consumers Energy (Michigan)**: CMD vía UtilityAPI, certificado NAESB REQ.21 ESPI **v3.3**.
+- **Xcel Energy (Minnesota)**: CMD con **OAuth 2.0** para datos de intervalo y facturación.
+- **National Grid (NY / Brooklyn Union Gas)**: CMD **en beta**; el tercero debe firmar un *Data
+  Security Agreement* y pasar *sandbox* antes de producción.
+- **Unitil (New Hampshire)**: API CMD **en pruebas**, sin OAuth en producción; objetivo 2025-2026.
+- **Public Service Co. of North Carolina**: CMD **anunciada para 2026-2027**, no viva.
+- **Hawaiian Electric**: CMD en desarrollo, con cuentas y datos restringidos.
+
+⚠️ **Los plazos se contradicen entre sí** (Unitil apunta a 2025-2026, PSNC a 2026-2027) y provienen de
+páginas comerciales. **Verificar con cada utility o con la Green Button Alliance antes de
+comprometer un calendario.**
+
+🟢 **Lo vendible aquí, y es inmediato:** el **expediente de habilitación de tercero** —registro ante
+la utility, paso de *sandbox*, *Data Security Agreement*, alineación con DataGuard— es un entregable
+repetible que **no existe como software abierto** y que todo cliente que quiera leer consumo en
+EE. UU. debe producir **una vez por utility**. Ver `Receta 131`.
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -3246,6 +3290,57 @@ terminación (`Receta 122`). Y una tercera, que ya tiene demanda demostrada por 
 espontánea de tres vigilantes en cuatro días: **el servicio de auditoría de lo declarado**
 (`Receta 124`).
 
+
+#### 🆕 Pase 36 (2026-12-07) — EMEA · el acceso al dato de consumo: **la única región que convirtió la revocación en un ROL INSTITUCIONAL con nombre propio — y ese rol tiene cero software en el mundo**
+
+**La norma.** Reglamento de Ejecución **(UE) 2023/1162, de 6 de junio de 2023**, sobre requisitos de
+interoperabilidad y procedimientos no discriminatorios y transparentes de **acceso a los datos de
+medición y de consumo**, en desarrollo de la Directiva (UE) 2019/944.
+
+**Qué cubre, y es más de lo que se suele asumir:** datos **validados históricos** *y* datos **no
+validados casi en tiempo real** — el titular puede obtener los segundos del sistema de medición
+inteligente **si los solicita**.
+
+**Los tres roles** (ver `T208` para la cadena completa):
+
+| Rol | Deber |
+|---|---|
+| `Permission Administrator` | concede y **revoca** permisos a *eligible parties* a petición del titular, sin demora innecesaria |
+| `Metered Data Administrator` | pone los datos validados a disposición por interfaz en línea, de forma no discriminatoria; **debe DEJAR de transferir** tras una revocación |
+| `Data Access Provider` | facilita el acceso técnico y **publica los procedimientos** |
+
+🔴 **Medición: `permission administrator energy` → 0 repositorios. `AMCD metering consumption data`
+→ 0.** La guía de implementación basada en **CIM** aprobada por el **ICTC de ENTSO-E**
+(*Implementation Guide — access to metering and consumption data*) **no tiene implementación abierta
+localizable**. El modelo de referencia común —del que depende toda la interoperabilidad— existe como
+PDF y no como código.
+
+★★ **La pieza jurídica más interesante de la región, y abre un riesgo que el sector energético no
+suele mirar:** el **considerando 16** señala que un contador inteligente puede constituir **equipo
+terminal**, de modo que el **artículo 5(3) de la Directiva ePrivacy** puede aplicarse a ciertos
+métodos de acceso. ⇒ **El mismo acto de lectura puede estar gobernado a la vez por derecho
+energético, por el RGPD y por ePrivacy.** Un diseño que sólo satisface la norma energética puede
+incumplir ePrivacy. **Es un argumento de venta de arquitectura, no de cumplimiento.**
+
+**Implementación nacional medida — Irlanda, la más explícita:** la CRU (Commission for Regulation of
+Utilities) tramitó un **Smart Meter Data Access Code** (decisión `CRU202516`, código `CRU202517`,
+propuesta previa `CRU202494` de **2024-08-27**). `smart meter data access code
+in:name,description` → **1 repositorio** en el mundo.
+
+**Lo que sí tiene software en la región, y está en el bypass:** Luxemburgo
+(`NEXXTLAB/go-smarty-reader`, 11 ★, GPL-3.0), Reino Unido vía Glowmarkt/SMETS2
+(`AeroXuk/GlowmarktApi`, 4 ★, **MIT**, 1.064 B / `sha256 8fa05551f870`), e Israel
+(`mp3llll/iec-p1-esphome-3phase`, 31 ★, **MIT** — contadores IEC Kaifa trifásicos). Y **el ecosistema
+`dsmr` —446 repos— es de origen neerlandés y belga**: nació del puerto **P1** obligatorio en los
+contadores de esos países.
+
+🔵 **El dato de contexto regional, por si se cita:** la Comisión publicó una **Hoja de Ruta
+Estratégica para la Digitalización y la IA en el Sector Energético el 3 de junio de 2026** (tres
+pilares: *Energy for AI*, *Digitalisation and AI for the Energy System*, *Data for AI and the Energy
+System*), acompañada de una declaración de intenciones de catorce asociaciones industriales
+europeas, con acuerdo modelo previsto para el segundo semestre de 2026. Se reporta además una
+propuesta de modificación del Reglamento del Mercado Eléctrico de **2026-07-17**. ⚠️ **Todo
+secundario** — `eur-lex.europa.eu` sigue devolviendo 403 del proxy, cuarta confirmación de `N143`.
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -4960,6 +5055,59 @@ regulaciones indias de 2026.
 **expediente de catálogo multi-jurisdicción con las fechas como parámetro fechado, no como constante
 compilada** (`Receta 127`) — exactamente la forma que esta KB viene recomendando desde el pase 24.
 
+
+#### 🆕 Pase 36 (2026-12-07) — APAC · el acceso al dato de consumo: **la región con el régimen estatutario más maduro del mundo (vivo desde 2022) y un plazo que venció HACE SIETE DÍAS — y el Estado archivó justo la pieza energética**
+
+**El régimen.** Australia, **Consumer Data Right (CDR)**, creado por la **Parte IVD de la
+*Competition and Consumer Act 2010*** y extendido de banca a electricidad por la *Consumer Data
+Right (Energy Sector) Designation*. **Vivo en el National Electricity Market desde noviembre de
+2022** — el régimen de portabilidad de datos energéticos más antiguo en producción de los medidos
+en esta KB.
+
+★★ **La arquitectura de roles es única y hay que entenderla antes de proponer nada:**
+
+| Parte | Rol | Puede responder a una petición del consumidor |
+|---|---|---|
+| **Comercializadores (retailers)** | *data holder* **primario** | ✅ sí |
+| **AEMO** | *data holder* **secundario** | 🔴 **NO directamente** |
+
+🔴 **AEMO no puede responder a una petición de datos.** El comercializador pide el dato a AEMO y
+**responde él** al consumidor. Los datos de medición, el *NMI standing data* y los datos de DER viven
+en AEMO; la obligación de entregarlos vive en el comercializador. ⇒ **El integrador se enfrenta a un
+dato cuya custodia y cuyo deber están en entidades distintas.** Es la inversión exacta del modelo
+europeo, donde el `Metered Data Administrator` es a la vez custodio y obligado.
+
+**La capa nueva, y una fecha que acaba de pasar.** *National Electricity Amendment (Real-time data
+for consumers) Rule 2025 No. 12*, regla final de la AEMC de **2025-12-18** — **distinta del CDR**:
+
+| Hito | Fecha |
+|---|---|
+| Regla final de la AEMC | **2025-12-18** |
+| Entrada en vigor del *Schedule 1* | **2026-11-26** |
+| 🔴 **AEMO debe publicar los procedimientos de datos en tiempo real** | **2026-11-30** ← **hace 7 días** |
+| Cambio de la *meter minimum services specification*: todo contador nuevo debe comunicar en tiempo real por inalámbrico | **2028-11-30** |
+
+AEMO publicó un *Real-Time Data Procedure* **v1.0 de 2026-05-04** y versiones marcadas y limpias de
+**2026-10-28**, con **fecha de efecto 2028-11-30**. ⚠️ **NO está confirmado que AEMO cumpliera el
+plazo del 2026-11-30**: las páginas consultadas no indican fecha de publicación de los
+procedimientos finales. **Hueco declarado** — es una sola comprobación en `aemo.com.au` y el próximo
+pase debería cerrarla.
+
+🔴 **La medición que define la región: `cdr energy australia in:name,description` → 1 repositorio.
+`consumer data right energy` → 5, de los cuales 3 son ruido cripto.** El único artefacto real es
+`ConsumerDataRight/mock-data-holder-energy` (5 ★, **MIT**, «Copyright (c) 2022 Commonwealth of
+Australia»), **archivado el 2023-11-29** — mientras sus seis hermanos de banca siguen vivos con push
+de 2026-10-15. Ver `T214`: **de siete repos del Estado australiano, el único archivado es el de
+energía.**
+
+⇒ **Cuatro años de régimen en producción y la oferta abierta es un repo archivado de 5 ★.** Es el
+contraste más fuerte de este plano entre **madurez del deber** y **tamaño de la oferta**, y confirma
+`T207`: el CDR exige consentimiento, acreditación y revocación — tres saltos — y la oferta se hundió.
+
+🔵 Contexto regional: la NEA china emitió en **mayo de 2026** un plan de acción con **51 escenarios de
+aplicación** de IA a energía y objetivo de capacidad a 2030; Vietnam introdujo en **enero de 2026** la
+primera tarifa binómica para almacenamiento en baterías de ASEAN. Ninguno toca el acceso al dato de
+consumo. **Fuera de Australia, el plano está sin medir en APAC** — hueco declarado.
 ### LATAM
 
 #### 🆕 Pase 28 (2026-12-02) — LATAM · el hogar protegido: **la titularidad existe por ley y 10,4 M de familias no la reciben — el hueco es de INSCRIPCIÓN, no de modelado**
@@ -6836,6 +6984,60 @@ y, si la Consulta Pública n.º 6 se adopta, la **capa de cumplimiento de escapa
 *marketplaces*** — un problema que en Brasil tendrá obligados contados por millones de anuncios y
 **cero software abierto hoy**.
 
+
+#### 🆕 Pase 36 (2026-12-07) — LATAM · el acceso al dato de consumo: **Brasil acaba de construir un *open banking* de la energía, la norma tiene 33 DÍAS y su oferta abierta es CERO — es la ventana mejor fechada de esta KB**
+
+★★★ **El hallazgo de la región y probablemente del pase: la ANEEL instituyó el *Open Energy* por
+Resolución Normativa **REN 1.175/2026**, publicada en el **Diário Oficial da União el
+2026-11-04** — hace **33 días**.** Es un régimen de portabilidad de datos de consumo con
+consentimiento, calcado en estructura al *Open Finance* brasileño.
+
+**El calendario, contado desde la publicación (2026-11-04):**
+
+| Plazo | Vence (aprox.) | Qué debe existir |
+|---|---|---|
+| **180 días** | **2027-05-03** | reglas de marca y comunicación |
+| **12 meses** | **2027-11-04** | 🟢 **acceso del titular a sus PROPIOS datos por interfaz estandarizada**; página de la CCEE sobre Open Energy; plataforma de la CCEE con comparativo de productos y precios de los comercializadores (ésta **con aprobación previa de la ANEEL**) |
+| **24 meses** | **2028-11-04** | 🟢 **compartición entre instituciones por APIs estandarizadas, SIEMPRE con consentimiento previo** |
+
+**Lo que la norma establece, verificado contra varias fuentes secundarias concordantes:**
+- Alcance del dato: **consumo, facturación y medición**.
+- **Uso gratuito**, y sujeto a la **LGPD**.
+- Los agentes receptores quedan obligados a **sigilo** y **no pueden retransmitir** los datos a
+  terceros.
+- El consumidor autoriza **por plazo determinado** y **puede revocar** después.
+- Los contratos de compartición ya autorizados **se respetan hasta el fin de su plazo**.
+
+⚠️ **Un punto NO verificado y es importante si se diseña el ciclo de consentimiento:** una fuente
+afirma que **al terminar el plazo la compartición cesa por sí sola y continuar exige un
+consentimiento NUEVO** (caducidad por omisión, no revocación activa). **No se pudo confirmar contra
+el texto de la ANEEL.** Hueco declarado — pero si se confirma, es la diferencia entre un diseño con
+renovación explícita y uno sin ella.
+
+**Y hay una segunda pieza en marcha:** **Consulta Pública nº 1/2026** de la ANEEL sobre medidores
+inteligentes, que propone obligar a las distribuidoras a publicar datos de **consumo, inyección y
+calidad del suministro** en plataforma digital con plazo inicial de **hasta 24 horas** desde la
+recolección. La **segunda fase cerró el 2026-08-14** y la decisión estaba prevista para el segundo
+semestre de 2026. ⚠️ **No se localizó la decisión final** — hueco declarado, y es una comprobación
+barata en `gov.br/aneel`.
+
+🔴 **La oferta abierta, medida: `open energy aneel in:name,description` → 2 repositorios.** Y el censo
+de `ANEEL` (691 repos) es **engañoso y hay que decirlo**: atribuido por estrellas, **es un censo de
+TARIFAS, no de acceso a datos** — `vodikus/ha_tarifas_energia_brasil` (36 ★, `NOASSERTION`),
+`clyra/tarifa-energia-br` (12 ★, sin licencia), `manbomb/valor-medio-kwh-aneel` (7 ★, sin licencia),
+`mpfarias/tarifas-energia-api` (6 ★, sin licencia). **Lo que existe consume el dato PÚBLICO de
+tarifas; nada toca el dato PRIVADO de consumo** — porque el deber aún no vence.
+
+⇒ ★★★ **ES LA VENTANA MEJOR FECHADA QUE ESTA KB HA REGISTRADO: ~11 meses hasta el deber de
+autoacceso (2027-11-04) y ~23 hasta el de compartición por API (2028-11-04), con CERO oferta abierta
+hoy y un modelo de referencia ya conocido (el Open Finance brasileño, cuyos patrones de
+consentimiento, directorio de participantes y certificación son públicos y reutilizables).**
+A diferencia de casi todos los planos de esta KB, aquí **no se llega tarde**. Ver `Receta 129`.
+
+🔵 Contexto: OLADE reporta que **67 % de las organizaciones del sector aumentará su presupuesto de IA
+en los próximos dos años** y señala brechas en redes, regulación, talento y conectividad. Brasil no
+tiene aún una ley general de IA en vigor; el eje práctico es la interacción con la **LGPD** — que es
+exactamente el eje de este plano. ⚠️ Cifras de OLADE y prensa sectorial: secundarias.
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -7361,6 +7563,81 @@ repositorios reales, 12 con licencia permisiva leída por bytes, techo de 5 ★ 
 esta vez las piezas son **de terceros y están licenciadas**, así que el ensamblaje empieza con
 ventaja en vez de con un `git init`.
 
+
+#### 🆕 Pase 36 (2026-12-07) — Global · el acceso al dato de consumo: **el MECANISMO convergió en las cuatro regiones (autorización delegada revocable) y el OBLIGADO divergió — y es el obligado lo que hay que medir antes de vender**
+
+| Región | Instrumento | Obligado que debe ENTREGAR | Quién puede REVOCAR | Oferta abierta |
+|---|---|---|---|---|
+| **North America** | NAESB REQ.21 ESPI v3.3 (**estatal**, sin deber federal) | **cada utility**, una por una | el titular, vía OAuth de la utility | 129 repos, techo 40 ★; ref. **archivada** |
+| **EMEA** | Regl. (UE) **2023/1162** | `Metered Data Administrator` | el titular, vía **`Permission Administrator`** (rol dedicado) | 🔴 **0** en el rol; bypass `dsmr` 446 |
+| **APAC** | CDR, Parte IVD CCA 2010 (vivo desde **nov-2022**) + Rule 2025 No.12 | **comercializador** (AEMO es custodio secundario y **no puede responder**) | el titular, vía acreditación CDR | **1** repo; el del Estado **archivado** |
+| **LATAM** | ANEEL **REN 1.175/2026** (DOU **2026-11-04**) | distribuidoras **y** comercializadoras | el titular, por plazo determinado y revocable | **2** repos (el deber aún no vence) |
+
+★★ **La convergencia es de MECANISMO: las cuatro regiones eligieron la misma forma —autorización
+delegada, otorgada por el titular, acotada en alcance y plazo, y revocable.** Es, en los cuatro
+casos, OAuth o su equivalente institucional. **Esto es reutilizable: el patrón de consentimiento se
+diseña UNA vez.**
+
+🔴 **La divergencia es de OBLIGADO, y no es reutilizable en absoluto.** El que debe entregar es una
+utility en EE. UU., un administrador de datos medidos en la UE, un comercializador en Australia y
+una distribuidora **o** comercializadora en Brasil. ⇒ **REGLA DE ALCANCE: el *connector* se escribe
+una vez por OBLIGADO, no por región ni por país.** En EE. UU. eso significa **una vez por utility**,
+que es el motivo medible de que su censo esté plano y bajo.
+
+★★★ **Y la asimetría central del plano, que es la que hay que llevar a una conversación de cliente:**
+
+| | Canal sancionado | Bypass (puerto local) |
+|---|---|---|
+| Censo | 129 | **653** |
+| Techo ★ | 40 ★ | **499 ★** |
+| Licencia del techo | Apache-2.0 ✅ | 🔴 CC BY-NC / Fair Source (tope 5 usuarios) ❌ |
+| Estado de la referencia | **archivada** | vivo (push de hoy y ayer) |
+| Dónde está lo tomable | documentación y Apache-2.0 sin comunidad | 🟢 **el PARSER: 7 de 9 MIT/Apache, 29–133 ★** |
+
+⇒ **El deber produjo un canal correcto, licenciado y muerto; la ausencia de deber produjo un
+ecosistema vivo, grande y cerrado en su cumbre. Lo único vivo *y* tomable está en el medio de la
+distribución del bypass.** (`T207`, `T210`, `T212`.)
+
+⚠️ **Y la advertencia comercial que se deriva: el bypass NO es sustituto del canal sancionado para un
+cliente institucional.** Leer el puerto P1 requiere presencia física en el domicilio y el
+consentimiento operativo del titular, no sirve para una cartera, y no produce el rastro de
+auditoría que una comisión estatal o la ANEEL van a pedir. **El bypass es donde está el código; el
+canal sancionado es donde está el cliente.** Ese desalineamiento ES la oportunidad.
+
+### 🔴 Huecos declarados del pase 36 (que no se confundan con cobertura)
+
+Se declaran para que no se lean como medidos. **Un hueco informado es información; el silencio parece
+cobertura.**
+
+1. 🔴 **La fecha de aplicación del Reglamento (UE) 2023/1162 NO está medida.** `eur-lex.europa.eu`
+   devuelve **403 del proxy** desde este entorno (cuarta confirmación de `N143`; `unece.org` sigue
+   igual). Roles y cadena de revocación provienen del PDF de EUR-Lex y de un artículo revisado por
+   pares vía *snippets*. **Todas las fechas regulatorias EMEA de este pase son secundarias.**
+2. 🔴 **No está confirmado que AEMO publicara los procedimientos de datos en tiempo real antes del
+   plazo del 2026-11-30** (venció hace 7 días). Una comprobación en `aemo.com.au` lo cierra.
+3. 🔴 **La caducidad por omisión del consentimiento brasileño no está verificada.** Una fuente
+   afirma que la compartición **cesa sola** al vencer el plazo y exige consentimiento nuevo; **no se
+   localizó el texto de la ANEEL que lo sostenga**. Afecta al diseño del ciclo de renovación.
+4. 🔴 **No se localizó la decisión final de la Consulta Pública nº 1/2026 de la ANEEL** (medidores
+   inteligentes, publicación en ≤24 h). Fase 2 cerró el 2026-08-14.
+5. ⛔ **APAC fuera de Australia está SIN MEDIR en este plano.** **Japón, Corea, India y China no se
+   consultaron** sobre acceso del titular al dato de consumo. El contexto APAC de este pase (plan de
+   la NEA china, tarifa vietnamita) **no toca el plano**. Es el hueco regional más grande.
+6. ⛔ **LATAM fuera de Brasil está SIN MEDIR.** México, Chile, Colombia y Argentina no se
+   consultaron. ⚠️ **Y es el QUINTO pase consecutivo de la flota debiendo consultas en lengua
+   vernácula**: este pase **sí** corrió una consulta en portugués (y fue la que encontró la
+   `REN 1.175/2026`, el hallazgo principal) — **la deuda en español-de-México, japonés y coreano
+   sigue abierta.** 🟢 Se registra como **parcialmente pagada**: el portugués funcionó y produjo el
+   mejor hallazgo del pase, lo que es evidencia directa de que la deuda cuesta hallazgos.
+7. ⚠️ **El estado de despliegue de CMD por utility en North America es de fuente comercial** (guías
+   de un vendedor de acceso a datos), con **fechas mutuamente inconsistentes**. No usar un plazo de
+   utility concreta sin verificarlo con la utility.
+8. ⚠️ **Las licencias de los 446 repos `dsmr` y 207 `P1 smart meter` NO se sondearon una por una.**
+   Sólo se leyeron en bytes los **~20 artefactos efectivamente citados**. El resto son metadatos de
+   `search/repositories`.
+9. ⚠️ **No se abrió el MODELO DE DATOS de ninguna de las dos mitades campo por campo.** La afirmación
+   de que el canal sancionado y el bypass transportan el mismo dato es **inferencia fuerte desde las
+   descripciones y el estándar, no una medición**.
 ## Posicionamiento Globant
 
 1. **No competir con GridOS ni EcoStruxure.** Posicionarse como el integrador que pone una capa

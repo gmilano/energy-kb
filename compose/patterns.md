@@ -5328,3 +5328,169 @@ PIM**. El mercado ya resolvió la capa de acceso y dejó libre exactamente la ca
 - 🟢 **No descartar el plano por su techo de 5 ★.** En un plano de **registro**, el techo de estrellas
   bajo **no** es evidencia de vacío: hay **35 repositorios reales y 12 permisivos** (`T195`). Esta KB
   ha descartado planos por ese error.
+
+## Receta 129 — **Bróker de consentimiento Open Energy** para la ventana brasileña (LATAM / Brasil)
+
+**Deber y fecha.** ANEEL **REN 1.175/2026** (DOU **2026-11-04**): autoacceso del titular por interfaz
+estandarizada a **2027-11-04** (~11 meses); compartición entre instituciones por **API con
+consentimiento previo** a **2028-11-04** (~23 meses). Gratuito y sujeto a **LGPD**.
+
+**Por qué esta receta y no otra.** Es el único punto de esta KB donde **no se llega tarde**: el deber
+no ha vencido y la oferta abierta es **2 repositorios**. Y existe un modelo de referencia maduro en
+la misma jurisdicción y el mismo regulador-tipo: el **Open Finance brasileño**, cuyos patrones de
+consentimiento, directorio de participantes y certificación son públicos.
+
+**Cableado.**
+1. **Capa de formato (tomada, no construida).** `lvzon/dsmr-p1-parser`
+   ([repo](https://github.com/lvzon/dsmr-p1-parser), **Apache-2.0**, 11.357 B / `sha256
+   b40930bbcf80`) para `IEC 62056-21`, o `ndokter/dsmr_parser`
+   ([repo](https://github.com/ndokter/dsmr_parser), **MIT**, 1.089 B / `sha256 30d74a38563c`,
+   push 2026-12-06) si el stack es Python. ⚠️ **Los contadores brasileños NO son DSMR**: lo que se
+   reutiliza es el **modelo de decodificación de trama y la suite de pruebas**, no el dialecto.
+   Declararlo así en la propuesta.
+2. **Agregado raíz = el PERMISO, no el dato.** Modelar `Consentimiento{titular, alcance
+   (consumo|facturación|medición), institución receptora, otorgado_en, vence_en, revocado_en,
+   base_legal_LGPD}`. 🔴 **Diseñar la caducidad por omisión como CONFIGURABLE**: una fuente afirma que
+   la compartición cesa sola al vencer el plazo, **y no está verificado** (hueco 3 del pase). Un
+   *flag* cuesta nada ahora y un rediseño cuesta el proyecto después.
+3. **Sigilo y no retransmisión como invariante de código, no de contrato.** La norma prohíbe al
+   receptor retransmitir. ⇒ marcar el dato con su consentimiento de origen y **rechazar en el
+   borde** cualquier egreso cuyo destino no sea el receptor autorizado.
+4. **Capa agéntica encima, y sólo aquí.** Un agente que responde «¿cuánto consumí y con qué
+   comercializador me conviene migrar?» contra el dato ya autorizado. Base: `Power-Agent/PowerMCP`
+   ([repo](https://github.com/Power-Agent/PowerMCP), **MIT**, 250 ★) como patrón de servidor MCP.
+   🔴 **El agente NUNCA es el sujeto del consentimiento: consume un token ya otorgado al operador
+   humano.** No se pide consentimiento a un agente.
+
+**Entregable y por qué es defendible.** Un bróker de consentimiento conforme a REN 1.175/2026 con
+los dos plazos como **parámetros fechados**, no como constantes. ⚠️ **Toda cita regulatoria de esta
+receta es secundaria**: verificar contra el texto de la ANEEL antes de firmar plan de cumplimiento.
+
+---
+
+## Receta 130 — **`Permission Administrator` de referencia** para el Reglamento (UE) 2023/1162 (EMEA)
+
+**El hueco, medido.** `permission administrator energy in:name,description` → **0 repositorios**.
+`AMCD metering consumption data` → **0**. El rol que la Unión creó **exclusivamente** para conceder y
+revocar permisos no tiene **ni una** implementación abierta, y la guía de interoperabilidad **CIM**
+aprobada por el **ICTC de ENTSO-E** existe como PDF sin código.
+
+**Qué se construye.** El servicio que ejecuta la **cadena de cuatro saltos** de `T208`:
+```
+(1) titular ──revoca──▶ Permission Administrator
+(2) Permission Administrator ──informa──▶ Metered Data Administrator
+(3) Metered Data Administrator ──CESA la transferencia──  (obligación NEGATIVA: hay que probarla)
+(4) Permission Administrator ──notifica──▶ eligible party
+(+) eligible party que cesa su servicio ──DEBE avisar──▶ Permission Administrator
+```
+
+**Cableado.**
+1. **Servidor de autorización.** `ConsumerDataRight/authorisation-server`
+   ([repo](https://github.com/ConsumerDataRight/authorisation-server), **MIT**, 8 ★, push
+   2026-10-15) como **patrón de referencia**: es el servidor de autorización de un régimen
+   estatutario real y vivo, con el ciclo de consentimiento ya modelado. 🟢 **Es la mejor pieza
+   reutilizable del plano y viene del lado australiano, no del europeo.**
+2. **Registro de participantes.** `ConsumerDataRight/mock-register`
+   ([repo](https://github.com/ConsumerDataRight/mock-register), **MIT**, 28 ★) para el directorio de
+   *eligible parties*.
+3. **Interfaz de datos.** `GreenButtonAlliance/OpenESPI-GreenButton-Java`
+   ([repo](https://github.com/GreenButtonAlliance/OpenESPI-GreenButton-Java), **Apache-2.0**,
+   11.357 B / `sha256 c71d239df917`, push **2026-12-07**) para el lado `Metered Data Administrator`.
+   🔴 **Tomar ESTE repo, no los tres archivados el 2025-07-01** — la documentación y los forks de
+   internet apuntan al árbol muerto (`T209`).
+4. **El paso 3 es el entregable técnico de verdad.** «Dejar de transferir» es una **obligación
+   negativa**, y una obligación negativa **se demuestra con un rastro**, no con un borrado. ⇒ registro
+   append-only de *cada* decisión de acceso con el consentimiento vigente en ese instante.
+
+**La pieza de arquitectura que diferencia la propuesta.** El **considerando 16** advierte que el
+contador puede ser **equipo terminal**, con lo que el **art. 5(3) de ePrivacy** puede aplicar junto al
+RGPD y al derecho energético. ⇒ **ofrecer el análisis de triple régimen como entregable
+separado.** Un competidor que sólo lea la norma energética no lo verá.
+
+---
+
+## Receta 131 — **Expediente de habilitación de tercero, una vez por utility** (North America)
+
+**El problema, y es estructural, no técnico.** No hay deber federal: el acceso se manda por comisión
+estatal, utility por utility (`N236` de automotive: estatal ⇒ 50 esquemas). Y el nombre del estándar
+**no distingue** la descarga manual (**DMD**) de la API OAuth (**CMD**), de modo que una utility
+puede decir «Green Button» con verdad sin ofrecer nada automatizable.
+
+**Entregable: un expediente repetible, parametrizado por utility.**
+1. **Discriminador de arranque, y va primero.** Por cada utility, responder: ¿**CMD** en producción,
+   o sólo **DMD**? ¿*sandbox* disponible? ¿exige **Data Security Agreement**? ¿certificada **NAESB
+   REQ.21 ESPI v3.3**? ¿alineada con **DOE DataGuard**? **Sin estas cinco respuestas no hay
+   estimación posible** — y la diferencia entre CMD y DMD es la diferencia entre un producto y un
+   formulario.
+2. **Cliente de formato.** `asciipip/greenbutton-python`
+   ([repo](https://github.com/asciipip/greenbutton-python), `NOASSERTION` → **Apache-2.0 forma
+   corta**, 642 B / `sha256 6eef22294446`, **30 forks sobre 15 ★**) para parsear ESPI. ⚠️ **Leer el
+   fichero `NOTICE` antes de redistribuir**: es la forma *POINTS*, concede señalando.
+3. **Capa de permisos.** Reutilizar la de la `Receta 130`: **el modelo de consentimiento es el mismo
+   en las cuatro regiones** (`T207` del pase 36: el mecanismo convergió, el obligado divergió).
+
+🟢 **Por qué se vende.** Es trabajo que **todo** cliente que quiera leer consumo en EE. UU. debe
+hacer **una vez por utility**, que no existe como software abierto, y cuyo coste el cliente
+sistemáticamente subestima porque el nombre del estándar sugiere uniformidad que no existe.
+⚠️ Los estados de despliegue por utility de este pase son de **fuente comercial con fechas
+inconsistentes**: el expediente debe **re-verificar**, no heredar.
+
+---
+
+## Receta 132 — **Lectura de consumo sin deber: el bypass hecho bien** (Global, y con sus límites dichos)
+
+**Cuándo aplica y cuándo NO.** Aplica a eficiencia energética en sitio propio, piloto industrial,
+submedición, demostrador. 🔴 **NO aplica a una cartera de clientes finales**: requiere presencia
+física, no produce rastro de auditoría regulatorio y no implementa revocación institucional. **El
+bypass es donde está el código; el canal sancionado es donde está el cliente.**
+
+**Cableado, y la regla de selección es el hallazgo.**
+🔴 **Tomar del MEDIO de la distribución, nunca del tope** (`T210`). Los dos repos más estrellados del
+plano son inusables:
+
+| ❌ NO tomar | ★ | Por qué |
+|---|---|---|
+| `dsmrreader/dsmr-reader` | 499 | **CC BY-NC 4.0** (13.754 B / `603a3d10a306`): prohíbe uso comercial |
+| `UtilitechAS/amsreader-firmware` | 473 | **Fair Source 0.9** (1.905 B / `3d1aa1d0fe46`): **«Use Limitation: 5 users»** |
+| `zuidwijk/dsmr` | 227 | **sin licencia** (10 sondas) |
+| `matthijskooijman/arduino-dsmr` | 145 | **sin licencia**, y **125 forks** que no lo comprobaron |
+
+| ✅ SÍ tomar | ★ | Licencia verificada en bytes |
+|---|---|---|
+| `ndokter/dsmr_parser` | 133 | **MIT** 1.089 B / `30d74a38563c`, push 2026-12-06 |
+| `lvzon/dsmr-p1-parser` | 60 | **Apache-2.0** 11.357 B / `b40930bbcf80` (C/Ragel, `IEC 62056-21`) |
+| `nrocco/smeterd` | 32 | **MIT** 1.059 B / `701db7bea86e` |
+| `svrooij/smartmeter2mqtt` | 31 | **MIT** 1.074 B / `7a87a4d246d6` (a MQTT) |
+| `ruudverheijden/node-p1-reader` | 29 | **MIT** 1.082 B / `bea13f4c8fa0` (Node) |
+| `mp3llll/iec-p1-esphome-3phase` | 31 | **MIT** 1.096 B / `65903ca40507` (**Kaifa trifásico, Israel**) |
+
+**Capa agéntica.** `discostu105/lox` ([repo](https://github.com/discostu105/lox), **Apache-2.0**,
+11.358 B / `sha256 cfc7749b96f6`, 41 ★, push **2026-12-07**): servidor MCP sobre controlador
+doméstico. Es el **único artefacto agéntico permisivo y vivo del plano** — y está del lado del
+bypass, lo que confirma `T207`.
+
+---
+
+## Qué **no** proponer en este plano (medido en el pase 36)
+
+- ❌ **No proponer el bypass como solución de cartera.** Sin presencia física no hay trama P1, y sin
+  rastro de consentimiento no hay nada que presentar a una comisión estatal ni a la ANEEL.
+- ❌ **No tomar `dsmrreader/dsmr-reader` (499 ★) por su popularidad.** Es **CC BY-NC 4.0**: un escáner
+  de dependencias lo marca como «licenciado» y el build pasa. **Prohíbe el uso comercial.** Tercera
+  aparición de CC-BY-NC sobre código en esta flota.
+- ❌ **No tomar `UtilitechAS/amsreader-firmware` (473 ★) sin leer el número.** «Use Limitation: **5
+  users**» — menos que el equipo del proyecto (`T211`, forma *CAPS*).
+- ❌ **No partir de los tres `OpenESPI-*-java` archivados el 2025-07-01**, por mucho que los
+  tutoriales apunten ahí. El vivo es `OpenESPI-GreenButton-Java` (`T209`).
+- ❌ **No asumir que `ConsumerDataRight/mock-data-holder-energy` está mantenido**: está **archivado
+  desde 2023-11-29**, aunque sus hermanos de banca estén vivos (`T214`). **Comprobar `archived` por
+  repo, nunca por organización.**
+- ❌ **No prometer un *connector* «para LATAM» o «para EMEA».** El connector se escribe **una vez por
+  OBLIGADO**: utility (EE. UU.), `Metered Data Administrator` (UE), comercializador (Australia),
+  distribuidora o comercializadora (Brasil).
+- ❌ **No citar la fecha de aplicación del Reglamento (UE) 2023/1162**: no está medida
+  (`eur-lex.europa.eu` da 403 en este entorno).
+- ❌ **No usar `smart meter data access` como censo de arranque**: su tope son tres volcados de
+  *chain-list* de Ethereum (`T217`). Acotar con `in:name` o entrecomillar.
+- ❌ **No pedir consentimiento a un agente.** El sujeto del consentimiento es siempre el titular
+  humano; el agente consume un token ya otorgado.

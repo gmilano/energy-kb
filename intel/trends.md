@@ -4690,3 +4690,283 @@ después de escribir):** `repo:owner/name` sobre `search/repositories`; **`total
 **`422` ⇒ no existe o no es visible** — y hay que distinguir esos dos casos por separado, no
 colapsarlos (`1075-R5`). ⚠️ **Sigue pendiente arreglar esto en los DOCE *prompts* de industria**;
 este pase es la cuarta industria que lo mide y la primera que publica la tabla de control al lado.
+
+## T207 — ★★★ **PUERTA 15, LA PUERTA DEL CONSENTIMIENTO: el tamaño de la capa abierta de un deber es INVERSAMENTE PROPORCIONAL AL NÚMERO DE SALTOS INSTITUCIONALES QUE EXIGE SU REVOCACIÓN** (pase 36, 2026-12-07)
+
+El plano del acceso al dato de consumo tiene **dos canales para el mismo dato físico**: el **canal
+sancionado** (la API que la ley obliga al distribuidor a ofrecer) y el **bypass** (leer el puerto P1
+del contador que está en la pared del titular). Medidos:
+
+| | Censo | Techo ★ | Vivos y permisivos |
+|---|---|---|---|
+| Canal sancionado (`greenbutton` + `OpenESPI` + `consumer data right energy`) | **129** | 40 ★ | 5 |
+| Bypass (`dsmr` + `P1 smart meter`) | **653** | **499 ★** | 7 de 9 en el medio |
+
+**5,1× en volumen. 12,5× en techo.** La explicación fácil —«es más fácil leer un cable que integrar
+una API»— **es falsa y el propio plano la refuta**: el bypass exige soldar un adaptador, respetar
+`IEC 62056-21` y mantener firmware sobre ESP8266/ESP32. No es más fácil. Es que **no tiene deber de
+revocación**.
+
+🔵 **El mecanismo, y es causal:** quien implementa el canal sancionado no implementa una lectura;
+implementa **una concesión revocable por un tercero que no es su cliente**. Debe poder *dejar* de
+entregar, a instancias del titular, y demostrarlo. Quien lee el puerto P1 no debe nada a nadie: el
+titular ya posee el cable.
+
+⇒ **REGLA DE ALCANCE (y es la utilizable): ante cualquier deber de entrega de datos, no preguntar
+«¿se puede leer el dato?» sino «¿cuántas partes deben enterarse si el titular dice que no?».** Ese
+número predice el tamaño de la oferta abierta mejor que las estrellas, mejor que la licencia y mejor
+que la fecha del deber.
+
+---
+
+## T208 — ★★★ **LA REVOCACIÓN NO ES UN FLAG: ES UN PROTOCOLO DE CUATRO SALTOS Y TRES ROLES, Y EL ROL QUE SÓLO EXISTE PARA REVOCAR TIENE CERO REPOSITORIOS EN EL MUNDO** (pase 36, 2026-12-07)
+
+El Reglamento de Ejecución **(UE) 2023/1162 de 6 de junio de 2023** no crea un permiso: crea **tres
+roles** y una **cadena de mensajes** para apagar uno.
+
+**Los tres roles:**
+1. **`Permission Administrator`** — concede y **revoca** permisos a *eligible parties*, a petición del
+   cliente final, «sin demora innecesaria».
+2. **`Metered Data Administrator`** — pone a disposición los datos validados por interfaz en línea, de
+   forma no discriminatoria.
+3. **`Data Access Provider`** — facilita el acceso técnico y **publica los procedimientos**.
+
+**La cadena de revocación, cuatro saltos para un solo «no»:**
+```
+(1) titular  ──revoca──▶  Permission Administrator
+(2)                       Permission Administrator ──informa──▶ Metered Data Administrator
+(3)                       Metered Data Administrator ──DEJA DE TRANSFERIR── (obligación negativa)
+(4)                       Permission Administrator ──notifica──▶ eligible party afectada
+(+) si la eligible party cesa su servicio, DEBE avisar al Permission Administrator
+```
+
+🔴 **Y la medición que lo cierra: `permission administrator energy in:name,description` → 0
+repositorios. CERO.** El rol que la Unión inventó **exclusivamente** para sostener y apagar permisos
+no tiene **una sola** implementación abierta en GitHub. Tampoco la tiene la guía de interoperabilidad:
+`AMCD metering consumption data` → **0** (la *Implementation Guide — access to metering and
+consumption data*, CIM, aprobada por el ICTC de ENTSO-E).
+
+⇒ **Por eso el canal sancionado no tiene software: un protocolo de revocación a tres bandas
+institucionales no es algo que construya un repo de 4 ★.** Y es exactamente el hueco vendible
+(`Receta 130`).
+
+⚠️ `2023/1162` **no se pudo leer en primera fuente**: `eur-lex.europa.eu` sigue inaccesible desde este
+entorno (403 del proxy / DNS), cuarta confirmación de `N143`. Roles y cadena provienen del PDF de
+EUR-Lex y de un artículo revisado por pares en el *Journal of World Energy Law & Business* vía
+*snippets*. **La fecha de aplicación del Reglamento NO está medida** — ver huecos.
+
+---
+
+## T209 — 🔴 **EL CANAL SANCIONADO ESTÁ CORRECTAMENTE LICENCIADO *Y* ARCHIVADO, Y LA SECUENCIA DE FECHAS PRUEBA QUE FUE DELIBERADO** (pase 36, 2026-12-07)
+
+Green Button Alliance, el cuerpo del estándar **NAESB REQ.21 ESPI**, archivó sus **tres**
+implementaciones de referencia Java el **2025-07-01**, las tres el mismo día. El sustituto,
+`OpenESPI-GreenButton-Java`, se creó el **2025-06-30** — **un día antes**.
+
+No es abandono: es consolidación. **Pero el resultado medido a 17 meses es que la comunidad se quedó
+en los muertos:**
+
+| | ★ | Forks |
+|---|---|---|
+| `OpenESPI-Common-java` (**archivado**) | 30 | **59** |
+| `OpenESPI-GreenButton-Java` (vivo, movido **hoy**) | **4** | **2** |
+
+⇒ **29,5× menos forks en el sucesor.** 🟢 **Regla operativa:** al tomar un estándar cuyo cuerpo
+reorganizó sus repos, **la cadena de tutoriales, forks y respuestas de StackOverflow apunta al árbol
+archivado durante años**. Hay que resolver el repo vivo por la organización, no por buscador.
+🟢 Y lo bueno: **Apache-2.0 con concesión de patentes en los cinco repos**. La capa mejor licenciada
+del plano es la que nadie usa.
+
+---
+
+## T210 — 🔴🔴 **EL TOPE DEL BYPASS ES COMERCIALMENTE INUSABLE POR DOS RAZONES NUEVAS Y DISTINTAS, Y SUMA 972 ★ MOVIDOS EN LAS ÚLTIMAS 48 HORAS** (pase 36, 2026-12-07)
+
+Los dos repositorios más estrellados de todo el plano, ambos vivísimos, **ninguno tomable**:
+
+| Repo | ★ | Licencia leída en bytes | Por qué no |
+|---|---|---|---|
+| `dsmrreader/dsmr-reader` | **499** | **CC BY-NC 4.0** — 13.754 B / `sha256 603a3d10a306` | «Free for non-commercial use». Sin concesión de patentes, sin cláusula de provisión de fuente, «no comercial» **indefinido** |
+| `UtilitechAS/amsreader-firmware` | **473** | **Fair Source License 0.9** — 1.905 B / `sha256 3d1aa1d0fe46` | «**Use Limitation: 5 users**». La permisión **tiene un número** |
+
+🔴 **El `CC BY-NC` sobre código es la TERCERA aparición en esta flota** — `GREET` (energy pase 34),
+`UnCodeSpecial/tire-tread-depth-estimator` (automotive `1075-R1`) y ahora **el repo nº 1 de un plano
+entero, a 499 ★**. Confirma `1075-R1` a una escala nueva: **una licencia Creative Commons sobre un
+repositorio de CÓDIGO es un DEFECTO, no un permiso, y es PEOR que la ausencia de licencia porque un
+escáner lo registra como "licenciado"**. Un inventario automático de dependencias marcaría
+`dsmr-reader` como licenciado y permitiría el build. Lo es, y prohíbe el uso comercial.
+
+---
+
+## T211 — ★★ **SÉPTIMA FORMA DE LA TAXONOMÍA DE LICENCIAS: *CAPS* — LA PERMISIÓN ES UN ESCALAR** (pase 36, 2026-12-07)
+
+La taxonomía de la flota tenía seis formas (`1075-R1`): **CONCEDES · POINTS · SUPPLEMENTS · FORBIDS ·
+NAMES · MISFITS**. `UtilitechAS/amsreader-firmware` sirve una séptima.
+
+**Fair Source License 0.9** concede uso, copia, modificación y **distribución** —todo lo que concede
+una licencia permisiva— y luego añade: **«Use Limitation: 5 users»**. No prohíbe una *actividad*
+(FORBIDS) ni una *clase de usuario* (el «no comercial» de MISFITS): **pone un entero**.
+
+⇒ **`CAPS`: la licencia concede plenamente hasta un umbral numérico y nada por encima.** Consecuencias
+operativas, y son duras:
+- **Es indetectable por categoría.** Ningún campo `license.spdx_id` lo expresa; GitHub devuelve
+  `NOASSERTION`. Hay que **leer el número**.
+- **El cumplimiento es un estado en tiempo de ejecución, no en tiempo de build.** Un despliegue
+  conforme deja de serlo al sexto usuario, sin que cambie una línea de código ni una dependencia.
+- **No sirve para un piloto de cliente.** Cinco usuarios es menos que el equipo del proyecto.
+
+🟢 **Regla:** ante `NOASSERTION`, no basta identificar la familia de la licencia; hay que **buscar un
+número** en su cuerpo. Coste: una lectura. Siete formas ya.
+
+---
+
+## T212 — ★★★ **REFINA LA PUERTA 14 DE AUTOMOTIVE: CUANDO LA SALIDA ESTÁ CERRADA POR CONSENTIMIENTO, LA CAPA ABIERTA ATERRIZA EN EL *FORMATO*, NO EN EL *TRANSPORTE*** (pase 36, 2026-12-07)
+
+Automotive (pase 31) estableció la **Puerta 14**: en un deber cuyo artefacto es una **emisión**, la
+capa abierta aterriza sobre la **SALIDA** del deber, no sobre el instrumento (TPMS: 372 ★ en
+herramientas de radio, 0 en el sensor). La regla de alcance era: *«no preguntar si se puede construir
+el sensor, sino dónde va su salida y quién puede leerla»*.
+
+Este plano añade el caso en que la salida **no** es legible por cualquiera. Y el resultado es
+específico:
+
+| Capa del plano | Artefacto típico | Vivos y permisivos | Techo ★ |
+|---|---|---|---|
+| **Transporte sancionado** (API OAuth del obligado) | servidor de recursos | 5 | 40 ★ |
+| **Rol de permisos** (conceder/revocar) | 🔴 **ninguno** | **0** | **0 ★** |
+| **Transporte del bypass** (producto de consumo) | app + firmware | 0 de los 2 primeros | 499 ★ ❌ |
+| 🟢 **FORMATO** (decodificar la trama) | **parser / biblioteca** | **7 de 9** | 133 ★ ✅ |
+
+⇒ **PUERTA 15, enunciada junto a la 14 y sin contradecirla:**
+- **Puerta 14** — salida *abierta* (emisión en claro): la capa abierta va al **transporte** de la
+  salida, y predice **estrellas**, no usabilidad.
+- **Puerta 15** — salida *cerrada por consentimiento*: la capa abierta va al **formato** de la salida,
+  y predice **usabilidad**, no estrellas.
+
+🔵 **Por qué el formato:** un parser no tiene producto alrededor, por tanto no tiene nada que
+monetizar, por tanto nadie se molesta en restringirlo. **Lo que se licencia contra el comercio es
+siempre lo que TIENE usuarios, no lo que tiene valor técnico.** Las dos puertas juntas son ahora una
+herramienta de alcance de dos preguntas: *¿quién puede leer la salida?* y *¿quién debe enterarse si el
+titular dice que no?*
+
+---
+
+## T213 — 🟢 **CUARTA CONFIRMACIÓN DE `T128`/`N174`, Y LA PRIMERA EN LA BANDA APACHE *EN SU LONGITUD CANÓNICA*: DOS CUERPOS DE 11.357 B EXACTOS CON `sha256` DISTINTO** (pase 36, 2026-12-07)
+
+La flota ya sabía que la longitud en bytes de un MIT no identifica su cuerpo. Este pase lo prueba
+**donde más dolía**: en Apache-2.0, cuya longitud canónica **11.357 B** se usa habitualmente como si
+fuese una huella.
+
+| Cuerpo Apache-2.0 | Bytes | `sha256` |
+|---|---|---|
+| `lvzon/dsmr-p1-parser` | **11.357** | `b40930bbcf80` |
+| `GreenButtonAlliance/OpenESPI-GreenButton-Java` | **11.357** | `c71d239df917` |
+| `discostu105/lox` | **11.358** | `cfc7749b96f6` |
+| `asciipip/greenbutton-python` (**forma corta**) | **642** | `6eef22294446` |
+
+Y la colisión **más estrecha que esta KB ha registrado**, dentro de **una misma organización**:
+
+| Cuerpo MIT, org `ConsumerDataRight` | Bytes | `sha256` | Diferencia real |
+|---|---|---|---|
+| `mock-data-holder-energy` | **1.081** | `d234bcb10749` | «Copyright (c) **2022** Commonwealth of Australia» |
+| `authorisation-server` | **1.081** | `369637b489f5` | «Copyright (c) **2023** Commonwealth of Australia» |
+
+⇒ **Misma organización, misma licencia, misma longitud al byte, cuerpos distintos — y lo único que
+cambia es UN DÍGITO DEL AÑO.** Es la prueba más limpia posible de que la longitud no identifica: dos
+años de copyright de cuatro cifras tienen por fuerza la misma longitud.
+
+⇒ **Dos ficheros de longitud idéntica al byte y hash distinto, más un tercero a UN byte de distancia.**
+La banda Apache de este pase cubre 11.357–11.358 y contiene **tres cuerpos distintos**. **Citar el
+`sha256` o no citar nada.**
+🟢 MIT medidos este pase, **siete longitudes distintas**: 1.059 `701db7bea86e` · 1.064 `8fa05551f870` ·
+1.074 `7a87a4d246d6` · 1.081 `d234bcb10749` · 1.082 `bea13f4c8fa0` · 1.089 `30d74a38563c` ·
+1.096 `65903ca40507`. Otros cuerpos: CC BY-NC-4.0 **13.754** `603a3d10a306` · Fair Source 0.9
+**1.905** `3d1aa1d0fe46`.
+
+---
+
+## T214 — ★★ **SEGUNDO ESTADO PUBLICADOR, Y REFINA `N240`: AUSTRALIA LICENCIA MEJOR QUE LOS PAÍSES BAJOS *Y ABANDONÓ PRECISAMENTE LA ENERGÍA*** (pase 36, 2026-12-07)
+
+Automotive `N240` dejó la predicción nacional más fiable de esta flota: *«en cualquier plano nuevo,
+mirar primero a las instituciones holandesas»* (RIVM, EUPL-1.2, el único artefacto institucional de
+ocho momentos regulados). Este plano aporta el **segundo** Estado que publica — y el contraste es más
+informativo que la coincidencia.
+
+La organización `ConsumerDataRight` es del **Commonwealth of Australia** (consta en el `LICENSE`:
+«Copyright (c) 2022 Commonwealth of Australia»). Siete repos, **MIT** —más permisiva que la EUPL-1.2
+holandesa, que es copyleft con lista de compatibilidad—:
+
+| Repo | ★ | Licencia | Estado |
+|---|---|---|---|
+| `mock-register` | 28 | MIT | 🟢 vivo 2026-10-15 |
+| `mock-data-holder` (**banca**) | 20 | MIT | 🟢 vivo 2026-10-15 |
+| `mock-data-recipient` | 15 | MIT | 🟢 vivo 2026-10-15 |
+| `authorisation-server` | 8 | MIT | 🟢 vivo 2026-10-15 |
+| `sandbox` | 9 | **sin licencia** | 🟢 vivo 2026-10-07 |
+| **`mock-data-holder-energy`** | **5** | MIT | 🔴 **ARCHIVADO 2023-11-29** |
+
+★★★ **De siete repos, el ÚNICO archivado es el de energía.** Mismo organismo, misma licencia, mismo
+régimen estatutario (Part IVD, *Competition and Consumer Act 2010*), mismo programa — y la variante
+energética tiene **4× menos estrellas que la bancaria y murió tres años antes**.
+
+⇒ **Refinamiento de `N240`: que un Estado publique no dice nada sobre si MANTIENE. Y dentro de un
+mismo régimen de portabilidad de datos, el sector energético es el que recibe el artefacto
+abandonado.** Hay que comprobar `archived` **por repo**, nunca por organización. Un Estado publicador
+es una buena señal; un Estado publicador **en este sector** hay que verificarla repo a repo.
+
+---
+
+## T215 — 🟢 **`in:name` RESCATA UN TÉRMINO QUE ESTA KB HABÍA RETIRADO POR INSEARCHABLE: `"Green Button"` 355.315 → 193** (pase 36, 2026-12-07)
+
+`intel/trends.md:1083` registró `"Green Button"` entre los **«protocolos que GitHub no puede
+buscar»**, con **355.315** resultados. Medido de nuevo este pase, con un calificador de campo:
+
+| Consulta | Resultados |
+|---|---|
+| `"Green Button"` (como la midió el pase anterior) | **355.315** |
+| `"Green Button" in:name` | **193** |
+| `greenbutton in:name,description` | **97** |
+
+⇒ **El término no era insearchable: faltaba el calificador.** Sin `in:*`, GitHub busca también el
+README, y «green button» aparece en la documentación de cualquier interfaz con un botón verde.
+🟢 **Enmienda de método, barata y aplicable retroactivamente: antes de declarar un término saturado o
+inservible por volumen, RE-MEDIRLO con `in:name` y con `in:name,description`.** Esta KB tiene una
+lista de términos retirados por volumen; **al menos uno de ellos era un error de calificador, no de
+término.** Candidatos a re-medir con este arreglo, nominados abajo.
+
+---
+
+## T216 — 🟢 **EL `422` COMO DISCRIMINADOR POSITIVO: QUINTA REPRUEBA DE `T111` CON CONTROL, SEGUNDA DE `T206`** (pase 36, 2026-12-07)
+
+Control corrido otra vez en este pase, porque el *prompt* de la flota sigue mandando el paso roto:
+
+| Canal | Repo real (`ndokter/dsmr_parser`) | Repo **fabricado** |
+|---|---|---|
+| `curl -sI https://github.com/…` | **403** | **403** ← indistinguibles |
+| `gh api search/repositories -f q='repo:…'` | **`1`** | **`422 Validation Failed`** ✅ |
+
+⇒ **`curl -sI`, que es lo que el *prompt* de la flota exige, NO PUEDE distinguir un repositorio real
+de uno inventado.** Un pase que lo siguiera literalmente rechazaría todas las filas reales, o —leyendo
+«no es 404, luego existe»— **aceptaría cualquier fabricación**. El `422` no es un fallo: es la
+respuesta que **prueba la inexistencia**.
+🟢 **Los 20 repos citados en este pase se verificaron 20/20 por este canal**, y las licencias por un
+200 en `raw.githubusercontent.com`. ⚠️ **Hay que corregir esto en los doce prompts de industria.**
+
+---
+
+## T217 — ⚠️ **UNA CONSULTA DE CUATRO PALABRAS SIN COMILLAS DEGENERA EN *OR*, Y UNA GRANJA DE CHAIN-LISTS DE ETHEREUM OCUPA EL TOPE** (pase 36, 2026-12-07)
+
+`smart meter data access in:name,description` → 22 repos. **Los tres primeros por estrellas no tienen
+nada que ver con contadores:**
+
+| Repo | ★ | Qué es realmente |
+|---|---|---|
+| `Nate0634034090/nate.283090` | **70** | volcado JSON de *chain-list* de Ethereum |
+| `Mahmoodmonfared/Ethereum-Mainnet-chainld-…` | 17 | ídem |
+| `KeKo6988/Karma` | 7 | ídem |
+
+El primer resultado **de dominio** aparece en cuarta posición (`NEXXTLAB/go-smarty-reader`, 11 ★).
+⇒ **Las cuatro palabras se evalúan de forma laxa y «data»/«access»/«name» aparecen en el JSON de una
+chain-list.** Cuarta especie de decoy cripto registrada por esta KB.
+🟢 **Regla:** una consulta de ≥3 palabras comunes **debe** entrecomillarse o acotarse con `in:name`;
+si no, el tope del censo lo ocupa ruido con más estrellas que la señal. Medido: con `in:name` el
+mismo concepto da censos de 1 y 2 cifras y **sin** granja cripto.

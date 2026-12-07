@@ -2014,3 +2014,61 @@ No se buscó esta vez en el vocabulario de utilities, y por eso la confirmación
 declara como tal**: el inventario de este plano no produjo ninguna plataforma de gestión comercial
 de energía nueva. La afirmación de las 16 pasadas anteriores se mantiene **sin medición nueva en
 este pase** — se registra para no romper la serie, no como hallazgo.
+
+## Pase 36 (2026-12-07) — la vertical del acceso al dato de consumo **no es una plataforma ni un registro: es un BRÓKER DE CONSENTIMIENTO**, y el incumbente es un vendedor cerrado de EE. UU.; y la **decimoctava** confirmación de que no hay ERP de utility abierto
+
+> Pregunta de la sección: ¿qué sistema **ya existe** y se puede customizar con una capa agéntica
+> encima, como Odoo en ERP u OpenMRS en salud?
+
+### Qué clase de sistema es este plano
+
+No es un ERP, ni un registro público (pase 35), ni un libro mayor de obligación (pase 33), ni una
+cadena de custodia (pase 34). Es un **bróker de consentimiento**: un sistema cuyo objeto de dominio
+central **no es el dato sino el PERMISO** sobre el dato, con ciclo de vida propio —otorgado,
+acotado en alcance, acotado en plazo, revocable, auditable— y cuya función es traducir un permiso
+en acceso y la retirada de un permiso en **cese de acceso**.
+
+★★ **Esta KB no había encontrado antes una vertical cuyo agregado raíz sea un permiso.** Y explica
+el censo: `permission administrator energy` → **0**. **No hay ni una implementación abierta de la
+clase de sistema que este plano requiere, en ninguna región.**
+
+### Los incumbentes, y están cerrados
+
+| Sistema | Qué es | Licencia | Nota |
+|---|---|---|---|
+| **UtilityAPI** | bróker comercial de acceso a datos de utility en EE. UU.; opera el CMD de utilities como Consumers Energy | **propietario** | `utilityapi in:name,description` → **38** repos, **todos clientes de terceros**, ninguno el servicio |
+| **Glowmarkt / Hildebrand** | acceso a datos de contadores SMETS2 británicos vía API | **propietario** (API) | cliente abierto: `AeroXuk/GlowmarktApi`, 4 ★, MIT |
+| **Green Button Alliance (OpenESPI)** | implementación de **referencia** del estándar | 🟢 **Apache-2.0** | 🔴 **3 de 4 repos núcleo archivados el 2025-07-01**; el sucesor tiene 4 ★ |
+| **ConsumerDataRight (Commonwealth of Australia)** | *mock data holder* energético del CDR | 🟢 **MIT** | 🔴 **archivado 2023-11-29** (sus hermanos de banca, vivos) |
+
+⇒ **Los dos únicos sistemas de referencia con licencia permisiva del plano están archivados, y los
+dos que están vivos son propietarios.** Es la peor combinación que esta KB ha registrado en una
+vertical: **lo abierto está muerto y lo vivo está cerrado.**
+
+### La vertical adyacente que SÍ está viva, y hay que decir qué es y qué no es
+
+El ecosistema del **bypass** (446 repos `dsmr`, 207 `P1 smart meter`) está construido sobre
+**plataformas de automatización doméstica** —Home Assistant, ESPHome, Domoticz, MQTT— que **sí**
+cumplen el criterio de esta sección: son plataformas reales, extensibles y con capa agéntica
+disponible (`discostu105/lox`, 41 ★, **Apache-2.0**, servidor MCP para controlador doméstico, push
+de **hoy**).
+
+🔴 **Pero NO son la vertical de este plano y confundirlas sería un error de alcance.** Home Assistant
+gobierna **un domicilio con un residente que consiente operativamente**. El deber regulatorio
+gobierna **una cartera de titulares con permisos revocables y rastro de auditoría**. Lo primero no
+escala a lo segundo: no hay modelo de permiso, no hay revocación institucional, no hay no
+discriminación entre terceros elegibles, y no hay registro de quién accedió a qué y bajo qué
+consentimiento.
+
+⇒ 🟢 **Lectura de compra: tomar del bypass los PARSERS (el formato) y construir el bróker de
+consentimiento encima; NO tomar la plataforma doméstica como base de un producto institucional.**
+
+### Decimoctava confirmación: **no hay ERP de utility open source**
+
+Rastreado otra vez en este pase por la vía del CRM/ERP y del dato de cliente:
+`opentaps` **abandonó el ERP en agosto de 2019** y pivotó a aplicaciones sobre datos energéticos
+(apoyadas en VOLTTRON); **Apache OFBiz** es el framework ASF más cercano (ERP + CRM + SCM + CMMS/EAM
+en Java) pero **sin especialización de utility**; **SuiteCRM** se comercializa al sector energético
+sin ser vertical; **Dolibarr** es PyME genérico; `Util IT CRM-ERP` es **GPLv2**, no permisivo.
+⇒ **Decimoctava confirmación consecutiva.** El dato de consumo del cliente final **no tiene sistema
+de registro abierto**, y por eso el bróker de consentimiento no tiene dónde apoyarse.

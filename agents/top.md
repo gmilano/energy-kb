@@ -2284,3 +2284,50 @@ para ayudarle a cumplir.** Los tres `*-watch` no calculan una etiqueta ni regist
 puede vender a la otra parte del mercado — autoridad de vigilancia, asociación de consumidores,
 *retailer* que no quiere responder por la ficha de su proveedor — y es la pieza que los quince
 planos anteriores de esta KB nunca encontraron, porque en todos ellos el regulador retenía el dato.
+
+## Pase 36 (2026-12-07) — el acceso al dato de consumo: **la capa agéntica del canal sancionado es CERO medido, y el único artefacto agéntico permisivo del plano está del lado del BYPASS**
+
+> Plano: **el contador como fuente de un dato cuyo titular no es quien lo mide.** No es el plano del
+> protocolo del contador (`DLMS`/`COSEM`, ya cubierto en los pases 26 y 28, 121 repos de actuación):
+> es el plano del **deber de entregar ese dato al titular y a un tercero que el titular autoriza**.
+> Virginidad declarada y medida antes de buscar: `OpenESPI` KB:0 · `ESPI` KB:0 · `NAESB` KB:0 ·
+> `2023/1162` KB:0 · `CEREMP` KB:0 · `Consumer Data Right` KB:0 · `REN 1.000` KB:0 · `MDMS` KB:0 ·
+> `P1 port` KB:0 · `acceso a los datos` KB:0 · `titular de los datos` KB:0 · `tercero autorizado` KB:0 ·
+> `portabilidad` KB:0 · `third party access` KB:0. Lo que **sí** estaba: `DLMS` KB:73 y `COSEM` KB:58,
+> **atribuidos uno a uno y todos del plano del CORTE, no del ACCESO** (`agents/top.md:30` los clasifica
+> como «capa de actuación»). ⚠️ Y `LDAR` KB:36 era **artefacto de `respaLDAR`**: el censo real por
+> límite de palabra es **2**. Siempre `grep -E '\b…\b'`, nunca substring (`1075-R4` de automotive).
+
+### La capa agéntica, medida término por término
+
+| Consulta (`in:name,description`) | Repos | Lectura |
+|---|---|---|
+| `smart meter agent LLM` | **3** | nada de dominio |
+| `green button agent` | **8** | ninguno es un agente del canal ESPI |
+| `consumption data assistant LLM` | **5** | genéricos |
+| `home assistant energy agent LLM` | **1** | integración doméstica, no agente |
+| `permission administrator energy` | **0** | 🔴 **el rol que la UE creó para revocar no tiene software** |
+| `AMCD metering consumption data` | **0** | la guía CIM de ENTSO-E no tiene implementación abierta |
+
+⇒ **La capa agéntica SOBRE el deber de acceso es CERO medido en las cuatro regiones.** Se declara como
+hueco, no se rellena.
+
+### El único artefacto agéntico permisivo del plano — y está del lado equivocado del deber
+
+| Repo | ★ | Licencia (leída en bytes) | `pushed_at` | Qué es |
+|---|---|---|---|---|
+| [discostu105/lox](https://github.com/discostu105/lox) | 41 | **Apache-2.0** — 11.358 B / `sha256 cfc7749b96f6` | **2026-12-07** (hoy) | CLI, TUI y **servidor MCP** en Rust para Loxone Miniserver: control y estado en vivo del controlador doméstico |
+| [Power-Agent/PowerMCP](https://github.com/Power-Agent/PowerMCP) | 250 | **MIT** | 2026-12-04 | Ya inventariado en esta KB (pase 1). Colección de servidores MCP de sistemas de potencia. **No toca el dato de consumo del cliente final.** |
+
+🔴 **El hallazgo no es que `lox` exista: es DÓNDE está.** `lox` habla con el **controlador que el
+titular posee**, no con el **administrador de datos que la ley obliga**. El único camino agéntico
+permisivo y vivo de este plano **rodea el deber en vez de implementarlo** — que es exactamente lo que
+predice la puerta del consentimiento (`T207`).
+
+### Verificación
+
+**20 de 20 repos citados en este pase existen**, comprobado por `gh api search/repositories -f
+q='repo:owner/name'`. 🔴 **No se usó `curl -sI`: es incapaz de distinguir un repo real de uno
+inventado** — control corrido otra vez en este pase, ver `T216`. Licencias `NOASSERTION` resueltas
+leyendo el `LICENSE` crudo en `raw.githubusercontent.com` y registradas con **longitud en bytes Y
+`sha256`**, porque el byte solo no es identidad (`T213`).

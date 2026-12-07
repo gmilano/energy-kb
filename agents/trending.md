@@ -9,6 +9,56 @@ updated: 2026-12-07
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-07 — pase 36 (**la capa agéntica del canal sancionado es CERO medido en las cuatro regiones, y el único artefacto agéntico permisivo y vivo del plano está del lado del BYPASS, no del deber**; y el rol que la UE creó exclusivamente para revocar permisos no tiene un solo repositorio en el mundo)
+
+**Plano del pase:** el acceso al dato de consumo — *el contador como fuente de un dato cuyo titular
+no es quien lo mide*. No es el plano del protocolo del contador (`DLMS`/`COSEM`, cubierto en los
+pases 26 y 28): es el del **deber de entregar ese dato al titular y a un tercero que el titular
+autoriza**.
+
+### La capa agéntica, medida término por término (no supuesta)
+
+| Consulta (`in:name,description`) | Repos |
+|---|---|
+| `smart meter agent LLM` | **3** |
+| `green button agent` | **8** |
+| `consumption data assistant LLM` | **5** |
+| `home assistant energy agent LLM` | **1** |
+| `permission administrator energy` | 🔴 **0** |
+| `AMCD metering consumption data` | 🔴 **0** |
+
+Ninguno de los 3+8+5+1 es un agente de dominio sobre el canal sancionado. ⇒ **capa agéntica CERO
+medido.** Se declara como hueco en vez de rellenarse.
+
+### El único agente permisivo y vivo del plano — y está del lado equivocado del deber
+
+| Repo | ★ | Licencia (bytes + `sha256`) | `pushed_at` |
+|---|---|---|---|
+| [discostu105/lox](https://github.com/discostu105/lox) | 41 | **Apache-2.0** — 11.358 B / `cfc7749b96f6` | **2026-12-07** (hoy) |
+
+CLI, TUI y **servidor MCP** en Rust para Loxone Miniserver. 🔴 **Habla con el controlador que el
+titular POSEE, no con el administrador de datos que la ley OBLIGA.** El único camino agéntico
+permisivo del plano **rodea el deber en vez de implementarlo** — exactamente lo que predice la
+puerta del consentimiento (`T207`).
+
+🔵 `Power-Agent/PowerMCP` (250 ★, **MIT**, push 2026-12-04) sigue vivo y sigue siendo el stack
+agéntico de referencia de esta KB, pero **no toca el dato de consumo del cliente final**.
+
+### Nota de método que paga en todos los pases siguientes
+
+🟢 **`in:name` rescató un término que esta KB había retirado por insearchable**: `"Green Button"`
+daba **355.315** resultados (registrado en `intel/trends.md:1083` entre los «protocolos que GitHub no
+puede buscar»); `"Green Button" in:name` da **193**. **No era el término: era el calificador que
+faltaba.** ⇒ Antes de declarar un término saturado por volumen, re-medirlo con `in:name` (`T215`).
+
+⚠️ Y el error inverso, también medido: `smart meter data access` **sin comillas** pone en su tope tres
+volcados de *chain-list* de Ethereum (70 ★, 17 ★, 7 ★); el primer resultado de dominio aparece
+**cuarto** (`T217`).
+
+🟢 **Verificación: 20 de 20 repos citados este pase existen**, por `gh api search/repositories -f
+q='repo:owner/name'`. 🔴 **`curl -sI` no se usó: devuelve 403 tanto para un repo real como para uno
+fabricado** — control corrido otra vez (`T216`, quinta reprueba con control).
+
 ## 2026-12-07 — pase 35 (**el acceso REVOCABLE es un tercer estado entre abierto y cerrado, y su firma medible es que el mercado construye el CLIENTE SANCIONADO y el BYPASS a la vez**; y la especie que está naciendo en este plano no es el cumplimiento del obligado sino el VIGILANTE TERCERO — siete repositorios creados en 27 días)
 
 - 🥇 **El hallazgo del pase, y refina dos leyes de esta KB a la vez separándolas.** `T136` dice que

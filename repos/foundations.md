@@ -3145,3 +3145,87 @@ dicho: `a3d3f8233615` aparece en DOS repositorios y los dos son del MISMO autor.
 idéntico entre repositorios es evidencia de autoría o plantilla común, y eso es gratis.**
 ⚠️ Y los tres `*-watch` conceden en nombre de **«<nombre-del-repo> contributors»**: el concedente es
 el proyecto, no una persona — tercera variante de identidad del concedente vista en una sola pasada.
+
+## Pase 36 (2026-12-07) — la capa fundacional del acceso al dato de consumo: **el canal sancionado está correctamente licenciado y ARCHIVADO; el bypass está vivo y su tope es inusable — la capa tomable es el PARSER**
+
+> Las dos mitades de este plano se miden por separado porque **se comportan al revés**:
+> el **canal sancionado** (la API que la ley obliga) y el **bypass** (leer el puerto local del propio
+> contador). Censo por `gh api search/repositories`, licencias leídas en bytes.
+
+### El censo, y es la forma del hallazgo
+
+| Censo (`in:name,description`) | Repos | Techo ★ | Licencia del techo |
+|---|---|---|---|
+| **Canal sancionado** | | | |
+| `greenbutton` | 97 | 40 ★ | GPL-3.0 (y es un **scraper**, no un cliente) |
+| `OpenESPI` | 27 | 38 ★ | Apache-2.0 (y es **documentación**) |
+| `ESPI energy` | 14 | — | — |
+| `consumer data right energy` | **5** | 5 ★ | MIT **archivado** |
+| `cdr energy australia` | **1** | — | — |
+| **Bypass (puerto local)** | | | |
+| `dsmr` | **446** | **499 ★** | 🔴 **CC BY-NC 4.0** |
+| `P1 smart meter` | **207** | 83 ★ | GPL-3.0 |
+| `smart meter reader` | **138** | — | — |
+
+🔴 **El bypass es 4,6× el canal sancionado en volumen (446 vs 97) y 12,5× en techo de estrellas
+(499 ★ vs 40 ★).** Y `ndokter/dsmr_parser` **solo** (133 ★) supera a **toda la organización del
+estándar sumada** (Green Button Alliance, 16 repos, **113 ★ en total**).
+
+### Capa 1 — el canal sancionado: la organización del estándar, y está desmantelándose
+
+`Green Button` es el nombre comercial de **NAESB REQ.21 ESPI**. Su implementación de referencia la
+publica la propia Green Button Alliance. **Tres de sus cuatro repos Java núcleo están `archived:true`,
+los tres con `pushed_at` el MISMO DÍA, 2025-07-01:**
+
+| Repo | ★ | Forks | Licencia | Estado | `created_at` |
+|---|---|---|---|---|---|
+| [GreenButtonAlliance/OpenESPI-Common-java](https://github.com/GreenButtonAlliance/OpenESPI-Common-java) | 30 | **59** | Apache-2.0 | 🔴 **archivado** 2025-07-01 | 2013-11-11 |
+| [GreenButtonAlliance/OpenESPI-DataCustodian-java](https://github.com/GreenButtonAlliance/OpenESPI-DataCustodian-java) | 18 | 37 | Apache-2.0 | 🔴 **archivado** 2025-07-01 | 2013-08-28 |
+| [GreenButtonAlliance/OpenESPI-ThirdParty-java](https://github.com/GreenButtonAlliance/OpenESPI-ThirdParty-java) | 11 | 28 | Apache-2.0 | 🔴 **archivado** 2025-07-01 | 2013-08-20 |
+| [GreenButtonAlliance/OpenESPI-GreenButton-Java](https://github.com/GreenButtonAlliance/OpenESPI-GreenButton-Java) | **4** | 2 | **Apache-2.0** — 11.357 B / `sha256 c71d239df917` | 🟢 **vivo, `pushed_at` 2026-12-07 (hoy)** | **2025-06-30** |
+| [GreenButtonAlliance/OpenESPI-GreenButton-API-Documentation](https://github.com/GreenButtonAlliance/OpenESPI-GreenButton-API-Documentation) | 38 | 15 | Apache-2.0 | 🟢 vivo 2026-03-27 | 2013-08-22 |
+
+★★★ **La secuencia de fechas es el hallazgo y es inequívoca: el sucesor se creó el 2025-06-30 y los
+tres predecesores se archivaron el 2025-07-01 — UN DÍA DESPUÉS.** Es una consolidación deliberada,
+no un abandono. **Pero 17 meses más tarde el sucesor tiene 4 ★ y 2 forks contra los 59 forks del
+`Common` archivado.** ⇒ **La comunidad quedó en los repos muertos.** Quien tome `OpenESPI` hoy debe
+tomar `OpenESPI-GreenButton-Java` (vivo, movido HOY) y **no** los tutoriales y forks, que apuntan
+todos al árbol archivado.
+🟢 **Lo tomable igualmente: Apache-2.0 en los cinco, con concesión de patentes. Es la capa mejor
+licenciada del plano** — y es la que nadie usa.
+
+### Capa 2 — el bypass: vivo, grande y con el tope cerrado por DOS razones nuevas
+
+| Repo | ★ | Licencia **leída en bytes** | `pushed_at` | Usable por Globant |
+|---|---|---|---|---|
+| [dsmrreader/dsmr-reader](https://github.com/dsmrreader/dsmr-reader) | **499** | 🔴 **CC BY-NC 4.0** — 13.754 B / `sha256 603a3d10a306` | 2026-12-06 | ❌ **no comercial** |
+| [UtilitechAS/amsreader-firmware](https://github.com/UtilitechAS/amsreader-firmware) | **473** | 🔴 **Fair Source License 0.9**, «Use Limitation: **5 users**» — 1.905 B / `sha256 3d1aa1d0fe46` | **2026-12-07** (hoy) | ❌ **tope de 5 usuarios** |
+| [zuidwijk/dsmr](https://github.com/zuidwijk/dsmr) | 227 | **sin licencia** (10 sondas: 5 nombres × 2 ramas) | 2026-03-23 | ❌ |
+| [matthijskooijman/arduino-dsmr](https://github.com/matthijskooijman/arduino-dsmr) | 145 | **sin licencia** (10 sondas) — y tiene **125 forks** | 2023-11-08 | ❌ 125 partes que no miraron |
+| [ndokter/dsmr_parser](https://github.com/ndokter/dsmr_parser) | **133** | 🟢 **MIT** — 1.089 B / `sha256 30d74a38563c` | **2026-12-06** | ✅ **sí** |
+| [mmakaay/dsmr-reader-for-esphome](https://github.com/mmakaay/dsmr-reader-for-esphome) | 83 | 🟢 MIT | 2024-09-24 | ✅ sí |
+| [lvzon/dsmr-p1-parser](https://github.com/lvzon/dsmr-p1-parser) | 60 | 🟢 **Apache-2.0** — 11.357 B / `sha256 b40930bbcf80` | 2026-02-27 | ✅ **sí** — parser C/Ragel de **IEC 62056-21** |
+| [nrocco/smeterd](https://github.com/nrocco/smeterd) | 32 | 🟢 MIT — 1.059 B / `sha256 701db7bea86e` | 2026-10-05 | ✅ sí |
+| [svrooij/smartmeter2mqtt](https://github.com/svrooij/smartmeter2mqtt) | 31 | 🟢 MIT — 1.074 B / `sha256 7a87a4d246d6` | 2025-03-11 | ✅ sí |
+| [mp3llll/iec-p1-esphome-3phase](https://github.com/mp3llll/iec-p1-esphome-3phase) | 31 | 🟢 MIT — 1.096 B / `sha256 65903ca40507` | 2026-10-31 | ✅ sí — contadores **IEC Kaifa trifásicos de Israel** |
+| [ruudverheijden/node-p1-reader](https://github.com/ruudverheijden/node-p1-reader) | 29 | 🟢 MIT — 1.082 B / `sha256 bea13f4c8fa0` | 2024-03-22 | ✅ sí |
+
+★★★ **LA REGLA DE COMPRA DE ESTE PLANO, Y ES NUEVA EN ESTA KB: en el bypass, tomar del MEDIO de la
+distribución, nunca del tope.** Los dos primeros (972 ★ sumados, ambos movidos en las últimas 48 h)
+son **productos de consumo** y por eso están licenciados **contra el comercio**. Del 133 ★ hacia abajo
+son **parsers y bibliotecas** —artefactos sin producto alrededor, sin nada que monetizar— y **siete de
+nueve son MIT o Apache-2.0**. La capa abierta no está donde están las estrellas.
+
+### Capa 3 — clientes regionales del canal, permisivos y pequeños
+
+| Repo | ★ | Licencia | Región | Qué es |
+|---|---|---|---|---|
+| [AeroXuk/GlowmarktApi](https://github.com/AeroXuk/GlowmarktApi) | 4 | **MIT** — 1.064 B / `sha256 8fa05551f870` | EMEA / UK | Cliente .NET de la API Glowmarkt: datos de contadores **SMETS/2** británicos |
+| [NEXXTLAB/go-smarty-reader](https://github.com/NEXXTLAB/go-smarty-reader) | 11 | GPL-3.0 | EMEA / Luxemburgo | Acceso a datos del contador inteligente luxemburgués |
+| [asciipip/greenbutton-python](https://github.com/asciipip/greenbutton-python) | 15 | `NOASSERTION` → **Apache-2.0 forma corta** — 642 B / `sha256 6eef22294446` + `NOTICE` | North America | Parser Python de ficheros ESPI. **30 forks sobre 15 ★** |
+| [cew821/greenbutton](https://github.com/cew821/greenbutton) | 22 | MIT | North America | Parser Ruby de Green Button. Muerto desde 2017-10-19 |
+| [ConsumerDataRight/mock-data-holder-energy](https://github.com/ConsumerDataRight/mock-data-holder-energy) | 5 | **MIT** — 1.081 B / `sha256 d234bcb10749`, **«Copyright (c) 2022 Commonwealth of Australia»** | APAC / Australia | 🔴 **archivado 2023-11-29.** Ver `T214`: el Estado australiano mantiene los de BANCA y abandonó el de ENERGÍA |
+
+⚠️ `asciipip/greenbutton-python` sirve una **forma corta de Apache-2.0 de 642 B** —la cabecera por
+referencia, no el texto completo de 11.357 B— más un fichero `NOTICE`. Es la forma **POINTS** de la
+taxonomía: concede señalando. Hay que leer el `NOTICE` antes de redistribuir.
