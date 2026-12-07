@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📡 Tendencias — energy
@@ -4418,3 +4418,275 @@ casas de market-research de menor calidad que esta KB ha registrado (Verified Ma
 Market Research Intellect), y no hay segunda fuente independiente.** ⇒ **Se registra como la primera
 cifra del lado del verificador en once pasadas Y se etiqueta como no corroborada. No se cita a un
 cliente sin decir de dónde viene.**
+
+## T192 — ★★★ **El acceso REVOCABLE es un TERCER ESTADO entre abierto y cerrado, y su firma medible es que el mercado construye el cliente sancionado y el bypass A LA VEZ** (pase 35, 2026-12-07)
+
+Esta KB tenía dos estados para un canal de datos del regulador: **abierto** (se puede construir) y
+**cerrado** (no se puede). `T138` añadió que el mecanismo de acceso es la segunda compuerta después
+del esquema. **Falta un estado, y es el más común en la práctica: PERMISIONADO Y REVOCABLE.**
+
+La API pública de EPREL es el caso de referencia. Es gratuita, documentada y pública, **y**:
+**clave entregada por separado**, objetivo de **95 % de disponibilidad mensual**, terminación
+**«at its sole discretion»** si la Comisión observa uso indebido, y **prohibición de dar a entender
+asociación o respaldo** sin aprobación escrita. ⇒ **No es una licencia: es un contrato de servicio
+unilateralmente rescindible.** El código que lo consume puede ser MIT —y lo es— mientras **el
+derecho a los datos no es de nadie**.
+
+🥇 **La parte útil es que el estado deja una huella medible, así que se puede detectar sin leer el
+contrato: busca el *scraper* al lado del cliente.**
+
+| Canal | Clientes de API | Capa de *scraping* | Veredicto |
+|---|---|---|---|
+| **EPREL** (clave + T&C revocables) | 7 | **`eprel scraper` 5 · `apify eprel` 4** | **revocable** |
+| **`data.energystar.gov`** (datos abiertos, diario) | — | **ninguna capa de cobertura** | **abierto** |
+
+⇒ **Regla de scoping: cuando sobre el mismo dato coexisten un cliente oficial y un *scraper*, el
+canal es revocable, y el proyecto necesita plan de contingencia ANTES de firmar.** El *scraper* no
+es pirateo: es la cobertura que el mercado compra contra la cláusula de terminación.
+🟢 Y es la continuación natural de `T33` (*«en este sector existe la licencia revocable, y ningún
+verificador automático la detecta»*): **la revocabilidad se ha mudado de la licencia al canal**, y
+ahí es aún más invisible, porque el repositorio sale verde en cualquier auditoría.
+
+## T193 — ★★★ **El VOLUMEN de la oferta sigue a la OBLIGACIÓN; la FORMA de la oferta sigue al MECANISMO DE ACCESO — dos variables independientes, medidas sobre el mismo objeto en dos regiones en una sola pasada** (pase 35, 2026-12-07)
+
+`T136` dice que lo que crea oferta es un **esquema de intercambio obligatorio**. `T138` lo acota con
+el **mecanismo de acceso**. Las dos se habían medido siempre juntas, y por eso parecían una. Este
+plano las separa, porque ofrece un **experimento natural**: el mismo objeto —un registro público de
+modelos de producto— con las dos variables cruzadas.
+
+| Región | Obligación | Acceso | Repos | Capa de cobertura |
+|---|---|---|---|---|
+| **EMEA** (EPREL) | **obligatoria** (2017/1369) | permisionado **revocable** | **35 reales** (47 brutos) | **sí** (9) |
+| **North America** (ENERGY STAR) | **voluntaria** | **abierto**, diario | **18** | **no** |
+| **APAC** (Japón, Top Runner minorista) | **de mejor esfuerzo** | — | **1** | — |
+
+⇒ **La región que más abrió el dato es la que menos software tiene.** Abrir el canal no crea oferta;
+**obligar sí**. El canal no decide *cuánto* se construye: decide **qué forma** tiene lo construido
+—si hace falta una capa de cobertura o no—.
+★★ **Corolario para escopar una región: hay que medir DOS cosas, y esta KB venía midiendo una.**
+Preguntar «¿publica el regulador un esquema?» no basta; hay que preguntar **«¿y obliga a alguien a
+usarlo?»**. Japón es el control: tiene programa, etiqueta, norma JIS desde 2000 y **un deber de
+minorista de medios y no de resultado** ⇒ **1 repositorio.**
+
+## T194 — 🔴🔴 **Decimonovena forma del defecto de licencia, y la más grave: una licencia cuyo estado POR OMISIÓN es PROPIETARIO** (pase 35, 2026-12-07)
+
+`pimcore/pimcore` — **3.895 ★**, 1.509 forks, push el día del pase — devuelve `NOASSERTION` en la
+API. Los bytes dicen **POCL, *Pimcore Open Core License Agreement*** (`LICENSE.md`, **24.927 B**
+`dd801206d504`, rama `2026.x`, *«Last Update: June 2025»*). Citado literalmente:
+
+> *«Software for which the source code is publicly available but which is not licensed out as open
+> source software is "Open Core Software"»* … *«**if not provided for otherwise, a software element
+> is Proprietary Software**»*.
+
+⇒ **No hay licencia de tronco y lo no marcado es lo cerrado.** Eso invierte el supuesto de toda
+auditoría —incluida la de esta KB—, que asume tronco abierto con excepciones marcadas. Un escáner
+que lea el fichero y encuentre *«available under the terms of»* lo registrará como **licenciado**.
+**La determinación es POR FICHERO, y hay que hacerla antes de escribir código, no después.**
+Es **peor que la BUSL-1.1** que el pase 28 encontró en `u9n/dlms-cosem`: la BUSL declara su alcance
+y **convierte** en una fecha. Esto no hace ninguna de las dos cosas.
+⇒ **Regla: `NOASSERTION` + «open core» en el texto ⇒ tratar el repositorio como propietario hasta
+prueba por fichero.** Es la tercera resolución distinta de `NOASSERTION` en esta KB después de
+«dual» (`T39`) y «no-open-source» (`T141`), y la primera en que **el defecto es la omisión misma**.
+
+## T195 — 🥇 **Un registro consultable produce MUCHOS repositorios PEQUEÑOS; un deber que EMITE produce POCOS y ESTRELLADOS. La variable es qué publica el deber** (pase 35, 2026-12-07)
+
+Comparación entre dos KB de la flota, el mismo tipo de medición, dos planos distintos:
+
+| Plano | Qué produce el deber | Repos | ★ totales | Techo | Licenciados |
+|---|---|---|---|---|---|
+| **automotive pase 31** · TPMS | una **emisión de radio sin cifrar** | 3 | **538** | **372 ★** | **0** |
+| **energy pase 35** · EPREL | un **registro consultable con API** | **35** | ~10 | **5 ★** | **12** |
+
+**Forma inversa, y la explicación es económica, no cultural.** Una **emisión** hay que
+*decodificarla*: el decodificador es una **capacidad** que mucha gente quiere, nadie más tiene y
+todos estrellan. Un **registro** hay que *consultarlo*: una consulta es **barata y personal**, cada
+uno escribe la suya para su pregunta, y **nadie estrella la consulta del vecino**.
+★★★ **Corolario de scoping, y esta KB ha descartado planos por ignorarlo: en un plano de registro,
+un techo de estrellas BAJO NO es evidencia de plano vacío.** Hay que contar repositorios y leer
+descripciones, no ordenar por estrellas. Ordenar por estrellas en un plano de registro **devuelve
+ruido y oculta 35 piezas reales**.
+
+## T196 — 🥇 **La especie que nace en un plano de declaración obligatoria no es el cumplimiento del obligado: es el VIGILANTE TERCERO que audita si lo declarado es cierto** (pase 35, 2026-12-07)
+
+En quince planos esta KB buscó el software **del obligado** y encontró ceros. Aquí el software existe
+**y está en la acera de enfrente**: no calcula una etiqueta ni inscribe un modelo, **comprueba si lo
+que el fabricante declaró se sostiene.**
+
+- `jesusborobia3/phone-repair-watch` (**MIT**, 1.088 B `e638ae2f9113`) — si los enlaces de reparación
+  declarados en EPREL **llevan a algún sitio**, semanalmente y por marca.
+- `jesusborobia3/dryer-repair-watch` (**MIT**, 1.088 B `993ba51421da`) — **dónde terminan realmente**
+  los de secadoras. **Creado y empujado el 2026-12-03.**
+- `jesusborobia3/display-update-watch` (**MIT**, 1.090 B `7a4267d876ee`) — años de actualizaciones y
+  de recambios **declarados** por fabricantes de pantallas.
+- `Flozilla97/repairinfo-open-data` (**CC-BY-4.0**) y `farestt/consommation-lave-vaisselle-eprel`
+  (**7.988 modelos**) — el mismo gesto, publicado como datos.
+
+🔥 **Y la serie temporal es el dato: SIETE de los 19 repositorios verificados fueron CREADOS en los
+27 días anteriores al pase** (2026-11-10 ×2, 11-14, 11-15, 11-29 ×2, 12-03) **y once de 19 tienen
+push en los últimos 30 días.** ⇒ **El plano se está poblando ahora mismo, y la demanda está
+demostrada por aparición espontánea, no por una encuesta.**
+★★ **La venta que esto habilita es a la OTRA parte del mercado**: autoridad de vigilancia,
+asociación de consumidores, y sobre todo el ***retailer* que no quiere responder por la ficha de su
+proveedor** — que es quien tiene presupuesto y responsabilidad legal a la vez.
+🔵 Por qué aparece aquí y no en los catorce planos anteriores: **porque el regulador publicó el dato
+declarado.** Donde el regulador retiene el dato, el vigilante no puede existir.
+
+## T197 — 🟢 **Completa la regla de la flota en vez de aplicarla mal: CC sobre CÓDIGO es un defecto, CC-BY sobre DATOS es la licencia CORRECTA — y el discriminador es la CARGA del repositorio** (pase 35, 2026-12-07)
+
+El pase 31 de `automotive-kb` estableció (`1075-R1`) que **una licencia Creative Commons sobre un
+repositorio de código es un defecto**: sin concesión de patentes, sin término de provisión de
+fuente, y «no comercial» indefinido. **La regla es correcta y está incompleta.**
+
+Aquí **CC-BY-4.0 aparece en dos repositorios y es acertada en los dos**, porque lo que distribuyen
+**son datos**: `Flozilla97/repairinfo-open-data` (reparabilidad y durabilidad desde EPREL y
+`data.gouv.fr`) y `marwanlam1997-bit/eu-electricity-prices-efficient-appliances` (precios Eurostat
+cruzados con aparatos eficientes, **actualizado mensualmente**).
+
+⇒ **El campo `license` no basta para juzgar: hay que mirar la CARGA.** CC sobre código = defecto;
+CC-BY sobre datos = acierto. **Una auditoría que sólo lea el campo se equivoca en las dos
+direcciones**: aprueba un `.py` bajo CC BY-NC y rechaza un `.csv` bajo CC-BY.
+🟢 **Y da una constante de identidad nueva a la flota: CC-BY-4.0 = 18.657 B / `9ba9550ad484`**, leída
+**byte y hash idénticos** en dos repositorios de autores sin relación ⇒ cuerpo canónico.
+
+## T198 — 🔴 **Segunda forma del concedente marcador de posición, y es literal: «Copyright (c) 2026 Your Name»** (pase 35, 2026-12-07)
+
+`maschmann/eprel-public-api-bundle` sirve un **MIT válido en forma** (1.066 B `bf6b29b1decd`) cuya
+línea de copyright dice **`Your Name`**: la cadena de ejemplo de la plantilla, sin rellenar. `T175`
+registró este defecto con un `<` sin cerrar; ésta es la **segunda forma**, y es más peligrosa porque
+**parece un nombre**.
+⇒ **Consecuencia práctica: la concesión se puede usar y no se puede atribuir.** No se sabe quién
+concede, a quién pedir una excepción, ni contra quién ejercer. Y cae **en el repositorio que dice
+implementar la especificación de la API oficial.**
+⚠️ Dato menor del mismo autor: `eprel-public-api-client` declara *«Copyright (c) 2024 asm»* en un
+repositorio **creado el 2026-02-23**. **El año de una licencia no fecha el repositorio**: el cuerpo
+se copió con su año.
+🔵 Tercera variante de identidad del concedente vista en la misma pasada: los tres `*-watch` conceden
+en nombre de **«<nombre-del-repo> contributors»** — el concedente es **el proyecto**, no una persona.
+
+## T199 — 🔵 **Cuarta confirmación de que el recuento de bytes es una clase y sólo el hash es identidad — y la RECÍPROCA informa: un hash idéntico prueba autoría o plantilla común** (pase 35, 2026-12-07)
+
+Nueve cuerpos MIT leídos en esta pasada: **1.059 · 1.065 · 1.066 · 1.067 · 1.069 ×3 · 1.072 ·
+1.088 ×2 · 1.090 B**. **`1.069 B` resuelve a DOS `sha256` distintos**: `a3d3f8233615` (Marc Mariné)
+y `f66bda986c98` (Rene Turcios) ⇒ **cuarta confirmación independiente de `T174`/`1075-R3`.**
+
+🟢 **Lo que esta KB no había dicho: la dirección contraria también es un dato, y es gratis.**
+`a3d3f8233615` aparece en **dos** repositorios (`marcmarine/energy-label` y
+`marcmarine/eprel-api-proxy`) y **los dos son del mismo autor**. ⇒ **Un hash de licencia idéntico
+entre repositorios distintos es evidencia de autoría común o de plantilla compartida**, útil para
+detectar una granja o para agrupar la obra de una persona sin consultar el campo `owner`.
+🔵 Y Apache-2.0 suma **11.357 B `c71d239df917`**: con los 11.380 B de `T118` y los 11.351 B que
+automotive midió, son **tres cuerpos Apache en 29 bytes** ⇒ **`T118` confirmado, la banda Apache no
+discrimina.**
+
+## T200 — ⚠️ **El detector de granjas dispara sobre la pieza que más parecía el hallazgo, y hay que hacerle caso** (pase 35, 2026-12-07)
+
+`CloudCorpRecords/labelproof` (**MIT**, 1.069 B `f66bda986c98`, creado 2026-11-10) es, por su
+descripción, **exactamente la forma de producto que un estudio querría**: *preflight* de sólo lectura
+de la etiqueta UE contra el registro declarado por el proveedor. **Su cuenta tiene 832
+repositorios.** Por `T163`/`T178` se clasifica como **salida no revisada**, no como oferta de
+comunidad, **aunque su licencia esté leída por bytes y sea válida.**
+⇒ **Una licencia correcta no rescata una procedencia sospechosa.** Son dos mediciones distintas y
+hay que publicar las dos. Control del resto de cuentas, todas normales: `jesusborobia3` 13,
+`marcmarine` 20, `maschmann` 38, `Facilo-es` 22, `PARAxATHARV` 10, `Flozilla97` 3, `farestt` 2.
+
+## T201 — 🧪 **El detector de repositorio escrito por un agente NO se disparó, y ese negativo es lo que lo convierte en detector** (pase 35, 2026-12-07)
+
+`1075-R2` (automotive) propuso leer la **rama por defecto** para detectar repositorios de salida
+agéntica (patrón `claude/*` u otros de sesión). Este plano era el candidato perfecto a falso
+positivo: **siete repositorios creados en 27 días, autores de una sola pieza, nombres sistemáticos.**
+Resultado sobre los 19 verificados: **18 `main`, 1 `master`, cero `claude/*`.**
+⇒ **La oferta de este plano es humana, y el indicador cuesta un campo de la misma llamada de
+metadatos.** Igual que `T178`, **un detector que nunca devuelve negativo no es un detector**; éste
+devolvió negativo aquí y positivo en automotive, así que mide algo.
+
+## T202 — 🥈 **El QR de la etiqueta se volvió el mecanismo de acceso universal en CUATRO regiones en un solo año, y la convergencia es de CANAL mientras el CONTENIDO divergía** (pase 35, 2026-12-07)
+
+Cuatro jurisdicciones llegaron por caminos independientes a **poner un identificador legible por
+máquina en la etiqueta, apuntando a un registro**: **EMEA** (EPREL, reforzado por la propuesta del
+2026-06-24, que además hace la ficha **sólo electrónica**), **LATAM** (Brasil, *Portaria Inmetro
+231/2026*, QR funcional al registro **con comprobación de estado en tiempo real**, efecto
+**2026-05-05**), **APAC** (India, *Appliance Labelling & Compliance Regulations, 2026*, **trazabilidad
+por QR**, obligatorio desde **2026-01-01**), y **North America**, que tiene el registro **más abierto**
+y **ningún QR** porque su etiqueta con registro es **voluntaria**.
+
+**Y mientras el canal convergía, el contenido divergió en el mismo año**: India subió los umbrales
+ISEER **10-14 %** (un ISEER 5,00 de 5 estrellas en 2025 es **4 estrellas** en 2026) y China
+reemplazó el catálogo entero (**37 categorías**, 7 reglas revisadas, anuncio
+**发改环资规〔2026〕550号** del **2026-04-20**).
+⇒ **Para un fabricante global: un modelo, N inscripciones, N semánticas, un solo QR por unidad.**
+**El puente entre dos registros cualesquiera está medido a cero repositorios.** Ésa es la partida.
+
+## T203 — ⚠️⚠️ **TERCER host institucional europeo que no resuelve DNS, y entre los tres se llevan el registro primario de este plano** (pase 35, 2026-12-07)
+
+`1075-G5` (automotive) registró que **`unece.org`** y **`eur-lex.europa.eu`** fallan con
+`getaddrinfo ENOTFOUND`, y recomendó `data.consilium.europa.eu` como alternativa que **sí** resolvía.
+**En esta sesión fallan los tres:**
+
+| Host | Resultado | Qué bloqueó |
+|---|---|---|
+| **`ec.europa.eu`** | `ENOTFOUND` | **las condiciones de la API pública de EPREL** — el documento primario del plano |
+| **`data.consilium.europa.eu`** | `ENOTFOUND` | **ST-11081-2026-INIT**, la transmisión al Consejo de la propuesta del 2026-06-24 |
+| `eur-lex.europa.eu` | (no reintentado, `1075-G5`) | el texto de 2017/1369 y de 2024/1781 |
+
+⇒ **TODA fecha regulatoria de EMEA de este pase es SECUNDARIA y está etiquetada como tal**, y las
+cláusulas del contrato de API vienen **relayadas por el buscador desde el PDF oficial**, no leídas.
+🔴 **Y hay que corregir la recomendación heredada: `data.consilium.europa.eu` YA NO sirve como
+alternativa.** Necesitan lista blanca en la configuración de red de la sesión. **No reintentar los
+tres hosts**; probar `oeil.europarl.europa.eu` y `globalautoregs.com` en el próximo pase de EMEA.
+
+## T204 — ⚠️ **Cuatro especies de ruido en un censo de 47, y la más grande es el NAMESPACE DE UNA SOLA PERSONA: 17 % del censo** (pase 35, 2026-12-07)
+
+`EPREL` → **47 repositorios brutos, 35 reales**. Las 12 bajas, por especie:
+1. **Namespace de una persona — 8 de 47 (17 %)**: `silverstory` (51 repos) usa `eprel-` como
+   **prefijo de sus propios proyectos** de 2018 (`eprel-uppy`, `eprel-tus`,
+   `eprel-ngx-infinite-scroll(er)`, `kubernetes-prometheus-eprel`, `eprel-kubernetes-dashboard`…).
+   **Especie nueva, y es la más voluminosa que esta KB ha medido en un censo pequeño.**
+2. **Subcadena**: `loctra/EPReleases` — `EPRel`+`eases`, 628.657 KB.
+3. **Homónimo corporativo**: `Miracleemmanuel762/EPREL` = *«EPREL Fashion Company LTD»*.
+4. **Mención como una fuente entre varias**: `kosmylo/milvus-setup`, `kosmylo/images-retrieval`.
+
+Y en la consulta agéntica, un homónimo de libro: **`jack0kk/White-Label-Solutions-`, donde «label»
+es *white label***. ⇒ **Lista de exclusión del plano**: los 8 de `silverstory`, `loctra/EPReleases`,
+`Miracleemmanuel762/EPREL`, `jack0kk/White-Label-Solutions-`.
+★ **Regla operativa: un acrónimo de 5 letras que además es un prefijo cómodo de proyecto se
+contamina por NAMESPACE, no por semántica. El diagnóstico es contar repos por `owner` antes de leer
+descripciones** — una línea de `jq`, y aquí habría ahorrado ocho lecturas.
+
+## T205 — 🟢 **El gradiente de licencia corre por CAPA FUNCIONAL y la capa de COMERCIO es la cerrada: tercera confirmación de `T128` y la primera fuera de computación científica** (pase 35, 2026-12-07)
+
+| Capa | Repos | Usables | Tasa |
+|---|---|---|---|
+| Acceso a API / datos | 7 | 6 MIT | **86 %** |
+| Vigilancia de lo declarado | 5 | 4 MIT | 80 % |
+| Datos abiertos derivados | 3 | 2 CC-BY-4.0 | 67 % |
+| **Comercio / catálogo / PIM** | 3 | **0** | **0 %** |
+
+`T128` observó el gradiente por capa en computación científica (copyleft en la GUI, motor
+permisivo). Aquí reaparece en un plano **de cumplimiento de producto**, y **lo cerrado es lo que
+toca el dinero**: el plugin de WooCommerce (`Facilo-es/labelfill`) **no tiene licencia**, Pimcore es
+**propietario por omisión** y Akeneo **no tiene fichero localizable**.
+⇒ **Decisión de arquitectura que se deriva sola: no se customiza el PIM.** Se construye un servicio
+de atributo de etiqueta al lado, se lee EPREL con un cliente MIT, se genera el SVG con
+`marcmarine/energy-label` y **se expone al catálogo por su propia interfaz**. El PIM pasa a ser
+consumidor y su licencia deja de ser un problema del proyecto.
+
+## T206 — 🟢 **El `422` es un DISCRIMINADOR POSITIVO, no un fallo: distingue un repositorio real de uno inventado, que es exactamente lo que `curl -sI` no puede hacer (cuarta reprueba de `T111` CON CONTROL)** (pase 35, 2026-12-07)
+
+`T103` registró el `422 Validation Failed` como *«la tercera variante silenciosa»*, es decir como un
+problema. **Sobre `repo:owner/name` es lo contrario: es la respuesta útil.** Medido en esta pasada
+con un control deliberado:
+
+| Canal | Repositorio **real** (`marcmarine/energy-label`) | Nombre **fabricado** (`gmilano/this-repo-does-not-exist-p35-control`) | ¿Discrimina? |
+|---|---|---|---|
+| `gh api search/repositories -f q='repo:…'` | **`total_count` = 1** | **HTTP 422 Validation Failed** | 🟢 **SÍ** |
+| `curl -sI https://github.com/…` | **403** | **403** | 🔴 **NO** |
+
+⇒ **Cuarta reprueba con control de `T111`/`1073-R7`, y en una industria distinta: el `curl -sI` que
+el *prompt* de la flota sigue ordenando NO PUEDE distinguir un repositorio real de uno inventado en
+este entorno.** Una pasada que lo siguiera literalmente rechazaría **todas** las filas reales (403 ≠
+200) o, leyendo «no es 404 ⇒ existe», **aceptaría cualquier fabricación**.
+🟢 **El procedimiento correcto, y es el que verificó 23/23 URLs de este pase, dos veces (antes y
+después de escribir):** `repo:owner/name` sobre `search/repositories`; **`total_count` = 1 ⇒ existe**;
+**`422` ⇒ no existe o no es visible** — y hay que distinguir esos dos casos por separado, no
+colapsarlos (`1075-R5`). ⚠️ **Sigue pendiente arreglar esto en los DOCE *prompts* de industria**;
+este pase es la cuarta industria que lo mide y la primera que publica la tabla de control al lado.

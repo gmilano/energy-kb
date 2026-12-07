@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -1451,6 +1451,45 @@ cambio, **se reimplementa desde el método publicado y nunca se toma del binario
 Lo permisivo que hay en la región es institucional pero lateral: **`sandialabs/BenSAF`**
 (BSD-3-Clause, **1.515 B**, sha256 `71db791d0d42`, 0 ★, push 2026-07-13), de un laboratorio nacional,
 evalúa beneficios de SAF y **no lleva cadena de custodia**.
+
+#### 🆕 Pase 35 (2026-12-07) — North America · la etiqueta energética del producto: **la región tiene el registro MÁS ABIERTO del mundo y la obligación MÁS DÉBIL, y por eso tiene menos software que Europa**
+
+**El contraste que define la región, y es el experimento natural del pase.** EE. UU. tiene **dos
+instrumentos y hay que no confundirlos**:
+
+| Instrumento | Naturaleza | Registro público | Acceso | Oferta abierta medida |
+|---|---|---|---|---|
+| **EnergyGuide** (FTC, **16 CFR Part 305**) | **Obligatorio**, *«comprehensive, mandatory, and nationally uniform»* | **No hay base pública de modelos consultable por API** | — | `energyguide label` → **0 repos** |
+| **ENERGY STAR** (EPA) | **Voluntario** (etiqueta de respaldo) | **`data.energystar.gov`** | **Datos abiertos**: CSV / XML / Excel + API, **actualización diaria**, API por categoría (lavadoras, secadoras, lavavajillas, frigoríficos, congeladores, deshumidificadores) + *Model Index* | **18 repos** (`energy star api`) |
+
+⇒ **La región que más abrió el dato es la que menos software tiene, y la causa es la obligación, no
+el canal.** ENERGY STAR es una etiqueta **voluntaria**: no hay una población de obligados que tenga
+que interactuar con el registro. EnergyGuide sí obliga, pero **no publica un registro consultable**,
+así que no hay nada sobre lo que construir. **Europa tiene las dos cosas a la vez y tiene el doble
+de repositorios.** Ésta es la medición que sostiene `T193`.
+
+**Movimiento regulatorio con fecha, 2026:**
+- **La FTC quiere ampliar EnergyGuide y añadir INSTRUCCIONES DE REPARACIÓN.** Un aviso previo
+  (ANPR, *Energy Labeling Rule*) plantea exigir etiqueta en **productos y tipos de lámpara nuevos**
+  y **cómo repararlos**, además de alinear la regla con los requisitos del DOE. ⚠️ Según un resumen
+  de firma legal de **2026-10-27 el aviso AÚN NO se había publicado en el Federal Register**, y el
+  plazo de comentarios corre **60 días desde la publicación**. **No se pudo confirmar si ya se
+  publicó** (`1079-G1`).
+- **El texto codificado está vivo**: el `eCFR` del **2026-12-03** registra el Título 16 **modificado
+  por última vez el 2026-11-18**. No se verificó qué cambió de la Parte 305 en esa modificación.
+- **Commerce retiró su programa voluntario obsoleto**, regla final con efecto **2026-01-15**
+  (documento `2026-00690`), declarando que el programa **obligatorio DOE/FTC EnergyGuide lo
+  sustituye**. ⇒ **La región consolidó en un solo instrumento obligatorio justo este año.**
+- **ENERGY STAR sigue financiado**: el Congreso asignó **≥ USD 33 M** para el ejercicio 2026 (dato ya
+  registrado por esta KB en el plano de edificios; se reutiliza, no se revende como nuevo).
+
+**La oportunidad de North America, y es de puente, no de producto:** el fabricante que vende en EE. UU.
+y en la UE declara **el mismo modelo dos veces, en dos esquemas, con dos semánticas de clase
+energética y dos regímenes de obligatoriedad**. No existe ninguna pieza abierta que reconcilie
+`data.energystar.gov` con EPREL — **medido: 0 repositorios hacen el puente**. Ésa es la `Receta 125`.
+⇒ **Y si la FTC publica la ampliación con instrucciones de reparación, EE. UU. entra exactamente en
+el terreno donde la UE ya tiene datos declarados y vigilantes que los auditan** (los tres `*-watch`
+de este pase). El estudio que ya sepa leer EPREL llega con la pieza escrita.
 
 ### EMEA
 
@@ -3137,6 +3176,76 @@ push **2026-12-05**), *«Nigeria's first SAF Market Intelligence Platform»* —
 mercado, no trazabilidad**. Ningún régimen africano de certificación de sostenibilidad de
 combustibles se midió en esta pasada. **Hueco declarado, no cobertura.**
 
+#### 🆕 Pase 35 (2026-12-07) — EMEA · la etiqueta energética del producto: **la única región con registro obligatorio, API pública y QR en la etiqueta a la vez — y su acceso es REVOCABLE por contrato, no por licencia**
+
+**El instrumento.** El **Reglamento (UE) 2017/1369** obliga al **proveedor** de todo modelo que
+necesite etiqueta energética a inscribirlo en **EPREL** (*European Product Registry for Energy
+Labelling*) **antes de poner la primera unidad en el mercado de la UE**. El **distribuidor no tiene
+deber de inscripción propio**: sus obligaciones son **mostrar la etiqueta** y **poner la ficha de
+información del producto a disposición del cliente**. ⇒ **Un solo registro cubre millones de
+unidades, y el titular del deber es el proveedor.** Eso distingue este plano de los catorce
+anteriores de esta KB, donde el obligado era un operador y el objeto un evento.
+
+**🔴 El mecanismo de acceso, y es el hallazgo comercial de la región.** EPREL publica una **API
+pública** sobre los modelos registrados. Sus condiciones:
+- **clave de API entregada por separado**;
+- objetivo de **95 % de disponibilidad mensual**, evaluado mes a mes;
+- la Comisión puede **terminar el acceso discontinuando la API *«at its sole discretion»*** si
+  observa uso indebido;
+- **prohibido dar a entender asociación o respaldo de EPREL** sin aprobación escrita previa.
+
+⇒ **No es una licencia: es un contrato de servicio revocable unilateralmente.** Esta KB ya tenía la
+**licencia revocable** (`T33`); aquí la revocabilidad se ha movido **de la licencia al canal**, y
+ningún verificador automático la ve, porque el código que la consume es MIT. **La firma medible de
+ese tercer estado es que el mercado construye las dos cosas a la vez**: 7 clientes de API y
+**`eprel scraper` 5 / `apify eprel` 4**.
+⚠️ **Documento primario NO leído**: `ec.europa.eu` **no resuelve DNS en esta sesión**, igual que
+`eur-lex.europa.eu` y `data.consilium.europa.eu`. Las cláusulas vienen **relayadas por el buscador
+desde el PDF oficial de condiciones** y se etiquetan como secundarias (`T203`, `1079-G2`).
+
+**La reforma de 2026, con número de documento y estado.** La Comisión propuso el **2026-06-24** una
+modificación del régimen (**COM/SWD(2026) 565**, transmitida al Consejo como **ST-11081-2026-INIT**).
+Lo que cambiaría:
+- **eliminar la regla por defecto de etiqueta impresa con cada unidad**, **sin** crear un sistema
+  «sólo digital»;
+- **fichas de información del producto completamente electrónicas**, accesibles **a través de EPREL**;
+- **el proveedor deja de subir la imagen de la etiqueta: la genera EPREL**;
+- **el mandato firmado del representante autorizado pasa a ser condición de inscripción**;
+- refuerzo de la vigilancia del mercado.
+🔴 **Sigue siendo una PROPUESTA.** Las reglas de etiqueta impresa e inscripción actuales **siguen
+vigentes** hasta su adopción.
+
+★★★ **Y aquí hay una corroboración entre dos KB de la flota que conviene dejar escrita, porque las
+dos la vieron por lados distintos.** El pase 31 de `automotive-kb` registró **COM(2026) 565 del
+2026-06-24** como el instrumento que *«sustituye el anexo III del Reg. (UE) 2020/740, hace
+obligatorio el código QR y elimina la subida de la imagen de etiqueta a EPREL»* para **neumáticos**.
+Es **el mismo acto**: un ómnibus que toca a la vez el etiquetado de **neumáticos** (2020/740) y el de
+**productos** (2017/1369), **porque los neumáticos se registran en EPREL igual que los
+electrodomésticos**. ⇒ **Dos industrias de la flota llegaron al mismo documento desde dos productos
+distintos, y la coincidencia es real, no un error de transcripción.** 🟢 Se confirma además en los
+datos: entre los 47 repositorios del censo hay **dos exploradores de NEUMÁTICOS de EPREL**
+(`Ciender/eprel-tyre-explorer`, `mohgun39571/eprel-tyre-explorer`) y un conversor de neumáticos
+(`Darkshivers/EPREL-Conversion-tool`). **El registro es compartido; el plano de automotive y el de
+energy se tocan en la misma tabla.**
+
+**El marco que viene por encima: ESPR.** El **Reglamento (UE) 2024/1781** (ESPR) fija los requisitos
+producto a producto mediante **actos delegados**, no en el propio reglamento. Estado medido:
+- primer plan de trabajo **COM(2025) 187**, abril de 2025, con años indicativos **2026-2029** y
+  grupos: **textil, neumáticos, muebles, colchones, hierro y acero, aluminio**. ⚠️ **Los
+  electrodomésticos NO están**: ya están cubiertos por el régimen de ecodiseño y etiquetado vigente;
+- **registro del Pasaporte Digital de Producto operativo el 2026-07-20**; primer acto delegado
+  (**hierro y acero**) previsto **Q4 2026**; decisión de ejecución sobre las dos normas DPP
+  restantes, **noviembre de 2026**;
+- ⚠️ **fuentes en conflicto**: una dice que **a agosto de 2026 ningún acto delegado del ESPR estaba
+  adoptado**, otras esperan los primeros en **2027**. **No resuelto** (`1079-G3`);
+- 🟢 **la única obligación de pasaporte con fecha dura sigue siendo la de BATERÍAS: 2027-02-18.**
+
+**Oportunidad EMEA:** las dos piezas que faltan y están medidas a cero son **(1)** el *preflight* del
+proveedor antes de inscribir (`Receta 123`) y **(2)** la capa de contingencia frente a la cláusula de
+terminación (`Receta 122`). Y una tercera, que ya tiene demanda demostrada por la aparición
+espontánea de tres vigilantes en cuatro días: **el servicio de auditoría de lo declarado**
+(`Receta 124`).
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -4790,6 +4899,66 @@ instrumentos de certificación de sostenibilidad de combustibles, ni su oferta d
 mención de Japón que aparece es indirecta y ajena al deber: ISCC señala que su recuento total de
 certificados incluye certificados de otros esquemas, **por ejemplo el FIT japonés**. Eso no es
 cobertura de Japón.
+
+#### 🆕 Pase 35 (2026-12-07) — APAC · la etiqueta energética del producto: **la región donde el deber se renovó ENTERO en 2026, con catálogo, fechas por categoría y QR obligatorio — y cero software**
+
+**China · el catálogo se reemplazó este año, y las fechas son por producto.** La NDRC y la SAMR
+emitieron el **anuncio 发改环资规〔2026〕550号**, fechado **2026-04-20** y publicado **2026-04-30**,
+adoptando el **Catálogo de Productos Sujetos a Etiquetado de Eficiencia Energética (edición 2026)**:
+**37 categorías de producto** y **reglas de aplicación revisadas para 7 tipos**.
+
+| Entrada en vigor | Producto |
+|---|---|
+| **2026-06-01** | Luminarias LED de vía y túnel · **frigoríficos domésticos** |
+| **2026-07-01** | Proyectores |
+| **2026-08-01** | Sistemas domésticos de calentamiento solar de agua |
+| **2026-11-01** | Campanas extractoras y ventiladores de uso doméstico y similar |
+| **2027-04-01** | Lavadoras eléctricas y lavadoras-secadoras |
+| **2027-09-01** | Productos LED de iluminación interior |
+
+Normas asociadas: **GB 37478-2025** (LED vía y túnel), **GB 32028-2025** (proyectores),
+**GB 26969-2025** (calentamiento solar doméstico). **Periodo de gracia de dos años** para fijar la
+etiqueta en producto fabricado o importado antes de la fecha de aplicación.
+⚠️ **TÜV SÜD y HKTDC dan fechas distintas para algunos productos**; la tabla sigue a HKTDC y **debe
+reverificarse contra el texto de la NDRC antes de usarse ante un cliente** (`1079-G4`).
+
+**India · el etiquetado pasó a obligatorio el 2026-01-01 y la regulación se reescribió.** El
+*star labelling* del BEE es **obligatorio desde el 2026-01-01** para **frigoríficos, televisores,
+cocinas de GLP, torres de refrigeración, enfriadoras, congeladores, transformadores de distribución
+e inversores solares conectados a red** — categorías que pasaron de voluntarias a obligatorias. Las
+reglas se emitieron como las ***Appliance Labelling & Compliance Regulations, 2026***, descritas como
+un marco único y exigible que gobierna etiquetado, estrellas, **trazabilidad por código QR**, tasas,
+ensayo y vigilancia del mercado. El BEE **elevó los umbrales ISEER de cada banda en torno a
+10-14 %**: un equipo con ISEER 5,00 que era 5 estrellas en 2025 queda en **4 estrellas** con las
+normas de 2026. Y el BEE anunció a principios de 2026 un **refuerzo de la vigilancia dirigido
+específicamente a etiquetas falsas o infladas**.
+⚠️ **Fuentes secundarias (consultoras de cumplimiento) que se contradicen** sobre si los ventiladores
+de techo entran y sobre la caducidad de las etiquetas vigentes hasta 2025. **Verificar contra
+`beestarlabel.com` o la Gazette antes de citar** (`1079-G5`).
+
+**Japón · el deber del minorista es de MEDIOS, no de resultado, y eso explica el cero.** El
+programa **Top Runner** fija objetivos por categoría; la etiqueta de ahorro energético se normalizó
+en **JIS en 2000**; existen **dos etiquetas** —una del fabricante y una **etiqueta uniforme de
+ahorro energético orientada al punto de venta**, con calificación multinivel contra el objetivo
+Top Runner—. 🔴 **Pero la obligación del minorista de informar de la eficiencia es de *mejor
+esfuerzo*, no estricta.** ⇒ **Donde el deber no es exigible, no hay población de obligados, y no hay
+software**: la predicción de `T193` se cumple en una tercera jurisdicción.
+⚠️ **No se pudo confirmar ninguna revisión de 2026 del etiquetado minorista japonés.** Una página
+fechada abril de 2026 menciona un *«Unified Energy-Saving Retail Labeling Framework»* de ANRE/METI
+**sin nombrar documento ni fecha**; se descarta como no corroborada. El único instrumento japonés de
+2026 localizado es una ley de edificios con un *Upper Housing Top Runner System* en vigor
+**2027-04-01**, que es **otro plano** (`1079-G6`).
+
+**El cero de oferta, medido.** `china energy label` → **1 repositorio**.
+`top runner energy efficiency` → **1**. `BEE star label` → **8**, ninguno de ellos un sistema de
+cumplimiento. ⇒ **La región con el calendario regulatorio más denso del mundo en 2026 tiene la
+oferta abierta más delgada del plano**, y ningún repositorio implementa el catálogo chino ni las
+regulaciones indias de 2026.
+
+**Oportunidad APAC, y tiene vencimiento:** quedan **menos de cuatro meses** hasta la entrada china de
+**2027-04-01** (lavadoras) y **el QR de trazabilidad indio ya es exigible**. El producto es un
+**expediente de catálogo multi-jurisdicción con las fechas como parámetro fechado, no como constante
+compilada** (`Receta 127`) — exactamente la forma que esta KB viene recomendando desde el pase 24.
 
 ### LATAM
 
@@ -6607,6 +6776,66 @@ tiene el deber, y los demás reciben la exigencia como condición de EXPORTACIÓ
 Una venta de cumplimiento en Colombia o Argentina hoy es una venta de acceso a mercado europeo, no
 de cumplimiento local, y conviene decirlo en esos términos.**
 
+#### 🆕 Pase 35 (2026-12-07) — LATAM · la etiqueta energética del producto: **la región que puso el QR a apuntar al REGISTRO DEL ESTADO con verificación en tiempo real, y la primera en regular el ESCAPARATE DE E-COMMERCE**
+
+**Brasil · la arquitectura es la más parecida a EPREL de todo el hemisferio, y llegó en 2026.**
+- La **ENCE** (*Etiqueta Nacional de Conservação de Energia*, Inmetro/PBE) es **obligatoria**; el
+  **Selo Procel es VOLUNTARIO** — un respaldo adicional que exige criterios extra y la participación
+  del fabricante. **Un producto puede ser clase A y no llevar el sello.** ⇒ **La misma pareja
+  obligatorio/voluntario que EE. UU. (EnergyGuide/ENERGY STAR), y conviene no confundirlas al
+  escopar.**
+- **Portaria Inmetro n.º 231/2026**, con efecto **2026-05-05**, sobre **lámparas y luminarias LED**:
+  la ENCE debe llevar un **código QR funcional que enlaza al registro de producto del Inmetro para
+  comprobar el estado en tiempo real**. Plazos: **fabricantes e importadores hasta 2027-11-05**,
+  **minoristas hasta 2030-05-05**.
+  🔴 **Esto es el mecanismo de acceso de EPREL replicado en LATAM**: etiqueta → QR → registro
+  estatal consultable. Es la segunda región del mundo que lo exige.
+- **Consulta Pública n.º 6 del 2026-02-23**: borrador de portaria sobre **fiscalización del Inmetro
+  en el comercio electrónico**, que exigiría que los anuncios de productos con certificación
+  obligatoria **muestren la imagen de la ENCE o del sello Inmetro y el número de registro**.
+  ⚠️ **Es un borrador en consulta; su estado final no está confirmado** (`1079-G7`). ★★ **Si se
+  adopta, Brasil será la primera jurisdicción medida por esta KB que pone el deber de etiqueta
+  SOBRE EL ESCAPARATE y no sobre el producto** — y eso convierte el problema en un problema de
+  catálogo de *marketplace*, que es software.
+- **Portaria 112/2026**: etiqueta de eficiencia en portugués **obligatoria desde 2026-12-01** para
+  equipos de limpieza de módulos fotovoltaicos.
+- Para **aire acondicionado** se reporta etiqueta nueva con **QR y tipo de refrigerante** y un
+  **Selo Procel Ouro** para los más eficientes; y una **nueva etiqueta nacional desde 2026-01-01**,
+  más estricta y alineada con normas internacionales. ⚠️ Fuentes de retail y blogs técnicos; la
+  fecha de cumplimiento de electrodomésticos del **2026-07-31** que cita una guía **no se pudo
+  verificar contra fuente oficial** y se marca como no confirmada.
+- 🟢 **Y el PBE Veicular demuestra que el Estado brasileño SÍ publica el registro como tabla**: la
+  tabla 2026 llegó a **959 modelos y versiones de 43 marcas** en su actualización de agosto de 2026,
+  con consumo, CO₂, autonomía eléctrica y clase, y una mejora media de consumo del **2,27 %** frente
+  a 2025. **Es el mismo organismo y el mismo programa que la ENCE de electrodomésticos.**
+
+**México · el instrumento se mueve por NOM y el etiquetado va dentro de la norma de eficiencia.**
+- **NOM-035-ENER-2025** (aires acondicionados unitarios): publicada en el **DOF el 2025-08-20**,
+  **en vigor desde el 2026-02-16**, fija eficiencia mínima (**REEI**) **y requisitos de etiquetado**.
+- **NOM-016-ENER-2025** (motores de inducción trifásicos de CA, jaula de ardilla), también en vigor
+  **febrero de 2026**, sustituye a la versión de 2016.
+- **NOM-015-ENER-2018** sigue rigiendo refrigeradores y congeladores domésticos.
+- **2026-06-23**: avisos de **consulta pública** en el DOF de dos proyectos de NOM de eficiencia
+  energética y seguridad, con comentarios **hasta el 2026-08-22**. ⚠️ **No se pudo determinar qué
+  productos cubren** (`1079-G8`). ⚠️ Un `PROY-NOM-013-ENER-2026` aparece en una fuente con contenido
+  internamente inconsistente: **se descarta, no se cita.**
+- 🔴 **México no tiene registro público de modelos consultable por máquina** equivalente a EPREL o al
+  registro del Inmetro. El deber existe, el canal no.
+
+**El cero de oferta y su forma.** `etiquetado energetico` → **0 repositorios**. `procel` → 131, y es
+**ruido casi entero**: `procel`/`Procel` es un token corto que colisiona con nombres propios y
+proyectos sin relación. El único repositorio del plano con autor LATAM es
+`guilhermenunesfhp/teste_eprel` (**Apache-2.0**, 11.357 B `c71d239df917`) — **y consume el registro
+EUROPEO, no el brasileño.** ⇒ **Un desarrollador brasileño encontró antes la API de la Comisión que
+el registro de su propio Estado**, que es exactamente el diagnóstico de `T138` sobre el mecanismo de
+acceso: el Inmetro publica un QR para que **un humano** compruebe el estado, no un *endpoint* para
+que lo compruebe una máquina.
+
+**Oportunidad LATAM:** el **verificador de QR de ENCE contra el registro del Inmetro** (`Receta 126`)
+y, si la Consulta Pública n.º 6 se adopta, la **capa de cumplimiento de escaparate para
+*marketplaces*** — un problema que en Brasil tendrá obligados contados por millones de anuncios y
+**cero software abierto hoy**.
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -7087,6 +7316,50 @@ y `mrpejker/GreenWing`, sin fichero de licencia en la sonda de 6 variantes.
   («verificar cada URL con `curl -sI`; un 404 no es un hallazgo») NO verifica nada aquí.** Se
   sustituyó por **`git ls-remote` + `search/repositories` + `raw.githubusercontent.com`**, con **2
   controles negativos inventados que salieron correctamente muertos**.
+
+#### 🆕 Pase 35 (2026-12-07) — Global · la etiqueta energética del producto: **el QR de la etiqueta se convirtió en el mecanismo de acceso universal en CUATRO regiones, y la convergencia es de CANAL, no de contenido**
+
+**La medición transversal del pase, y es la que se lleva a una propuesta.** Cuatro jurisdicciones
+llegaron, por caminos independientes y en el mismo año, a **poner un código legible por máquina en
+la etiqueta que apunta a un registro**:
+
+| Región | Registro | Acceso de máquina | Estado del QR | Obligación |
+|---|---|---|---|---|
+| **EMEA** | EPREL | **API pública con clave y T&C revocables** | ya en la etiqueta; la propuesta de 2026-06-24 lo refuerza y hace la ficha **sólo electrónica** | **obligatoria** (2017/1369) |
+| **LATAM** (BR) | Registro de producto del Inmetro | **no hay API**; QR para consulta humana en tiempo real | **obligatorio** para lámparas/luminarias LED desde **2026-05-05** | **obligatoria** (ENCE) |
+| **APAC** (IN) | BEE | **no medido** | **trazabilidad por QR** en las *Appliance Labelling & Compliance Regulations, 2026* | **obligatoria** desde **2026-01-01** |
+| **North America** | `data.energystar.gov` | **datos abiertos, CSV/XML/API, diario** | **sin QR** | **voluntaria** (ENERGY STAR) |
+
+⇒ **La convergencia es de CANAL y la divergencia es de CONTENIDO.** Todo el mundo está poniendo el
+mismo tubo —etiqueta → identificador → registro— y **nadie está armonizando la semántica de lo que
+hay dentro**: las clases energéticas, los métodos de ensayo y los umbrales siguen siendo nacionales,
+y la India acaba de mover los suyos **10-14 %** mientras China reemplazaba el catálogo entero.
+**Para un fabricante global eso significa un modelo, N inscripciones, N semánticas y un solo QR por
+unidad.** Ésa es la partida facturable, y no la cubre ningún repositorio: **el puente entre dos
+registros cualesquiera está medido a 0.**
+
+**Lo que esto le dice a un estudio, en orden de certeza:**
+1. 🟢 **Medido y seguro**: la capa de **acceso** europea es permisiva y completa (4 piezas MIT que
+   cubren de la API al SVG). Se arranca ahí, no desde cero.
+2. 🟢 **Medido**: la capa **agéntica es cero en las cinco regiones** (`EPREL mcp` 0, `EPREL agent` 0,
+   `ecodesign agent` 0, y los 7 falsos positivos de `energy label agent` atribuidos uno por uno).
+   Es un hueco real, no un hueco de vocabulario.
+3. 🔴 **Medido y es el riesgo**: el acceso europeo es **revocable por contrato**. Cualquier producto
+   que dependa de él necesita plan de contingencia **antes** de firmar, no después (`Receta 122`).
+4. 🔴 **Medido y es el riesgo de sustrato**: la vertical natural (el PIM) es **no tomable** —
+   Pimcore es **propietario por omisión** (POCL, 24.927 B `dd801206d504`) y Akeneo **no tiene
+   licencia localizable en `main`**. El PIM se trata como consumidor externo, nunca como base.
+5. ⚠️ **No medido, y se declara**: ningún dato de **tamaño de mercado** de este plano se localizó en
+   fuente reutilizable. **No hay cifra de mercado en esta sección a propósito**, y esta KB prefiere
+   decirlo a copiar una de una casa de market-research de las que ya marcó como débiles en el
+   pase 34.
+
+**La asimetría que hace vendible el plano.** En los catorce planos anteriores esta KB encontró
+siempre la misma forma: **deber con fecha + cero software**. Aquí la forma es nueva y es mejor: **35
+repositorios reales, 12 con licencia permisiva leída por bytes, techo de 5 ★ y ningún producto.**
+⇒ **Las piezas existen y el ensamblaje no**, que es literalmente `T122` — con la diferencia de que
+esta vez las piezas son **de terceros y están licenciadas**, así que el ensamblaje empieza con
+ventaja en vez de con un `git init`.
 
 ## Posicionamiento Globant
 

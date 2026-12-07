@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -5068,3 +5068,263 @@ lo admite para RFNBO, y los tres repos abiertos del plano lo implementan (`T182`
 - ⚠️ **No tratar el nombre del concedente como clave de trazabilidad.** Una sola persona produjo tres
   recuentos de bytes distintos según cómo escribió su nombre. Registrar recuento **y** sha256.
   (`T186`)
+
+## Recetas del pase 35 (2026-12-07) — la etiqueta energética del producto y su registro público obligatorio
+
+> **Lo que cambia respecto de los catorce planos anteriores:** aquí **las piezas existen y están
+> licenciadas**. No se arranca con `git init`: se arranca con cuatro repositorios MIT cuyas licencias
+> están leídas por bytes. Lo que no existe es el **ensamblaje** (`T122`), y lo que hay que gestionar
+> desde el primer día es que **el canal de datos es revocable por contrato** (`T192`).
+>
+> **Frontera de licencia de todas las recetas de este plano**, derivada de `T205`:
+>
+> ```
+> [Registro del regulador — EPREL / Inmetro / data.energystar.gov]
+>            ↕  (API con clave y T&C revocables, o QR, o CSV abierto)
+> [Capa de acceso — MIT: eprel-client / eprel-public-api-client / eprel-api-proxy]
+>            ↕
+> [Servicio de atributo de etiqueta — código del cliente, propietario]
+>            ↕  (sólo su propia API)
+> [PIM / comercio — Pimcore (POCL, PROPIETARIO POR OMISIÓN) o Akeneo (sin licencia): CONSUMIDOR, NUNCA SUSTRATO]
+> ```
+>
+> 🔴 **Regla dura del plano: el PIM no se customiza.** Pimcore sirve **POCL** (24.927 B
+> `dd801206d504`) cuyo texto dice *«if not provided for otherwise, a software element is Proprietary
+> Software»*, y Akeneo **no tiene fichero de licencia en `main`** (7 rutas, 7× 404). Se consumen por
+> su interfaz o no se tocan.
+
+## Receta 122 — Capa de acceso a EPREL con **plan de contingencia contractual desde el día uno** (EMEA)
+
+**El problema que resuelve, y es el que hunde el proyecto en el mes nueve.** La API pública de EPREL
+se concede con **clave entregada por separado**, objetivo de **95 % de disponibilidad mensual** y
+terminación **«at its sole discretion»** si la Comisión observa uso indebido. Un producto que la
+consume directamente **tiene un punto único de fallo que no es técnico: es contractual**, y ninguna
+auditoría de licencias lo ve porque el código es MIT.
+
+**Componentes, todos con licencia leída por bytes:**
+- `maschmann/eprel-public-api-client` — **MIT** (1.059 B `79ee6c51f3cd`), PHP, implementa la
+  especificación de la API pública. ⚠️ Su *bundle* hermano (`eprel-public-api-bundle`, MIT 1.066 B
+  `bf6b29b1decd`) **tiene el concedente sin rellenar: «Copyright (c) 2026 Your Name»** (`T198`) —
+  usable, **no atribuible**. Si el cliente exige trazabilidad de la concesión, usar sólo el primero.
+- `topten-dev/eprel-client` — **MIT** (1.067 B `d96f214c5764`), vía JS/TS.
+- `marcmarine/eprel-api-proxy` — **MIT** (1.069 B `a3d3f8233615`), resuelve el CORS para consumo desde
+  navegador.
+
+**Cableado:**
+1. **Todo el acceso pasa por UN adaptador propio** con la interfaz del dominio (`getModel(regNo)`,
+   `listModels(category, since)`), nunca por el cliente de terceros desde la lógica de negocio.
+2. **Caché local persistente con fecha de captura por registro**, no un caché de rendimiento: es
+   **el activo de contingencia**. Si la clave se revoca, el producto sigue respondiendo con dato
+   fechado y declarado como tal.
+3. **Segundo backend detrás de la misma interfaz**, deliberadamente: el *snapshot* público. La capa
+   existe y está medida (`eprel scraper` 5, `apify eprel` 4) ⇒ **no hay que escribirla, hay que
+   elegirla y aislarla.**
+4. **Cláusula de no-respaldo cumplida en la UI**: las condiciones **prohíben dar a entender
+   asociación o respaldo de EPREL** sin aprobación escrita. El actor comercial equivalente de
+   ENERGY STAR publica *«not affiliated with or endorsed by the EPA»*; **replicar esa frase es
+   requisito, no cortesía.**
+5. **Monitor de disponibilidad propio** contra el 95 % mensual declarado: sin medición propia no hay
+   base para reclamar nada ni para justificar el *fallback* ante el cliente.
+
+⚠️ **Documento primario no leído**: `ec.europa.eu` no resuelve DNS en esta sesión (`T203`). Las
+cláusulas citadas son **secundarias (relayadas del PDF oficial)**. **Antes de firmar, leer el PDF.**
+
+## Receta 123 — *Preflight* del proveedor **antes** de inscribir el modelo en EPREL (EMEA)
+
+**Deber exacto:** el **Reglamento (UE) 2017/1369** obliga al **proveedor** a inscribir cada modelo en
+EPREL **antes de poner la primera unidad en el mercado**. El distribuidor **no** inscribe: muestra la
+etiqueta y facilita la ficha. ⇒ El cliente de esta receta es el **fabricante o importador**.
+
+**Componentes:**
+- `Sschaefter/EPREL_Dataconverter` — ⚠️ **sin licencia** (rama `master`): **no se toma el código**, se
+  toma **la forma del XML de alta** que genera, que es la especificación de hecho del lado proveedor.
+- `marcmarine/energy-label` — **MIT** (1.069 B `a3d3f8233615`, **5 ★**): genera la etiqueta **como
+  SVG**, y sirve para **comparar la etiqueta que el proveedor cree que le corresponde con la que sale
+  de sus propios datos** antes de inscribir.
+- Reglas de validación propias sobre el *snapshot* de la categoría (ver `Receta 124` para la fuente).
+
+**Cableado:** ficha interna del producto → validador de completitud y rango por categoría → cálculo
+de clase → **SVG de contraste** → informe de divergencias → sólo entonces el XML de alta.
+🥇 **El valor comercial está en el paso de contraste**, no en el alta: **el coste de una inscripción
+equivocada es una retirada de etiqueta en 27 mercados**, y la propuesta del 2026-06-24 **traslada la
+generación de la etiqueta a EPREL**, lo que significa que **el proveedor dejará de controlar la
+imagen y sólo controlará los datos** ⇒ validar los datos pasa a ser lo único que puede hacer.
+⇒ **Y hay que decirlo al cliente: la propuesta es PROPUESTA.** Las reglas de etiqueta impresa y de
+subida de imagen **siguen vigentes** hasta su adopción. **No se vende una migración como obligatoria.**
+
+## Receta 124 — Servicio de **auditoría de lo declarado** — el patrón del pase (EMEA, extensible a Global)
+
+**La demanda está demostrada por aparición espontánea**, no por encuesta: **siete repositorios
+creados en 27 días**, todos haciendo la misma cosa (`T196`). Lo que ninguno es todavía es un
+**servicio**.
+
+**Componentes de partida, licencias leídas:**
+- `jesusborobia3/phone-repair-watch` — **MIT** (1.088 B `e638ae2f9113`): comprueba semanalmente y por
+  marca si los **enlaces de reparación declarados** en EPREL llevan a algún sitio.
+- `jesusborobia3/dryer-repair-watch` — **MIT** (1.088 B `993ba51421da`): dónde terminan los de
+  secadoras.
+- `jesusborobia3/display-update-watch` — **MIT** (1.090 B `7a4267d876ee`): años de actualizaciones y
+  recambios declarados por fabricantes de pantallas.
+- `Flozilla97/repairinfo-open-data` — **CC-BY-4.0** (18.657 B `9ba9550ad484`): datos de reparabilidad
+  y durabilidad ya consolidados desde EPREL y `data.gouv.fr`. **Licencia de DATOS y es la correcta**
+  (`T197`) — **atribución obligatoria, y hay que ponerla en el producto.**
+- ⚠️ `CloudCorpRecords/labelproof` (MIT, 1.069 B `f66bda986c98`) hace exactamente el *preflight* que
+  esta receta necesita, **pero su cuenta tiene 832 repositorios** ⇒ `T200`: **leer antes de usar, no
+  importar.**
+
+**Cableado:** *snapshot* por categoría → **comprobador de enlaces con reintento y clasificación del
+fallo** (404, redirección a la home, *paywall*, idioma equivocado) → serie temporal **por marca** →
+informe fechado.
+★★ **A quién se le vende, en orden de presupuesto:** **(1)** el ***retailer* que responde ante el
+consumidor por la ficha de su proveedor** y hoy no tiene cómo comprobarla; **(2)** la autoridad de
+vigilancia del mercado, cuya capacidad de reforzar está escrita en la propuesta de 2026; **(3)** la
+asociación de consumidores. 🔴 **Lo que NO se hace: vendérselo al fabricante.** El producto audita al
+fabricante; presentarlo como herramienta suya invierte el incentivo y mata la venta.
+
+## Receta 125 — Puente **ENERGY STAR ↔ EPREL** para catálogo multirregión (North America + EMEA)
+
+**El hueco medido: 0 repositorios hacen este puente.** Un fabricante que vende en EE. UU. y en la UE
+declara **el mismo modelo dos veces**, en dos esquemas, con dos semánticas de clase y **dos
+regímenes de obligatoriedad** (EPREL **obligatorio**, ENERGY STAR **voluntario**).
+
+**Componentes:**
+- Lado UE: la capa de la `Receta 122`.
+- Lado EE. UU.: **`data.energystar.gov`** — datos abiertos, **CSV / XML / Excel + API, actualización
+  diaria**, con *endpoint* por categoría (lavadoras, secadoras, lavavajillas, frigoríficos,
+  congeladores, deshumidificadores) y un *Model Index*. **Sin clave revocable** ⇒ **la asimetría de
+  canal es el riesgo y va en el diagrama**: el lado europeo puede caerse por contrato, el americano
+  no.
+- `energy star api` → **18 repositorios** de partida.
+
+**Cableado:** identidad de modelo propia (fabricante + referencia comercial, **nunca** el número de
+registro de un solo régimen como clave primaria) → dos adaptadores → **tabla de equivalencias
+declarada y versionada, nunca una conversión implícita de clase energética**.
+🔴 **Advertencia que hay que escribir en el entregable: las clases NO son convertibles.** Los métodos
+de ensayo y los umbrales son nacionales. El puente **reconcilia identidades de modelo y transporta
+valores medidos**; **no traduce letras**. Un producto que muestre «clase A UE ≈ ENERGY STAR» está
+mal y es reclamable.
+🟢 **Y la receta se refuerza si la FTC publica su ampliación** (etiqueta en productos y lámparas
+nuevos **más instrucciones de reparación**): EE. UU. entraría en el terreno donde la UE ya tiene
+datos declarados y vigilantes (`Receta 124`). ⚠️ **A 2026-10-27 el aviso aún no estaba publicado en
+el Federal Register** y no se pudo confirmar si ya lo está (`1079-G1`): **se vende como opción con
+fecha abierta, no como obligación.**
+
+## Receta 126 — Verificador de **QR de ENCE contra el registro del Inmetro** (LATAM / Brasil)
+
+**Deber exacto y fechado:** la ***Portaria Inmetro n.º 231/2026***, con efecto **2026-05-05**, exige
+para **lámparas y luminarias LED** que la ENCE lleve un **QR funcional que enlaza al registro de
+producto del Inmetro para comprobar el estado en tiempo real**. Plazos: **fabricantes e importadores
+hasta 2027-11-05**, **minoristas hasta 2030-05-05**.
+
+**El diagnóstico que define la receta:** el Inmetro publica el QR para que **un humano** compruebe el
+estado, **no un *endpoint* para que lo compruebe una máquina**. Es `T138` en estado puro: el deber
+existe, el canal de máquina no. **Medido: `etiquetado energetico` → 0 repositorios**, y el único
+repositorio del plano con autor brasileño (`guilhermenunesfhp/teste_eprel`, **Apache-2.0**, 11.357 B
+`c71d239df917`) **consume el registro EUROPEO**.
+
+**Cableado:**
+1. **Lector de QR por lote** sobre fotografía de etiqueta en tienda o en catálogo (es el único
+   interfaz que el Estado garantiza).
+2. **Resolución del número de registro** contra el registro del Inmetro, **con la latencia y la
+   forma de respuesta medidas y declaradas** — no asumir API.
+3. **Diferencial contra el catálogo del cliente**: qué anuncios muestran una ENCE cuyo registro ya no
+   está vigente.
+4. **Capa de escaparate, condicionada**: la **Consulta Pública n.º 6 del 2026-02-23** propone exigir
+   que los anuncios de productos con certificación obligatoria **muestren la imagen de la ENCE o del
+   sello Inmetro y el número de registro**. ⚠️ **Es borrador y su estado final no está confirmado**
+   (`1079-G7`) ⇒ **se construye como módulo activable, y se vende como preparación, no como deber.**
+
+🟢 **Argumento de credibilidad ante el cliente brasileño, y es del propio organismo:** el mismo
+Inmetro **ya publica un registro como tabla** en el PBE Veicular — **959 modelos y versiones de 43
+marcas** en la actualización de agosto de 2026, con consumo, CO₂, autonomía y clase. **La capacidad
+institucional existe; lo que falta es el *endpoint* para electrodomésticos.**
+⚠️ No confundir **ENCE (obligatoria)** con **Selo Procel (voluntario)**: un producto puede ser clase A
+**y no llevar el sello**. Escopar sobre el sello es escopar sobre un programa de adhesión.
+
+## Receta 127 — Expediente de catálogo **multi-jurisdicción APAC** con las fechas como parámetro fechado (APAC / China + India)
+
+**Por qué es una sola receta y no dos:** el cliente es el mismo —un fabricante que vende en los dos
+mercados— y el problema es el mismo: **el calendario es por categoría de producto, no por país**.
+
+**Parámetros fechados de China** (anuncio **发改环资规〔2026〕550号**, fechado **2026-04-20**, publicado
+**2026-04-30**; **37 categorías**, 7 reglas de aplicación revisadas; **periodo de gracia de dos
+años** para producto fabricado o importado antes de la fecha):
+**2026-06-01** LED de vía y túnel · frigoríficos domésticos — **2026-07-01** proyectores —
+**2026-08-01** calentamiento solar doméstico de agua — **2026-11-01** campanas y ventiladores —
+**2027-04-01** lavadoras y lavadoras-secadoras — **2027-09-01** LED de interior.
+Normas: **GB 37478-2025**, **GB 32028-2025**, **GB 26969-2025**.
+⚠️ **TÜV SÜD y HKTDC discrepan en algunas fechas**; la tabla sigue a HKTDC y **debe reverificarse
+contra el texto de la NDRC** (`1079-G4`). **Se carga como datos, con fuente y fecha de captura por
+fila — jamás compilada.**
+
+**Parámetros fechados de India** (***Appliance Labelling & Compliance Regulations, 2026***):
+obligatorio desde **2026-01-01** para frigoríficos, televisores, cocinas de GLP, torres de
+refrigeración, enfriadoras, congeladores, transformadores de distribución e inversores solares
+conectados a red; **trazabilidad por código QR**; umbrales **ISEER subidos 10-14 %** (un ISEER 5,00
+que era 5 estrellas en 2025 es **4 estrellas** en 2026); refuerzo de vigilancia **dirigido a
+etiquetas falsas o infladas**.
+⚠️ Fuentes de consultoría que se contradicen sobre ventiladores de techo y sobre caducidad de
+etiquetas previas ⇒ **verificar contra `beestarlabel.com` o la Gazette** (`1079-G5`).
+
+**Cableado:** registro de producto del cliente → **motor de reglas con vigencia** (`producto`,
+`jurisdicción`, `norma`, `umbral`, `desde`, `fuente`, `capturado_el`) → **alerta por deslizamiento de
+estrella**, que es el riesgo comercial real en India (el mismo equipo pierde una estrella sin cambiar
+nada) → generación del artefacto de etiqueta por jurisdicción.
+🥇 **El gancho de venta con vencimiento: quedan menos de cuatro meses hasta el 2027-04-01 chino
+(lavadoras), y el QR indio ya es exigible.**
+
+## Receta 128 — Servicio de **atributo de etiqueta** para e-commerce **sin tocar el PIM** (Global)
+
+**La receta que materializa la regla dura del plano.** El cliente típico —un *retailer* o un
+*marketplace*— ya tiene un PIM. Las dos opciones abiertas del mercado **no son tomables**: Pimcore
+sirve **POCL**, cuyo texto hace **propietario por omisión** todo elemento no marcado (`T194`), y
+Akeneo **no tiene fichero de licencia en `main`**. Y la única integración de comercio del plano,
+`Facilo-es/labelfill` (plugin WooCommerce que rellena etiqueta y ficha desde EPREL con el número de
+registro), **no tiene licencia** (7 variantes sondeadas).
+
+**Arquitectura:**
+1. **Servicio propio de atributo de etiqueta**, con su propia base: clave = identidad de modelo del
+   cliente; valor = `{número de registro, clase, ficha electrónica, SVG, fecha de captura, régimen}`.
+2. **Entrada** por la capa MIT de la `Receta 122`; **render** con `marcmarine/energy-label` (**MIT**,
+   **5 ★**); **CORS** con `marcmarine/eprel-api-proxy` (**MIT**, mismo hash, mismo autor — `T199`).
+3. **Salida al PIM y al escaparate SÓLO por su API pública.** El PIM es consumidor. **Cero código
+   dentro de Pimcore o Akeneo** ⇒ su licencia deja de ser un problema del proyecto.
+4. `Facilo-es/labelfill` **se lee como referencia de los campos que WooCommerce necesita y no se
+   importa.**
+5. **La ficha electrónica es el entregable que crece**: la propuesta del 2026-06-24 la vuelve
+   **completamente electrónica y accesible a través de EPREL**, y **elimina la subida de la imagen de
+   etiqueta por el proveedor**. ⇒ El servicio debe tratar el SVG como **derivado recalculable**, no
+   como activo almacenado.
+
+🟢 **Y la prueba de que la arquitectura es la correcta está en el propio censo:** las cuatro piezas
+MIT cubren **todo el camino de la API a la etiqueta impresa**, y **ninguna de ellas vive dentro de un
+PIM**. El mercado ya resolvió la capa de acceso y dejó libre exactamente la capa que se factura.
+
+## Qué **no** proponer en este plano (medido en el pase 35)
+
+- 🔴 **No customizar Pimcore ni Akeneo.** POCL hace **propietario por omisión** lo no marcado
+  (24.927 B `dd801206d504`) y Akeneo **no tiene licencia localizable en `main`** (7 rutas, 7× 404).
+  **Determinación por fichero antes de una línea de código**, o no se entra (`T194`).
+- 🔴 **No construir sobre la API de EPREL sin plan de contingencia contractual.** La terminación es
+  **«at its sole discretion»**. Un producto con punto único de fallo contractual **se vende dos veces:
+  la segunda gratis** (`T192`).
+- 🔴 **No vender la auditoría de lo declarado AL FABRICANTE.** El producto le audita; el comprador es
+  el *retailer*, la autoridad de vigilancia o la asociación de consumidores (`T196`).
+- 🔴 **No traducir clases energéticas entre regímenes.** Métodos de ensayo y umbrales son nacionales;
+  «clase A UE ≈ ENERGY STAR» es falso y reclamable (`Receta 125`).
+- 🔴 **No vender la reforma europea como obligación.** **COM/SWD(2026) 565** del **2026-06-24** es
+  **PROPUESTA**; la etiqueta impresa y la subida de imagen **siguen vigentes**.
+- 🔴 **No vender un producto de etiquetado al DISTRIBUIDOR europeo como si inscribiera.** El deber de
+  inscripción es **del proveedor**; el distribuidor **muestra** la etiqueta y **facilita** la ficha.
+  Y la propuesta de 2026 va en dirección de **aligerar** al distribuidor, no de cargarle.
+- ⚠️ **No prometer un *endpoint* del Inmetro.** Brasil garantiza un **QR para consulta humana**, no una
+  API. Se mide la latencia y la forma de respuesta antes de comprometer un SLA (`Receta 126`).
+- ⚠️ **No compilar las fechas de China ni de India.** Las fuentes **se contradicen entre sí**
+  (`1079-G4`, `1079-G5`). Van como datos con fuente y fecha de captura por fila.
+- ⚠️ **No importar `CloudCorpRecords/labelproof`** aunque su MIT esté leído: **832 repositorios en la
+  cuenta** ⇒ salida no revisada (`T200`).
+- ⚠️ **No atribuir `eprel-public-api-bundle`.** Su concedente es **«Your Name»**: usable, no
+  atribuible (`T198`).
+- 🟢 **No descartar el plano por su techo de 5 ★.** En un plano de **registro**, el techo de estrellas
+  bajo **no** es evidencia de vacío: hay **35 repositorios reales y 12 permisivos** (`T195`). Esta KB
+  ha descartado planos por ese error.

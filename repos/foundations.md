@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -3057,3 +3057,91 @@ eran dos cambios que casi se cancelan. El recuento clasifica, el sha256 identifi
 delta no acota ni siquiera el NÚMERO de ediciones.** 🟢 **Y es el control positivo de `T175` del pase
 33** (el concedente como marcador de posición invalida la trazabilidad): aquí el marcador **sí** está
 relleno, con entidad y año, y el test de `T175` lo distingue correctamente.
+
+## Pase 35 (2026-12-07) — la capa fundacional de la etiqueta energética de producto: **47 repositorios brutos, 35 reales, techo de 5 ★ — y por primera vez en esta KB un plano regulatorio con oferta AMPLIA Y PLANA en vez de nula o concentrada**
+
+> Todas las filas verificadas por **dos canales independientes**, nunca por `curl -sI` (que en este
+> entorno devuelve 403 tanto para un repositorio real como para uno inventado, `T111`/`1073-R7`):
+> **(1) existencia y metadatos** con `gh api -X GET search/repositories -f q='repo:owner/name'`;
+> **(2) licencia leída BYTE A BYTE** desde `raw.githubusercontent.com` sobre la rama por defecto
+> real, con **recuento de bytes Y `sha256`** porque el recuento solo es una clase, no una identidad
+> (`T174`, `1075-R3`). 19 repositorios verificados así, **19/19 existentes**.
+
+### El censo bruto y su depuración, declarada entera
+
+`EPREL` → **47 repositorios**. No son 47: **12 son ruido, y las cuatro especies de ruido se declaran
+porque tres de ellas son nuevas para esta KB.**
+
+| Especie de ruido | N | Caso | Por qué contamina |
+|---|---|---|---|
+| **Namespace de una sola persona** | **8** | `silverstory/eprel-uppy`, `eprel-tus`, `eprel-ngx-infinite-scroll(er)`, `kubernetes-prometheus-eprel`, `kubernetes-monitor-eprel`, `eprel-kubernetes-dashboard`, `docker-angular-cli` | Un usuario (51 repos) usa `eprel-` como **prefijo de proyecto propio**, todo de 2018. **8 de 47 = 17 % del censo es el namespace de una persona** |
+| **Subcadena** | 1 | `loctra/EPReleases` (628.657 KB) | `EPRel`easus — la cadena está dentro de otra palabra |
+| **Homónimo corporativo** | 1 | `Miracleemmanuel762/EPREL` | *«EPREL Fashion Company LTD»* |
+| **Mención como fuente entre muchas** | 2 | `kosmylo/milvus-setup`, `kosmylo/images-retrieval` | EPREL citado como una de varias fuentes de imágenes en un *pipeline* multimodal |
+
+⇒ **35 repositorios reales.** Y lo que importa es su **forma**: **techo de 5 ★**, un solo repo por
+encima de 1 ★, el resto a 0. Ningún repositorio del plano tiene tracción.
+
+### Capa 1 — acceso a la API: la única capa del plano que está LICENCIADA DE VERDAD
+
+| Repo | Licencia **leída por bytes** | Qué aporta | ★ | Creado | Push | Región |
+|---|---|---|---|---|---|---|
+| [marcmarine/energy-label](https://github.com/marcmarine/energy-label) | **MIT** (1.069 B `a3d3f8233615`) | **El techo del plano.** Genera la etiqueta UE **como SVG** a partir de datos EPREL, en Node y en navegador | **5** | 2025-03-21 | 2026-11-26 | EMEA (ES) |
+| [marcmarine/eprel-api-proxy](https://github.com/marcmarine/eprel-api-proxy) | **MIT** (1.069 B `a3d3f8233615`) | Proxy con CORS para consumir la API EPREL desde el navegador | 0 | 2025-07-06 | 2026-10-26 | EMEA (ES) |
+| [maschmann/eprel-public-api-client](https://github.com/maschmann/eprel-public-api-client) | **MIT** (1.059 B `79ee6c51f3cd`) | Implementación **PHP de la especificación de la API pública** | 0 | 2026-02-23 | 2026-03-03 | EMEA (DE) |
+| [maschmann/eprel-public-api-bundle](https://github.com/maschmann/eprel-public-api-bundle) | ⚠️ **MIT con concedente SIN RELLENAR** (1.066 B `bf6b29b1decd`, *«Copyright (c) 2026 Your Name»*) | Bundle Symfony del cliente anterior | 0 | 2026-02-23 | 2026-02-24 | EMEA (DE) |
+| [topten-dev/eprel-client](https://github.com/topten-dev/eprel-client) | **MIT** (1.067 B `d96f214c5764`) | Cliente JS/TS de la API EPREL | 0 | 2026-04-20 | 2026-04-20 | EMEA |
+| [oisaev/eprel_collector](https://github.com/oisaev/eprel_collector) | **MIT** (1.072 B `3e9d8ce3989d`) | Recolector en Python, el más antiguo del plano | 1 | 2023-11-23 | 2023-12-13 | — |
+| [Raveilen/EPREL_API_Handler-_dotnet](https://github.com/Raveilen/EPREL_API_Handler-_dotnet) | ⚠️ **ausente** | Manejador de la API en C# | 0 | — | 2025-12-16 | — |
+
+🔴 **El hallazgo de licencias de esta capa, y es de trazabilidad, no de permisividad.**
+`eprel-public-api-bundle` sirve un MIT **con el concedente sin rellenar: literalmente `Your Name`**.
+La concesión es válida en forma y **no identifica a nadie**: no se puede saber quién concede, ni
+pedir una excepción, ni demandar el incumplimiento. Es la **segunda forma** del defecto que `T175`
+registró como *«el concedente como marcador de posición»* — allí era un `<` sin cerrar, aquí es la
+cadena de ejemplo de la plantilla de GitHub. ⇒ **Se puede usar; no se puede atribuir.** Y cae justo
+en el repositorio que dice implementar la especificación oficial.
+⚠️ Dato menor pero recordable: `eprel-public-api-client` declara *«Copyright (c) 2024 asm»* en un
+repositorio **creado en 2026-02-23**. El cuerpo de licencia se copió con su año; **el año de una
+licencia no fecha el repositorio.**
+
+### Capa 2 — generación de etiqueta y ficha, y la capa de comercio (la que NO está licenciada)
+
+| Repo | Licencia **leída por bytes** | Qué aporta | ★ | Push | Región |
+|---|---|---|---|---|---|
+| [Facilo-es/labelfill](https://github.com/Facilo-es/labelfill) | ⚠️ **ausente** (7 variantes sondeadas) | **La única integración de comercio del plano**: plugin WooCommerce que rellena etiqueta y ficha desde EPREL con el número de registro | 0 | 2026-11-30 | EMEA (ES) |
+| [Sschaefter/EPREL_Dataconverter](https://github.com/Sschaefter/EPREL_Dataconverter) | ⚠️ **ausente** (rama `master`) | **Lado del proveedor**: genera los **XML de alta** para la base de datos de la Comisión. 79.501 KB | 1 | 2025-03-18 | EMEA (DE) |
+| [Darkshivers/EPREL-Conversion-tool](https://github.com/Darkshivers/EPREL-Conversion-tool) | ⚠️ **ausente** | Conversión para neumáticos | 0 | 2025-04-10 | — |
+| [EEXNTISO/eprel-smartphone-explorer](https://github.com/EEXNTISO/eprel-smartphone-explorer) | **MIT** (1.065 B `79aa7dc10196`) | Explorador interactivo de la base de smartphones, bilingüe EN/FR | 0 | 2025-07-05 | EMEA (FR) |
+| [danielgrosssavoy/eprel_smart_buy](https://github.com/danielgrosssavoy/eprel_smart_buy) | **MIT** (1.069 B, cuerpo propio) | Comparador de compra sobre datos EPREL | 0 | 2026-04-07 | — |
+| [guilhermenunesfhp/teste_eprel](https://github.com/guilhermenunesfhp/teste_eprel) | **Apache-2.0** (**11.357 B** `c71d239df917`) | Prueba de acceso en Python | 0 | 2026-02-06 | LATAM (BR, autor) |
+
+### Capa 3 — datos abiertos derivados: y aquí la licencia correcta **no** es una licencia de software
+
+| Repo | Licencia **leída por bytes** | Qué publica | Push | Región |
+|---|---|---|---|---|
+| [Flozilla97/repairinfo-open-data](https://github.com/Flozilla97/repairinfo-open-data) | **CC-BY-4.0** (**18.657 B** `9ba9550ad484`) | Datos abiertos de reparabilidad y durabilidad desde EPREL + `data.gouv.fr` | 2026-11-30 | EMEA (FR) |
+| [marwanlam1997-bit/eu-electricity-prices-efficient-appliances](https://github.com/marwanlam1997-bit/eu-electricity-prices-efficient-appliances) | **CC-BY-4.0** (**18.657 B** `9ba9550ad484`) | Precios domésticos de electricidad de los 27 (Eurostat) cruzados con los aparatos más eficientes, **actualizado mensualmente** | 2026-12-01 | EMEA |
+| [farestt/consommation-lave-vaisselle-eprel](https://github.com/farestt/consommation-lave-vaisselle-eprel) | ⚠️ **ausente** (el README dice *«données ouvertes CC-BY»*) | Medianas de consumo de lavavajillas por clase energética, **7.988 modelos** | 2026-11-29 | EMEA (FR) |
+
+🟢 **Constante de licencia nueva para esta KB, y es una identidad, no una clase: CC-BY-4.0 =
+18.657 B / `9ba9550ad484`.** Los dos repositorios la sirven **byte-idéntica y hash-idéntica**, y son
+de autores sin relación. Es el cuerpo canónico de Creative Commons.
+★★ **Y obliga a completar una regla de la flota en vez de aplicarla mal.** El pase 31 de
+`automotive-kb` estableció que **una licencia Creative Commons sobre un repositorio de CÓDIGO es un
+defecto**, porque no concede patentes ni define «no comercial». **Aquí CC-BY-4.0 es la licencia
+CORRECTA**, porque lo que estos dos repositorios distribuyen **son datos, no programas** (`.csv`
+derivado de un registro público). ⇒ **El discriminador no es la licencia: es la CARGA del
+repositorio.** CC sobre código = defecto; CC sobre datos = acierto. Una auditoría que sólo mire el
+campo `license` se equivoca en las dos direcciones.
+
+### Nota de método: **1.069 B resuelve a dos cuerpos distintos otra vez, y el hash idéntico es un dato útil**
+
+Nueve cuerpos MIT leídos en esta pasada: **1.059 · 1.065 · 1.066 · 1.067 · 1.069 ×3 · 1.072 · 1.088 ×2 · 1.090 B**.
+**`1.069 B` resuelve a DOS `sha256` distintos** (`a3d3f8233615` = Marc Mariné, `f66bda986c98` = Rene
+Turcios) — **cuarta confirmación independiente de `T174`/`1075-R3`: el recuento de bytes es una
+clase y sólo el hash es una identidad.** 🟢 **Pero la recíproca también informa y esta KB no lo había
+dicho: `a3d3f8233615` aparece en DOS repositorios y los dos son del MISMO autor. Un hash de licencia
+idéntico entre repositorios es evidencia de autoría o plantilla común, y eso es gratis.**
+⚠️ Y los tres `*-watch` conceden en nombre de **«<nombre-del-repo> contributors»**: el concedente es
+el proyecto, no una persona — tercera variante de identidad del concedente vista en una sola pasada.

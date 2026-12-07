@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -1949,3 +1949,68 @@ El censo de esta pasada volvió a buscar la pieza comercial de la vertical y vol
 API (`EcoJet-Certificates---Vibe-Coding-Hackathon`, `carbonleap_challenge-`, `079e4cdd-sustainability-green-invoice`,
 `ceezer`), ninguna con licencia declarada. ⇒ **Decimosexta pasada consecutiva sin ERP/CIS de utility
 abierto, y aquí ni siquiera aparece el candidato copyleft que aparecía en otros planos.**
+
+## Pase 35 (2026-12-07) — la vertical de la etiqueta de producto **no es una plataforma de energía: es un PIM**, y los dos PIM incumbentes son 3.895 ★ propietario-por-omisión y 1.053 ★ sin licencia localizable; y la **decimoséptima** confirmación de que no hay ERP de utility abierto
+
+> Medido por bytes sobre la rama por defecto real, no inferido del campo `license` de la API.
+
+**La pregunta correcta de este plano no es «¿qué plataforma energética gestiona etiquetas?».** La
+etiqueta energética de un producto es un **problema de datos de producto**: un atributo obligatorio,
+por modelo, con ficha asociada, versionado, traducido a 24 lenguas y publicado en un catálogo de
+comercio. El sistema incumbente de eso no es un EMS ni un CIS: es un **PIM** (*Product Information
+Management*). Por eso la vertical de este plano cae **fuera** del inventario energético de esta KB,
+y por eso ninguna de las 16 pasadas anteriores la había mirado.
+
+### Los dos candidatos, y los dos fallan — cada uno de una forma distinta
+
+| Candidato | ★ | Forks | Lo que dice la **API** | Lo que dicen los **bytes** | Veredicto |
+|---|---|---|---|---|---|
+| [pimcore/pimcore](https://github.com/pimcore/pimcore) | **3.895** | 1.509 | `NOASSERTION` | 🔴 **POCL — *Pimcore Open Core License Agreement*** (`LICENSE.md`, **24.927 B** `dd801206d504`, rama `2026.x`, *«Last Update: June 2025»*) | **No es open source.** No tomable |
+| [akeneo/pim-community-dev](https://github.com/akeneo/pim-community-dev) | 1.053 | 537 | `NOASSERTION` | ⚠️ **Ningún fichero de licencia en `main`** — 7 rutas sondeadas (`LICENSE`, `LICENSE.md`, `LICENCE`, `COPYING`, `OSL-3.0.txt`, `LICENSE.OSL3`, `src/LICENSE`), todas **404**; el `README.md` existe (200) y **no contiene una línea de licencia** | **Licencia NO MEDIDA.** No proponible sin resolución legal |
+
+### 🔴🔴 POCL es la forma más grave del defecto de licencia que esta KB ha registrado, y hay que leer el motivo textual
+
+El acuerdo de Pimcore no es un copyleft fuerte ni una BUSL con fecha de conversión. Dice, en sus
+propios considerandos y **citado literalmente**:
+
+> *«(a) Software for which the source code is publicly available but which is not licensed out as
+> open source software is "**Open Core Software**" and (b) Software for which the source code is not
+> publicly available is "**Proprietary Software**", both covered by this Agreement.»*
+
+> *«the exact products that are available under this Agreement are defined in the additional
+> contractual documents or by inclusion of, or referral to, this Agreement within the source code or
+> within the source code repositories; **if not provided for otherwise, a software element is
+> Proprietary Software**.»*
+
+⇒ **El estado por omisión de cualquier fichero no marcado es PROPIETARIO.** Eso invierte el supuesto
+con el que trabaja cualquier auditoría de licencias, incluida la de esta KB: lo normal es que un
+repositorio tenga una licencia de tronco y que las excepciones estén marcadas; aquí **no hay tronco,
+y lo no marcado es lo cerrado**. Un escáner que lea `LICENSE.md` y vea *«available under the terms
+of»* lo registrará como licenciado. **La determinación es POR FICHERO y hay que hacerla antes de
+escribir una línea.** Es peor que la BUSL-1.1 que el pase 28 encontró en `u9n/dlms-cosem`: la BUSL
+al menos convierte a Apache en una fecha, y declara su alcance.
+
+### Qué sí se puede montar, y es la lectura útil del pase
+
+**El gradiente de licencia de este plano corre por CAPA FUNCIONAL, no por región** — tercera
+confirmación independiente de `T128`:
+
+| Capa | Repos reales | Licenciados de forma usable | Tasa |
+|---|---|---|---|
+| **Acceso a la API / datos** | 7 | 6 MIT (uno con concedente sin rellenar) | **86 %** |
+| **Datos abiertos derivados** | 3 | 2 CC-BY-4.0 | 67 % |
+| **Vigilancia de lo declarado** | 5 | 4 MIT | 80 % |
+| **Comercio / catálogo / PIM** | 3 (`labelfill`, Pimcore, Akeneo) | **0** | **0 %** |
+
+⇒ **La recomendación de arquitectura es dejar el PIM donde está.** No se customiza Pimcore ni
+Akeneo: se construye un **servicio de atributo de etiqueta** al lado, que lee EPREL por su API con
+un cliente MIT, genera la etiqueta SVG con `marcmarine/energy-label` (MIT, 5 ★) y **expone el
+resultado al PIM o al comercio por su propia interfaz**. El PIM pasa a ser consumidor, no sustrato,
+y su licencia deja de ser un problema del proyecto.
+
+### Decimoséptima confirmación de que no hay ERP de utility abierto
+
+No se buscó esta vez en el vocabulario de utilities, y por eso la confirmación es **indirecta y se
+declara como tal**: el inventario de este plano no produjo ninguna plataforma de gestión comercial
+de energía nueva. La afirmación de las 16 pasadas anteriores se mantiene **sin medición nueva en
+este pase** — se registra para no romper la serie, no como hallazgo.

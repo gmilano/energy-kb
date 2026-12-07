@@ -1,13 +1,61 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-07 — pase 35 (**el registro público con API de lectura produce MUCHOS repositorios PEQUEÑOS, no pocos grandes: 35 reales con techo de 5 ★ — la forma exactamente inversa de la que automotive midió para un deber que EMITE**; y `NOASSERTION` resuelve a una licencia cuyo estado POR OMISIÓN es propietario)
+
+- 🥇 **La forma de la oferta es el hallazgo, y sólo se ve comparando dos KB de la flota.** El pase 31
+  de `automotive-kb` midió un deber cuya salida es un **radiofrecuencia sin cifrar** (TPMS): **3
+  repositorios, 538 ★ en total, techo 372 ★, y cero ficheros de licencia**. Aquí el deber produce un
+  **registro consultable con API**: **35 repositorios reales, techo 5 ★, casi todo a 0 ★, y 12 con
+  licencia OSI leída por bytes.** ⇒ **Pocos-y-estrellados frente a muchos-y-planos, y la variable es
+  qué se publica:** una **emisión** hay que *decodificarla*, y un decodificador es una **capacidad**
+  que mucha gente quiere y estrella; un **registro** hay que *consultarlo*, y una consulta es
+  **barata y personal**, así que cada uno escribe la suya y nadie estrella la del vecino.
+  **Corolario de scoping: en un plano de registro, un techo de estrellas bajo NO significa plano
+  vacío.** Esta KB ha descartado planos por ese techo.
+- 🔴 **`pimcore/pimcore`: 3.895 ★, push HOY, `NOASSERTION` — y los bytes dicen POCL, cuyo estado por
+  omisión es PROPIETARIO.** `LICENSE.md`, **24.927 B** `dd801206d504`, rama `2026.x`, *«Last Update:
+  June 2025»*. Texto literal: *«if not provided for otherwise, a software element is **Proprietary
+  Software**»*, y define *«Open Core Software»* como código **públicamente disponible pero no
+  licenciado como open source**. ⇒ **Decimonovena forma del defecto de licencia de esta KB y la más
+  grave: no hay licencia de tronco, y lo no marcado es lo cerrado.** La determinación es **por
+  fichero**. Peor que la BUSL-1.1 del pase 28, que al menos convierte en una fecha y declara su
+  alcance. 🔴 Y `akeneo/pim-community-dev` (1.053 ★, 537 forks) **no tiene ningún fichero de licencia
+  en `main`**: 7 rutas sondeadas, 7× 404, y el `README.md` (200) no trae línea de licencia. Se
+  publica **por campo** (`1075-R5`): existencia **MEDIDA**, licencia **NO MEDIDA**.
+- 🟢 **Constante de licencia nueva y es una identidad: CC-BY-4.0 = 18.657 B / `9ba9550ad484`**, leída
+  **byte-idéntica en dos repositorios de autores sin relación** (`Flozilla97/repairinfo-open-data`,
+  `marwanlam1997-bit/eu-electricity-prices-efficient-appliances`). ★★ **Y obliga a completar la
+  regla de automotive en vez de aplicarla mal:** allí se estableció que **CC sobre CÓDIGO es un
+  defecto**; aquí **CC-BY sobre DATOS es la licencia correcta**, porque lo distribuido es un `.csv`
+  derivado de un registro público. ⇒ **El discriminador es la CARGA del repositorio, no el campo
+  `license`.** Una auditoría que sólo mire el campo se equivoca en las dos direcciones.
+- 🔵 **Apache-2.0 suma un cuerpo nuevo a una banda que ya no discrimina: 11.357 B `c71d239df917`.**
+  Con los 11.380 B que esta KB registró en `T118` y los 11.351 B que automotive midió en
+  `newjersey/dol-eligibility-tool`, son **tres cuerpos Apache distintos en 29 bytes**. Por encima de
+  ~10 KB la banda de longitud es inútil como identificador: **confirmación independiente de `T118`.**
+- ⚠️ **Ruido de censo, cuatro especies y tres son nuevas — `EPREL` da 47 brutos y 12 son basura.**
+  **(1) Namespace de una sola persona, 8 de 47 = 17 %**: `silverstory` (51 repos) usa `eprel-` como
+  prefijo de proyectos propios de 2018 (`eprel-uppy`, `eprel-tus`, `eprel-ngx-infinite-scroll(er)`,
+  `kubernetes-prometheus-eprel`, …). **(2) Subcadena**: `loctra/EPReleases`, 628.657 KB.
+  **(3) Homónimo corporativo**: `Miracleemmanuel762/EPREL` = *«EPREL Fashion Company LTD»*.
+  **(4) Mención como una fuente entre varias**: `kosmylo/milvus-setup` e `images-retrieval`.
+  ⇒ **Lista de exclusión del plano**: `loctra/EPReleases`, `Miracleemmanuel762/EPREL`,
+  `jack0kk/White-Label-Solutions-`, y los 8 de `silverstory`.
+- 🟢 **Lo tomable del plano, en una línea:** `marcmarine/energy-label` (**MIT**, 1.069 B
+  `a3d3f8233615`, **5 ★**, push 2026-11-26) genera la etiqueta UE **como SVG** desde datos EPREL en
+  Node y en navegador; `marcmarine/eprel-api-proxy` (MIT, mismo hash, mismo autor) resuelve el CORS;
+  `maschmann/eprel-public-api-client` (**MIT**, 1.059 B `79ee6c51f3cd`) es la vía PHP;
+  `topten-dev/eprel-client` (**MIT**, 1.067 B `d96f214c5764`) la vía JS/TS. **Cuatro piezas, cuatro
+  licencias leídas, y cubren el camino entero de la API a la etiqueta impresa.**
 
 ## 2026-12-06 — pase 34 (**el cómputo normativo del plano está licenciado CONTRA su reutilización: `GREET` es CC BY-NC 4.0 modificada, prohíbe la modificación y la descompilación, y la versión vinculante (`40BSAF-GREET`, adoptada por el Tesoro de EEUU) no es la que se descarga**; y el repositorio del Estado brasileño existe, es público, no concede nada y murió en 34 días)
 

@@ -1,13 +1,69 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-07 — pase 35 (**el acceso REVOCABLE es un tercer estado entre abierto y cerrado, y su firma medible es que el mercado construye el CLIENTE SANCIONADO y el BYPASS a la vez**; y la especie que está naciendo en este plano no es el cumplimiento del obligado sino el VIGILANTE TERCERO — siete repositorios creados en 27 días)
+
+- 🥇 **El hallazgo del pase, y refina dos leyes de esta KB a la vez separándolas.** `T136` dice que
+  la oferta abierta aparece cuando el regulador publica un **esquema de intercambio obligatorio**;
+  `T138` añade que la segunda compuerta es el **mecanismo de acceso**. Este plano permite medir las
+  dos **sobre el mismo objeto —un registro público de producto— en dos regiones, en la misma
+  pasada**, y resulta que gobiernan **variables distintas**:
+  - **EMEA · EPREL**: inscripción **obligatoria** (Reg. (UE) 2017/1369) + API **con clave y
+    condiciones revocables** ⇒ **35 repositorios reales**, y se parten en **capa sancionada**
+    (7 clientes de API) **y capa de cobertura** (`eprel scraper` **5**, `apify eprel` **4**).
+  - **North America · ENERGY STAR**: etiqueta **voluntaria** + `data.energystar.gov` **abierto**
+    (CSV/XML/Excel + API, actualización diaria) ⇒ **18 repositorios** y **ninguna capa de cobertura**.
+  ⇒ **El VOLUMEN de la oferta sigue a la OBLIGACIÓN. La FORMA de la oferta sigue al MECANISMO DE
+  ACCESO.** Y el corolario operativo: **un canal permisionado-pero-revocable se reconoce porque
+  existe un *scraper* del mismo dato al lado del cliente oficial.** El *scraper* no es pirateo: es la
+  cobertura contra la cláusula de terminación.
+- 🔴 **Y la cláusula existe, con sus palabras.** Las condiciones de la API pública de EPREL fijan un
+  objetivo de **95 % de disponibilidad mensual**, entregan **la clave por separado**, permiten a la
+  Comisión **terminar el acceso discontinuando la API *«at its sole discretion»* si observa uso
+  indebido**, y **prohíben dar a entender cualquier asociación o respaldo de EPREL sin aprobación
+  escrita previa**. ⚠️ **Texto NO leído en primario**: `ec.europa.eu` **no resuelve DNS en esta
+  sesión** (ver `T203`); las citas vienen **relayadas por el buscador desde el PDF oficial** y se
+  etiquetan así. 🟢 **La huella de esa prohibición es verificable en el mercado**: el actor
+  comercial equivalente para ENERGY STAR publica la frase *«not affiliated with or endorsed by the
+  EPA or the ENERGY STAR program»*. La cláusula de no-respaldo se cumple en los dos lados.
+- 🥈 **La especie nueva, y es la vendible: el VIGILANTE TERCERO.** No audita el dato de la red ni el
+  cómputo del regulador: **audita si lo que el fabricante DECLARÓ es cierto.**
+  `jesusborobia3/phone-repair-watch` (MIT, 1.088 B `e638ae2f9113`) comprueba **semanalmente y por
+  marca** si los enlaces de reparación declarados en EPREL llevan a algún sitio;
+  `dryer-repair-watch` (MIT, 1.088 B `993ba51421da`, **creado y empujado el 2026-12-03**) hace lo
+  mismo con secadoras; `display-update-watch` (MIT, 1.090 B `7a4267d876ee`) cuenta los años de
+  actualizaciones y de recambios que declaran los fabricantes de pantallas. ⇒ **En quince planos
+  esta KB buscó el software del OBLIGADO y encontró ceros. Aquí el software existe y está en la
+  acera de enfrente.** Es la pieza que se le vende a la autoridad de vigilancia, a la asociación de
+  consumidores y al *retailer* que no quiere responder por la ficha de su proveedor.
+- 🔥 **Y está naciendo AHORA, lo que es un dato de serie temporal y no una foto.** De los 19
+  repositorios verificados, **siete fueron CREADOS en los 27 días anteriores a este pase**:
+  `CloudCorpRecords/labelproof` y `PARAxATHARV/wm-monitor` (2026-11-10), `Facilo-es/labelfill`
+  (11-14), `Flozilla97/repairinfo-open-data` (11-15), `jesusborobia3/display-update-watch` y
+  `farestt/consommation-lave-vaisselle-eprel` (11-29), `jesusborobia3/dryer-repair-watch` (12-03).
+  **Y once de los 19 tienen push en los últimos 30 días.** Este archivo existe para registrar
+  exactamente esto: **el plano se está poblando mientras se escribe el pase.**
+- 🔴 **La capa agéntica, sin embargo, es CERO y está medida.** `EPREL mcp` **0**, `EPREL agent` **0**,
+  `ecodesign agent` **0**. `energy label agent` devuelve 7 y **los 7 se atribuyeron uno por uno: cero
+  reales** — modelado basado en agentes de un trabajo de grupo, un prototipo sobre etiquetas de
+  **inmuebles** noruegos, dos *scrapers* de inmobiliaria holandesa, un QA de atención al cliente
+  contra código Ofgem, un dataset de anomalías y **un homónimo de libro: `White-Label-Solutions`,
+  donde «label» es *white label***.
+- ⚠️ **El detector de granjas dispara sobre la pieza que más parecía el hallazgo.**
+  `CloudCorpRecords/labelproof` (*preflight* de sólo lectura de la etiqueta contra el registro) tiene
+  MIT leído por bytes y es exactamente la forma de producto que un estudio querría — pero su cuenta
+  tiene **832 repositorios**. Por `T163`/`T178` se clasifica como **salida no revisada**. 🟢 El
+  control inverso también se corrió: ninguno de los 19 repositorios tiene una **rama por defecto**
+  `claude/*` (18 `main`, 1 `master`), así que el indicador de repositorio escrito por un agente **no
+  se disparó** — y por eso sigue sirviendo.
 
 ## 2026-12-06 — pase 34 (**la oferta abierta de este plano implementa el modelo de cadena de custodia que la norma EXCLUYE: la ley exige balance de masas y lo que hay en GitHub es *book-and-claim* tokenizado**; y el cómputo normativo está licenciado CONTRA su reutilización — `GREET` es CC BY-NC sin derecho de modificación, y la versión que adoptó el Tesoro de EEUU no es la que se descarga)
 

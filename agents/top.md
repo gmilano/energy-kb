@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🎯 Agentes AI — energy
@@ -2208,3 +2208,79 @@ suministro de SAF. 🔴 **Y esta KB ya tenía escrito, desde el pase 30, que par
 *book-and-claim* NO SE ADMITE.** ⇒ **La oferta abierta de este plano implementa justamente el modelo
 que la norma excluye. No es que falte software: es que el software que hay está construido sobre la
 figura jurídica equivocada.** Se escribe como `T182`.
+
+## Pase 35 (2026-12-07) — la etiqueta energética del producto: **la capa agéntica es CERO medido, y la especie que nace no es el obligado sino el VIGILANTE TERCERO, con siete repos creados en 27 días**
+
+> **Plano**: la etiqueta energética de un **producto** (electrodoméstico, pantalla, lámpara) y su
+> **registro público obligatorio** — el deber del proveedor de inscribir cada modelo antes de
+> ponerlo en el mercado, y el canal por el que un tercero puede leer lo inscrito.
+> ⚠️ **No es el plano del pase 32** (certificado energético del **edificio**) ni el del pase 34
+> (certificación del **combustible**). El objeto aquí es un **modelo de producto**: una inscripción
+> cubre millones de unidades, y el obligado es el **proveedor**, no el operador.
+>
+> **Censo de ancla ANTES de buscar, sobre 29.770 líneas, y la virginidad se prueba por atribución:**
+> `EPREL` **1**, `energy label` **1**, `etiqueta energética` **1** — y **las tres son la MISMA
+> LÍNEA**, `agents/top.md:1991`, donde **el propio pase 32 las censó a cero y no trabajó el plano**.
+> `EnergyGuide` 0, `ecodesign` 0, `ESPR` 0, `2017/1369` 0, `appliance` 0, `electrodoméstico` 0.
+> 🟢 **Los 9 aciertos de `ENERGY STAR` se atribuyeron uno por uno y los 9 son *Portfolio Manager*,
+> es decir la pata de EDIFICIOS del pase 32 — ninguno es la etiqueta de producto.** ENERGY STAR
+> tiene dos programas distintos y esta KB sólo tenía uno. **Plano virgen, y pre-registrado a cero
+> por una pasada anterior.**
+
+### La capa agéntica: cero, y medido con atribución de los siete falsos positivos
+
+| Consulta | `total_count` | Veredicto |
+|---|---|---|
+| `EPREL mcp` | **0** | — |
+| `EPREL agent` | **0** | — |
+| `ecodesign agent` | **0** | — |
+| `energy label agent` | 7 | **0 reales** (ver atribución) |
+| `energy label llm` | 6 | ruido |
+| `digital product passport mcp` | 3 | fuera de plano (DPP ≠ etiqueta energética) |
+| `product compliance agent` | 175 | genérico, sin relación con el plano |
+
+**Atribución de los 7 de `energy label agent`, uno por uno — ninguno es un agente de etiquetado de
+producto:** `httpAmran/ABM_Group_12` (trabajo de grupo de modelado basado en agentes) ·
+`eirik-d/energisjekk` (prototipo de agente sobre etiquetas de **inmuebles** noruegos en FINN.no —
+plano del pase 32) · **`jack0kk/White-Label-Solutions-` (homónimo: *«white label»*)** ·
+`manojrevenkar12-web/conduct-qa-agents` (QA de atención al cliente contra código Ofgem) ·
+`irenfonseca/SmartUA-Anomaly-Detection-Training-Data` (dataset de anomalías) ·
+`logiover/funda-scraper` y `BlackFalconData-org/funda-nl-scraper` (inmobiliaria holandesa).
+⇒ **La capa agéntica del plano es CERO en las cinco regiones, y el cero está medido, no supuesto.**
+
+### Lo que sí existe, y es la lectura importante de este pase
+
+El plano **no tiene agentes y sí tiene 35 repositorios reales**. Es la primera vez en esta KB que un
+plano regulatorio presenta **oferta amplia y plana** en vez de oferta nula o concentrada: **techo de
+5 ★** y casi todo a 0 ★. La tabla completa está en `repos/foundations.md` y la cronología en
+`repos/trending.md`; aquí sólo la pieza que más se parece a una capa agéntica, que es un **vigilante
+automático**, no un agente:
+
+| Repo | Licencia **leída por bytes** | Qué hace | ★ | Creado | Push | Región |
+|---|---|---|---|---|---|---|
+| [jesusborobia3/phone-repair-watch](https://github.com/jesusborobia3/phone-repair-watch) | **MIT** (1.088 B `e638ae2f9113`) | Comprueba **semanalmente y por marca** si los enlaces de reparación que los fabricantes declaran en EPREL llevan a algún sitio | 0 | 2026-11-29 | **2026-12-02** | EMEA |
+| [jesusborobia3/dryer-repair-watch](https://github.com/jesusborobia3/dryer-repair-watch) | **MIT** (1.088 B `993ba51421da`) | Lo mismo para secadoras: **dónde terminan realmente** los enlaces declarados | 0 | **2026-12-03** | **2026-12-03** | EMEA |
+| [jesusborobia3/display-update-watch](https://github.com/jesusborobia3/display-update-watch) | **MIT** (1.090 B `7a4267d876ee`) | Años de actualizaciones de software y de recambios que los fabricantes de TV y monitores **declaran** en EPREL | 0 | 2026-11-29 | 2026-12-01 | EMEA |
+| [CloudCorpRecords/labelproof](https://github.com/CloudCorpRecords/labelproof) | **MIT** (1.069 B `f66bda986c98`) | *Preflight* de sólo lectura de la etiqueta UE contra el registro declarado por el proveedor | 0 | 2026-11-10 | 2026-11-10 | — |
+| [PARAxATHARV/wm-monitor](https://github.com/PARAxATHARV/wm-monitor) | ⚠️ **ausente** (7 variantes sondeadas) | Limpia y valida un *snapshot* EPREL de **22.802 modelos** de lavadora | 0 | 2026-11-10 | 2026-11-10 | APAC (autor) |
+
+🔴 **Advertencia que cambia la decisión sobre `labelproof`: el detector de granjas dispara.** La
+cuenta `CloudCorpRecords` tiene **832 repositorios**. Por la regla `T163`/`T178` de esta KB, eso lo
+clasifica como **salida no revisada**, no como oferta de comunidad — aunque su licencia MIT esté
+leída por bytes y sea válida. Las cuentas de los demás son normales: `jesusborobia3` 13,
+`marcmarine` 20, `maschmann` 38, `Facilo-es` 22, `PARAxATHARV` 10, `Flozilla97` 3, `farestt` 2.
+
+🟢 **Y un negativo medido que conviene registrar porque convierte un detector en detector:** se
+comprobó la **rama por defecto** de los 19 repositorios verificados buscando el patrón `claude/*`
+de la regla heredada de automotive (repositorio escrito por un agente). **Ninguno la tiene**: 18 en
+`main`, 1 en `master` (`Sschaefter/EPREL_Dataconverter`). El indicador no se disparó, y por eso
+sirve.
+
+### La frase que hay que llevarse de este pase sobre la capa agéntica
+
+**El plano tiene cero agentes y la oferta que sí existe está escrita para VIGILAR al obligado, no
+para ayudarle a cumplir.** Los tres `*-watch` no calculan una etiqueta ni registran un modelo:
+**comprueban si lo que el fabricante declaró es cierto**. Eso es exactamente la pieza que un estudio
+puede vender a la otra parte del mercado — autoridad de vigilancia, asociación de consumidores,
+*retailer* que no quiere responder por la ficha de su proveedor — y es la pieza que los quince
+planos anteriores de esta KB nunca encontraron, porque en todos ellos el regulador retenía el dato.
