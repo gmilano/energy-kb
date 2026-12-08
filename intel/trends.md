@@ -5386,3 +5386,222 @@ según MarketsandMarkets, creciendo a 96,99 B en 2032 con **32,9 % CAGR**; frent
 de modelo vigentes, número de organismos notificados, **tamaño del parque de contadores y su
 calendario de reverificación por categoría**. **Cotizar contra el parque, no contra el mercado de
 IA.**
+
+## T253 — 🥇🥇🥇 **CUANDO LA FECHA DEL DEBER ES FIRME Y LA DE SU ACTO DE EJECUCIÓN NO, EL ENTREGABLE ES EL CONTROL DE ACCESO CONFIGURABLE** (pase 40, 2026-12-08)
+
+El pasaporte digital de la batería del Reglamento (UE) 2023/1542 obliga el **2027-02-18** —dentro de
+**72 días**— para baterías de VE, LMT e industriales **de más de 2 kWh**. El aplazamiento de 2025
+(Reglamento (UE) **2025/1561**) movió la **diligencia debida** de 2025-08-18 a **2027-08-18** y **no
+tocó** la fecha del pasaporte. Y el **acto delegado que define quién puede acceder a los datos
+restringidos se debía el 2026-08-18 y no está publicado** (una fuente lo da por incumplido, otra lo
+sitúa en «Q4 2026»).
+
+⇒ **El obligado tiene que construir, en 72 días, un portador cuyas reglas de lectura todavía no
+existen jurídicamente.** La consecuencia de arquitectura es directa y es vendible: **los niveles de
+divulgación tienen que ser POLÍTICA CONFIGURABLE, no niveles cableados.** 🥇 **Y el único artefacto
+del plano que ya está construido así —`ODATANO/NIGHTPASS`, con tres niveles de divulgación— tiene
+`license: null` y no concede nada.**
+🔵 **Inversión exacta de automotive-p35**, donde el regulador propuso **aplazar el deber mismo**. Hay
+**dos formas de retroceso regulatorio y sólo una alivia al obligado**: aplazar el deber, o aplazar lo
+accesorio e incumplir el acto habilitante. **Esta es la segunda, y aprieta más que no retroceder.**
+⚠️ **Las tres fechas son ATRIBUIDAS a fuentes secundarias concordantes. `eur-lex.europa.eu` dio
+HTTP 000.**
+
+## T254 — 🥇🥇🥇 **`forks > estrellas` ES EL INSTRUMENTO QUE ESTA KB LLEVABA 39 PASES NECESITANDO** (pase 40, 2026-12-08)
+
+Todos los pases de esta KB han repetido que «las estrellas engañan en planos regulados». **El fork
+discrimina donde la estrella no.** Medido sobre 21 repositorios del plano el 2026-12-08:
+
+- **Los repos que una empresa tiene que EJECUTAR EN CASA para servir un pasaporte son los únicos con
+  forks/★ > 1,0**: `sldt-semantic-hub` **2,25** · `sldt-digital-twin-registry` **2,21** ·
+  `eclipse-tractusx.github.io` **2,77** · `industry-core-hub` **1,42** · `tractusx-edc` **1,18**.
+  **Cinco de cinco.**
+- **Nada más en el plano pasa de 1,0.** Siguientes: `basyx-java-server-sdk` 0,91, `eclipse-edc/Connector` 0,70.
+- **La capa científica tiene forks absolutos sanos y ratio baja**: PyBaMM 0,49 · `beep` 0,43 ·
+  `cellpy` 0,39 · `BatteryML` 0,26. **Se depende de ella por gestor de paquetes; no se forkea.**
+- **La capa agéntica: 16 artefactos, DOS forks en total.**
+
+⇒ **§186 — en un plano regulado, `forks > estrellas` identifica el software que alguien está OBLIGADO
+A OPERAR dentro de su propia casa.** ⚠️⚠️ **HIPÓTESIS CON n=21 EN UN SOLO PLANO, NO LEY**, y con un
+contraejemplo medido dentro: `eclipse-edc/Connector` está a **0,70** y es indiscutiblemente software
+que se ejecuta en casa — porque además lo mira mucha gente que no lo despliega. **El cociente detecta
+el despliegue obligatorio sólo cuando la audiencia curiosa es pequeña.** 📌 **Falsable en una tarde en
+cualquier otra KB de la flota; nominado para eso.**
+
+## T255 — 🥇🥇🥇 **EL TIER ABIERTO SIGUE A LA *OBLIGACIÓN DE OPERAR*, NO AL DERECHO DE VERIFICAR — Y ESO ACOTA §179** (pase 40, 2026-12-08)
+
+Las cuatro regiones de este plano no tienen el mismo deber con distinta fecha: **tienen cuatro
+deberes distintos**, y el tier abierto aparece en **exactamente uno**.
+
+| Región | Quién OPERA el portador | Especie | Censo del instrumento |
+|---|---|---|---|
+| **EMEA** | 🥇 **el obligado** | Registro descentralizado por unidad | `"DIN DKE SPEC 99100"` → **2**; y el carril Tractus-X, forkeado |
+| **APAC / India** | **el Estado** (portal EPR del CPCB) | Inscripción + etiqueta que debe CONCORDAR con el registro estatal | `"eprbattery"` → **0** |
+| **APAC / China** | nadie (no hay portador) | **Seguridad física**: GB 38031-2025 | `"GB 38031"` → **0** · `"GB38031"` → **0** |
+| **North America** | nadie (no hay portador) | **Etiqueta física con QR**: 13 CCR § 1962.6, MY2026+ | `"1962.6"` → **0** |
+| **LATAM / Brasil** | nadie todavía | Logística reversa documental; el dato es un **proyecto de ley** | `"PL 2.132"` → **1** |
+
+**El derecho de verificar lo tiene el consumidor en las CUATRO regiones** —el QR es público en
+todas— **y el tier abierto aparece en una.** ⇒ **§179 del pase 39 («el tier abierto sigue a quién
+tiene el derecho de verificar») queda ACOTADO, no refutado: era verdadero en metrología legal porque
+allí verificar y operar recaían en el mismo sujeto.**
+📌 **Y hay que decirlo con honestidad de método: la flota tiene ahora CUATRO predictores parciales del
+tier abierto —PERMISO (pase 31), FORMATO (pases 34/35), DERECHO DE VERIFICAR (pase 39), OBLIGACIÓN DE
+OPERAR (este)— los cuatro medidos en planos distintos y los cuatro locales a su plano. Lo honesto no
+es proclamar el cuarto: es decir que no hay ley y que el predictor hay que elegirlo por plano.**
+
+## T256 — 🥇🥇 **LA TERCERA ESPECIE QUE NACE ALREDEDOR DE UN DEBER ES EL VENDEDOR DE PREPARACIÓN, Y SU FIRMA ES «PUSH RECIENTE, CERO FORKS»** (pase 40, 2026-12-08)
+
+La capa agéntica de este deber **no es cero** —16 artefactos— y **suma dos forks**. Catorce de los
+dieciséis tienen **exactamente cero**. Once de los dieciséis sirven al **intermediario**, y los dueños
+lo dicen en el nombre: `szboran-consulting`, `nemata-xyz`, `veribl-inc`, `family-labs`. Once de
+dieciséis empujados en las **últimas seis semanas**.
+
+⇒ **§184 — cuando un deber tiene fecha cierta y su acto de ejecución no, la primera especie que nace
+no es el cumplidor ni el vigilante: es el intermediario que vende la preparación. Un repositorio de
+escaparate se publica, no se despliega, y eso se ve en el fork.**
+🔵 **Tercera especie que esta KB ve nacer:** VIGILANTE TERCERO (pase 35, siete repos en 27 días),
+BYPASS (pase 36), **VENDEDOR DE PREPARACIÓN** (este).
+📌 **Consecuencia comercial que hay que leer entera: en este plano Globant no compite con software
+abierto — compite con otras consultoras publicando escaparates agénticos.** «Tenemos un agente» no
+diferencia nada. **Diferencia el carril que sí está forkeado más el submodelo que nadie tiene.**
+🔵 **Y refina seis pases seguidos de esta KB: «capa agéntica = CERO» y «capa agéntica = existe con
+cero forks» valen COMERCIALMENTE LO MISMO. La distinción sólo aparece midiendo forks (T254).**
+
+## T257 — 🥇🥇 **`null` NO ES `NOASSERTION`, Y ES PEOR: UNA LICENCIA QUE VIVE EN UN HIPERENLACE NO VIAJA CON EL CÓDIGO** (pase 40, 2026-12-08)
+
+El pase 39 catalogó **siete causas de `NOASSERTION`**, todas con fichero presente. El artefacto más
+estrellado de este plano no es ninguna: **`batterypass/BatteryPassDataModel` (71 ★) da
+`license: null`.** Probé **doce** rutas canónicas en `main` (`LICENSE`, `LICENSE.md`, `LICENSE.txt`,
+`License`, `LICENCE`, `license.txt`, `COPYING`, `NOTICE`, `COPYRIGHT`, `LICENSE_non-code`,
+`legal/LICENSE`, `docs/LICENSE`): **404 las doce.** El README declara CC-BY-4.0 **en prosa** y llama
+«el fichero LICENSE» a **un enlace a `creativecommons.org`**.
+
+⇒ **§187 — `NOASSERTION` significa «hay un fichero y no lo entiendo»; `null` significa «no hay
+fichero». La segunda se lee más inocente porque el README tranquiliza al lector humano, y es la que
+deja al que clona sin nada.** 🔴 **Y la licencia declarada es de CONTENIDO sobre un artefacto técnico
+—sin concesión de patente— con la recomendación expresa de Creative Commons de no usarla para
+software.**
+
+## T258 — 🥇🥇 **OCTAVA CAUSA DE `NOASSERTION`: EL FICHERO DE LICENCIA ES UN DOSIER DE ATRIBUCIÓN DE 64 KB** (pase 40, 2026-12-08)
+
+`admin-shell-io/aasx-package-explorer` (139 ★) da `NOASSERTION`. Su `master/LICENSE.txt` son
+**64.169 B / 1.265 líneas / `sha256₁₂ = e7ad8dd60473`**: **25 líneas `Copyright`** de siete
+organizaciones (Festo, PHOENIX CONTACT, Fraunhofer IOSB-INA, Schneider Electric, SICK, KEB, Lenze),
+la concesión propia en **UNA frase en la línea 24** —*«licensed under the Apache License 2.0»*— y
+detrás las licencias de **todos los componentes empaquetados** (13 «MIT License», 12 «Apache
+License», 11 «MIT license»). ⇒ **`NOASSERTION` → `Apache-2.0`, resuelto leyendo bytes.**
+
+⇒ **§188 — sobrepaso de 61× sobre un MIT canónico. Cuando `NOASSERTION` viene con un fichero de
+decenas de kilobytes, no busques una licencia rara: busca LA FRASE.**
+
+## T259 — 🥇🥇🥇 **LA ESPECIFICACIÓN Y EL CÓDIGO DE ESTE PLANO ESTÁN EN FAMILIAS DE LICENCIA INCOMPATIBLES POR DISEÑO, Y LA RAÍZ ES `ND`** (pase 40, 2026-12-08)
+
+Gradiente medido, de arriba abajo:
+
+| Piso | Licencia | Derivar | Patente |
+|---|---|---|---|
+| Documento raíz: *«Details of the Asset Administration Shell»* (`plattform-i40.de`) | **CC BY-ND 3.0 DE** | 🔴 **NO** | no |
+| Especificaciones AAS: los **siete** `admin-shell-io/aas-specs-*` | **CC-BY-4.0** | sí | **no** |
+| Carril: Tractus-X, EDC, BaSyx | **Apache-2.0 / MIT** | sí | **sí** |
+| Modelo de datos del pasaporte | **nada** (`null`) | — | — |
+
+⇒ **§185 — antes de presupuestar una implementación de pasaporte hay que preguntar DE QUÉ PISO se va
+a derivar, porque el de abajo PROHÍBE derivar.** 🔵 **Tercera vez que la flota mide el texto o el
+cómputo normativo de un plano licenciado CONTRA su reutilización** (CC BY-NC del `GREET` en
+automotive-p34; CC BY-NC de 499 ★ en el pase 36 de esta KB), **y la primera con `ND`.**
+⚠️ **El `ND` es ATRIBUIDO: lo leí citado DENTRO del `LICENSE.txt` de un tercero. `plattform-i40.de` no
+se probó; `dinmedia.de` dio HTTP 000.**
+
+## T260 — 🥇🥇🥇 **EL RECUENTO DE 1.020 B ESTÁ PROBADO AMBIGUO: DOS TEXTOS MIT LO CUMPLEN Y SE DIFERENCIAN EN CUATRO COMILLAS** (pase 40, 2026-12-08)
+
+Apliqué §183 (colapsar todo el espacio en blanco) **con los primeros controles positivos externos de
+la flota**:
+
+| Fichero | Bruto | §183 | `sha256₁₂` |
+|---|---|---|---|
+| `facebook/react` (control) | 1.088 B | **1.020 B** | **`fe2a9817987f`** |
+| `aarushkx/batris-project` (del plano) | 1.069 B | **1.020 B** | **`fe2a9817987f`** |
+| `axios/axios` (control) | 1.084 B | **1.020 B** | **`fe2a9817987f`** |
+| `expressjs/express` (control) | 1.249 B | **1.020 B** | 🔴 **`ed1e240a96a3`** |
+
+**Tres dueños nuevos reproducen la constante; la flota suma once ficheros.** 🟢 **§183 CONFIRMADA.**
+Y dos defectos nuevos:
+
+- **§189 — falta la invariancia a la DECORACIÓN.** La titularidad de `axios` es
+  `# Copyright (c) 2014-present Matt Zabriskie & Collaborators`: un ancla `^Copyright` no la ve y
+  deja **+60 B exactos** (59 caracteres + el espacio de unión). **El vocabulario de envoltorios es
+  abierto** (`MIT License`, `# MIT License`, `The MIT License (MIT)`, `(The MIT License)`,
+  `# Copyright …`) **y cada uno nuevo deja bytes dentro EN SILENCIO.**
+- **§190 — la constante es el PAR (1.020 B, `fe2a9817987f`), nunca el número solo.** `express`
+  normaliza a **1.020 B** con hash **distinto**, y los cuerpos difieren en **4 posiciones de 1.020**,
+  **todas `'` contra `"`**: `'Software'` (×2) y `'AS IS'` (×2). **Cero diferencia jurídica, cero
+  diferencia de longitud, hash distinto.**
+
+🔵 **Versión FUERTE de la trampa de identidad de automotive-p35** (`openpilot`/`opendbc`: misma
+longitud, hashes distintos) — allí la diferencia era el **año**, que al menos significa algo; **aquí
+son comillas tipográficas.** 🔵 **Y QUINTA vez que la flota mide un byte invisible en toda revisión
+como causa de una diferencia de licencia** (BOM UTF-8 en education; espacio final y salto ausente en
+automotive; espacio final en el pase 39; comillas aquí). 🔵 **Cuarta iteración del mismo defecto de
+método:** §171 «sospecha de la receta» → §175 «clasifica la muestra» → §183 «no ancles a líneas» →
+**§189 «no ancles a texto desnudo»**.
+
+## T261 — 🔵 **`ls-remote exit=0` + `422` PUEDE SER UNA ESCISIÓN, NO UN RENOMBRADO — Y BUSCAR UN SUCESOR HACE PERDER SEIS** (pase 40, 2026-12-08)
+
+`admin-shell-io/aas-specs` da **exit=0** (el remoto vive) y **422** (el índice no lo conoce). La
+regla heredada de education-p1076 dice «exit=0 + 422 ⇒ RENOMBRADO». **Aquí se partió en SIETE**, los
+siete vivos y empujados en diciembre de 2026: `aas-specs-metamodel` (78 ★), `-api` (27 ★),
+`-security` (4 ★), `-iec61360` (2 ★), `-aasx` (4 ★), `-measurement-units` (1 ★), `-antora-ui` (0 ★).
+⇒ **§191 — `exit=0 + 422` significa «este nombre ya no es la unidad de publicación», lo que incluye
+la escisión. Resuélvelo con `<nombre> in:name org:<dueño>`: una sola consulta devolvió las siete.**
+
+## T262 — 🔴🔴 **SEGUNDA VEZ EN ESTA KB QUE EL CANAL CORRECTAMENTE LICENCIADO DEL DEBER ESTÁ ARCHIVADO MIENTRAS EL DEBER SIGUE VIVO** (pase 40, 2026-12-08)
+
+`eclipse-tractusx/digital-product-pass` —*«the reference implementation of the EcoPass KIT»*,
+Apache-2.0, 50 ★— tiene **`archived=true`** y último push **2025-09-18**, a **17 meses** de la fecha
+en que el deber obliga. Su sucesor oficial, `eclipse-tractusx/industry-core-hub`, tiene **26 ★** y se
+empujó **2026-12-07**. Y `sldt-semantic-hub` (8 ★ / 18 forks) **también** está archivado.
+🔵 **El pase 36 midió exactamente esto para el acceso al dato de consumo. A la segunda es un patrón:
+el consorcio archiva la app de demostración y mueve el esfuerzo al sustrato, y el catálogo de GitHub
+hace que eso se lea como ABANDONO.** 📌 **No propongas un sustrato por su `archived` sin mirar a qué
+sucesor apunta su README.**
+
+## T263 — 🔴🔴 **EL PUNTO CIEGO SÓLO-GITHUB, PAGADO EN EFECTIVO: EL MODELO DE DATOS VIVO DEL PASAPORTE NO ESTÁ EN GITHUB** (pase 40, 2026-12-08)
+
+El README de `batterypass/BatteryPassDataModel` dice que el proyecto **concluyó en abril de 2025**,
+que el repositorio es **sólo de referencia** y que el modelo nuevo está en
+**`git.gefeg.com/bp/BatteryPassDataModel`**. Medido: `git ls-remote` → **exit=128**; el host, **HTTP
+000**; `thebatterypass.eu`, **HTTP 000**. ⇒ **su licencia, alcance y actividad quedan SIN MEDIR y
+DECLARADOS, no reportados.**
+📌 **SEGUNDO pase consecutivo de la flota con el sucesor vivo de la pieza clave fuera de GitHub**
+(automotive-p35: openPASS en `gitlab.eclipse.org`). ⇒ **En planos especificados por consorcios
+industriales europeos, el repositorio vivo NORMALMENTE no está en GitHub, y TODOS los censos de esta
+KB son sólo-GitHub. Es un sesgo estructural del método, no una laguna de un pase.**
+
+## T264 — 🔵 **LOCK-IN DE GOBERNANZA: LA PRIMERA VERTICAL DE ESTA KB CON SUSTRATO ÍNTEGRAMENTE PERMISIVO Y UN INCUMBENTE IGUALMENTE INEVITABLE** (pase 40, 2026-12-08)
+
+El carril del pasaporte es Apache-2.0 y está forkeado; el operador del espacio de datos
+(**Cofinity-X**, la sociedad operadora de Catena-X) **no vende el conector** —el conector es
+Apache-2.0— **vende la identidad federada y la certificación**.
+⇒ **§192 — en una vertical de espacio de datos el lock-in no está en el código sino en la
+gobernanza. Medir la licencia del sustrato no dice NADA sobre la dependencia del cliente: hay que
+preguntar quién emite las credenciales.**
+📌 **Y para Globant esto es BUENO:** si el carril es permisivo y el lock-in es la membresía, no hay
+proveedor de software al que desplazar — hay un operador con el que interoperar, y **el trabajo de
+integración es defendible y repetible por cliente.** ⚠️ **Todo el mapa de incumbentes de este plano
+es SECUNDARIO: cero certificaciones, despliegues o carteras verificados.**
+
+## T265 — 🔴 **ESTE PLANO TAMBIÉN RECHAZA SUS CIFRAS DE MERCADO, Y ES LA DUODÉCIMA PASADA CONSECUTIVA DE LA FLOTA QUE LO HACE** (pase 40, 2026-12-08)
+
+El plano tiene informes de tamaño de mercado dedicados (*Battery Passport Market* de Fortune Business
+Insights, un «top 20 hasta 2035» de Spherical Insights, un *Europe Battery Passport Market* de
+marqstats). **No extraje ni una cifra, a propósito: son todos de pago o de resumen promocional, y
+ninguno mide el deber.**
+⇒ **Los denominadores reales de este plano son administrativos y contables, y son contables HOY:**
+**número de baterías de más de 2 kWh puestas en el mercado de la UE por el cliente**, número de SKU
+que cruzan el umbral, **número de miembros del espacio de datos y de conectores desplegados**, y
+**número de proveedores de los que hay que recabar datos de origen de material**. 📌 **Cotizar contra
+el parque y contra la cadena de proveedores, nunca contra «el mercado del pasaporte de batería».**
+🔵 **Las únicas cifras de adopción que esta KB considera citables siguen siendo las de uso, no las de
+tamaño** (p. ej. el **33 %** de adopción de IA en energía que la IEA cita vía ADB, y que tampoco es
+de este plano).

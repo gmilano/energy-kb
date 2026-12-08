@@ -2546,3 +2546,111 @@ toca metrología legal**, pero sí es el patrón de cableado: *un servidor MCP p
 `Receta 143` lo aplica al único motor normativo del plano que tiene licencia usable
 (`epri-dev/c12test`, **BSD-3 + MIT**, ver abajo). ⚠️ **`c12test` no se ha tocado desde 2021-08-25:
 permisivo no es lo mismo que mantenido.**
+
+## 🔋 Pase 40 (2026-12-08) — el pasaporte digital de la batería: **la capa agéntica de este deber NO es cero —son 16 artefactos— y entre los 16 suman DOS forks; es la primera capa agéntica de esta KB que existe y que nadie ejecuta**
+
+**Plano del pase:** el **pasaporte digital de la batería** del Reglamento (UE) 2023/1542 —el registro
+electrónico por unidad, accesible por QR, obligatorio desde el **2027-02-18** para baterías de
+vehículo eléctrico, de medios de transporte ligeros (LMT) e industriales **de más de 2 kWh**— y, dentro
+de él, el **deber de dato de ESTADO DE SALUD (SoH)**: los parámetros del **Anexo VII** del propio
+Reglamento. Es el primer plano de esta KB cuyo artefacto de cumplimiento es **un registro de datos
+por número de serie** que el obligado tiene que **operar él mismo**, no entregar a un tercero.
+
+> ⚠️ **Todo el texto regulatorio de este pase es ATRIBUIDO, NO LEÍDO.** `eur-lex.europa.eu`,
+> `single-market-economy.ec.europa.eu`, `dinmedia.de`, `thebatterypass.eu` y `git.gefeg.com` dieron
+> **HTTP 000**. Las fechas y los números de instrumento vienen de fuentes secundarias concordantes;
+> los **repositorios, licencias, estrellas, forks y fechas de push son medidos por mí** contra la
+> GitHub REST API el **2026-12-08**.
+
+### El censo de la capa agéntica, y por qué su forma es el hallazgo
+
+| Consulta | Repos |
+|---|---|
+| `"digital product passport" agent` | **12** |
+| `"battery passport" agent` | **6** |
+| `"battery passport" MCP` | **6** |
+| `"digital product passport" MCP` | **3** |
+| `"battery passport" LLM` | **1** |
+| `battery "state of health" agent LLM` | **0** |
+
+Tras deduplicar: **16 artefactos agénticos reales** del plano. **Ninguno pasa de 2 ★. Catorce de los
+dieciséis tienen EXACTAMENTE CERO FORKS**, y los dos que no son `MuhammadAhmadZia/dpp-readiness`
+(1 ★, 0 forks) y `ODATANO/NIGHTPASS` (10 ★, **2 forks**). ⇒ **la capa agéntica entera de este deber
+suma DOS forks.**
+
+🔵 **Esto rompe el patrón de los pases 34-39, pero no en la dirección que parecía.** Seis pases
+seguidos midieron «capa agéntica = CERO». Aquí **existe**, y aun así no hay nada que tomar: la
+diferencia entre «no existe» y «existe con cero forks» es **comercialmente nula**, y sólo se ve si
+se mide el fork, no la estrella.
+
+### Los 13 artefactos agénticos con licencia utilizable (MIT / Apache-2.0)
+
+Todas las filas: `ls-remote` **exit=0** el 2026-12-08, licencia del campo `license.spdx_id`.
+
+| # | Repo | Lic. | ★ | forks | push | Qué hace |
+|---|---|---|---|---|---|---|
+| 1 | [`manea/dppkit`](https://github.com/manea/dppkit) | MIT | 0 | **0** | 2026-11-24 | **Validador** de pasaporte contra 2023/1542 **y DIN DKE SPEC 99100** + QR GS1 Digital Link. El más cercano al deber literal. |
+| 2 | [`szboran-consulting/boran-compliance-mcp`](https://github.com/szboran-consulting/boran-compliance-mcp) | MIT | 0 | **0** | **2026-12-08** | Servidor **MCP** (HTTP *streamable* y `npx`): VIES VAT, EORI, ADEME EPR y el pasaporte de batería de feb-2027. Empujado **hoy**. |
+| 3 | [`ShahriarBijoy/passwerk`](https://github.com/ShahriarBijoy/passwerk) | Apache-2.0 | 0 | **0** | 2026-10-28 | *Toolkit* para agentes: documentos desordenados de proveedor → campos del pasaporte. |
+| 4 | [`dzemp/multi-agent-digital-battery-passport`](https://github.com/dzemp/multi-agent-digital-battery-passport) | MIT | 0 | **0** | 2026-12-04 | Arquitectura de referencia **multi-agente sobre Azure** para el caso de uso del pasaporte. |
+| 5 | [`emrantawsif/passportloop`](https://github.com/emrantawsif/passportloop) | Apache-2.0 | 0 | **0** | 2026-12-06 | Demo de pasaportes en cinco sitios de un pueblo ficticio, cuatro con **redes de agentes**. |
+| 6 | [`genkidesu7/agentic-star-battery-passport-material-origin-evidence-reconciliation-agent`](https://github.com/genkidesu7/agentic-star-battery-passport-material-origin-evidence-reconciliation-agent) | MIT | 0 | **0** | 2026-09-23 | Reconcilia identificadores de celda/módulo con declaraciones de **origen de material**. |
+| 7 | [`AliceMessi/passport-graph`](https://github.com/AliceMessi/passport-graph) | MIT | 0 | **0** | 2026-11-28 | Atributos del *Battery Pass* + la cadena de suministro como **un solo grafo**. |
+| 8 | [`family-labs/agent-dpp-verification-study`](https://github.com/family-labs/agent-dpp-verification-study) | Apache-2.0 | 0 | **0** | 2026-11-16 | 🥇 Estudios **PRE-REGISTRADOS** de cómo los modelos leen, usan y **verifican** DPP. El único del grupo con método declarado antes del resultado. |
+| 9 | [`MuhammadAhmadZia/dpp-readiness`](https://github.com/MuhammadAhmadZia/dpp-readiness) | MIT | 1 | 0 | 2026-12-05 | Chequeo de preparación DPP/GPSR para tiendas, publicado como paquete npm con *agent skill*. |
+| 10 | [`awasekhirni/SoverignTrace`](https://github.com/awasekhirni/SoverignTrace) | Apache-2.0 | 0 | **0** | 2026-11-11 | Plataforma agéntica que automatiza el cumplimiento DPP. |
+| 11 | [`veribl-inc/skills`](https://github.com/veribl-inc/skills) | MIT | 0 | **0** | 2026-11-07 | *Agent skills*: manuales de producto → páginas QR y relleno de DPP. |
+| 12 | [`aubreyasta/ReVolt-OS`](https://github.com/aubreyasta/ReVolt-OS) | MIT | 0 | **0** | 2026-03-22 | «SO de economía circular» para pymes: baterías usadas «desconocidas» → clasificadas. |
+| 13 | [`quantitychars/passportAI`](https://github.com/quantitychars/passportAI) | ⚠️ **CC-BY-4.0** | 2 | **0** | 2026-06-06 | Generador DPP multi-agente en Python bajo **ESPR**. ⚠️ **Licencia de CONTENIDO sobre CÓDIGO** — ver abajo. |
+
+**Son trece filas reales y escribo trece.** No hay una decimocuarta permisiva en este censo.
+
+### 🔴 Tres artefactos del plano SIN LICENCIA LOCALIZABLE (no tomables, y uno de ellos es el más estrellado)
+
+| Repo | Estado de licencia | ★ | forks | Por qué importa |
+|---|---|---|---|---|
+| [`ODATANO/NIGHTPASS`](https://github.com/ODATANO/NIGHTPASS) | **`license: null`** | 10 | 2 | App de consumidor con **TRES NIVELES DE DIVULGACIÓN** — justo la arquitectura que exige el acto delegado que la Comisión **no ha publicado**. El artefacto más estrellado del plano después del modelo de datos, y **no concede nada**. |
+| [`nemata-xyz/eu-compliance-mcp`](https://github.com/nemata-xyz/eu-compliance-mcp) | **`license: null`** | 0 | 0 | Metadatos de registro MCP para un servidor de cumplimiento UE (VIES, e-factura, EUDR, pasaportes de batería). |
+| [`Batteriepasswerk/.github`](https://github.com/Batteriepasswerk/.github) | **`license: null`** | 0 | 0 | Serialización masiva para el pasaporte según **2023/1542 y DIN DKE SPEC 99100**. Es el único actor del censo que nombra la serialización industrial. |
+
+### 🥇🥇 El hallazgo del plano: la capa agéntica sirve al INTERMEDIARIO, no al obligado ni al consumidor
+
+Clasificando los 16 por **a quién sirven**:
+
+- **Al consultor / proveedor de cumplimiento: 11 de 16.** Los dueños lo dicen en el nombre:
+  `szboran-consulting`, `nemata-xyz`, `veribl-inc`, `family-labs`, `awasekhirni/SoverignTrace`.
+  Son **servidores MCP y *agent skills* publicados como escaparate**, no como infraestructura.
+- **Al obligado (el fabricante que tiene que emitir el pasaporte): 2** — `dppkit` (validación) y
+  `Batteriepasswerk` (serialización, sin licencia).
+- **Al consumidor / verificador: 3** — `NIGHTPASS`, `passport-graph`, `dpp-readiness`.
+
+⇒ ***!!! **§184 — CUANDO UN DEBER TIENE FECHA CIERTA Y SU ACTO DE EJECUCIÓN NO, LA PRIMERA ESPECIE
+QUE NACE NO ES EL CUMPLIDOR NI EL VIGILANTE: ES EL INTERMEDIARIO QUE VENDE LA PREPARACIÓN.** Y su
+firma medible es **cero forks con push reciente**: 11 de 16 artefactos empujados en las últimas seis
+semanas, ninguno forkeado. **Un repositorio de escaparate se publica, no se despliega.*** !!!
+🔵 Es la tercera especie que esta KB ve nacer alrededor de un deber: el pase 35 midió el **VIGILANTE
+TERCERO** (siete repos en 27 días), el 36 el **BYPASS**, y aquí el **VENDEDOR DE PREPARACIÓN**.
+📌 **Consecuencia comercial directa: en este plano Globant no compite con software abierto —compite
+con otras consultoras que publican escaparates agénticos. El diferenciador no puede ser «tenemos un
+agente»; tiene que ser el carril que SÍ está forkeado (Tractus-X) más el cómputo del Anexo VII, que
+no tiene dueño.**
+
+### ⚠️ `quantitychars/passportAI`: licencia de contenido sobre código, y es la segunda del plano
+
+`CC-BY-4.0` sobre un *pipeline* multi-agente en Python. **Creative Commons recomienda
+explícitamente no usar sus licencias para software** (no hay concesión de patente ni cláusula de
+código fuente). Es el **segundo** artefacto CC-BY de este plano —el otro es el propio modelo de
+datos, `batterypass/BatteryPassDataModel`— y el **tercer** contexto CC-BY si se cuenta la capa de
+especificación AAS. ⇒ **la familia de licencias dominante de la especificación de este plano se ha
+derramado sobre su código.** Ver `repos/foundations.md` y `repos/trending.md` de este pase.
+
+### 🔴 Lo que NO medí en este plano (hueco, no ausencia)
+
+- **La capa agéntica NO EUROPEA del pasaporte: cero búsquedas dirigidas a China, Japón, Corea e
+  India.** Los 16 artefactos salen de consultas en inglés sobre el instrumento europeo. **Es
+  previsible que esté sesgado y lo digo.**
+- **No ejecuté ninguno de los 16.** Leí descripción, licencia y metadato. **Ningún número de
+  rendimiento de este pase es propio.**
+- **El sesgo del canal:** el censo es **sólo-GitHub**, y en este plano eso está medido como un
+  defecto real, no teórico: **el modelo de datos vivo se mudó a `git.gefeg.com`** (ver
+  `repos/trending.md`).

@@ -2229,3 +2229,89 @@ expediente, en direcciones opuestas, sobre el mismo inventario.** Eso es la `Rec
 nominó el pase 38 (nominación 4) y **sigue abierto**: no leí sus ficheros de licencia en este pase.
 Lo re-nomino abajo con la ruta exacta, porque ya son dos pases pendiente y uno de los dos es el
 repositorio más estrellado de toda esta KB.
+
+## 🔋 Pase 40 (2026-12-08) — la vertical del pasaporte de batería **no es una plataforma, ni un registro, ni un libro mayor, ni un bróker, ni un fichero de modelo, ni un certificado de aprobación: es un OPERADOR DE ESPACIO DE DATOS CON MERCADO DE APLICACIONES CERTIFICADAS**; y la **vigesimosegunda** confirmación de que no hay ERP de utility abierto
+
+### La especie de esta vertical, y por qué importa que sea nueva
+
+Las seis verticales anteriores de esta KB se resolvieron en seis especies distintas. **La séptima es
+un intermediario de dos lados**: una **sociedad operadora** que corre la gobernanza del espacio de
+datos (identidad, credenciales, catálogo, política de acceso) y, encima, un **mercado de
+aplicaciones certificadas** que los obligados compran en vez de construir.
+
+| Pase | Plano | Especie de la vertical |
+|---|---|---|
+| 34 | Certificación de combustible | Cadena de custodia con báscula |
+| 35 | Etiqueta de producto | PIM |
+| 36 | Acceso al dato de consumo | Bróker de consentimiento |
+| 37 | Deber declarativo del centro de datos | Registro público al que se ENVÍA |
+| 38 | *Ride-through* de la gran carga | Fichero de modelo entregado al operador de red |
+| 39 | Metrología legal del contador | Certificado de aprobación de modelo en organismo notificado |
+| **40** | **Pasaporte digital de la batería** | 🆕 **Operador de espacio de datos + mercado de apps certificadas** |
+
+📌 **Consecuencia de encargo, y es distinta de las seis anteriores:** en las seis verticales previas
+el cliente necesitaba **producir un artefacto** y entregarlo. **Aquí el cliente necesita ESTAR DENTRO
+de una federación**: credenciales de miembro, un conector desplegado y un modelo semántico registrado.
+**Eso no se construye desde cero: se ADHIERE.** ⇒ el trabajo vendible no es «hacemos tu pasaporte»,
+es **integración + el submodelo que el mercado NO vende** (el cómputo del Anexo VII, ver
+`compose/patterns.md`, `Receta 148`).
+
+### Los incumbentes de la vertical
+
+⚠️⚠️ **TODA esta tabla es de fuentes SECUNDARIAS (blogs de comparación, muchos de ellos de los
+propios proveedores). No verifiqué ni una sola certificación, ni un despliegue, ni una cartera de
+clientes. Está aquí como MAPA DE COMPETENCIA, no como hecho.**
+
+| Proveedor | Qué es | Señal citada | Modelo |
+|---|---|---|---|
+| **Cofinity-X** | 🥇 **La sociedad OPERADORA del espacio de datos Catena-X** + su mercado | Dice tener ya «varias aplicaciones certificadas» de pasaporte de batería en su mercado | Operador / mercado |
+| **Circulor** (producto *PROVE*) | Trazabilidad de cadena de suministro | El pasaporte del **Volvo EX90**, descrito por la propia empresa como el primero a escala completa; cita Volvo, Lucid, Aston Martin, Ford Otosan | Cerrado, SaaS |
+| **Siemens** (*Battery Passport*) | SaaS en Siemens Xcelerator | **Construido sobre AAS y Catena-X** — la misma pila cuyo sustrato abierto medí en `repos/foundations.md` | Cerrado, SaaS, precio por tramos |
+| **Spherity** (*VERA*) | DPP con **credenciales verificables** | Credenciales verificables + Catena-X | Cerrado |
+| **Minespider** | Identidad de producto y **procedencia de materia prima** | Alcance deliberadamente estrecho: no es una suite de pasaporte | Cerrado |
+| **Circularise · SAP · BASF (*Path.Era*, en Cofinity-X) · Narravero · Batteriepasswerk** | Aparecen en listas de 2026 | — | Cerrado |
+
+🥇 **El dato de estandarización que más vale de este bloque, y es secundario:** un informe de mercado
+afirma que **IDTA, Catena-X y Battery Pass publicaron en marzo de 2026 un modelo de pasaporte digital
+de batería basado en AAS con SIETE SUBMODELOS.** ⚠️ **No lo verifiqué y no localicé el artefacto.**
+🔵 **Si es cierto, encaja exactamente con lo que sí medí**: los siete repos `admin-shell-io/aas-specs-*`
+en CC-BY-4.0 y la pila Tractus-X en Apache-2.0. **Es la nominación de lectura más barata del pase.**
+
+### 🟢 Lo que esta vertical SÍ tiene de abierto, y es más de lo que esta KB está acostumbrada
+
+A diferencia de las verticales de los pases 34-39 —donde el incumbente era cerrado y no había
+sustrato abierto equivalente— **aquí el sustrato del operador ES abierto y está vivo**:
+`eclipse-tractusx/tractusx-edc` (Apache-2.0, 96 ★ / **113 forks**),
+`eclipse-tractusx/industry-core-hub` (Apache-2.0, 26 ★ / **37 forks**, empujado ayer),
+`eclipse-tractusx/sldt-digital-twin-registry` (Apache-2.0, 19 ★ / **42 forks**).
+**Lo que es cerrado no es el software: es la MEMBRESÍA.** Cofinity-X no vende el conector —el conector
+es Apache-2.0— vende la **identidad federada y la certificación**.
+⇒ ***!!! **§192 — EN UNA VERTICAL DE ESPACIO DE DATOS, EL LOCK-IN NO ESTÁ EN EL CÓDIGO SINO EN LA
+GOBERNANZA. Medir la licencia del sustrato NO dice nada sobre la dependencia del cliente: hay que
+preguntar quién emite las credenciales. Es la primera vertical de esta KB cuyo sustrato es
+íntegramente permisivo Y cuyo incumbente es, igualmente, inevitable.*** !!!
+📌 **Para una propuesta: esto es BUENO para Globant.** Si el carril es Apache-2.0 y el lock-in es la
+membresía, entonces **el trabajo de integración es defendible y repetible por cliente**, y no hay un
+proveedor de software al que haya que desplazar — hay un operador con el que hay que interoperar.
+
+### 🔴 La vigesimosegunda confirmación: no hay ERP de utility abierto
+
+Repetí la comprobación. **Nada ha cambiado.** Lo más cercano a un ERP abierto con módulo energético
+sigue siendo el conjunto genérico (**Odoo**, **ERPNext**, **Apache OFBiz**) sin dominio eléctrico, y
+el único proyecto que se acercó —**opentaps**— **abandonó el ERP para irse a *smart energy* en agosto
+de 2019** y no ha vuelto. **Vigesimosegunda confirmación consecutiva.** 📌 **Dejo de tratarlo como
+hallazgo: a 22 confirmaciones es una PROPIEDAD ESTRUCTURAL del sector, y la línea correcta en una
+propuesta es «no existe y no va a existir; el ERP se queda cerrado y la capa de dominio se construye
+al lado».**
+
+### 🔴 Lo que NO medí de esta vertical
+
+1. ⛔ **No entré en el mercado de Cofinity-X ni en ninguna consola de proveedor.** Cero
+   verificaciones de certificación.
+2. ⛔ **No hay precio real de ninguna fila.** «Por tramos de tamaño de empresa, a presupuesto» es lo
+   que dice un blog.
+3. ⛔ **No hay vertical NO EUROPEA en esta tabla.** El mercado del pasaporte de batería que localicé
+   es íntegramente europeo, lo que es coherente con que el deber lo sea — **pero no busqué
+   proveedores chinos, coreanos, japoneses ni indios, y su ausencia aquí no es evidencia de nada.**
+4. ⚠️ **El modelo de los siete submodelos AAS de marzo de 2026 es la pieza que, si existe, cambia el
+   dimensionado del encargo. Está SIN LOCALIZAR.**

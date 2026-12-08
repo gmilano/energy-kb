@@ -1637,6 +1637,37 @@ RMF, que puede volverse estándar de facto para IA operativa en energía; y a ag
 **ninguna comisión estatal había abordado específicamente la IA operativa de una utility salvo
 Arizona** (expediente **AU-00000A-26-0060**). ⚠️ **Secundarias, no leídas.**
 
+#### 🆕 Pase 40 (2026-12-08) — North America · el pasaporte digital de la batería: **la región no tiene portador de datos: su deber es una ETIQUETA FÍSICA CON QR, y el censo de su propia cita regulatoria es CERO**
+
+**Lo que existe, atribuido a fuentes secundarias (no se leyó el texto: `nist.gov`, `epa.gov` y las
+páginas de CARB no se alcanzaron):** **no hay mandato federal** de pasaporte de batería en EE. UU. Lo
+que sí hay es **etiquetado estatal**: la regla de California citada como **13 CCR § 1962.6**, dentro
+de *Advanced Clean Cars II*, para vehículos de **año-modelo 2026 en adelante**, con **código QR** y
+datos de química, cátodo, ánodo, fabricante y fecha de fabricación, **visible al retirar la batería
+del vehículo**. Las propias fuentes avisan de que **no es equivalente al pasaporte completo de la
+UE**. ⚠️ **La cita `13 CCR § 1962.6` no la verifiqué contra el código de regulaciones.**
+
+**Censo de cumplimiento de la región: `"1962.6"` → CERO repositorios en todo GitHub.** No es una
+sorpresa y es informativo: **donde el deber es una etiqueta, no nace software abierto, porque no hay
+infraestructura que operar.**
+
+🥇 **La lectura de mercado, y es la que evita el error de dimensionado más caro del plano:** North
+America es, de las cinco celdas regionales de este pase, **la única donde el deber NO obliga a
+operar un portador y TAMPOCO lo opera el Estado**. ⇒ **El sustrato Tractus-X/EDC aquí es
+sobredimensionamiento puro.** El encargo correcto es pequeño y honesto: generación y verificación de
+la etiqueta, destino del QR y gobernanza de lo que hay detrás. **`Receta 152`.**
+
+📌 **El encargo grande de la región existe, pero es por EXPOSICIÓN, no por deber local:** un
+fabricante norteamericano que **ponga baterías de más de 2 kWh en el mercado de la UE** está sujeto al
+**2027-02-18** igual que un europeo. **Ese es el *pipeline* real: vender el cumplimiento europeo a
+obligados estadounidenses, con California colgada detrás como caso fácil.**
+
+**Contexto de IA de la región que toca a este plano** (de este pase y de fuentes secundarias): la EIA
+espera **consumo eléctrico récord en 2026 y 2027** (de **4.195 TWh en 2025 a 4.268 TWh en 2026**)
+empujado por centros de datos de IA; la guía de la **NERC** insiste en que la IA debe ser **soporte a
+la decisión, no control autónomo**; y el informe de legislación de la **NCSL** de abril de 2026
+describe el panorama federal y estatal de IA y energía a febrero de 2026. ⚠️ **Secundarias.**
+
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -3560,6 +3591,69 @@ vigor hasta la adopción y publicación formales. No decirle a un cliente que ti
 Capas que concurren: **AI Act, NIS2, REMIT** (integridad de mercado para negociación algorítmica) y
 **CSRD**. ⚠️ **Secundarias, no leídas**: `welmec.org` y `eur-lex.europa.eu` dieron HTTP 000.
 
+#### 🆕 Pase 40 (2026-12-08) — EMEA · el pasaporte digital de la batería: **la única región del mundo que obliga al PRIVADO a operar el portador — y por eso es la única con tier abierto; pero su propio acto de acceso está VENCIDO y la implementación de referencia está ARCHIVADA**
+
+**El deber (atribuido; `eur-lex.europa.eu` y `single-market-economy.ec.europa.eu` dieron HTTP 000):**
+Reglamento (UE) **2023/1542**. El **pasaporte digital de la batería** —registro electrónico **por
+unidad**, accesible por QR— es obligatorio desde el **2027-02-18** para baterías de **vehículo
+eléctrico**, de **medios de transporte ligeros (LMT)** e **industriales de más de 2 kWh**. Las
+baterías puestas en el mercado antes de esa fecha **no** necesitan pasaporte. Dentro del pasaporte, el
+**Anexo VII** fija los parámetros de **estado de salud y vida esperada**.
+
+**Las tres fechas que hay que llevar juntas a cualquier conversación de cliente:**
+
+| Qué | Fecha | Estado |
+|---|---|---|
+| El pasaporte obliga | **2027-02-18** | 🔴 **NO se ha movido** |
+| Diligencia debida (arts. 48-53) | 2025-08-18 → **2027-08-18** | Aplazada 2 años por el Regl. (UE) **2025/1561** |
+| Acto delegado: **quién puede acceder** a los datos restringidos | se debía el **2026-08-18** | 🔴🔴 **VENCIDO / sin publicar** |
+
+⚠️⚠️ **EL ERROR DE LECTURA MÁS PROBABLE DEL PLANO: lo aplazado es la DILIGENCIA DEBIDA, no el
+pasaporte.** No le digas a un cliente que el pasaporte se movió.
+
+🥇🥇🥇 **Y es la única región con tier abierto, por una razón estructural medible: aquí la ley obliga
+al OBLIGADO a operar el portador, y el Estado sólo fija el esquema.** De ahí sale el único sustrato
+permisivo, vivo y **realmente desplegado** del plano — y se detecta por forks, no por estrellas:
+`eclipse-tractusx/sldt-digital-twin-registry` (Apache-2.0, 19 ★ / **42 forks**),
+`eclipse-tractusx/tractusx-edc` (Apache-2.0, 96 ★ / **113 forks**),
+`eclipse-tractusx/industry-core-hub` (Apache-2.0, 26 ★ / **37 forks**, empujado 2026-12-07),
+`eclipse-edc/Connector` (Apache-2.0, 434 ★). **Los cuatro verificados por mí el 2026-12-08.**
+
+🔴🔴 **Pero la implementación de REFERENCIA del pasaporte de batería está ARCHIVADA.**
+`eclipse-tractusx/digital-product-pass` (Apache-2.0, 50 ★), que su propia descripción llama *«the
+reference implementation of the EcoPass KIT»*, tiene `archived=true` y último push **2025-09-18** —a
+17 meses de la fecha del deber—. El sucesor que señala su README tiene **26 ★**. **No es abandono: es
+el consorcio moviendo el esfuerzo de la app de demostración al sustrato. Pero el catálogo lo muestra
+como abandono y hay que explicarlo, no esconderlo.**
+
+🔴 **Y el esquema de referencia está peor: `batterypass/BatteryPassDataModel` (71 ★), basado en
+DIN DKE SPEC 99100:2025-02, CONCLUYÓ en abril de 2025, tiene `license: null` (doce rutas de licencia a
+404) y su modelo vivo se mudó a `git.gefeg.com` — inalcanzable desde aquí.**
+
+**El mercado de la región (⚠️ TODO secundario, cero verificaciones):** el operador del espacio de
+datos es **Cofinity-X** (la sociedad operadora de Catena-X, con mercado de aplicaciones
+certificadas); los proveedores más citados son **Circulor** (*PROVE*; el pasaporte del **Volvo EX90**,
+que la propia empresa describe como el primero a escala completa), **Siemens** (*Battery Passport* en
+Xcelerator, **construido sobre AAS y Catena-X**), **Spherity** (*VERA*, credenciales verificables),
+**Minespider** (procedencia de materia prima), y además **Circularise, SAP, BASF (*Path.Era*) y
+Narravero**. Un informe de mercado afirma que **IDTA, Catena-X y Battery Pass publicaron en marzo de
+2026 un modelo de pasaporte basado en AAS con SIETE submodelos** — ⚠️ **sin verificar y sin localizar
+el artefacto.**
+
+📌 **Lectura para Globant, y es favorable:** **el lock-in de esta región no está en el software —el
+carril es Apache-2.0— está en la MEMBRESÍA del espacio de datos.** No hay proveedor al que desplazar;
+hay un operador con el que interoperar. ⇒ **el trabajo de integración es defendible, repetible por
+cliente, y el único tramo sin competencia ni incumbente es el cómputo del Anexo VII (`Receta 148`).**
+
+**Contexto de política de IA de la región que toca a este plano** (secundario): la Comisión adoptó el
+**3 de junio de 2026** una *Strategic Roadmap for Digitalisation and AI in the Energy Sector*
+—comunicación, no norma— con tres pilares (*Energy for AI*, *AI for the Energy System*, *Data for
+AI*), con **~75 M EUR** para IA en energía y **~190 M EUR** para digitalización energética, y una
+declaración de intenciones firmada por **catorce asociaciones industriales**. La propia Comisión
+atribuye la adopción desigual a los requisitos de seguridad de infraestructura crítica, la
+gobernanza fragmentada y el **intercambio de datos limitado** — que es exactamente lo que un espacio
+de datos de pasaporte intenta resolver.
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -5439,6 +5533,54 @@ asignación de capacidad e incentivos fiscales —Tailandia con **PUE ≤ 1,3** 
 ⚠️ **Secundarias, no leídas.** 🔴 **Japón y China NO se midieron en este plano**: no localicé
 instrumento de metrología legal de contadores para ninguno de los dos. **Es un hueco, no una
 ausencia probada.**
+
+#### 🆕 Pase 40 (2026-12-08) — APAC · el pasaporte digital de la batería: **dos deberes OPUESTOS en la misma región — la India mete al ESTADO a operar el portador y exige que la etiqueta CONCUERDE con el registro estatal; China no pide dato ninguno y pide que la batería NO SE INCENDIE**
+
+**India (atribuido; `cpcb.gov.in` y `egazette.gov.in` no se alcanzaron):** las *Battery Waste
+Management Rules* (2022) y su **enmienda del 2025-02-24** construyen un régimen de **REP con
+trazabilidad digital** y auditorías de terceros. El obligado **se inscribe en el portal EPR
+centralizado del CPCB** (`eprbattery.cpcb.gov.in`) **antes de poner baterías en el mercado**, y el
+portal emite los certificados de REP cuando un reciclador registrado procesa residuo. El
+**2026-02-18** el CPCB lanzó un **acceso único** (`epr.cpcb.gov.in`) que consolida todos sus portales
+de REP; y hacia **septiembre de 2026** habilitó el envío de los **datos de etiquetado**, de forma que
+**lo declarado en el portal debe corresponder exactamente con la etiqueta física de la batería**.
+⚠️ **No hay enmienda de 2026 confirmada a estas reglas; el borrador de 2026 que circula es de
+vehículos al final de su vida, no de baterías.**
+
+⇒ 🥇🥇 **Es el espejo exacto de EMEA, y el contraste es el hallazgo de la región.** En Europa el
+portador lo opera el **privado** y el Estado fija el esquema; **en India el portador lo opera el
+ESTADO y el privado tiene que CONCORDAR con él.** **Censo: `"eprbattery"` → CERO repositorios.**
+**Donde el Estado opera el registro no nace tier abierto, porque no hay infraestructura privada que
+construir** — y el encargo que sí existe es un **RECONCILIADOR de dos registros que divergen**
+(`Receta 151`), no un pasaporte. 🔵 **Segundo pase consecutivo de esta KB en que la India mete al
+Estado dentro del software: el pase 39 lo midió en la reverificación del contador.**
+
+**China (atribuido):** **GB 38031-2025**, *Safety Requirements for Power Batteries for Electric
+Vehicles*, publicada el **2025-03-28** y **en vigor desde el 2026-07-01** para modelos nuevos
+(**2027-07-01** para los existentes). Su cambio central es **prohibir fuego y explosión tras fuga
+térmica** —**cero incendio y cero explosión durante 120 minutos**, contra los 5 minutos de margen de
+la norma anterior— y añade **cortocircuito tras 300 ciclos de carga rápida** y **ensayo de impacto
+inferior**. ⚠️ **Una fuente sectorial afirma que 16 fabricantes declararon conformidad a finales de
+junio de 2026 pero que no encontró entrada de catálogo ni certificado del MIIT para ningún modelo.
+NO CITABLE.**
+
+⇒ 🔴 **El deber chino de este plano NO ES DE DATO: es un HECHO FÍSICO.** **Censo: `"GB 38031"` → 0 ·
+`"GB38031"` → 0.** **Cero repositorios en todo GitHub.** 🔵 **Es exactamente el caso que automotive-p35
+midió para el frenado automático de emergencia y del que extrajo su §174: cuando la salida del deber
+es un hecho físico y no un fichero, no hay tier abierto por mucho que el permiso y el formato estén
+abiertos, y lo vendible es la TUBERÍA DE EVIDENCIA alrededor del ensayo, no un lector.** **Este pase
+lo reproduce en otra industria y en otro deber: segunda confirmación de §174.**
+
+🔴 **Japón y Corea NO se midieron en este plano.** No localicé instrumento de pasaporte ni de
+trazabilidad de batería para ninguno de los dos. **Hueco, no ausencia probada.**
+
+**Contexto de IA de la región que toca a este plano** (secundario): la **National Energy
+Administration** china publicó en **mayo de 2026** un plan de acción con **51 escenarios de aplicación
+de IA y energía** y un objetivo de capacidad a 2030; una presentación del **ADB** cita de la IEA una
+**tasa de adopción de IA en energía del 33 %** y atribuye el hueco a la **falta de política,
+gobernanza y estándares**; **Vietnam** introdujo en **enero de 2026** la primera tarifa binómica de
+ASEAN para almacenamiento en baterías; y **Honeywell y TCS** anunciaron en **febrero de 2026** una
+alianza de operaciones autónomas con **India como primer mercado**.
 
 ### LATAM
 
@@ -7489,6 +7631,50 @@ acelerados para atraer operadores (caso del hub de **Querétaro**, México), y c
 planificación de red. ⚠️ **Secundarias.** 🔴 **Argentina, Colombia y Perú no se midieron en el plano
 metrológico**: LATAM de este pase es **Brasil**. **Hueco, no ausencia.**
 
+#### 🆕 Pase 40 (2026-12-08) — LATAM · el pasaporte digital de la batería: **Brasil va TERCERO de cinco en este plano y su deber de DATO es todavía un proyecto de ley — pero la espina de trazabilidad que el proyecto va a pedir YA EXISTE en el manifiesto de residuos**
+
+**Lo vigente en Brasil (atribuido; `in.gov.br` y `gov.br` no se alcanzaron):** la **PNRS, Ley
+12.305/2010**, que incluye pilas y baterías entre los productos con **logística reversa
+obligatoria**, y la **Resolución CONAMA 401/2008** sobre límites de metales y flujo de devolución. La
+**Portaria GM/MMA nº 1.560/2026** **mantuvo durante 2026 las metas de logística reversa de
+electroelectrónicos ya previstas para 2025** — es decir, **no hubo ronda nueva de metas**. El
+transporte de residuos de litio exige **MTR** (manifiesto de transporte de residuos) con trazabilidad
+documental.
+
+**Lo que NO está vigente:** el **PL 2.132/2025**, que crearía una **Política Nacional de Circularidad
+de las Baterías** de vehículos eléctricos con **trazabilidad, logística reversa y REP**. **Aprobado
+en el Senado, en tramitación en la Cámara.** Sus detalles dependerían de reglamentación posterior.
+⚠️⚠️ **NO CITABLE: el `Decreto 11.413/2023`**, que una fuente del sector da como el que extendió la
+logística reversa a **baterías de tracción** de eléctricos e híbridos, **no lo pude confirmar en
+fuente oficial.** **Censo: `"PL 2.132"` → 1 repositorio.**
+
+⇒ 🥇 **El encargo que sí se puede vender hoy, sin especular con la ley:** el obligado **ya emite
+MTR**. **Construir la espina de identidad de batería sobre el MTR existente** —serie de pack y de
+módulo, custodia, destino— de modo que, cuando el PL se regule, **el registro ya exista y sólo haya
+que exportarlo**. El entregable es un **libro de custodia por número de serie**, no una plataforma.
+**`Receta 153`.**
+
+🟢 **Y una corrección de narrativa, con el número delante.** En **este** plano Brasil va **tercero de
+cinco**: detrás de EMEA (deber vigente con fecha) y de India (portal estatal operando), y delante de
+China (deber de seguridad, sin dato) y de North America (sin portador). **Lo escribo porque es lo que
+mide este plano** — pero **la flota ha falsificado el titular «LATAM va detrás» tres veces en tres
+días**: education-p1076 (Brasil 18 meses por delante de Europa), automotive-p35 (Brasil arranca dos
+años antes que China y tres antes que EE. UU.) y el **pase 39 de esta propia KB** (Brasil es la única
+de las cuatro regiones que **ya ejecutó** su reforma metrológica). 📌 **La regla operativa: mide el
+plano antes de ordenar las regiones, y no heredes el orden de un plano al siguiente.**
+
+🔴 **Chile, Argentina, Colombia, Perú y México NO se midieron en este plano.** Busqué la **Ley REP
+chilena** aplicada a baterías y **no obtuve nada relevante**: el canal devolvió sólo material
+brasileño. **LATAM de este pase es Brasil, y el resto es hueco declarado, no ausencia probada.**
+
+**Contexto de mercado de la región que toca a este plano** (secundario): la expansión de centros de
+datos sostiene la adopción de IA —**~2.340 MW** instalados a principios de 2026 con crecimiento anual
+del **15-20 %** según un informe citado a Moody's—, el cuello de botella es **la capacidad de
+suministro eléctrico y la red, no la demanda**, y las barreras que la prensa sectorial nombra son
+**regulación, permisos, estructuras de financiación y riesgo de ejecución**. **Eletrobras** usa
+sistemas de **C3.ai** para monitorizar y responder a fallos de red en tiempo real; Chile usa IA para
+despacho y previsión de irradiancia. ⚠️ **Todo secundario.**
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -8396,6 +8582,157 @@ PRIMEROS 100 BYTES.*** Detalle en `repos/trending.md`. 🟢 **Queda pagada la no
    **Son contribuciones de una línea con efecto de catálogo.**
 8. ⚠️ **MEDIR LA LICENCIA DE `latonita/esphome-dlms-cosem`** y el **registro de certificaciones de la
    PTB**, los dos huecos menores de este pase que se cierran con una lectura cada uno.
+
+#### 🆕 Pase 40 (2026-12-08) — Global · el pasaporte digital de la batería: **el tier abierto de un deber sigue a QUIÉN ESTÁ OBLIGADO A OPERAR INFRAESTRUCTURA, y eso acota la «ley» que esta flota ha reescrito cuatro veces**
+
+**El objeto convergió y la ESPECIE divergió por completo.** Las cinco celdas regionales de este pase
+hablan todas de la misma cosa física —una batería y lo que se sabe de ella— y **no comparten deber**:
+
+| Región | Quién OPERA el portador | Especie del deber | Reloj | Censo del instrumento | Tier abierto |
+|---|---|---|---|---|---|
+| **EMEA** | 🥇 **el obligado** | Registro electrónico descentralizado **por unidad** | **2027-02-18** (72 días) | `"DIN DKE SPEC 99100"` → **2** | 🥇 **SÍ** |
+| **APAC / India** | **el Estado** (portal EPR del CPCB) | Inscripción + **la etiqueta debe CONCORDAR con el registro estatal** | vigente, acceso único desde 2026-02-18 | `"eprbattery"` → **0** | no |
+| **APAC / China** | nadie | **Hecho físico**: sin fuego ni explosión (GB 38031-2025) | vigente 2026-07-01 | `"GB 38031"` → **0** | no |
+| **North America** | nadie | **Etiqueta física con QR** (13 CCR § 1962.6) | MY2026+ | `"1962.6"` → **0** | no |
+| **LATAM / Brasil** | nadie todavía | Logística reversa con trazabilidad **documental** (MTR) | el dato es un **PL** | `"PL 2.132"` → **1** | no |
+
+🥇🥇🥇 **El derecho de VERIFICAR es público en las CINCO celdas —el QR o la etiqueta los lee
+cualquiera— y el tier abierto aparece en UNA.** ⇒ ***!!! **§185 — EL TIER ABIERTO DE UN DEBER SIGUE A
+LA **OBLIGACIÓN DE OPERAR INFRAESTRUCTURA**, NO AL DERECHO DE VERIFICAR. Si el Estado opera el
+registro, no hay nada que construir; si el deber es un hecho físico o una etiqueta, no hay portador;
+si el deber aún no existe, no hay plazo. **Antes de censar un plano, pregunta quién está obligado a
+OPERAR, no quién está obligado a cumplir.*** !!!
+
+📌📌 **Y aquí va la nota de método más importante que este pase puede dejarle a la flota, porque es
+contra el propio hábito de la flota.** Esta es la **cuarta** reescritura consecutiva de la misma
+supuesta ley:
+
+| Pase | Predictor propuesto del tier abierto | Plano donde se midió |
+|---|---|---|
+| 31 (technology) | el **PERMISO** | acceso a datos |
+| 34 / 35 (automotive) | el **FORMATO** / la codificación publicada | certificación y frenado |
+| 39 (energy) | el **DERECHO DE VERIFICAR** (§179) | metrología legal del contador |
+| **40 (energy, este)** | la **OBLIGACIÓN DE OPERAR** (§185) | pasaporte de batería |
+
+**Los cuatro se midieron en planos distintos y los cuatro fueron verdaderos en su plano.** §179 no
+queda refutado: queda **acotado** —era verdadero en metrología legal **porque allí verificar y operar
+recaían en el mismo sujeto**—. ⇒ **Lo honesto no es proclamar el cuarto predictor: es decir que la
+flota tiene CUATRO predictores parciales, ninguna ley, y que el predictor hay que ELEGIRLO POR PLANO.
+Cualquier pase futuro que anuncie «la» variable sin este párrafo delante está repitiendo el error por
+quinta vez.**
+
+🥇🥇🥇 **El instrumento nuevo, y es reutilizable por toda la flota mañana mismo:** **`forks > estrellas`
+identifica el software que alguien está OBLIGADO A OPERAR en su propia casa** (§186). En este plano
+separa limpio: los **cinco** repos del carril desplegable están **todos por encima de 1,0**
+(`sldt-semantic-hub` 2,25 · `eclipse-tractusx.github.io` 2,77 · `sldt-digital-twin-registry` 2,21 ·
+`industry-core-hub` 1,42 · `tractusx-edc` 1,18); **nada más en el plano pasa de 1,0**; la capa
+científica queda en 0,26-0,49; y **la capa agéntica son 16 artefactos con DOS forks en total.**
+⚠️⚠️ **HIPÓTESIS con n=21 en UN plano, con contraejemplo propio incluido** (`eclipse-edc/Connector`
+a 0,70 es indiscutiblemente software de ejecución en casa, porque además lo mira mucha gente que no
+lo despliega). **El cociente detecta despliegue obligatorio sólo cuando la audiencia curiosa es
+pequeña. Se publica para que sea FALSABLE en una tarde, no para que se cite como ley.**
+
+🥇🥇 **La tercera especie que esta KB ve nacer alrededor de un deber: el VENDEDOR DE PREPARACIÓN**
+(§184). Cuando la fecha del deber es firme y la de su acto de ejecución no, lo primero que aparece no
+es el cumplidor ni el vigilante: son **servidores MCP y *agent skills* publicados como escaparate por
+consultoras** —`szboran-consulting`, `nemata-xyz`, `veribl-inc`, `family-labs`—, **11 de los 16
+artefactos agénticos del plano, once empujados en las últimas seis semanas, y cero forkeados.**
+📌 **Consecuencia directa para Globant: en este plano no competimos con software abierto, competimos
+con otras consultoras publicando escaparates. «Tenemos un agente» no diferencia nada; diferencia el
+carril que SÍ está forkeado más el submodelo que nadie tiene.**
+
+🥇 **La anomalía de oferta del plano, y su causa es medible.** El sustantivo común da **181**
+(`"battery passport"`) y el número de instrumento **26** (`"2023/1542"`): un ratio de **7×**, el **más
+estrecho que la flota ha medido** (automotive: 163 contra 3 = 54×; el pase 39 de esta KB: cinco
+ceros). **Causa: aquí el portador lo especificó un CONSORCIO INDUSTRIAL antes de que la ley venciera**
+(Catena-X / IDTA / Battery Pass sobre AAS), **así que la oferta abierta no va por detrás del plazo —
+va por delante.** ⇒ **Predictor nuevo y barato: cuando un deber tiene consorcio industrial previo, el
+tier abierto existe antes de la fecha; cuando no lo tiene, llega después o no llega.**
+
+**Posición del cliente obligado, en una frase:** tiene **72 días** para poner en producción un
+registro por número de serie **cuyas reglas de lectura no existen jurídicamente**, con un carril
+abierto y forkeado disponible, una implementación de referencia **archivada**, un modelo de datos
+**sin licencia y mudado fuera de GitHub**, y **sin ningún oráculo abierto validado para el dato de
+estado de salud que el Anexo VII le exige.**
+
+### 🔴 Huecos declarados del pase 40 (que no se confundan con cobertura)
+
+1. 🔴🔴 **NINGUNA fuente primaria de este plano se pudo leer. TODO el texto regulatorio es ATRIBUIDO.**
+   **HTTP 000** en `eur-lex.europa.eu`, `single-market-economy.ec.europa.eu`, `dinmedia.de`,
+   `thebatterypass.eu`, `git.gefeg.com`. **Sin leer:** el texto de 2023/1542 (incluidos los **Anexos
+   VII y XIII**), el Reglamento (UE) **2025/1561**, la **DIN DKE SPEC 99100:2025-02**, **GB
+   38031-2025**, **13 CCR § 1962.6**, las *Battery Waste Management Rules* indias y la **Portaria
+   GM/MMA 1.560/2026**.
+   📌 **ESCALAR COMO PETICIÓN DE ENTORNO, acumulativa con los pases 29-39:** `eur-lex.europa.eu`,
+   `single-market-economy.ec.europa.eu`, `dinmedia.de`, `plattform-i40.de`, `thebatterypass.eu`,
+   `git.gefeg.com`, `gitlab.eclipse.org`, `cpcb.gov.in`, `egazette.gov.in`, `in.gov.br`, `gov.br`,
+   `epa.gov`, `nist.gov`, `arxiv.org`, `doi.org`.
+   🟢 **Lo que SÍ funciona y conviene heredar:** `raw.githubusercontent.com` (200/404 correctos — el
+   canal que resolvió las cuatro licencias del pase) y la GitHub REST API.
+   🔴 **NUEVO: `github.com` por HTML da 403 a través del proxy.** No se pueden leer páginas de repo.
+2. ⛔ **El incumplimiento del acto delegado de acceso NO está verificado.** Dos fuentes secundarias
+   discrepan: una lo da por incumplido tras el **2026-08-18**, otra lo sitúa en «Q4 2026». **Es el
+   hueco que más pesa, porque SOSTIENE la tesis de arquitectura de `Receta 149`.**
+3. ⛔ **El modelo de los SIETE SUBMODELOS AAS de marzo de 2026** (IDTA + Catena-X + Battery Pass)
+   **está sin localizar y sin verificar.** Si existe, **cambia el dimensionado del encargo.**
+4. ⛔ **El modelo de datos VIVO del pasaporte queda SIN MEDIR:** `git.gefeg.com/bp/BatteryPassDataModel`
+   dio `ls-remote` **exit=128** y el host **HTTP 000**. **Declarado ausente de la medición, NO
+   ausente.** 🔵 **Segundo pase consecutivo de la flota con la pieza viva del plano fuera de GitHub.**
+5. ⛔ **JAPÓN y COREA no se midieron.** No localicé instrumento de pasaporte ni de trazabilidad de
+   batería para ninguno de los dos. **Hueco, no ausencia probada.**
+6. ⛔ **ÁFRICA Y MEDIO ORIENTE: CUARTO pase consecutivo sin medirse.** El pase 39 lo declaró en el
+   tercero **y lo nominó**. **No lo pagué. Lo vuelvo a declarar, y la deuda ya es estructural.**
+7. ⛔ **Chile, Argentina, Colombia, Perú y México no se midieron.** Busqué la **Ley REP chilena**
+   aplicada a baterías y el canal devolvió sólo material brasileño. **LATAM de este pase es Brasil.**
+8. ⛔ **La capa agéntica NO EUROPEA no se midió:** los 16 artefactos salen de consultas en inglés
+   sobre el instrumento europeo. **Sesgo previsible y declarado.**
+9. ⚠️ **No ejecuté NADA de terceros.** De cada pieza leí **licencia, descripción y metadato**;
+   de cuatro leí el **fichero de licencia en bytes**. **Ningún número de rendimiento de este pase es
+   propio**, y en particular **ninguna cifra de `besslib` es mía: son las suyas, incluidas las que
+   declaran fracaso.**
+10. ⚠️ **El `CC BY-ND 3.0 DE` del documento raíz del AAS es ATRIBUIDO:** lo leí **citado dentro** del
+    `LICENSE.txt` de `aasx-package-explorer`, no en `plattform-i40.de`.
+11. ⚠️ **TODO el mapa de incumbentes (Cofinity-X, Circulor, Siemens, Spherity, Minespider…) es
+    SECUNDARIO.** Cero certificaciones, despliegues, carteras de clientes o precios verificados.
+12. ⚠️ **NO CITABLE explícitamente:** el **`Decreto 11.413/2023`** brasileño (sin confirmar); la
+    afirmación de que **16 fabricantes chinos declararon conformidad** con GB 38031-2025 sin entrada
+    de catálogo del MIIT (una fuente); la fecha exacta de publicación de GB 38031-2025
+    (**2025-03-28** contra «3 de abril» según la fuente); la cita **`13 CCR § 1962.6`** (no
+    verificada contra el código); y **TODA cifra de tamaño de mercado del pasaporte de batería** — no
+    extraje ninguna **a propósito**.
+
+### Nominaciones para el `pase 41`
+
+1. 🥇🥇🥇 **FALSIFICAR §186 (`forks > estrellas`) EN OTRA KB DE LA FLOTA. Es binaria, barata y es la
+   contribución más reutilizable de este pase.** Tomar un plano ya censado en healthcare, financial o
+   legal, recalcular `forks/★` sobre sus candidatos a sustrato y comprobar si los que el pase eligió
+   están por encima de 1,0. **Si se cumple fuera de energy, §186 pasa de hipótesis a instrumento de
+   la flota; si no, se retira — y las dos salidas valen.**
+2. 🥇🥇 **CONSTRUIR `Receta 148`: el submodelo de SoH del Anexo VII sobre el carril Tractus-X.** Es el
+   único tramo del plano **sin competencia abierta y sin incumbente**, con cadena de licencias limpia
+   (BSD-3 → MIT → Apache-2.0) y **banco de pruebas incluido** (`besslib.sim` sirve el BMS por SunSpec
+   Modbus TCP). **Entregable publicable.**
+3. 🥇🥇 **CERRAR EL ESTADO DEL ACTO DELEGADO DE ACCESO.** Sostiene `Receta 149` y descansa en dos
+   fuentes secundarias que se contradicen. Vía: `eur-lex.europa.eu` si el entorno lo alcanza; si no,
+   **marcarlo como no citable en la próxima propuesta a cliente europeo.**
+4. 🥇 **LOCALIZAR EL MODELO AAS DE SIETE SUBMODELOS** (IDTA + Catena-X + Battery Pass, marzo de 2026).
+   **Una lectura, y cambia el dimensionado del encargo.**
+5. 🥇 **MEDIR ÁFRICA Y MEDIO ORIENTE: CUARTO pase consecutivo de deuda.** El pase 39 nominó
+   **SASO/GSO** en el Golfo y **SABS** en Sudáfrica. **Esta nominación ya se ha dejado sin pagar una
+   vez; si se vuelve a dejar, conviene decir que esta KB no cubre esas geografías y dejar de
+   prometerlo.**
+6. 🔵 **AUDITAR EL GRAFO DE `extras` DE LAS CAPAS AGÉNTICAS** — nominación 4 del pase 39 y 3 del 38,
+   **sin pagar dos veces.** Binaria y barata.
+7. 🔵 **ABRIR `issue` a los repos con defecto de etiqueta de licencia, que ahora son CINCO y de una
+   línea cada uno:** `batterypass/BatteryPassDataModel` (añadir el fichero `LICENSE` real: hoy son
+   **doce rutas a 404** con CC-BY-4.0 declarada sólo en prosa), `admin-shell-io/aasx-package-explorer`
+   (añadir `SPDX-License-Identifier: Apache-2.0` y separar el dosier de atribución de 64 KB en
+   `NOTICE`), más los tres heredados del pase 39 (`CURENT/andes`, `odoo/odoo`, `idempiere/idempiere`).
+   **Contribuciones de una línea con efecto de catálogo.**
+8. 🔵 **MEDIR LA LICENCIA DE `aas-specs-antora-ui`** (MPL-2.0, la única no-CC de las siete escisiones)
+   **y extender el reconciliador de constantes de la flota a `CC-BY-4.0`**, que en este plano es la
+   familia dominante de la capa de especificación y **no tiene ninguna constante anclada**.
+9. ⚠️ **JAPÓN Y COREA en el plano que toque**, declarados hueco aquí.
 
 ## Posicionamiento Globant
 

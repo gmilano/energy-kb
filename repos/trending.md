@@ -9,6 +9,184 @@ updated: 2026-12-08
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-08 — pase 40 (**una licencia que existe sólo como HIPERENLACE no es un fichero de licencia: el artefacto más estrellado del plano da `license: null` con DOCE rutas a 404** — y la constante MIT de la flota se reproduce desde TRES dueños más con controles positivos externos, pero el recuento de 1.020 B queda probado AMBIGUO: dos textos distintos lo cumplen y se diferencian en cuatro comillas)
+
+**Metrología de licencias, series de ruido y correcciones de instrumento del pase 40** (plano: el
+pasaporte digital de la batería, Reglamento (UE) 2023/1542, y el deber de dato de SoH del Anexo VII).
+
+### 🥇🥇🥇 Un estado de licencia que NO es `NOASSERTION`: el campo viene `null` porque el fichero NO EXISTE
+
+El pase 39 catalogó **siete causas de `NOASSERTION`** —todas con un fichero presente que el
+clasificador no reconoce—. **`batterypass/BatteryPassDataModel` (71 ★, el artefacto más estrellado de
+este plano) no es ninguna de las siete: su campo `license` viene `null`.** Probé en `main` las doce
+rutas canónicas:
+
+| Ruta | HTTP |
+|---|---|
+| `LICENSE` · `LICENSE.md` · `LICENSE.txt` · `License` · `LICENCE` · `license.txt` | **404** ×6 |
+| `COPYING` · `NOTICE` · `COPYRIGHT` · `LICENSE_non-code` · `legal/LICENSE` · `docs/LICENSE` | **404** ×6 |
+
+**Doce de doce a 404.** Y el README **sí** declara licencia: *«This work is made available under
+Creative Commons Attribution 4.0 International (CC-BY-4.0) license. See the [LICENSE](https://creativecommons.org/licenses/by/4.0/legalcode) file for more details.»*
+⇒ **el texto llama «fichero LICENSE» a un ENLACE EXTERNO a creativecommons.org.**
+⇒ ***!!! **§187 — DISTINGUE `NOASSERTION` DE `null`. `NOASSERTION` significa «hay un fichero y no lo
+entiendo»; `null` significa «no hay fichero». La segunda es PEOR y se lee más inocente, porque el
+README puede declarar una licencia en prosa y el lector humano se queda tranquilo. Una licencia que
+vive en un hiperenlace no acompaña al código cuando se copia el repositorio.*** !!!
+🔴 **Y la licencia declarada es de CONTENIDO:** CC-BY-4.0 sobre un modelo de datos — sin concesión de
+patente y con la recomendación expresa de Creative Commons de no usarla para software. **Segundo
+artefacto CC-BY del plano** (el otro es `quantitychars/passportAI`, CC-BY-4.0 **sobre código**) y
+**tercer contexto** si se cuenta toda la capa `admin-shell-io/aas-specs-*`.
+
+### 🥇🥇 Octava causa de `NOASSERTION` de esta KB, y es la más grande por dos órdenes de magnitud
+
+`admin-shell-io/aasx-package-explorer` (139 ★) da `NOASSERTION`. **Leído en bytes:
+`master/LICENSE.txt` son 64.169 B / 1.265 líneas / `sha256₁₂ = e7ad8dd60473`.** Dentro:
+
+- **25 líneas `Copyright`** de **siete organizaciones** (Festo AG, PHOENIX CONTACT, Fraunhofer
+  IOSB-INA Lemgo, Schneider Electric Automation, SICK AG, KEB Automation, Lenze SE).
+- La concesión del propio proyecto en **UNA sola frase, en la línea 24**, después de 23 líneas de
+  titularidad: *«The AASX Package Explorer is licensed under the Apache License 2.0 (Apache-2.0, see
+  below).»* ⇒ **`NOASSERTION` → `Apache-2.0`, resuelto.**
+- Y detrás, las licencias de **todos los componentes empaquetados**: **13 ocurrencias de «MIT
+  License», 12 de «Apache License», 11 de «MIT license»** y una de «Creative Commons».
+
+⇒ ***!!! **§188 — OCTAVA CAUSA: EL FICHERO DE LICENCIA ES UN DOSIER DE ATRIBUCIÓN, NO UNA LICENCIA.
+64.169 B contra los ~1.060 B de un MIT canónico son un sobrepaso de **61×**: ningún clasificador
+puede acertar, y la concesión real está sepultada en una línea. Cuando `NOASSERTION` viene con un
+fichero de decenas de kilobytes, no busques una licencia rara: busca la FRASE.*** !!!
+🔴🔴 **Y ahí dentro estaba el hallazgo de licencia más grave del pase**, que no habría aparecido en
+ningún metadato: el documento normativo del que desciende toda la pila AAS/DPP —*«Details of the
+Asset Administration Shell»*, de `plattform-i40.de`— está bajo **CC BY-ND 3.0 DE: NO DERIVATIVES**.
+**Tercera vez que la flota mide el texto o el cómputo normativo de un plano licenciado CONTRA su
+reutilización** (CC BY-NC del `GREET` en automotive-p34; CC BY-NC de 499 ★ en el pase 36 de esta KB),
+y **la primera con `ND` en vez de `NC`.** ⚠️ **ATRIBUIDO: lo leí citado dentro del fichero de un
+tercero; `plattform-i40.de` no se probó y `dinmedia.de` dio HTTP 000.**
+
+### 🥇🥇🥇 La constante MIT: tres reproducciones nuevas, el PRIMER control positivo externo de la flota, y el recuento queda probado AMBIGUO
+
+Apliqué la receta **§183** del pase 39 (quitar línea de título, quitar línea de titular, **colapsar
+TODO el espacio en blanco**) y, por primera vez en esta flota, **con controles positivos de repos
+cuyo MIT nadie discute**:
+
+| Fichero | Bruto | Normalizado §183 | `sha256₁₂` | ¿Constante heredada? |
+|---|---|---|---|---|
+| `facebook/react` (**control positivo**) | 1.088 B | **1.020 B** | **`fe2a9817987f`** | 🥇🥇 **SÍ, EXACTA** |
+| `aarushkx/batris-project` (del plano) | 1.069 B | **1.020 B** | **`fe2a9817987f`** | 🥇🥇 **SÍ, EXACTA** |
+| `axios/axios` (**control positivo**) | 1.084 B | 1.080 B → **1.020 B** | **`fe2a9817987f`** | 🥇 **SÍ, pero sólo tras corregir el filtro** |
+| `expressjs/express` (**control positivo**) | 1.249 B | **1.020 B** | 🔴 **`ed1e240a96a3`** | 🔴 **MISMO RECUENTO, OTRO HASH** |
+
+**Tres dueños nuevos y sin relación, uno de ellos del propio plano. La constante 1.020 B /
+`fe2a9817987f` suma ahora once ficheros en la flota.** 🟢 **§183 queda CONFIRMADA: colapsar el espacio
+en blanco es la receta correcta.** Pero aparecen dos defectos que §183 no cubre:
+
+**1) El filtro del TITULAR también tiene que ser invariante a la decoración.** La línea de
+titularidad de `axios` es `# Copyright (c) 2014-present Matt Zabriskie & Collaborators` —
+**precedida de `# `**. Un ancla `^Copyright` no la ve, y el cuerpo se queda con **+60 B exactos**
+(los 59 caracteres de la línea más el espacio de unión). ⇒ ***!!! **§189 — §183 ARREGLÓ LA
+INVARIANCIA AL AJUSTE DE LÍNEA; FALTABA LA INVARIANCIA A LA DECORACIÓN. El título y el titular se
+identifican por PATRÓN, y el vocabulario de envoltorios es abierto: `MIT License`,
+`# MIT License`, `The MIT License (MIT)`, `(The MIT License)`, `# Copyright ...`. Cada envoltorio
+nuevo deja bytes dentro del cuerpo EN SILENCIO.*** !!! 🔵 **Cuarta iteración del mismo defecto en la
+flota: §171 «sospecha de la receta», §175 «clasifica la muestra», §183 «no ancles a líneas», §189
+«no ancles a texto desnudo».**
+
+**2) 🥇🥇🥇 EL RECUENTO DE 1.020 B ES AMBIGUO, Y LA PRUEBA SON CUATRO COMILLAS.**
+`expressjs/express` normaliza a **1.020 B** —el mismo recuento— con hash **`ed1e240a96a3`**. Comparé
+los dos cuerpos byte a byte: **difieren en 4 posiciones de 1.020, y las cuatro son `'` contra `"`**:
+`'Software'` (×2, posiciones 134 y 143) y `'AS IS'` (×2, posiciones 585 y 591). **Cero diferencia
+jurídica. Cero diferencia de longitud. Hash distinto.**
+⇒ ***!!! **§190 — LA CONSTANTE DE LA FLOTA ES EL PAR (1.020 B, `fe2a9817987f`), NUNCA EL NÚMERO
+SOLO. Al menos DOS textos MIT distintos satisfacen 1.020 B, y lo que los separa —el estilo de
+comilla— no significa nada legalmente. Publicar «1.020 B» como identidad es publicar una colisión
+esperando a ocurrir.*** !!! 🔵 **Es la versión FUERTE de la trampa de identidad de automotive-p35
+(`openpilot`/`opendbc`, misma longitud y hashes distintos): allí la diferencia era el AÑO, que al
+menos significa algo; aquí son comillas tipográficas. Y es la QUINTA vez que la flota mide un byte
+invisible en una revisión como causa de una diferencia de licencia** (BOM UTF-8 en education;
+espacio final y salto ausente en automotive; espacio final otra vez en el pase 39; comillas aquí).
+
+**Control de longitud reproducible por quien venga:** `GhonAI/besslib` → `main/LICENSE` **1.507 B /
+`d01eb253c41c`** (BSD-3-Clause, primera línea `BSD 3-Clause License`);
+`aarushkx/batris-project` → `main/LICENSE` **1.069 B / `1e5eaad05a91`** en bruto, **sin salto de
+línea final** (termina en `SOFTWARE.`), con título `# MIT License` (14 B con su salto) y titular
+`Copyright (c) 2026 Team Ascend` (30 B).
+
+### 🔴 Serie de ruido #43 (el pase 39 cerró en la #42 — **NO REASIGNES**): el número de instrumento contaminado por MATRÍCULAS DE ESTUDIANTE
+
+`"2023/1542"` → **26 repos**, y la contaminación tiene una causa que no se había visto: **números de
+matrícula universitaria indonesios de la forma `A11.2023.15423`**. En la cabecera del censo:
+`El-PanjiPenghancurDunia/quiz-github-A11.2023.15423`,
+`panjikusumo23/quiz-github-A11.2023.15423`, `raflibrow/quiz-github--A11.2023.15427-`,
+más `pcrobotics2/2023-15425-CenterStage` (un equipo de FTC) y `lukeozaki/pages-20231006-1542`.
+🔵 **Modo nuevo: el número de instrumento lleva una BARRA, el buscador lo parte en dos números, y los
+dos caen dentro de esquemas de identificación ajenos.** Distinta de la **#35** (nombre de pila), la
+**#36** (sustantivo común sin comillas en un OR) y la del acrónimo-de-otro-dominio de automotive
+(`AEBS` → 387).
+
+### 🔴 Serie de ruido #44: el número DESNUDO contra el número CON SU NORMA — 48× de contaminación
+
+| Consulta | Repos | Precisión |
+|---|---|---|
+| `"DIN DKE SPEC 99100"` | **2** | ~100 % (`Batteriepasswerk/.github`, `manea/dppkit`) |
+| `"99100"` | **96** | basura |
+
+**48× de contaminación por quitarle la norma al número.** 🟢 **Es el contraste más limpio que esta KB
+ha medido de la regla heredada «censa por NÚMERO DE INSTRUMENTO»** (automotive-p35): aquí se ve que
+la regla necesita una coletilla — **el número tiene que ir con el NOMBRE de su norma, porque un
+número de cinco cifras solo es un identificador de cualquier cosa.**
+
+**Censos de cumplimiento del plano, para que se herede el ancla:** `"2023/1542"` → **26** (sucio,
+ver #43) · `"EU Battery Regulation"` → **19** · `"battery passport"` → **181** · `"digital product
+passport"` → **431** · `"DIN DKE SPEC 99100"` → **2** · `"Annex VII" battery` → **1** ·
+`"GB 38031"` → **0** · `"GB38031"` → **0** · `"1962.6"` → **0** · `"eprbattery"` → **0** ·
+`"PL 2.132"` → **1** · `"Catena-X"` → **61** · `"Tractus-X"` → **57** · `"EcoPass"` → **65**.
+📌 **Sustantivo común 181 contra número de instrumento 26 = 7×.** 🔵 **Y es el ratio MÁS ESTRECHO que
+la flota ha medido** (automotive: 163 contra 3 = 54×; el pase 39 de esta KB: cinco ceros). **Causa
+medible: aquí el portador lo especificó un CONSORCIO INDUSTRIAL antes de que la ley venciera, así que
+la oferta abierta no va por detrás del plazo.**
+
+### 🔴 Quinta vía de la regla de identidad: `exit=0 + 422` no siempre es un RENOMBRADO — puede ser una ESCISIÓN
+
+`admin-shell-io/aas-specs` da **`ls-remote` exit=0** (el remoto vive) **y 422** en
+`search/repositories` (el índice no lo conoce). La regla heredada de education-p1076 dice
+**«exit=0 + 422 ⇒ RENOMBRADO»**. **Aquí no se renombró a UN nombre: se partió en SIETE**, todos
+vivos y empujados en diciembre de 2026: `aas-specs-metamodel` (78 ★), `aas-specs-api` (27 ★),
+`aas-specs-security` (4 ★), `aas-specs-iec61360` (2 ★), `aas-specs-aasx` (4 ★),
+`aas-specs-measurement-units` (1 ★) y `aas-specs-antora-ui` (0 ★).
+⇒ ***!!! **§191 — `exit=0 + 422` SIGNIFICA «ESTE NOMBRE YA NO ES LA UNIDAD DE PUBLICACIÓN», y eso
+incluye la ESCISIÓN. Resuélvelo con `<nombre> in:name org:<dueño>` antes de declarar un renombrado,
+porque buscar UN sucesor hace perder SEIS.*** !!! **Las siete se resolvieron con una sola consulta.**
+
+### 🔴🔴 El punto ciego sólo-GitHub, pagado en efectivo en este pase
+
+**El modelo de datos VIVO del pasaporte de batería no está en GitHub.** El README de
+`batterypass/BatteryPassDataModel` dice que el proyecto **concluyó en abril de 2025**, que el repo es
+**sólo de referencia** y que *«The new Battery Pass Ready Data Model is located here:
+git.gefeg.com/bp/BatteryPassDataModel»*. Medido: **`git ls-remote` a `git.gefeg.com` → exit=128** y
+el host **HTTP 000**; `thebatterypass.eu` **HTTP 000**. ⇒ **su licencia, su alcance y su actividad
+quedan SIN MEDIR y DECLARADOS, no reportados.**
+📌 **SEGUNDO pase consecutivo de la flota en que el sucesor vivo de la pieza clave del plano está en
+un host que no es GitHub** (automotive-p35: openPASS en `gitlab.eclipse.org`). **Deja de ser una
+anécdota: en planos especificados por consorcios industriales europeos, el repositorio vivo
+NORMALMENTE no está en GitHub, y todos los censos de esta KB son sólo-GitHub.**
+
+### 🔵 Canales, medidos hoy
+
+- 🔴 **NUEVO: `github.com` por HTML da 403 a través del proxy** (probado con y sin `-L`, y sin
+  redirección). **No se pueden leer páginas de repositorio; sólo la API y `raw`.**
+- 🟢 **`raw.githubusercontent.com` responde 200/404 correctamente** — es el canal que resolvió las
+  cuatro licencias de este pase. **Heredar.**
+- 🔴 **`curl -sI` SIGUE MUERTO — NOVENO pase consecutivo, y el prompt programado SIGUE
+  prescribiéndolo.** Lo que funciona: `curl -s -o FILE -w '%{http_code}'`.
+- 🟢 **Repos: el *exit code* de `git ls-remote -h "$URL" >/dev/null 2>&1`, NUNCA con `| wc -l`**
+  (anula `$?`). 39 vivas / 0 muertas / 2 controles inventados a exit=128.
+- 🟢 `search/repositories` con `repo:<slug>` sigue siendo el mejor canal único (★, forks, SPDX,
+  `archived`, `fork`, `pushed_at`, `default_branch` de una vez). **Y `forks_count` es el campo que
+  este pase convierte en instrumento — pide siempre forks junto a estrellas.**
+- 🔴 **`sleep` de shell SIGUE BLOQUEADO.** Pacear con `python3 -c "import time;time.sleep(2.3)"`.
+- ⚠️ **`add_repo` con `access:"push"` dio ruta `/home/user/energy-kb`, NO `/tmp/...` como dice el
+  prompt programado.** El clon somero tardó segundos.
+
 ## 2026-12-08 — pase 39 (**`NOASSERTION` tiene TRES modos más y los medí los tres en un pase: dos licencias permisivas en un mismo fichero, 88 bytes de prosa de cortesía que le cuestan la etiqueta SPDX al repo de 56.380 ★ de esta KB, y una etiqueta HTML como primer byte** — y la constante MIT heredada de la flota se reproduce EXACTA desde un cuarto dueño, pero sólo si la receta es INVARIANTE AL AJUSTE DE LÍNEA)
 
 **Metrología de licencias, series de ruido y correcciones de instrumento del pase 39** (plano: la

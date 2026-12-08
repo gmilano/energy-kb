@@ -9,6 +9,108 @@ updated: 2026-12-08
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-08 — pase 40 (**el deber tiene FECHA FIJA y su acto de ejecución está VENCIDO: el pasaporte de batería obliga el 2027-02-18 y el acto delegado que dice QUIÉN PUEDE LEERLO se debía el 2026-08-18 y no está** — y por eso la primera especie que nace no es el cumplidor sino el VENDEDOR DE PREPARACIÓN: 16 artefactos agénticos, DOS forks entre todos)
+
+**Plano del pase:** el **pasaporte digital de la batería** del Reglamento (UE) 2023/1542 y, dentro de
+él, el **deber de dato de estado de salud (SoH)** del **Anexo VII**. Obligatorio desde el
+**2027-02-18** —**dentro de 72 días**— para baterías de VE, de medios de transporte ligeros e
+industriales **de más de 2 kWh**.
+
+### 🥇🥇🥇 El reloj del deber y el reloj del regulador van en direcciones contrarias, y eso es el producto
+
+Tres fechas, todas de fuentes secundarias concordantes, **ninguna leída en el Diario Oficial**:
+
+| Qué | Fecha | Estado |
+|---|---|---|
+| **El pasaporte obliga** | **2027-02-18** | 🔴 **NO SE HA MOVIDO.** Las fuentes coinciden en que el aplazamiento de 2025 **no tocó** esta fecha |
+| La **diligencia debida** (arts. 48-53) | **2025-08-18 → 2027-08-18** | Aplazada **dos años** por el Reglamento (UE) **2025/1561** |
+| El **acto delegado** sobre **quién puede acceder** a los datos restringidos del pasaporte | se debía el **2026-08-18** | 🔴🔴 **VENCIDO. Una fuente lo da por incumplido; otra lo sitúa en «Q4 2026».** No está publicado |
+
+⇒ ***!!! **§184 (formulación de este pase) — CUANDO LA FECHA DEL DEBER ES FIRME Y LA DE SU ACTO DE
+EJECUCIÓN NO, EL OBLIGADO TIENE QUE CONSTRUIR UN PORTADOR CUYAS REGLAS DE ACCESO TODAVÍA NO EXISTEN
+JURÍDICAMENTE. El entregable vendible NO es el pasaporte: es el CONTROL DE ACCESO COMO POLÍTICA
+CONFIGURABLE, porque los niveles de divulgación son legalmente indeterminados a 72 días de la
+fecha.*** !!!
+🥇 **Y un repositorio sin licencia ya lo construyó así:** `ODATANO/NIGHTPASS` (10 ★, `license: null`)
+es un servicio SAP CAP **con TRES NIVELES DE DIVULGACIÓN** — la arquitectura exacta que el acto
+ausente va a necesitar. **La mejor pista de diseño del plano no concede derechos de uso.**
+🔵 **Inversión limpia respecto a automotive-p35:** allí el regulador propuso **aplazar el deber** y
+dejó el resto quieto; aquí el regulador **aplazó la diligencia, incumplió el acto de acceso y dejó el
+deber en pie**. **Dos formas opuestas de retroceso regulatorio, y sólo una de las dos le quita presión
+al obligado. Esta no.**
+
+### 🥇🥇 El censo de la capa agéntica, y el fork como instrumento
+
+| Consulta | Repos |
+|---|---|
+| `"digital product passport" agent` | 12 |
+| `"battery passport" agent` | 6 |
+| `"battery passport" MCP` | 6 |
+| `"digital product passport" MCP` | 3 |
+| `"battery passport" LLM` | 1 |
+| `battery "state of health" agent LLM` | **0** |
+
+**16 artefactos reales tras deduplicar. Tope: 2 ★. Catorce con CERO forks. Dos forks en toda la
+capa.** 🔵 **Seis pases seguidos de esta KB midieron «capa agéntica = CERO». Este mide «existe y
+nadie la ejecuta», y el valor comercial de las dos cosas es el MISMO. La diferencia sólo se ve
+midiendo forks.** 📌 **A quién sirven los 16: 11 al INTERMEDIARIO** (los dueños lo dicen en el
+nombre: `szboran-consulting`, `nemata-xyz`, `veribl-inc`, `family-labs`), **2 al obligado**
+(`manea/dppkit`, `Batteriepasswerk`), **3 al consumidor**. **Tercera especie que esta KB ve nacer
+alrededor de un deber**, tras el VIGILANTE TERCERO (pase 35) y el BYPASS (pase 36).
+
+### 🥇🥇🥇 La asimetría regional de este plano NO es de calendario: es de QUIÉN OPERA EL PORTADOR
+
+Las cuatro regiones no tienen el mismo deber con distinta fecha. **Tienen cuatro deberes distintos**,
+y el tier abierto aparece en **exactamente una**:
+
+| Región | Quién opera el portador | Especie del deber | Tier abierto medido |
+|---|---|---|---|
+| **EMEA** | 🥇 **EL OBLIGADO** (el Estado sólo fija el esquema) | Registro electrónico descentralizado por unidad | **SÍ** — Tractus-X, Apache-2.0, forks > ★ |
+| **APAC / India** | 🔴 **EL ESTADO** (portal EPR del CPCB) | Inscripción en portal + **la etiqueta física tiene que concordar con el registro estatal** | **`"eprbattery"` → 0 repos** |
+| **APAC / China** | — (no hay portador de datos) | **SEGURIDAD física**: GB 38031-2025, «sin fuego, sin explosión» | **`"GB 38031"` → 0 · `"GB38031"` → 0** |
+| **North America** | — (no hay portador) | **ETIQUETA FÍSICA con QR**, sin registro: 13 CCR § 1962.6, MY2026+ | **`"1962.6"` → 0 repos** |
+| **LATAM / Brasil** | — (todavía nadie) | Logística reversa con trazabilidad **documental** (MTR); el deber de dato es un **proyecto de ley** | **`"PL 2.132"` → 1 repo** |
+
+⇒ ***!!! **§185/§186 en forma comercial — EL TIER ABIERTO DE UN DEBER APARECE CUANDO LA LEY OBLIGA AL
+PRIVADO A **OPERAR INFRAESTRUCTURA**. Si el Estado opera el registro (India) no hay nada que
+construir; si el deber es un hecho físico (China) o una etiqueta (North America) no hay portador; si
+el deber aún no existe (Brasil) no hay plazo. **Antes de censar un plano, pregunta quién está
+obligado a OPERAR, no quién está obligado a cumplir.*** !!!
+🔵 **Esto CORRIGE §179 del pase 39.** El pase 39 dijo que el tier abierto sigue a **quién tiene el
+derecho de VERIFICAR**. En este plano el derecho de verificar lo tiene el consumidor en las cuatro
+regiones (el QR es público en todas), **y el tier abierto aparece sólo en una**. ⇒ **la variable que
+manda no es el derecho de verificación: es la OBLIGACIÓN DE OPERAR. §179 queda acotado, no
+refutado — era verdadero en metrología legal porque allí verificar Y operar coincidían en el mismo
+sujeto.** 📌 **Tercera iteración de la «ley del formato» de la flota: pase 31 dijo PERMISO, pases
+34/35 dijeron FORMATO, pase 39 dijo DERECHO DE VERIFICAR, este pase dice OBLIGACIÓN DE OPERAR. Las
+cuatro se han medido en planos distintos y las cuatro han sido locales a su plano. Lo honesto es
+decir que la flota tiene CUATRO predictores parciales y ninguna ley.**
+
+### 🔴 LATAM va TERCERA de cinco en este plano, y por una vez va detrás — con el número a la vista
+
+Brasil tiene **PNRS (Ley 12.305/2010)** y **CONAMA 401/2008** vigentes, y la **Portaria GM/MMA
+1.560/2026** que **mantuvo durante 2026 las metas de 2025** (es decir: **no hubo nueva ronda de
+metas**). El deber de **trazabilidad de dato** es el **PL 2.132/2025**, aprobado en el Senado y **en la
+Cámara** — **no vigente**. ⚠️ **El `Decreto 11.413/2023`, que una fuente del sector da como el que
+amplió la logística reversa a baterías de tracción, NO lo pude confirmar en fuente oficial. NO
+CITABLE.**
+📌 **Pero ojo con el titular fácil:** la flota ha falsificado «LATAM va detrás» tres veces en tres
+días (education-p1076, automotive-p35, y el propio pase 39 de esta KB con la reforma brasileña ya
+ejecutada). **Aquí va tercera, y lo escribo porque el dato manda sobre la narrativa — en las dos
+direcciones.**
+
+### 🔴 Huecos de este pase que afectan a la capa agéntica (el silencio se lee igual que la cobertura)
+
+1. ⛔ **La capa agéntica no europea NO se midió.** Los 16 artefactos salen de consultas en inglés
+   sobre el instrumento europeo. **China, Japón, Corea e India: cero búsquedas agénticas dirigidas.**
+2. ⛔ **ÁFRICA Y MEDIO ORIENTE: CUARTO pase consecutivo sin medirse.** El pase 39 lo declaró en el
+   tercero y lo nominó. **Sigo sin pagarlo y lo vuelvo a declarar.**
+3. ⛔ **Chile, Argentina, Colombia, Perú y México no se midieron.** LATAM de este pase es **Brasil**.
+4. ⚠️ **Ninguno de los 16 artefactos se ejecutó.** Descripción, licencia y metadato **leídos**;
+   comportamiento, **no**.
+5. ⚠️ **La fecha del acto delegado vencido tiene DOS versiones en las fuentes** («incumplido» vs
+   «Q4 2026»). **El incumplimiento es ATRIBUIDO, no verificado en EUR-Lex.**
+
 ## 2026-12-08 — pase 39 (**el tier abierto de la metrología legal existe en UNA jurisdicción y UN caso de uso: `Eichrecht` 14 y `OCMF` 33 contra CINCO CEROS del deber universal del contador — y lo que decide no es el formato ni el permiso, es QUIÉN TIENE EL DERECHO DE VERIFICAR**; la capa agéntica del deber es cero medido y los tres artefactos que existen sirven al consumidor, no al obligado)
 
 **Plano del pase:** la **validez legal del número que marca el contador** de energía activa —

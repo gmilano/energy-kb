@@ -3490,3 +3490,136 @@ CONCUERDAN en la ausencia** ⇒ no está en GitHub, que no es lo mismo que «no 
 servidor C, núcleo en C puro»): era la descripción de un repo que ya no se resuelve. NO está en
 ninguna tabla de este pase.** 🟢 Su homónimo **`desitn/opendlms` sí vive** (MIT, 1★) y es el que
 escribí. 📌 **Un 404 no es un hallazgo, y una descripción detallada no prueba existencia.**
+
+## 🔋 Pase 40 (2026-12-08) — la capa fundacional del pasaporte digital de la batería: **el plano tiene un GRADIENTE DE LICENCIA DE TRES PISOS —especificación CC-BY, carril Apache-2.0/MIT, modelo de datos NADA— y es el único plano de esta KB donde los repos que hay que EJECUTAR tienen más forks que estrellas**
+
+Todas las filas medidas por mí contra la GitHub REST API (`search/repositories`, campos
+`license.spdx_id`, `stargazers_count`, `forks_count`, `pushed_at`, `archived`) el **2026-12-08**, y
+toda URL re-resuelta por **exit code de `git ls-remote`** (39 vivas, 0 muertas, 2 controles
+inventados a exit=128).
+
+### Piso 1 — La ESPECIFICACIÓN: toda CC-BY, y la pieza fundacional es CC BY-**ND**
+
+| Repo | Lic. | ★ | forks | push | Qué especifica |
+|---|---|---|---|---|---|
+| [`admin-shell-io/aas-specs-metamodel`](https://github.com/admin-shell-io/aas-specs-metamodel) | CC-BY-4.0 | 78 | 37 | 2026-12-01 | El metamodelo del *Asset Administration Shell* — el portador sobre el que se define el DPP |
+| [`admin-shell-io/aas-specs-api`](https://github.com/admin-shell-io/aas-specs-api) | CC-BY-4.0 | 27 | 16 | 2026-12-02 | La API del AAS |
+| [`admin-shell-io/aas-specs-security`](https://github.com/admin-shell-io/aas-specs-security) | CC-BY-4.0 | 4 | 6 | 2026-12-01 | El modelo de seguridad — **el piso que el acto delegado ausente necesitaría** |
+| [`admin-shell-io/aas-specs-iec61360`](https://github.com/admin-shell-io/aas-specs-iec61360) | CC-BY-4.0 | 2 | 2 | 2026-12-01 | Tipos de datos IEC 61360 |
+| [`admin-shell-io/aas-specs-aasx`](https://github.com/admin-shell-io/aas-specs-aasx) | CC-BY-4.0 | 4 | 1 | 2026-07-21 | El formato de paquete `.aasx` |
+| [`admin-shell-io/aas-specs-measurement-units`](https://github.com/admin-shell-io/aas-specs-measurement-units) | CC-BY-4.0 | 1 | 2 | 2026-07-21 | Unidades de medida |
+| [`admin-shell-io/aas-specs-antora-ui`](https://github.com/admin-shell-io/aas-specs-antora-ui) | **MPL-2.0** | 0 | 2 | 2026-06-26 | Sólo la UI de publicación de las especificaciones |
+
+🔴🔴 **Y el documento NORMATIVO del que todo esto desciende es CC BY-ND 3.0 DE —NO DERIVATIVES.** Lo
+dice el propio fichero de licencia de `aasx-package-explorer`, leído en bytes por mí: *«The
+implementation uses the concepts of the document "Details of the Asset Administration Shell"
+published on www.plattform-i40.de which is licensed under Creative Commons CC BY-ND 3.0 DE.»*
+⇒ ***!!! **§185 — EN ESTE PLANO LA ESPECIFICACIÓN Y EL CÓDIGO ESTÁN EN FAMILIAS DE LICENCIA
+INCOMPATIBLES POR DISEÑO. El código es Apache-2.0/MIT (derivable, con patente); la especificación es
+CC-BY-4.0 (derivable, SIN patente); y el documento raíz es CC BY-**ND** (NO derivable). Antes de
+presupuestar una implementación de pasaporte hay que preguntar DE QUÉ PISO se va a derivar, porque el
+de abajo prohíbe derivar.*** !!!
+🔵 **Misma familia que el `GREET` CC BY-NC de automotive-p34 y que el CC BY-NC de 499 ★ del pase 36 de
+esta KB: el cómputo o el texto normativo licenciado CONTRA su reutilización. Tercera vez en la flota,
+y la primera con `ND` en vez de `NC`.** ⚠️ **El `ND` es ATRIBUIDO: lo leí citado dentro del
+`LICENSE.txt` de un tercero, no en `plattform-i40.de` (HTTP 000).**
+
+### Piso 2 — El CARRIL: Apache-2.0 y MIT, vivo, y **el único sitio del plano donde forks > estrellas**
+
+| Repo | Lic. | ★ | forks | **forks/★** | push | archivado | Papel |
+|---|---|---|---|---|---|---|---|
+| [`eclipse-tractusx/sldt-digital-twin-registry`](https://github.com/eclipse-tractusx/sldt-digital-twin-registry) | Apache-2.0 | 19 | 42 | **2,21** | 2026-09-01 | no | El registro de gemelos: **dónde se busca el pasaporte de un número de serie** |
+| [`eclipse-tractusx/sldt-semantic-hub`](https://github.com/eclipse-tractusx/sldt-semantic-hub) | Apache-2.0 | 8 | 18 | **2,25** | 2026-11-08 | 🔴 **sí** | El hub de modelos semánticos |
+| [`eclipse-tractusx/industry-core-hub`](https://github.com/eclipse-tractusx/industry-core-hub) | Apache-2.0 | 26 | 37 | **1,42** | **2026-12-07** | no | 🥇 **El sucesor OFICIAL** de la app de referencia del pasaporte |
+| [`eclipse-tractusx/tractusx-edc`](https://github.com/eclipse-tractusx/tractusx-edc) | Apache-2.0 | 96 | 113 | **1,18** | **2026-12-07** | no | El conector del *dataspace* con los perfiles de Catena-X |
+| [`eclipse-basyx/basyx-java-server-sdk`](https://github.com/eclipse-basyx/basyx-java-server-sdk) | MIT | 85 | 77 | 0,91 | 2026-12-07 | no | Servidor AAS en Java |
+| [`eclipse-edc/Connector`](https://github.com/eclipse-edc/Connector) | Apache-2.0 | 434 | 302 | 0,70 | 2026-12-07 | no | El conector EDC genérico (plano de datos y de control) |
+| [`eclipse-basyx/basyx-python-sdk`](https://github.com/eclipse-basyx/basyx-python-sdk) | MIT | 108 | 67 | 0,62 | 2026-12-03 | no | SDK AAS en Python |
+| [`eclipse-tractusx/digital-product-pass`](https://github.com/eclipse-tractusx/digital-product-pass) | Apache-2.0 | 50 | 32 | 0,64 | 2025-09-18 | 🔴 **sí** | 🔴 **La implementación de REFERENCIA del pasaporte de batería — ARCHIVADA** |
+| [`admin-shell-io/aasx-package-explorer`](https://github.com/admin-shell-io/aasx-package-explorer) | `NOASSERTION` → **Apache-2.0** | 139 | 66 | 0,47 | 2024-04-16 | 🔴 **sí** | Visor/editor AAS; licencia resuelta leyendo bytes (ver abajo) |
+
+🔴🔴 **LA IMPLEMENTACIÓN DE REFERENCIA DEL PASAPORTE DE BATERÍA ESTÁ ARCHIVADA, Y LLEVA ARCHIVADA
+DESDE ANTES DE QUE EL DEBER TUVIERA UN AÑO POR DELANTE.** `eclipse-tractusx/digital-product-pass`
+—*«the reference implementation of the EcoPass KIT»*, Apache-2.0, 50 ★— tiene `archived=true` y su
+último push es del **2025-09-18**. El sucesor que su propio README señala,
+`eclipse-tractusx/industry-core-hub`, tiene **26 ★** y se empujó **ayer**.
+📌 **Segunda vez en esta KB que el canal correctamente licenciado del deber está ARCHIVADO mientras
+el deber sigue vivo** (el pase 36 lo midió para el acceso al dato de consumo). **Es un patrón, no una
+casualidad: el consorcio archiva la app de demostración y mueve el esfuerzo al sustrato, y el
+catálogo de GitHub hace que eso se lea como abandono.**
+
+🥇🥇🥇 **EL INSTRUMENTO NUEVO DE ESTE PASE, Y ES EL QUE ESTA KB LLEVABA 39 PASES NECESITANDO.** Cada
+pase de esta KB ha repetido que «las estrellas engañan en planos regulados». **El fork no engaña, y
+aquí separa limpio:**
+
+- **Repos que una empresa tiene que EJECUTAR EN CASA para servir un pasaporte** (registro de
+  gemelos, hub semántico, *industry core hub*, conector Tractus-X, más
+  `eclipse-tractusx/eclipse-tractusx.github.io` con **48 ★ / 133 forks = 2,77**): **cinco de cinco
+  con forks/★ > 1,0.**
+- **TODO LO DEMÁS del plano está por debajo de 1,0.** El siguiente más alto es
+  `basyx-java-server-sdk` (0,91), luego el conector EDC genérico (0,70).
+- **La capa agéntica entera: 16 artefactos, DOS forks en total.**
+- **La capa científica tiene forks absolutos sanos y ratio baja** (PyBaMM 0,49; `beep` 0,43;
+  `cellpy` 0,39; `BatteryML` 0,26): se **depende** de ella por gestor de paquetes, no se forkea.
+
+⇒ ***!!! **§186 — EN UN PLANO REGULADO, `forks > estrellas` IDENTIFICA EL SOFTWARE QUE ALGUIEN ESTÁ
+OBLIGADO A OPERAR DENTRO DE SU PROPIA CASA; LAS ESTRELLAS SÓLO IDENTIFICAN LO QUE SE MIRA. Mide el
+cociente antes de elegir el sustrato.*** !!! ⚠️⚠️ **ESTO ES UNA HIPÓTESIS CON n=21 EN UN SOLO PLANO,
+NO UNA LEY.** La publico con los números exactos para que sea **falsable en una tarde** en cualquier
+otra KB de la flota, y la nomino para eso en `intel/market.md`. **El contraejemplo que ya tengo
+dentro: `eclipse-edc/Connector` está a 0,70 y es, sin discusión, software que se ejecuta en casa —
+porque también lo mira mucha gente que no lo despliega. El cociente detecta el despliegue
+OBLIGATORIO sólo cuando la audiencia curiosa es pequeña.**
+
+### Piso 3 — El MODELO DE DATOS: el artefacto más estrellado del plano, y no tiene licencia ninguna
+
+| Repo | Lic. API | ★ | forks | push | Estado real |
+|---|---|---|---|---|---|
+| [`batterypass/BatteryPassDataModel`](https://github.com/batterypass/BatteryPassDataModel) | **`null`** | **71** | 20 | 2026-09-14 | 🔴 **Proyecto CONCLUIDO en abril de 2025. Sin fichero de licencia. CC-BY-4.0 declarada SÓLO en prosa del README. El modelo vivo se mudó FUERA de GitHub.** |
+| [`energywebfoundation/battery-passport-vc-schema`](https://github.com/energywebfoundation/battery-passport-vc-schema) | **GPL-3.0** | 1 | 1 | 2026-07-21 | Esquema de credencial verificable del pasaporte, **bajo copyleft vírico — para un ESQUEMA** |
+
+Es el **modelo de datos de referencia del pasaporte**, basado en **DIN DKE SPEC 99100:2025-02
+«Requirements for data attributes of the battery passport»** y alineado con 2023/1542 y la ESPR.
+**71 ★ lo hacen el artefacto más estrellado del plano** y **no concede absolutamente nada**: probé
+`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `License`, `LICENCE`, `license.txt`, `COPYING`, `NOTICE`,
+`COPYRIGHT`, `LICENSE_non-code`, `legal/LICENSE` y `docs/LICENSE` en `main` — **los doce dieron 404**.
+El README dice *«made available under Creative Commons Attribution 4.0»* y enlaza, como si fuera «el
+fichero LICENSE», **al legalcode de creativecommons.org**. Ver `repos/trending.md` de este pase: es
+una **causa de licencia ausente distinta de las siete causas de `NOASSERTION`** que catalogó el
+pase 39.
+
+### Piso 4 — El CÓMPUTO del Anexo VII: permisivo, sano… y no implementa el deber
+
+| Repo | Lic. | ★ | forks | push | archivado | Qué hace |
+|---|---|---|---|---|---|---|
+| [`pybamm-team/PyBaMM`](https://github.com/pybamm-team/PyBaMM) | BSD-3-Clause | **1.756** | 857 | **2026-12-08** | no | Modelos físicos de batería. **El repo más grande y más vivo de todo el plano** |
+| [`microsoft/BatteryML`](https://github.com/microsoft/BatteryML) | MIT | 790 | 202 | 2024-12-18 | 🔴 **sí** | ML de degradación de batería — **archivado hace dos años** |
+| [`TRI-AMDD/beep`](https://github.com/TRI-AMDD/beep) | Apache-2.0 | 164 | 70 | 2026-02-09 | no | Evaluación y predicción temprana de vida de celda (Toyota Research) |
+| [`jepegit/cellpy`](https://github.com/jepegit/cellpy) | MIT | 113 | 44 | **2026-12-08** | no | Extracción y tratamiento de datos de ensayo electroquímico |
+| [`GhonAI/besslib`](https://github.com/GhonAI/besslib) | BSD-3-Clause | **1** | **0** | 2026-12-02 | no | 🥇 **El ÚNICO repo del mundo que dice implementar los campos del Anexo VII** |
+
+🔴🔴 **NINGUNO de los cuatro grandes implementa el deber.** PyBaMM, `BatteryML`, `beep` y `cellpy`
+suman **2.123 ★ permisivas** de física, ML y datos de celda, y **ni uno expone los parámetros del
+Anexo VII como salida nombrada**. El censo lo confirma: **`"Annex VII" battery` → UN SOLO
+REPOSITORIO en todo GitHub**, y es `besslib`, con **1 ★ y cero forks**.
+
+🥇 **`GhonAI/besslib` merece leerse, y merece leerse CON SUS FRACASOS DELANTE.** BSD-3-Clause, DOI de
+Zenodo `10.5281/zenodo.24564967`, v0.5.0 del **2026-12-02**. Calcula el SoH desde datos de operación
+«en los campos del Reglamento (UE) 2023/1542, Anexo VII», con bandas de confianza, y trae
+`besslib.sim`: un simulador de pack que **sirve el BMS por SunSpec Modbus TCP (modelos 1, 802, 803 y
+804)**, comprobado contra el cliente de la propia SunSpec Alliance (`pysunspec2`). ⚠️⚠️ **Y su propio
+README declara que VARIOS de sus objetivos FALLAN** —la banda del 90 % sostiene el valor medido en el
+**32 % de 28 ensayos de campo contra un objetivo del 80 %**; en LFP **5 de 10 ensayos no dan
+estimación** y los otros 5 leen 4,62 puntos alto; el error medio en packs simulados cae **fuera** de
+su propio límite— y lo publica como *«failed, published as measured»*. **El autor dice explícitamente
+«computa los parámetros del Anexo VII; no los certifica».** ⇒ **MÉTODO Y BANCO DE PRUEBAS, NUNCA
+MEDICIÓN DE CONFORMIDAD.** 🔵 **Es el valor de rareza más alto del pase: el artefacto que mejor
+define el hueco tiene UNA estrella, CERO forks y publica sus propios fracasos — exactamente el
+patrón que automotive-p35 midió a 0 ★.**
+
+### 🔴 Lo que esta capa fundacional NO tiene (y es el entregable)
+
+**Nadie, en ningún piso, conecta el piso 4 con el piso 2.** El cómputo del SoH existe (permisivo,
+1.756 ★) y el carril del pasaporte existe (permisivo, forkeado, vivo), y **no hay un solo repositorio
+que meta un valor de SoH del Anexo VII en un submodelo AAS servido por un registro de gemelos
+Tractus-X.** Eso es `Receta 148`.

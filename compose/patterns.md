@@ -5925,3 +5925,217 @@ herramienta interna, pruebas y producto propio.** 📌 **Decidir esto en la prim
 - ❌ **No cotizar contra el «mercado de IA en energía».** Su dispersión para 2026 es de ~1,3× entre
   casas y **ninguna cifra mide este plano**. Cotizar contra el **parque de contadores y su calendario
   de reverificación**.
+
+## Receta 148 — **El submodelo de ESTADO DE SALUD que no existe: meter el Anexo VII en el carril Tractus-X** (EMEA, y es el entregable del pase)
+
+**El hueco, medido:** el cómputo del SoH existe y es permisivo; el carril del pasaporte existe, es
+permisivo y está forkeado; **y no hay UN SOLO repositorio en el mundo que meta un valor del Anexo VII
+en un submodelo AAS servido por un registro de gemelos.** Censo: **`"Annex VII" battery` → 1
+repositorio**, y es el que se usa abajo.
+
+**Cableado, pieza por pieza (todas con licencia medida el 2026-12-08):**
+
+1. **Cómputo** — [`GhonAI/besslib`](https://github.com/GhonAI/besslib) (**BSD-3-Clause**, 1 ★, DOI
+   `10.5281/zenodo.24564967`, v0.5.0 del 2026-12-02). Calcula los parámetros del Anexo VII desde
+   datos de operación, con **bandas de confianza**. ⚠️⚠️ **Su propio README declara que varios de sus
+   objetivos FALLAN** (la banda del 90 % sostiene el valor medido en el **32 % de 28 ensayos de
+   campo** contra un objetivo del 80 %; en **LFP**, 5 de 10 ensayos sin estimación y los otros 5 leen
+   4,62 puntos alto). **Entra como MÉTODO Y BANCO DE PRUEBAS, nunca como oráculo de conformidad —y
+   eso hay que escribirlo en la propuesta, no esconderlo.**
+2. **Banco de pruebas** — `besslib.sim`, del mismo repo: simula un pack con **su fichero de verdad** y
+   **sirve el BMS por SunSpec Modbus TCP (modelos 1, 802, 803, 804)**, comprobado contra
+   `pysunspec2`. **Permite probar el pipeline entero sin una batería real.**
+3. **Modelo semántico** — un submodelo AAS. Base de especificación:
+   [`admin-shell-io/aas-specs-metamodel`](https://github.com/admin-shell-io/aas-specs-metamodel)
+   (**CC-BY-4.0**, 78 ★). ⚠️ **CC-BY no concede patente; ver `Receta 150` antes de derivar.**
+4. **Servidor AAS** — [`eclipse-basyx/basyx-python-sdk`](https://github.com/eclipse-basyx/basyx-python-sdk)
+   (**MIT**, 108 ★) si el cómputo es Python (lo es: `besslib` es Python), o
+   [`eclipse-basyx/basyx-java-server-sdk`](https://github.com/eclipse-basyx/basyx-java-server-sdk)
+   (**MIT**, 85 ★) si el cliente ya es JVM.
+5. **Registro** — [`eclipse-tractusx/sldt-digital-twin-registry`](https://github.com/eclipse-tractusx/sldt-digital-twin-registry)
+   (**Apache-2.0**, 19 ★ / **42 forks**): resuelve número de serie → endpoint del submodelo.
+6. **Intercambio** — [`eclipse-tractusx/tractusx-edc`](https://github.com/eclipse-tractusx/tractusx-edc)
+   (**Apache-2.0**, 96 ★ / **113 forks**, empujado 2026-12-07) sobre
+   [`eclipse-edc/Connector`](https://github.com/eclipse-edc/Connector) (**Apache-2.0**, 434 ★).
+7. **Fachada de aplicación** — [`eclipse-tractusx/industry-core-hub`](https://github.com/eclipse-tractusx/industry-core-hub)
+   (**Apache-2.0**, 26 ★ / 37 forks). 🔴 **NO uses `eclipse-tractusx/digital-product-pass`: está
+   ARCHIVADA desde 2025-09-18 y su propio README apunta aquí.**
+8. **Validación de salida** — [`manea/dppkit`](https://github.com/manea/dppkit) (**MIT**, 0 ★):
+   valida contra 2023/1542 y **DIN DKE SPEC 99100** y emite el **QR GS1 Digital Link**.
+
+**Cadena de licencias del camino de CÓDIGO: BSD-3 → MIT → Apache-2.0 → MIT. Limpia, sin copyleft, con
+patente en los tramos Apache.** 🔴 **El único eslabón con problema es el 3 (la especificación en
+CC-BY/ND) y es un problema de DERIVACIÓN DE TEXTO, no de ejecución de código.**
+
+**Por qué es vendible:** es el único tramo del plano donde **no hay competencia abierta ni
+incumbente** — los proveedores cerrados (Circulor, Siemens, Spherity) venden el **portador**, y el
+**valor del SoH se lo pide al cliente**. **El cliente tiene que producirlo él, y no tiene con qué.**
+
+## Receta 149 — **Control de acceso como POLÍTICA CONFIGURABLE, porque el acto delegado está vencido** (EMEA / Global, y es la decisión de arquitectura que no se puede posponer)
+
+**El hecho:** el pasaporte obliga el **2027-02-18**; el **acto delegado que define quién puede leer
+los datos restringidos se debía el 2026-08-18 y no está publicado.** ⇒ **cablear niveles de
+divulgación hoy es cablear una suposición.**
+
+**Qué construir:** la política de acceso como **dato**, no como código —reglas por *(rol del
+solicitante × campo del pasaporte × base jurídica)*— evaluadas en el plano de control del EDC, que ya
+está construido para eso: `eclipse-edc/Connector` (Apache-2.0) negocia políticas de uso por contrato.
+**No hace falta inventar el mecanismo; hace falta no cablear los valores.**
+
+**Pista de diseño, y es la mejor del plano:** [`ODATANO/NIGHTPASS`](https://github.com/ODATANO/NIGHTPASS)
+(10 ★) implementa **tres niveles de divulgación** sobre un servicio SAP CAP.
+🔴🔴 **`license: null` — NO SE PUEDE TOMAR.** Léelo como **referencia de diseño** y reimplementa.
+**Escríbelo así en la propuesta: la arquitectura se inspiró en un repositorio público sin licencia y
+no se reutilizó código.**
+
+**Prueba de aceptación concreta:** cambiar el conjunto de niveles **sin recompilar y sin migrar
+datos**. Si eso no se puede, el acto delegado —cuando salga— es una reescritura.
+
+## Receta 150 — **Auditoría del gradiente de licencia ANTES de derivar: el piso de abajo prohíbe derivar** (Global, y cuesta una tarde)
+
+**El gradiente medido en este plano, de arriba abajo:** documento raíz *«Details of the Asset
+Administration Shell»* (`plattform-i40.de`) en **CC BY-ND 3.0 DE — NO DERIVATIVES**; las siete
+especificaciones `admin-shell-io/aas-specs-*` en **CC-BY-4.0** (derivable, **sin patente**); el carril
+Tractus-X/EDC/BaSyx en **Apache-2.0/MIT**; el modelo de datos del pasaporte, **sin licencia alguna**.
+
+**El procedimiento, reproducible:**
+
+1. Por cada artefacto que el diseño toque, leer el fichero de licencia **en bytes** por
+   `raw.githubusercontent.com` (🔴 **`github.com` por HTML da 403 a través del proxy**; la API y `raw`
+   funcionan).
+2. **Distinguir `NOASSERTION` de `null`.** `NOASSERTION` = hay fichero, no se reconoce ⇒ **leer y
+   resolver**. `null` = **no hay fichero** ⇒ no hay concesión, aunque el README diga que sí.
+3. Si el fichero pasa de ~10 KB, **buscar la FRASE de concesión**, no la licencia: es un dosier de
+   atribución (`aasx-package-explorer` son **64.169 B** y la concesión está en la **línea 24**).
+4. Clasificar cada pieza en **ejecutar** (basta Apache/MIT/BSD) o **derivar texto normativo** (hay que
+   mirar `ND`/`NC`).
+5. **Entregable**: una tabla de cuatro columnas —pieza, licencia medida en bytes, uso previsto
+   (ejecutar/derivar), veredicto— **con el hash de cada fichero**.
+
+🔴 **Y lleva siempre el hash, no el recuento:** en este pase dos textos MIT distintos dieron **el
+mismo 1.020 B** con hashes distintos, y la diferencia eran **cuatro comillas** (`'` contra `"`).
+**La constante de la flota es el PAR (1.020 B, `fe2a9817987f`).**
+
+## Receta 151 — **Reconciliación etiqueta-contra-portal: el deber indio es que los dos CONCUERDEN** (APAC / India)
+
+**El deber, atribuido a fuentes secundarias:** las *Battery Waste Management Rules* (2022) con su
+**enmienda de 2025-02-24** obligan a inscribirse en el **portal EPR centralizado del CPCB**
+(`eprbattery.cpcb.gov.in`); el **2026-02-18** el CPCB lanzó un **acceso único** (`epr.cpcb.gov.in`); y
+hacia **septiembre de 2026** habilitó el envío de los **datos de etiquetado**, de forma que **lo
+declarado en el portal tiene que corresponder EXACTAMENTE con la etiqueta física puesta en la
+batería.**
+
+⇒ **El entregable no es un pasaporte: es un RECONCILIADOR de dos registros que divergen.** Lado
+físico (lo que dice la etiqueta impresa, lote a lote) contra lado estatal (lo declarado en el portal).
+**Censo: `"eprbattery"` → 0 repositorios. Cero competencia abierta.**
+
+**Cableado:** el extractor de campos de documento desordenado de
+[`ShahriarBijoy/passwerk`](https://github.com/ShahriarBijoy/passwerk) (**Apache-2.0**) o el
+reconciliador de evidencia de
+[`genkidesu7/agentic-star-battery-passport-material-origin-evidence-reconciliation-agent`](https://github.com/genkidesu7/agentic-star-battery-passport-material-origin-evidence-reconciliation-agent)
+(**MIT**) como punto de partida del lado documental; el grafo de proveedor de
+[`AliceMessi/passport-graph`](https://github.com/AliceMessi/passport-graph) (**MIT**) para el lado de
+cadena. ⚠️ **Ninguno de los tres se ejecutó, los tres tienen 0 ★ y 0 forks, y los tres son punto de
+PARTIDA, no componente.**
+🔴 **No hay API pública documentada del portal del CPCB en este censo. Asumir carga manual o scraping
+autorizado, y decirlo en el presupuesto.**
+
+## Receta 152 — **North America: lo que hay que vender es la ETIQUETA, y lo que NO hay que vender es un pasaporte** (North America)
+
+**El deber, atribuido:** **no hay mandato federal** de pasaporte de batería en EE. UU. Lo que existe
+es **etiquetado**: la regla de California citada como **13 CCR § 1962.6** (*Advanced Clean Cars II*),
+para vehículos de **año-modelo 2026 en adelante**, con **QR** y datos de química, cátodo, ánodo,
+fabricante y fecha, **visible al retirar la batería del vehículo**. Las fuentes dicen expresamente que
+**no es equivalente al pasaporte completo de la UE**.
+
+⇒ **El encargo correcto es pequeño y hay que decirlo:** generación y verificación de la etiqueta
+física y del destino del QR, más la gobernanza de qué hay detrás del QR. **Censo: `"1962.6"` → 0
+repositorios.**
+🔴🔴 **Y el error que esta receta existe para evitar: vender el carril europeo a un cliente
+norteamericano.** Aquí **no hay deber de operar portador**, así que **no hay nada que federar** y el
+sustrato Tractus-X es sobredimensionamiento puro. **Si el mismo cliente vende en la UE, el encargo es
+la UE y California se cuelga detrás; si sólo vende en EE. UU., el encargo es una imprenta con
+gobernanza.**
+📌 **Para el QR en sí, la pieza ya está hecha:** `manea/dppkit` (**MIT**) emite **GS1 Digital Link**,
+que es el mismo mecanismo de canal que el pase 35 de esta KB midió convergiendo en cuatro regiones.
+
+## Receta 153 — **LATAM / Brasil: construir la espina de trazabilidad sobre el MTR que YA existe, antes de que el PL llegue** (LATAM / Brasil)
+
+**El estado, atribuido:** vigentes la **PNRS (Ley 12.305/2010)** y la **Resolución CONAMA 401/2008**;
+la **Portaria GM/MMA 1.560/2026** **mantuvo en 2026 las metas de 2025** (no hubo ronda nueva). El
+deber de **trazabilidad de dato** es el **PL 2.132/2025** —Política Nacional de Circularidad de
+Baterías de VE, con trazabilidad y REP— **aprobado en el Senado y en la Cámara: NO VIGENTE.**
+⚠️ **NO CITABLE: el `Decreto 11.413/2023`** que una fuente del sector da como el que extendió la
+logística reversa a baterías de tracción **no lo pude confirmar en fuente oficial.**
+
+⇒ **Qué proponer HOY, sin especular con la ley:** el obligado ya emite **MTR** (manifiesto de
+transporte de residuos) con trazabilidad documental. **Construir la espina de identidad de
+batería sobre el MTR existente** —serie de pack/módulo, custodia, destino— de modo que, **cuando el
+PL se regule, el registro ya exista y sólo haya que exportarlo.** El entregable es un **libro de
+custodia por número de serie**, no una plataforma.
+
+🟢 **Y no cotices esto como «LATAM va detrás» sin mirar el número.** En **este** plano Brasil va
+tercero de cinco. **Pero la flota ha falsificado ese titular tres veces en tres días** (education-p1076,
+automotive-p35, y el pase 39 de esta KB con la reforma metrológica brasileña **ya ejecutada**).
+**Mide el plano antes de ordenar las regiones.**
+
+## Receta 154 — **La puerta de los forks: un instrumento de 20 minutos antes de elegir sustrato** (Global, y es la más barata del pase)
+
+**El problema que resuelve:** esta KB lleva 40 pases diciendo que las estrellas engañan en planos
+regulados, y seguía eligiendo por estrellas.
+
+**El procedimiento:**
+
+1. Listar los candidatos a sustrato del plano.
+2. Para cada uno: `gh api -X GET search/repositories -f q="repo:<slug>"` y quedarse con
+   **`stargazers_count`, `forks_count`, `pushed_at`, `archived`, `license.spdx_id`**.
+3. Calcular **`forks/★`**.
+4. **Leer así:** `> 1,0` ⇒ fuerte señal de que **alguien está obligado a ejecutarlo en su propia
+   casa** ⇒ candidato a sustrato. **Ratio baja con forks absolutos altos** ⇒ dependencia por gestor
+   de paquetes, **no** sustrato de despliegue. **Cero forks con push reciente** ⇒ **escaparate**.
+5. **Comprobar `archived` y, si está archivado, a qué sucesor apunta su README** antes de descartar.
+
+**Los números de este plano, para calibrar:** `sldt-semantic-hub` **2,25** · `sldt-digital-twin-registry`
+**2,21** · `industry-core-hub` **1,42** · `tractusx-edc` **1,18** · `basyx-java-server-sdk` 0,91 ·
+`eclipse-edc/Connector` 0,70 · PyBaMM 0,49 · `beep` 0,43 · `cellpy` 0,39 · `BatteryML` 0,26 · **la
+capa agéntica entera: 16 repos, 2 forks.**
+
+⚠️⚠️ **Es una HIPÓTESIS con n=21 en UN plano, y trae su propio contraejemplo:
+`eclipse-edc/Connector` está a 0,70 y es indiscutiblemente software que se ejecuta en casa.** **El
+cociente detecta despliegue obligatorio sólo cuando la audiencia curiosa es pequeña. Úsalo como
+filtro de primer paso, nunca como criterio único.**
+
+## Qué **no** proponer en este plano (medido en el pase 40)
+
+1. 🔴 **No propongas `eclipse-tractusx/digital-product-pass` como base.** Es la implementación de
+   referencia del pasaporte de batería y está **archivada desde 2025-09-18**. Su README apunta a
+   `industry-core-hub`. Tampoco `eclipse-tractusx/sldt-semantic-hub` (archivado) ni
+   `admin-shell-io/aasx-package-explorer` (archivado 2024-04-16) como componentes vivos.
+2. 🔴 **No propongas `microsoft/BatteryML` como motor de SoH.** MIT y 790 ★, pero **archivado** y sin
+   push desde **2024-12-18**. Y **no implementa el Anexo VII** — ninguno de los cuatro grandes lo hace.
+3. 🔴 **No tomes `batterypass/BatteryPassDataModel` como dependencia.** 71 ★ y **`license: null`**:
+   **doce rutas de licencia a 404**. El README declara CC-BY-4.0 **en prosa** y enlaza a
+   `creativecommons.org`. **Proyecto concluido en abril de 2025 y modelo vivo mudado a
+   `git.gefeg.com` (inalcanzable desde aquí).** Úsalo como **referencia documental**, citado como tal.
+4. 🔴 **No tomes `ODATANO/NIGHTPASS` ni `nemata-xyz/eu-compliance-mcp` ni `Batteriepasswerk/.github`:
+   los tres `license: null`.** El primero es la mejor pista de diseño del plano y aun así **no se
+   puede reutilizar**.
+5. 🔴 **No tomes `quantitychars/passportAI` como componente de producto:** **CC-BY-4.0 sobre código**,
+   sin concesión de patente y contra la recomendación expresa de Creative Commons.
+6. 🔴 **No metas `energywebfoundation/battery-passport-vc-schema` en un producto cerrado:**
+   **GPL-3.0** — copyleft vírico, **para un esquema**.
+7. 🔴 **No derives texto del documento raíz del AAS**: *«Details of the Asset Administration Shell»*
+   es **CC BY-ND** (no derivados). Deriva del código (Apache/MIT) o de las especificaciones
+   (CC-BY-4.0), no de él. ⚠️ **Atribuido, leído dentro del fichero de un tercero.**
+8. 🔴 **No prometas un cálculo de SoH certificable.** La única pieza abierta que dice implementar el
+   Anexo VII —`besslib`— **publica sus propios fracasos** y su autor dice que **no certifica**. **El
+   SoH de este deber no tiene oráculo abierto validado, y prometerlo es prometer lo que no existe.**
+9. 🔴 **No vendas el carril europeo en North America ni en China.** No hay deber de operar portador en
+   ninguna de las dos: NA es etiqueta física con QR, China es **seguridad** (GB 38031-2025, **cero
+   repositorios**). **Sobredimensionamiento garantizado.**
+10. 🔴 **No afirmes que el pasaporte se aplazó.** Lo que se aplazó **dos años** es la **diligencia
+    debida** (Reglamento (UE) 2025/1561). **La fecha del pasaporte, 2027-02-18, sigue en pie.** Es el
+    error de lectura más probable de todo este plano.
+11. ⚠️ **No cites ninguna cifra de tamaño del mercado del pasaporte de batería.** No extraje ninguna a
+    propósito. **Cotiza contra el parque de baterías de más de 2 kWh del cliente y contra el número de
+    proveedores a los que hay que recabar datos.**
