@@ -2654,3 +2654,105 @@ derramado sobre su código.** Ver `repos/foundations.md` y `repos/trending.md` d
 - **El sesgo del canal:** el censo es **sólo-GitHub**, y en este plano eso está medido como un
   defecto real, no teórico: **el modelo de datos vivo se mudó a `git.gefeg.com`** (ver
   `repos/trending.md`).
+
+## 🛡️ Pase 41 (2026-12-08) — el deber que recae sobre la CAPA AGÉNTICA MISMA: **el primer plano de esta KB donde la pregunta no es si existe un agente, sino si se le PERMITE ACTUAR — y la rodaja eléctrica del deber es CERO repos sobre 2.851**
+
+**Plano del pase:** la **gobernanza obligatoria de la IA en la operación eléctrica**. En EMEA, el
+**Anexo III, punto 2 (infraestructura crítica) del AI Act, Reglamento (UE) 2024/1689**, con el alto
+riesgo desplazado al **2027-12-02** por el *Digital Omnibus* (**Reglamento (UE) 2026/1744**); en North
+America, la **escala de automatización de la NERC**. **Es el primer plano de los 41 en que el deber no
+recae sobre un dato, un fichero, un contador, una etiqueta ni un hecho físico, sino sobre el AGENTE.**
+
+> ⚠️ **Todo el texto regulatorio de este pase es ATRIBUIDO, NO LEÍDO.** `eur-lex.europa.eu`,
+> `www.nerc.com`, `www.ferc.gov` y `www.iea.org` dieron **HTTP 000** — **duodécima pasada consecutiva
+> de la flota**. Los **repositorios, licencias, estrellas, forks y fechas de push los medí yo** contra
+> la GitHub REST API el **2026-12-08**, y toda URL está re-resuelta por **exit code de `git ls-remote`**
+> (20 vivas, 0 muertas, 1 control inventado a exit=128).
+
+> 📌 **Autoría, para no vender como nuevo lo que ya estaba:** el plano **regulatorio** del AI Act lo
+> abrió el **pase 16 (2026-11-24)** y pases posteriores fijaron la distinción `2024/1689` (el AI Act)
+> contra `2026/1744` (el que mueve las fechas). **Lo que aporta el pase 41 es el CENSO, que nadie había
+> hecho: `"EU AI Act"` no aparecía NI UNA VEZ en toda esta KB antes de hoy.**
+
+### La inversión: por primera vez el deber es HORIZONTAL, y eso da la vuelta a la forma del censo
+
+| Consulta | Repos |
+|---|---|
+| `"EU AI Act"` | **2.851** |
+| `"AI Act" compliance` | 1.450 |
+| `"2024/1689"` | 106 |
+| `"agentic" "power grid"` | 94 |
+| `"NERC CIP"` | 47 |
+| `"Regulation (EU) 2024/1689"` | 36 |
+| `"EU AI Act" "Annex III"` | 33 |
+| `"Digital Omnibus"` | 17 |
+| `"human-in-the-loop" "power system"` | 13 |
+| `"PL 2338"` | 6 |
+| **`"EU AI Act" energy`** | **6** |
+| **`"EU AI Act" grid`** | **5** |
+| **`"AI Act" "critical infrastructure"`** | **1** |
+| **`"EU AI Act" electricity`** | **0** |
+
+🥇🥇🥇 **Los 40 pases anteriores censaron deberes ESTRECHOS y encontraron tier abierto CERO. Este es el
+primer deber HORIZONTAL: el tier es el MAYOR jamás medido en esta KB (2.851) y la intersección con el
+sector son DIEZ repositorios —el 0,35 %—, con la rodaja `electricity` en CERO.** ⇒ **misma conclusión
+comercial que siempre (no hay nada que forkear) por la causa OPUESTA.** El detalle del §190 y sus
+consecuencias de cotización están en `intel/market.md`, celda `Global`.
+
+### La capa agéntica del plano: los DIEZ de la intersección, y su perfil es uniforme
+
+| Repo | ★ | Lic. | forks | push |
+|---|---|---|---|---|
+| [`middesurya/Atheos`](https://github.com/middesurya/Atheos) | 1 | **ninguna** | 0 | 2026-01-16 |
+| [`alanmossinger/forecast-to-dispatch`](https://github.com/alanmossinger/forecast-to-dispatch) | 1 | **MIT** | 0 | 2026-11-11 |
+| [`cvas-544/beyondWatt`](https://github.com/cvas-544/beyondWatt) | 1 | **ninguna** | 0 | 2026-06-28 |
+| [`Taurus-Ai-Corp/GRIDERA`](https://github.com/Taurus-Ai-Corp/GRIDERA) | 1 | NOASSERTION | 0 | 2026-09-08 |
+| [`ioanaromanescu/AIActEnergy`](https://github.com/ioanaromanescu/AIActEnergy) | 0 | **ninguna** | 0 | 2026-08-30 |
+| [`tomgray98/eu-ai-act-energy-compliance-assessment`](https://github.com/tomgray98/eu-ai-act-energy-compliance-assessment) | 0 | **ninguna** | 0 | 2026-06-10 |
+| [`SamsonOluwaseun/ai_governance_framework`](https://github.com/SamsonOluwaseun/ai_governance_framework) | 0 | **MIT** | 0 | 2026-08-16 |
+| [`Vidura-Wijekoon/GovGridMARL`](https://github.com/Vidura-Wijekoon/GovGridMARL) | 0 | **MIT** | 0 | 2026-11-06 |
+| [`praveenbyrisetty/AI-GRID`](https://github.com/praveenbyrisetty/AI-GRID) | 0 | **MIT** | 0 | 2026-11-25 |
+| [`AugustineOzor/union-grid-ai-risk-impact-assessment-`](https://github.com/AugustineOzor/union-grid-ai-risk-impact-assessment-) | 0 | **ninguna** | 0 | 2026-10-15 |
+
+🔴 **Máximo 1 ★. CERO forks en 10 de 10. Cinco de diez SIN NINGÚN fichero de licencia.** ⇒ **no es un
+tier: es un hueco con diez señales de humo.** 🔵 **Y refina el hallazgo del pase 40: allí la capa
+agéntica «existía y nadie la ejecutaba» (16 artefactos, 2 forks entre todos). Aquí son 10 artefactos y
+CERO forks entre todos. Segunda confirmación de que el FORK, no la estrella, es lo que distingue un
+tier real de un cementerio de proyectos personales.**
+
+### Lo que sí es tomable, y viene del tier HORIZONTAL (no del sector)
+
+| # | Repo | Lic. | ★ | forks | push | Para qué sirve en este plano |
+|---|---|---|---|---|---|---|
+| 1 | [`saberfazliahmadi/eu-trustworthy-llm-stack`](https://github.com/saberfazliahmadi/eu-trustworthy-llm-stack) | **MIT** | 6 | — | 2026-11-22 | Andamiaje de *stack* LLM alineado al AI Act; el punto de partida permisivo menos malo |
+| 2 | [`nhomyk/eu-ai-act-check-action`](https://github.com/nhomyk/eu-ai-act-check-action) | **MIT** | 4 | — | 2026-09-14 | *GitHub Action* de comprobación: sirve como **puerta de CI** del cumplimiento |
+| 3 | [`oliverschmidtprietz/EU-AI-Act-High-Risk-Classifier`](https://github.com/oliverschmidtprietz/EU-AI-Act-High-Risk-Classifier) | **AGPL-3.0** | 1 | — | 2026-06-03 | Rúbrica de clasificación de alto riesgo. ⚠️ **AGPL: aíslala tras un límite de proceso, nunca la enlaces** |
+| 4 | [`el1ght/aulite`](https://github.com/el1ght/aulite) | **NOASSERTION** | 219 | — | 2026-06-14 | El más estrellado del tier Anexo III. ⚠️ **Sin licencia utilizable: mídelo, no lo tomes** |
+| 5 | [`brandonmuch/model-risk-ai-act-register`](https://github.com/brandonmuch/model-risk-ai-act-register) | **ninguna** | 1 | — | 2026-10-28 | Forma de un **registro de riesgo de modelos**; útil como ESQUEMA, no como código |
+
+🔵 **El patrón de siempre, una vez más: el único artefacto con estrellas de verdad (219) es
+NOASSERTION, y los dos licenciables permisivamente tienen 6 y 4 ★.**
+
+### La capa agéntica eléctrica REAL de la KB, re-medida (no es hallazgo mío: la trajo el pase 38)
+
+`Power-Agent` sigue siendo la única capa agéntica eléctrica seria y licenciable de esta KB, y la
+re-mido para dejar la serie temporal limpia:
+
+| Repo | Lic. | ★ | forks | push |
+|---|---|---|---|---|
+| [`Power-Agent/PowerMCP`](https://github.com/Power-Agent/PowerMCP) | **MIT** | 250 | 72 | 2026-12-04 |
+| [`Power-Agent/PowerSkills`](https://github.com/Power-Agent/PowerSkills) | **MIT** | 93 | 25 | 2026-10-24 |
+| [`Power-Agent/PowerFM`](https://github.com/Power-Agent/PowerFM) | **MIT** | 59 | 7 | 2026-10-24 |
+| [`Power-Agent/PowerAgentBench`](https://github.com/Power-Agent/PowerAgentBench) | **MIT** | 53 | 10 | 2026-11-02 |
+| [`Power-Agent/PowerWF`](https://github.com/Power-Agent/PowerWF) | **MIT** | 45 | 6 | 2026-11-12 |
+
+🥇 **La lectura que une las dos tablas, y es el encargo:** existe una capa agéntica eléctrica **MIT y
+viva** (`Power-Agent`, 500 ★ sumadas, 120 forks) y existe un deber **en vigor con fecha** sobre esa
+capa. **Lo que NO existe es el puente: el artefacto que declara en qué nivel de autonomía opera cada
+función y deja evidencia de ello.** Ese puente es `Receta 156`, y su hueco está medido arriba: diez
+repos, cero forks.
+
+🔴 **Punto ciego sólo-GitHub, pagado otra vez:** el **GridMind** de **Argonne** no está en GitHub con
+ese nombre (`"GridMind"` → cuatro repos ajenos de 0–1 ★ sin licencia) y **`AgentiGrid` no publica
+código** (dos *papers* de arXiv sin enlace a repositorio). ⇒ **la capa agéntica institucional de este
+plano vive en PAPELES, no en repositorios medibles.**

@@ -2315,3 +2315,81 @@ al lado».**
    proveedores chinos, coreanos, japoneses ni indios, y su ausencia aquí no es evidencia de nada.**
 4. ⚠️ **El modelo de los siete submodelos AAS de marzo de 2026 es la pieza que, si existe, cambia el
    dimensionado del encargo. Está SIN LOCALIZAR.**
+
+## 🛡️ Pase 41 (2026-12-08) — la vertical del deber sobre la capa agéntica **no es una plataforma, ni un registro, ni un libro mayor, ni un bróker, ni un fichero de modelo, ni un certificado de aprobación, ni un operador de espacio de datos: es una FRONTERA DE AUTORIDAD DENTRO DE LA SALA DE CONTROL**; y la **vigesimotercera** confirmación de que no hay ERP de utility abierto
+
+**La serie de este fichero, que ya es el activo más útil que tiene:** pase 36 → bróker de
+consentimiento · pase 37 → registro público al que se envía · pase 38 → fichero de modelo que se
+entrega al operador de red · pase 39 → certificado de aprobación custodiado por un organismo notificado
+· pase 40 → operador de espacio de datos con mercado de aplicaciones certificadas · **pase 41 → una
+FRONTERA DE AUTORIDAD: el registro de qué recomendó el agente, qué autorizó la persona y qué hizo el
+sistema.**
+
+🥇🥇🥇 **El artefacto de cumplimiento de este plano no es un fichero ni un hecho físico: es una
+DECISIÓN CON TRAZA.** El automotive-p1078 estableció el **§174** (preguntar si el artefacto de
+cumplimiento es un fichero o un hecho físico, porque de eso depende si habrá tier abierto).
+***!!! §192 — HAY UNA TERCERA CATEGORÍA, Y ES LA DE ESTE PLANO: EL ARTEFACTO DE CUMPLIMIENTO ES UN
+REGISTRO DE AUTORIDAD. No es un fichero que se entrega ni un hecho que se comprueba: es la prueba de
+que una PERSONA autorizó lo que la máquina propuso. Y tiene una propiedad comercial propia: no se
+puede comprar hecho, porque depende del organigrama del cliente, de sus procedimientos de operación y
+de su matriz de delegación. ⇒ En deberes-fichero el trabajo es INTEGRACIÓN; en deberes-hecho-físico es
+CONSTRUCCIÓN; en deberes-registro-de-autoridad es CONSULTORÍA DE PROCESO con un artefacto de software
+pequeño colgando. Es el que peor se cotiza por hora de ingeniería y el que mejor se cotiza por
+riesgo evitado. !!!***
+
+### El incumbente, y está cerrado por los dos lados
+
+**No hay vertical abierta que ocupe esta frontera.** Quien la ocupa hoy es la combinación de:
+
+| Capa | Quién la ocupa | Abierto |
+|---|---|---|
+| Sala de control (dónde ocurre la decisión) | el **EMS / ADMS / SCADA** del fabricante | ❌ cerrado |
+| Registro de riesgo de modelos y evidencia | la herramienta de **GRC** corporativa | ❌ cerrado |
+| Nivel de autonomía por función | **nadie: no existe el campo** | — |
+
+🔴 **La fila que importa es la tercera: el concepto que el deber exige —«en qué nivel de automatización
+opera esta función y con qué evidencia»— NO TIENE CAMPO en ningún sistema, ni abierto ni cerrado.** Eso
+es lo que hace que este plano sea vendible a pesar de no tener sustrato: **no se compite contra un
+producto, se compite contra la ausencia de un concepto.**
+
+### Los vendedores que esta KB ya conoce, y qué cambia aquí
+
+Los nombres que aparecen una y otra vez en el mercado APAC de IA aplicada a *utilities* —**Siemens**,
+**GE**, **Schneider Electric**, **ABB**, **Honeywell**, **IBM**, **Microsoft**, **Oracle**, **Enel**—
+son **los dueños del EMS/ADMS**, es decir **los dueños del sitio donde ocurre la decisión**. ⚠️
+**Secundario (informe de investigación de mercado).** 📌 **Consecuencia de encargo: la frontera de
+autoridad se implementa SOBRE el producto del incumbente, no en su lugar. Cualquier propuesta que
+suene a «reemplazamos tu EMS» muere en la primera reunión; la que funciona es «instrumentamos tu EMS
+para que puedas demostrar quién autorizó qué».** 🔵 **`Power-Agent/PowerMCP` es exactamente el punto de
+intercepción donde eso se puede hacer sin tocar el EMS.**
+
+### Alianzas y movimientos del plano (todo secundario)
+
+- **EMEA:** declaración de intenciones entre **catorce asociaciones industriales europeas**, con un
+  **acuerdo modelo previsto para el segundo semestre de 2026**; y una alianza de *utilities* y empresas
+  tecnológicas para descarbonizar los centros de datos de la UE. ⚠️ **Los miembros concretos no se
+  identificaron en las fuentes.**
+- **APAC:** **Honeywell + TCS** (febrero de 2026), operaciones autónomas con **India como primer
+  mercado**. 🔵 **Es el movimiento más revelador del plano: se vende AUTONOMÍA donde el deber de
+  gobernanza todavía no existe. El orden de llegada es producto primero, deber después.**
+- **LATAM:** **Atlas Renewable Energy**, **ODATA**, **Voltron Technology** en el BRAVO Symposium 2026.
+
+### 🔴 Vigesimotercera confirmación: no hay ERP de *utility* abierto
+
+Lo volví a comprobar en este pase por la vía del prompt (`open source platform energy ERP CRM MIT
+Apache`) y el resultado es el de siempre, con un matiz nuevo:
+
+- **`opentaps`** —el único ERP/CRM que apuntó a energía— **pivotó a *smart energy* y abandonó el
+  desarrollo ERP**; su `opentaps_seas` es **LGPL-3.0** y **no recibe push desde 2024-02-07**.
+- **`Dolibarr`**, **`metasfresh`**, **`Odoo`**, **`ERPNext`** siguen siendo **ERP genéricos sin dominio
+  eléctrico**, y los dos últimos arrastran el defecto de etiqueta de licencia que esta KB ya catalogó.
+- **`VOLTTRON`** (Apache-2.0, del Pacific Northwest National Laboratory) **no es un ERP**: es una
+  plataforma de datos de energía con MODBUS y BACnet. ⚠️ **Y su `slug` de Eclipse tiene 0 ★ — ver la
+  trampa de identidad en `repos/foundations.md`.**
+- La capa comercial de integración (**`energy.platform` de Cloudflight**) **no es open source** y se
+  conecta a Odoo, Dynamics o SAP por REST.
+
+📌 **Veintitrés pases diciendo lo mismo ya no es un hallazgo: es una característica del mercado. La
+conclusión operativa no cambia — en energía no se parte de un ERP vertical, se parte de la plataforma
+de dominio y el ERP se integra — y conviene decirlo en la primera reunión en vez de descubrirlo en la
+tercera.**

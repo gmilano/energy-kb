@@ -5605,3 +5605,122 @@ el parque y contra la cadena de proveedores, nunca contra «el mercado del pasap
 🔵 **Las únicas cifras de adopción que esta KB considera citables siguen siendo las de uso, no las de
 tamaño** (p. ej. el **33 %** de adopción de IA en energía que la IEA cita vía ADB, y que tampoco es
 de este plano).
+
+## T266 — 🥇🥇🥇 **EL DEBER SE MUDÓ AL AGENTE: PRIMER PLANO EN 41 PASES DONDE LO REGULADO ES SI LA MÁQUINA PUEDE ACTUAR** (pase 41, 2026-12-08)
+
+Cuarenta planos regularon un **dato**, un **fichero**, un **contador**, una **etiqueta** o un **hecho
+físico**. El Anexo III punto 2 del AI Act regula **la capa agéntica misma**. ⇒ **la pregunta de esta KB
+cambia de «¿existe un agente abierto para este deber?» a «¿se le PERMITE actuar, y con qué
+evidencia?»**, y el entregable deja de ser un agente para ser la **frontera de autoridad** que lo
+rodea. 📌 **Consecuencia de catálogo: los censos de capa agéntica de los pases 34-40 medían OFERTA; en
+este plano hay que medir PERMISO, y son instrumentos distintos.**
+
+## T267 — 🥇🥇🥇 **§190: EN UN DEBER HORIZONTAL EL TIER ABIERTO ES ENORME Y LA RODAJA SECTORIAL ES CERO — COTIZA LA INTERSECCIÓN, NUNCA EL TOTAL** (pase 41, 2026-12-08)
+
+Medido el 2026-12-08: `"EU AI Act"` → **2.851** repos, el tier más grande jamás censado en esta KB.
+`"EU AI Act" energy` → **6**; `"EU AI Act" grid` → **5**; `"AI Act" "critical infrastructure"` → **1**;
+**`"EU AI Act" electricity` → 0.** Tras deduplicar: **10 repositorios, el 0,35 % del tier.**
+⇒ **misma conclusión comercial que un deber estrecho (nada que forkear) por la causa OPUESTA.**
+***!!! Y cambia la naturaleza del trabajo: en un deber estrecho el cliente forkea el único lector que
+existe ⇒ INTEGRACIÓN; en un deber horizontal toma un registro de cumplimiento genérico y hay que
+ENSEÑARLE ELECTRICIDAD ⇒ DOMINIO, que se cotiza más alto. !!!*** 🔴 **Una propuesta que diga «2.851
+repos implementan el AI Act» está vendiendo una población sin una sola línea de electricidad.**
+
+## T268 — 🥇🥇 **CERO FORKS EN 10 DE 10: SEGUNDA CONFIRMACIÓN DE QUE EL FORK DISTINGUE UN TIER REAL DE UN CEMENTERIO** (pase 41, 2026-12-08)
+
+Los diez repositorios de la intersección: **máximo 1 ★, CERO forks los diez, cinco sin fichero de
+licencia.** El pase 40 midió lo mismo en otro plano (16 artefactos, **2** forks entre todos) y concluyó
+que *«existe con cero forks» es comercialmente idéntico a «no existe»*. **Aquí el fork total es CERO
+exacto.** 📌 **La estrella mide atención; el fork mide uso. En planos regulados sólo el segundo informa,
+y es gratis de medir en el mismo `search/repositories` que ya se está llamando.**
+
+## T269 — 🔴🔴 **UNA FRASE DE ESTA KB SOBRE LA NERC ESTABA MAL: NO PROHÍBE LA AUTONOMÍA, LA ESCALA** (pase 41, 2026-12-08)
+
+Esta KB repetía que *«la guía de la NERC insiste en que la IA debe ser soporte a la decisión, no control
+autónomo»*. El *agenda package* del **RSTC del 2026-03-11** describe un *white paper* de adopción de
+IA/ML que propone **un modelo de madurez y una escala de automatización que va DESDE el soporte a la
+decisión HASTA la operación autónoma ACOTADA**. ⇒ **la NERC GRADÚA la autonomía.** 📌 **La prensa aplanó
+una ESCALA en una PROHIBICIÓN y esta KB lo copió sin medirlo. Decirle a un cliente norteamericano «la
+NERC no te deja automatizar» es falso y además mata el encargo: lo facturable es situar cada función en
+un nivel y justificarlo.** ⚠️ **Atribuido, no leído (`www.nerc.com` → HTTP 000).**
+
+## T270 — 🥇 **LA VÍA DE VOLUNTARIO A OBLIGATORIO ESTÁ ABIERTA EN NORTH AMERICA, Y NADIE LA MIRABA** (pase 41, 2026-12-08)
+
+En el mismo documento: el grupo de trabajo recomendó que se desarrollen **Standard Authorization
+Requests (SAR)** *además de* una *reliability guideline*. ⇒ **el deber norteamericano sobre la capa
+agéntica puede pasar de guía a NORMA EXIGIBLE.** ⚠️ **El estado posterior a marzo de 2026 NO está
+verificado** y es la nominación 1 del pase 42. 🔵 **Contraste con automotive-p1078, donde el regulador
+proponía RETROCEDER: aquí la dirección es la contraria, hacia más obligación.**
+
+## T271 — 🥇 **LOS DOS REGULADORES SE MUEVEN EN DIRECCIONES OPUESTAS, Y UNO YA EJECUTÓ SU RETROCESO** (pase 41, 2026-12-08)
+
+**EMEA retrocedió y lo hizo LEY:** el *Digital Omnibus on AI*, **Reglamento (UE) 2026/1744**
+(🆕 publicado **2026-07-24**, en vigor **2026-07-27**), movió el alto riesgo del **Anexo III de
+2026-08-02 a 2027-12-02**, y 🆕 **el Anexo I de 2027-08-02 a 2028-08-02** — dato que **no estaba en esta
+KB**. **El artículo 50 (transparencia) NO se aplazó: rige desde 2026-08-02.** 🔵 **Compárese con
+automotive-p1078, donde la NHTSA sólo PROPUSO aplazar FMVSS 127: allí era una propuesta, aquí es
+derecho vigente.** 📌 **Patrón de flota que ya se puede nombrar: en 2026 los reguladores de IA y de
+seguridad están aplazando, y la diferencia vendible es si el aplazamiento está PROPUESTO o PROMULGADO.**
+⚠️ **Secundario: `eur-lex.europa.eu` → HTTP 000.**
+
+## T272 — 🥇🥇🥇 **§187: LA IDENTIDAD DE UNA LICENCIA ES SU HASH CON LOS BLANCOS COLAPSADOS; LAS DOS REGLAS PREVIAS DE LA FLOTA ESTABAN MAL EN DIRECCIONES OPUESTAS** (pase 41, 2026-12-08)
+
+Nueve ficheros MIT de nueve dueños sin relación: **seis longitudes crudas (1.057–1.079 B), nueve hashes
+crudos.** Quitando título y copyright: **los nueve dan 1.023 B en DOS clases de hash.** Las 24
+diferencias entre las dos clases son **todas intercambios espacio↔salto de línea** — el mismo texto con
+otra columna de ajuste, con longitud idéntica porque **espacio y salto pesan un byte cada uno**.
+**Colapsando los blancos: 9 de 9 → 1.020 B / `fe2a9817987f`**, exactamente la constante heredada.
+***!!! El recuento de bytes SUB-distingue (invariante al re-ajuste); el hash orientado a línea
+SOBRE-distingue (sensible a un re-ajuste semánticamente nulo). COLAPSA, LUEGO HASHEA. !!!***
+📌 **Resuelve la disputa automotive p34 («no reproducible») contra p35 («local a su muestra, 12 B de
+título») sin dar la razón a ninguno: las dos eran artefactos de una normalización orientada a línea.**
+⚠️ **Equivalencia con el módulo heredado ARGUMENTADA, no EJECUTADA.**
+
+## T273 — 🥇 **§188: SONDEA LAS LICENCIAS EN ORTOGRAFÍA BRITÁNICA — Y ANTE DESACUERDO API-CONTRA-FICHERO, CLONA** (pase 41, 2026-12-08)
+
+`rebase-energy/energydatamodel` (100 ★): la API dice **MIT**, `pyproject.toml` dice MIT, y **9 rutas
+canónicas × 3 ramas dieron 404 en todas.** El fichero existe y se llama **`LICENCE.md`** — ortografía
+británica **y** extensión `.md`. **Lo resolví clonando.** 📌 **PRIMERA entrada de esta KB donde el
+defecto de licencia está en el INSTRUMENTO y no en el repositorio: el pase 40 catalogó ocho causas
+todas atribuibles al repo; ésta es de signo contrario.** **Añade `LICENCE{,.md,.txt}` a toda sonda.**
+
+## T274 — 🔴🔴 **§189: `curl -s -o FICHERO` ESCRIBE EL ERROR DENTRO DEL FICHERO, Y ASÍ EL INSTRUMENTO SE FABRICA DATOS** (pase 41, 2026-12-08)
+
+Tres ficheros de **14 bytes** con el contenido literal **`404: Not Found`** entraron en mi propia pasada
+de directorio como una **clase de licencia de 14 B / `d5558cd419c8` con tres miembros** — bien formada y
+completamente falsa. 📌 **Filtra por código HTTP EN EL MOMENTO DE ESCRIBIR, o borra el fichero si no es
+200.** 🔵 **Es la primera vez en esta KB que el dato defectuoso lo produjo el instrumento y no la
+fuente, y la flota hace pasadas de directorio en TODAS las industrias.**
+
+## T275 — 🥇 **§191: «LATAM VA DETRÁS» ES FALSA COMO LEY GENERAL Y VERDADERA EN ESTE PLANO — MÍDELO POR PLANO** (pase 41, 2026-12-08)
+
+En dos días la flota falsificó «LATAM va detrás» **dos veces** (education-p1076: Brasil 18 meses por
+delante de Europa; automotive-p1078: Brasil arranca dos años antes que China y tres antes que EE. UU.).
+**En este plano LATAM va última de verdad:** el **PL 2338/2023 NO es ley** (Senado **2024-12-10**,
+parado en la Cámara esperando informe del relator), así que es **la única de las cuatro regiones sin
+ningún instrumento de IA vinculante**. ⇒ **el encargo LATAM aquí es cumplimiento EUROPEO ejecutado desde
+LATAM, sobre base LGPD.** 📌 **No sustituyas un prejuicio por el prejuicio contrario: mide por plano.**
+🔵 **Y el factor que explica el tamaño del censo no es la economía, es la VIGENCIA: el instrumento en
+vigor da 36 repos bajo su número, el parado da 6.**
+
+## T276 — 🥇 **EL DEBER DE APAC NO ES UNA PROHIBICIÓN: ES UN CATÁLOGO DE 51 ESCENARIOS AL QUE SE POSTULA** (pase 41, 2026-12-08)
+
+La **NEA** china publicó una lista de **51 escenarios de aplicación de «alto valor»** en **ocho sectores
+núcleo** (redes, renovables, hidroeléctrica, térmica, carbón, petróleo y gas entre ellos), y **las
+empresas pueden aliarse con proveedores de IA y presentar propuestas a pilotos respaldados por el
+Estado**. 📌 **Es la única de las cuatro regiones donde el deber de IA viene con vía de financiación y
+formato de postulación — un pliego abierto, no un riesgo.** ⚠️⚠️ **LA FECHA ESTÁ EN CONFLICTO DE TRES
+VÍAS (2026-04-08 conjunto NDRC+NEA+MIIT+ADN, contra una publicación de «mayo», contra el SCMP que sitúa
+la lista DESPUÉS del plan de mayo). NO LA CITES.** 🔵 **Y el ADB da **33 %** de adopción de IA en energía
+citando IEA 2025, atribuyéndolo entre otras causas a la «falta de política, gobernanza y estándares»
+— que es exactamente el plano de este pase, dicho por un banco de desarrollo.**
+
+## T277 — 🔴 **TRES TIPOS DE DEBER SEGÚN SU CENSABILIDAD, Y DOS DE LAS CUATRO REGIONES CAEN FUERA DEL INSTRUMENTO** (pase 41, 2026-12-08)
+
+Esta KB sabía que **el NÚMERO de instrumento mide cumplimiento y el SUSTANTIVO COMÚN mide capacidad**
+(education-p1076, automotive-p1078). **Falta un tercer caso, y en este plano son la mitad de las
+regiones:** deberes **sin identificador citable**. EMEA tiene número (`2024/1689` → 106 repos) y Brasil
+tiene número (`PL 2338` → 6). **North America tiene una GUÍA sin número y APAC un CATÁLOGO sin
+identificador** ⇒ **su censo de cumplimiento no es cero: es IMPOSIBLE DE FORMULAR.** 📌 **Dilo así en la
+propuesta. «No encontramos repositorios» y «el deber no admite censo» son afirmaciones distintas, y la
+segunda es la honesta en dos de las cuatro regiones de este plano.**

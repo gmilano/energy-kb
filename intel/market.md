@@ -1668,6 +1668,42 @@ empujado por centros de datos de IA; la guía de la **NERC** insiste en que la I
 la decisión, no control autónomo**; y el informe de legislación de la **NCSL** de abril de 2026
 describe el panorama federal y estatal de IA y energía a febrero de 2026. ⚠️ **Secundarias.**
 
+#### 🛡️ Pase 41 (2026-12-08) — North America · el deber sobre la capa agéntica: **la región NO tiene instrumento con número, y la frase que esta KB repetía sobre la NERC está MAL: no prohíbe la autonomía, la ESCALA**
+
+🔴🔴 **CORRECCIÓN A UN TEXTO DE ESTA PROPIA KB (pase 40, región North America, y de ahí hacia atrás).**
+Esta KB afirmaba: *«la guía de la **NERC** insiste en que la IA debe ser **soporte a la decisión, no
+control autónomo**»*. **Eso es una simplificación de prensa que heredamos.** El *agenda package* del
+**RSTC del 2026-03-11** describe un *white paper* de adopción de IA/ML que propone **un modelo de
+madurez y una ESCALA DE AUTOMATIZACIÓN que va DESDE el soporte a la decisión HASTA la OPERACIÓN
+AUTÓNOMA ACOTADA** (*bounded autonomous operation*). ⇒ **La NERC no excluye la autonomía: la gradúa.**
+📌 **La prensa aplanó una ESCALA en una PROHIBICIÓN, y esta KB lo copió.** Decirle a un cliente
+norteamericano «la NERC no te deja automatizar» es falso y además destruye el encargo: lo que la NERC
+pide es **situar cada función en un nivel y justificarlo**, que es trabajo facturable.
+⚠️ **Atribuido al *agenda package*, NO leído: `www.nerc.com` dio HTTP 000.**
+
+🥇 **Y en el mismo documento está el reloj que nadie ha mirado:** el grupo de trabajo recomendó que se
+desarrollen **Standard Authorization Requests (SAR)** *además de* una *reliability guideline*. ⇒ **la
+vía de lo VOLUNTARIO a lo OBLIGATORIO está abierta en North America.** ⚠️ **El estado posterior a
+marzo de 2026 NO lo verifiqué** — es la nominación 1 del pase 42.
+
+**Censo de la región, y el resultado ES el hallazgo: no hay nada que censar.** A diferencia de EMEA,
+esta región **no tiene instrumento con número** para este plano: su deber es una **guía voluntaria**.
+`"NERC CIP"` → **47 repos**, pero miden **ciberseguridad, no IA**. ⇒ **donde el deber es una guía sin
+número, el censo de cumplimiento no es cero: es IMPOSIBLE DE FORMULAR.** 📌 **Tercer modo de la regla
+de censos de la flota: el NÚMERO mide cumplimiento, el SUSTANTIVO mide capacidad, y la AUSENCIA DE
+NÚMERO significa que el deber todavía no es censable.**
+
+**Contexto de demanda (secundario, y amplía la serie que ya traía esta KB):** la **EIA** proyecta
+**4.195 TWh (2025) → 4.268 TWh (2026) → 4.391 TWh (2027)**. El informe de la **NCSL de abril de 2026**
+describe el panorama legislativo de IA y energía a febrero de 2026 y menciona una **moratoria federal
+propuesta sobre normas estatales de IA (10 años)** que figuró en borradores tempranos de la ley de
+presupuesto. ⚠️ **Su estado final no lo verifiqué; si sigue viva, cambia quién regula este plano.**
+
+🔵 **Dato de canal que vale para la región:** la **FERC** publicó en **julio de 2026** un documento
+titulado *«Beyond Black Boxes: AI Agents That Program the Tools of Grid Planning»*. **Es la primera vez
+que esta KB ve a un REGULADOR eléctrico publicando sobre agentes.** ⚠️ **`www.ferc.gov` → HTTP 000: no
+lo leí.** **Leerlo es nominación del pase 42.**
+
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -3654,6 +3690,59 @@ atribuye la adopción desigual a los requisitos de seguridad de infraestructura 
 gobernanza fragmentada y el **intercambio de datos limitado** — que es exactamente lo que un espacio
 de datos de pasaporte intenta resolver.
 
+#### 🛡️ Pase 41 (2026-12-08) — EMEA · el deber sobre la capa agéntica: **la única región con el deber EN VIGOR y con fecha; y por primera vez esta KB mide el GOLFO, donde una cláusula de PPA mata el caso de negocio**
+
+**Aclaración de autoría primero, para no vender como nuevo lo que ya estaba:** el plano regulatorio del
+**AI Act** lo abrió el **pase 16 (2026-11-24)** en esta misma región, y pases posteriores ya fijaron que
+**`2024/1689` es el AI Act** y **`2026/1744` es el Digital Omnibus que mueve las fechas**. **Lo que
+aporta el pase 41 NO es la norma: es el CENSO, que nadie había hecho** (ver la celda `Global`).
+
+**Fechas, consolidadas y con lo que añado marcado:** el **Digital Omnibus on AI, Reglamento (UE)
+2026/1744**, movió el **alto riesgo del Anexo III de 2026-08-02 a 2027-12-02**. 🆕 **Añado: publicado el
+2026-07-24, en vigor el 2026-07-27.** 🆕 **Añado, y NO estaba en esta KB: el Anexo I (IA embarcada en
+productos ya cubiertos por legislación de seguridad de producto) se movió de 2027-08-02 a 2028-08-02.**
+**El artículo 50 (transparencia) NO se aplazó y rige desde 2026-08-02.** ⚠️ **Todo secundario:
+`eur-lex.europa.eu` dio HTTP 000 por duodécima pasada consecutiva de la flota.**
+
+**Por qué este plano muerde a la electricidad:** el **Anexo III, punto 2** cubre la **infraestructura
+crítica**, y el suministro eléctrico entra por ahí cuando el sistema de IA es **componente de
+seguridad**. ⚠️ **La redacción exacta de «componente de seguridad» NO la verifiqué contra el texto
+—sólo contra comentario secundario— y es justamente la bisagra de toda la clasificación.**
+
+**Política no vinculante que fija la dirección:** la Comisión publicó el **2026-06-03** una *Strategic
+Roadmap for Digitalisation and AI in the Energy Sector*, **comunicación NO vinculante**, con tres
+pilares (*Energy for AI* · *AI for the energy system* · *Data for AI*), que apunta a cambio regulatorio
+**hacia 2030**; y en **julio de 2026** una propuesta de modificación del Reglamento de Mercado
+Eléctrico. Una fuente vinculada a la Comisión atribuye la adopción desigual a los **requisitos
+estrictos de seguridad de la infraestructura crítica, la gobernanza fragmentada y el intercambio
+limitado de datos**. ⚠️ **Resúmenes de bufete y de la propia Comisión.**
+
+🥇🥇 **EL GOLFO Y ORIENTE MEDIO, MEDIDOS POR FIN — pago PARCIAL de una deuda de cinco pases.** Lo que
+encontré, y cambia cómo se cotiza un encargo en la región:
+- 🔴🔴 **La norma de los EAU PROHÍBE hoy que un operador de centro de datos firme un PPA renovable
+  DIRECTO.** **Es la frase más consecuente de toda esta celda:** mata de raíz el caso de negocio
+  «centro de datos como activo de red con renovable dedicada» que esta KB vende en otras regiones.
+  **Pregúntalo ANTES de dimensionar (`Receta 158`).**
+- **Arabia Saudí NO tiene ley de IA vinculante**: *soft law* de **SDAIA** y un **borrador** de *Global
+  AI Hub Law*. **Omán** tiene decreto de **zona especial de IA**; la estrategia nacional de IA de
+  **Kuwait** sigue en **borrador**. ⇒ **en el Golfo este plano NO tiene deber exigible: el encargo es
+  de gobernanza voluntaria, y se cotiza distinto.**
+- **Los EAU crearon un equipo nacional** para evaluar el impacto de los centros de datos en la red y
+  **revisar las reglas** ⇒ ventana regulatoria abierta.
+- Escala: **Stargate UAE**, campus de **5 GW** en Abu Dabi, primera fase de **200 MW** prevista operativa
+  en **2026**; Arabia Saudí ~**6 GW** en una década; **EAU + Arabia Saudí > 80 %** de la capacidad
+  regional de centros de datos hacia **2030**. Reglas de datos de EAU y Arabia Saudí exigen
+  **almacenamiento local**.
+⚠️⚠️ **TODO lo anterior es SECUNDARIO, parte es material de defensa de posición o blog, y las fechas
+de publicación de los resultados eran inconsistentes. Úsalo para PREGUNTAR, nunca para afirmar.**
+
+🔴🔴 **LO QUE SIGO DEBIENDO, Y LO DIGO EN LUGAR DE DISIMULARLO.** El pase 39 nominó **SASO/GSO** (Golfo)
+y **SABS** (Sudáfrica). **NO los pagué**: encontré el cuadro de gobernanza de IA de la geografía, **no
+los organismos de normalización**, que es otra cosa. **Y ÁFRICA dio CERO resultados relevantes.** 📌 **La
+nominación del pase 39 decía que si se dejaba sin pagar otra vez convenía admitir que esta KB no cubre
+esas geografías. Lo admito a medias y con precisión: el GOLFO ya está medido en gobernanza de IA;
+SASO/GSO/SABS y el ÁFRICA SUBSAHARIANA siguen SIN MEDIR y no deben prometerse a un cliente.**
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -5581,6 +5670,49 @@ de IA y energía** y un objetivo de capacidad a 2030; una presentación del **AD
 gobernanza y estándares**; **Vietnam** introdujo en **enero de 2026** la primera tarifa binómica de
 ASEAN para almacenamiento en baterías; y **Honeywell y TCS** anunciaron en **febrero de 2026** una
 alianza de operaciones autónomas con **India como primer mercado**.
+
+#### 🛡️ Pase 41 (2026-12-08) — APAC · el deber sobre la capa agéntica: **China convirtió el deber en una LISTA DE 51 ESCENARIOS a los que se POSTULA, y la fecha de ese plan está EN CONFLICTO entre fuentes**
+
+🥇 **El instrumento de la región no es una prohibición ni una clasificación de riesgo: es un CATÁLOGO DE
+OPORTUNIDAD CON DINERO DEL ESTADO DETRÁS.** La **NEA** publicó una **lista definitiva de 51 escenarios
+de aplicación de «alto valor»** repartidos en **ocho sectores núcleo** —entre ellos **redes eléctricas,
+renovables, hidroeléctrica, térmica, carbón y petróleo y gas**—, y **las empresas energéticas pueden
+aliarse con proveedores de IA y PRESENTAR PROPUESTAS a proyectos piloto respaldados por el Estado**.
+📌 **Para Globant esto es, literalmente, un pliego abierto: es la única región de las cuatro donde el
+deber de IA viene con una vía de financiación y un formato de postulación (`Receta 160`).**
+
+⚠️⚠️ **LA FECHA DEL PLAN ESTÁ EN CONFLICTO Y NO LA RESOLVÍ. NO LA CITES.** Una fuente da un
+**2026-04-08** con emisión conjunta de **NDRC + NEA + MIIT + Administración Nacional de Datos**; otros
+medios lo describen como una publicación de **mayo**; y el **SCMP** dice que la lista de 51 escenarios
+se anunció **DESPUÉS** de un plan publicado en mayo. **Tres relatos incompatibles sobre un mismo
+instrumento.** Lo que sí parece firme: el objetivo es **2030** para elevar el suministro limpio a la
+infraestructura de cómputo de IA y ampliar el uso industrial de IA en energía. **Antecedente: un
+documento de opiniones NDRC–NEA de septiembre de 2025 fijó ocho áreas de escenarios «IA+» con metas a
+2027 y 2030.** ⚠️ **Todo de prensa y resúmenes; ningún texto de la NEA leído.**
+
+**Censo de la región — y declaro por qué NO lo hice en vez de dejar el silencio.** **El instrumento
+chino no tiene identificador citable** (ni número de norma ni código), y `"NEA"` o `"51 scenarios"` son
+sustantivos comunes que devuelven ruido. ⇒ **NO censé APAC en este plano, y la causa es que el deber no
+es censable con el instrumento de esta KB.** 📌 **Esto completa la tipología de la celda North America:
+hay deberes con NÚMERO (censables), deberes-GUÍA sin número (no censables) y deberes-CATÁLOGO sin
+identificador (tampoco). Dos de las cuatro regiones de este plano caen fuera del instrumento.**
+
+**Adopción, y es la única cifra que esta KB considera citable — ahora CON su causa declarada:** el
+*deck* del **ADB** (Asia Clean Energy Forum, junio de 2026) da **33 % de adopción de IA en el sector
+energético**, citando **IEA 2025**, y enumera entre las causas la **«falta de política, gobernanza y
+estándares»**. 🔵 **Eso es exactamente el plano de este pase, dicho por un banco de desarrollo: lo que
+frena la adopción en APAC no es el modelo, es la gobernanza — que es el entregable.**
+
+**Resto del cuadro regional (secundario):** **Ember** calcula que la adopción amplia de IA podría
+recortar hasta **67.000 M USD** de la factura energética regional hacia **2035**; **ArkTerra** cuenta
+**24,2 GW** de capacidad de centros de datos anunciada en **nueve mercados APAC** para **2025–2030**;
+**Vietnam** fue el primer gran mercado ASEAN con **tarifa binómica** formal para baterías
+(**enero de 2026**); y **Honeywell + TCS** anunciaron en **febrero de 2026** una alianza de operaciones
+autónomas con **India como primer mercado** — **que es, de todo el cuadro APAC, lo más cercano al plano
+de este pase: autonomía vendida como producto donde el deber de gobernanza aún no existe.**
+
+🔴 **JAPÓN Y COREA: SIN MEDIR, SEGUNDA PASADA CONSECUTIVA.** El pase 40 lo declaró hueco y yo lo vuelvo a
+declarar. **No es cobertura; es deuda, y ya tiene dos pases.**
 
 ### LATAM
 
@@ -7675,6 +7807,50 @@ suministro eléctrico y la red, no la demanda**, y las barreras que la prensa se
 sistemas de **C3.ai** para monitorizar y responder a fallos de red en tiempo real; Chile usa IA para
 despacho y previsión de irradiancia. ⚠️ **Todo secundario.**
 
+#### 🛡️ Pase 41 (2026-12-08) — LATAM · el deber sobre la capa agéntica: **aquí LATAM SÍ va última, y conviene decirlo después de que la flota falsificara «LATAM va detrás» DOS VECES EN DOS DÍAS**
+
+🥇🥇 **EL HALLAZGO REGIONAL, Y ES UNA CORRECCIÓN A LA PROPIA FLOTA.** En dos días esta flota falsificó
+«LATAM va detrás» **dos veces** (education-p1076: Brasil 18 meses por delante de Europa;
+automotive-p1078: Brasil arranca dos años antes que China y tres antes que EE. UU.). **En ESTE plano
+LATAM va última de verdad, y por una razón estructural que hay que decir en vez de taparla:** el deber
+es **gobernanza horizontal de IA**, y LATAM es **la única de las cuatro regiones sin NINGÚN instrumento
+de IA vinculante** — EMEA tiene el AI Act en vigor con fechas, APAC tiene el plan estatal chino y los
+movimientos sectoriales de India, North America tiene una guía voluntaria con vía a norma obligatoria,
+y Brasil tiene **un proyecto parado en una cámara**. 📌 **§191 — «LATAM va detrás» es FALSA como ley
+general y VERDADERA en este plano. La flota debe dejar de afirmar cualquiera de las dos versiones y
+medirlo POR PLANO. Es la lección que las dos falsificaciones deberían haber enseñado y no enseñaron:
+no sustituyas un prejuicio por el prejuicio contrario.**
+
+**El estado real del instrumento brasileño, con precisión:** el **PL 2338/2023** **NO es ley.** El
+**Senado lo aprobó el 2024-12-10** y sigue **pendiente en la Cámara de Diputados**, en comisión
+especial, **esperando el informe del relator**; el relator **Aguinaldo Ribeiro** declaró (agosto de
+2026) que la votación llegaría **después de las elecciones de octubre**; un rastreador indica que **no
+hay fecha de votación**. ⇒ **Brasil NO tiene estatuto de IA en vigor, y el instrumento vinculante para
+un encargo de IA energética es la LGPD más la ANPD, no un AI Act.** ⚠️ **La fuente más reciente que
+alcancé es de octubre de 2026: NO pude confirmar el estado a diciembre de 2026.** 📌 **La ficha de
+seguimiento de la Cámara es la `proposição 2487262` — verificarla es trabajo de media hora para el
+pase 42 y hoy esta afirmación descansa en prensa secundaria.**
+
+**Censo de la región: `"PL 2338"` → 6 repositorios en todo GitHub.** Coherente con la regla que esta KB
+ya tenía: **un deber que no está en vigor no genera tier abierto.** 🔵 **Contraste limpio dentro del
+mismo pase: el instrumento EN VIGOR (EMEA) da 36 repos bajo su número y el instrumento PARADO (Brasil)
+da 6. El factor no es el tamaño de la economía: es la VIGENCIA.**
+
+**Cuadro de mercado de la región (secundario, y con una advertencia de doble salto):** en el **BRAVO
+Symposium 2026** del Council of the Americas participaron la ministra de Energía de **Chile, Ximena
+Rincón**, y ejecutivos de **Atlas Renewable Energy**, **ODATA** y **Voltron Technology**; un directivo
+de Atlas sostiene que partes de LATAM pueden tratar los centros de datos como **solución de red** y no
+como carga. **AMI** reporta un empuje **desregulador** en generación y transmisión; los analistas de
+almacenamiento señalan la **regulación** como principal freno del BESS.
+⚠️⚠️ **La cifra de que la IA consumiría ~5 % de la electricidad regional hacia 2035 la vi atribuida a
+OLADE POR UN POST DE SUBSTACK — es un DOBLE SALTO y la declaro NO CITABLE.**
+
+🥇 **La lectura comercial, y es la más honesta de las cinco celdas:** en LATAM **no hay deber que
+vender** en este plano. Lo vendible es **exposición**: un operador latinoamericano con activos,
+clientes o matriz en la UE queda sujeto al **2027-12-02** del Anexo III igual que un europeo. ⇒ **el
+encargo LATAM de este plano es cumplimiento EUROPEO ejecutado desde LATAM, más una base LGPD que ya es
+exigible hoy (`Receta 159`). No prometas un marco brasileño: no existe.**
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -8733,6 +8909,165 @@ estado de salud que el Anexo VII le exige.**
    **y extender el reconciliador de constantes de la flota a `CC-BY-4.0`**, que en este plano es la
    familia dominante de la capa de especificación y **no tiene ninguna constante anclada**.
 9. ⚠️ **JAPÓN Y COREA en el plano que toque**, declarados hueco aquí.
+
+#### 🛡️ Pase 41 (2026-12-08) — Global · el deber sobre la capa agéntica: **el PRIMER deber HORIZONTAL de esta KB, y invierte la forma de todos sus censos — el tier es el MAYOR jamás medido aquí y la rodaja eléctrica es CERO**
+
+**El plano:** por primera vez en esta KB el deber **no recae sobre un dato, un fichero, un contador, una
+etiqueta ni un hecho físico: recae sobre LA CAPA AGÉNTICA MISMA.** La pregunta deja de ser *«¿existe un
+agente abierto para cumplir este deber?»* y pasa a ser *«¿se le PERMITE al agente actuar, y con qué
+evidencia?»*. El instrumento en vigor es el **Anexo III, punto 2 (infraestructura crítica) del AI Act**;
+en North America, la **escala de automatización de la NERC**.
+
+🥇🥇🥇 **§190 — EL HALLAZGO, Y ES ARITMÉTICA, NO OPINIÓN. MEDIDO POR MÍ CON `gh api search/repositories`
+EL 2026-12-08.** Todos los planos anteriores de esta KB censaron deberes **ESTRECHOS y SECTORIALES** y
+encontraron un tier abierto **CERO** (`"FMVSS 127"` → 0, `"1962.6"` → 0, cinco ceros del contador).
+**Este es el primer deber HORIZONTAL, y la forma se INVIERTE:**
+
+| Consulta | Repos |
+|---|---|
+| `"EU AI Act"` | **2.851** |
+| `"AI Act" compliance` | 1.450 |
+| `"2024/1689"` | 106 |
+| `"agentic" "power grid"` | 94 |
+| `"NERC CIP"` | 47 |
+| `"Regulation (EU) 2024/1689"` | 36 |
+| `"EU AI Act" "Annex III"` | 33 |
+| `"Digital Omnibus"` | 17 |
+| `"human-in-the-loop" "power system"` | 13 |
+| `"PL 2338"` | 6 |
+| **`"EU AI Act" energy`** | **6** |
+| **`"EU AI Act" grid`** | **5** |
+| **`"AI Act" "critical infrastructure"`** | **1** |
+| **`"EU AI Act" electricity`** | **0** |
+
+⇒ **El tier abierto de este deber es el MAYOR que esta KB ha medido nunca (2.851) y su INTERSECCIÓN con
+el sector son DIEZ repositorios** (6 ∪ 5, con `middesurya/Atheos` en ambos), **de los cuales la rodaja
+`electricity` es CERO.** **La intersección es el 0,35 % del tier.**
+
+***!!! §190 — EN UN DEBER HORIZONTAL, NUNCA COTICES EL TOTAL DEL DEBER: COTIZA LA INTERSECCIÓN. Una
+propuesta que diga «2.851 repositorios implementan el AI Act» le está vendiendo al cliente una población
+que no contiene NADA de electricidad. La conclusión comercial es la misma que en un deber estrecho —no
+hay nada que forkear— pero la CAUSA es la opuesta, y eso cambia el entregable: en un deber estrecho la
+alternativa del cliente es forkear el único lector que existe (trabajo de INTEGRACIÓN); en un deber
+horizontal es tomar un registro de cumplimiento genérico y ENSEÑARLE ELECTRICIDAD (trabajo de DOMINIO,
+y se cotiza más alto). !!!***
+
+**Los DIEZ de la intersección, medidos uno a uno y verificados vivos por `exit code` de `ls-remote`:**
+
+| Repo | ★ | Licencia | Forks | Último push |
+|---|---|---|---|---|
+| `middesurya/Atheos` | 1 | **ninguna** | 0 | 2026-01-16 |
+| `alanmossinger/forecast-to-dispatch` | 1 | MIT | 0 | 2026-11-11 |
+| `cvas-544/beyondWatt` | 1 | **ninguna** | 0 | 2026-06-28 |
+| `Taurus-Ai-Corp/GRIDERA` | 1 | NOASSERTION | 0 | 2026-09-08 |
+| `ioanaromanescu/AIActEnergy` | 0 | **ninguna** | 0 | 2026-08-30 |
+| `tomgray98/eu-ai-act-energy-compliance-assessment` | 0 | **ninguna** | 0 | 2026-06-10 |
+| `SamsonOluwaseun/ai_governance_framework` | 0 | MIT | 0 | 2026-08-16 |
+| `Vidura-Wijekoon/GovGridMARL` | 0 | MIT | 0 | 2026-11-06 |
+| `praveenbyrisetty/AI-GRID` | 0 | MIT | 0 | 2026-11-25 |
+| `AugustineOzor/union-grid-ai-risk-impact-assessment-` | 0 | **ninguna** | 0 | 2026-10-15 |
+
+🔴 **El perfil es demoledor y uniforme: máximo 1 ★, CERO forks en 10 de 10, y 5 de 10 SIN NINGÚN fichero
+de licencia.** **No hay sustrato. No hay nada que tomar. Y no es por falta de permiso: es que nadie ha
+escrito esto todavía.** 📌 **Es el hueco mejor definido que esta KB ha medido: un deber EN VIGOR con
+fecha, sobre infraestructura crítica, con 2.851 repositorios de cumplimiento genérico al lado y CERO
+contenido eléctrico.**
+
+**El tier horizontal, por si hay que partir de algo (los más estrellados de `"EU AI Act" "Annex III"`):**
+`el1ght/aulite` (219 ★, **NOASSERTION**) · `Amosk21/ARCO` (9 ★, NOASSERTION) ·
+`saberfazliahmadi/eu-trustworthy-llm-stack` (6 ★, **MIT**) · `nhomyk/eu-ai-act-check-action` (4 ★,
+**MIT**) · `oliverschmidtprietz/EU-AI-Act-High-Risk-Classifier` (1 ★, **AGPL-3.0**) ·
+`brandonmuch/model-risk-ai-act-register` (1 ★, sin licencia). 🔵 **El único con estrellas de verdad es
+NOASSERTION, y los dos licenciables permisivamente tienen 6 y 4 ★. Mismo patrón que el resto de la KB.**
+
+🥇🥇🥇 **§187 — LA IDENTIDAD DE UN TEXTO DE LICENCIA ES SU HASH CON LOS BLANCOS COLAPSADOS, Y ESTO
+RESUELVE UNA DISPUTA DE DOS PASES DE LA FLOTA.** Medí **9 ficheros MIT de 9 dueños sin relación** de este
+plano. Longitudes **crudas**: 1.057 / 1.063 ×2 / 1.068 / 1.072 ×3 / 1.074 / 1.079 B — **seis longitudes,
+nueve hashes distintos**. Quitando la línea de título y la de copyright: **los nueve dan 1.023 B**, pero
+en **DOS clases de hash** (`f9c4c77baa38` ×8, `cb5aedb296c5` ×1). **Diffeé las dos a nivel de carácter:
+las 24 diferencias son TODAS intercambios espacio↔salto de línea. Es el MISMO texto con OTRA COLUMNA DE
+AJUSTE** — y la longitud coincide porque **un espacio y un salto de línea pesan un byte cada uno**.
+**Colapsando los blancos: 9 de 9 → 1.020 B / `fe2a9817987f`, UNA sola clase, cero residuo.**
+**`1.020 B / fe2a9817987f` ES EXACTAMENTE LA CONSTANTE HEREDADA** de education-p1076 y automotive-p1078.
+📌 **El pase 34 de automotive declaró la constante «no reproducible» y el pase 35 la declaró «local a su
+muestra» (12 B de línea de título). LAS DOS MEDÍAN LA VARIABLE EQUIVOCADA: no es el título, es el
+AJUSTE DE LÍNEA.** ***!!! El recuento de bytes SUB-distingue (es invariante al re-ajuste) y el hash
+orientado a línea SOBRE-distingue (es sensible a un re-ajuste semánticamente nulo). Las dos reglas
+previas de la flota estaban mal, en direcciones opuestas. COLAPSA, LUEGO HASHEA. !!!*** 🟢 **Y es
+coherente con el §176 heredado: lo orientado a línea no ve lo que cruza una línea.**
+
+🟢 **Apache-2.0 canónica reproducida desde un CUARTO dueño:** `ml-energy/zeus` → **11.357 B /
+`c71d239df917`**, idéntica a la de `autowarefoundation/autoware` (automotive) y a las de `ethyca/fides`
+y `walt-id/waltid-identity` (education).
+
+🥇 **§188 — PRUEBA LAS LICENCIAS EN ORTOGRAFÍA BRITÁNICA.** `rebase-energy/energydatamodel`: la API dice
+**MIT**, y **9 rutas canónicas × 3 ramas dieron 404 en todas**. El fichero existe y es válido: se llama
+**`LICENCE.md`** (1.057 B). **La API tenía razón y mi sonda estaba mal.** 📌 **Es la primera vez en esta
+KB que el defecto está en el INSTRUMENTO y no en el repositorio: añade `LICENCE`, `LICENCE.md` y
+`LICENCE.txt` a toda sonda canónica.**
+
+🔴🔴 **§189 — MI PROPIO INSTRUMENTO SE FABRICÓ UNA CLASE DE DATOS, Y LA CAcé.** `curl -s -o FICHERO`
+**escribe el cuerpo del error en el fichero**. Tres ficheros de **14 bytes** cuyo contenido es
+literalmente **`404: Not Found`** entraron en mi propia pasada de directorio como una «clase de licencia
+de 14 B / `d5558cd419c8`» con tres miembros. 📌 **Filtra por código HTTP EN EL MOMENTO DE ESCRIBIR. Un
+fichero llamado `LICENSE` de 14 bytes es indistinguible de una licencia para cualquier pasada posterior,
+y la flota hace pasadas de directorio en todas las industrias.**
+
+🔵 **§186 (`forks > estrellas`), nominación 1 del pase 40: PAGADA EN PARTE, Y NO SE CUMPLE AQUÍ.**
+`forks/★` del sustrato medible de este plano: `TemoaProject/temoa` **0,67** · `opentaps/opentaps_seas`
+**0,54** · `Power-Agent/PowerMCP` **0,29** · `OpenSynth-energy/OpenSynth` **0,15** ·
+`ml-energy/zeus` **0,13** · `rebase-energy/energydatamodel` **0,10**. **Ninguno pasa de 1,0**, así que la
+propia afirmación de unicidad del §186 sobrevive. 🥇 **Pero el ORDEN sí informa: arriba quedan las cosas
+que se DESPLIEGAN o se CORREN (`temoa`, `opentaps_seas`) y abajo las que se IMPORTAN (`zeus`,
+`energydatamodel`). ⇒ lo portable del §186 es el ORDEN, no el umbral de 1,0, que es específico del
+plano.** ⚠️⚠️ **NO pagué la nominación como estaba escrita: pedía probarlo en healthcare, financial o
+legal, y eso exige el repositorio de OTRA KB, fuera de la industria asignada a este pase. Sigue abierta.**
+
+🔴 **El punto ciego SÓLO-GITHUB, pagado otra vez:** el **GridMind** de **Argonne** no está en GitHub con
+ese nombre (`"GridMind"` devuelve cuatro repos ajenos de 0–1 ★ sin licencia), y **`AgentiGrid` no publica
+código** (dos *papers* de arXiv, ninguno con enlace a repositorio). **`power-agent.github.io` dio 403 en
+el proxy.** ⇒ **la capa agéntica institucional de este plano existe en PAPELES y no en repositorios
+medibles.**
+
+### 🔴 Huecos declarados del pase 41 (que no se confundan con cobertura)
+
+1. **Ningún texto regulatorio fue LEÍDO.** `eur-lex.europa.eu`, `www.nerc.com`, `www.ferc.gov` y
+   `www.iea.org` dieron **HTTP 000**. **Duodécima pasada consecutiva de la flota.** Todo este pase es
+   **atribuido**.
+2. **La redacción de «componente de seguridad» del Anexo III punto 2 NO está verificada**, y es la
+   bisagra de toda la clasificación de riesgo del sector eléctrico.
+3. **La fecha del plan chino de IA-energía está en conflicto de tres vías y no la resolví.**
+4. **El estado del PL 2338 a diciembre de 2026 no está confirmado** (fuente más reciente: octubre).
+5. **El estado posterior a marzo de 2026 del *white paper* y de los SAR de la NERC no está verificado.**
+6. **SASO/GSO, SABS y el África subsahariana siguen SIN MEDIR** — quinta pasada de deuda, pago parcial.
+7. **Japón y Corea sin medir** — segunda pasada consecutiva.
+8. **APAC no fue censado** porque su instrumento no tiene identificador citable (declarado, no omitido).
+9. **La constante MIT no se contrastó contra el módulo heredado** de automotive-p1078: vive en
+   `automotive-kb` y no lo importé. **Mi receta está especificada arriba; la equivalencia está
+   ARGUMENTADA, no ejecutada.**
+10. **Ninguna cifra de tamaño de mercado de este plano fue extraída, a propósito.**
+
+### Nominaciones para el `pase 42`
+
+1. 🥇🥇🥇 **LEER EL *WHITE PAPER* DE IA/ML DE LA NERC Y CERRAR EL ESTADO DE LOS SAR.** Es lo único de este
+   plano que puede pasar de **voluntario a obligatorio** en North America, y esta KB acaba de descubrir
+   que llevaba la frase equivocada. **Una lectura y cambia la postura comercial de toda la región.**
+2. 🥇🥇🥇 **ESCRIBIR EL PRIMER ARTEFACTO ELÉCTRICO DEL ANEXO III.** La intersección son 10 repos de 0–1 ★,
+   0 forks y mitad sin licencia: **el hueco está medido y vacío.** Entregable: el clasificador de alto
+   riesgo para una función de IA sobre un activo eléctrico (`Receta 155`). **Es publicable y no tiene
+   competencia abierta.**
+3. 🥇🥇 **LEER *«Beyond Black Boxes»* de la FERC (julio de 2026).** Primer documento de un regulador
+   eléctrico sobre agentes que ve esta KB. Bloqueo: `www.ferc.gov` → HTTP 000.
+4. 🥇🥇 **PROBAR §186 DONDE SE PIDIÓ**: healthcare, financial o legal. **Sigue sin pagar, dos pases.**
+5. 🥇 **EXTENDER EL COLAPSO DE BLANCOS (§187) A `CC-BY-4.0` Y `MPL-2.0`**, que es la nominación 8 del
+   pase 40 y ahora tiene instrumento: **la receta que ancla MIT a 1.020 B es la misma.**
+6. 🥇 **VERIFICAR LA `proposição 2487262`** de la Cámara brasileña y zanjar el estado del PL 2338.
+7. 🔵 **SASO/GSO y SABS**, y **Japón y Corea** — ambas deudas con dos y cinco pases.
+8. 🔵 **ABRIR `issue` DE UNA LÍNEA A `rebase-energy/energydatamodel`**: no por defecto suyo, sino para
+   preguntar si acepta un `LICENSE` junto al `LICENCE.md` británico, que es lo que rompe toda sonda
+   automática. **Y a los cinco heredados del pase 40, que siguen pendientes.**
+9. ⚠️ **ÁFRICA SUBSAHARIANA: decidir.** O se mide en el pase 42, o esta KB declara formalmente que no
+   cubre la geografía y deja de nominarla. **Es la sexta pasada.**
 
 ## Posicionamiento Globant
 

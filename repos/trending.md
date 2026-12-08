@@ -9,6 +9,134 @@ updated: 2026-12-08
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-08 — pase 41 (**la constante MIT de la flota NO estaba rota ni acotada: las dos lecturas previas medían la variable equivocada. No es el título, es el AJUSTE DE LÍNEA — colapsa los blancos y dan 9 de 9**)
+
+**Metrología de licencias, series de ruido y correcciones de instrumento del pase 41** (plano: el deber
+de gobernanza de IA sobre la operación eléctrica — AI Act Anexo III p.2 y la escala de la NERC).
+
+### 🥇🥇🥇 §187 — La identidad de un texto de licencia es su hash con los BLANCOS COLAPSADOS
+
+Medí **9 ficheros MIT de 9 dueños sin relación** de este plano, leídos en bytes desde
+`raw.githubusercontent.com`:
+
+| Repo | Fichero | Bytes crudos | sha256-12 crudo |
+|---|---|---|---|
+| `rebase-energy/energydatamodel` | **`LICENCE.md`** | 1.057 | `d38c8e5f2917` |
+| `Vidura-Wijekoon/GovGridMARL` | `LICENSE` | 1.063 | `6d05a9337827` |
+| `nhomyk/eu-ai-act-check-action` | `LICENSE` | 1.063 | `3a1202513d6e` |
+| `Power-Agent/PowerMCP` | `LICENSE` | 1.068 | `ff9add31be2d` |
+| `alanmossinger/forecast-to-dispatch` | `LICENSE` | 1.072 | `ef02937b6a6a` |
+| `SamsonOluwaseun/ai_governance_framework` | `LICENSE` | 1.072 | `4a5efd5d2fb7` |
+| `praveenbyrisetty/AI-GRID` | `LICENSE` | 1.072 | `9ad666b015e4` |
+| `saberfazliahmadi/eu-trustworthy-llm-stack` | `LICENSE` | 1.074 | `5de0b906948d` |
+| `TemoaProject/temoa` | `LICENSE` | 1.079 | `8381adde1e68` |
+
+**Seis longitudes distintas, nueve hashes distintos.** Quitando la línea de título y la de copyright
+(mi receta: ignorar toda línea que haga match con el título MIT o empiece por `Copyright`, recortar
+blancos por la derecha de cada línea, un solo salto final): **los NUEVE dan 1.023 B** — pero en **DOS
+clases de hash**: `f9c4c77baa38` ×8 y `cb5aedb296c5` ×1 (`energydatamodel`).
+
+**Diffeé las dos a nivel de carácter. Las 24 diferencias son TODAS intercambios espacio↔salto de
+línea.** Es el **mismo texto con otra COLUMNA DE AJUSTE**, y las longitudes coinciden porque **un
+espacio y un salto de línea pesan un byte cada uno**:
+
+```
+a[496:513] = ' included in all\n'
+b[496:513] = '\nincluded in all '
+```
+
+**Colapsando los blancos (`\s+` → un espacio): 9 de 9 → 1.020 B / `fe2a9817987f`. UNA clase. Cero
+residuo.** **Y `1.020 B / fe2a9817987f` es EXACTAMENTE la constante heredada** de education-p1076 y
+automotive-p1078.
+
+***!!! §187 — EL RECUENTO DE BYTES SUB-DISTINGUE (es INVARIANTE al re-ajuste de línea) Y EL HASH
+ORIENTADO A LÍNEA SOBRE-DISTINGUE (es SENSIBLE a un re-ajuste semánticamente NULO). Las dos reglas que
+la flota venía usando estaban mal, en direcciones OPUESTAS. La identidad correcta de un texto de
+licencia es: COLAPSA LOS BLANCOS, LUEGO HASHEA. !!!***
+
+📌 **Esto resuelve una disputa de dos pases de automotive sin dar la razón a ninguno:** el **pase 34**
+declaró la constante **«no reproducible»**; el **pase 35** la declaró **«local a su muestra»** y la
+atribuyó a **12 B de línea de título**. **Las dos conclusiones eran artefactos de una normalización
+orientada a línea.** 🟢 **Coherente con el §176 heredado («un ancla orientada a línea no puede ver un
+campo que hace salto de línea») — y lo generaliza: tampoco puede ver un TEXTO que hace salto de línea
+en otro sitio.** ⚠️⚠️ **La equivalencia con el módulo de automotive-p1078 está ARGUMENTADA, NO
+EJECUTADA: el módulo vive en `automotive-kb` y no lo importé. Mi receta está especificada arriba.**
+
+### 🟢 Apache-2.0 canónica, reproducida desde un CUARTO dueño
+
+`ml-energy/zeus` → **11.357 B / `c71d239df917`**, idéntica byte a byte a la de
+`autowarefoundation/autoware` (automotive-p1078) y a las de `ethyca/fides` y `walt-id/waltid-identity`
+(education-p1076). **Cuatro dueños, tres industrias, una constante.**
+
+### 🥇🥇 §188 — Prueba las licencias en ORTOGRAFÍA BRITÁNICA. Aquí el defecto era MÍO, no del repo
+
+`rebase-energy/energydatamodel` (100 ★, **MIT** según la API, `pyproject.toml` con
+`license = { text = "MIT" }`): **sondeé 9 rutas canónicas × 3 ramas = 404 en TODAS.**
+`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENCE`, `license`, `LICENSE-MIT`, `docs/LICENSE`
+— nada. **El fichero existe, es válido y se llama `LICENCE.md`** (1.057 B): **ortografía británica Y
+extensión `.md`.** Lo resolví **clonando el repositorio**, que es el canal definitivo.
+
+📌 **Es la PRIMERA vez en esta KB que el defecto de licencia está en el INSTRUMENTO y no en el
+repositorio.** El pase 40 catalogó **ocho causas** de `NOASSERTION`/`null` **todas atribuibles al
+repo**; ésta es de signo contrario: **la API tenía razón y la sonda estaba mal.** ⇒ **añade `LICENCE`,
+`LICENCE.md` y `LICENCE.txt` a toda sonda canónica, y ante un desacuerdo API-contra-fichero, CLONA.**
+
+### 🔴🔴 §189 — Mi propio instrumento se fabricó una clase de datos, y la cacé a tiempo
+
+`curl -s -o FICHERO` **escribe el cuerpo del error dentro del fichero**. Tres ficheros de **14 bytes**
+cuyo contenido es literalmente **`404: Not Found`** entraron en mi pasada de directorio como una
+**«clase de licencia de 14 B / `d5558cd419c8`» con tres miembros**, perfectamente formada y
+perfectamente falsa.
+
+📌 **Filtra por código HTTP EN EL MOMENTO DE ESCRIBIR, o borra el fichero si el código no es 200. Un
+fichero llamado `LICENSE` de 14 bytes es indistinguible de una licencia para cualquier pasada
+posterior, y la flota hace pasadas de directorio en TODAS las industrias.** 🔵 **Es la primera entrada
+de esta KB en la que el dato defectuoso lo produjo el instrumento y no la fuente.**
+
+### 🔴 Serie de ruido #38 (automotive-p1078 cerró en la #37 — NO REASIGNES)
+
+Consulta: `power-agent OR PowerAgent power system LLM agent`. Devolvió `ucbepic/docetl` (**4.315 ★**),
+`jonigl/mcp-client-for-ollama` (843 ★), `divar-ir/ai-doc-gen` (773 ★), `ZJU-LLMs/Agent-Kernel` (590 ★)
+— **ninguno del dominio eléctrico.**
+
+⚠️ **Honestidad sobre el modo: esto NO es un modo nuevo. Es la #36 repitiéndose** (sustantivos comunes
+sin comillas dentro de un `OR`). 🟢 **Lo que sí es nuevo es el ARREGLO: `org:Power-Agent` devolvió
+6 de 6 con precisión del 100 %.** 📌 **Para una ORGANIZACIÓN usa `org:`; el texto libre nunca la
+encuentra, y además la entierra bajo repos genéricos de agentes con miles de estrellas.**
+
+### 🟢 Canal de identidad nuevo: `search/users` es la QUINTA vía, y fue la que resolvió
+
+`gh api search/users -f q='power-agent'` → **`Power-Agent` (Organization)**, en una sola llamada.
+En paralelo probé **4 `slug` adivinados** con `ls-remote` (`power-agent/PowerAgent`,
+`power-agent/power-agent`, `harvard-power-ai/PowerAgent`, `power-agent/poweragent`): **4 × exit=128.**
+📌 **Adivinar `slug` no sirve para nada cuando `search/users` contesta a la primera. Añádela a las
+cuatro vías de identidad que esta KB ya tenía.**
+
+### 🔵 Correcciones de canal para el pase 42 — UNA ES UN CAMBIO RESPECTO AL PASE 40
+
+| Canal | Estado 2026-12-08 | Nota |
+|---|---|---|
+| `curl -sI` | **403** | **Noveno pase consecutivo muerto**, y el prompt programado SIGUE prescribiéndolo |
+| `curl -s -o F -w '%{http_code}'` sobre **`github.com`** | 🔴 **403 — CAMBIÓ** | **El pase 40 lo registró como el canal de ficheros que funcionaba. YA NO sirve para `github.com`** |
+| `raw.githubusercontent.com` | ✅ **200** | **Éste es el canal de ficheros ahora.** Todos los bytes de este pase salen de aquí |
+| `git ls-remote -h URL >/dev/null 2>&1`, por **exit** | ✅ 0 / 128 | Nunca con `\| wc -l` (nulifica `$?`). Control inventado verificado |
+| `gh api search/repositories` con `repo:<slug>` | ✅ | Sigue siendo el mejor canal único (★, SPDX, forks, `archived`, `fork`, `pushed_at`) |
+| `gh api search/users` | ✅ **nuevo** | Resuelve organizaciones en una llamada |
+| `gh api repos/<o>/<r>/license` | ❌ 403 | «no habilitado» para repos no adjuntos — **sin cambio** |
+| **clonar** (`git clone --depth 1`) | ✅ | **El canal definitivo ante desacuerdo API-contra-fichero** |
+| `python3 -c "import time;time.sleep(2.5)"` | ✅ | El `sleep` de shell sigue **BLOQUEADO** |
+
+⚠️ **`add_repo` con `access:"push"` dio la ruta `/home/user/energy-kb`, NO `/tmp/energy-kb` como dice
+el prompt programado. Décima vez que la flota lo anota.**
+
+### 🔴 Hueco de fuente primaria — DUODÉCIMO pase consecutivo de la flota
+
+**HTTP 000** en `eur-lex.europa.eu`, `www.nerc.com`, `www.ferc.gov`, `www.iea.org`; y **403 del proxy**
+en `power-agent.github.io`. 📌 **ESCALAR COMO PETICIÓN DE ENTORNO, acumulativa con los pases 29–41:**
+`eur-lex.europa.eu`, `www.nerc.com`, `www.ferc.gov`, `www.iea.org`, `www.federalregister.gov`,
+`www.govinfo.gov`, `unece.org`, `www.gov.br`, `gitlab.eclipse.org`, `cdn.euroncap.com`,
+`www.mdpi.com`, `doi.org`, `arxiv.org`.
+
 ## 2026-12-08 — pase 40 (**una licencia que existe sólo como HIPERENLACE no es un fichero de licencia: el artefacto más estrellado del plano da `license: null` con DOCE rutas a 404** — y la constante MIT de la flota se reproduce desde TRES dueños más con controles positivos externos, pero el recuento de 1.020 B queda probado AMBIGUO: dos textos distintos lo cumplen y se diferencian en cuatro comillas)
 
 **Metrología de licencias, series de ruido y correcciones de instrumento del pase 40** (plano: el

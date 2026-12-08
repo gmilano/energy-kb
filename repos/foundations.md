@@ -3623,3 +3623,75 @@ patrón que automotive-p35 midió a 0 ★.**
 1.756 ★) y el carril del pasaporte existe (permisivo, forkeado, vivo), y **no hay un solo repositorio
 que meta un valor de SoH del Anexo VII en un submodelo AAS servido por un registro de gemelos
 Tractus-X.** Eso es `Receta 148`.
+
+## 🛡️ Pase 41 (2026-12-08) — la capa fundacional del deber sobre la capa agéntica: **el sustrato de este plano NO es eléctrico y NO es del plano: hay que traerlo de la gobernanza genérica y ENSEÑARLE electricidad, y eso cambia qué se factura**
+
+Todas las filas medidas por mí contra la GitHub REST API (`search/repositories`, campos
+`license.spdx_id`, `stargazers_count`, `forks_count`, `pushed_at`, `archived`, `fork`) el
+**2026-12-08**. Toda URL re-resuelta por **exit code de `git ls-remote`**: **20 vivas, 0 muertas, 1
+control inventado a exit=128**. Los **bytes y hashes de licencia** son leídos por mí desde
+`raw.githubusercontent.com`.
+
+### Por qué este plano no tiene capa fundacional propia
+
+🥇🥇 **El sustrato de los 40 planos anteriores siempre fue del DOMINIO** (un motor de red, un modelo de
+datos, un simulador). **Aquí no existe sustrato de dominio:** la intersección del deber con el sector
+son **diez repositorios de 0–1 ★, cero forks y mitad sin licencia** (tabla completa en `agents/top.md`).
+⇒ **La capa fundacional de este plano hay que importarla de DOS sitios que no se hablan:** la capa
+agéntica eléctrica (que existe, es MIT y es buena) y la capa de gobernanza de IA (que existe, es
+genérica y no sabe nada de electricidad). ***!!! Lo facturable de este plano es precisamente la
+SOLDADURA entre las dos, porque ninguna de las dos la trae. !!!***
+
+### Piso 1 — La capa agéntica eléctrica: existe, es MIT, y es lo único del plano con forks de verdad
+
+| Repo | Lic. | ★ | forks | push | Qué aporta al deber |
+|---|---|---|---|---|---|
+| [`Power-Agent/PowerMCP`](https://github.com/Power-Agent/PowerMCP) | **MIT** | 250 | 72 | 2026-12-04 | La capa de herramientas MCP sobre motores eléctricos: **el punto donde se intercepta y se registra lo que el agente pide** |
+| [`Power-Agent/PowerSkills`](https://github.com/Power-Agent/PowerSkills) | **MIT** | 93 | 25 | 2026-10-24 | Habilidades de dominio: la unidad natural a la que asignar un **nivel de autonomía** |
+| [`Power-Agent/PowerFM`](https://github.com/Power-Agent/PowerFM) | **MIT** | 59 | 7 | 2026-10-24 | Modelo fundacional del dominio |
+| [`Power-Agent/PowerAgentBench`](https://github.com/Power-Agent/PowerAgentBench) | **MIT** | 53 | 10 | 2026-11-02 | **El banco con el que se SOSTIENE una afirmación de capacidad** — es la pieza que el Anexo III pide y que casi nadie tiene |
+| [`Power-Agent/PowerWF`](https://github.com/Power-Agent/PowerWF) | **MIT** | 45 | 6 | 2026-11-12 | Flujos de trabajo: donde vive el límite humano-máquina |
+
+🔵 **500 ★ y 120 forks sumados, los cinco MIT, los cinco con push de los últimos 50 días.** No es
+hallazgo de este pase —lo trajo el **pase 38**— pero **sí es el único piso sólido del plano**, y lo
+re-mido para que la serie quede limpia.
+
+### Piso 2 — Medición de energía y de consumo: el sustrato que SÍ está maduro
+
+| Repo | Lic. | ★ | forks | push | Qué aporta |
+|---|---|---|---|---|---|
+| [`ml-energy/zeus`](https://github.com/ml-energy/zeus) | **Apache-2.0** | 393 | 51 | 2026-11-17 | Mide y optimiza el consumo eléctrico de cargas de IA. **Es la única pieza que mide el lado «Energy for AI» del pilar de la Comisión** |
+| [`TemoaProject/temoa`](https://github.com/TemoaProject/temoa) | **MIT** | 116 | 78 | 2026-12-07 | Optimización y análisis de sistemas energéticos. **El `forks/★` más alto del plano (0,67): es un modelo que se CORRE** |
+| [`rebase-energy/energydatamodel`](https://github.com/rebase-energy/energydatamodel) | **MIT** | 100 | 10 | 2026-08-28 | Sistemas energéticos como clases de datos Python. ⚠️ **Su licencia es `LICENCE.md`, ortografía BRITÁNICA — rompe toda sonda canónica (§188)** |
+| [`OpenSynth-energy/OpenSynth`](https://github.com/OpenSynth-energy/OpenSynth) | **Apache-2.0** | 78 | 12 | 2026-10-12 | Datos sintéticos de demanda. **Vale doble en este plano: el Anexo III empuja hacia evidencia sin datos personales** |
+| [`opentaps/opentaps_seas`](https://github.com/opentaps/opentaps_seas) | **LGPL-3.0** | 87 | 47 | **2024-02-07** | SEAS: el ERP que pivotó a energía inteligente. ⚠️⚠️ **Sin push desde febrero de 2024 — casi tres años. Trátalo como ARQUEOLOGÍA, no como sustrato** |
+
+### Piso 3 — La capa de gobernanza, y es genérica: no sabe nada de electricidad
+
+| Repo | Lic. | ★ | push | Qué aporta | Trampa |
+|---|---|---|---|---|---|
+| [`saberfazliahmadi/eu-trustworthy-llm-stack`](https://github.com/saberfazliahmadi/eu-trustworthy-llm-stack) | **MIT** | 6 | 2026-11-22 | El andamiaje permisivo menos malo | 6 ★: es un punto de partida, no un producto |
+| [`nhomyk/eu-ai-act-check-action`](https://github.com/nhomyk/eu-ai-act-check-action) | **MIT** | 4 | 2026-09-14 | Puerta de CI del cumplimiento | Comprueba forma, no fondo |
+| [`oliverschmidtprietz/EU-AI-Act-High-Risk-Classifier`](https://github.com/oliverschmidtprietz/EU-AI-Act-High-Risk-Classifier) | **AGPL-3.0** | 1 | 2026-06-03 | La rúbrica de clasificación | 🔴 **AGPL: límite de proceso obligatorio, nunca enlazar** |
+| [`el1ght/aulite`](https://github.com/el1ght/aulite) | **NOASSERTION** | 219 | 2026-06-14 | El más estrellado del tier Anexo III | 🔴 **Inlicenciable: mídelo, no lo tomes** |
+
+### El `eclipse-volttron/volttron` que no es VOLTTRON
+
+🔴 **Trampa de identidad medida.** `eclipse-volttron/volttron` existe (`ls-remote` exit=0), es
+**Apache-2.0**, pero tiene **0 ★ y 1 fork**, con push de **2026-07-21**. **Un repositorio de 0 ★ con el
+nombre de una plataforma del Pacific Northwest National Laboratory que lleva más de una década en
+producción no es esa plataforma: es un contenedor de organización.** 📌 **La historia, las estrellas y
+la comunidad de VOLTTRON están en OTRO `slug`, y esta KB no debe citar el de Eclipse como si fuera el
+proyecto.** ⚠️ **No resolví cuál es el `slug` canónico vivo: queda declarado, no reportado.**
+
+### Constantes de licencia ancladas en este pase
+
+- **MIT, cláusula de concesión, con BLANCOS COLAPSADOS: `1.020 B / fe2a9817987f`, 9 de 9 dueños sin
+  relación.** Es **exactamente** la constante heredada de education-p1076 y automotive-p1078. **El §187
+  y la refutación de las dos lecturas previas de la flota están en `repos/trending.md`.**
+- **Apache-2.0 canónica: `11.357 B / c71d239df917`**, reproducida desde un **cuarto** dueño
+  (`ml-energy/zeus`).
+
+🔴 **Gap de este piso, declarado:** de los diez repos de la intersección sectorial, **cinco no tienen
+fichero de licencia**, así que **no hay constante que anclar para ellos** — y sin licencia no entran en
+ninguna receta. **Es la causa de que la capa fundacional de este plano haya que importarla.**

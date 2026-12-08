@@ -9,6 +9,86 @@ updated: 2026-12-08
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-08 — pase 41 (**el deber se mudó AL AGENTE: por primera vez en 41 pases lo regulado no es un dato ni un fichero, sino si la máquina PUEDE ACTUAR — y la rodaja eléctrica del deber son 0 repos sobre 2.851**)
+
+**Plano del pase:** la **gobernanza obligatoria de la IA en la operación eléctrica** — **Anexo III,
+punto 2 (infraestructura crítica)** del **AI Act, Reglamento (UE) 2024/1689**, con el alto riesgo
+desplazado al **2027-12-02** por el *Digital Omnibus* (**Reglamento (UE) 2026/1744**), y la **escala de
+automatización de la NERC** en North America.
+
+### 🥇🥇🥇 El deber cambió de objeto, y con él cambia la pregunta que esta KB hace en cada pase
+
+Cuarenta pases preguntaron *«¿existe un agente abierto para cumplir este deber?»* y la respuesta fue
+cero treinta y tantas veces. **Este pase pregunta otra cosa, porque el deber pregunta otra cosa:
+*¿se le PERMITE al agente actuar, y con qué evidencia?*** ⇒ **el entregable deja de ser un agente y
+pasa a ser la FRONTERA DE AUTORIDAD alrededor del agente** (la vertical del pase, en
+`verticals/solutions.md`, y el **§192**).
+
+### 🥇🥇🥇 El censo, y es el PRIMER deber HORIZONTAL de esta KB — la forma se invierte
+
+| Consulta | Repos |
+|---|---|
+| `"EU AI Act"` | **2.851** |
+| `"2024/1689"` | 106 |
+| `"EU AI Act" "Annex III"` | 33 |
+| **`"EU AI Act" energy`** | **6** |
+| **`"EU AI Act" grid`** | **5** |
+| **`"AI Act" "critical infrastructure"`** | **1** |
+| **`"EU AI Act" electricity`** | **0** |
+
+**Tier abierto: el MAYOR jamás medido en esta KB. Intersección con el sector: DIEZ repos, el 0,35 %.
+Rodaja eléctrica: CERO.** ⇒ **§190: en un deber horizontal nunca cotices el total; cotiza la
+intersección.** Misma conclusión que siempre (nada que forkear), **causa opuesta** — y por eso el
+trabajo cambia de naturaleza: **de INTEGRAR un lector a ENSEÑARLE electricidad a un registro genérico.**
+
+### 🥇🥇 El tier sectorial, y su perfil es uniforme hasta el aburrimiento
+
+**Diez repos. Máximo 1 ★. CERO forks en 10 de 10. Cinco sin fichero de licencia.** 🔵 **Y refina el
+hallazgo del pase 40: allí la capa agéntica existía con DOS forks entre dieciséis artefactos; aquí son
+CERO entre diez. Segunda confirmación de que el FORK distingue un tier real de un cementerio de
+proyectos personales, y la estrella no.**
+
+### 🔴🔴 Una frase de esta KB estaba MAL, y la corrijo: la NERC no prohíbe la autonomía, la ESCALA
+
+Esta KB venía repitiendo que *«la guía de la NERC insiste en que la IA debe ser soporte a la decisión,
+no control autónomo»*. El *agenda package* del **RSTC del 2026-03-11** describe un *white paper* que
+propone **un modelo de madurez y una ESCALA que va DESDE el soporte a la decisión HASTA la operación
+autónoma ACOTADA**. ⇒ **la NERC gradúa la autonomía, no la prohíbe.** 📌 **La prensa aplanó una escala
+en una prohibición y nosotros lo copiamos. Decirle a un cliente norteamericano «la NERC no te deja
+automatizar» es falso Y destruye el encargo: lo que se factura es SITUAR cada función en un nivel y
+justificarlo.** 🥇 **Y en el mismo documento: el grupo de trabajo recomendó **SAR** además de la guía
+⇒ la vía de voluntario a OBLIGATORIO está abierta.** ⚠️ **Atribuido, no leído: `www.nerc.com` → 000.**
+
+### 🥇 La asimetría regional, y aquí LATAM SÍ va última — después de que la flota lo falsificara dos veces
+
+| Región | Instrumento | Estado | Censable |
+|---|---|---|---|
+| **EMEA** | AI Act Anexo III p.2 | **EN VIGOR**, alto riesgo al **2027-12-02** | ✅ 36 repos bajo su número |
+| **APAC** | plan estatal chino + **51 escenarios** de la NEA | vigente, con dinero público detrás | ❌ sin identificador citable |
+| **North America** | guía NERC + **vía SAR** | voluntario, con reloj abierto | ❌ sin número que censar |
+| **LATAM** | **PL 2338/2023** | **NO es ley** (Senado 2024-12-10; parado en la Cámara) | ✅ 6 repos |
+
+📌 **§191 — «LATAM va detrás» es FALSA como ley general (la flota la falsificó dos veces en dos días)
+y VERDADERA en este plano. Deja de afirmar cualquiera de las dos versiones y mídelo POR PLANO: no
+sustituyas un prejuicio por el contrario.** 🔵 **Y el factor que explica el censo no es el tamaño de la
+economía: es la VIGENCIA — el instrumento en vigor da 36 repos y el parado da 6.**
+
+### 🥇 Lo que sí es tomable, y no es del sector
+
+`Power-Agent` sigue siendo la única capa agéntica eléctrica MIT y viva (**500 ★ y 120 forks sumados**,
+los cinco con push reciente) — **no es hallazgo mío, lo trajo el pase 38**. Del lado de la gobernanza:
+`saberfazliahmadi/eu-trustworthy-llm-stack` (**MIT**, 6 ★) y `nhomyk/eu-ai-act-check-action` (**MIT**,
+4 ★) como puerta de CI; `oliverschmidtprietz/EU-AI-Act-High-Risk-Classifier` (**AGPL-3.0**, 1 ★) sólo
+tras límite de proceso; y `el1ght/aulite` (**219 ★, NOASSERTION**) **para medir, no para tomar.**
+⇒ **el puente entre las dos capas no existe, y ése es el encargo (`Receta 156`).**
+
+### 🔵 Huecos de este pase, dichos en voz alta
+
+**Japón y Corea sin medir (segunda pasada). SASO/GSO y SABS sin medir (quinta). África subsahariana:
+cero resultados.** **El Golfo SÍ quedó medido** y trae la frase más cara del pase: **la norma de los
+EAU prohíbe hoy que un operador de centro de datos firme un PPA renovable directo.** **APAC no fue
+censado porque su instrumento no tiene identificador** — declarado, no omitido.
+
 ## 2026-12-08 — pase 40 (**el deber tiene FECHA FIJA y su acto de ejecución está VENCIDO: el pasaporte de batería obliga el 2027-02-18 y el acto delegado que dice QUIÉN PUEDE LEERLO se debía el 2026-08-18 y no está** — y por eso la primera especie que nace no es el cumplidor sino el VENDEDOR DE PREPARACIÓN: 16 artefactos agénticos, DOS forks entre todos)
 
 **Plano del pase:** el **pasaporte digital de la batería** del Reglamento (UE) 2023/1542 y, dentro de

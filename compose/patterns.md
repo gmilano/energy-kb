@@ -6139,3 +6139,140 @@ filtro de primer paso, nunca como criterio único.**
 11. ⚠️ **No cites ninguna cifra de tamaño del mercado del pasaporte de batería.** No extraje ninguna a
     propósito. **Cotiza contra el parque de baterías de más de 2 kWh del cliente y contra el número de
     proveedores a los que hay que recabar datos.**
+
+## Recetas del pase 41 (2026-12-08) — el deber de gobernanza de IA sobre la operación eléctrica
+
+**Contexto de sustrato, porque condiciona las seis recetas:** la intersección del deber con el sector
+son **diez repositorios de 0–1 ★, cero forks y cinco sin licencia**. **No hay nada que forkear.** Lo que
+sí existe, y es bueno, son **dos capas que no se hablan**: la agéntica eléctrica (`Power-Agent`, MIT,
+500 ★ y 120 forks sumados) y la de gobernanza de IA (genérica, 2.851 repos, **cero** contenido
+eléctrico). **Todas las recetas de este pase son soldaduras entre esas dos capas.**
+
+## Receta 155 — **El clasificador de alto riesgo del Anexo III punto 2 para una función eléctrica** *(nueva, pase 41 — EMEA, y es el entregable publicable del pase)*
+
+**Qué resuelve:** el deber del AI Act no se cumple con código, se cumple con un **argumento de
+clasificación defendible** por función. Hoy no existe ninguno para electricidad (`"EU AI Act"
+electricity` → **0**).
+
+**Cableado concreto:**
+1. **Rúbrica de referencia:** `oliverschmidtprietz/EU-AI-Act-High-Risk-Classifier` (**AGPL-3.0**, 1 ★).
+   🔴 **AGPL: léela como especificación y re-impleméntala permisivamente, o aíslala tras un límite de
+   proceso. NUNCA la enlaces en código de cliente.**
+2. **Inventario de funciones:** una fila por *skill* de `Power-Agent/PowerSkills` (**MIT**, 93 ★) o por
+   herramienta expuesta en `Power-Agent/PowerMCP` (**MIT**, 250 ★). **La *skill* es la unidad natural de
+   clasificación: es lo más pequeño que tiene semántica de dominio.**
+3. **Esquema del registro:** la forma de `brandonmuch/model-risk-ai-act-register` (sin licencia ⇒ **toma
+   el ESQUEMA, no el código**).
+4. **Puerta de CI:** `nhomyk/eu-ai-act-check-action` (**MIT**, 4 ★) en el *pipeline*.
+5. **Andamiaje:** `saberfazliahmadi/eu-trustworthy-llm-stack` (**MIT**, 6 ★).
+
+**Entregable:** la matriz función × (¿componente de seguridad? ¿Anexo III p.2? ¿nivel de autonomía?
+¿evidencia?) con su justificación escrita. ⚠️ **La redacción exacta de «componente de seguridad» NO
+está verificada contra el texto: es la bisagra de todo el argumento y hay que leerla antes de firmar.**
+**Reloj: 2027-12-02 (Anexo III). El artículo 50 de transparencia YA rige desde 2026-08-02.**
+
+## Receta 156 — **El registro de autoridad de la sala de control** *(nueva, pase 41 — North America, y es la receta que el §192 convierte en producto)*
+
+**Qué resuelve:** la NERC **gradúa** la autonomía (no la prohíbe, ver T269). Lo exigible es **declarar
+en qué nivel opera cada función y poder demostrarlo**. Ese campo **no existe en ningún sistema, abierto
+ni cerrado**.
+
+**Cableado concreto:**
+1. **Eje de niveles:** la escala del *white paper* de IA/ML de la NERC, de *decision support* a *bounded
+   autonomous operation*. **Un nivel declarado por función, no por sistema.**
+2. **Punto de intercepción:** `Power-Agent/PowerMCP` (**MIT**). **Es el sitio exacto donde pasa toda
+   petición del agente al motor eléctrico ⇒ el único lugar donde se puede registrar sin tocar el EMS.**
+3. **Registro de evidencia:** por cada invocación, un apunte **append-only** con: función, nivel
+   declarado, qué recomendó el agente, **quién autorizó**, qué ejecutó el sistema y el resultado.
+4. **Sostén de la afirmación de capacidad:** `Power-Agent/PowerAgentBench` (**MIT**, 53 ★). **Sin banco,
+   «este agente es fiable en este nivel» es una opinión.**
+5. **Límite humano-máquina:** `Power-Agent/PowerWF` (**MIT**).
+
+🔴 **Lo que NO hay que proponer: reemplazar el EMS/ADMS.** El incumbente es el dueño de la sala de
+control y la propuesta muere en la primera reunión. **Se instrumenta SOBRE su producto.**
+
+## Receta 157 — **Auditoría de identidad de licencia a prueba de re-ajuste de línea** *(nueva, pase 41 — Global, y cuesta 20 minutos)*
+
+**Qué resuelve:** decidir si dos licencias son la misma. **El recuento de bytes dice «sí» cuando debe
+decir «no» y el hash dice «no» cuando debe decir «sí»** (§187).
+
+**El procedimiento, en este orden:**
+1. **Sondea 12 rutas**, y que incluyan **ortografía británica**: `LICENSE{,.md,.txt}`,
+   `LICENCE{,.md,.txt}`, `COPYING{,.md}`, `LICENSE-MIT`, `docs/LICENSE`, `license`.
+2. **Descarga por `raw.githubusercontent.com`** (`github.com` da **403** desde el pase 41).
+3. 🔴 **Gatea por código HTTP AL ESCRIBIR, o borra el fichero si no es 200** — si no, `curl` te deja un
+   fichero de 14 bytes con `404: Not Found` dentro y lo contarás como licencia (§189).
+4. **Normaliza:** fuera la línea de título y la de copyright, y **colapsa `\s+` a un espacio**.
+5. **Hashea el resultado**, no el fichero.
+6. **Compara contra las anclas:** MIT (concesión) **1.020 B / `fe2a9817987f`** — 9 dueños en energy,
+   más education y automotive —; **Apache-2.0 11.357 B / `c71d239df917`** — 4 dueños, 3 industrias.
+7. **Si la API y el fichero no concuerdan, CLONA.** Es el canal definitivo.
+
+## Receta 158 — **EMEA / Golfo: la cláusula de PPA que mata el caso de negocio, y se pregunta ANTES** *(nueva, pase 41 — EMEA)*
+
+**Qué resuelve:** evitar dimensionar un encargo de «centro de datos como activo de red con renovable
+dedicada» en una jurisdicción donde está **prohibido**.
+
+**El procedimiento es una pregunta, y va en la primera llamada:** *¿puede el operador del centro de
+datos firmar un **PPA renovable directo**?* 🔴 **En los EAU se reporta que NO.** Si la respuesta es no,
+**el modelo entero cambia**: no hay caso de renovable dedicada, y el encargo se reduce a eficiencia,
+flexibilidad de carga y gobernanza. **Encadena con `ml-energy/zeus` (Apache-2.0, 393 ★)**, que mide el
+consumo de la carga de IA y es el único artefacto del plano que ataca el lado *«Energy for AI»*.
+**Contexto para dimensionar:** Stargate UAE **5 GW** (primera fase **200 MW**, 2026), Arabia Saudí
+~**6 GW** en una década, **EAU + KSA > 80 %** de la capacidad regional hacia 2030; **almacenamiento
+local de datos obligatorio** en ambos. ⚠️⚠️ **Todo secundario: úsalo para PREGUNTAR, no para afirmar.**
+⚠️ **Y en el Golfo este plano NO tiene deber exigible** (Arabia Saudí sin ley de IA vinculante, *soft
+law* de SDAIA y un borrador de *Global AI Hub Law*; Omán con decreto de zona especial; Kuwait en
+borrador) ⇒ **gobernanza voluntaria, y se cotiza distinto.**
+
+## Receta 159 — **LATAM / Brasil: construir sobre LGPD, no sobre un AI Act que no existe** *(nueva, pase 41 — LATAM)*
+
+**Qué resuelve:** el error de prometer un marco brasileño de IA. **El PL 2338/2023 NO es ley**
+(Senado 2024-12-10, parado en la Cámara, sin fecha de votación).
+
+**Cableado concreto:**
+1. **Base exigible HOY: LGPD + ANPD.** Ahí van el tratamiento de datos de consumo y la base legal.
+2. **El deber de IA se vende por EXPOSICIÓN, no por norma local:** un operador con activos, clientes o
+   matriz en la UE queda sujeto al **2027-12-02** igual que un europeo ⇒ **ejecuta la `Receta 155` desde
+   LATAM.**
+3. **Datos sintéticos como atajo de cumplimiento:** `OpenSynth-energy/OpenSynth` (**Apache-2.0**, 78 ★)
+   **vale doble aquí**: reduce la superficie LGPD y a la vez da evidencia para el Anexo III.
+4. **Verifica la `proposição 2487262`** de la Cámara antes de escribir una sola fecha en la propuesta.
+
+## Receta 160 — **APAC / China: postularse a los 51 escenarios de la NEA** *(nueva, pase 41 — APAC)*
+
+**Qué resuelve:** en China este plano **no es un riesgo, es un pliego**. La NEA publicó **51 escenarios
+de alto valor** en ocho sectores núcleo y **las empresas energéticas pueden aliarse con proveedores de
+IA y presentar propuestas a pilotos respaldados por el Estado**.
+
+**Cableado concreto:** elegir el escenario de red o renovables que encaje con el activo del cliente;
+sostener la propuesta con **`Power-Agent/PowerAgentBench`** (**MIT**) para demostrar capacidad medida y
+con **`TemoaProject/temoa`** (**MIT**, 116 ★, push 2026-12-07) para el estudio de sistema.
+⚠️⚠️ **NO pongas fecha al plan: tres fuentes dan tres fechas incompatibles.** ⚠️ **Y el socio local no
+es opcional: la vía de postulación es a través de la empresa energética, no del proveedor.**
+
+## Qué **no** proponer en este plano (medido en el pase 41)
+
+1. 🔴 **No digas «2.851 repositorios implementan el AI Act».** Es cierto y es engañoso: la rodaja
+   eléctrica es **CERO** y la intersección sectorial son **10 repos de 0–1 ★ sin un solo fork**.
+2. 🔴 **No tomes ninguno de los diez repos de la intersección como sustrato.** Cinco no tienen licencia
+   y ninguno tiene forks. **Míralos como señal de hueco, no como punto de partida.**
+3. 🔴 **No enlaces `oliverschmidtprietz/EU-AI-Act-High-Risk-Classifier` (AGPL-3.0)** en código de
+   cliente, ni `el1ght/aulite` (**NOASSERTION**, 219 ★) de ninguna forma.
+4. 🔴 **No le digas a un cliente norteamericano que «la NERC prohíbe la autonomía».** Es falso: la
+   **gradúa** (T269). Y no afirmes que existe una norma NERC obligatoria de IA: **hoy es una guía**, con
+   vía SAR abierta y estado posterior a marzo de 2026 **sin verificar**.
+5. 🔴 **No afirmes que el alto riesgo del Anexo III se aplica ya.** Se movió a **2027-12-02**. **Lo que
+   sí rige desde 2026-08-02 es el artículo 50 (transparencia).** **Y no confundas `2024/1689` (el AI
+   Act) con `2026/1744` (el que mueve las fechas)** — es el error más repetido de esta KB.
+6. 🔴 **No prometas un marco brasileño de IA.** **El PL 2338 no es ley.**
+7. 🔴 **No pongas fecha al plan chino de IA-energía.** Conflicto de tres vías sin resolver.
+8. 🔴 **No dimensiones un PPA renovable directo en los EAU** sin preguntarlo primero (`Receta 158`).
+9. ⚠️ **No cites `opentaps/opentaps_seas` como sustrato vivo:** **sin push desde 2024-02-07**.
+10. ⚠️ **No cites `eclipse-volttron/volttron` como «VOLTTRON»:** ese `slug` tiene **0 ★ y 1 fork**; el
+    proyecto real está en otro sitio que **este pase no resolvió**.
+11. ⚠️ **No cites la cifra de que la IA consumiría ~5 % de la electricidad de LATAM hacia 2035:** la vi
+    atribuida a OLADE **por un post de Substack** — doble salto, **no citable**.
+12. ⚠️ **No cites ninguna cifra de tamaño de mercado de este plano. No extraje ninguna a propósito.**
+    **Cotiza contra el número de funciones de IA que el cliente tiene en operación y contra su matriz de
+    delegación** — que es lo que determina el trabajo real del §192.
