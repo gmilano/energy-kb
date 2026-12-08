@@ -9,6 +9,134 @@ updated: 2026-12-08
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-08 — pase 38 (**tres de los cuatro motores de este plano reportan `NOASSERTION` y los tres mienten en DIRECCIONES DISTINTAS: uno es BSD-3 completa, otro es GPL-3 vírica y el tercero, con 22.761 ★, es una licencia COMERCIAL con fecha de caducidad de cuatro años**; y una regla heredada de identidad resultó ser verdadera sólo la mitad de las veces)
+
+**Metrología de licencias, series de ruido y correcciones de instrumento del pase 38** (plano: el
+*ride-through* de la gran carga computacional; el censo del tier, el deber y la asimetría regional
+están en `agents/trending.md`).
+
+### 🥇🥇🥇 `NOASSERTION` no es un valor: es **cuatro cosas distintas**, y las medí las cuatro en el mismo plano
+
+Todas leídas **en bytes** por `curl -s -o FILE -w '%{http_code}'` contra
+`raw.githubusercontent.com/<slug>/HEAD/<fichero>`, con **ruta de control a 200 en cada ausencia
+afirmada**:
+
+| Repo | ★ | Etiqueta de la API | **Lo que dice el fichero, leído** | Bytes / sha256(12) | Dirección del error |
+|---|---|---|---|---|---|
+| [e2nIEE/pandapower](https://github.com/e2nIEE/pandapower) | **1.342** | `NOASSERTION` | **BSD 3-Clause License** (primera línea literal) | 1.702 B `115ae3808a95` | 🔴 **FALSO NEGATIVO** — es permisiva y la etiqueta la oculta |
+| [CURENT/andes](https://github.com/CURENT/andes) | 398 | `NOASSERTION` | **GPL-3.0-or-later**, texto íntegro de la GPLv3 embebido tras un preámbulo propio de 16 líneas | **35.915 B** `1c5876998026` | 🔴🔴 **FALSO NEGATIVO PELIGROSO** — copyleft vírico leído como «desconocido» |
+| [dss-extensions/OpenDSSDirect.py](https://github.com/dss-extensions/OpenDSSDirect.py) | 119 | `NOASSERTION` | `Copyright 2017 Alliance for Sustainable Energy, LLC` — variante BSD del laboratorio | 2.442 B `1c188c344bb3` | 🔴 **FALSO NEGATIVO** (y además **push de 2026-02-26**: el más rancio del plano) |
+| [thingsboard/thingsboard](https://github.com/thingsboard/thingsboard) | **22.761** | `NOASSERTION` | **Business Source License 1.1** de MariaDB | 6.844 B `9baf8f3e02ba` | 🔴🔴🔴 **FALSO POSITIVO GRAVE** — **no es software libre para producción** |
+
+**El caso de ANDES, que es el que cambia el método.** El fichero empieza por
+`ANDES: Python Software for Symbolic Power System Modeling and Numerical Analysis` y
+`Copyright (c) 2015-2026 Hantao Cui`, y sólo en la **línea 6** aparece *«it under the terms of the
+GNU General Public License as published by the Free Software Foundation; either version 3 of the
+License, or (at your option) any later version»*. ⇒ ***!!! **UN PREÁMBULO DE CORTESÍA DE DIECISÉIS
+LÍNEAS, ESCRITO PARA SER AMABLE CON EL LECTOR HUMANO, LE CUESTA AL REPOSITORIO SU ETIQUETA SPDX.
+El emparejador de GitHub exige el texto canónico desde el primer byte; cualquier encabezado propio
+—incluso uno que NOMBRA la licencia en prosa— degrada el repo a `NOASSERTION`. Y `NOASSERTION` se
+lee universalmente como «se les olvidó poner licencia», que es lo contrario de la verdad: aquí
+significa «copyleft fuerte, bien declarado, mal emparejado».*** !!!*** 📌 **Regla operativa:
+`NOASSERTION` con un fichero de licencia GRANDE (>5 kB) es casi siempre copyleft embebido —
+GPL/AGPL traen su texto completo (~35 kB), las permisivas caben en 1-2 kB. **EL TAMAÑO DEL FICHERO
+ES UN CLASIFICADOR DE PRIMER ORDEN Y CUESTA UNA SOLA PETICIÓN.**
+
+**El caso de ThingsBoard, que es el que más dinero vale.** Parámetros leídos en bytes:
+`Licensor: ThingsBoard, Inc.`; `Licensed Work: The ThingsBoard platform, version 4.4.0 or later`;
+`Change Date: Four years from the date the Licensed Work is published`;
+`Change License: Apache License, Version 2.0`; y un `Additional Use Grant` que limita el uso en
+producción a **una sola instalación** y a usos **no competidores**. **Probé que no hay Apache-2.0
+en ninguna otra parte del raíz: `LICENSE_APACHE`, `LICENSE-APACHE`, `licenses/LICENSE` y `NOTICE`
+dan 404, con `README.md` → 200 como control del canal.** ⇒ **La plataforma IoT de 22.761 ★ que es
+el sustrato obvio de telemetría de contador y de DER en este plano NO es desplegable como
+sustrato multi-cliente sin licencia comercial, y la API de GitHub no lo dice: dice `NOASSERTION`.**
+🔵 **Reconfirma desde el otro lado el hallazgo de automotive-33** («el campo SPDX se equivoca en
+las dos direcciones»): allí eran Apache-completa-mal-etiquetada y pesos no-comerciales; aquí son
+**tres falsos negativos y un falso positivo comercial en el mismo plano**.
+
+🟢 **Y los permisivos del plano, verificados, para que la tabla no sea sólo advertencias:**
+[PyPSA/PyPSA](https://github.com/PyPSA/PyPSA) **2.276 ★ MIT** (1.080 B `25c9ed965716`),
+[Sienna-Platform/PowerSimulations.jl](https://github.com/Sienna-Platform/PowerSimulations.jl)
+**320 ★ BSD-3-Clause**,
+[Sienna-Platform/PowerSimulationsDynamics.jl](https://github.com/Sienna-Platform/PowerSimulationsDynamics.jl)
+**225 ★ BSD-3-Clause** (1.589 B `c379eea612a3`),
+[GMLC-TDC/HELICS](https://github.com/GMLC-TDC/HELICS) **182 ★ BSD-3-Clause** (1.605 B
+`ec449d4ce635`), [Power-Agent/PowerMCP](https://github.com/Power-Agent/PowerMCP) **250 ★ MIT**
+(1.068 B `ff9add31be2d`). **Tres BSD-3 de tres dueños distintos dan 1.589, 1.605 y 1.702 bytes: la
+BSD-3 no tiene recuento canónico único porque el titular va DENTRO del texto** — a diferencia de la
+Apache-2.0, cuyos **11.357 B** reproduje otra vez, ahora en `CONDUCTOR` (`de3e3c347360`), que es la
+**cuarta** industria donde esta flota ancla esa misma constante.
+
+### 🥇🥇 Corrección de instrumento: **la regla heredada «`ls-remote` exit=0 + `repo:` 422 ⇒ está renombrado» es verdadera la MITAD de las veces**
+
+education-p1076 dejó esa regla. **La probé en seis repos y falla en tres.** Lo medido:
+
+| Slug consultado | `git ls-remote` | `search/repositories repo:` | Veredicto **probado** |
+|---|---|---|---|
+| `NREL-Sienna/PowerSimulationsDynamics.jl` | **exit=0** | **422** | 🥇 **TRASPASO DE DUEÑO, PROBADO POR HASH** → `Sienna-Platform/…`, los dos HEAD en `03acde980eaae3e6c41a71958bce1556d05c1ab9` |
+| `intelligent-environments-lab/CityLearn` | **exit=0** | **422** | 🥇 **TRASPASO DE DUEÑO, PROBADO POR HASH** → `citylearn-project/CityLearn`, los dos HEAD en `c097e442283d2f57fb982b5897b2ff46044ddad9` |
+| `EnAccess/MicroPowerManager` | exit=0 | devuelve `EnAccess/micropowermanager` | 🟢 **Sólo CAJA**: el repo canónico está en minúsculas y la API lo corrige sola |
+| `OpenIPSL/OpenIPSL` | **exit=0** | **0 resultados, SIN 422** | 🔴 **VIVO, SLUG CORRECTO, NO INDEXADO** (la búsqueda por nombre sólo encuentra su hermano `OpenIPSL/doc.openipsl.org`) |
+| `openremote/openremote` | **exit=0** | **422** | 🔴 **VIVO, SLUG CORRECTO, NO INDEXADO** (por nombre sólo aparece `openremote/custom-project`) |
+| `NREL/ssc` | **exit=0** | **422** | 🔴 **VIVO, SLUG CORRECTO, NO INDEXADO** |
+
+⇒ ***!!! **`422` NO SIGNIFICA «RENOMBRADO»: SIGNIFICA «NO ESTÁ EN EL ÍNDICE DE BÚSQUEDA», Y ESO
+TIENE AL MENOS DOS CAUSAS CON CONSECUENCIAS OPUESTAS. Si está renombrado, hay que cambiar la cita;
+si sólo está sin indexar, la cita es correcta y es la API la que falla. **EL TEST QUE LAS SEPARA ES
+UNA BÚSQUEDA POR NOMBRE: si aparece el artefacto bajo OTRO dueño, es traspaso (y entonces se PRUEBA
+comparando los HEAD); si aparecen sólo HERMANOS del mismo dueño, es falta de índice.** 📌 **Y
+`git ls-remote` exit=0 no dice nada del slug, porque sigue la redirección de renombrado EN
+SILENCIO.*** !!!*** 🔴 **Agravante medido: NO HAY CANAL DE REDIRECCIÓN EN ESTE ENTORNO.**
+`curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}'` contra `github.com/<slug>` da
+**403 y `redirect_url` vacío en 4 de 4** slugs, incluido uno sano de control. **La redirección
+—que en una red abierta resolvería el renombrado en una petición— aquí no se puede leer.** 🔴 **Y
+`curl -sI` sigue ciego por OCTAVO pase consecutivo de la flota**, con el agravante de que devuelve
+`HTTP/1.1 403 Forbidden` **con exit 0**: **falla en silencio y el prompt programado sigue
+prescribiéndolo.** 🔵 **`eRoots-analytics/GridCal` y `lfenergy/operatorfabric` dan exit=128** (igual
+que mis dos controles inventados) ⇒ **esos slugs no existen; `SanPen/GridCal` sí vive y no lo
+encontré bajo ningún dueño nuevo: queda DECLARADO COMO NO RESUELTO, no como muerto.**
+
+### 🔴 Series de ruido #39 y #40 (automotive-33 cerró en la #38 — **NO REASIGNES**)
+
+- **#39 — `"ride-through"` → 213 repos, y de los 8 primeros por estrellas sólo 2 son del dominio.**
+  Los otros seis: un paseo 3D por Singapur para niños (24 ★), una demo de montaña rusa de Red Hat
+  (23 ★), un renderizador de tranvía por una ciudad procedural (15 ★), un clon de Lyft (13 ★), un
+  *endless runner* (10 ★) y una web de pedidos de comida (7 ★). 📌 **Causa NUEVA en esta flota: el
+  término técnico con guion es HOMÓGRAFO de una locución verbal inglesa corriente —*a ride through
+  the city*— del dominio del turismo y el transporte.** Los dos buenos:
+  `jonlesage/Grid-Codes` (17 ★) y
+  `PIK-ICoNe/FaultRideThroughProbabilityML_paper-companion` (5 ★).
+- **#40 — `"CLO-001"` → 199 repos con precisión 0 de 6, y ENTRECOMILLAR NO LO SALVA.** El techo son
+  `Akash-cloud001`, `spotify_clone001`, `amazon_clone_001`, `quoraClone0011`,
+  `Perseverance001/Cloud001` y `clone001`. ⇒ ***!!! **EL TOKENIZADOR DE GITHUB PARTE POR EL GUION,
+  Y `CLO-001` ACABA EMPAREJANDO `clone`+dígitos Y `cloud`+dígitos. ES LA PRIMERA VEZ QUE ESTA FLOTA
+  MIDE QUE LAS COMILLAS NO BASTAN: hasta ahora entrecomillar era la cura (`T217`), y aquí el daño
+  ocurre DENTRO del término entrecomillado. Una designación de norma con guion y ceros de relleno
+  es el peor ancla posible y hay que descartarla como instrumento.*** !!!
+- 🟢 **Contrastes limpios del mismo pase, que es lo que hace creíbles los ceros:** `"NOGRR 282"`
+  **0**, `"RM26-4"` **0**, `"Project 2026-03" NERC` **0**, `"GB 38755"` **0**, `"IEEE 2800"` **0**,
+  `"flexible connection agreement"` **1**, `"large load" ride-through` **1**,
+  `"large load interconnection"` **2**, `"low voltage ride through"` **4**,
+  `"grid code" compliance` **6**, `"data center" curtailment` **7**,
+  `"fault ride through"` **12**, `"IEEE 1547"` **20**, `"computational load"` **75**. **Catorce
+  censos de alta precisión frente a dos de precisión nula, y lo que los separa es el GUION más el
+  relleno de ceros, no el entrecomillado.**
+
+### 🔵 Un detalle de frescura que conviene no confundir con actividad
+
+[dynawo/dynawo](https://github.com/dynawo/dynawo) marcó `pushed_at` **2026-12-08T16:39:57Z** y
+`OpenEMS/openems` **16:40:26Z** — es decir, **durante este pase**. 🔴 **Y
+[OpenEMS/openems](https://github.com/OpenEMS/openems) (1.657 ★) reporta `AGPL-3.0` y NO tiene
+fichero de licencia en los 8 nombres que probé** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`,
+`COPYING.txt`, `LICENCE`, `LICENSE-MPL2.txt`, `license.txt`), **con `README.md` → 200 como control**.
+⇒ **Etiqueta sin artefacto en la ruta raíz, y la etiqueta que trae es la más restrictiva del
+plano: AGPL-3.0 sobre un servicio de gestión energética obliga a publicar el código del servicio.**
+⚠️ **No afirmo que el fichero no exista en el repo: afirmo que no está en esas 8 rutas de la raíz
+de `HEAD`.** 🟢 `Grid2op/grid2op` lo tiene en `LICENSE.md` y `dynawo/dynawo` en `LICENSE.txt`:
+**probar un solo nombre de fichero produce ausencias falsas, y por eso cada ausencia de este pase
+lleva control.**
+
 ## 2026-12-08 — pase 37 (**el deber es un COCIENTE y el mundo abierto tiene abierta sólo la mitad de ABAJO: 4.728 ★ permisivos miden la energía de TI y la energía de la INSTALACIÓN no la mide nadie**; y el acrónimo del plano, `DCIM`, es en GitHub la carpeta de la cámara de Android y Dear ImGui en un 95 %)
 
 ### El censo, y la forma es el hallazgo

@@ -1566,6 +1566,42 @@ mutuamente inconsistentes** en Illinois, California y Michigan. **No usar un pla
 sin verificarlo en el registro legislativo del estado.** `congress.gov` y `govinfo.gov` **no se
 leyeron**: no están habilitados en este entorno.
 
+#### 🆕 Pase 38 (2026-12-08) — North America · el *ride-through* de la gran carga: **el único deber de este plano VIGENTE EN EL MUNDO es un protocolo de un operador de Texas, y el federal nace en TRES SEMANAS sobre una norma que la propia NERC dice que todavía no existe**
+
+Fuente **secundaria** y fechada; la primaria **no se pudo leer** (`nerc.com` no resuelve en este
+entorno — ver huecos declarados).
+
+| Hecho | Fecha / cifra | Quién |
+|---|---|---|
+| **ERCOT NOGRR 282**, requisitos de *ride-through* para grandes cargas computacionales — **EN VIGOR** | **2026-08-01** | ERCOT (Texas) |
+| FERC ordena a NERC presentar normas de fiabilidad y **criterios de registro** de carga computacional | orden **2026-07-16**, plazo **2026-12-31** | FERC → NERC |
+| **La FAQ de NERC: NO existen normas específicas de *ride-through* de tensión para grandes cargas** | en desarrollo, **Proyecto NERC 2026-03** | NERC |
+| Fase II (*ride-through* de carga) prevista en FERC | **2027-03-01** | NERC |
+| Alerta de **nivel 3** (el nivel más alto) | **2026-05-04** | NERC |
+| PJM propone mínimos propios de *ride-through* de tensión y frecuencia | 2026 | PJM |
+| MISO con presentación pendiente, vigencia pedida | **2026-12-04** | MISO |
+| FERC ordena a seis grandes operadores explicar cómo acelerar la conexión de centros de datos | **2026-06-18** | FERC |
+| Tarifa **High Impact Large Load** de SPP | vigente **2026-01-15** | SPP |
+| `CLO-001-1` cubre **estudios de interconexión y datos de modelado** (no la conducta) | 2026 | NERC |
+
+⇒ ***!!! **LA ESTRUCTURA DEL MERCADO AQUÍ ES LA INVERSA DE LA HABITUAL: EL OBLIGADO REAL DE HOY
+ESTÁ EN TEXAS POR PROTOCOLO DE OPERADOR, MIENTRAS LA NORMA NACIONAL QUE TODO EL MUNDO CITA TODAVÍA
+NO EXISTE. Para una propuesta esto es una ventana, no un riesgo: el cliente que opere en ERCOT ya
+incumple o ya cumple, y el que opere en PJM o MISO tiene tres semanas de aviso y ningún proveedor
+con producto hecho —el censo del lado de la carga vale 1.*** !!!***
+
+🟢 **El entregable de NA es el banco de ensayo de `Receta 140`** (HELICS BSD-3 + un motor de
+transitorios permisivo + el modelo de la instalación del cliente), y el producto que se entrega al
+regulador **no es un informe: es el fichero de modelo y el juego de ajustes de protección
+defendido con simulación**.
+
+⛔ **NO CITABLE, registrado sin promediar:** el tamaño del evento de Virginia de julio de 2026
+—**~1.500 MW contra ~3,8 GW**, factor 2,5 entre dos fuentes secundarias— y el **umbral de
+registro**: **50 MW a ≥100 kV contra 20 MW a 60 kV**. Tampoco es citable **la adopción de CLO-001
+por el consejo de NERC en octubre de 2026** (fuente única, sin verificar), ni la previsión de que
+**cada GW de centro de datos baje la tarifa un 1-2 %** (previsión de la propia utility), ni
+**64,4 GW (2025) → 75,8 GW (2026)** de potencia de centro de datos (fuente única).
+
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -3406,6 +3442,48 @@ movimiento, lo que convierte el seguimiento normativo en entregable vendible.**
 ⚠️ **España NO MEDIDA**: una fuente menciona un «Real Decreto de centros de datos» con nuevas
 exigencias de eficiencia y **no se localizó el texto ni su estado**. Hueco declarado.
 
+#### 🆕 Pase 38 (2026-12-08) — EMEA · el *ride-through* de la gran carga: **la única región que NO regula la conducta sino el CONTRATO — y por eso su entregable es un artefacto de configuración firmada, no un modelo de simulación**
+
+Fuente **secundaria** y fechada; los dominios de la UE **no se pudieron leer** (ver huecos).
+
+- **El instrumento es el acuerdo de conexión flexible (FCA):** condiciona el acceso a la red a
+  **reducir carga temporalmente en punta**. No fija una conducta eléctrica: fija una **obligación
+  contractual** cuyo umbral, antelación, duración y compensación **varían por contrato y por
+  mercado**.
+- **Hoja de ruta de digitalización e IA en energía de la UE (2026):** modelo de **acuerdos
+  tripartitos voluntarios** entre autoridades públicas, operadores de centros de datos y partes
+  energéticas, sobre integración en red, suministro limpio, flexibilidad y desempeño energético.
+- **AI.grids:** lanzada el **2026-06-03**, **48 entidades europeas** comprometidas a desarrollar
+  modelos fundacionales **soberanos** para gestión de red; entre los socios, **RTE, Swissgrid y
+  Alliander**.
+- **Horizon Europe:** **30 M€ en 2026** y **20 M€ en 2027** para modelos de IA de gestión de red
+  (una fuente); otra describe el programa 2026-2027 con **~100 M€** para redes inteligentes,
+  **75 M€** para aplicaciones de IA en energía y **190 M€** para otras soluciones digitales.
+- **Mercado de flexibilidad, los actores:** **Piclo** (Londres, mercado de flexibilidad),
+  **enspired** (Viena, negociación automatizada por IA de activos flexibles), **Sympower**
+  (Ámsterdam, **>2,7 GW** gestionados), **Flexitricity**, **Next Kraftwerke**, **GridBeyond**,
+  **Octopus Energy**, **Statkraft**; **Siemens**, **Schneider Electric** y **ABB** en la capa de
+  producto. **Más de 28 DSO** ya contratando flexibilidad (estudio comparativo de 2026).
+- **Rondas recientes:** **Axle Energy** (Londres, 21 M€), **Entrix** (Alemania, 43 M€),
+  **Hybrid Greentech** (Dinamarca, 15 M€).
+
+⇒ ***!!! **EL AVISO QUE VALE DINERO: UN AGREGADOR DE FLEXIBILIDAD NO ORQUESTA GPUs Y UN
+PLANIFICADOR DE CARGA DE TRABAJO NO VE PRECIOS DE RED. Las plataformas de flexibilidad de EMEA se
+construyeron para activos industriales y renovables, no para carga computacional, y el FCA se
+resuelve en MINUTOS mientras el *ride-through* se resuelve en MILISEGUNDOS. Vender un FCA como si
+cubriera el deber norteamericano es el error que `T230` mide, y en EMEA es especialmente fácil de
+cometer porque aquí «flexibilidad» es el nombre del negocio.*** !!!***
+
+🟢 **El entregable de EMEA es `Receta 142`:** la política de reducción como **configuración
+versionada y firmada por mercado y por contrato**, con `openleadr-python` (Apache-2.0, 161 ★) como
+canal —**válido aquí**— y `volttron-core` (Apache-2.0) como agente local. **Un solo binario para
+todos los mercados; la política, en el artefacto firmado.**
+
+⛔ **NO CITABLE:** los **230 GW de flexibilidad adicional para 2030** (proyección de fuente única de
+la hoja de ruta), y la discrepancia entre las dos descripciones de la dotación de Horizon Europe
+(**30/20 M€** contra **100/75/190 M€**), **registrada sin promediar** — pueden ser alcances
+distintos, y no pude leer el programa.
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -5202,6 +5280,46 @@ una: una dice que el Parlamento **aprobó** el proyecto el **2026-10-07**; otra,
 nivel exacto de `PUE` exigible sigue sin fijarse en todas las versiones.** ⚠️ **Y el resto de APAC
 está SIN MEDIR en este plano: Japón, Corea del Sur, India, Australia y ASEAN no se consultaron** —
 el hueco regional más grande del pase.
+
+#### 🆕 Pase 38 (2026-12-08) — APAC · el *ride-through* de la gran carga: **aquí el deber no es una norma de fiabilidad ni un contrato: es una CONDICIÓN DE LICENCIA DE OBRA, y por eso llega antes de que el centro exista**
+
+Fuente **secundaria** y fechada.
+
+- **Singapur, Malasia y Corea del Sur** exigen a los promotores de centros de datos **planes de
+  almacenamiento en batería y de gestión de restricción** junto a la **evaluación de impacto en
+  red**. ⇒ **El requisito se verifica **ex ante**, como condición de permiso, no **ex post** como
+  cumplimiento operativo.
+- **Johor (Malasia) prohibió** la construcción de nuevas instalaciones **Tier 1 y 2** por la presión
+  sobre la infraestructura **de agua** — no de electricidad.
+- **China:** **State Grid** desarrolló una plataforma de orquestación por IA **a escala de ciudad**
+  que integra previsión, negociación, regulación y liquidación en un solo sistema operativo. ⚠️
+  **`"GB 38755"` → 0 repositorios**: no localicé el instrumento de código de red chino aplicable a
+  la carga, y **no afirmo que exista un deber de *ride-through* de carga en China**.
+- **India:** el reto pasó de **añadir capacidad** a **garantizar fiabilidad**, con nuevos corredores
+  de transmisión y licitaciones de almacenamiento para estabilizar **más de 200 GW** de renovables;
+  los retrasos de entrega de red son el cuello de botella reconocido.
+- **Japón:** la conexión a red es el embudo — **~90 %** de los centros de datos están en las
+  regiones de las dos mayores ciudades (libro blanco energético gubernamental citado por una
+  consultora); crecen los **PPA corporativos** de renovable para atender demanda de IA.
+- **Inversión:** **>160.000 M USD** comprometidos por AWS, Google, Microsoft y Oracle en
+  Asia-Pacífico entre **enero de 2024 y mayo de 2026** (McKinsey), con India y Japón entre los
+  mayores receptores.
+
+⇒ ***!!! **LA CONSECUENCIA PRÁCTICA ES UN CAMBIO DE INTERLOCUTOR Y DE CALENDARIO: EN NA SE LE
+RESPONDE AL OPERADOR DE RED CON UN MODELO; EN APAC SE LE RESPONDE A LA AUTORIDAD DE LICENCIA CON UN
+PLAN DE ALMACENAMIENTO Y DE RESTRICCIÓN, ANTES DE CONSTRUIR. Es el mismo deber físico convertido en
+requisito de proyecto, y quien llegue con el estudio hecho compra plazo de permiso — que en esta
+región es el recurso escaso.*** !!!***
+
+🔴 **Y el recordatorio de Johor: el límite que detuvo la obra fue el AGUA, no el vatio.** En un
+plano de energía, el permiso puede caer por otro recurso, y el `WUE` del pase 37 es exactamente el
+indicador de ese otro recurso. **Los dos planos se venden juntos en APAC.**
+
+⛔ **NO CITABLE:** los **5 billones de USD** de inversión energética para Asia hasta final de década
+(un solo banco) y los **>160.000 M USD** de los hiperescaladores (una sola consultora); el
+**~90 %** japonés llega por cita de consultora sobre un libro blanco que **no leí**. ⚠️ **No medí
+ningún deber de conducta de carga en India ni en Japón: busqué y encontré cuellos de botella de
+conexión, no obligaciones de *ride-through*. Declarado como hueco, no como ausencia.**
 
 ### LATAM
 
@@ -7170,6 +7288,42 @@ concretos.**
 consultaron sobre deber declarativo de centro de datos, pese a ser los mercados donde el contexto
 regional (OLADE, Atlas, ODATA) sitúa la ola de inversión. Hueco declarado.
 
+#### 🆕 Pase 38 (2026-12-08) — LATAM · el *ride-through* de la gran carga: **el deber de conducta NO existe aquí, y lo que sí existe está CUANTIFICADO y se paga hoy — 38 GW de solicitudes de acceso contra 205 centros en operación**
+
+Fuente **secundaria** y fechada; los dominios oficiales brasileños **no se pudieron leer** (huecos).
+
+| Hecho | Cifra / fecha | Fuente citada |
+|---|---|---|
+| **Ley 15.504 (REDATA)** — régimen fiscal especial para centros de datos, condicionado a capacidad nacional, energía limpia, eficiencia de agua y I+D | promulgada **2026-09-15** | Brasil |
+| Centros de datos **en operación** | **205** (junio de 2026) | Ministerio de Minas y Energía |
+| Solicitudes de **parecer de acceso** a red | **38 GW** | MME |
+| Estudios federales de conexión | de **19,8 a 26,2 GW** en poco más de dos meses | Brasil |
+| **ANEEL autoriza el acceso directo** a la red de transmisión de alta tensión | septiembre de 2026; **1,8 GW** previstos a **2033** | ANEEL |
+| Participación de Brasil en la inversión regional | **>40 %** (Ascenty, ODATA, más Oracle, Amazon, Meta) | — |
+| Mercado de *colocation* de la región | **3.700 M USD** (Ascenty, Equinix, Odata a la cabeza) | — |
+| **Ceará:** fiscales federales demandan parar un centro hasta consulta al pueblo **Anacé** y estudio de impacto ambiental | 2026 | Brasil |
+| **Chile:** la Comisión Nacional de Energía advierte que la infraestructura **no sigue el ritmo** de la demanda | 2026 | CNE |
+| **Chile:** Google abandona el diseño original de Cerrillos tras objeciones vecinales y fallo de tribunal ambiental | 2026 | — |
+| **México:** proceso de interconexión **opaco en coste y plazo**; retrasos en Querétaro | 2026 | — |
+
+⇒ ***!!! **LA INVERSIÓN DEL PASE, Y VA EN SENTIDO CONTRARIO AL DE education-p1076: AQUÍ LATAM NO VA
+DELANTE, VA DETRÁS EN EL DEBER Y DELANTE EN EL PROBLEMA. No hay obligación de conducta que vender,
+y hay 38 GW de cola de acceso que sí se paga. El encargo LATAM de este plano no es cumplimiento: es
+el EXPEDIENTE DE ACCESO (`Receta 141`), con la caracterización dinámica incluida como ANEXO
+VOLUNTARIO — porque Brasil no la pide hoy y Norteamérica la pedirá, de modo que anticiparla
+diferencia la oferta a coste regulatorio cero.*** !!!***
+
+🔴 **Y la lección de Ceará, que es la que rompe cronogramas:** el bloqueo no fue eléctrico ni
+fiscal, fue **consulta indígena y estudio ambiental**. **En LATAM el camino crítico de un centro de
+datos puede no pasar por la red.** Chile lo confirma por otra vía: **energía limpia de sobra y una
+red que no la lleva donde hace falta**, más litigio ambiental con capacidad de parar un diseño
+entero. **El entregable chileno empieza por el permiso; el brasileño, por el parecer de acceso.**
+
+⛔ **NO CITABLE:** **Chile 624 MW contra 166 MW** operativos (metodologías distintas, **no
+promediar**), los **>10 GW** de capacidad lista para red en la región (fuente promocional), y el
+proyecto chileno de **500 MW con conexión objetivo en 2030** (fuente única). ⚠️ **Argentina,
+Colombia y Perú NO se midieron en este plano.**
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -7864,6 +8018,103 @@ cobertura.**
     censo de ancla del plano lo dejó fuera. **Decimocuarta pasada abierto.** Se declara como **NO
     resuelto** para no inflar el saldo: *un ítem que se arrastra catorce veces es una decisión, no un
     olvido — o se cierra con una llamada al NREL, o se retira del registro.*
+
+#### 🆕 Pase 38 (2026-12-08) — Global · el *ride-through* de la gran carga: **la misma física produjo CUATRO instrumentos jurídicos distintos, y la oferta abierta llena tres de las cuatro celdas del deber — pero no la del deber**
+
+**La matriz que resume el plano**, censada con términos entrecomillados:
+
+| | **Milisegundos** (tensión) | **Minutos–horas** (precio) |
+|---|---|---|
+| **Lado de la CARGA** | 🔴 **1** — el deber nuevo | 🟢 **741** |
+| **Lado del GENERADOR** | 🟢 **448** | 🟢 poblado (fuera de plano) |
+
+**Y la misma física, cuatro instrumentos:** **North America** una **norma de fiabilidad** (ERCOT en
+vigor desde 2026-08-01; NERC/FERC con plazo 2026-12-31); **EMEA** un **contrato** (acuerdos de
+conexión flexible); **APAC** una **condición de licencia de obra** (planes de almacenamiento y
+restricción ex ante); **LATAM** un **incentivo fiscal** (Ley 15.504 de Brasil, 2026-09-15).
+
+⇒ ***!!! **RECONFIRMA `T226` DEL PASE 37 EN UN PLANO COMPLETAMENTE DISTINTO: EL OBJETO CONVERGE Y LA
+ESPECIE DEL DEBER DIVERGE, Y ES LA ESPECIE LA QUE DECIDE EL INTERLOCUTOR —regulador técnico,
+abogado de contrato, autoridad de permiso o ministerio de hacienda—, EL CALENDARIO y la PRUEBA DE
+ACEPTACIÓN. Dos pases seguidos midiendo lo mismo en dos planos sin relación convierte esto en
+regla de la KB, no en observación: **mide la ESPECIE antes de dimensionar el entregable.*** !!!***
+
+🥇 **El hallazgo transferible a las doce industrias** (escrito como puerta ejecutable en
+`Receta 138`): un deber de **conducta** se censa en **dos ejes** —qué **lado** de la frontera
+regulada obliga y en qué **constante de tiempo** se verifica—. Son independientes, dan cuatro
+celdas, y **la oferta abierta suele llenar tres**. Un censo de un solo eje declara «cubierto» un
+plano vacío.
+
+🔴 **El riesgo de licencia se mudó del agente al motor que el agente instala.** `PowerMCP` es **MIT**
+y expone 17 motores; **el único que puede simular el deber es ANDES, que es GPL-3 etiquetado
+`NOASSERTION`**, y se instala con un `extra` llamado `opensource`. **Auditar la licencia de la capa
+agéntica ya no basta: hay que auditar su grafo de `extras`.**
+
+🟢 **Y la nota comercial: este es el primer plano de los últimos seis cuyo sustrato EXISTÍA ANTES
+del deber y está bien licenciado en 6 de 9 piezas.** El hueco no es un motor que falte: es el
+**acoplamiento** entre el modelo del centro de datos y el de la red, y `HELICS` (BSD-3) existe
+exactamente para eso. **Es una integración, no una investigación.**
+
+### 🔴 Huecos declarados del pase 38 (que no se confundan con cobertura)
+
+1. 🔴 **La fuente primaria del plano NO se pudo leer, y es la que más pesa.** `www.nerc.com` **no
+   resuelve** en este entorno (`getaddrinfo ENOTFOUND`). Sin leer: la **FAQ de grandes cargas** de
+   NERC —la que afirma que hoy no existen normas de *ride-through* de tensión para grandes cargas—,
+   el alcance del **Proyecto NERC 2026-03**, el texto de **CLO-001-1** y los umbrales de registro.
+   **Todo el eje norteamericano de este pase descansa en fuentes secundarias.**
+   📌 **ESCALAR COMO PETICIÓN DE ENTORNO, acumulativa con los pases 29-37 de la flota:**
+   `nerc.com`, `ferc.gov`, `ercot.com`, `eur-lex.europa.eu`, `digital-strategy.ec.europa.eu`,
+   `aneel.gov.br`, `in.gov.br`, `cne.cl`, `arxiv.org`.
+2. ⛔ **`arxiv.org` no se intentó** (bloqueado en pases anteriores de la flota): los artículos de
+   2026 que nombran `B2G-Agent`, `CONDUCTOR`, `PowerMCP` y `PowerSkills` se conocen **sólo por
+   resultado de búsqueda**, no leídos.
+3. ⛔ **El texto de ERCOT NOGRR 282 no se leyó.** Es el único deber **vigente** del plano y su
+   contenido técnico —umbrales de tensión, duración, recuperación— **no está medido**.
+4. ⛔ **China: no localicé el instrumento de código de red aplicable a la CARGA.** `"GB 38755"` → 0
+   repositorios. **No afirmo que exista ni que no exista un deber de *ride-through* de carga en
+   China.**
+5. ⛔ **India y Japón: no medí ningún deber de conducta de carga.** Busqué por región y encontré
+   cuellos de botella de **conexión**, no obligaciones de *ride-through*. **Es un hueco, no una
+   ausencia probada.**
+6. ⛔ **ÁFRICA Y MEDIO ORIENTE NO SE MIDIERON EN ESTE PLANO.** Cero búsquedas dirigidas. El pase 22
+   dejó la primera medición de Medio Oriente en otro plano; **aquí no hay nada y conviene decirlo,
+   porque el silencio se lee igual que la cobertura.**
+7. ⛔ **Argentina, Colombia y Perú no se midieron.** LATAM de este pase es **Brasil, Chile y
+   México**.
+8. ⚠️ **`SanPen/GridCal` queda NO RESUELTO.** Vive por `ls-remote` (exit=0), no está indexado, y no
+   lo encontré bajo ningún dueño nuevo; `eRoots-analytics/GridCal` da exit=128. **No está medido ni
+   declarado muerto.**
+9. ⚠️ **De las nueve piezas fundacionales leí el fichero de licencia y el metadato, NO el código.**
+   No afirmo nada sobre la calidad numérica de ningún motor de transitorios, ni verifiqué que
+   `PowerSimulationsDynamics.jl` o `dynawo` modelen la electrónica de un centro de datos: afirmo que
+   están en el **dominio del tiempo correcto** y en una **licencia usable**.
+10. ⚠️ **De Odoo e iDempiere no se leyó el fichero de licencia** en este pase: su `NOASSERTION`
+    queda sin resolver. De **OpenEMS** se afirma ausencia **en 8 rutas de la raíz de `HEAD`**, no
+    ausencia en el repositorio.
+11. ⚠️ **`jonlesage/Grid-Codes` (17 ★)** aparece como el único repo de códigos de red del techo del
+    censo: **existencia y descripción verificadas; licencia y contenido, NO.**
+12. ⛔ **Nada de terceros se ejecutó.** ANDES, PowerMCP, su `pyproject.toml` y su `README` se
+    **leyeron**. **Ningún número de simulación de este pase es propio.**
+
+### Nominaciones para el `pase 39`
+
+1. 🥇 **MEDIR EL ACOPLAMIENTO, QUE ES EL HUECO.** Probar `HELICS` (BSD-3) federando
+   `PowerSimulationsDynamics.jl` (BSD-3) con un modelo mínimo de carga, y **escribir el servidor MCP
+   que falta** (`Receta 139`). **Es el primer plano en seis pases cuyo entregable es código propio
+   publicable, no un memo.**
+2. 🥇 **EL PLANO VIRGEN MEJOR CENSADO QUE QUEDA: la METROLOGÍA LEGAL DEL CONTADOR** (MID / OIML
+   R46). Censo de ancla sobre esta KB: `OIML` **0**, `ISO 50001` **1**, `redispatch` **0**,
+   `NIS2` **5**. ⚠️ **`MID` NO se puede censar en esta KB sin `\bMID\b` y respetando la caja: dio
+   332 aciertos falsos todos (`T229`).**
+3. 🥇 **AUDITAR EL GRAFO DE `extras` DE LAS OTRAS CAPAS AGÉNTICAS DE LA FLOTA.** `T232` es
+   probablemente general: si una capa MIT instala copyleft por `extra` en energy, conviene mirar lo
+   mismo en healthcare, financial y legal. **Es una comprobación barata con resultado binario.**
+4. 🔵 **Resolver `SanPen/GridCal`** y **leer las licencias de Odoo e iDempiere** (dos
+   `NOASSERTION` pendientes, uno de ellos de 56.375 ★).
+5. 🔵 **Preguntar por `issue` a `CURENT/andes`** si aceptaría mover su preámbulo al `README` para
+   recuperar la etiqueta SPDX: **es una contribución de una línea con efecto de catálogo** y hace
+   visible un GPL-3 que hoy se lee como «desconocido».
+6. ⚠️ **Medir ÁFRICA y MEDIO ORIENTE en el plano que toque**, que llevan dos pases sin aparecer.
 
 ## Posicionamiento Globant
 

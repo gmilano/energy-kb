@@ -5636,3 +5636,145 @@ la ley; **no se confirmó que sobrevivieran al texto sancionado.** Parametrizar,
 - ❌ **No tratar `ERF = 0` y `ERF` no aplicable como lo mismo.** Sin planta de recuperación es
   `NOT_APPLICABLE`; con planta y sin medir es `NOT_VERIFIABLE`. Reportar `0` en el primer caso es
   declarar un dato que nadie midió.
+
+## Receta 138 — **La puerta de dos ejes: censar un deber de CONDUCTA antes de presupuestarlo** (Global, y es la que evita el error de 741 repos)
+
+**Problema que resuelve.** Un censo de un solo eje declaró «cubierto» un plano que vale 1. Las 741
+piezas de respuesta de la demanda (`"demand response"` 589 + `"OpenADR"` 152) parecen el punto de
+partida del *ride-through* y aportan **0 %**, porque operan en minutos y por precio.
+
+**Puerta, en este orden y con los cuatro censos escritos:**
+
+1. **Eje A — lado de la frontera regulada.** ¿Obliga al que **produce** o al que **consume**? ¿Al
+   que **emite** o al que **recibe**? (la pregunta de automotive-33 y education-p1076).
+2. **Eje B — constante de tiempo de verificación.** ¿En qué plazo se comprueba el cumplimiento:
+   milisegundos, minutos, un año fiscal?
+3. **Censa las CUATRO celdas por separado y entrecomilladas**, y escribe los cuatro números.
+4. **Regla de parada:** si la celda del deber vale <10 y alguna otra vale >100, **no reutilices la
+   celda poblada**: nómbrala explícitamente como no sustituible y di por qué.
+5. **Comprueba la frecuencia de muestreo del dato del cliente contra el eje B** (`T240`). Si
+   difieren en tres órdenes de magnitud, el proyecto empieza por instrumentación.
+
+**Verificación del instrumento:** ningún censo con **guion y ceros de relleno** (`"CLO-001"` → 199
+con precisión 0/6) y ningún término que sea **homógrafo de locución corriente** (`"ride-through"` →
+213 con 2 buenos de 8). **Entrecomillar no salva a ninguno de los dos.**
+
+## Receta 139 — **El servidor MCP que falta: sacar el transitorio del camino GPL-3** (North America, y es el entregable más limpio del pase)
+
+**Hallazgo que la motiva.** `Power-Agent/PowerMCP` (**250 ★, MIT**, 1.068 B `ff9add31be2d`) expone
+17 motores; **el único que simula transitorios es ANDES**, que es **GPL-3.0-or-later** (35.915 B
+`1c5876998026`) etiquetado `NOASSERTION`, y se instala con un `extra` llamado `opensource`.
+
+**Cómo se cablea, pieza por pieza:**
+
+- **Capa de agente:** `Power-Agent/PowerMCP` (MIT) + `Power-Agent/PowerSkills` (MIT, 93 ★) sin
+  tocar; su interfaz de servidor MCP ya está definida y es la que se respeta.
+- **Motor sustituto, permisivo:**
+  [`Sienna-Platform/PowerSimulationsDynamics.jl`](https://github.com/Sienna-Platform/PowerSimulationsDynamics.jl)
+  **225 ★ BSD-3-Clause** (1.589 B `c379eea612a3`) — dominio del tiempo correcto, licencia usable.
+  **Alternativa:** [`dynawo/dynawo`](https://github.com/dynawo/dynawo) **114 ★ MPL-2.0**.
+- **Puente:** el patrón que PowerMCP ya usa para GenX y HOPE —motores **Julia** invocados desde
+  Python contra un *checkout* local— sirve igual para un motor Julia de Sienna. **No hay que
+  inventar el mecanismo: hay que instanciarlo.**
+- **Sustrato de conversión de casos:** `PowerIO`, que PowerMCP trae en el **core** (no en un extra)
+  y que es el documento intermedio de todos sus adaptadores.
+- **Entregable:** un servidor MCP nuevo, publicable bajo MIT, que deja el grafo de dependencias
+  **sin copyleft** y responde la pregunta que los otros 16 motores no pueden responder.
+
+**Puerta de licencia, obligatoria y automatizable:** resolver el grafo de `extras` del entorno
+final y, para cada paquete, **leer el fichero de licencia en bytes** (no el campo SPDX). **Regla de
+triaje: `NOASSERTION` + fichero >5 kB ⇒ tratar como copyleft hasta que se lea** (`T233`).
+
+## Receta 140 — **Banco de ensayo de *ride-through*: acoplar el modelo del centro de datos al de la red** (North America, y el hueco es el ACOPLAMIENTO, no el motor)
+
+**Por qué existe el hueco.** Los motores existen y son anteriores al deber; **lo que nadie ha hecho
+es conectar el modelo del centro de datos —sus ajustes de protección, su UPS, su electrónica— con el
+modelo de la red que lo contiene.** El evento que disparó toda la regulación de 2026 fue
+precisamente eso: **la protección propia de los centros de datos los desconectó y agravó la
+perturbación.**
+
+**Montaje:**
+
+- **Co-simulación:** [`GMLC-TDC/HELICS`](https://github.com/GMLC-TDC/HELICS) **182 ★ BSD-3-Clause**
+  (1.605 B `ec449d4ce635`) — existe exactamente para federar dos simuladores de dominios distintos.
+  ⚠️ **`NREL/HELICS` da exit=128: el slug vivo es `GMLC-TDC/HELICS`.**
+- **Lado red (transitorio):** `PowerSimulationsDynamics.jl` (BSD-3) o `dynawo` (MPL-2.0).
+- **Lado red (estudio previo, régimen permanente):**
+  [`Sienna-Platform/PowerSimulations.jl`](https://github.com/Sienna-Platform/PowerSimulations.jl)
+  **320 ★ BSD-3** o [`e2nIEE/pandapower`](https://github.com/e2nIEE/pandapower) **1.342 ★ BSD-3**
+  (1.702 B `115ae3808a95`, etiquetado `NOASSERTION` — **es permisivo, leído**).
+- **Lado carga:** el modelo de la instalación, que **lo aporta el cliente** y es el verdadero
+  entregable regulado (ver la vertical de este pase: el deber se cumple entregando un **fichero de
+  modelo**, no un informe).
+- **Conducción por agente:** PowerMCP sobre el conjunto, para generar escenarios y redactar el
+  estudio — el caso de uso que su propio README ya demuestra para análisis de contingencias.
+- **Salida vendible:** el juego de ajustes de protección defendido con simulación, en el formato del
+  simulador del operador de red.
+
+## Receta 141 — **Expediente de acceso, no expediente de cumplimiento** (LATAM / Brasil y Chile)
+
+**Por qué cambia el entregable.** En LATAM **el deber de conducta todavía no existe**; lo que existe
+y está cuantificado es la **cola de acceso**: **38 GW** de solicitudes de parecer en Brasil y
+estudios federales que pasaron de **19,8 a 26,2 GW en poco más de dos meses**, con **205 centros en
+operación** (MME, junio de 2026) y el **acceso directo a transmisión autorizado por ANEEL** en
+septiembre de 2026 (**1,8 GW** previstos a 2033).
+
+**Montaje:** estudio de conexión con `pandapower` (BSD-3) o `PowerSimulations.jl` (BSD-3) +
+`PyPSA` (MIT, 2.276 ★, 1.080 B `25c9ed965716`) para el escenario de red; **el paquete de
+elegibilidad de `Receta 137`** (régimen REDATA, Ley 15.504 de 2026-09-15) reutilizado tal cual para
+la parte fiscal; y **la caracterización dinámica de `Receta 140` incluida como anexo voluntario** —
+porque Brasil no la exige hoy y el deber norteamericano la exigirá, de modo que **anticiparla
+diferencia la oferta sin coste regulatorio**.
+
+⚠️ **Chile es otro encargo, no el mismo:** allí el bloqueo es **ambiental y de litigio** (diseño de
+Cerrillos abandonado tras la vía judicial), y la energía limpia sobra mientras la red no la lleva
+donde hace falta. **El entregable chileno empieza por el permiso, no por el modelo.**
+
+## Receta 142 — **El acuerdo de conexión flexible como CONFIGURACIÓN FIRMADA por mercado** (EMEA)
+
+**Por qué.** EMEA no regula la conducta: regula el **contrato**. Un acuerdo de conexión flexible
+(FCA) condiciona el acceso a reducir carga en punta, y **el umbral, la antelación, la duración y la
+compensación los fija cada contrato, no una norma común**. Si eso se cablea como lógica, cada
+cliente es un *fork*.
+
+**Montaje:** la política de reducción —umbral, rampa, duración máxima, ventana de recuperación— vive
+en un **artefacto de configuración versionado y firmado por mercado y por contrato**, no en el
+código; el motor de decisión es el mismo binario en todos los mercados. **Canal de señal:**
+[`OpenLEADR/openleadr-python`](https://github.com/OpenLEADR/openleadr-python) **161 ★ Apache-2.0**
+para la parte OpenADR —**válida aquí, porque un FCA SÍ se resuelve en minutos**— y
+[`eclipse-volttron/volttron-core`](https://github.com/eclipse-volttron/volttron-core) **20 ★
+Apache-2.0** para el agente local sobre los activos. 🔴 **Y la frontera, dicha explícitamente al
+cliente: OpenADR cubre el FCA y NO cubre el *ride-through*. Son dos deberes en dos constantes de
+tiempo, y venderlos como uno es el error que `T230` mide.**
+
+🔵 **Hereda la forma de `P564` de automotive-33** («la política de escalada como configuración
+firmada por mercado»): es el mismo patrón, en otra industria y con otro instrumento jurídico — lo
+que sugiere que **«la política regulada va en configuración firmada, no en código» es un patrón de
+flota, no de industria.**
+
+## Qué **no** proponer en este plano (medido en el pase 38)
+
+- ❌ **No ofrecer respuesta de la demanda como punto de partida del *ride-through*.** Son 741 repos
+  en el dominio del **precio y los minutos**; el deber es **tensión y milisegundos** (`T230`).
+  Aportan 0 %, y la palabra «flexibilidad» es la que lo esconde.
+- ❌ **No instalar `powermcp[opensource]` en un entregable propietario.** Arrastra **ANDES, que es
+  GPL-3** (35.915 B, etiquetado `NOASSERTION`). Usar `Receta 139` (`T232`).
+- ❌ **No filtrar artefactos por `license.spdx_id`.** En este plano descarta `pandapower` (BSD-3
+  real) y conserva `thingsboard` (**BSL 1.1 comercial**), los dos como `NOASSERTION` (`T233`).
+- ❌ **No desplegar ThingsBoard como sustrato multi-cliente.** `Change Date` a cuatro años y
+  `Additional Use Grant` limitado a **una instalación** y a uso **no competidor**; sin Apache-2.0 en
+  las 4 rutas probadas (control `README`→200).
+- ❌ **No construir un servicio sobre OpenEMS sin decidir el AGPL-3.0 antes.** Obliga a publicar el
+  código del servicio, y el repo **no trae fichero de licencia en 8 rutas raíz** probadas.
+- ❌ **No prometer un informe de cumplimiento con la telemetría instalada del cliente.** Muestrea en
+  segundos o minutos; el hueco de tensión dura **80-200 ms** (`T240`). Primero el sensor.
+- ❌ **No derivar un *ride-through* de `pandapower`, `PyPSA`, `OpenDSS`, `Egret` ni `GenX`:** no
+  tienen dominio del tiempo. Es un fallo de **dominio**, no de calidad.
+- ❌ **No citar `NREL/HELICS`, `NREL-Sienna/PowerSimulationsDynamics.jl` ni
+  `intelligent-environments-lab/CityLearn`:** el primero da **exit=128** y los otros dos están
+  **traspasados** (`GMLC-TDC/HELICS`, `Sienna-Platform/…`, `citylearn-project/…`), probado por HEAD
+  (`T235`).
+- ❌ **No usar `B2G-Agent` pese a su resultado publicado:** una copia no está indexada y la otra
+  **no tiene licencia** (`LICENSE` → 404, control `README` → 200). Sin concesión no hay uso.
+- ❌ **No vender el mismo entregable en las cuatro regiones:** norma de fiabilidad, contrato,
+  condición de obra e incentivo fiscal — cuatro interlocutores distintos (`T238`).

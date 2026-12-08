@@ -5118,3 +5118,136 @@ COMILLAS SE INFLA LA OFERTA EXTERNA, Y SIN FRONTERA DE PALABRA SE INFLA LA COBER
 SEGUNDA ES PEOR, PORQUE HACE DESCARTAR UN PLANO VIRGEN POR YA-TRABAJADO. EN UNA KB EN CASTELLANO,
 TODO ACRÓNIMO DE TRES LETRAS DEBE CENSARSE CON `\bXXX\b` Y RESPETANDO LA CAJA.*** !!!*** Esta KB
 estuvo a un acrónimo de no escribir este pase.
+
+## T230 — ★★★ **UN DEBER DE CONDUCTA SE CENSA EN DOS EJES: LADO DEL CONTADOR × DOMINIO TEMPORAL. LA OFERTA ABIERTA LLENA TRES CELDAS DE CUATRO** (pase 38, 2026-12-08)
+
+El pase 37 enseñó que un KPI con forma de cociente se censa término a término. Un deber de
+**conducta** necesita una **matriz**. Medido en el plano del *ride-through*: **carga × milisegundos
+= 1** (`"large load" ride-through`), **generador × milisegundos = 448** (`"grid forming"` 314 +
+`"transient stability"` 114 + `"IEEE 1547"` 20), **carga × precio = 741** (`"demand response"` 589 +
+`"OpenADR"` 152). ⇒ ***!!! **LA FÍSICA ESTÁ RESUELTA EN EL LADO EQUIVOCADO DEL CONTADOR Y EL LADO
+CORRECTO ESTÁ RESUELTO EN EL DOMINIO TEMPORAL EQUIVOCADO. Un censo de un solo eje declara
+«cubierto» un plano que está vacío, y la palabra comercial que tapa la diferencia —«flexibilidad»—
+la usan los dos mundos para decir cosas que no se pueden sustituir.*** !!!*** Aplicable a las doce
+industrias: **(a) ¿a qué lado de la frontera regulada obliga?, (b) ¿en qué constante de tiempo se
+verifica?**
+
+## T231 — 🥇🥇 **LA CAPA AGÉNTICA NO NACE DONDE ESTÁ LA OBLIGACIÓN: NACE DONDE YA HABÍA UN SIMULADOR AL QUE LLAMAR** (pase 38, 2026-12-08)
+
+Los pases 33, 34, 35, 36 y 37 midieron **capa agéntica = CERO** en cinco planos consecutivos. Este
+pase la encuentra **poblada y permisiva**: `Power-Agent/PowerMCP` **250 ★ MIT** y
+`Power-Agent/PowerSkills` **93 ★ MIT**. **La diferencia no es la madurez del agente: es la especie
+del deber.** Los cinco planos anteriores eran deberes **documentales** (certificar, etiquetar,
+declarar) sin herramienta previa que envolver; éste es un deber **de ingeniería** sobre un dominio
+que ya tenía simuladores desde los años noventa. ⇒ **Para predecir si un plano tendrá capa agéntica,
+no mires el deber: mira si existe una herramienta ANTERIOR al deber a la que un MCP pueda llamar.**
+
+## T232 — 🔴🔴 **EL RIESGO DE LICENCIA SE MUDÓ DEL AGENTE AL MOTOR QUE EL AGENTE INSTALA** (pase 38, 2026-12-08)
+
+`PowerMCP` es **MIT** (1.068 B `ff9add31be2d`) y expone **17 motores**. **De los 17, el único que
+sabe simular un transitorio —y por tanto el único con el que se verifica un *ride-through*— es
+ANDES**, y `CURENT/andes` (398 ★) es **GPL-3.0-or-later** (35.915 B `1c5876998026`) etiquetado
+`NOASSERTION`. En el `pyproject.toml`, leído en bytes: `andes      = ["andes"]`, y el README ofrece
+`pip install "powermcp[opensource]"`. Los otros 16 fallan **por dominio, no por licencia**:
+pandapower y OpenDSS son régimen permanente, PyPSA y GenX expansión de capacidad, Egret
+optimización. ⇒ ***!!! **AUDITAR LA LICENCIA DE LA CAPA AGÉNTICA YA NO BASTA: HAY QUE AUDITAR EL
+GRAFO DE `extras` QUE INSTALA, PORQUE AHÍ VIVE EL COPYLEFT — Y EN ESTE CASO EL `extra` SE LLAMA
+LITERALMENTE `opensource`.*** !!!
+
+## T233 — 🥇🥇 **`NOASSERTION` NO ES UN VALOR, SON CUATRO COSAS, Y EL TAMAÑO DEL FICHERO LAS SEPARA POR UNA SOLA PETICIÓN** (pase 38, 2026-12-08)
+
+Cuatro repos del mismo plano, los cuatro `NOASSERTION`, leídos en bytes: `e2nIEE/pandapower`
+(1.342 ★) es **BSD-3 completa** (1.702 B) — falso negativo; `CURENT/andes` (398 ★) es **GPL-3
+vírica** (35.915 B) — falso negativo peligroso; `dss-extensions/OpenDSSDirect.py` (119 ★) es una
+**variante BSD de laboratorio** (2.442 B); y `thingsboard/thingsboard` (**22.761 ★**) es una
+**Business Source License 1.1** (6.844 B) — **falso positivo comercial**. 📌 **Clasificador barato:
+`NOASSERTION` + fichero >5 kB ⇒ casi siempre copyleft embebido, porque GPL/AGPL traen su texto
+completo (~35 kB) y las permisivas caben en 1-2 kB.** 🔵 Reconfirma automotive-33 («el campo SPDX se
+equivoca en las dos direcciones») con **tres falsos negativos y un falso positivo en un solo plano**.
+
+## T234 — 🔴🔴 **DIECISÉIS LÍNEAS DE PREÁMBULO AMABLE LE CUESTAN A UN REPO SU ETIQUETA SPDX** (pase 38, 2026-12-08)
+
+El `LICENSE` de ANDES empieza por `ANDES: Python Software for Symbolic Power System Modeling and
+Numerical Analysis` y `Copyright (c) 2015-2026 Hantao Cui`, y sólo en la **línea 6** dice *«under
+the terms of the GNU General Public License… either version 3 of the License, or (at your option)
+any later version»*, con la GPLv3 íntegra desde la línea 18. **El emparejador de GitHub exige el
+texto canónico desde el primer byte: un encabezado propio, aunque NOMBRE la licencia en prosa,
+degrada el repo a `NOASSERTION`.** ⇒ **Y `NOASSERTION` se lee universalmente como «se les olvidó la
+licencia», que es lo contrario de la verdad: aquí significa «copyleft fuerte, bien declarado, mal
+emparejado».** 📌 **Consejo de práctica para lo que publique Globant: el texto de licencia va
+primero y sin tocar; la cortesía, en el `README`.**
+
+## T235 — 🥇 **`422` EN `search/repositories` NO SIGNIFICA «RENOMBRADO»: SIGNIFICA «NO INDEXADO», Y ESO TIENE DOS CAUSAS CON CONSECUENCIAS OPUESTAS** (pase 38, 2026-12-08)
+
+education-p1076 dejó la regla «`ls-remote` exit=0 + `repo:` 422 ⇒ existe con otro nombre».
+**Probada en seis repos, acierta en tres.** **Traspasos PROBADOS POR HASH:**
+`NREL-Sienna/PowerSimulationsDynamics.jl` → `Sienna-Platform/…` (los dos HEAD en
+`03acde980eaae3e6c41a71958bce1556d05c1ab9`) y `intelligent-environments-lab/CityLearn` →
+`citylearn-project/CityLearn` (los dos en `c097e442283d2f57fb982b5897b2ff46044ddad9`). **Vivos, con
+slug CORRECTO y simplemente no indexados:** `OpenIPSL/OpenIPSL` (0 resultados **sin** 422),
+`openremote/openremote` y `NREL/ssc`. 📌 **El test que los separa: una búsqueda POR NOMBRE. Si
+aparece el artefacto bajo OTRO dueño, es traspaso y se prueba comparando los HEAD; si aparecen sólo
+HERMANOS del mismo dueño, es falta de índice y la cita original era correcta.** 🔴 **Y `ls-remote`
+exit=0 no dice nada del slug: sigue la redirección de renombrado en silencio.**
+
+## T236 — 🔴 **NO HAY CANAL DE REDIRECCIÓN EN ESTE ENTORNO, Y `curl -sI` FALLA CON EXIT 0** (pase 38, 2026-12-08)
+
+Octavo pase consecutivo de la flota con `curl -sI` ciego, **y el prompt programado sigue
+prescribiéndolo**. Lo nuevo medido: **devuelve `HTTP/1.1 403 Forbidden` con `exit 0`** —falla en
+silencio— y **`curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}'` TAMBIÉN da 403 con
+`redirect_url` vacío contra el HTML de `github.com`, en 4 de 4 slugs incluido un control sano**,
+mientras da **200 contra `raw.githubusercontent.com`**. ⇒ **La redirección de renombrado, que en una
+red abierta se resolvería en una petición, aquí no se puede leer: el único canal es la búsqueda por
+nombre.** 📌 **Ficheros: `curl -s -o FILE -w '%{http_code}'` contra `raw.githubusercontent.com`.
+Repos: el `exit` de `git ls-remote -h … >/dev/null 2>&1`, NUNCA con `| wc -l`, que nulifica `$?`.**
+
+## T237 — ★★ **EL DEBER YA ES EXIGIBLE EN UN SOLO SITIO DEL MUNDO Y NO ES UNA NORMA NACIONAL** (pase 38, 2026-12-08)
+
+Fuente secundaria, fechada. El único deber de *ride-through* de gran carga **en vigor** es
+**ERCOT NOGRR 282**, desde **2026-08-01** — un protocolo de un operador de Texas. Por encima,
+**FERC ordenó a NERC el 2026-07-16** presentar normas de fiabilidad y criterios de registro de
+**carga computacional** con plazo **2026-12-31**, y **la FAQ de NERC dice que hoy NO existen normas
+específicas de *ride-through* de tensión para grandes cargas**, en desarrollo bajo **Proyecto NERC
+2026-03**, con la fase II prevista en FERC el **2027-03-01**. **PJM** propuso mínimos propios y
+**MISO** pidió vigencia **2026-12-04**. ⇒ **El obligado real de hoy está en Texas, el deber federal
+nace en tres semanas, y la norma que todos citan todavía no existe.** ⚠️ **No pude leer la FAQ:
+`nerc.com` no resuelve en este entorno.**
+
+## T238 — ★★ **CUATRO REGIONES, CUATRO INSTRUMENTOS JURÍDICOS DISTINTOS PARA LA MISMA FÍSICA** (pase 38, 2026-12-08)
+
+**North America: NORMA DE FIABILIDAD** (ERCOT en vigor; NERC/FERC en tres semanas). **EMEA:
+CONTRATO** — acuerdos de conexión flexible que condicionan el acceso a reducir carga en punta, más
+**AI.grids** (lanzada **2026-06-03**, **48 entidades**, con RTE, Swissgrid y Alliander) y
+**Horizon Europe** (**30 M€** en 2026 y **20 M€** en 2027 para modelos de IA de gestión de red).
+**APAC: CONDICIÓN DE OBRA** — Singapur, Malasia y Corea del Sur exigen planes de almacenamiento y de
+gestión de restricción junto a la evaluación de impacto en red, y **Johor prohibió** nuevas
+instalaciones Tier 1 y 2 por agua. **LATAM: INCENTIVO FISCAL** — Brasil, **Ley 15.504 (REDATA) de
+2026-09-15**. ⇒ **Reconfirma `T226` del pase 37 en un plano completamente distinto: el OBJETO
+converge y la ESPECIE del deber diverge. Y la especie decide el interlocutor: regulador técnico,
+abogado de contrato, autoridad de licencia de obra, o ministerio de hacienda.**
+
+## T239 — 🥇 **EL CUELLO DE BOTELLA DE LATAM YA NO ES LA GENERACIÓN: ES EL PARECER DE ACCESO, Y ESTÁ CUANTIFICADO** (pase 38, 2026-12-08)
+
+Fuente secundaria. **Brasil: 205 centros de datos en operación** (Ministerio de Minas y Energía,
+junio de 2026) y **38 GW de solicitudes de parecer de acceso**; los estudios federales de conexión
+pasaron de **19,8 a 26,2 GW en poco más de dos meses**; **ANEEL autorizó en septiembre de 2026 el
+acceso directo a la red de transmisión de alta tensión**, con **1,8 GW** previstos para 2033. Brasil
+concentra **más del 40 %** de la inversión en centros de datos de la región (Ascenty, ODATA, más
+Oracle, Amazon y Meta). **Chile**: la Comisión Nacional de Energía advirtió que la expansión de la
+infraestructura **no sigue el ritmo** de la demanda, y el litigio ambiental ya hizo a Google
+abandonar el diseño original de Cerrillos. ⇒ ***!!! **UNA REGIÓN CON ENERGÍA LIMPIA ABUNDANTE Y UNA
+RED QUE NO LA LLEVA DONDE HACE FALTA: el entregable de LATAM en este plano no es el deber de
+conducta —que no existe aún— sino el EXPEDIENTE DE ACCESO, y ése se paga hoy.*** !!!
+⛔ **NO CITABLE: Chile 624 MW contra 166 MW operativos, metodologías distintas.**
+
+## T240 — 🔵 **UN DEBER DE MILISEGUNDOS NO SE PUEDE DEMOSTRAR CON LA TELEMETRÍA QUE EL CLIENTE YA TIENE** (pase 38, 2026-12-08)
+
+Consecuencia operativa de `T230` que conviene decir aparte, porque es la que rompe presupuestos. La
+telemetría instalada de un centro de datos (y la de las plataformas IoT del plano: ThingsBoard,
+OpenEMS) muestrea en **segundos o minutos**, porque se construyó para facturación, capacidad y
+`PUE`. **Un hueco de tensión dura entre 80 y 200 milisegundos.** ⇒ **El dato que prueba el
+cumplimiento no está en el histórico del cliente y no se puede reconstruir: exige instrumentación
+nueva en el punto de conexión, y por eso `"phasor measurement"` (89 repos) pertenece a este plano y
+`"demand response"` (589) no.** 📌 **Antes de prometer un informe de cumplimiento, pregunta la
+FRECUENCIA DE MUESTREO del dato disponible y compárala con la constante de tiempo del deber. Si
+difieren en tres órdenes de magnitud, el proyecto empieza por un sensor, no por un modelo.**

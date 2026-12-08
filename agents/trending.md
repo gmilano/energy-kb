@@ -9,6 +9,142 @@ updated: 2026-12-08
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-08 — pase 38 (**el deber se juega en MILISEGUNDOS y en el lado de la CARGA, y ahí el censo vale 1; la misma física en el lado del GENERADOR vale 448 y el mismo lado de la carga en el dominio del PRECIO vale 741** — la oferta abierta llena tres de las cuatro celdas y el deber nuevo cae exactamente en la vacía)
+
+**Plano del pase:** el **comportamiento eléctrico de la gran carga computacional ante una
+perturbación de la red** — el *ride-through*. **No** es el plano del pase 37 (lo que el centro de
+datos debe **declarar** sobre sí mismo: `PUE`/`WUE`/`ERF`/`REF`) ni la tesis `T1` del centro de
+datos como demanda que rompe la planificación. Es el plano de **cómo debe comportarse el centro de
+datos cuando la red se hunde durante 150 milisegundos**: si se desconecta para protegerse, agrava
+la perturbación que lo causó. **Puerta 17** de esta KB.
+
+> 🔴 **CENSO DE ANCLA SOBRE LA PROPIA KB ANTES DE BUSCAR, con `\b` y respetando la caja** (la
+> lección `T229` del pase 37, que casi costó un plano virgen). Sobre 32.882 líneas:
+> `ride-through` **1**, `ride through` **0**, `flexible connection` **0**, `large load` **0**,
+> `IEEE 2800` **0**, `redispatch` **0**, `respuesta de la demanda` **0** — **plano virgen**.
+> Y al mismo tiempo `\bFERC\b` **90**, `\bNERC\b` **122**, `ANEEL` **67**, `OpenADR` **53**,
+> `VOLTTRON` **34**, `curtailment` **34**. ⇒ ***!!! **LAS INSTITUCIONES DEL PLANO ESTÁN
+> SATURADAS Y LA OBLIGACIÓN QUE EMITEN ESTÁ SIN MEDIR. Un censo de ancla por NOMBRE DE REGULADOR
+> habría dicho «cubierto» con 212 aciertos; el censo por NOMBRE DE LA CONDUCTA OBLIGADA dice 1.
+> Censa la conducta, no al que la ordena.*** !!!
+
+### 🥇🥇🥇 El hallazgo del pase: **el censo de un deber necesita DOS ejes, no uno — qué LADO del contador obliga y en qué DOMINIO TEMPORAL se resuelve**
+
+El pase 37 enseñó que un KPI con forma de cociente hay que censarlo **término a término**. Esto lo
+extiende: un deber de **conducta** hay que censarlo en una **matriz 2×2**. Medido:
+
+| | **Dominio de MILISEGUNDOS** (tensión, física) | **Dominio de MINUTOS–HORAS** (precio, mercado) |
+|---|---|---|
+| **Lado de la CARGA** (el obligado nuevo) | 🔴 **1** — `"large load" ride-through` | 🟢 **741** — `"demand response"` 589 + `"OpenADR"` 152 |
+| **Lado del GENERADOR** (el obligado histórico) | 🟢 **448** — `"grid forming"` 314 + `"transient stability"` 114 + `"IEEE 1547"` 20 | 🟢 poblado (mercados mayoristas, fuera de este plano) |
+
+Censos exactos del eje vacío, todos entrecomillados: `"large load" ride-through` **1**,
+`"large load interconnection"` **2**, `"flexible connection agreement"` **1**,
+`"IEEE 2800"` **0**, `"NOGRR 282"` **0**, `"RM26-4"` **0**, `"Project 2026-03" NERC` **0**,
+`"GB 38755"` **0**. Del eje poblado: `"grid forming"` **314**, `"transient stability"` **114**,
+`"phasor measurement"` **89**, `LVRT in:name,description` **40**,
+`"electromagnetic transient"` **39**, `"IEEE 1547"` **20**, `"fault ride through"` **12**,
+`"low voltage ride through"` **4**.
+
+⇒ ***!!! **LA FÍSICA ESTÁ RESUELTA EN ABIERTO Y EN EL LADO EQUIVOCADO DEL CONTADOR; EL LADO
+CORRECTO ESTÁ RESUELTO EN ABIERTO Y EN EL DOMINIO TEMPORAL EQUIVOCADO. Las 741 piezas de respuesta
+de la demanda NO son un punto de partida para este deber: reaccionan a un PRECIO en minutos y el
+deber se juega ante una TENSIÓN en milisegundos. La palabra comercial «flexibilidad» tapa
+exactamente esa diferencia, y es la que hace que un equipo crea que tiene la mitad del trabajo
+hecho.*** !!!*** 📌 **GENERALIZACIÓN PARA LAS DOCE INDUSTRIAS (`Receta 138` lo escribe como
+puerta ejecutable): ante un deber de CONDUCTA, pregunta (a) ¿a qué lado de la frontera regulada
+obliga?, y (b) ¿en qué constante de tiempo se verifica el cumplimiento? Son dos preguntas
+independientes y generan cuatro celdas. La oferta abierta suele llenar tres.**
+
+### 🥇🥇 El tier del plano: **la capa de agentes es MIT y el único motor que sabe simular el deber es GPL-3 — y GitHub lo etiqueta `NOASSERTION`**
+
+**8 filas reales, verificadas una a una** (estrellas, SPDX, `archived`, `pushed_at` por
+`search/repositories -f q='repo:…'`; licencias leídas **en bytes** por
+`raw.githubusercontent.com/<slug>/HEAD/<fichero>`):
+
+| Agente / pieza | Repo | Licencia medida | ★ | Último push | Papel en este plano |
+|---|---|---|---|---|---|
+| **PowerMCP** | [Power-Agent/PowerMCP](https://github.com/Power-Agent/PowerMCP) | **MIT** (1.068 B `ff9add31be2d`) | **250** | 2026-12-04 | 🥇 **La pieza del pase.** Colección de servidores MCP sobre **17 motores** de sistemas de potencia; deja a un LLM conducir pandapower, PyPSA, ANDES, OpenDSS, PSS/E, PowerWorld, PSCAD… |
+| **PowerSkills** | [Power-Agent/PowerSkills](https://github.com/Power-Agent/PowerSkills) | **MIT** (1.068 B `ff9add31be2d` — **BYTE-IDÉNTICA a PowerMCP**) | 93 | 2026-10-24 | *Skills* de agente para el mismo dominio; el par canónico con PowerMCP |
+| **CONDUCTOR** | [antonioalcantaramata/CONDUCTOR](https://github.com/antonioalcantaramata/CONDUCTOR) | **Apache-2.0** (11.357 B `de3e3c347360` — **el recuento canónico**) | 7 | 2026-12-03 | Gemelo digital orquestado por LLM para operación de red de distribución con incertidumbre |
+| **CityLearn** | [citylearn-project/CityLearn](https://github.com/citylearn-project/CityLearn) | **MIT** (1.120 B `cf8ca9083bab`) | **664** | 2026-12-08 | Entorno de agentes (RL) para coordinación energética de edificios ⚠️ **TRASPASADO de dueño** (ver abajo) |
+| **Grid2op** | [Grid2op/grid2op](https://github.com/Grid2op/grid2op) | **MPL-2.0** (`LICENSE.md`) | 494 | 2026-12-02 | Entorno de agentes para **operación** de red (RTE); el más cercano a «agente que opera» |
+| **Sinergym** | [ugr-sail/sinergym](https://github.com/ugr-sail/sinergym) | **MIT** | 244 | 2026-11-17 | Agentes RL sobre EnergyPlus; el lado del edificio como carga controlable |
+| **OpenLEADR** | [OpenLEADR/openleadr-python](https://github.com/OpenLEADR/openleadr-python) | **Apache-2.0** | 161 | 2026-11-16 | OpenADR: el canal de señal de respuesta de la demanda ⚠️ **dominio de MINUTOS — no sirve al deber de milisegundos** |
+| **VOLTTRON** | [eclipse-volttron/volttron-core](https://github.com/eclipse-volttron/volttron-core) | **Apache-2.0** | 20 | 2026-11-29 | Marco de agentes de Eclipse para activos de edificio/DER |
+
+🔴🔴 **Y AQUÍ ESTÁ LA TRAMPA, MEDIDA EN BYTES Y EN EL `pyproject.toml`.** PowerMCP es **MIT** y
+expone 17 motores. **El único de su lista que sabe simular un transitorio —es decir, el único con
+el que se puede verificar un *ride-through*— es ANDES.** Y `CURENT/andes` (**398 ★**):
+
+- GitHub reporta **`NOASSERTION`**.
+- Su `LICENSE` son **35.915 B** (`1c5876998026`) y la primera línea no es la de ninguna licencia
+  conocida: `ANDES: Python Software for Symbolic Power System Modeling and Numerical Analysis`.
+- **Leído: es GPL-3.0-or-later.** Líneas 6-7 literales: *«it under the terms of the GNU General
+  Public License as published by / the Free Software Foundation; either version 3 of the License,
+  or (at your option) any later version»*, con el texto íntegro de la GPLv3 embebido tras la
+  línea 18.
+- En `pyproject.toml` de PowerMCP (9.787 B, HTTP 200), **en bytes**: `andes      = ["andes"]`, y el
+  README ofrece `pip install "powermcp[opensource]"` descrito como *all open-source tools (ANDES,
+  Egret, OpenDSS, surge, HOPE, LTSpice, GenX)`.
+
+⇒ ***!!! **LAS 16 LÍNEAS DE PREÁMBULO DE CORTESÍA QUE EL AUTOR PUSO ANTES DEL TEXTO DE LA GPL
+LE CUESTAN AL REPO SU ETIQUETA SPDX: el emparejador de GitHub no reconoce el fichero y devuelve
+`NOASSERTION`, que se lee como «licencia desconocida» cuando la verdad es «copyleft vírico
+fuerte». Un equipo que filtre por `license.spdx_id` descarta ANDES por desconocido, o peor, lo
+conserva creyendo que «NOASSERTION» es un descuido — y lo instala con un `extra` que se llama
+literalmente `opensource`, desde una capa de agentes MIT, para resolver la única parte del plano
+que ninguna otra pieza de la lista puede resolver.*** !!!*** 🟢 **Y la salida existe y es barata:
+los OTROS dos motores de transitorios del plano son permisivos y no están en PowerMCP —
+[Sienna-Platform/PowerSimulationsDynamics.jl](https://github.com/Sienna-Platform/PowerSimulationsDynamics.jl)
+**225 ★ BSD-3-Clause** (1.589 B `c379eea612a3`) y [dynawo/dynawo](https://github.com/dynawo/dynawo)
+**114 ★ MPL-2.0**. El encargo no es «evitar ANDES»: es **escribir el servidor MCP que falta**
+(`Receta 139`), y ése es un entregable de días, MIT-compatible y publicable.**
+
+### 🥇 La asimetría regional del deber: **el único sitio donde el deber ya es exigible es el que no lo escribió en una norma nacional**
+
+Secundario y fechado; **la fuente primaria no se pudo leer** (ver huecos). **North America** es la
+única región con un deber de *ride-through* en vigor, y **no es federal**: **ERCOT NOGRR 282**,
+vigente desde **2026-08-01**. Por encima, **FERC ordenó a NERC el 2026-07-16** presentar normas de
+fiabilidad y criterios de registro para **carga computacional** con plazo **2026-12-31** —
+**23 días desde la medición**— y la **FAQ de NERC dice que hoy NO existen normas específicas de
+*ride-through* de tensión para grandes cargas**, en desarrollo bajo **Proyecto NERC 2026-03**, con
+la fase II (*ride-through* de carga) prevista en FERC el **2027-03-01**. **PJM** propuso mínimos
+propios y **MISO** pidió vigencia **2026-12-04**. ⇒ **El obligado real de hoy está en Texas y el
+deber federal nace en tres semanas.** **EMEA** no regula la conducta sino el **contrato**: acuerdos
+de conexión flexible (FCA) que condicionan el acceso a reducir carga en punta, y **AI.grids**
+(lanzada **2026-06-03**, **48 entidades**, con RTE, Swissgrid y Alliander). **APAC** lo pone como
+**condición de obra**: Singapur, Malasia y Corea del Sur exigen planes de almacenamiento y de
+gestión de restricción junto a la evaluación de impacto en red; **Johor prohibió** nuevas
+instalaciones Tier 1 y 2 por agua. **LATAM** lo **compra**: Brasil, **Ley 15.504 (REDATA) de
+2026-09-15**, régimen fiscal condicionado; **205 centros en operación** (MME, junio de 2026) y
+**38 GW** de solicitudes de parecer de acceso.
+
+### ⚠️ Lo que NO es citable de este pase (no heredar como hecho)
+
+1. ⛔ **El tamaño del evento de Virginia de julio de 2026: ~1.500 MW contra ~3,8 GW.** Dos fuentes
+   secundarias, **factor 2,5**. **Conflicto REGISTRADO, no promediado.**
+2. ⛔ **El umbral de registro: 50 MW a ≥100 kV contra 20 MW a 60 kV.** Las fuentes no se reconcilian.
+3. ⛔ **La adopción de CLO-001 por el consejo de NERC en octubre de 2026** — una sola fuente, no
+   verificada contra documento de NERC.
+4. ⛔ **Los 230 GW de flexibilidad adicional para 2030** (hoja de ruta de la UE) — proyección de
+   fuente única.
+5. ⛔ **Chile: 624 MW contra 166 MW operativos** — metodologías distintas, no promediar.
+6. ⛔ **Los 5 billones de USD de Asia y los >160.000 M USD de los hiperescaladores** — banco y
+   consultora, fuente única cada uno.
+7. ⛔ **Que cada GW de centro de datos baje la tarifa un 1-2 %** — previsión de la propia utility.
+8. ⚠️ **`jonlesage/Grid-Codes` (17 ★)** aparece en el censo como el único repo de códigos de red del
+   techo: **no verifiqué su licencia ni su contenido**, sólo su existencia y su descripción.
+
+### Verificación de este pase
+
+**27 URLs de GitHub distintas resueltas por `git ls-remote -h … ; $?`** (nunca con `| wc -l`, que
+nulifica `$?`): **22 vivas, 5 a exit=128**, más **2 controles inventados a 128**. **10 ficheros de
+licencia leídos EN BYTES**, con **ruta de control a 200 en cada ausencia afirmada**. **Nada de
+terceros ejecutado**: ANDES, PowerMCP y pandapower se **leyeron**, no se corrieron. 🔵 **La
+metrología de licencias, las dos series de ruido nuevas (#39 y #40) y las correcciones de
+instrumento de este pase están en `repos/trending.md`, que es donde viven en esta KB.**
+
 ## 2026-12-08 — pase 37 (**el deber nombra CUATRO indicadores y sus poblaciones abiertas son 11 / 2 / 0 / 0: la capa abierta sigue la FAMA del indicador, no su obligatoriedad**; y el artefacto permisivo más estrellado del mundo que toca el indicador lo trae como constante con **valor por omisión 1**)
 
 **Plano del pase:** el deber de REPORTAR del propio centro de datos. No es el plano del centro de

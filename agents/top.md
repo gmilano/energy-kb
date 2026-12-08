@@ -2413,3 +2413,74 @@ bytes** sobre **17 nombres × 2 ramas con variantes de caja en la extensión**, 
 **entrecomillados**: sin comillas, `power usage effectiveness` daba 31 y entrecomillado da **11**
 (`T217` reconfirmado). **Nada de terceros ejecutado**; lo único corrido es código propio
 (`Receta 133`: 17 casos, 0 fallos, 0 violaciones del invariante, exit 0).
+
+## ⏱ Pase 38 (2026-12-08) — el *ride-through* de la gran carga: **por primera vez en esta KB la capa agéntica del plano NO es cero — es 250 ★ y MIT — y el problema se mudó: el único motor de su lista que sabe simular el deber es GPL-3 etiquetado `NOASSERTION`**
+
+**Plano:** el **comportamiento eléctrico de la gran carga computacional ante un hueco de tensión**
+(*ride-through*). **Puerta 17.** No es el deber declarativo del pase 37 (`PUE`/`WUE`/`ERF`/`REF`):
+ese obliga a **decir**; este obliga a **no desconectarse**.
+
+🟢🟢 **ROMPE UNA SERIE DE CINCO PASES.** Los pases 33, 34, 35, 36 y 37 midieron *«capa agéntica del
+plano = CERO»*. **Este pase la encuentra poblada y permisiva**, y la razón es instructiva: los
+planos anteriores eran deberes **documentales** (certificar, etiquetar, declarar) y éste es un deber
+**de ingeniería**, con herramientas que ya existían treinta años antes del agente. **La capa
+agéntica no nace donde está la obligación: nace donde ya había un simulador al que llamar.**
+
+### El tier de agentes de este plano: **8 filas reales** — añadido `pase 38`
+
+Verificadas una a una por `search/repositories -f q='repo:…'` (★, SPDX, `archived`, `pushed_at`) y
+con la licencia leída **en bytes** por `raw.githubusercontent.com/<slug>/HEAD/<fichero>`:
+
+| Agente / pieza | Repo | Licencia (medida) | ★ | Push | Papel en el plano |
+|---|---|---|---|---|---|
+| PowerMCP | [Power-Agent/PowerMCP](https://github.com/Power-Agent/PowerMCP) | **MIT** (1.068 B `ff9add31be2d`) | **250** | 2026-12-04 | 🥇 Servidores MCP sobre **17 motores** de potencia; el LLM conduce pandapower, PyPSA, ANDES, OpenDSS, PSS/E, PowerWorld, PSCAD |
+| PowerSkills | [Power-Agent/PowerSkills](https://github.com/Power-Agent/PowerSkills) | **MIT** (1.068 B `ff9add31be2d`, **byte-idéntica**) | 93 | 2026-10-24 | *Skills* de agente del mismo dominio; par canónico de PowerMCP |
+| CityLearn | [citylearn-project/CityLearn](https://github.com/citylearn-project/CityLearn) | **MIT** (1.120 B `cf8ca9083bab`) | **664** | 2026-12-08 | Entorno de agentes para coordinación de edificios como carga ⚠️ **traspasado de dueño** |
+| Grid2op | [Grid2op/grid2op](https://github.com/Grid2op/grid2op) | **MPL-2.0** (`LICENSE.md`) | 494 | 2026-12-02 | Entorno de agentes para **operación** de red (RTE) |
+| Sinergym | [ugr-sail/sinergym](https://github.com/ugr-sail/sinergym) | **MIT** | 244 | 2026-11-17 | Agentes RL sobre EnergyPlus; el edificio como carga controlable |
+| OpenLEADR | [OpenLEADR/openleadr-python](https://github.com/OpenLEADR/openleadr-python) | **Apache-2.0** | 161 | 2026-11-16 | OpenADR ⚠️ **dominio de minutos: NO satisface un deber de milisegundos** |
+| CONDUCTOR | [antonioalcantaramata/CONDUCTOR](https://github.com/antonioalcantaramata/CONDUCTOR) | **Apache-2.0** (11.357 B `de3e3c347360`) | 7 | 2026-12-03 | Gemelo digital orquestado por LLM para distribución con incertidumbre |
+| VOLTTRON | [eclipse-volttron/volttron-core](https://github.com/eclipse-volttron/volttron-core) | **Apache-2.0** | 20 | 2026-11-29 | Marco de agentes de Eclipse para activos de edificio y DER |
+
+### 🔴 El problema se mudó de sitio: no es la licencia del agente, es la del MOTOR que el agente llama
+
+**PowerMCP es MIT y expone 17 motores. El único de su lista capaz de simular un transitorio —y por
+tanto el único con el que se puede verificar un *ride-through*— es ANDES.** Y
+[CURENT/andes](https://github.com/CURENT/andes) (**398 ★**) **es GPL-3.0-or-later**: `LICENSE` de
+**35.915 B** (`1c5876998026`) con el texto íntegro de la GPLv3 tras un preámbulo propio de 16
+líneas, mientras **GitHub lo etiqueta `NOASSERTION`**. En el `pyproject.toml` de PowerMCP, leído en
+bytes: `andes      = ["andes"]`; y su README ofrece `pip install "powermcp[opensource]"` como *all
+open-source tools (ANDES, Egret, OpenDSS, surge, HOPE, LTSpice, GenX)*.
+
+Los demás motores de la lista **no sirven a este plano por DOMINIO, no por licencia**: pandapower y
+OpenDSS son **régimen permanente**, PyPSA y GenX son **expansión de capacidad**, Egret es
+**optimización**. ⇒ ***!!! **LA CAPA AGÉNTICA PERMISIVA DE ESTE PLANO EXISTE, ES BUENA Y ESTÁ
+CONECTADA A DIECISIETE MOTORES DE LOS QUE DIECISÉIS NO PUEDEN RESPONDER LA PREGUNTA DEL DEBER. EL
+DECIMOSÉPTIMO SÍ PUEDE Y ES COPYLEFT VÍRICO MAL ETIQUETADO. Un equipo que haga `pip install
+"powermcp[opensource]"` cree estar instalando permisivo y mete GPL-3 en el proceso.*** !!!***
+
+🟢 **Y la salida es un entregable, no una renuncia:** los dos motores de transitorios permisivos del
+mundo abierto **no están en PowerMCP** —
+[Sienna-Platform/PowerSimulationsDynamics.jl](https://github.com/Sienna-Platform/PowerSimulationsDynamics.jl)
+**225 ★ BSD-3-Clause** (1.589 B `c379eea612a3`) y
+[dynawo/dynawo](https://github.com/dynawo/dynawo) **114 ★ MPL-2.0** — así que **el hueco es un
+servidor MCP que falta**, contra una interfaz que ya está definida y en una licencia que ya es
+compatible (`Receta 139`).
+
+### ⚠️ El artefacto que la literatura de 2026 nombra y no se puede usar
+
+Los papeles de 2026 nombran **B2G-Agent** (traductor + actor + revisor, tasa de éxito 38,0 % →
+69,0 % sobre 200 tareas sintéticas). **Las dos copias que citan no sirven:**
+`hkuedl/B2G-Agent` está **viva por `ls-remote` y no indexada** (no se puede leer su metadato), y
+`cuixueyuan/B2G-Agent` tiene **2 ★ y `LICENSE` → HTTP 404** (sin licencia localizable; control
+`README.md` → 200). 📌 **El propio artículo discrepa consigo mismo: el resumen apunta a un dueño y
+la lista de referencias a otro.** ⇒ **Un resultado publicado y reproducible en el papel es, en la
+práctica, no tomable: sin licencia no hay concesión, y 69 % de acierto no concede nada.**
+
+### Verificación
+
+**27 URLs resueltas por el `exit` de `git ls-remote -h … >/dev/null 2>&1`** (nunca con `| wc -l`):
+**22 vivas, 5 a exit=128**, más **2 controles inventados a exit=128**. **10 licencias leídas en
+bytes**, con **control a 200 en cada ausencia afirmada**. `curl -sI` **no usado** (ciego por octavo
+pase de la flota). **Nada de terceros ejecutado:** ANDES, PowerMCP y su `pyproject.toml` se
+**leyeron**.

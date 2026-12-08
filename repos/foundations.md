@@ -3311,3 +3311,69 @@ es la capa de series temporales **al lado**, no en lugar de él (`Receta 134`).
 ⚠️ **Límite declarado:** se leyeron tres ficheros del modelo de datos de NetBox, no el esquema
 completo ni sus *plugins*. Existe un ecosistema de *plugins* de NetBox sin censar, y es posible que
 alguno aporte la dimensión que falta: **no se midió.**
+
+## ⏱ Pase 38 (2026-12-08) — la capa fundacional del *ride-through*: **el deber vive en una matriz 2×2 (lado del contador × dominio temporal) y la oferta abierta llena TRES celdas; el deber nuevo cae en la cuarta, que vale 1**
+
+**Plano:** el comportamiento eléctrico de la gran carga computacional ante una perturbación
+(*ride-through*). El pase 37 midió que un KPI con forma de **cociente** hay que censarlo término a
+término. Este pase extiende el método a los deberes de **conducta**: hay que censarlos en **dos
+ejes**.
+
+### El sustrato, censado en dos ejes — añadido `pase 38`
+
+| | **Milisegundos** (tensión / física) | **Minutos–horas** (precio / mercado) |
+|---|---|---|
+| **Lado de la CARGA** | 🔴 **1** (`"large load" ride-through`) | 🟢 **741** (`"demand response"` 589 + `"OpenADR"` 152) |
+| **Lado del GENERADOR** | 🟢 **448** (`"grid forming"` 314 + `"transient stability"` 114 + `"IEEE 1547"` 20) | 🟢 poblado (fuera de plano) |
+
+Censos exactos del eje vacío: `"large load" ride-through` **1**,
+`"large load interconnection"` **2**, `"flexible connection agreement"` **1**, `"IEEE 2800"` **0**,
+`"NOGRR 282"` **0**, `"RM26-4"` **0**, `"Project 2026-03" NERC` **0**, `"GB 38755"` **0**,
+`"grid code" compliance` **6**, `"data center" curtailment` **7**, `"computational load"` **75**.
+Del eje poblado: `"grid forming"` **314**, `"transient stability"` **114**,
+`"phasor measurement"` **89**, `LVRT` **40**, `"electromagnetic transient"` **39**,
+`"fault ride through"` **12**, `"low voltage ride through"` **4**.
+
+⇒ ***!!! **LA FÍSICA DEL DEBER ESTÁ RESUELTA EN ABIERTO, PERO PARA EL GENERADOR; Y EL LADO DE LA
+CARGA ESTÁ RESUELTO EN ABIERTO, PERO PARA EL PRECIO. Las 741 piezas de respuesta de la demanda no
+son el 50 % del trabajo de este deber: son **0 %**, porque operan en otra constante de tiempo.
+La palabra «flexibilidad» es la que hace creer lo contrario, y es la palabra que usan los dos
+mundos.*** !!!*** 📌 **Método transferible a las doce industrias: ante un deber de CONDUCTA,
+pregunta (a) a qué LADO de la frontera regulada obliga y (b) en qué CONSTANTE DE TIEMPO se verifica.
+Son independientes, dan cuatro celdas, y la oferta abierta suele llenar tres — por lo que un censo
+de un solo eje da «cubierto» en tres de cada cuatro planos en que está vacío.**
+
+### Las piezas fundacionales reales: **9 filas**, todas verificadas
+
+| Pieza | Repo | Licencia (medida) | ★ | Capa | Sirve al deber? |
+|---|---|---|---|---|---|
+| **PowerSimulationsDynamics.jl** | [Sienna-Platform/PowerSimulationsDynamics.jl](https://github.com/Sienna-Platform/PowerSimulationsDynamics.jl) | **BSD-3-Clause** (1.589 B `c379eea612a3`) | 225 | Transitorios | 🥇 **SÍ, y es permisiva** — el mejor punto de partida del plano |
+| **Dynawo** | [dynawo/dynawo](https://github.com/dynawo/dynawo) | **MPL-2.0** (`LICENSE.txt`) | 114 | Transitorios | 🥇 **SÍ**, permisiva débil; push **durante este pase** |
+| **ANDES** | [CURENT/andes](https://github.com/CURENT/andes) | 🔴 **GPL-3.0-or-later** (35.915 B `1c5876998026`), etiquetada `NOASSERTION` | 398 | Transitorios | ⚠️ **SÍ técnicamente, NO comercialmente** |
+| **HELICS** | [GMLC-TDC/HELICS](https://github.com/GMLC-TDC/HELICS) | **BSD-3-Clause** (1.605 B `ec449d4ce635`) | 182 | Co-simulación | 🟢 **Sí como pegamento**: une el modelo de red con el del centro de datos |
+| **PowerSimulations.jl** | [Sienna-Platform/PowerSimulations.jl](https://github.com/Sienna-Platform/PowerSimulations.jl) | **BSD-3-Clause** | 320 | Operación | 🟢 Sí, para el estudio previo (no para el transitorio) |
+| **pandapower** | [e2nIEE/pandapower](https://github.com/e2nIEE/pandapower) | **BSD-3-Clause** (1.702 B `115ae3808a95`), etiquetada `NOASSERTION` | 1.342 | Régimen permanente | ❌ **No**: no tiene dominio del tiempo |
+| **PyPSA** | [PyPSA/PyPSA](https://github.com/PyPSA/PyPSA) | **MIT** (1.080 B `25c9ed965716`) | **2.276** | Expansión de capacidad | ❌ **No**: otra pregunta, otro horizonte |
+| **OpenDSSDirect.py** | [dss-extensions/OpenDSSDirect.py](https://github.com/dss-extensions/OpenDSSDirect.py) | BSD de laboratorio (2.442 B `1c188c344bb3`), etiquetada `NOASSERTION` | 119 | Distribución | ❌ **No** para este deber; y **push de 2026-02-26**, el más rancio |
+| **OpenSTEF** | [OpenSTEF/openstef](https://github.com/OpenSTEF/openstef) | **MPL-2.0** | 187 | Previsión corto plazo | ❌ **No**: previsión, no transitorio |
+
+🔴 **Tres de las nueve reportan `NOASSERTION` y las tres son distintas por dentro** (BSD-3
+completa, GPL-3 vírica y una variante BSD de laboratorio). **La metrología completa, con bytes y
+hashes, está en `repos/trending.md`.** 📌 **Regla barata que sale de aquí: `NOASSERTION` con
+fichero de licencia de más de 5 kB es casi siempre copyleft embebido; las permisivas caben en 1-2 kB.
+El TAMAÑO del fichero clasifica, y cuesta una sola petición.**
+
+### 🔵 El sustrato de este plano es viejo, y eso es la buena noticia comercial
+
+A diferencia de los pases 33-37, donde la capa fundacional **no existía**, aquí existe, es **anterior
+al deber** y está **bien licenciada en 6 de 9**. **El hueco no es un motor que falte: es el
+ACOPLAMIENTO que falta** — nadie ha conectado el modelo del centro de datos (sus ajustes de
+protección, su electrónica de potencia, su UPS) con el modelo de la red que lo contiene. **HELICS
+existe exactamente para ese acoplamiento y es BSD-3.** ⇒ **El entregable es una integración, no una
+investigación** (`Receta 139`, `Receta 140`).
+
+⚠️ **Límite declarado:** de las nueve piezas leí el **fichero de licencia** y el metadato de
+repositorio; **no leí el código de ninguna** salvo el `pyproject.toml` y el `README.md` de PowerMCP.
+**No afirmo nada sobre la calidad numérica de ningún motor de transitorios**, y en particular **no
+verifiqué que PowerSimulationsDynamics.jl o Dynawo modelen la electrónica de un centro de datos**:
+afirmo que están en el dominio del tiempo correcto y en una licencia usable.

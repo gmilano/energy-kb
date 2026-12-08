@@ -2136,3 +2136,51 @@ abierto en ninguna de las cuatro regiones**. ⇒ **El hueco no es del sector el�
 CUMPLIMIENTO MEDIDO como categoría de software.** `"data center infrastructure management"` **40**
 repos en el mundo, contra **22.050 ★** en el *source of truth* del activo: **la industria modeló el
 activo y no modeló su prueba.**
+
+## ⏱ Pase 38 (2026-12-08) — la vertical del *ride-through* **no es una plataforma, ni un registro, ni un libro mayor, ni un bróker: es un FICHERO DE MODELO que el obligado entrega a su operador de red**; y la **vigésima** confirmación de que no hay ERP de utility abierto
+
+**Plano:** el comportamiento eléctrico de la gran carga ante un hueco de tensión. **Puerta 17.**
+
+### Qué es el sistema de este plano, visto desde el cliente
+
+En los seis pases anteriores la vertical era un documento (certificado, etiqueta, declaración) o un
+canal (bróker de consentimiento). **Aquí el entregable regulado no es un documento legible: es un
+MODELO EJECUTABLE.** Lo que el operador de red exige de la gran carga es el **conjunto de ajustes de
+protección y la caracterización dinámica** de la instalación, en el formato del simulador del propio
+operador, para meterlo en su estudio de interconexión. ⇒ ***!!! **EL ENTREGABLE DE CUMPLIMIENTO ES
+UN FICHERO DE MODELO DE UN SIMULADOR PROPIETARIO, Y POR ESO NO HAY —NI PUEDE HABER— UNA
+«PLATAFORMA» DE ESTE PLANO: el formato lo fija el operador, no el mercado. El trabajo vendible no
+es construir un sistema, es PRODUCIR Y DEFENDER ESE FICHERO.*** !!!*** Y encaja con el censo: el
+deber tiene **1** repo y los simuladores que leen esos ficheros tienen cientos.
+
+### Las plataformas que el cliente YA CORRE y que tocan este plano: **5 filas reales**
+
+| Plataforma | Repo | Licencia **medida** | ★ | Qué es | Veredicto para este plano |
+|---|---|---|---|---|---|
+| **ThingsBoard** | [thingsboard/thingsboard](https://github.com/thingsboard/thingsboard) | 🔴🔴 **Business Source License 1.1** (6.844 B `9baf8f3e02ba`); la API dice `NOASSERTION` | **22.761** | Plataforma IoT: telemetría de activo | ⛔ **NO desplegable como sustrato multi-cliente sin licencia comercial.** `Change Date` = cuatro años; `Additional Use Grant` = **una sola instalación** y uso no competidor |
+| **OpenEMS** | [OpenEMS/openems](https://github.com/OpenEMS/openems) | 🔴 **AGPL-3.0** (etiqueta; **sin fichero en 8 rutas raíz probadas**, control `README`→200) | 1.657 | Gestión energética: baterías, inversores, microrredes, tarifa dinámica | ⚠️ **Técnicamente el más cercano al control local de la carga, y la licencia más restrictiva del plano**: AGPL sobre un servicio obliga a publicar el servicio |
+| **MicroPowerManager** | [EnAccess/micropowermanager](https://github.com/EnAccess/micropowermanager) | 🟢 **MIT** (1.076 B `220c78efbfee`) | 32 | Lo más parecido a un **ERP+CRM de utility** abierto: cliente, pago, dispositivo, *ticketing* | 🟢 **Usable y permisivo, pero es para mini-red y off-grid**: no tiene nada del dominio de milisegundos |
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | `NOASSERTION` (no leída en este pase) | **56.375** | ERP genérico | ❌ Fuera de dominio; se cita porque es el ERP de referencia de esta flota |
+| **iDempiere** | [idempiere/idempiere](https://github.com/idempiere/idempiere) | `NOASSERTION` (no leída en este pase) | 683 | ERP+CRM+SCM genérico | ❌ Fuera de dominio; requeriría toda la verticalización |
+
+### Vigésima confirmación: **no hay ERP de utility open source**
+
+El pase 37 dejó la decimonovena. Este pase la confirma **desde el ángulo más desfavorable posible
+para la tesis contraria**: aquí el obligado **no es una utility** (es el centro de datos) y el
+sistema que necesita **no es administrativo** (es un modelo de simulación), y **aun así no existe
+abierto**. 🟢 **Y aparece por primera vez en veinte pases un candidato honesto a ERP+CRM de utility
+—`EnAccess/micropowermanager`, MIT, 32 ★, push del propio día— con su limitación dicha: está escrito
+para operadores de mini-red, no para una distribuidora.** 📌 **Es la primera vez que esta serie
+puede nombrar un artefacto en vez de un hueco, y conviene registrarlo sin exagerarlo: 32 ★ no es un
+incumbente.**
+
+🔴 **El dato de categoría del pase:** la pieza más estrellada de toda la vertical (**22.761 ★**) es
+la que **no se puede usar**, y su etiqueta en la API (`NOASSERTION`) es exactamente la que un
+filtro automático interpreta como «descuido del autor». **La BSL no es un descuido: es una decisión
+comercial con fecha.** ⇒ **En este plano, el riesgo de licencia no está en los repos pequeños y
+raros: está en el más grande y más obvio.**
+
+⚠️ **Límites declarados:** de Odoo e iDempiere **no leí el fichero de licencia en este pase** (su
+`NOASSERTION` queda sin resolver aquí); de OpenEMS afirmo **ausencia en 8 rutas de la raíz de
+`HEAD`**, no ausencia en el repositorio; y **no desplegué ni ejecuté ninguna de las cinco
+plataformas**.
