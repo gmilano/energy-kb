@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -3229,3 +3229,85 @@ nueve son MIT o Apache-2.0**. La capa abierta no está donde están las estrella
 ⚠️ `asciipip/greenbutton-python` sirve una **forma corta de Apache-2.0 de 642 B** —la cabecera por
 referencia, no el texto completo de 11.357 B— más un fichero `NOTICE`. Es la forma **POINTS** de la
 taxonomía: concede señalando. Hay que leer el `NOTICE` antes de redistribuir.
+
+## 🧮 Pase 37 (2026-12-08) — la capa fundacional del deber declarativo: **el deber es un COCIENTE y sólo está abierta la mitad de abajo; 4.728 ★ permisivos miden la energía de TI y la de la INSTALACIÓN no la mide nadie**
+
+> **La medición que decide el pase, y sólo se ve separando el cociente.**
+> `PUE = energía total de la instalación / energía del equipamiento de TI`. **Son dos mediciones
+> independientes, con dueños distintos, instrumentos distintos y licencias distintas.** Censadas
+> juntas, el plano parece cubierto; censadas por separado, está abierto **sólo por abajo**.
+
+### El censo, y es la forma del hallazgo
+
+| Mitad | Qué mide | Quién la tiene hoy | Censo | Techo ★ | Licencia del techo |
+|---|---|---|---|---|---|
+| **Denominador** | energía del equipamiento de TI | el equipo de plataforma / SRE | 5 artefactos de referencia | **2.021 ★** | 🟢 Apache-2.0 |
+| **Numerador** | energía total de la instalación (UPS, enfriadoras, pérdidas) | *facilities* / BMS, fuera de TI | **42** reales de 779 nominales | **372 ★** | 🔴 **sin fichero de licencia** |
+
+⇒ **4.728 ★ permisivos abajo contra un líder de 372 ★ que no concede nada arriba.** **Un cociente no
+se calcula con una mitad**: por eso la capa fundacional de este plano **no es software, es
+instrumentación de obra** — y es la razón económica por la que los 11 repos del indicador son
+notebooks de 0 ★ (ver `agents/top.md` de este pase).
+
+### Capa 1 — el denominador: permisivo 5 de 5, vivo 5 de 5
+
+| Repo | Licencia **leída por bytes** | Qué aporta al plano | ★ | Último push | Región |
+|---|---|---|---|---|---|
+| [hubblo-org/scaphandre](https://github.com/hubblo-org/scaphandre) | **Apache-2.0** (11.357 B `c71d239df917`) | Agente de metrología energética con exportador Prometheus: **la vía permisiva para series temporales de energía de TI** | 2.021 | 2026-07-19 | EMEA (FR) |
+| [mlco2/codecarbon](https://github.com/mlco2/codecarbon) | **MIT** (1.135 B `6a2e9da66edc`, cinco titulares en dos líneas) | Energía y emisiones de cómputo, **con salida SCI** que ya distingue desconocido de 1 | 1.961 | **2026-12-07** | Global (Mila/BCG/Haverford) |
+| [ml-energy/zeus](https://github.com/ml-energy/zeus) | **Apache-2.0** (11.357 B `c71d239df917`) | Medición y optimización de energía de cargas de IA en GPU | 393 | 2026-11-17 | North America (U. Michigan) |
+| [powerapi-ng/powerapi](https://github.com/powerapi-ng/powerapi) | **BSD-3-Clause** (1.544 B `82d1c9e972c5`, INRIA + Univ. de Lille) | Marco para medidores de potencia definidos por software | 256 | 2026-12-04 | EMEA (FR) |
+| [Helmholtz-AI-Energy/perun](https://github.com/Helmholtz-AI-Energy/perun) | **BSD-3-Clause** (1.527 B `323cb934a9e1`) | Medición de energía de aplicaciones Python/HPC | 97 | **2026-12-03** | EMEA (DE) |
+
+🟢 **Es la capa mejor licenciada que esta KB ha medido en 37 pases: 5 de 5 permisivas, 0 copyleft,
+0 ausencias, 0 `NOASSERTION`.** ⚠️ **Y ninguna de las cinco mide el numerador.** La `Receta 134` dice
+qué poner al lado.
+
+### Capa 2 — el numerador: el líder no concede nada, y el acrónimo es un señuelo del 95 %
+
+| Repo | Licencia **leída por bytes** | Qué aporta | ★ | Último push | Región |
+|---|---|---|---|---|---|
+| [opendcim/openDCIM](https://github.com/opendcim/openDCIM) | 🔴 **NINGÚN FICHERO** sobre 27 rutas · la API dice `null` · **la descripción dice «GPL v3»** | Inventario de centro de datos: salas, racks, cabinas, alimentación | 372 | 2026-11-21 | North America |
+| [danbyte-net/danbyte](https://github.com/danbyte-net/danbyte) | **Apache-2.0** (11.358 B `cfc7749b96f6`, **cuerpo canónico**) | IPAM/DCIM permisivo y pequeño: espacio IP + inventario físico + conexiones | 36 | **2026-12-07** | EMEA |
+
+🔴 **`openDCIM`, probado por ausencia:** 17 nombres × 2 ramas (con variantes de caja en la extensión)
+más `LICENSE.html`, `gpl.txt`, `gpl-3.0.txt`, `COPYING.GPL`, `docs/LICENSE`, `doc/LICENSE`,
+`LICENSE-GPL`, `GPL`, `LICENSE.GPL3`, `license.html` = **27 rutas, todas 404**, con **control
+`master/README.md` → 200** probando que el lector funciona. **La única concesión está en un campo de
+descripción de GitHub.** ⇒ **forma nueva para la taxonomía: *licencia declarada en metadato, cero
+bytes de texto*.** Es el inverso de la *licencia puntero* de `valhalla` (automotive-32): allí había
+fichero y apuntaba a otro; aquí no hay fichero y apunta la prosa.
+
+🔴 **El señuelo, medido:** `DCIM in:name,description` = **779**, pero
+`"data center infrastructure management"` = **40** y `"data centre …"` = **2** ⇒ **42 reales = 5,4 %
+de señal.** Los ocupantes: **`DCIM camera` 34** (`/DCIM/` es la carpeta obligatoria de toda cámara
+digital por el estándar DCF) y **`DCIM imgui` 5** (`floooh/dcimgui`, 107 ★, MIT, Dear ImGui). ⚠️ **La
+ortografía británica aporta 2 de los 42: omitir `centre` es un sesgo sistemático contra la región que
+escribió la norma.**
+
+### Capa 3 — el vertical que sí está vivo, y su límite es DIMENSIONAL, no de integración
+
+| Repo | Licencia | Qué modela | ★ | Último push | Región |
+|---|---|---|---|---|---|
+| [netbox-community/netbox](https://github.com/netbox-community/netbox) | **Apache-2.0** | *Source of truth* de infraestructura: paneles y tomas de alimentación, racks, dispositivos, cableado | **22.050** | **2026-12-08** | Global |
+| [nautobot/nautobot](https://github.com/nautobot/nautobot) | **Apache-2.0** | Fork de NetBox orientado a automatización, con plataforma de *jobs* | 1.659 | **2026-12-08** | Global |
+
+🥇 **Medido en el modelo de datos, no inferido de la descripción.** `netbox/dcim/models/power.py`
+(6.261 B) define `PowerPanel` y `PowerFeed` con los campos **`phase`, `voltage`, `amperage`,
+`max_utilization` y `available_power`**. `max_utilization` lleva el `help_text` literal
+*«Maximum permissible draw (percentage)»* y `available_power` es **`editable=False`** (derivado).
+Y contando sobre `power.py`, `racks.py` y `device_components.py`:
+**`kwh` = 0 · `energy` = 0 · `consumption` = 0 · metrología = 0** — los 4 aciertos de `meter` en
+`device_components.py` son **las subcadenas de `diameter`**, atribuidos uno por uno (diámetro de
+tubería del modelo de refrigeración).
+
+⇒ ***!!! **EL VERTICAL PERMISIVO DE 22.050 ★ MODELA LA POTENCIA PERMISIBLE —VATIOS DE PLACA— Y EL
+DEBER PIDE ENERGÍA MEDIDA —KILOVATIOS-HORA DE UN AÑO. EL HUECO NO ES UNA INTEGRACIÓN QUE FALTA: ES
+UNA DIMENSIÓN QUE FALTA, W CONTRA Wh. Un `PUE` no se puede derivar del modelo de NetBox ni con todos
+sus datos correctos, porque la magnitud no está.*** !!!*** 🟢 **Es la mejor noticia comercial del
+pase**: el *source of truth* del activo ya está puesto, es Apache-2.0 y se mueve hoy; lo que falta
+es la capa de series temporales **al lado**, no en lugar de él (`Receta 134`).
+
+⚠️ **Límite declarado:** se leyeron tres ficheros del modelo de datos de NetBox, no el esquema
+completo ni sus *plugins*. Existe un ecosistema de *plugins* de NetBox sin censar, y es posible que
+alguno aporte la dimensión que falta: **no se midió.**

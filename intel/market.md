@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -1535,6 +1535,37 @@ comprometer un calendario.**
 la utility, paso de *sandbox*, *Data Security Agreement*, alineación con DataGuard— es un entregable
 repetible que **no existe como software abierto** y que todo cliente que quiera leer consumo en
 EE. UU. debe producir **una vez por utility**. Ver `Receta 131`.
+#### 🆕 Pase 37 (2026-12-08) — North America · el deber declarativo del centro de datos: **no hay deber federal, y el deber estatal que sí existe es sobre todo de AGUA — no de energía**
+
+**El dato que decide el encuadre:** la *Data Center Water and Energy Transparency Act of 2026*
+(**S. 4213**) **es un proyecto de ley, no ley**. ⇒ **ninguna obligación federal de reportar energía
+pesa hoy sobre un centro de datos privado en EE. UU.** Lo que existe es estatal y desigual:
+
+| Jurisdicción | Estado | Qué obliga realmente |
+|---|---|---|
+| **New Jersey** | 🟢 **promulgado** | **Energía Y agua**; la BPU **publica** el dato en su web en **30 días**; programa inicial de **3 años** |
+| **Virginia** | 🟢 **promulgado** (HB 496 + SB 553) | 🔴 **Sólo AGUA**: el suministrador reporta volúmenes **mensuales** de centros con permiso de aire estatal. **Cero requisito de `PUE`** |
+| **Illinois** | ⚠️ sin confirmar | SB 2181: reporte **anual** de energía y agua desde 2026-01-01 |
+| **California** | ⚠️ propuesta | AB 1577: reportes **mensuales** a la CEC de consumo **y de *effectiveness*** |
+| **Michigan** | ⚠️ propuesta | SB 762 |
+
+🥇 **LA OPORTUNIDAD, Y ES LA MÁS BARATA DE TODO EL PLANO: EN NEW JERSEY EL DATO YA ES PÚBLICO POR
+OBLIGACIÓN DEL REGULADOR.** La BPU debe publicarlo en 30 días ⇒ **se puede construir el *benchmark*
+competitivo de un mercado entero con dato del propio regulador, sin pedir nada al cliente y sin
+firmar un NDA.** Es exactamente la forma que `pase 35` midió como la más abierta del mundo, ahora con
+un segundo especimen.
+
+🥇 **Y la oportunidad de encuadre:** el deber de Virginia es de **agua** y el mercado lo lee como de
+energía. **El primer entregable en NA es un MEMO DE ALCANCE QUE DICE POR ESCRITO QUÉ DEBERES NO
+EXISTEN** (`Receta 136`) — **tercer plano de esta flota con esa forma** (retirada y odómetro en
+automotive). ⇒ **en NA el entregable recurrente es un HALLAZGO NEGATIVO**, y cobrarlo como tal es
+más honesto y más rápido que vender un cumplimiento inexistente.
+
+⚠️ **Toda la tabla es de fuente secundaria** (rastreadores legales y despachos), **con fechas
+mutuamente inconsistentes** en Illinois, California y Michigan. **No usar un plazo estatal concreto
+sin verificarlo en el registro legislativo del estado.** `congress.gov` y `govinfo.gov` **no se
+leyeron**: no están habilitados en este entorno.
+
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -3341,6 +3372,40 @@ System*), acompañada de una declaración de intenciones de catorce asociaciones
 europeas, con acuerdo modelo previsto para el segundo semestre de 2026. Se reporta además una
 propuesta de modificación del Reglamento del Mercado Eléctrico de **2026-07-17**. ⚠️ **Todo
 secundario** — `eur-lex.europa.eu` sigue devolviendo 403 del proxy, cuarta confirmación de `N143`.
+#### 🆕 Pase 37 (2026-12-08) — EMEA · el deber declarativo del centro de datos: **la única región que convirtió el indicador en una ETIQUETA PÚBLICA A–G que el obligado no produce sino que RECIBE**
+
+**El régimen:** el **Reglamento Delegado (UE) 2024/1364**, de **2024-03-14**, primera fase del
+esquema común de calificación de centros de datos de la Unión. Obliga a los centros con **≥500 kW de
+potencia de TI instalada** a enviar información e indicadores a la **base de datos europea de
+centros de datos**: primero el **2024-09-15**, luego el **2025-05-15** y **anualmente**, cubriendo
+siempre el año civil anterior. Indicadores: **`PUE`, `WUE`, `ERF`, `REF`**.
+
+🥇🥇 **LO NUEVO, Y TIENE ~11 SEMANAS: EL REGULADOR SE VOLVIÓ EL PRODUCTOR DEL ARTEFACTO.** El acto
+delegado **C(2026) 3472**, de **2026-09-21**, añade una **etiqueta de sostenibilidad A–G
+obligatoria** para los mismos ≥500 kW, calificada sobre **`PUE` y `WUE`**, y **generada
+automáticamente por la base de datos europea desde el dato ya reportado**. ⇒ ***!!! **EL OBLIGADO NO
+PRODUCE LA ETIQUETA: LA RECIBE. TODO EL VALOR SE DESPLAZA AGUAS ARRIBA, AL NÚMERO QUE SE ENVÍA — Y UN
+ERROR DE MEDICIÓN DEJA DE SER UN HALLAZGO DE AUDITORÍA PARA CONVERTIRSE EN UNA LETRA PÚBLICA CON
+FORMATO DE ELECTRODOMÉSTICO.*** !!!*** Es el mismo mecanismo que `pase 35` midió en la etiqueta del
+producto, ahora aplicado **a la instalación**.
+
+🔴 **ESTADO DISPUTADO, Y SE DECLARA:** unas fuentes dan el acto por **adoptado** el 2026-09-21 (con
+escrutinio de dos meses, prorrogable por dos, antes de entrar en vigor); otras lo describen como
+**propuesta**; un documento de EUR-Lex lo cita como *Delegated Regulation (EU) 2026/7000*. **Las
+bandas que circulan (`PUE` A ≤ 1,15 / G > 1,90; `WUE` A ≤ 0,10 / G > 1,00) y la fecha de generación
+automática del 2027-08-15 son de FUENTE ÚNICA y NO verificadas.**
+
+**La capa nacional, que es donde está el dinero y donde el número MUERDE:**
+**Alemania (EnEfG)** impone un **techo de `PUE` 1,2** a los centros puestos en servicio desde
+**2026-07-01**, más **10 % de recuperación de calor residual**. ⚠️ **Y una enmienda aprobada por el
+gobierno federal el 2026-06-24 lo AFLOJARÍA** a **1,6** para los existentes y **1,4 desde 2030**,
+dando **cuatro** años en vez de dos a los nuevos. **Estado de la enmienda sin confirmar.** ⇒ **Es el
+único sitio del mundo donde el indicador es un límite de diseño y no un informe — y está en
+movimiento, lo que convierte el seguimiento normativo en entregable vendible.**
+
+⚠️ **España NO MEDIDA**: una fuente menciona un «Real Decreto de centros de datos» con nuevas
+exigencias de eficiencia y **no se localizó el texto ni su estado**. Hueco declarado.
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -5108,6 +5173,36 @@ contraste más fuerte de este plano entre **madurez del deber** y **tamaño de l
 aplicación** de IA a energía y objetivo de capacidad a 2030; Vietnam introdujo en **enero de 2026** la
 primera tarifa binómica para almacenamiento en baterías de ASEAN. Ninguno toca el acceso al dato de
 consumo. **Fuera de Australia, el plano está sin medir en APAC** — hueco declarado.
+#### 🆕 Pase 37 (2026-12-08) — APAC · el deber declarativo del centro de datos: **otra MAGNITUD de deber — aquí el indicador no se reporta, se IMPONE EX ANTE como condición de obra y de licencia**
+
+**La región no pide un informe: pone un techo.** Y eso cambia el producto por completo.
+
+| Jurisdicción | Instrumento | Qué obliga |
+|---|---|---|
+| **China** | 🔴 **norma nacional obligatoria** | `PUE ≤ 1,5` en centros **nuevos, reconstruidos y ampliados** **desde noviembre de 2022**; la norma **se está endureciendo** |
+| **Singapur** | 🔴 **licencia** (*Digital Infrastructure Bill*) | **Licencia obligatoria** para todo centro con **≥3 MW** de carga crítica de TI, **existentes y nuevos**, con requisitos de `PUE` **a fijar por reglamento** y **multas de hasta 1 M S$** |
+| **Singapur** (vía licitación) | pliego, no norma general | `PUE` **1,3** en adjudicaciones de 2023 y **1,25** en propuestas seleccionadas en **agosto de 2026** |
+
+⇒ ***!!! **UN CAP EX ANTE Y UN INFORME EX POST NO SE SIRVEN CON EL MISMO ENTREGABLE: EL CAP SE
+HOMOLOGA EN OBRA (ingeniería térmica, elección de refrigeración, memoria de cálculo ANTES de
+construir) Y EL INFORME SE AUDITA DESPUÉS (trazabilidad de contadores). EN APAC EL INTERLOCUTOR ES EL
+PROYECTO, NO EL DEPARTAMENTO DE CUMPLIMIENTO — y el ciclo de venta es el del EPC, no el del
+reporting anual.*** !!!*** Es la **tercera vez** que esta KB mide un deber APAC con forma de
+*especificación de fábrica* en vez de *registro* (tras el limitador de velocidad sellado y la
+inspección anual china del plano de automotive): **el patrón regional es consistente y debe asumirse
+como el supuesto por defecto en APAC.**
+
+🟢 **Consecuencia medible y vendible:** donde el deber es un cap de obra, **cero mapa, cero registro
+público, cero envío anual — y por lo tanto CERO de la pila de reporting europea se reutiliza.** El
+`PUE` se conoce **en el diseño**, no al cierre del ejercicio.
+
+🔴 **FECHAS DE SINGAPUR DISPUTADAS ENTRE TRES FUENTES SECUNDARIAS**, y se declara en vez de elegir
+una: una dice que el Parlamento **aprobó** el proyecto el **2026-10-07**; otra, que sólo tuvo
+**primera lectura el 2026-09-08** y esperaba segunda; una tercera, que **no se ha presentado**. **El
+nivel exacto de `PUE` exigible sigue sin fijarse en todas las versiones.** ⚠️ **Y el resto de APAC
+está SIN MEDIR en este plano: Japón, Corea del Sur, India, Australia y ASEAN no se consultaron** —
+el hueco regional más grande del pase.
+
 ### LATAM
 
 #### 🆕 Pase 28 (2026-12-02) — LATAM · el hogar protegido: **la titularidad existe por ley y 10,4 M de familias no la reciben — el hueco es de INSCRIPCIÓN, no de modelado**
@@ -7038,6 +7133,43 @@ A diferencia de casi todos los planos de esta KB, aquí **no se llega tarde**. V
 en los próximos dos años** y señala brechas en redes, regulación, talento y conectividad. Brasil no
 tiene aún una ley general de IA en vigor; el eje práctico es la interacción con la **LGPD** — que es
 exactamente el eje de este plano. ⚠️ Cifras de OLADE y prensa sectorial: secundarias.
+#### 🆕 Pase 37 (2026-12-08) — LATAM · el deber declarativo del centro de datos: **el deber no se impone, se COMPRA — en Brasil es una condición de elegibilidad a un régimen fiscal, y eso cambia el interlocutor**
+
+**El instrumento:** la **Lei 15.504/2026**, **sancionada el 2026-09-15** — el régimen especial de
+tributación para servicios de centro de datos (**Redata**). **No manda medir a nadie.** Condiciona
+la **habilitación al beneficio fiscal** a cumplir **criterios e indicadores de sostenibilidad
+definidos en reglamento**, y obliga a **publicar informes periódicos de sostenibilidad en un sitio
+accesible**.
+
+⇒ ***!!! **TERCERA PREGUNTA DEL REPERTORIO DE LA FLOTA. `automotive-32` añadió «¿QUIÉN DEBE
+COMPRAR?» al encontrar un pliego público que obligaba donde el regulador no. BRASIL AÑADE «¿QUIÉN
+QUIERE EL INCENTIVO?» — Y ES EL INTERLOCUTOR MÁS FÁCIL DE LOS TRES: NO HAY QUE CONVENCERLO DE QUE EL
+DEBER EXISTE, PORQUE ES ÉL QUIEN PIDE ENTRAR. La prueba de aceptación es DOCUMENTAL (un expediente de
+habilitación), no una inspección, y el ciclo de venta es el más corto de los cuatro regímenes de este
+plano.*** !!!***
+
+🥇 **La ventana, y está fechada:** la ley **remite a reglamento** las fuentes elegibles y los
+umbrales. **Quien tenga el expediente PARAMETRIZADO el día en que salga el reglamento gana el
+mercado; quien lo tenga cableado a una constante tendrá que rehacerlo.** La `Receta 137` está
+construida exactamente sobre esa asimetría.
+
+🔴 **EL NÚMERO QUE NO HAY QUE VENDER:** la **MP 1.318/2025**, que precedió a la ley, llevaba
+**`PUE ≤ 1,2`** y **`WUE ≤ 0,05 L/kWh`** (y 100 % de energía de fuentes limpias o renovables).
+**NO se confirmó que esos umbrales sobrevivieran al texto sancionado**, que remite a reglamento para
+el suministro renovable. **Una fuente secundaria afirma que en Brasil todavía no hay meta legal de
+`PUE` pero que la exigencia de indicadores ya empezó con la Lei 15.504/2026.** ⇒ **parametrizar,
+nunca constantes.**
+
+🟢 **Deuda de lengua vernácula: PAGADA otra vez, y otra vez produjo el hallazgo.** La consulta en
+portugués es la que encontró la **Lei 15.504/2026**, el `Redata` y la `MP 1.318/2025` — **ninguna de
+las tres apareció en las consultas en inglés.** Sexto pase consecutivo en que el portugués paga, y
+**sexta confirmación de que la deuda en español-de-México, japonés y coreano cuesta hallazgos
+concretos.**
+
+⚠️ **LATAM fuera de Brasil, SIN MEDIR en este plano:** México, Chile, Colombia y Argentina no se
+consultaron sobre deber declarativo de centro de datos, pese a ser los mercados donde el contexto
+regional (OLADE, Atlas, ODATA) sitúa la ola de inversión. Hueco declarado.
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -7638,6 +7770,101 @@ cobertura.**
 9. ⚠️ **No se abrió el MODELO DE DATOS de ninguna de las dos mitades campo por campo.** La afirmación
    de que el canal sancionado y el bypass transportan el mismo dato es **inferencia fuerte desde las
    descripciones y el estándar, no una medición**.
+#### 🆕 Pase 37 (2026-12-08) — Global · el deber declarativo del centro de datos: **el OBJETO convergió en las cuatro regiones y la ESPECIE del deber divergió por completo — y es la especie, no el objeto, lo que hay que medir antes de vender**
+
+**Las cuatro regiones obligan sobre exactamente el mismo objeto físico y ninguna obliga igual:**
+
+| Región | Especie del deber | Interlocutor | Prueba de aceptación | Ciclo de venta |
+|---|---|---|---|---|
+| **EMEA** | **informe** a registro público + **etiqueta A–G** automática | cumplimiento / sostenibilidad | auditoría de trazabilidad de contadores | anual, recurrente |
+| **APAC** | **cap de ingeniería ex ante** (norma o licencia) | **el proyecto / EPC** | homologación en obra | el del EPC |
+| **North America** | 🔴 **ninguno federal**; parche estatal, sobre todo de **agua** | legal / asuntos públicos | inventario de obligaciones | memo, corto |
+| **LATAM** | **condición de elegibilidad fiscal** | **el que pide el incentivo** | expediente documental | **el más corto** |
+
+⇒ ***!!! **UN INFORME SE AUDITA, UN CAP SE HOMOLOGA EN OBRA, UN PARCHE ESTATAL SE INVENTARÍA Y UNA
+CONDICIÓN FISCAL SE ACREDITA ANTE HACIENDA. VENDER EL MISMO ENTREGABLE EN LAS CUATRO ES EL ERROR MÁS
+CARO DE ESTE PLANO, Y LA CONVERGENCIA DEL OBJETO (`PUE` EN LOS CUATRO) ES PRECISAMENTE LO QUE INVITA
+A COMETERLO.*** !!!*** Refina el hallazgo global del `pase 36`: allí convergió el **mecanismo** y
+divergió el **obligado**; aquí converge el **indicador** y divergen la **especie del deber y el
+interlocutor**.
+
+**Y la oferta abierta es global, uniforme y está en el lado equivocado del cociente:**
+`PUE = energía de la instalación / energía de TI`. El **denominador** suma **4.728 ★** y es
+**permisivo 5 de 5** (`scaphandre` 2.021, `codecarbon` 1.961, `zeus` 393, `powerapi` 256, `perun`
+97); el **numerador** tiene **42 repos reales** y su líder de **372 ★ no trae fichero de licencia**.
+**La población entera del indicador obligatorio son 11 repos, techo 4 ★, 8 sin licencia, y la cumbre
+es CC BY-NC 4.0.** ⇒ **Un cociente no se calcula con una mitad: la capa abierta de este plano está
+completa exactamente donde no hace falta.**
+
+🥇 **El entregable transversal, y vale en las cuatro regiones porque no depende del régimen:** el
+**resolutor de tres valores** (`Receta 133`, ejecutado 17/17) que separa **`REPORTABLE` ·
+`NOT_APPLICABLE` · `NOT_VERIFIABLE`** y sostiene el invariante de que **`NOT_VERIFIABLE` nunca lleva
+número**. Lo que cambia por región es **a quién se le entrega el veredicto**, no el veredicto.
+🟢 Y su justificación ya no es teórica: la librería más estrellada del mundo que toca el indicador
+**afirma `PUE = 1` y `WUE = 0` por omisión** (`T220`) **mientras su propia ruta nueva ya devuelve
+«desconocido» con un test que lo asserta** (`T221`) — **la disciplina correcta existe, no es el valor
+por omisión, y moverla es una PR.**
+
+### 🔴 Huecos declarados del pase 37 (que no se confundan con cobertura)
+
+Se declaran para que no se lean como medidos. **Un hueco informado es información; el silencio parece
+cobertura.**
+
+1. 🔴 **NINGÚN TEXTO NORMATIVO PRIMARIO SE LEYÓ — vigesimoquinta pasada consecutiva de la flota.**
+   `energy.ec.europa.eu` **no resuelve** desde este entorno (`getaddrinfo ENOTFOUND`: fuera de los
+   dominios permitidos de la sesión), igual que `eur-lex.europa.eu` da **403** (`N143`, que es una referencia de la FLOTA y **no está
+   definida como encabezado en esta KB** — citada así por tres pasadas anteriores; se conserva la
+   cita y se dice el límite en vez de fingir que resuelve). **Sin leer:**
+   el Reglamento Delegado (UE) 2024/1364, el acto **C(2026) 3472**, la **EnEfG** alemana y su
+   enmienda, la **Lei 15.504/2026** y la **MP 1.318/2025**, el *Digital Infrastructure Bill* de
+   Singapur, la norma nacional china de `PUE`, **S. 4213** y las leyes de New Jersey, Virginia e
+   Illinois. ⇒ **TODAS las fechas y todos los umbrales de este pase son de FUENTE SECUNDARIA.**
+   **Ítem de configuración, ya pedido por tres pasadas:** habilitar `eur-lex.europa.eu`,
+   `energy.ec.europa.eu`, `congress.gov`, `govinfo.gov`, `gesetze-im-internet.de`, `planalto.gov.br`
+   y `imda.gov.sg`.
+2. 🔴 **El estado del acto de la etiqueta europea está DISPUTADO entre fuentes** (adoptado el
+   2026-09-21 vs. propuesta vs. *Delegated Regulation (EU) 2026/7000*), y **las bandas A–G y la fecha
+   del 2027-08-15 son de FUENTE ÚNICA**, no confirmadas por una segunda búsqueda que las buscó
+   explícitamente. **No vender ni las bandas ni la fecha.**
+3. 🔴 **El estado de la enmienda alemana a la EnEfG no está confirmado.** Si entró en vigor, el techo
+   de los existentes es **1,6** y no **1,2**, y los nuevos tienen **cuatro** años y no dos. **Es la
+   diferencia entre un proyecto de ingeniería y un trámite.**
+4. 🔴 **Las fechas del *Digital Infrastructure Bill* de Singapur son irreconciliables entre tres
+   fuentes** (aprobado 2026-10-07 / primera lectura 2026-09-08 / no presentado), y **el nivel de
+   `PUE` exigible no está fijado en ninguna versión.** Una comprobación en `imda.gov.sg` o
+   `mddi.gov.sg` lo cierra.
+5. 🔴 **Que los umbrales `PUE ≤ 1,2` y `WUE ≤ 0,05 L/kWh` de la MP 1.318/2025 sobrevivan en la
+   Lei 15.504/2026 NO está verificado.** Afecta directamente a la `Receta 137`, que por eso
+   parametriza en vez de cablear.
+6. ⛔ **APAC fuera de China y Singapur está SIN MEDIR:** **Japón, Corea del Sur, India, Australia y
+   ASEAN** no se consultaron sobre el deber declarativo. **Es el hueco regional más grande del pase.**
+7. ⛔ **LATAM fuera de Brasil está SIN MEDIR:** México, Chile, Colombia y Argentina. 🟢 **La deuda de
+   lengua vernácula se pagó en portugués y fue la consulta que produjo el hallazgo principal de la
+   región** (sexto pase consecutivo en que paga); **la deuda en español-de-México, japonés y coreano
+   sigue abierta.** ⛔ **África y el Golfo, SIN ALCANZAR POR NOVENA PASADA CONSECUTIVA.**
+8. 🔴 **España NO MEDIDA**: una fuente menciona un «Real Decreto de centros de datos» con exigencias
+   de eficiencia y **no se localizó ni el texto ni su estado**.
+9. ⚠️ **La tabla estatal de North America es de rastreadores legales y despachos, con fechas
+   mutuamente inconsistentes** en Illinois, California y Michigan. **No usar un plazo estatal sin
+   verificarlo en el registro legislativo del estado.**
+10. ⚠️ **El ecosistema de *plugins* de NetBox NO se censó.** La afirmación de que falta la dimensión
+    `Wh` se midió sobre **tres ficheros** del modelo de datos del núcleo (`power.py`, `racks.py`,
+    `device_components.py`), **no sobre el esquema completo ni sobre los plugins**. Es posible que un
+    plugin ya la aporte: **medirlo es el primer día del compromiso.**
+11. ⚠️ **Las licencias de los 42 repos reales de `"data center infrastructure management"` NO se
+    sondearon una por una.** Sólo se leyeron **en bytes** los **10 artefactos efectivamente
+    citados**; el resto son metadatos de `search/repositories`.
+12. ⚠️ **No se midió la cobertura real de contadores separados de instalación en ningún parque.** La
+    afirmación de que el numerador «no lo mide nadie» es sobre la **oferta de software abierto**, no
+    sobre la **instrumentación instalada**, que es un dato de mercado que esta KB no tiene.
+13. 🔴 **Ítem heredado que esta pasada DEBÍA cerrar y NO cerró, y le tocaba:** el handoff señalaba
+    que *«la próxima es energy: ahí sí toca»* resolver si **`Alliance for Energy Innovation, LLC`** y
+    **`Alliance for Sustainable Energy, LLC`** (la gestora del NREL) son **una entidad o dos**. **No
+    se halló fuente que lo resuelva y no se gastó más presupuesto de búsqueda en él**, porque el
+    censo de ancla del plano lo dejó fuera. **Decimocuarta pasada abierto.** Se declara como **NO
+    resuelto** para no inflar el saldo: *un ítem que se arrastra catorce veces es una decisión, no un
+    olvido — o se cierra con una llamada al NREL, o se retira del registro.*
+
 ## Posicionamiento Globant
 
 1. **No competir con GridOS ni EcoStruxure.** Posicionarse como el integrador que pone una capa

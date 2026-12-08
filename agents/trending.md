@@ -1,13 +1,123 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-08 — pase 37 (**el deber nombra CUATRO indicadores y sus poblaciones abiertas son 11 / 2 / 0 / 0: la capa abierta sigue la FAMA del indicador, no su obligatoriedad**; y el artefacto permisivo más estrellado del mundo que toca el indicador lo trae como constante con **valor por omisión 1**)
+
+**Plano del pase:** el deber de REPORTAR del propio centro de datos. No es el plano del centro de
+datos como demanda que rompe la planificación (eso es `T1`, la tesis central de esta KB desde el
+primer pase, y lleva **432 menciones**): es el plano de **lo que el centro de datos debe declarar
+sobre sí mismo** — `PUE`, `WUE`, `ERF` y `REF`.
+
+> 🔴 **CENSO DE ANCLA ANTES DE BUSCAR, Y FUE DECISIVO.** Sobre 31.937 líneas:
+> `power usage effectiveness` **0**, `WUE` **0**, `2024/1364` **0**, `energy efficiency directive`
+> **0**, `datacentre database` **0**, `ISO 30134` **0**. ⇒ **plano virgen.**
+> ⚠️ **Y DOS CEROS QUE ERAN FALSOS POSITIVOS AL REVÉS:** `PUE` daba **1.221** aciertos y `MID`
+> **332** — **los atribuí uno por uno y son CERO**: son las subcadenas castellanas de *puede*,
+> *después*, *midió*, *midieron*. **`PUE` como token real en toda la KB: 0.** Sin atribuir, el plano
+> habría parecido el más trabajado de los doce.
+> 🟢 Se declara lo que **no** era virgen: `data center`/`datacenter` **432** y `curtailment` **42**
+> ya estaban, y por eso **el plano no se presenta como «el centro de datos»** sino estrictamente
+> como su deber declarativo. `interconnection queue` (**4**) resultó ser un censo vacío que una
+> pasada anterior ya había declarado: **no se revende.**
+
+### La capa agéntica, medida término por término (no supuesta)
+
+| Consulta (`in:name,description`, entrecomillada) | Repos |
+|---|---|
+| `"data center" energy agent LLM` | 🔴 **0** |
+| `datacenter sustainability agent LLM` | 🔴 **0** |
+| `data center efficiency copilot` | **1** |
+| `ESG reporting agent LLM` | **6** (adyacente, no de dominio) |
+| `"PUE" agent` | **52** — ⚠️ **ruido de acrónimo, no población** |
+
+Ninguno es un agente de dominio sobre el deber declarativo. ⇒ **capa agéntica CERO medido en las
+cuatro regiones.** Se declara como hueco en vez de rellenarse.
+
+### 🥇🥇 El hallazgo del pase: la ley pide cuatro indicadores y el mundo abierto tiene uno y medio
+
+Los cuatro indicadores del Reglamento (UE) 2024/1364 son **igualmente obligatorios**. Sus
+poblaciones abiertas, con consulta entrecomillada, **no se parecen en nada**:
+
+| Indicador del deber | Consulta entrecomillada | Repos | Techo ★ |
+|---|---|---|---|
+| **PUE** — *power usage effectiveness* | `"power usage effectiveness"` | **11** | **4 ★** |
+| **WUE** — *water usage effectiveness* | `"water usage effectiveness"` | **2** | **0 ★** |
+| **ERF** — *energy reuse factor* | `"energy reuse factor"` | 🔴 **0** | — |
+| **REF** — *renewable energy factor* | `"carbon usage effectiveness"` (vecino) | 🔴 **0** | — |
+| *la norma que los DEFINE* | `"ISO 30134"` | 🔴 **0** | — |
+| *la norma europea de la instalación* | `"EN 50600"` | **1** | — |
+
+⇒ ***!!! **LA POBLACIÓN ABIERTA DE UN INDICADOR SIGUE SU ANTIGÜEDAD Y SU FAMA, NO SU ESTATUS LEGAL.
+LOS CUATRO OBLIGAN IGUAL; EL QUE YA ERA FAMOSO ANTES DE LA NORMA TIENE 11 REPOS Y LOS TRES QUE LA
+NORMA AÑADIÓ TIENEN 2, 0 Y 0.** Y la norma ISO que define los cuatro tiene **cero repositorios en el
+mundo**. Corolario vendible: **no se puede estimar el esfuerzo de un deber multi-indicador por su
+indicador más conocido** — aquí habría errado por un factor de infinito en tres de cuatro.*** !!!***
+
+### 🔴🔴 Y la cumbre de los 11 es NO COMERCIAL, con la API tapándolo
+
+| Repo | ★ | Licencia **leída en bytes** | Qué es |
+|---|---|---|---|
+| [dflores0806/PULSE](https://github.com/dflores0806/PULSE) | **4** | 🔴 **CC BY-NC 4.0** — 19.346 B / `sha256 3711f963c05d` · la API dice **`NOASSERTION`** | Plataforma de modelos predictivos de eficiencia energética en centros de datos |
+| [Auenchanters/ai-datacenter-sim](https://github.com/Auenchanters/ai-datacenter-sim) | 0 | **MIT** — 1.076 B / `sha256 d83fafb0b4c1` | Simulador 2D headless para evaluar LLM y agentes RL en termodinámica de sala |
+| [danflood94/TerraFlops](https://github.com/danflood94/TerraFlops) | 0 | **GPL-2.0** — 18.092 B / `sha256 8177f9751321` | Envoltorio de CodeCarbon que calcula el «PUE verdadero» |
+
+**8 de los 11 no tienen fichero de licencia.** ⇒ **el único artefacto permisivo de toda la población
+del indicador obligatorio tiene 0 ★, y la cumbre, que tiene 4, prohíbe el uso comercial.** Es la
+misma asimetría del pase 28 (la capa que actúa está ingenierizada, la que cumple son notebooks de
+0 ★) — **se presenta como CONFIRMACIÓN, no como hallazgo nuevo.**
+
+### 🥇🥇🥇 Lo que sí es nuevo: el indicador vive como CONSTANTE con valor por omisión 1
+
+`mlco2/codecarbon` (**1.961 ★**, **MIT**, push de ayer) es el artefacto permisivo más estrellado del
+mundo que toca `PUE`. **Clonado (`0db50ce`) y leído — no ejecutado:**
+
+```
+codecarbon/output_methods/emissions_data.py:48    pue: float = 1
+codecarbon/output_methods/emissions_data.py:49    wue: float = 0
+codecarbon/emissions_tracker.py:691               self._set_from_conf(pue, "pue", 1.0, float)
+codecarbon/emissions_tracker.py:1515-1516         power *= self._pue
+                                                  energy *= self._pue
+```
+
+**`PUE = 1` significa un centro de datos sin pérdidas, que no existe; `WUE = 0` significa uno que no
+consume agua.** ⇒ ***!!! **POR OMISIÓN, LA HERRAMIENTA AFIRMA QUE VALEN CERO EXACTAMENTE LAS DOS
+CANTIDADES QUE EL REGLAMENTO EXISTE PARA RECOGER, Y LO HACE SIN AVISAR. ES EL PATRÓN DE
+automotive-32 («todo el peso en estrellas del plano es una constante en un fichero de
+configuración») REPRODUCIDO EN ENERGÍA, Y AQUÍ LA CONSTANTE ES ADEMÁS EL VALOR FÍSICAMENTE
+IMPOSIBLE.*** !!!***
+
+🟢 **PERO HAY QUE DECIR LA OTRA MITAD, Y ES LA BUENA NOTICIA DEL PASE.** El mismo repositorio, en su
+salida SCI (más nueva), **rehúsa explícitamente esa sustitución**:
+
+```
+codecarbon/output_methods/sci.py:103-104   # Task data carries no PUE; report it as unknown rather than 1.
+                                           "pue": getattr(emissions, "pue", None),
+tests/test_sci_output.py:268               self.assertIsNone(report["tasks"][0]["provenance"]["pue"])
+```
+
+⇒ ***!!! **LAS DOS CONDUCTAS CONVIVEN EN EL MISMO CÓDIGO: UN 1 SILENCIOSO EN EL `dataclass` VIEJO Y
+UN «DESCONOCIDO, NO 1» CON TEST QUE LO ASERTA EN LA RUTA NUEVA ALINEADA A ESTÁNDAR. LA DISCIPLINA DE
+TRES VALORES QUE ESTA FLOTA RECOMIENDA DESDE automotive-32 YA ESTÁ DENTRO DEL MEJOR ARTEFACTO; LO
+QUE NO ESTÁ ES POR OMISIÓN.** Eso convierte la recomendación en una migración, no en una
+invención — y es mucho más fácil de vender.*** !!!*** 🟢 **Corroboración externa independiente:** una
+ingeniería alemana publica el artículo *«A PUE from the data sheet is not a measurement»* — la misma
+tesis, dicha por el lado del cliente.
+
+### Verificación
+
+**15/15 URLs publicadas VIVAS** por `git ls-remote --exit-code … HEAD` + **3/3 controles negativos
+frescos MUERTOS**. Licencias leídas **en bytes** sobre **17 nombres × 2 ramas** con variantes de caja
+en la extensión, y con ruta de control a 200 en cada ausencia afirmada. `curl -sI` **no se usó**
+(ciego por quinta industria). **Nada de terceros se ejecutó:** el único código corrido es propio
+(`Receta 133`, 17 casos, 0 fallos, exit 0).
 
 ## 2026-12-07 — pase 36 (**la capa agéntica del canal sancionado es CERO medido en las cuatro regiones, y el único artefacto agéntico permisivo y vivo del plano está del lado del BYPASS, no del deber**; y el rol que la UE creó exclusivamente para revocar permisos no tiene un solo repositorio en el mundo)
 

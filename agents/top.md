@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🎯 Agentes AI — energy
@@ -2331,3 +2331,85 @@ q='repo:owner/name'`. 🔴 **No se usó `curl -sI`: es incapaz de distinguir un 
 inventado** — control corrido otra vez en este pase, ver `T216`. Licencias `NOASSERTION` resueltas
 leyendo el `LICENSE` crudo en `raw.githubusercontent.com` y registradas con **longitud en bytes Y
 `sha256`**, porque el byte solo no es identidad (`T213`).
+
+## 🧮 Pase 37 (2026-12-08) — el deber declarativo del centro de datos: **la capa agéntica es CERO medido en las cuatro regiones, y el único artefacto permisivo de la población del indicador obligatorio tiene 0 ★**
+
+> **Plano**: lo que el centro de datos debe declarar **sobre sí mismo** — `PUE`, `WUE`, `ERF`, `REF` —
+> y no el centro de datos como demanda que rompe la planificación eléctrica, que es `T1` y lleva
+> **432 menciones** en esta KB desde el primer pase.
+> **Puerta 16 de esta KB: la puerta del AUTO-INFORME.** La 14 preguntaba cómo es la SALIDA del deber
+> y la 15 cuál es su ENTRADA. **La 16 pregunta quién MIDE al obligado: cuando el obligado se mide a
+> sí mismo, la oferta abierta no se forma alrededor del deber sino alrededor del INSTRUMENTO, y el
+> instrumento se vende al que ya quería medirse.**
+> Censo de ancla **antes** de buscar, sobre 31.937 líneas: `power usage effectiveness` **0**,
+> `WUE` **0**, `2024/1364` **0**, `energy efficiency directive` **0**, `datacentre database` **0**,
+> `ISO 30134` **0**. **Plano virgen.** ⚠️ `PUE` daba **1.221** y `MID` **332**: **atribuidos uno por
+> uno, son CERO** — subcadenas de *puede*, *después*, *midió*. **`PUE` como token real: 0.**
+
+### La capa agéntica, medida término por término
+
+| Consulta (`in:name,description`) | Repos | Qué son |
+|---|---|---|
+| `"data center" energy agent LLM` | 🔴 **0** | — |
+| `datacenter sustainability agent LLM` | 🔴 **0** | — |
+| `data center efficiency copilot` | **1** | sin licencia, sin estrellas |
+| `ESG reporting agent LLM` | **6** | adyacente: informe corporativo, no el deber del sitio |
+| `"PUE" agent` | **52** | ⚠️ ruido de acrónimo — **no es población** |
+
+⇒ **CERO agentes de dominio sobre el deber declarativo, en las cuatro regiones.** Se declara.
+
+### La población completa del indicador obligatorio: 11 repos, techo 4 ★, 8 sin licencia
+
+La tabla es **la población entera** de `"power usage effectiveness" in:name,description`, no una
+selección. Se publica completa porque **su pobreza es el dato**:
+
+| Repo | ★ | Licencia **leída en bytes** | Qué es | Último push |
+|---|---|---|---|---|
+| [dflores0806/PULSE](https://github.com/dflores0806/PULSE) | **4** | 🔴 **CC BY-NC 4.0** · 19.346 B / `3711f963c05d` · la API dice `NOASSERTION` | Plataforma de modelos predictivos de eficiencia en centros de datos | 2025-07-29 |
+| [danflood94/TerraFlops](https://github.com/danflood94/TerraFlops) | 0 | **GPL-2.0** · 18.092 B / `8177f9751321` | Envoltorio de CodeCarbon que calcula el «PUE verdadero» del *hidden overhead* | 2026-04-23 |
+| [Auenchanters/ai-datacenter-sim](https://github.com/Auenchanters/ai-datacenter-sim) | 0 | 🟢 **MIT** · 1.076 B / `d83fafb0b4c1` | Simulador 2D headless para evaluar LLM y agentes RL en termodinámica de sala | 2026-03-30 |
+| [chathushka99/green-metrics](https://github.com/chathushka99/green-metrics) | 0 | ❌ **ninguna** | Modela `PUE` y `WUE` horarios de refrigeración desde datos meteorológicos EPW | **2026-11-22** |
+| [vaibhav-prasad707/Stackbench](https://github.com/vaibhav-prasad707/Stackbench) | 0 | ❌ **ninguna** | Recolecta y valida `PUE` declarado de 24 operadores mundiales | 2026-09-08 |
+| [CurtisJohnCook/Data-Center-Power-Usage-Effectiveness-PUE-Calculator](https://github.com/CurtisJohnCook/Data-Center-Power-Usage-Effectiveness-PUE-Calculator) | 0 | ❌ **ninguna** | Calculadora de `PUE` en Python | 2026-08-15 |
+| [arbes2/PUE-Calculator-Predictor](https://github.com/arbes2/PUE-Calculator-Predictor) | 0 | ❌ **ninguna** | Calcula y predice `PUE` | 2025-09-21 |
+
+**Las 4 filas restantes de los 11** son una tesis de grado sobre correlación `PUE`/ataques, un
+`PueProject` vacío, un EDA de consumo global de agua y electricidad y un simulador de *scheduling*
+— **ninguna con licencia y ninguna con estrellas.** ⇒ **8 de 11 sin fichero de licencia; 1 permisiva
+(0 ★); la cumbre, NO COMERCIAL.**
+
+### 🥇 El artefacto que de verdad hay que tomar no está en la población del indicador
+
+Está en la capa del **denominador** (energía de TI), es permisivo y tiene tres órdenes de magnitud
+más de comunidad — pero **trae el indicador como constante**:
+
+| Repo | ★ | Licencia | Qué aporta | Trampa medida |
+|---|---|---|---|---|
+| [mlco2/codecarbon](https://github.com/mlco2/codecarbon) | **1.961** | **MIT** · 1.135 B / `6a2e9da66edc` | Medición de energía y emisiones de cómputo; salida **SCI** alineada a estándar | 🔴 `pue: float = 1` y `wue: float = 0` por omisión |
+| [hubblo-org/scaphandre](https://github.com/hubblo-org/scaphandre) | **2.021** | **Apache-2.0** · 11.357 B / `c71d239df917` | Agente de metrología energética, exporta a Prometheus | no modela la instalación |
+| [ml-energy/zeus](https://github.com/ml-energy/zeus) | **393** | **Apache-2.0** · 11.357 B / `c71d239df917` | Mide y optimiza energía de cargas de IA (GPU) | no modela la instalación |
+| [powerapi-ng/powerapi](https://github.com/powerapi-ng/powerapi) | **256** | **BSD-3-Clause** · 1.544 B / `82d1c9e972c5` | Marco para construir medidores de potencia definidos por software | no modela la instalación |
+| [Helmholtz-AI-Energy/perun](https://github.com/Helmholtz-AI-Energy/perun) | **97** | **BSD-3-Clause** · 1.527 B / `323cb934a9e1` | Medición de energía de aplicaciones Python/HPC | no modela la instalación |
+
+🔴 **La trampa, leída en el clon `0db50ce` (leído, NO ejecutado):**
+`emissions_data.py:48 pue: float = 1` · `:49 wue: float = 0` ·
+`emissions_tracker.py:691 self._set_from_conf(pue, "pue", 1.0, float)` ·
+`:1515-1516 power *= self._pue; energy *= self._pue`.
+**`PUE = 1` es un centro de datos sin pérdidas (imposible) y `WUE = 0` uno que no consume agua.**
+
+🟢 **Y la mitad buena, que convierte la recomendación en una migración:** la ruta SCI del **mismo**
+repositorio rehúsa la sustitución — `sci.py:103-104` lleva el comentario *«Task data carries no PUE;
+report it as unknown rather than 1»* y `tests/test_sci_output.py:268` **asserta `None`**. ⇒ **la
+disciplina de tres valores ya vive dentro del mejor artefacto; lo que no es, es el valor por
+omisión.**
+
+### Verificación
+
+**15/15 URLs VIVAS** por `git ls-remote --exit-code … HEAD`, **3/3 controles negativos frescos
+muertos**; `curl -sI` **no usado** (ciego por quinta industria consecutiva). Licencias leídas **en
+bytes** sobre **17 nombres × 2 ramas con variantes de caja en la extensión**, con **ruta de control a
+200 en cada ausencia afirmada** (5 ausencias probadas así). Metadatos de repos no adjuntos vía
+`search/repositories -f q='repo:owner/name'` (`gh api repos/{owner}/{repo}` da 403 aquí). Censos
+**entrecomillados**: sin comillas, `power usage effectiveness` daba 31 y entrecomillado da **11**
+(`T217` reconfirmado). **Nada de terceros ejecutado**; lo único corrido es código propio
+(`Receta 133`: 17 casos, 0 fallos, 0 violaciones del invariante, exit 0).

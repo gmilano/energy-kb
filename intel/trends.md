@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📡 Tendencias — energy
@@ -4970,3 +4970,151 @@ chain-list.** Cuarta especie de decoy cripto registrada por esta KB.
 🟢 **Regla:** una consulta de ≥3 palabras comunes **debe** entrecomillarse o acotarse con `in:name`;
 si no, el tope del censo lo ocupa ruido con más estrellas que la señal. Medido: con `in:name` el
 mismo concepto da censos de 1 y 2 cifras y **sin** granja cripto.
+
+## T218 — ★★★ **PUERTA 16, LA PUERTA DEL AUTO-INFORME: cuando el obligado se mide a sí mismo, la oferta abierta se forma alrededor del INSTRUMENTO y no del DEBER** (pase 37, 2026-12-08)
+
+La 14 preguntaba cómo es la **salida** del deber; la 15, cuál es su **entrada**. La 16 pregunta
+**quién mide al obligado**. Cuando la respuesta es *«él mismo»*, el mercado abierto no construye el
+expediente: construye el **medidor**, y se lo vende a quien ya quería medirse por motivos de coste.
+Medido en este plano: la capa del medidor de energía de TI suma **4.728 ★ y es permisiva 5 de 5**,
+mientras la población del indicador que la ley nombra son **11 repos con techo de 4 ★ y 8 sin
+licencia**. **El instrumento tiene mercado propio; el deber no.** ⇒ Antes de dimensionar un
+compromiso sobre un deber auto-informado, pregúntese **qué parte del instrumento el obligado ya
+compró por otra razón** — ahí está el presupuesto, y es la parte que no hay que construir.
+
+## T219 — ★★★ **LA POBLACIÓN ABIERTA DE UN INDICADOR SIGUE SU FAMA, NO SU OBLIGATORIEDAD** (pase 37, 2026-12-08)
+
+El Reglamento (UE) 2024/1364 nombra **cuatro** indicadores y los cuatro obligan igual. Sus
+poblaciones, con consulta entrecomillada: `"power usage effectiveness"` **11**,
+`"water usage effectiveness"` **2**, `"energy reuse factor"` **0**,
+`"carbon usage effectiveness"` **0**. Y la norma que los **define**, `"ISO 30134"`, tiene **0
+repositorios en el mundo**. El único con población es el que ya era famoso **antes** de ser
+obligatorio. ⇒ ***!!! **NO SE PUEDE ESTIMAR EL ESFUERZO DE UN DEBER MULTI-INDICADOR A PARTIR DE SU
+INDICADOR MÁS CONOCIDO: AQUÍ SE HABRÍA ERRADO EN TRES DE CUATRO, Y EN DOS DE ELLOS POR UN FACTOR
+INFINITO.*** !!!*** Refina `T33` (el software sigue al esquema): **sigue al esquema sólo donde el
+esquema ya era famoso.**
+
+## T220 — 🔴🔴🔴 **EL ARTEFACTO PERMISIVO MÁS ESTRELLADO QUE TOCA EL INDICADOR LO TRAE COMO CONSTANTE CON VALOR POR OMISIÓN FÍSICAMENTE IMPOSIBLE** (pase 37, 2026-12-08)
+
+`mlco2/codecarbon` (**1.961 ★**, MIT, push 2026-12-07), leído en el clon `0db50ce`:
+`emissions_data.py:48` → **`pue: float = 1`**; `:49` → **`wue: float = 0`**;
+`emissions_tracker.py:691` → `self._set_from_conf(pue, "pue", 1.0, float)`; `:1515-1516` →
+`power *= self._pue; energy *= self._pue`. **`PUE = 1` es un centro de datos sin pérdidas, que no
+existe; `WUE = 0`, uno que no consume agua.** Por omisión la herramienta **afirma que valen cero
+exactamente las dos cantidades que el reglamento existe para recoger**, y no avisa. ⇒ Reproduce
+`automotive-32` («todo el peso en estrellas del plano es una constante en un fichero de
+configuración») **en una segunda industria**, y aquí la constante es además **el valor imposible**.
+⚠️ Corroboración externa independiente: una ingeniería alemana titula un artículo
+*«A PUE from the data sheet is not a measurement»*.
+
+## T221 — 🟢🟢 **Y LA DISCIPLINA DE TRES VALORES YA VIVE DENTRO DEL MISMO REPOSITORIO: LA RECOMENDACIÓN ES UNA MIGRACIÓN, NO UNA INVENCIÓN** (pase 37, 2026-12-08)
+
+El mismo `codecarbon`, en su salida **SCI** (la nueva, alineada a estándar), **rehúsa** la
+sustitución: `sci.py:103-104` lleva el comentario literal *«Task data carries no PUE; report it as
+unknown rather than 1»* y devuelve `None`; `tests/test_sci_output.py:268` **lo asserta con
+`assertIsNone`**. ⇒ ***!!! **LAS DOS CONDUCTAS CONVIVEN: UN 1 SILENCIOSO EN EL `dataclass` VIEJO Y UN
+«DESCONOCIDO ≠ 1» CON TEST EN LA RUTA NUEVA. LA DISCIPLINA QUE ESTA FLOTA RECOMIENDA DESDE
+automotive-32 NO HAY QUE INVENTARLA NI CONVENCER A NADIE DE ELLA: HAY QUE MOVERLA AL VALOR POR
+OMISIÓN.** Un hallazgo que se vende como *deuda técnica localizada* vale mucho más que uno que se
+vende como *error de diseño*.*** !!!***
+
+## T222 — ★★★ **EL DEBER ES UN COCIENTE Y LA OFERTA ABIERTA ESTÁ COMPLETA SÓLO EN LA MITAD DE ABAJO** (pase 37, 2026-12-08)
+
+`PUE = energía total de la instalación / energía del equipamiento de TI`. **Denominador** (lo que el
+operador ya sabe): `scaphandre` 2.021 ★ Apache-2.0, `codecarbon` 1.961 ★ MIT, `zeus` 393 ★
+Apache-2.0, `powerapi` 256 ★ BSD-3, `perun` 97 ★ BSD-3 ⇒ **4.728 ★, permisivo 5 de 5, vivo 5 de 5 —
+la capa mejor licenciada que esta KB ha medido en 37 pases.** **Numerador** (lo que el deber
+necesita): **42 repos reales**, techo `openDCIM` **372 ★ sin fichero de licencia**. ⇒ ***!!! **UN
+COCIENTE NO SE CALCULA CON UNA MITAD. REGLA DE CENSO NUEVA Y TRANSFERIBLE A LAS DOCE INDUSTRIAS:
+CUANDO EL INDICADOR DE UN DEBER ES UNA RAZÓN, CENSE CADA TÉRMINO POR SEPARADO — JUNTOS DAN UN NÚMERO
+QUE NO SIGNIFICA NADA.*** !!!***
+
+## T223 — ★★ **SÉPTIMA FORMA DE SEÑUELO DE ACRÓNIMO, Y LA PRIMERA CUYO ORIGEN ES UNA CONVENCIÓN DEL SISTEMA DE FICHEROS** (pase 37, 2026-12-08)
+
+`DCIM in:name,description` = **779**; `"data center infrastructure management"` = **40** y
+`"data centre …"` = **2** ⇒ **42 reales, 5,4 % de señal.** Los ocupantes: **`DCIM camera` 34** —
+`/DCIM/` es el directorio que el estándar **DCF** obliga a crear a toda cámara digital, así que el
+acrónimo del plano es literalmente **la carpeta de fotos de cualquier teléfono** — y
+**`DCIM imgui` 5** (`floooh/dcimgui`, 107 ★, MIT, Dear ImGui). Frente a los señuelos ya registrados
+(`CCS` = *Claude Code Stats*, `I-REC` = widgets Android, `LCA` = taxonomía del NCBI, `ISA`, `R169`,
+`PUE`), **este no viene de otro proyecto ni de otro dominio: viene de un estándar de
+almacenamiento**, y por eso su población es inagotable y crece con cada teléfono.
+
+## T224 — 🔴🔴 **FORMA DE LICENCIA NUEVA: DECLARADA EN METADATO, CERO BYTES DE TEXTO** (pase 37, 2026-12-08)
+
+`opendcim/openDCIM` (**372 ★**, el líder del numerador) **anuncia «GPL v3» en su descripción de
+GitHub** y **no trae fichero de licencia**: **27 rutas sondeadas** (17 nombres × 2 ramas con
+variantes de caja, más `LICENSE.html`, `gpl.txt`, `gpl-3.0.txt`, `COPYING.GPL`, `docs/LICENSE`,
+`doc/LICENSE`, `LICENSE-GPL`, `GPL`, `LICENSE.GPL3`, `license.html`) **todas 404**, con **control
+`master/README.md` → 200**. El campo `license` de la API es **`null`** — ni `NOASSERTION`: **nada**.
+⇒ **Es el INVERSO de la *licencia puntero* de `valhalla` que `automotive-32` retiró como clase: allí
+el fichero existía y apuntaba a otro; aquí no hay fichero y apunta la prosa.** Y la prosa de una
+descripción **la edita el mantenedor cuando quiere y no es un instrumento de concesión.** ⇒ Añádase a
+la taxonomía de `T9`: **séptima forma, *metadata-only*.**
+
+## T225 — ★★★ **EL LÍMITE DEL VERTICAL NO ES UNA INTEGRACIÓN QUE FALTA: ES UNA DIMENSIÓN QUE FALTA, W CONTRA Wh** (pase 37, 2026-12-08)
+
+`netbox-community/netbox` (**22.050 ★**, Apache-2.0, push 2026-12-08) es el *source of truth* de
+infraestructura más grande que existe. Medido en `netbox/dcim/models/power.py` (6.261 B):
+`PowerFeed` tiene **`phase`, `voltage`, `amperage`, `max_utilization`** (`help_text` literal:
+*«Maximum permissible draw (percentage)»*) y **`available_power`** con `editable=False`. Contando
+sobre `power.py`, `racks.py` y `device_components.py`: **`kwh` 0 · `energy` 0 · `consumption` 0 ·
+metrología 0** (los 4 aciertos de `meter` son subcadenas de `diameter`, atribuidos uno por uno). ⇒
+***!!! **MODELA POTENCIA PERMISIBLE DE PLACA; EL DEBER PIDE ENERGÍA MEDIDA DE UN AÑO. NINGUNA
+CANTIDAD DE DATOS CORRECTOS EN NETBOX PRODUCE UN `PUE`, PORQUE LA MAGNITUD NO ESTÁ EN EL ESQUEMA.
+PREGUNTA DE DILIGENCIA NUEVA PARA TODA LA FLOTA: ¿EL VERTICAL TIENE LA MAGNITUD, O SÓLO LA ENTIDAD?
+— se responde leyendo tres ficheros del modelo de datos y ahorra una integración entera.*** !!!***
+🟢 Y es buena noticia comercial: **no hay que sustituirlo**, hay que poner la serie temporal al lado.
+
+## T226 — ★★ **EL DEBER CAMBIA DE ESPECIE EN CADA REGIÓN: INFORME, CAP DE INGENIERÍA, PARCHE ESTATAL Y CONDICIÓN FISCAL** (pase 37, 2026-12-08)
+
+Las cuatro regiones obligan sobre el mismo objeto y **ninguna obliga igual**. **EMEA**: informar a un
+**registro público** (≥500 kW de potencia de TI instalada) y, desde 2026, recibir una **etiqueta
+A–G** que se genera sola. **APAC**: un **cap de ingeniería ex ante** — China exige `PUE ≤ 1,5` a
+obra nueva por **norma nacional obligatoria** desde noviembre de 2022, y Singapur ata el `PUE` a una
+**licencia** con multas de hasta **1 M S$**. **North America**: **no hay deber federal** y el deber
+estatal que existe es sobre todo de **agua**. **LATAM**: el deber **no se impone, se compra** — en
+Brasil es una **condición de elegibilidad a un régimen fiscal**. ⇒ ***!!! **CUATRO ESPECIES DE DEBER
+SOBRE UN MISMO OBJETO, Y CADA UNA TIENE OTRO INTERLOCUTOR, OTRA PRUEBA DE ACEPTACIÓN Y OTRO CICLO DE
+VENTA: UN INFORME SE AUDITA, UN CAP SE HOMOLOGA EN OBRA, UN PARCHE ESTATAL SE INVENTARÍA Y UNA
+CONDICIÓN FISCAL SE ACREDITA ANTE HACIENDA. VENDER EL MISMO ENTREGABLE EN LAS CUATRO ES EL ERROR MÁS
+CARO DE ESTE PLANO.*** !!!***
+
+## T227 — ★★★ **EXTIENDE LA PREGUNTA DE automotive-32: AQUÍ EL OBLIGADO NO ES QUIEN DEBE CUMPLIR NI QUIEN DEBE COMPRAR, SINO QUIEN QUIERE UN BENEFICIO FISCAL** (pase 37, 2026-12-08)
+
+`automotive-32` añadió al repertorio *«¿quién debe COMPRAR?»* al encontrar un pliego de compra
+pública que obligaba donde el regulador no. Brasil añade un tercer sujeto: la **Lei 15.504/2026**
+(sancionada **2026-09-15**, el régimen *Redata*) **no manda medir a nadie**; condiciona la
+**habilitación a un régimen especial de tributación** a cumplir criterios e indicadores de
+sostenibilidad **y a publicar informes periódicos en sitio accesible**. ⇒ ***!!! **TERCERA PREGUNTA
+DEL REPERTORIO: «¿QUIÉN QUIERE EL INCENTIVO?». Es el interlocutor más fácil de los tres —**no hay
+que convencerlo de que el deber existe, porque es él quien pide entrar**— y la prueba de aceptación
+es documental, no una inspección. El ciclo de venta más corto de los cuatro regímenes de este
+plano.*** !!!*** ⚠️ **Límite:** los umbrales concretos (`PUE ≤ 1,2` y `WUE ≤ 0,05 L/kWh`) constan en
+la **MP 1.318/2025** que precedió a la ley; **no se confirmó que sobrevivieran al texto sancionado**,
+que remite a reglamento. **No vender el número.**
+
+## T228 — 🔵 **EL REGULADOR SE VOLVIÓ EL PRODUCTOR DEL ARTEFACTO: LA ETIQUETA SE GENERA SOLA DESDE EL DATO YA REPORTADO** (pase 37, 2026-12-08)
+
+El acto delegado **C(2026) 3472**, de **2026-09-21**, construye sobre el 2024/1364 una **etiqueta de
+sostenibilidad A–G obligatoria** para centros de datos de **≥500 kW**, calificada sobre **`PUE` y
+`WUE`**, y **generada automáticamente por la base de datos europea a partir del dato ya reportado**.
+⇒ **El obligado no produce la etiqueta: la recibe.** Eso traslada todo el valor aguas arriba, al
+**número que se envía**, y convierte un error de medición en una **letra pública** — un riesgo
+reputacional con formato de electrodoméstico. 🔴 **ESTADO DISPUTADO ENTRE FUENTES SECUNDARIAS:** unas
+lo dan por **adoptado** el 21-09-2026 con escrutinio de dos meses prorrogable por dos; otras lo
+describen como **propuesta**; una lo cita como *Delegated Regulation (EU) 2026/7000*. **Las bandas
+que circulan (`PUE` A ≤ 1,15 / G > 1,90 y `WUE` A ≤ 0,10 / G > 1,00) y la fecha de generación
+automática del 2027-08-15 son de FUENTE ÚNICA y NO están verificadas: no venderlas.**
+
+## T229 — ⚠️ **UN CENSO SIN COMILLAS INFLÓ EL PLANO 2,8× Y UN CENSO DE ACRÓNIMO LO INFLÓ 1.221 VECES — EN EL MISMO PASE Y EN DIRECCIONES OPUESTAS** (pase 37, 2026-12-08)
+
+Dos fallos de instrumento, medidos: **(1)** `power usage effectiveness in:name,description` **sin
+comillas** da **31** y entrecomillado da **11** ⇒ **2,8× de inflación** (quinta reprueba de `T217`).
+**(2)** El censo de ancla sobre la KB con `PUE` dio **1.221** aciertos y con `MID` **332**;
+**atribuidos uno por uno, los reales son 0 y 0** — son las subcadenas castellanas de *puede*,
+*después*, *midió*, *midieron*. ⇒ ***!!! **EL MISMO PASE MIDIÓ LAS DOS DIRECCIONES DEL ERROR: SIN
+COMILLAS SE INFLA LA OFERTA EXTERNA, Y SIN FRONTERA DE PALABRA SE INFLA LA COBERTURA PROPIA — Y LA
+SEGUNDA ES PEOR, PORQUE HACE DESCARTAR UN PLANO VIRGEN POR YA-TRABAJADO. EN UNA KB EN CASTELLANO,
+TODO ACRÓNIMO DE TRES LETRAS DEBE CENSARSE CON `\bXXX\b` Y RESPETANDO LA CAJA.*** !!!*** Esta KB
+estuvo a un acrónimo de no escribir este pase.

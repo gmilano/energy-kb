@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -5494,3 +5494,145 @@ bypass, lo que confirma `T207`.
   *chain-list* de Ethereum (`T217`). Acotar con `in:name` o entrecomillar.
 - ❌ **No pedir consentimiento a un agente.** El sujeto del consentimiento es siempre el titular
   humano; el agente consume un token ya otorgado.
+
+## Receta 133 — **Computador de conformidad de los cuatro indicadores** del Reglamento (UE) 2024/1364, con tres valores de verdad (EMEA) — 🟢 **EJECUTADA: 17 CASOS, 0 FALLOS, EXIT 0**
+
+**El problema que resuelve:** los cuatro indicadores del deber (`PUE`, `WUE`, `ERF`, `REF`) son
+cocientes, y **un cociente cuyo numerador no está medido no es un número pequeño: no es un número.**
+La capa abierta hoy sustituye silenciosamente los que faltan (`T220`).
+
+**Cableado:**
+
+```
+[netbox-community/netbox — Apache-2.0]        ← activo y jerarquía eléctrica (PowerFeed = clave)
+            ↓ (sólo entidad y placa: W, nunca Wh — T225)
+[serie temporal al lado: scaphandre Apache-2.0 / perun BSD-3 / powerapi BSD-3]
+            ↓ energía de TI medida (DENOMINADOR)
+[lecturas de BMS/enfriadoras por Modbus/BACnet — fuera de TI, dato del cliente]
+            ↓ energía de instalación medida (NUMERADOR)
+[Receta 133: resolutor de 3 valores — código propio, MIT del cliente]
+            ↓ REPORTABLE(valor) | NOT_APPLICABLE | NOT_VERIFIABLE
+[expediente + envío al registro europeo]
+```
+
+**La regla, y es el producto:**
+
+| Valor | Cuándo | Invariante |
+|---|---|---|
+| `REPORTABLE` | **ambos** lados del cociente medidos por separado | **el único que lleva número** |
+| `NOT_APPLICABLE` | la planta **no existe** (p. ej. `ERF` sin recuperación de calor) | ausencia **estructural**, no falta de dato |
+| `NOT_VERIFIABLE` | falta un lado, o el valor se asume | **nunca lleva número** |
+
+🟢 **Implementada y corrida en esta sesión: `17 casos / 0 fallos / 0 violaciones del invariante /
+exit 0`.** Casos que importan, y dos de ellos son trampas reales medidas en el pase:
+
+- **La trampa de `codecarbon`**: `PUE = 1,0` **sin contador separado de instalación** →
+  `NOT_VERIFIABLE`, **no** `1,0`. Con contador, el mismo 1,0 **sí** es `REPORTABLE`.
+- **La trampa de `WUE = 0`**: sin contador de agua → `NOT_VERIFIABLE`. **Con** contador y cero real
+  (circuito cerrado) → `REPORTABLE(0.0)`. **El cero medido y el cero por omisión no son el mismo
+  cero, y es la distinción que la librería más estrellada no hace.**
+- `PUE < 1` → `NOT_VERIFIABLE` por **imposibilidad física**, antes de cualquier regla de negocio.
+- `ERF` **sin planta de recuperación** → `NOT_APPLICABLE`; **con** planta y sin medir →
+  `NOT_VERIFIABLE`. **Son dos estados distintos y el reglamento los distingue.**
+- Umbral: **499 kW → fuera de alcance; 500 kW → dentro** (el borde se prueba, no se supone).
+
+⚠️ **Límite declarado, igual que en `travel-45` y `automotive-32`:** los tests prueban que la
+implementación respeta **la regla que se le dio**, no que la regla esté vigente. **Ningún texto
+normativo primario se leyó en este pase** (ver huecos declarados).
+
+## Receta 134 — **La serie temporal AL LADO de NetBox**, atada al `PowerFeed` (Global)
+
+**Por qué existe:** `T225` — NetBox modela **vatios permisibles de placa** y el deber pide
+**kilovatios-hora medidos**. La magnitud no está en el esquema, así que **no se sustituye NetBox: se
+le añade la dimensión.**
+
+- **Fuente de verdad del activo:** `netbox-community/netbox` (Apache-2.0, 22.050 ★) — `PowerPanel`
+  y `PowerFeed` ya dan la jerarquía eléctrica y el `id` estable que sirve de clave.
+- **Denominador:** `hubblo-org/scaphandre` (Apache-2.0) exportando a Prometheus, o
+  `powerapi-ng/powerapi` (BSD-3) donde haga falta un medidor definido por software, o
+  `Helmholtz-AI-Energy/perun` (BSD-3) en cargas HPC/Python.
+- **Numerador:** lecturas de BMS por Modbus/BACnet. 🔴 **Aquí no hay pieza abierta tomable**: el
+  líder del numerador (`openDCIM`, 372 ★) **no trae fichero de licencia** (`T224`).
+- **Pegamento:** una tabla de series temporales con `power_feed_id` como clave foránea lógica a
+  NetBox. **No se toca el esquema de NetBox** — así la actualización del upstream nunca rompe el
+  expediente.
+- **Arriba:** `Receta 133` para el veredicto, y sólo entonces el envío.
+
+⚠️ **Ecosistema de *plugins* de NetBox SIN CENSAR**: es posible que alguno ya aporte la dimensión.
+**Medirlo antes de construir** es el primer día del compromiso, no una suposición.
+
+## Receta 135 — **Migrar el valor por omisión, no reescribir la librería** (Global, y es la más barata del pase)
+
+**El hallazgo que la hace posible:** `codecarbon` **ya** tiene la conducta correcta en su ruta SCI
+(*«report it as unknown rather than 1»*, con test que asserta `None`) y la incorrecta en su
+`dataclass` (`pue: float = 1`, `wue: float = 0`) — `T220` y `T221`.
+
+1. En todo consumo propio de `codecarbon`, **prohibir el `PUE` por omisión**: pasar el valor
+   explícitamente o no pasarlo y tratar la salida como `NOT_VERIFIABLE` (`Receta 133`).
+2. Consumir la **salida SCI**, no el CSV heredado, porque es la que propaga `None`.
+3. Contribuir aguas arriba el cambio de omisión (MIT, 1.135 B · `6a2e9da66edc`: contribución
+   permisiva sin fricción legal). **Es una PR de deuda técnica localizada, no un rediseño** — y eso
+   es lo que la hace aceptable.
+4. En el informe al cliente, **separar siempre «1,0 medido» de «1,0 por omisión»**. Son el mismo
+   número y afirmaciones opuestas.
+
+## Receta 136 — **Memo de alcance de deberes que NO existen** para North America (North America)
+
+**Tercera vez que esta flota construye el mismo entregable negativo** (retirada y odómetro en
+automotive; aquí el deber declarativo). En NA **no hay deber federal**: la
+*Data Center Water and Energy Transparency Act of 2026* (**S. 4213**) **es un proyecto de ley, no
+ley**. Lo que existe es **estatal, desigual y sobre todo de AGUA**:
+
+| Jurisdicción | Estado | Qué obliga realmente |
+|---|---|---|
+| **New Jersey** | 🟢 **promulgado** | Reporte de **energía Y agua**; la BPU **publica** el dato en su web **en 30 días**; programa inicial de **3 años** |
+| **Virginia** | 🟢 **promulgado** (HB 496, SB 553) | 🔴 **Sólo AGUA**: el suministrador reporta volúmenes **mensuales** a centros con permiso de aire estatal. **Ningún requisito de `PUE`** |
+| **Illinois** | ⚠️ **sin confirmar** | SB 2181 exigiría reporte **anual** de energía y agua desde 2026-01-01 |
+| **California** | ⚠️ **propuesta** | AB 1577: reportes **mensuales** a la CEC de consumo **y de *effectiveness*** |
+| **Michigan** | ⚠️ **propuesta** | SB 762 |
+
+**El entregable es un memo que dice por escrito qué deberes NO existen**, con el mapa por estado y
+las fechas. ⇒ **En NA el entregable recurrente de esta flota sigue siendo un HALLAZGO NEGATIVO**, y
+aquí tiene una vuelta propia: **el dato de agua ya es público en New Jersey por obligación de la BPU**
+⇒ **se puede construir el *benchmark* competitivo con dato del propio regulador, sin pedirle nada al
+cliente.** Es el gancho comercial más barato del plano.
+
+## Receta 137 — **Paquete de acreditación *Redata*** para la ventana brasileña (LATAM / Brasil)
+
+**Por qué ahora:** la **Lei 15.504/2026** (sancionada **2026-09-15**) crea el régimen especial de
+tributación y **condiciona la habilitación** a criterios e indicadores de sostenibilidad **+
+publicación de informes periódicos en sitio accesible**. ⇒ **El interlocutor no es el obligado a
+cumplir: es el que PIDE ENTRAR** (`T227`), y por eso no hay que convencerlo de nada.
+
+- **Entregable 1 — el expediente de habilitación**: `Receta 133` con las reglas brasileñas, y la
+  **lista explícita de lo que aún NO está medido** (los umbrales dependen de reglamento).
+- **Entregable 2 — el sitio de publicación**: la ley exige informes periódicos **accesibles**;
+  conviene generarlos del mismo expediente, no a mano, para que número publicado y número acreditado
+  **no puedan divergir**.
+- **Entregable 3 — el seguimiento del reglamento**: la ley remite a reglamento para fuentes
+  elegibles y umbrales. **Quien tenga el expediente parametrizado el día del reglamento gana el
+  mercado**; quien lo tenga cableado al `PUE ≤ 1,2` de la MP 1.318/2025 **tendrá que rehacerlo**.
+
+🔴 **NO CABLEAR NÚMEROS:** `PUE ≤ 1,2` y `WUE ≤ 0,05 L/kWh` vienen de la **MP 1.318/2025**, previa a
+la ley; **no se confirmó que sobrevivieran al texto sancionado.** Parametrizar, nunca constantes.
+
+## Qué **no** proponer en este plano (medido en el pase 37)
+
+- ❌ **No proponer una «plataforma de PUE».** La población entera del indicador son **11 repos, techo
+  4 ★ y 8 sin licencia**; la cumbre es **CC BY-NC 4.0**. No hay nada que integrar: hay que construir.
+- ❌ **No tomar `openDCIM`** (372 ★). **No trae fichero de licencia** sobre 27 rutas probadas; su
+  «GPL v3» vive en un campo de descripción editable (`T224`). Y si valiera, **sería GPL-3.0**.
+- ❌ **No derivar un `PUE` de NetBox.** Tiene la entidad y no la magnitud: `kwh`/`energy`/
+  `consumption` = **0** en su modelo de potencia (`T225`).
+- ❌ **No usar `codecarbon` con su `PUE` por omisión** para nada que vaya a un regulador: afirma 1,0
+  y 0 sin avisar (`T220`). Usar la ruta SCI (`Receta 135`).
+- ❌ **No censar `DCIM` a secas** (779, **5,4 % de señal**): es la carpeta de la cámara de Android
+  (`T223`). Entrecomillar `"data center infrastructure management"` **y** la variante `centre`.
+- ❌ **No censar `PUE` ni `MID` como anclas en una KB en castellano** sin `\bXXX\b` y sin respetar la
+  caja: dieron **1.221** y **332** aciertos **falsos todos** (`T229`).
+- ❌ **No vender las bandas A–G ni la fecha de 2027-08-15**: fuente única, sin verificar (`T228`).
+- ❌ **No vender el mismo entregable en las cuatro regiones**: son cuatro especies de deber con cuatro
+  interlocutores y cuatro pruebas de aceptación (`T226`).
+- ❌ **No tratar `ERF = 0` y `ERF` no aplicable como lo mismo.** Sin planta de recuperación es
+  `NOT_APPLICABLE`; con planta y sin medir es `NOT_VERIFIABLE`. Reportar `0` en el primer caso es
+  declarar un dato que nadie midió.

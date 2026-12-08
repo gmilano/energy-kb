@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -2072,3 +2072,67 @@ en Java) pero **sin especialización de utility**; **SuiteCRM** se comercializa 
 sin ser vertical; **Dolibarr** es PyME genérico; `Util IT CRM-ERP` es **GPLv2**, no permisivo.
 ⇒ **Decimoctava confirmación consecutiva.** El dato de consumo del cliente final **no tiene sistema
 de registro abierto**, y por eso el bróker de consentimiento no tiene dónde apoyarse.
+
+## 🧮 Pase 37 (2026-12-08) — la vertical del deber declarativo **no es una plataforma: es un REGISTRO PÚBLICO AL QUE SE LE ENVÍA, y el incumbente es la propia Comisión Europea**; y la **decimonovena** confirmación de que no hay ERP de utility abierto
+
+> Medido en el modelo de datos sobre el fichero crudo, no inferido de la descripción.
+
+### Qué clase de sistema es este plano
+
+Los tres pases anteriores buscaron un vertical y encontraron un **bróker** (36), un **registro**
+(35) y un **motor de cómputo** (33). Este plano es el cuarto tipo y es el más incómodo de vender:
+**el sistema de destino no es del cliente ni del proveedor — es del REGULADOR.** El obligado no
+compra una plataforma: **rellena y envía**, y luego recibe una calificación que no controla.
+
+| Capa | Quién la posee | ¿Hay vertical abierto? |
+|---|---|---|
+| El registro de destino | **la Comisión Europea** (base de datos europea de centros de datos) | ❌ no es software que se instale |
+| El esquema de lo que se envía | el Reglamento (UE) 2024/1364 | 🔴 **`"ISO 30134"` = 0 repos; `"EN 50600"` = 1** |
+| El cálculo del indicador | el obligado | ⚠️ 11 repos, techo 4 ★, 8 sin licencia |
+| El dato de origen del numerador | *facilities* / BMS | 🔴 líder de 372 ★ **sin fichero de licencia** |
+| El dato de origen del denominador | TI / plataforma | 🟢 **4.728 ★, permisivo 5 de 5** |
+
+⇒ **La vertical vendible no es «una plataforma de PUE»: es el EXPEDIENTE — el paquete que hace
+defendible un número ante un regulador que luego lo publica como una letra de la A a la G.**
+
+### El incumbente del activo, y su límite es una DIMENSIÓN
+
+[`netbox-community/netbox`](https://github.com/netbox-community/netbox) — **Apache-2.0**,
+**22.050 ★**, 3.223 forks, push **hoy**. Es el *source of truth* de infraestructura más grande que
+existe y es permisivo. **Qué modela realmente, leído en `netbox/dcim/models/power.py` (6.261 B):**
+
+| Concepto | Está en el modelo | Qué es realmente |
+|---|---|---|
+| `PowerPanel`, `PowerFeed` | ✅ | topología de alimentación: panel → toma → rack |
+| `voltage`, `amperage`, `phase` | ✅ | **placa de características**, no lectura |
+| `max_utilization` | ✅ | `help_text`: *«Maximum permissible draw (percentage)»* — un **permiso** |
+| `available_power` | ✅ (`editable=False`) | **derivado** de los anteriores |
+| `kwh` | 🔴 **0 ocurrencias** | — |
+| `energy` | 🔴 **0 ocurrencias** | — |
+| `consumption` | 🔴 **0 ocurrencias** | — |
+| metrología (`metered`, `meter_`) | 🔴 **0 reales** | los 4 aciertos son subcadenas de `diameter` |
+| refrigeración (`max_flow`, `cooling_intake`) | ✅ | **topología** de refrigeración — relevante a `WUE` pero **sin volumen** |
+
+⇒ ***!!! **MODELA VATIOS PERMISIBLES; EL DEBER PIDE KILOVATIOS-HORA MEDIDOS. NO ES UN *CONNECTOR*
+QUE FALTA, ES UNA MAGNITUD QUE FALTA.** Y el mismo patrón se repite en el agua: hay tubería y
+diámetro, no hay litros.*** !!!*** 🟢 Lo bueno: **no hay que sustituirlo.** El activo y su jerarquía
+eléctrica ya están modelados, permisivamente y con comunidad de 22 k ⇒ la pieza a construir es la
+**serie temporal al lado**, atada al `PowerFeed` como clave (`Receta 134`).
+
+### La categoría adyacente que hay que decir qué es y qué no es
+
+| Candidato | Licencia **en bytes** | Qué es | Qué NO es |
+|---|---|---|---|
+| [opendcim/openDCIM](https://github.com/opendcim/openDCIM) | 🔴 **ningún fichero** (27 rutas 404, control `master/README.md`=200); descripción dice «GPL v3» | Inventario de sala y rack, 372 ★ | **No es tomable**: la concesión vive en un metadato editable |
+| [danbyte-net/danbyte](https://github.com/danbyte-net/danbyte) | **Apache-2.0** (11.358 B `cfc7749b96f6`) | IPAM/DCIM permisivo, push de ayer, 36 ★ | No modela energía medida |
+| [floooh/dcimgui](https://github.com/floooh/dcimgui) | **MIT** | 🔴 **Dear ImGui** — aparece en todo censo de `DCIM` | **Nada que ver con centros de datos** |
+
+### Decimonovena confirmación: **no hay ERP de utility open source**
+
+El pase 36 dejó la decimoctava. Este pase la confirma **desde el otro lado del mostrador y sin
+buscarla**: el obligado de este plano **no es una utility, es el centro de datos**, y aun así el
+sistema que necesitaría —un expediente de cumplimiento con trazabilidad de medición— **no existe
+abierto en ninguna de las cuatro regiones**. ⇒ **El hueco no es del sector eléctrico: es del
+CUMPLIMIENTO MEDIDO como categoría de software.** `"data center infrastructure management"` **40**
+repos en el mundo, contra **22.050 ★** en el *source of truth* del activo: **la industria modeló el
+activo y no modeló su prueba.**

@@ -1,13 +1,103 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-08 — pase 37 (**el deber es un COCIENTE y el mundo abierto tiene abierta sólo la mitad de ABAJO: 4.728 ★ permisivos miden la energía de TI y la energía de la INSTALACIÓN no la mide nadie**; y el acrónimo del plano, `DCIM`, es en GitHub la carpeta de la cámara de Android y Dear ImGui en un 95 %)
+
+### El censo, y la forma es el hallazgo
+
+`PUE = energía total de la instalación / energía del equipamiento de TI`. **Son dos mediciones, no
+una.** Censadas por separado:
+
+| Mitad del cociente | Qué mide | Censo | Techo ★ | Licencia del techo |
+|---|---|---|---|---|
+| **Denominador** (energía de TI) | lo que el operador **ya sabe** | 5 artefactos de referencia | **2.021 ★** | 🟢 **Apache-2.0** |
+| **Numerador** (energía de la instalación) | lo que el deber **necesita** | `"data center infrastructure management"` **40** + `"data centre …"` **2** | **372 ★** | 🔴 **ningún fichero de licencia** |
+
+**El denominador suma 4.728 ★ y es permisivo 5 de 5. El numerador tiene un líder de 372 ★ que no
+concede nada.** ⇒ ***!!! **UN COCIENTE NO SE CALCULA CON UNA MITAD. LA OFERTA ABIERTA DE ESTE PLANO
+ESTÁ COMPLETA EXACTAMENTE DONDE NO HACE FALTA.*** !!!***
+
+### 1. 🟢 El denominador: cinco artefactos, todos permisivos, todos vivos
+
+| Repo | ★ | forks | Licencia **leída en bytes** | Último push |
+|---|---|---|---|---|
+| [hubblo-org/scaphandre](https://github.com/hubblo-org/scaphandre) | **2.021** | 133 | **Apache-2.0** · 11.357 B / `sha256 c71d239df917` | 2026-07-19 |
+| [mlco2/codecarbon](https://github.com/mlco2/codecarbon) | **1.961** | 358 | **MIT** · 1.135 B / `sha256 6a2e9da66edc` | **2026-12-07** |
+| [ml-energy/zeus](https://github.com/ml-energy/zeus) | **393** | 51 | **Apache-2.0** · 11.357 B / `sha256 c71d239df917` | 2026-11-17 |
+| [powerapi-ng/powerapi](https://github.com/powerapi-ng/powerapi) | **256** | 44 | **BSD-3-Clause** · 1.544 B / `sha256 82d1c9e972c5` · INRIA + Univ. de Lille | 2026-12-04 |
+| [Helmholtz-AI-Energy/perun](https://github.com/Helmholtz-AI-Energy/perun) | **97** | 6 | **BSD-3-Clause** · 1.527 B / `sha256 323cb934a9e1` | **2026-12-03** |
+
+### 2. 🔴🔴 El numerador: el líder declara GPL v3 en la DESCRIPCIÓN y no trae fichero de licencia
+
+[`opendcim/openDCIM`](https://github.com/opendcim/openDCIM) — **372 ★**, push 2026-11-21, rama por
+defecto `master`. Su propia descripción dice literalmente *«An open source (**GPL v3**) Data Center
+Inventory Management (DCIM) application»*. **Medido:**
+
+- `license` de la API: **`null`** (ni `NOASSERTION`: **nada**).
+- **27 rutas sondeadas** — 17 nombres × 2 ramas, más `LICENSE.html`, `gpl.txt`, `gpl-3.0.txt`,
+  `COPYING.GPL`, `docs/LICENSE`, `doc/LICENSE`, `LICENSE-GPL`, `GPL`, `LICENSE.GPL3`,
+  `license.html` — **todas 404.**
+- **Ruta de control que prueba que el lector funciona:** `master/README.md` → **200**
+  (y `main/README.md` → 404, que es justo lo que debe pasar en un repo cuya rama es `master`).
+
+⇒ ***!!! **LA ÚNICA CONCESIÓN DE LA PIEZA MÁS ESTRELLADA DEL NUMERADOR VIVE EN UN CAMPO DE
+DESCRIPCIÓN DE GITHUB, QUE EL MANTENEDOR EDITA CUANDO QUIERE Y QUE NO ES UN INSTRUMENTO DE
+LICENCIA. Y ES EL CASO INVERSO AL DE LA LICENCIA PUNTERO DE `valhalla` QUE automotive-32 RETIRÓ COMO
+CLASE: ALLÍ EL FICHERO EXISTÍA Y APUNTABA A OTRO; AQUÍ NO HAY FICHERO Y APUNTA LA PROSA. Añádase a la
+taxonomía: LICENCIA DECLARADA EN METADATO, CERO BYTES DE TEXTO.*** !!!***
+
+### 3. 🥇🥇 `DCIM` es un acrónimo-señuelo del 95 %, y es una especie NUEVA de señuelo
+
+| Consulta | Repos | Qué son realmente |
+|---|---|---|
+| `DCIM in:name,description` | **779** | el censo ingenuo |
+| `"data center infrastructure management"` | **40** | 🟢 la señal |
+| `"data centre infrastructure management"` | **2** | 🟢 la señal, ortografía británica |
+| `DCIM camera` | **34** | 🔴 **`/DCIM/` es la carpeta de la cámara de Android** |
+| `DCIM imgui` | **5** | 🔴 **`dcimgui`**, la distribución de Dear ImGui (107 ★, MIT) |
+
+**42 de 779 = 5,4 % de señal.** ⇒ **El señuelo no viene de otro dominio del software (como `CCS` =
+*Claude Code Stats* o `I-REC` = widgets Android): viene de una CONVENCIÓN DEL SISTEMA DE FICHEROS —
+`DCIM` es el nombre que el estándar DCF obliga a usar a toda cámara digital.** Es la **séptima** forma
+de señuelo que esta KB mide y la primera cuyo origen es un estándar de almacenamiento, no un
+proyecto. ⚠️ **La ortografía británica cuesta el 5 % del censo: `centre` aporta 2 de los 42, y
+omitirla es un sesgo sistemático contra la región que escribió la norma.**
+
+### 4. 🟢 Reproducciones cruzadas de cuerpos de licencia (control de `T213`)
+
+- **Apache-2.0 11.357 B · `c71d239df917`: BYTE-IDÉNTICO en `scaphandre` y `zeus`.** Este cuerpo **ya
+  está registrado 29 veces en esta KB** ⇒ **se publica como RE-CONFIRMACIÓN, no como hallazgo.**
+  Frente al canónico de 11.358 B · `cfc7749b96f6`, que aquí vuelve a aparecer en
+  [`danbyte-net/danbyte`](https://github.com/danbyte-net/danbyte) (36 ★, Apache-2.0, push 2026-12-07).
+- 🆕 **MIT de 1.135 B · `sha256 6a2e9da66edc`** (`codecarbon`, **cinco** titulares en **dos** líneas:
+  *Mila, BCG Gamma, CometML, Haverford College* + *Code Carbon NGO*). **`6a2e9da66edc` es nuevo en
+  esta KB (0 aciertos).** ⚠️ **Y COLISIONA EN TAMAÑO CON EL MIT DE `valhalla` QUE MIDIÓ automotive-32
+  (1.135 B · `8bdb14aebb00`, tres titulares): MISMO TAMAÑO, `sha256` DISTINTO** ⇒ ***!!! **TERCERA
+  CONFIRMACIÓN DE `§297` DESDE UNA DIRECCIÓN NUEVA: EL TAMAÑO DE UN MIT NO IDENTIFICA LA CONCESIÓN NI
+  SIQUIERA DENTRO DE LA MISMA FLOTA — DOS KB DISTINTAS MIDIERON 1.135 B Y SON CUERPOS DISTINTOS. La
+  ley de automotive («el tamaño de un MIT mide la línea de copyright») se mantiene como CAUSA pero se
+  retira como IDENTIDAD: cinco titulares en dos líneas pesan lo mismo que tres en una.*** !!!***
+- 🆕 **BSD-3-Clause medido en dos tamaños nuevos: 1.544 B · `82d1c9e972c5`** (`powerapi`, dos
+  titulares) **y 1.527 B · `323cb934a9e1`** (`perun`, uno). Esta KB ya tenía BSD-3 en 1.502, 1.504,
+  1.506 y 1.523 B ⇒ **seis tamaños distintos de BSD-3-Clause, y el orden de tamaños sigue el número
+  de titulares.**
+
+### 5. El vertical real del numerador, y es permisivo y enorme — pero mide WATIOS, no KILOVATIOS-HORA
+
+| Repo | ★ | forks | Licencia | Último push |
+|---|---|---|---|---|
+| [netbox-community/netbox](https://github.com/netbox-community/netbox) | **22.050** | 3.223 | **Apache-2.0** | **2026-12-08** (hoy) |
+| [nautobot/nautobot](https://github.com/nautobot/nautobot) | **1.659** | 431 | **Apache-2.0** | **2026-12-08** (hoy) |
+
+Ver `verticals/solutions.md` de este pase: **el hueco no es de integración, es DIMENSIONAL.**
 
 ## 2026-12-07 — pase 36 (**el canal que la ley obliga está correctamente licenciado Apache-2.0 y ARCHIVADO; el bypass que la ley no contempla está vivo, es 5,1× mayor y su cumbre está cerrada por dos razones NUEVAS — un CC BY-NC de 499 ★ y una licencia con TOPE DE 5 USUARIOS**; y la capa tomable no está en las estrellas sino en el PARSER)
 
