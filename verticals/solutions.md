@@ -2393,3 +2393,57 @@ Apache`) y el resultado es el de siempre, con un matiz nuevo:
 conclusión operativa no cambia — en energía no se parte de un ERP vertical, se parte de la plataforma
 de dominio y el ERP se integra — y conviene decirlo en la primera reunión en vez de descubrirlo en la
 tercera.**
+
+## 🏭 Pase 42 (2026-12-08) — la vertical del deber de gestión energética **SÍ es una plataforma — la PRIMERA de toda la serie que lo es — y el bloqueo no es la ausencia, es una cláusula de 96 bytes que prohíbe quitarle el logo**
+
+**La serie de este fichero, que ya es el activo más útil que tiene:** pase 36 → bróker de
+consentimiento · pase 37 → registro público al que se envía · pase 38 → fichero de modelo que se
+entrega al operador de red · pase 39 → certificado de aprobación custodiado por un organismo
+notificado · pase 40 → operador de espacio de datos con mercado de aplicaciones certificadas ·
+pase 41 → una frontera de autoridad dentro de la sala de control · **pase 42 → una PLATAFORMA DE
+VERDAD, con 776 ★ y 282 forks, que NO SE PUEDE MARCAR BLANCA.**
+
+🔵 **Por qué esto rompe la serie y hay que decirlo así en una propuesta.** Veintitrés pases de este
+fichero concluyeron *«no existe ERP de utility abierto»*, y la vertical del plano terminaba siendo
+siempre un artefacto que **no** era una plataforma. **Aquí la plataforma existe, está viva —push del
+2026-12-08— y tiene comunidad real (282 forks, el segundo recuento de forks más alto que esta KB ha
+medido en una pieza de dominio).** El bloqueo cambió de naturaleza: **ya no es «no hay nada que
+forkear», es «hay algo que forkear y su licencia te prohíbe borrar su marca».**
+
+### El incumbente, medido por bytes y no inferido de la descripción
+
+**Candidato incumbente:** [`MyEMS/myems`](https://github.com/MyEMS/myems) — **776 ★, 282 forks**,
+push **2026-12-08**. `LICENSE` de **1.158 B**: **MIT canónica** (el núcleo normaliza a la constante
+de la flota, `1.020 B / fe2a9817987f`) **más 96 B de `ADDITIONAL CONDITIONS` que prohíben quitar o
+modificar el logo y la información de copyright de MyEMS.** La API de GitHub reporta `NOASSERTION`
+**y acierta**: el fichero **no** es MIT.
+
+| Pregunta que decide el proyecto | Respuesta medida | Consecuencia |
+|---|---|---|
+| ¿Se puede desplegar y customizar? | **Sí** — el permiso MIT está íntegro | Es un punto de partida válido |
+| ¿Se puede entregar con la marca del cliente? | **NO** sin acuerdo con el titular | **Mata el patrón «plataforma marca blanca»** |
+| ¿Lo detecta un escáner SPDX? | **No**: da `NOASSERTION`, que la mayoría de los equipos trata como «hay que mirarlo» y luego se mira mal | El riesgo es de PROCESO, no de licencia |
+| ¿Cubre el deber? | Parcialmente: da medición, línea base e informes; **no** da el expediente de auditoría ni el flujo de certificación | **El hueco vendible está encima, no debajo** |
+
+⚠️ **Lo que NO medí y no debe afirmarse:** no desplegué MyEMS, no evalué su cobertura funcional
+contra las cláusulas de ISO 50001 una por una, y no contacté al titular para saber si concede
+excepciones de marca. **Las tres son tareas del pase 43.**
+
+### 🥇 La otra mitad de la vertical: el regulador ya publicó SU lado, y eso cambia qué se construye
+
+[`UKGovernmentBEIS/esos`](https://github.com/UKGovernmentBEIS/esos) (**Apache-2.0**, push
+**2026-12-07**) es la aplicación por la que el obligado **notifica** el cumplimiento de ESOS. ⇒
+**en el Reino Unido el extremo receptor del deber es software abierto y permisivo**, lo que
+convierte el entregable del lado del cliente en un problema de **interoperabilidad contra un
+contrato conocido**, no de adivinanza. 🟢 **Es la primera vez en esta KB que el REGULADOR y el
+OBLIGADO pueden usar el mismo repositorio como especificación compartida.**
+
+### ⚠️ La confusión de nombres que hay que evitar antes de proponer cualquier cosa
+
+`OpenEMS/openems` tiene **1.657 ★ y 723 forks** —más que MyEMS en las dos cifras— y **no sirve para
+este deber**. Es un EMS de **dispositivo/DER**: controla baterías, inversores y cargas locales. El
+deber pide un **sistema de gestión ORGANIZATIVO** (usos significativos, línea base, indicadores,
+plan de mejora, revisión por la dirección). 📌 **Las dos cosas se llaman «EMS» y no tienen nada que
+ver. Un pase que ordene por estrellas y no lea la descripción propondrá OpenEMS para ISO 50001 y
+entregará un controlador de baterías.** Y además `OpenEMS` es **AGPL-3.0**, lo que en la regla de
+arquitectura de este fichero lo manda al contenedor aislado.

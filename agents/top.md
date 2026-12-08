@@ -2756,3 +2756,107 @@ repos, cero forks.
 ese nombre (`"GridMind"` → cuatro repos ajenos de 0–1 ★ sin licencia) y **`AgentiGrid` no publica
 código** (dos *papers* de arXiv sin enlace a repositorio). ⇒ **la capa agéntica institucional de este
 plano vive en PAPELES, no en repositorios medibles.**
+
+## 🏭 Pase 42 (2026-12-08) — el deber de GESTIONAR LA PROPIA ENERGÍA: **el primer plano de esta KB cuyo obligado es la FÁBRICA DEL CLIENTE y no una utility, un operador de red ni un poseedor de datos — y el primero en que el censo de 41 pases estaba midiendo el canal equivocado**
+
+> **Plano**: la obligación de implantar un **sistema de gestión de la energía** (SGE/EnMS) y de
+> **auditar** el consumo, para grandes consumidores industriales. Instrumentos medidos:
+> **Directiva (UE) 2023/1791 art. 11** (EMEA), **ESOS fase 4** (Reino Unido), **DACG UPAC de la
+> CONUEE** (México, DOF **2026-09-30**), **Ley 21.305 / CCGE** (Chile), **Ley de Conservación de
+> Energía** (China), **PAT → CCTS** (India), **art. 12L de la Income Tax Act** (Sudáfrica).
+>
+> **Censo de ancla ANTES de buscar, sobre 37.296 líneas de esta KB:** `ISO 50001` 2 · `EnMS` 0 ·
+> `50001 Ready` 0 · `PAT scheme` 0 · `Designated Consumer` 0 · `CONUEE` 0 · `dual control` 0 ·
+> `Perform Achieve` 0 · `SEC 50001` 0. **Plano virgen en su vocabulario de deber.**
+> **Y se declara lo que NO era virgen, en vez de revenderlo:** `CalTRACK` **22**, `IPMVP` **18**,
+> `eemeter` **6**, `M&V` **8** ⇒ **la capa de medición y verificación YA está cubierta** (pases 32 y
+> siguientes) y **no se vuelve a presentar como hallazgo**; `Ley 21.305` ya estaba en **seis**
+> sitios, con el umbral CCGE de 50 Tcal y la `Receta 115` construida encima ⇒ **de Chile sólo se
+> escribe lo que el pase 32 no tenía.**
+
+### 🥇🥇🥇 §193 — El censo de esta KB llevaba 42 pases midiendo el CANAL EQUIVOCADO, y lo probé con la plataforma del plano
+
+`gh api search/repositories` —el canal único de **todos** los censos de esta KB— **no lee el
+README**. Indexa nombre, descripción y *topics*. Medido en el mismo minuto, sobre el mismo término:
+
+| Canal | Consulta | Resultado |
+|---|---|---|
+| `search/repositories` | `"ISO 50001"` | **61 repos** |
+| `search/code` | `"ISO 50001"` | **15.296 ficheros** |
+| `search/code` | `"ISO 50001" filename:README.md` | **227 ficheros** |
+
+**La prueba de que la diferencia importa, y no es sólo volumen:** `MyEMS/myems` —**776 ★, 282
+forks, push del 2026-12-08**, la **única plataforma real del plano**— menciona `ISO 50001` en su
+README **una vez**, y está **AUSENTE de los 61**. Lo verifiqué pidiendo las 61 filas y filtrando por
+`myems`: **ausente.** Es localizable por su **descripción** (`"Energy Management System"` → es el
+**segundo** resultado por estrellas, tras `OpenEMS/openems`), pero **no por el número de la norma que
+sirve para cumplir.**
+
+***!!! §193 — UN CENSO EN `search/repositories` NO MIDE «CUÁNTOS ARTEFACTOS ABIERTOS ATACAN ESTE
+DEBER». MIDE «CUÁNTOS SE BAUTIZAN O SE DESCRIBEN CON EL TÉRMINO DEL DEBER», QUE ES OTRA COSA Y
+MUCHO MÁS PEQUEÑA. El software real se nombra por su FUNCIÓN; el número de la norma vive en el
+README, y a veces sólo en el PowerPoint del consultor. Empareja SIEMPRE los dos canales y di cuál
+de los dos estás citando.** !!!***
+
+📌 **Alcance honesto de la corrección:** esto **no invalida** las conclusiones comerciales de los 41
+pases anteriores —un repo que no se describe por el deber tampoco es un producto de cumplimiento—,
+pero **sí** significa que la KB venía publicando una **lectura de instrumento** como si fuera un
+**hecho de población**. La frase correcta no es «no existe tier abierto», es **«no existe tier
+abierto que se NOMBRE por el deber»**. ⚠️ **Y las dos cifras no son comparables entre sí:
+`search/repositories` cuenta REPOS, `search/code` cuenta FICHEROS.** No escribas «61 contra 15.296»
+sin esa aclaración.
+
+### 🥇🥇🥇 Lo que el canal nuevo hizo visible el primer día: el REGULADOR publica su propia aplicación de cumplimiento, en Apache-2.0
+
+Ninguno de los 41 pases anteriores pudo ver esto, porque ninguno de los dos repos se **describe**
+con el número de la norma:
+
+| Agente / artefacto | Repo | Licencia **leída por bytes** | ★ / forks | Último push | Qué es | Región |
+|---|---|---|---|---|---|---|
+| **ESOS (la app del regulador)** | [UKGovernmentBEIS/esos](https://github.com/UKGovernmentBEIS/esos) | **Apache-2.0** (11.357 B `c71d239df917`) | **3 / 1** | **2026-12-07** | Código de la aplicación del **Energy Savings Opportunity Scheme**: el sistema por el que el obligado NOTIFICA el cumplimiento | EMEA (UK) |
+| **MEASUR / AMO-Tools** | [ORNL-AMO/AMO-Tools-Desktop](https://github.com/ORNL-AMO/AMO-Tools-Desktop) | ⚠️ **licencia PROPIA** «OPEN SOURCE LICENSE (Permissive)» de UT-Battelle, LLC (2.217 B `37cbc1768cff`) · la API dice `NOASSERTION` | 53 / 24 | **2026-12-08** | Suite del **DOE/ORNL** para evaluación energética industrial (vapor, aire comprimido, hornos, bombas) | North America |
+| **Librería de skills legales** | [ThomasMoreAI/legal-skills-open](https://github.com/ThomasMoreAI/legal-skills-open) | 🔴 **«Apache-2.0» según la API pero el fichero tiene 43 B MENOS que la canónica** (11.314 B `a0a36f656691`) — ver §194 | **156 / 21** | 2026-10-12 | Biblioteca abierta de `SKILL.md` legales; incluye `de/energy/skills/industriekunden/SKILL.md` | EMEA (DE) |
+| **Guía 50001 Ready** | [michaelbmuller/50001-ready-guidance-2018](https://github.com/michaelbmuller/50001-ready-guidance-2018) | **MPL-2.0** (16.725 B `1f256ecad192`) | 1 / 1 | **2020-11-17** (estancada) | La guía del programa **50001 Ready** del DOE, en datos | North America |
+| **Índice de plataformas EnMS** | [ishandutta2007/Awesome-Energy-Management-Platform](https://github.com/ishandutta2007/Awesome-Energy-Management-Platform) | **MIT** (1.068 B → **1.020 B `fe2a9817987f`** normalizada) | 2 / 1 | 2026-09-27 | Índice de la categoría: punto de entrada de descubrimiento | Global |
+| **MCP de línea base ISO 50001** | [rsalehin/iso50001-mcp](https://github.com/rsalehin/iso50001-mcp) | 🔴 **SIN FICHERO DE LICENCIA** (8 rutas sondeadas, 404 en todas) ⇒ **inusable** | 2 / **0** | 2026-04-26 | **El único servidor MCP de ISO 50001 que existe**: línea base energética + demo React | Global |
+| **Skill de calor residual** | [dungnotnull/industrial-waste-heat-recovery-agent-skill](https://github.com/dungnotnull/industrial-waste-heat-recovery-agent-skill) | **MIT** (1.100 B → **1.020 B `fe2a9817987f`** normalizada) | 5 / **0** | 2026-07-30 | Skill multiagente para recuperación de calor residual industrial | Global |
+
+**Las 7 filas verificadas por `exit` de `git ls-remote`: 7 vivas.** Dos controles inventados
+(`gmilano/definitely-not-a-real-repo-42`, `energy-kb/invented-control-xyz`) → **exit=128** las dos.
+
+### 🥇🥇 §198 — La capa agéntica de un deber energético puede vivir en un repo LEGAL, y es el único artefacto del plano que pasa el test de forks
+
+De los siete artefactos de la tabla, **exactamente uno** pasa la puerta de forks del §186 heredado:
+`ThomasMoreAI/legal-skills-open`, **156 ★ y 21 forks** — y **no es un repo de energía**. Se describe
+como *«Open library of legal AI skills (SKILL.md)»*, y el deber energético alemán aparece dentro, en
+`de/energy/skills/industriekunden/SKILL.md`. Los dos artefactos que **sí** se nombran por la energía
+(`iso50001-mcp`, el skill de calor residual) tienen **0 forks los dos**.
+
+***!!! §198 — CUANDO EL DEBER RECAE SOBRE UNA EMPRESA Y NO SOBRE UN ACTIVO, SU CAPA AGÉNTICA SE
+ESCRIBE EN EL DOMINIO **LEGAL**, NO EN EL SECTORIAL. Censa el dominio JURÍDICO del deber además del
+industrial, o el único artefacto vivo del plano te queda fuera del barrido.** !!!***
+
+### 🥇🥇 §197 — Por primera vez en 42 pases, el obligado es el CLIENTE, no el proveedor del cliente
+
+Los 41 planos anteriores obligaban a una *utility*, un operador de red, un fabricante, un poseedor
+de datos o —en el pase 41— al operador de un agente. **Este obligado es una fábrica con un consumo
+por encima de un umbral**, es decir, **exactamente la base de clientes industriales de Globant**.
+
+⇒ **Consecuencia comercial directa, y cambia el interlocutor:** en los 41 planos anteriores el
+comprador era el departamento de regulación de una empresa energética. **Aquí el comprador es el
+director de planta de un cliente que Globant probablemente YA tiene por otra razón**, y el deber es
+un **gancho de entrada** a una cuenta existente, no una venta nueva a un sector nuevo.
+📌 **Y el obligado no se define por sector ni por plantilla: se define por una LECTURA DE CONTADOR.**
+Eso lo hace **calculable** —ver §196— y es la razón por la que el primer entregable del plano es
+aritmética, no software.
+
+### 🔴 El cementerio, medido: el `61` se desploma al aplicar la puerta de forks
+
+De las **36 filas** que devuelven `"ISO 50001"` y `"ISO50001"` ordenadas por estrellas:
+**0–32 ★**, la enorme mayoría a **0 ★**, mayoría de licencia `NULL`, y **0 forks en 36 de 36**.
+🟢 **TERCERA confirmación consecutiva del §186 heredado** (pase 40 lo propuso, pase 41 midió 0 forks
+en 10 de 10, aquí **0 de 36**) — y es la más fuerte que ha tenido la flota. **La nominación 4 del
+pase 42 pedía probarlo en otra industria; no la pago, pero queda reforzada dentro de energy.**
+🔴 **Y la cumbre del censo es inusable:** `forestecho66/Awesome-german-energy-compliance`, **32 ★**,
+el más estrellado de los 61, **no tiene fichero de licencia** (8 rutas sondeadas). ⇒ **el techo del
+canal viejo, en este plano, es legalmente intocable.**

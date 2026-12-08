@@ -3695,3 +3695,68 @@ proyecto.** ⚠️ **No resolví cuál es el `slug` canónico vivo: queda declar
 🔴 **Gap de este piso, declarado:** de los diez repos de la intersección sectorial, **cinco no tienen
 fichero de licencia**, así que **no hay constante que anclar para ellos** — y sin licencia no entran en
 ninguna receta. **Es la causa de que la capa fundacional de este plano haya que importarla.**
+
+## 🏭 Pase 42 (2026-12-08) — la capa fundacional del deber de gestión energética: **el sustrato existe, es grande y lleva 42 pases invisible — y el mejor candidato del plano no se puede MARCAR BLANCO por 96 bytes**
+
+> **Todas las filas leídas por bytes desde `raw.githubusercontent.com`** (el único canal de ficheros
+> vivo: ver la tabla de canales en `repos/trending.md`) y verificadas por `exit` de `git ls-remote`.
+
+### 🥇🥇🥇 La fila que decide el plano, y el defecto no está en la licencia sino en lo que se le AÑADIÓ
+
+| Repo | Licencia **leída por bytes** | ★ / forks | Último push | Qué aporta | Región |
+|---|---|---|---|---|---|
+| [MyEMS/myems](https://github.com/MyEMS/myems) | 🔴 **MIT canónica + 96 B de CLÁUSULA AÑADIDA** (1.158 B crudos; el núcleo normaliza a **1.020 B `fe2a9817987f`**) · la API dice `NOASSERTION`, **y acierta** | **776 / 282** | **2026-12-08** | **La única plataforma EnMS real del plano**: medición, línea base, cuadros, informes | APAC (CN) |
+| [OpenEMS/openems](https://github.com/OpenEMS/openems) | **AGPL-3.0** | **1.657 / 723** | **2026-12-08** | EMS de **dispositivo/DER** (baterías, control local) — ⚠️ **NO es un EnMS de empresa**: no sirve al deber | EMEA (DE) |
+| [UKGovernmentBEIS/esos](https://github.com/UKGovernmentBEIS/esos) | **Apache-2.0** (11.357 B `c71d239df917`) | 3 / 1 | **2026-12-07** | La **aplicación del regulador** para notificar cumplimiento de ESOS | EMEA (UK) |
+| [ORNL-AMO/AMO-Tools-Desktop](https://github.com/ORNL-AMO/AMO-Tools-Desktop) | ⚠️ **licencia propia de UT-Battelle** (2.217 B `37cbc1768cff`) | 53 / 24 | **2026-12-08** | Calculadoras de evaluación industrial del **DOE/ORNL** (MEASUR) | North America |
+| [ThomasMoreAI/legal-skills-open](https://github.com/ThomasMoreAI/legal-skills-open) | 🔴 **Apache-2.0 MUTILADA: 43 B menos en la cláusula 6** (11.314 B `a0a36f656691`) · la API dice `Apache-2.0` **y se equivoca** | **156 / 21** | 2026-10-12 | `SKILL.md` legales, con rama de energía industrial alemana | EMEA (DE) |
+| [kmein/gesetze](https://github.com/kmein/gesetze) | 🔴 **`NULL`** ⇒ inusable tal cual | 50 / 3 | **2026-12-07** | **Todo el derecho federal alemán en Markdown**, actualizado a diario (incluye el **EnEfG**) | EMEA (DE) |
+| [lexifina/chile-law](https://github.com/lexifina/chile-law) | ⚠️ **aviso propio** (1.167 B `58ea065df13a`), textos de la **Biblioteca del Congreso Nacional** · API `NOASSERTION` | 4 / 1 | **2026-12-04** | **Derecho chileno con UN COMMIT POR LEY AL ENTRAR EN VIGOR** — la vigencia como historia de git | LATAM (CL) |
+| [michaelbmuller/50001-ready-guidance-2018](https://github.com/michaelbmuller/50001-ready-guidance-2018) | **MPL-2.0** (16.725 B → **15.565 B `a7fae6cb34ec`** colapsada) | 1 / 1 | 2020-11-17 | La guía **50001 Ready** del DOE en datos estructurados | North America |
+
+🔴🔴 **LA TRAMPA COMERCIAL DEL PLANO, Y ES DE 96 BYTES.** El `LICENSE` de `MyEMS/myems` es **MIT
+palabra por palabra** —su núcleo normaliza **exactamente** a la constante heredada de la flota,
+`1.020 B / fe2a9817987f`— y luego **añade esto al final**:
+
+```
+ADDITIONAL CONDITIONS:
+YOU MAY NOT REMOVE OR MODIFY THE "MyEMS" LOGO OR COPYRIGHT INFORMATION.
+```
+
+**96 bytes que MIT no contiene y que contradicen su permiso de modificar sin restricción.** ⇒
+***!!! **LA ÚNICA PLATAFORMA VIVA DEL PLANO NO SE PUEDE MARCAR BLANCA.** Para un engagement de
+Globant eso es exactamente lo que se suele necesitar: entregar al cliente una plataforma con su
+marca. **Aquí no se puede sin negociar con el titular.** La API dice `NOASSERTION` y **tiene razón**;
+el riesgo es el pase anterior que lea `NOASSERTION`, abra el fichero, vea «MIT License» en la
+primera línea y cierre.*** !!!***
+📌 **Es la primera licencia *badgeware* de esta KB**: permisiva en el uso, restrictiva en la MARCA.
+🟢 **Y es la pregunta correcta que hay que hacerle al cliente antes de proponer MyEMS:** ¿acepta la
+marca MyEMS visible en producción, o el proyecto necesita marca propia? **Si es lo segundo, el
+sustrato del plano NO es MyEMS**, y la alternativa permisiva hay que construirla.
+
+### 🥇🥇 El sustrato que el canal nuevo revela, y la asimetría de licencia que lo arruina a medias
+
+**Los dos corpus de derecho alemán son entradas PERFECTAS para un agente de cumplimiento y los dos
+son `NULL`:** `kmein/gesetze` (50 ★, al día el 2026-12-07) y `Gesetze-fuer-KI/bundesrecht` (0 ★,
+al día el **2026-12-08**, literalmente *«todo el derecho federal como Markdown, cada noche»*).
+⇒ **Están mantenidos a diario, son justo lo que hace falta, y NINGUNO se puede redistribuir.**
+🟢 **El contraste chileno es el hallazgo de sustrato de LATAM:** `lexifina/chile-law` modela la
+**vigencia** como **un commit por ley al entrar en vigor**. Para un deber cuyo sujeto se recalcula
+cada año (CCGE en Chile, UPAC en México), **un repositorio donde `git log` ES el calendario
+normativo vale más que un PDF**. ⚠️ Aviso propio, no familia SPDX: **requiere lectura legal.**
+
+### 🟢 La constante Apache-2.0, reproducida desde un QUINTO y un SEXTO dueño — y uno de ellos es un GOBIERNO
+
+`UKGovernmentBEIS/esos` y `meramzerrouki-lang/ISO50001` dan los dos **11.357 B / `c71d239df917`**,
+idéntico a `ml-energy/zeus` (pase 41), `autowarefoundation/autoware` (automotive-p1078) y
+`ethyca/fides` + `walt-id/waltid-identity` (education-p1076). **Seis dueños, cuatro industrias, una
+constante** — y por primera vez uno de los dueños es un **ministerio**.
+🥇 **Y la constante COLAPSADA de Apache-2.0, que la flota no tenía: 10.221 B / `0ffddef9e48f`.**
+Los dos ficheros coinciden en **crudo Y colapsado**, lo que dice algo estructural:
+
+***!!! **APACHE-2.0 ES ESTABLE AL BYTE ENTRE DUEÑOS Y MIT NO LO ES, Y LA RAZÓN NO ES CULTURAL: ES
+QUE EL TEXTO DE APACHE-2.0 NO LLEVA CAMPO DE TITULAR DENTRO DEL CUERPO** (el *copyright* va al
+`NOTICE` y a las cabeceras), **mientras MIT EMPOTRA la línea de titular en el propio texto.** Por
+eso MIT dio en este plano cuatro longitudes crudas (1.063 / 1.068 / 1.100 / 1.158) y Apache dio una
+sola. **Antes de anclar una constante de una familia nueva, pregunta si su texto tiene campos
+variables dentro.*** !!!***

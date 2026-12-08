@@ -10,6 +10,43 @@ updated: 2026-12-08
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🏭 Qué cambió el 2026-12-08 — pase 42 (el plano del **deber de gestionar la propia energía**: el primer obligado que es el CLIENTE de Globant)
+
+**El plano:** la obligación de implantar un **sistema de gestión de la energía** y **auditar** el
+consumo, para grandes consumidores industriales. **EED art. 11** (UE) · **ESOS fase 4** (UK) ·
+**DACG UPAC** (México, DOF 2026-09-30) · **Ley 21.305/CCGE** (Chile) · **Ley de Conservación de
+Energía** (China) · **PAT → CCTS** (India) · **art. 12L** (Sudáfrica).
+
+1. 🥇🥇🥇 **§193 — el censo de esta KB llevaba 42 pases leyendo un canal que no lee READMEs.**
+   `search/repositories` da **61 repos** para `"ISO 50001"`; `search/code` da **15.296 ficheros**. Y
+   `MyEMS/myems` (**776 ★ / 282 forks**), la única plataforma real del plano, está **ausente de los
+   61**. ⇒ *«no hay tier abierto»* debe leerse **«no hay tier abierto que se NOMBRE por el deber»**.
+2. 🥇🥇🥇 **§194 — la constante de licencia de la flota encontró su primer defecto real, y van dos.**
+   `MyEMS` = MIT + **96 B** que **prohíben quitar su logo** (API honesta: `NOASSERTION`).
+   `ThomasMoreAI/legal-skills-open` (156 ★) = Apache **−43 B dentro de la cláusula 6** (API
+   **equivocada**: dice `Apache-2.0`). **El campo `license` falla en las dos direcciones.**
+3. 🥇🥇🥇 **§195 — la CADENCIA, no el umbral, decide si esto es consultoría o producto.** México
+   pide reporte **MENSUAL**; la UE y el UK, **cada cuatro años**. **48×.** Y la cadencia dura la
+   tiene **LATAM**.
+4. 🥇🥇 **§196 — cinco jurisdicciones, cinco unidades físicas, ~125× de dispersión.** Una planta de
+   **250 TJ/año** está obligada en la UE, México y Chile, y **no** en China ni en la siderurgia
+   india. **El Reino Unido no usa energía: cualifica por plantilla/facturación.**
+5. 🥇🥇 **§197 — primer plano en 42 pases cuyo obligado es la FÁBRICA DEL CLIENTE.** El comprador
+   pasa a ser el director de planta de una cuenta que Globant ya tiene.
+6. 🥇🥇 **El regulador publicó su aplicación de cumplimiento en Apache-2.0** y esta KB no podía
+   verla: `UKGovernmentBEIS/esos`, **3 ★**, push **2026-12-07**.
+7. 🥇 **§198 — la capa agéntica del plano vive en un repo LEGAL**, no energético, y es el único
+   artefacto que pasa la puerta de forks.
+8. 🟢 **Nominación 5 del pase 42 PAGADA:** §187 extendida a **MPL-2.0** → **15.565 B
+   `a7fae6cb34ec`**, la constante de automotive desde un **tercer** dueño. **CC-BY-4.0 sigue sin pagar.**
+9. 🟢 **Nominación 9 (África, sexta pasada) PAGADA como DECISIÓN:** para este plano África no es un
+   hueco, es **otra clase de instrumento** (incentivo fiscal 12L), y el tier de M&V que esta KB ya
+   tiene lo sirve sin trabajo nuevo.
+10. 🔴 **§199 — esta KB ya es visible para su propio instrumento**, y el sesgo **crece** con el
+    trabajo acumulado. **Excluye `-repo:gmilano/energy-kb` de todo censo de código.**
+11. 🔴 **Corrección de nueve pases: `curl -sI` NO está muerto.** Coincide con `curl -s -o` en **5 de
+    6 hosts**; el 403 es de `github.com`, no del método.
+
 ## La tesis central de 2026: la red es el cuello de botella de la IA
 
 El driver dominante no es "IA aplicada a energía" sino lo inverso: **la demanda de los datacenters
@@ -1703,6 +1740,37 @@ presupuesto. ⚠️ **Su estado final no lo verifiqué; si sigue viva, cambia qu
 titulado *«Beyond Black Boxes: AI Agents That Program the Tools of Grid Planning»*. **Es la primera vez
 que esta KB ve a un REGULADOR eléctrico publicando sobre agentes.** ⚠️ **`www.ferc.gov` → HTTP 000: no
 lo leí.** **Leerlo es nominación del pase 42.**
+
+
+### 🏭 El deber de gestión energética — North America (added 2026-12-08, pase 42)
+
+**Medido: North America es la ÚNICA de las cinco regiones donde este deber NO EXISTE.** No hay
+mandato federal de sistema de gestión de la energía ni de auditoría para el consumidor industrial.
+Lo que hay es **voluntario**:
+
+- **`50001 Ready`** del DOE: autoevaluación y autodeclaración, **sin certificación obligatoria**.
+  Censo: `"50001 Ready"` → **4 repos**. La guía del programa está en datos abiertos
+  (`michaelbmuller/50001-ready-guidance-2018`, **MPL-2.0**) pero **estancada desde 2020-11-17**.
+- **`ORNL-AMO/AMO-Tools-Desktop` (MEASUR)**: **53 ★ / 24 forks**, push **2026-12-08**, la suite de
+  evaluación industrial del **DOE/ORNL** (vapor, aire comprimido, hornos, bombas). ⚠️ **Licencia
+  PROPIA de UT-Battelle, LLC**, autodenominada *«OPEN SOURCE LICENSE (Permissive)»* (2.217 B
+  `37cbc1768cff`) — **no es familia SPDX**, por eso la API dice `NOASSERTION`. **Usable, pero exige
+  lectura legal: no la metas en un inventario como si fuera BSD.**
+
+🔵 **Lectura comercial, y es incómoda pero útil:** en North America **no se puede vender
+cumplimiento en este plano, porque no hay nada que cumplir.** Se vende **ahorro** — y el comprador
+industrial estadounidense ya tiene presupuesto por el precio de la energía, no por el regulador.
+⇒ **El mismo expediente técnico (línea base + usos significativos + plan) se vende aquí como caso
+de negocio y en EMEA/LATAM como cumplimiento. Es la misma pieza con dos relatos**, y conviene
+construirla una vez (Receta 167).
+
+📌 **La herramienta del DOE es el activo regional desaprovechado:** 53 ★ para la suite oficial de
+evaluación industrial del gobierno federal es **poquísimo**, y está **viva** (push del día). ⚠️
+**Lo que NO medí:** si MEASUR tiene API o sólo UI de escritorio — determina si se puede orquestar
+desde un agente, y es tarea del pase 43.
+
+🔴 **Canadá: SIN MEDIR** en este plano (ni el programa CIPEC ni obligaciones provinciales). Hueco
+declarado, no cobertura.
 
 ### EMEA
 
@@ -3743,6 +3811,52 @@ nominación del pase 39 decía que si se dejaba sin pagar otra vez convenía adm
 esas geografías. Lo admito a medias y con precisión: el GOLFO ya está medido en gobernanza de IA;
 SASO/GSO/SABS y el ÁFRICA SUBSAHARIANA siguen SIN MEDIR y no deben prometerse a un cliente.**
 
+
+### 🏭 El deber de gestión energética — EMEA (added 2026-12-08, pase 42)
+
+**La región donde el deber es DURO, con dos niveles, dos fechas y dos ejes de cualificación
+incompatibles entre sí.**
+
+**Unión Europea — Directiva (UE) 2023/1791, art. 11** (transposición debida el **2025-10-11**):
+
+| Nivel | Umbral | Artefacto de cumplimiento | Fecha | Repetición |
+|---|---|---|---|---|
+| art. 11(2) | **> 10 TJ/año** sin sistema de gestión | **Auditoría energética** + plan publicado en el informe anual | 🔴 **2026-10-11 — YA VENCIÓ** | al menos cada **4 años** |
+| art. 11(1) | **> 85 TJ/año** | **Sistema de gestión certificado por organismo independiente** | **2027-10-11** (diez meses) | mantenimiento |
+
+⚠️⚠️ **Las fuentes secundarias INTERCAMBIAN estas dos fechas con frecuencia. No se las atribuyas al
+revés a un cliente.** ⚠️ **Atribuido, no leído:** `eur-lex.europa.eu` → **HTTP 000**. La
+**transposición nacional puede diferir** y es la que obliga.
+
+**Reino Unido — ESOS fase 4**, y **rompe el eje**: no cualifica por energía, **cualifica por
+PLANTILLA/facturación**. Fechas: **cualificación 2026-12-31 (tres semanas)** · **notificación
+2027-12-05** · **plan de acción firmado por un director de nivel consejo 2028-12-05** ·
+**actualizaciones de progreso 2029/2030/2031**. ⚠️ `www.gov.uk` → **ENOTFOUND**: atribuido.
+⚠️ **Secundario y no confirmado:** que la **SI 2026/701** retirara los DEC y Green Deal como rutas
+de cumplimiento, y que los requisitos de *net zero* pasaran a la fase 5.
+
+🥇🥇 **La oportunidad específica de EMEA, y es única en todo el plano: el extremo RECEPTOR es open
+source y permisivo.** `UKGovernmentBEIS/esos` (**Apache-2.0**, 11.357 B `c71d239df917`, **3 ★**,
+push **2026-12-07**) es el código de la aplicación por la que el obligado notifica. ⇒ **se lee como
+CONTRATO DE DATOS** y el lado del cliente se construye contra él, no contra una suposición
+(Receta 164). **Primera vez en esta KB que regulador y obligado comparten repositorio.**
+
+**Alemania — `EnEfG`:** el instrumento existe y sus corpus están abiertos y **al día**
+(`kmein/gesetze` 50 ★ push 2026-12-07; `Gesetze-fuer-KI/bundesrecht` push **2026-12-08**, *«todo el
+derecho federal como Markdown, cada noche»*) 🔴 **pero los dos son `NULL`: léelos, no los
+redistribuyas.** ⚠️ **NO leí los umbrales propios del EnEfG** — la transposición alemana usa sus
+cifras, no las de la Directiva. **Para un cliente alemán es lo primero que hay que medir (pase 43).**
+🥇 **Y el único artefacto agéntico vivo del plano es alemán y legal:**
+`ThomasMoreAI/legal-skills-open`, **156 ★ / 21 forks**, con
+`de/energy/skills/industriekunden/SKILL.md`. ⚠️ **Su Apache-2.0 está mutilada en 43 B (§194).**
+
+**Sudáfrica — art. 12L de la Income Tax Act** (se registra aquí, en EMEA, por vocabulario de la KB):
+**no es un deber, es un INCENTIVO FISCAL**, extendido a ejercicios que terminen antes del
+**2031-01-01**. Artefacto: **informe de M&V firmado por profesional acreditado** ⚠️ (las fuentes
+discrepan: **SANEDI** o **SANAS**). ⇒ **el tier de M&V que esta KB ya cubre lo sirve sin trabajo
+nuevo.** 🔴 **Nigeria y Kenia: buscados y NO encontrados** deberes de SGE. **Golfo (SASO/GSO): SIN
+MEDIR en este plano** — deuda con tres pases.
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -5713,6 +5827,44 @@ de este pase: autonomía vendida como producto donde el deber de gobernanza aún
 
 🔴 **JAPÓN Y COREA: SIN MEDIR, SEGUNDA PASADA CONSECUTIVA.** El pase 40 lo declaró hueco y yo lo vuelvo a
 declarar. **No es cobertura; es deuda, y ya tiene dos pases.**
+
+
+### 🏭 El deber de gestión energética — APAC (added 2026-12-08, pase 42)
+
+**El umbral más laxo del plano está aquí, y es la región cuyas cifras MENOS se pudieron verificar.**
+
+**China — Ley de Conservación de Energía.** «**Unidad clave** de consumo de energía» = consumo anual
+**≥ 10.000 tce**, que convertido son **293,08 TJ/año** — **29× el umbral de auditoría de la UE**.
+Obligaciones: **informe anual de energía**, y la autoridad **puede ORDENAR una auditoría** a la
+unidad que carezca de sistema de control, no aplique las medidas o tenga baja eficiencia.
+🔵 **Nota de forma que importa:** aquí la auditoría **no es periódica, es DISCRECIONAL** — un deber
+condicionado, no calendarizado. **Eso cambia el producto: lo vendible es estar PREPARADO, no
+entregar en una fecha.**
+⚠️ **NO CITABLE:** que en 2026 el umbral baje a **5.000 tce**. Viene de **una sola fuente secundaria
+que CONTRADICE el texto legal**. Lo que sí aparece en fuentes de política es un aviso de la **NDRC
+(2024)** que extendió la supervisión a unidades de **≥5.000 tce** hacia finales de 2025, y una cifra
+de **>20.000 unidades** por encima de 5.000 tce. **Trátalo como política de supervisión, no como
+umbral legal.**
+
+**India — PAT → CCTS.** *Designated Consumers* notificados por el gobierno central tras auditoría de
+base del **BEE**, con **auditoría estatutaria firmada por auditor acreditado por el BEE**
+(reglamento de **2010** sobre modo e intervalos de auditoría energética). **En transición al
+Carbon Credit Trading Scheme**: los DC más intensivos en emisiones pasarían de metas de **SEC** a
+metas de **intensidad de GEI** con **certificados de carbono**.
+⚠️⚠️ **NO CITABLE, y es la deuda más grande de esta región:** los **umbrales por sector** (las guías
+comerciales dan **20.000** contra **30.000 toe** en siderurgia — y 30.000 toe son **1.256 TJ**, el
+umbral más laxo del plano); el **calendario PAT→CCTS**; si el primer ciclo de cumplimiento es
+**FY2025-26** o la primera evaluación **2027-28**; y la **penalización**. **Ninguna se verificó en
+notificación oficial.**
+
+🔴 **Japón y Corea: SIN MEDIR en este plano.** Japón tiene un régimen de informe obligatorio para
+grandes consumidores que **esta KB nunca ha medido**, y es la tercera pasada que se nomina. **Hueco
+declarado, no cobertura.**
+
+🟢 **Lo que APAC sí aporta, y es lo mejor del plano:** `MyEMS/myems` es **chino** (**776 ★ / 282
+forks**, push **2026-12-08**) y es **la única plataforma EnMS real que existe**. ⇒ **la oferta
+abierta de este plano la escribió la región con el umbral más laxo**, no la que tiene el deber más
+duro. 🔴 **Y su licencia prohíbe quitarle el logo (§194): no es marca blanca.**
 
 ### LATAM
 
@@ -7851,6 +8003,63 @@ clientes o matriz en la UE queda sujeto al **2027-12-02** del Anexo III igual qu
 encargo LATAM de este plano es cumplimiento EUROPEO ejecutado desde LATAM, más una base LGPD que ya es
 exigible hoy (`Receta 159`). No prometas un marco brasileño: no existe.**
 
+
+### 🏭 El deber de gestión energética — LATAM (added 2026-12-08, pase 42)
+
+🥇🥇🥇 **LATAM tiene DOS regímenes obligatorios de SGE basados en ISO 50001, uno de ellos estrenado
+hace DIEZ SEMANAS, y la CADENCIA DE REPORTE MÁS EXIGENTE DE TODO EL PLANO — 48 veces la europea.**
+**Es la tercera pasada consecutiva de la flota que falsifica «LATAM va detrás»** (education-p1076:
+Brasil 18 meses delante de Europa; automotive-p35: Brasil dos años antes que China y tres que
+EE. UU.; **aquí: México exige mensual donde la UE exige cada cuatro años, y North America no exige
+nada**). 📌 **DEJA DE COTIZARLO COMO SEGUIDOR.**
+
+**México — DACG de la CONUEE para los UPAC** (*usuarios de patrón de alto consumo*), publicadas en
+el **DOF el 2026-09-30**:
+
+| Elemento | Medido |
+|---|---|
+| Umbral | **> 45 GWh/año** de electricidad (= **162 TJ**) |
+| Registro | **15 días hábiles** desde la notificación de la CONUEE |
+| Sistema de gestión | **basado en ISO 50001**, cubriendo **≥ 80 %** del consumo total de la instalación |
+| Gobernanza | **responsable de gestión de la energía designado** como enlace con la CONUEE |
+| Reporte | 🔴 **MENSUAL**: volumen consumido **y grado de avance del SGE** |
+
+⚠️⚠️ **Las fuentes DISCREPAN sobre la exigibilidad:** una habla de obligación «en **2028**», otra de
+vigencia ya en **octubre de 2026**, otra de verificación de la CONUEE desde **junio de 2027**.
+**Todas secundarias; `dof.gob.mx` no fue alcanzable. NO cotizar fecha de sanción.** 🟢 **Lo citable y
+suficiente: el deber existe, es nuevo, pide ISO 50001 con cobertura del 80 %, y reporta MENSUAL.**
+
+🥇 **Por qué México es la mejor entrada comercial del plano entero:** el «**grado de avance del
+SGE**» no es un dato de consumo, es **el estado de un plan** — y entregarlo doce veces al año por
+instalación **no lo hace nadie a mano**. ⇒ **§195: es la única parte del plano que se compra como
+SUSCRIPCIÓN y no como proyecto** (Receta 165).
+
+**Chile — Ley 21.305 / CCGE.** El pase 32 ya ancló el umbral (**> 50 Tcal/año** = **209,34 TJ**), la
+**Resolución Exenta N.º 53 del 2026-08-07** y la **SEC** como fiscalizador: **no se repite aquí.**
+**Lo NUEVO de este pase:**
+- 🥇 **El deber pasó de «en vigor» a «ADJUDICADO»:** en **febrero de 2026** la **Corte Suprema
+  confirmó una multa de 500 UTM** impuesta por la SEC por **no reportar los consumos de 2022 y
+  2023**. ⇒ **el precio del incumplimiento ya es conocido.** ⚠️ Fuente secundaria.
+- 🔴 **Una cifra queda CERRADA COMO NO ESTABLECIBLE:** el pase 32 rechazó «**522** empresas añadidas
+  en 2026»; este pase encontró «**307** empresas obligadas» en otra fuente comercial. **Dos
+  secundarias que se contradicen ⇒ ninguna usable, y deja de ser pregunta abierta: no se resuelve
+  con prensa.**
+- ⚠️ **Secundario:** ventana de **30 días hábiles** para declarar si el SGE será **certificado o no
+  certificado**, y cobertura del **80 %** medida sobre consumo **total** (incluyendo **diésel y
+  gas**, no sólo electricidad).
+
+🥇 **El sustrato regional, y es una idea reutilizable en toda la flota:** `lexifina/chile-law`
+(**4 ★ / 1 fork**, push **2026-12-04**, ⚠️ aviso propio sobre textos de la Biblioteca del Congreso
+Nacional) modela el derecho chileno con **un commit por ley al entrar en vigor**. ⇒ **para un deber
+cuyo sujeto se RECALCULA cada año (CCGE, UPAC), un repositorio donde `git log` ES el calendario
+normativo vale más que un PDF.**
+
+🔴 **La asimetría de oferta de LATAM, medida y honesta:** `"Ley 21.305"` en
+`search/repositories` → **0**. En `search/code` → **62 ficheros**, y abiertos resultan ser **corpus
+de leyes, no software de cumplimiento** (más esta propia KB: §199). ⇒ **la frase correcta no es «hay
+tier» ni «no hay tier», es «no hay artefacto de cumplimiento, pero el TEXTO LEGAL es legible por
+máquina en corpus abiertos».** 🔴 **Brasil y Argentina: SIN MEDIR en este plano.** Hueco declarado.
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -9068,6 +9277,82 @@ medibles.**
    automática. **Y a los cinco heredados del pase 40, que siguen pendientes.**
 9. ⚠️ **ÁFRICA SUBSAHARIANA: decidir.** O se mide en el pase 42, o esta KB declara formalmente que no
    cubre la geografía y deja de nominarla. **Es la sexta pasada.**
+
+
+### 🏭 El deber de gestión energética — Global (added 2026-12-08, pase 42)
+
+**La tabla que ninguna de las seis jurisdicciones publica, y que es el primer entregable del plano
+(§196).** Convertida con factores de dominio público: **1 tce = 29,3076 GJ · 1 toe = 41,868 GJ ·
+1 Tcal = 4,1868 TJ · 1 GWh = 3,6 TJ**.
+
+| Jurisdicción | Instrumento | Umbral como lo escribe la norma | **En TJ/año** | Artefacto | Cadencia |
+|---|---|---|---|---|---|
+| **UE** | EED 2023/1791 art. 11(2) | **10 TJ** | **10,00** | auditoría + plan publicado | 4 años |
+| **UE** | EED 2023/1791 art. 11(1) | **85 TJ** | **85,00** | **SGE certificado por tercero** | mantenimiento |
+| **México** | DACG UPAC (DOF 2026-09-30) | **45 GWh** (electricidad) | **162,00** | SGE ISO 50001 ≥80 % + responsable | 🔴 **MENSUAL** |
+| **Chile** | Ley 21.305 (CCGE) | **50 Tcal** | **209,34** | SGE + reporte | anual |
+| **China** | Ley de Conservación de Energía | **10.000 tce** | **293,08** | informe anual; auditoría **ordenable** | anual / discrecional |
+| **India** ⚠️ | EC Act — PAT → CCTS | **~30.000 toe** (siderurgia) | **1.256,04** | auditoría estatutaria (auditor BEE) | por ciclo |
+| **Reino Unido** 🔴 | ESOS fase 4 | **NO es energía: plantilla/facturación** | — | notificación + plan firmado por consejo | 4 años |
+| **North America** | 50001 Ready | **ninguno** | — | autodeclaración | **voluntario** |
+| **Sudáfrica** | art. 12L Income Tax Act | **ninguno** (incentivo) | — | informe de M&V acreditado | por reclamación |
+
+***!!! **LA FRASE QUE VENDE EL PLANO, Y SÓLO SE PUEDE DECIR CON LA CONVERSIÓN HECHA: una planta de
+250 TJ/año está obligada en la UE (en los DOS niveles), obligada en México y obligada en Chile; NO
+es «unidad clave» en China, NO es *Designated Consumer* en la siderurgia india, y NO tiene ninguna
+obligación en North America. ~125× entre el umbral más inclusivo y el más laxo, y nadie lo ve porque
+cada norma lo escribe en otra unidad.*** !!!***
+⚠️ **La fila de India NO es cotizable** (guías comerciales que se contradicen: 20.000 vs 30.000 toe).
+⚠️ **Todas las fechas y umbrales son ATRIBUIDOS, no leídos:** `eur-lex.europa.eu`, `www.gov.uk` y
+`dof.gob.mx` dieron **HTTP 000 / ENOTFOUND**.
+
+**El censo del plano, en los DOS canales (§193), que es la primera vez que esta KB publica ambos:**
+
+| Término | `search/repositories` (repos) | `search/code` (ficheros) |
+|---|---|---|
+| `"energy audit"` | **544** | — |
+| `"ISO 50001"` | **61** | **15.296** (`README.md`: **227**) |
+| `"ISO50001"` | **25** | — |
+| `"energy efficiency directive"` | **2** | — |
+| `"EN 16247"` | **2** | — |
+| `"ESOS" energy` / `"Energy Savings Opportunity Scheme"` | **15** | **274** |
+| `"Ley 21.305"` | 🔴 **0** | **62** |
+| `"EnEfG"` | **5** | **13.280** ⚠️ ruido #45 |
+| `"50001 Ready"` | **4** | — |
+| `"PAT scheme" energy india` · `"designated consumer" energy` · `"SEC 50001"` · `"EED" "energy audit"` | **0 · 0 · 0 · 0** | — |
+
+🔴 **Puerta de forks (§186), tercera confirmación consecutiva y la más fuerte de la flota: 0 forks en
+36 de 36** filas del censo viejo (0–32 ★, mayoría `NULL`). **El único artefacto que la pasa no es de
+energía:** `ThomasMoreAI/legal-skills-open`, 156 ★ / 21 forks (§198).
+
+### Nominaciones para el `pase 43`
+
+1. 🥇🥇🥇 **RE-CENSAR LOS PLANOS PASADOS CON `search/code`, EMPEZANDO POR LOS QUE DECLARARON CERO.**
+   El §193 dice que una treintena de ceros de esta KB son lecturas de instrumento, no hechos de
+   población. **Es la tarea de mayor valor que tiene la KB ahora mismo** y es mecánica: para cada
+   plano con cero, repetir el término en el canal de código, **desduplicando por dueño (#46) y
+   excluyendo `-repo:gmilano/energy-kb` (§199)**. **Empieza por los dos más vendibles.**
+2. 🥇🥇🥇 **CONVERTIR EL DETECTOR DE JINETES (§194) EN BARRIDO DE TODA LA KB.** El instrumento ya
+   existe y está entregado en `compose/code/p42-threshold-and-rider/`. **Córrelo sobre cada URL de
+   GitHub que esta KB cita con licencia declarada** y publica la lista de desacuerdos
+   API-contra-bytes. **Ya sabemos que hay al menos uno falso-limpio con 156 ★.**
+3. 🥇🥇 **MEDIR LOS UMBRALES PROPIOS DEL `EnEfG` ALEMÁN.** Alemania es el mercado industrial más
+   grande de la UE, sus corpus legales están abiertos y al día, y **esta KB no tiene sus cifras**.
+   Es una lectura y desbloquea el cliente europeo típico.
+4. 🥇🥇 **¿TIENE API `ORNL-AMO/AMO-Tools-Desktop`?** Decide si la suite oficial del DOE se puede
+   orquestar desde un agente o es sólo UI de escritorio. **Es la diferencia entre una receta de
+   North America y ninguna.**
+5. 🥇 **DESPLEGAR `MyEMS` Y CONTRASTARLO CLÁUSULA POR CLÁUSULA CONTRA ISO 50001**, y **preguntar al
+   titular si concede excepción de marca**. Las dos cosas deciden si el plano tiene plataforma.
+6. 🥇 **JAPÓN Y COREA**, tercera pasada sin pagar, y **Brasil y Argentina** en este plano. **India en
+   fuente primaria** (notificaciones del BEE y de la CERC) para cerrar umbrales y calendario CCTS.
+7. 🔵 **EXTENDER §187 A `CC-BY-4.0`**, que sigue sin pagar (nominación 8 del pase 40, 5 del 42).
+   **MPL-2.0 queda cerrada en este pase.**
+8. 🔵 **ABRIR `issue` DE UNA LÍNEA A `rsalehin/iso50001-mcp`** preguntando si acepta añadir un
+   `LICENSE`: es **el único servidor MCP de ISO 50001 que existe** y hoy es inusable por eso.
+   **Y a los heredados de los pases 40–42, que siguen pendientes.**
+9. ⚠️ **DECIDIR SOBRE CANADÁ**, que este pase declaró sin medir, antes de que se convierta en la
+   nominación perpetua que fue África durante seis pases.
 
 ## Posicionamiento Globant
 

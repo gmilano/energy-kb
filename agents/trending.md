@@ -9,6 +9,116 @@ updated: 2026-12-08
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-08 — pase 42 (**el obligado es la FÁBRICA DEL CLIENTE, por primera vez en 42 pases — y el censo de los 42 estaba leyendo un canal que NO LEE READMEs: la plataforma del plano tiene 776 ★ y estaba AUSENTE de los 61 resultados**)
+
+**Plano del pase:** la obligación de **implantar un sistema de gestión de la energía y auditar el
+consumo** para grandes consumidores industriales. **Directiva (UE) 2023/1791 art. 11** (EMEA),
+**ESOS fase 4** (UK), **DACG UPAC de la CONUEE** (México, DOF **2026-09-30**), **Ley 21.305/CCGE**
+(Chile), **Ley de Conservación de Energía** (China), **PAT → CCTS** (India), **art. 12L** (Sudáfrica).
+
+### 🥇🥇🥇 El deber cambió de OBLIGADO, y con él cambia a quién se le vende
+
+Cuarenta y un planos obligaban a una *utility*, un TSO/DSO, un fabricante, un poseedor de datos o al
+operador de un agente. **Este obliga a una FÁBRICA que consume por encima de un umbral** — la base
+de clientes industriales que Globant **ya tiene**. ⇒ **§197: el interlocutor deja de ser el
+departamento de regulación de una energética y pasa a ser el director de planta de una cuenta
+existente.** El deber es un **gancho de entrada a una cuenta viva**, no una venta a un sector nuevo.
+
+### 🥇🥇🥇 §195 — Lo que decide si esto es un PROYECTO o un PRODUCTO no es el umbral: es la CADENCIA
+
+Medido jurisdicción por jurisdicción, y es la asimetría más explotable que ha dado esta KB:
+
+| Jurisdicción | Instrumento | Cadencia del entregable |
+|---|---|---|
+| **México (UPAC)** | DACG CONUEE, DOF **2026-09-30** | 🔴 **MENSUAL** (volumen consumido + grado de avance del SGE) |
+| Chile (CCGE) | Ley 21.305 | **Anual** |
+| China | Ley de Conservación de Energía | **Anual** |
+| UE (>10 TJ) | EED art. 11(2) | **Cada 4 años** |
+| Reino Unido | ESOS, fase 4 | **Cada 4 años** (+ plan y actualizaciones de progreso) |
+| North America | 50001 Ready | **Voluntario** |
+
+***!!! §195 — UNA OBLIGACIÓN CUATRIENAL SE COMPRA COMO CONSULTORÍA; UNA OBLIGACIÓN MENSUAL SE
+COMPRA COMO SOFTWARE. El umbral dice A QUIÉN le vendes; la CADENCIA dice QUÉ le vendes y cómo se
+factura. Pregunta por la cadencia antes de dimensionar nada.** !!!***
+🥇 **Y la cadencia mensual la tiene LATAM, no Europa.** México pide **48 veces más** entregas que la
+UE en el mismo cuatrienio. **Un informe cada cuatro años lo hace un consultor con una hoja de
+cálculo; doce al año, por instalación, con grado de avance, no lo hace nadie a mano.**
+
+### 🥇🥇 §196 — Cinco jurisdicciones, CINCO UNIDADES FÍSICAS distintas para el mismo umbral, y 125× de dispersión
+
+Convertido con factores de dominio público (1 tce = 29,3076 GJ · 1 toe = 41,868 GJ · 1 Tcal =
+4,1868 TJ · 1 GWh = 3,6 TJ):
+
+| Jurisdicción | Umbral como lo escribe la norma | En TJ/año |
+|---|---|---|
+| UE — auditoría, art. 11(2) | **10 TJ** | **10,00** |
+| UE — SGE certificado, art. 11(1) | **85 TJ** | **85,00** |
+| México — UPAC (electricidad) | **45 GWh** | **162,00** |
+| Chile — CCGE | **50 Tcal** | **209,34** |
+| China — unidad clave | **10.000 tce** | **293,08** |
+| India — DC siderurgia ⚠️ *secundario* | **30.000 toe** | **1.256,04** |
+
+***!!! §196 — EL MISMO OBLIGADO NO EXISTE EN DOS REGIONES. Una planta de 250 TJ/año está obligada
+en la UE (en los DOS niveles), obligada en México y obligada en Chile; NO es «unidad clave» en China
+y NO es *Designated Consumer* en la siderurgia india. La dispersión entre el umbral más inclusivo y
+el más laxo es de ~125×, Y NADIE LO VE porque cada norma lo escribe en una unidad distinta.** !!!***
+⇒ **El primer entregable del plano no es software: es una tabla de conversión.** Es barata, es
+aritmética de dominio público, y **ningún proveedor la publica** porque cada uno vende en una región.
+⚠️ **El Reino Unido NO está en la tabla a propósito: ESOS no cualifica por energía, cualifica por
+PLANTILLA/facturación** — un eje incompatible con los otros cinco (ver `intel/market.md`, EMEA).
+
+### 🥇🥇 El censo del deber, y la inversión de la ley de censos de esta propia KB
+
+| Término | `search/repositories` | `search/code` |
+|---|---|---|
+| `"energy audit"` (sustantivo común) | **544** | — |
+| `"ISO 50001"` (número de norma voluntaria) | **61** | **15.296 ficheros** |
+| `"energy efficiency directive"` (instrumento vinculante) | **2** | — |
+| `"EED" "energy audit"` | **0** | — |
+| `"Ley 21.305"` (Chile) | 🔴 **0** | **62 ficheros** |
+| `"Energy Savings Opportunity Scheme"` (UK) | 15 (`"ESOS" energy`) | **274 ficheros** |
+| `"PAT scheme" energy india` · `"designated consumer" energy` · `"SEC 50001"` | **0 · 0 · 0** | — |
+
+📌 **La regla de automotive-p35 («el sustantivo común encuentra CAPACIDAD, el número encuentra
+CUMPLIMIENTO») se cumple y gana un TERCER PELDAÑO en medio:** el **número de una norma VOLUNTARIA**
+(61) no mide ni capacidad ni cumplimiento — mide **certificabilidad**, y es donde se acumulan los
+repos de estudiante. **Y los tres peldaños sólo se ven si los cuentas en el mismo canal.**
+🔴 **El cero de LATAM es el que importa:** en el canal que esta KB usó 42 veces, el deber chileno
+devuelve **0** y la KB habría escrito «LATAM no tiene tier abierto». **En el canal de código tiene
+62 ficheros** — y al abrirlos resulta que son **corpus de leyes, no software de cumplimiento**.
+⇒ **la lectura honesta no es «hay tier» ni «no hay tier», es «no hay artefacto de cumplimiento, pero
+el TEXTO LEGAL es legible por máquina en corpus abiertos», que es una tercera cosa y se vende
+distinto.**
+
+### 🥇 La puerta de forks, tercera confirmación consecutiva y la más fuerte: **0 forks en 36 de 36**
+
+Las 36 filas de `"ISO 50001"` + `"ISO50001"` por estrellas: **0–32 ★**, casi todas a 0 ★, mayoría
+`NULL`, **cero forks en las 36**. El pase 40 propuso el §186, el pase 41 midió 0/10, **aquí 0/36**.
+🔴 **Y el más estrellado de los 61 (`forestecho66/Awesome-german-energy-compliance`, 32 ★) no tiene
+fichero de licencia**: 8 rutas sondeadas, 404 en todas. **El techo del canal viejo es intocable.**
+🟢 **El único artefacto del plano que PASA la puerta no es de energía:** `ThomasMoreAI/legal-skills-open`,
+**156 ★ / 21 forks**, Apache-2.0 (⚠️ mutilada, ver `repos/trending.md`), con
+`de/energy/skills/industriekunden/SKILL.md` dentro ⇒ **§198: censa el dominio JURÍDICO del deber,
+no sólo el industrial.**
+
+### 🔴 Huecos de este pase, DECLARADOS (el silencio se lee igual que la cobertura)
+
+- **Japón y Corea: SIN MEDIR** en este plano. Deuda con tres pases (nominación 7 del pase 42).
+- **India:** los umbrales de *Designated Consumer* **no se verificaron en fuente primaria** y las
+  guías comerciales **se contradicen** (20.000 vs 30.000 toe para siderurgia). **No cotizar.**
+- **Alemania (EnEfG):** el instrumento existe y sus corpus están abiertos, pero **no leí sus
+  umbrales propios** (la transposición alemana usa sus propias cifras, no las de la Directiva).
+- **MyEMS no se desplegó** ni se contrastó cláusula por cláusula contra ISO 50001.
+- 🟢 **ÁFRICA SUBSAHARIANA: nominación 9 del pase 42, PAGADA en forma de decisión.** Buscado:
+  Sudáfrica, Nigeria, Kenia. **Encontrado: Sudáfrica tiene el art. 12L de la Income Tax Act,
+  extendido hasta ejercicios que terminen antes del 2031-01-01 — pero es un INCENTIVO FISCAL, no un
+  deber de SGE**, y su artefacto de cumplimiento es un **informe de M&V firmado por un profesional
+  acreditado** (⚠️ las fuentes discrepan sobre si acredita **SANEDI** o **SANAS**). **No encontré
+  deber de SGE obligatorio en Sudáfrica, Nigeria ni Kenia.** ⇒ **Para ESTE plano África no es un
+  hueco: es otra CLASE DE INSTRUMENTO.** Y tiene una consecuencia útil: **el tier de M&V que esta KB
+  ya cubre (`CalTRACK` 22, `IPMVP` 18, `eemeter` 6) es directamente reutilizable para el 12L**, que
+  es la primera vez que la cobertura heredada de esta KB sirve a una geografía nueva sin trabajo nuevo.
+
 ## 2026-12-08 — pase 41 (**el deber se mudó AL AGENTE: por primera vez en 41 pases lo regulado no es un dato ni un fichero, sino si la máquina PUEDE ACTUAR — y la rodaja eléctrica del deber son 0 repos sobre 2.851**)
 
 **Plano del pase:** la **gobernanza obligatoria de la IA en la operación eléctrica** — **Anexo III,

@@ -5724,3 +5724,171 @@ tiene número (`PL 2338` → 6). **North America tiene una GUÍA sin número y A
 identificador** ⇒ **su censo de cumplimiento no es cero: es IMPOSIBLE DE FORMULAR.** 📌 **Dilo así en la
 propuesta. «No encontramos repositorios» y «el deber no admite censo» son afirmaciones distintas, y la
 segunda es la honesta en dos de las cuatro regiones de este plano.**
+
+## T278 — 🥇🥇🥇 **§193: EL CENSO DE ESTA KB LLEVABA 42 PASES LEYENDO UN CANAL QUE NO LEE READMEs** (pase 42, 2026-12-08)
+
+`gh api search/repositories` —canal único de **todos** los censos de esta KB— indexa nombre,
+descripción y *topics*, **no el contenido de los ficheros**. Medido sobre el mismo término en el
+mismo minuto: `"ISO 50001"` → **61 repos** en `search/repositories` contra **15.296 ficheros** en
+`search/code` (**227** de ellos `README.md`). **La prueba:** `MyEMS/myems` —**776 ★, 282 forks**, la
+única plataforma real del plano— menciona `ISO 50001` en su README y está **AUSENTE de los 61**
+(verificado pidiendo las 61 filas y filtrando).
+⇒ **Un censo en `search/repositories` no mide «cuántos artefactos abiertos atacan el deber»; mide
+«cuántos se BAUTIZAN con el término del deber».** El software real se nombra por su **función**.
+📌 **Esto no invalida las conclusiones comerciales de los 41 pases** —lo que no se describe por el
+deber tampoco es producto de cumplimiento— **pero sí convierte «no hay tier abierto» en «no hay
+tier abierto que se NOMBRE por el deber»**. ⚠️ **Las dos cifras no son comparables: una cuenta
+REPOS y la otra FICHEROS.**
+
+## T279 — 🥇🥇🥇 **§194: LA CONSTANTE DE LICENCIA DEJÓ DE SER UN TROFEO Y ENCONTRÓ DOS DEFECTOS REALES EN DIRECCIONES OPUESTAS** (pase 42, 2026-12-08)
+
+Cinco pases de la flota anclaron constantes de licencia y cada medición terminaba en «se
+reproduce». **Este pase es el primero en que la constante PILLA algo:**
+**(a)** `MyEMS/myems` (776 ★) = **MIT canónica + 96 B** de `ADDITIONAL CONDITIONS` que **prohíben
+quitar el logo** → la API dice `NOASSERTION` y **acierta**.
+**(b)** `ThomasMoreAI/legal-skills-open` (156 ★, 21 forks) = **11.314 B contra los 11.357 B
+canónicos**, con **43 B borrados dentro de la cláusula 6 (Trademarks)**: faltan las palabras
+`reasonable and customary use in` → **la API dice `Apache-2.0` y se equivoca.**
+⇒ **El campo `license` falla en las dos direcciones, y el fallo peligroso es el SILENCIOSO: una
+cláusula añadida cambia el SPDX; una RESTA dentro de una cláusula lo CONSERVA.** La única sonda que
+lo ve es el byte contra la constante de la familia.
+⚠️ **No afirmo intención ni efecto jurídico del borrado. Lo medido es que el fichero no es la
+canónica y que la API dice que sí.**
+
+## T280 — 🥇🥇🥇 **§195: LA CADENCIA DEL DEBER, NO SU UMBRAL, DECIDE SI EL ENTREGABLE ES CONSULTORÍA O PRODUCTO** (pase 42, 2026-12-08)
+
+México (**DACG UPAC**, DOF 2026-09-30) exige reporte **MENSUAL** de consumo y de grado de avance del
+SGE. Chile y China, **anual**. La UE y el Reino Unido, **cada cuatro años**. North America,
+**voluntario**. ⇒ **México pide 48 entregas donde la UE pide una.**
+***Un informe cuatrienal lo hace un consultor con una hoja de cálculo y se factura como proyecto;
+doce al año por instalación, con grado de avance, no lo hace nadie a mano y se factura como
+suscripción.*** 📌 **Pregunta la cadencia antes de dimensionar.** 🥇 **Y la cadencia dura la tiene
+LATAM, no Europa.**
+
+## T281 — 🥇🥇 **§196: CINCO JURISDICCIONES, CINCO UNIDADES FÍSICAS, 125× DE DISPERSIÓN — Y EL REINO UNIDO NO USA ENERGÍA** (pase 42, 2026-12-08)
+
+Convertido con factores de dominio público: UE **10 TJ** (auditoría) y **85 TJ** (SGE) · México
+**45 GWh = 162 TJ** · Chile **50 Tcal = 209,34 TJ** · China **10.000 tce = 293,08 TJ** · India
+**30.000 toe = 1.256,04 TJ** (⚠️ secundario). **Una planta de 250 TJ/año está obligada en la UE,
+México y Chile; NO es «unidad clave» en China ni *Designated Consumer* en la siderurgia india.**
+⇒ **El umbral más inclusivo y el más laxo distan ~125×, y nadie lo ve porque cada norma usa otra
+unidad.** 🔴 **Y el Reino Unido rompe el eje: ESOS cualifica por PLANTILLA/facturación, no por
+energía** ⇒ ninguna calculadora única responde «¿estoy obligado?» en las seis jurisdicciones.
+🟢 **El primer entregable del plano es por tanto ARITMÉTICA, es barata, y ningún proveedor la
+publica porque cada uno vende en una sola región.**
+
+## T282 — 🥇🥇 **§197: PRIMER PLANO EN 42 PASES CUYO OBLIGADO ES EL CLIENTE DE GLOBANT, NO EL PROVEEDOR DEL CLIENTE** (pase 42, 2026-12-08)
+
+Los 41 planos anteriores obligaban a una *utility*, un TSO/DSO, un fabricante, un poseedor de datos
+o al operador de un agente. **Este obliga a una fábrica que consume por encima de un umbral.** ⇒
+**el interlocutor deja de ser el área de regulación de una energética y pasa a ser el director de
+planta de una cuenta industrial que Globant probablemente ya tiene.** El deber es **gancho de
+entrada a una cuenta viva**, no venta a un sector nuevo. 📌 **Y el obligado se define por una
+LECTURA DE CONTADOR**, no por sector ni plantilla — por eso es calculable (T281).
+
+## T283 — 🥇🥇 **EL REGULADOR PUBLICÓ SU PROPIA APLICACIÓN DE CUMPLIMIENTO, EN APACHE-2.0, Y ESTA KB NO PODÍA VERLA** (pase 42, 2026-12-08)
+
+`UKGovernmentBEIS/esos` — **Apache-2.0** (11.357 B `c71d239df917`), **3 ★**, push **2026-12-07**:
+el código de la aplicación por la que el obligado **notifica** el cumplimiento de ESOS. Y
+`ORNL-AMO/AMO-Tools-Desktop` (MEASUR, **53 ★ / 24 forks**, push **2026-12-08**), la suite de
+evaluación industrial del **DOE/ORNL**, bajo una **licencia propia de UT-Battelle** autodenominada
+*«OPEN SOURCE LICENSE (Permissive)»* (2.217 B) — por eso la API dice `NOASSERTION`.
+⇒ **Primera vez en esta KB que REGULADOR y OBLIGADO pueden usar el mismo repositorio como
+especificación compartida**, lo que convierte el entregable en **interoperabilidad contra un
+contrato conocido** en vez de adivinanza. 🔴 **Tres estrellas**: el artefacto más autoritativo del
+plano es también de los menos visibles.
+
+## T284 — 🥇 **§198: LA CAPA AGÉNTICA DE UN DEBER ENERGÉTICO VIVE EN UN REPO LEGAL, NO EN UNO DE ENERGÍA** (pase 42, 2026-12-08)
+
+De los siete artefactos agénticos/fundacionales del plano, **sólo uno pasa la puerta de forks**:
+`ThomasMoreAI/legal-skills-open`, **156 ★ / 21 forks**, que se describe como *«Open library of legal
+AI skills (SKILL.md)»* y lleva el deber energético alemán dentro, en
+`de/energy/skills/industriekunden/SKILL.md`. Los dos que **sí** se nombran por la energía
+(`rsalehin/iso50001-mcp`, `dungnotnull/industrial-waste-heat-recovery-agent-skill`) tienen **0 forks
+los dos**. ⇒ **Cuando el deber recae sobre una EMPRESA y no sobre un ACTIVO, su capa agéntica se
+escribe en el dominio JURÍDICO. Censa el dominio legal del deber además del industrial.**
+
+## T285 — 🥇🥇 **LA ÚNICA PLATAFORMA VIVA DEL PLANO NO SE PUEDE MARCAR BLANCA, Y ROMPE UNA SERIE DE 23 PASES** (pase 42, 2026-12-08)
+
+Veintitrés pases de `verticals/solutions.md` concluyeron *«no existe ERP de utility abierto»* y la
+vertical terminaba siendo siempre algo que **no** era una plataforma. **Aquí la plataforma existe**
+—`MyEMS/myems`, **776 ★ / 282 forks**, push del 2026-12-08— **y el bloqueo cambió de naturaleza: ya
+no es «no hay nada que forkear», es «hay algo que forkear y su licencia prohíbe borrar su marca».**
+⇒ **Pregunta al cliente ANTES de proponerlo: ¿acepta la marca MyEMS visible en producción?** Si
+necesita marca propia, **el sustrato del plano no es MyEMS** y hay que construir la alternativa.
+⚠️ **No desplegué MyEMS ni contrasté su cobertura contra las cláusulas de ISO 50001.**
+
+## T286 — ⚠️ **«EMS» NOMBRA DOS COSAS INCOMPATIBLES Y LA MÁS ESTRELLADA ES LA QUE NO SIRVE** (pase 42, 2026-12-08)
+
+`OpenEMS/openems` tiene **1.657 ★ y 723 forks** —más que MyEMS en las dos cifras— y **no sirve a
+este deber**: es un EMS de **dispositivo/DER** (baterías, inversores, cargas locales). El deber pide
+un sistema de gestión **ORGANIZATIVO**: usos significativos, línea base, indicadores, plan de mejora
+y revisión por la dirección. 📌 **Un pase que ordene por estrellas sin leer la descripción propondrá
+OpenEMS para ISO 50001 y entregará un controlador de baterías.** Y es **AGPL-3.0**, lo que además lo
+manda al contenedor aislado de la regla de arquitectura.
+
+## T287 — 🥇 **EL NIVEL DE AUDITORÍA DE LA UE YA VENCIÓ HACE DOS MESES Y EL DE SGE VENCE EN DIEZ** (pase 42, 2026-12-08)
+
+**Directiva (UE) 2023/1791, art. 11**, con transposición debida el **2025-10-11**: las empresas por
+encima de **10 TJ** sin sistema de gestión debían tener **auditoría energética el 2026-10-11**
+—**ya pasó**, y se repite al menos cada **4 años**—; las que superan **85 TJ** deben tener un
+**sistema de gestión certificado por un organismo independiente el 2027-10-11**. ⚠️⚠️ **Las fuentes
+secundarias INTERCAMBIAN estas dos fechas con frecuencia: no se las atribuyas al revés a un
+cliente.** ⚠️ **Atribuido, no leído:** `eur-lex.europa.eu` dio **HTTP 000**; la transposición
+nacional puede diferir, y **no leí los umbrales propios del `EnEfG` alemán**.
+
+## T288 — 🥇🥇 **MÉXICO ESTRENÓ EL DEBER HACE DIEZ SEMANAS Y ES EL MÁS EXIGENTE DEL PLANO** (pase 42, 2026-12-08)
+
+**DACG de la CONUEE publicadas en el DOF el 2026-09-30** para los **UPAC** (*usuarios de patrón de
+alto consumo*): umbral de **>45 GWh/año** de electricidad; **registro en 15 días hábiles** desde la
+notificación; **sistema de gestión basado en ISO 50001 cubriendo ≥80 %** del consumo total de la
+instalación; **responsable de gestión de la energía designado** como enlace con la CONUEE; y
+**reporte MENSUAL** de volumen consumido y de avance del SGE. ⚠️ **Las fuentes DISCREPAN sobre el
+calendario**: una habla de obligación «en 2028», otra de vigencia ya en octubre de 2026, otra de
+verificación de la CONUEE a partir de **junio de 2027**. **Todas secundarias; `dof.gob.mx` no fue
+alcanzable. NO cotizar una fecha de exigibilidad.** 🟢 **Lo que sí es citable y basta para vender:
+el deber existe, es nuevo, y su cadencia es mensual.**
+
+## T289 — 🥇 **CHILE PASÓ DE «EN VIGOR» A «ADJUDICADO»: HAY MULTA CONFIRMADA POR LA CORTE SUPREMA** (pase 42, 2026-12-08)
+
+El pase 32 ancló la Ley **21.305** y el umbral **CCGE > 50 Tcal**, con la **Resolución Exenta N.º 53
+(2026-08-07)** y la **SEC** como fiscalizador. **Lo nuevo de este pase:** en **febrero de 2026** la
+**Corte Suprema confirmó una multa de 500 UTM** impuesta por la SEC a una empresa por **no reportar
+sus consumos de 2022 y 2023**. ⇒ **el deber dejó de ser nominal: está adjudicado y el precio del
+incumplimiento es conocido.** 🔴 **Y una cifra queda CERRADA COMO NO ESTABLECIBLE:** el pase 32
+rechazó «522 empresas añadidas en 2026» por no verificable; este pase encontró **307 empresas
+obligadas** en otra fuente comercial. **Dos secundarias que se CONTRADICEN ⇒ ninguna es usable, y
+deja de ser una pregunta abierta: no se resuelve con prensa.** ⚠️ La multa también es secundaria.
+
+## T290 — 🔴 **ÁFRICA SUBSAHARIANA, DECIDIDA: NO ES UN HUECO, ES OTRA CLASE DE INSTRUMENTO** (pase 42, 2026-12-08)
+
+Nominación 9 del pase 42, **pagada en forma de decisión tras seis pases nominándola**. Buscado:
+Sudáfrica, Nigeria, Kenia. **Encontrado:** Sudáfrica tiene el **art. 12L de la Income Tax Act**,
+**extendido hasta ejercicios que terminen antes del 2031-01-01**, cuyo artefacto de cumplimiento es
+un **informe de medición y verificación firmado por un profesional acreditado** (⚠️ las fuentes
+discrepan sobre si acredita **SANEDI** o **SANAS**). **No encontré deber de SGE obligatorio en
+ninguno de los tres países.** ⇒ **Para este plano África no falta: tiene un INCENTIVO FISCAL, no un
+deber.** 🟢 **Y eso la vuelve servible sin trabajo nuevo: el tier de M&V que esta KB ya cubre
+(`CalTRACK` 22 menciones, `IPMVP` 18, `eemeter` 6) es exactamente lo que el 12L exige.** Primera
+vez que la cobertura heredada de esta KB sirve a una geografía nueva sin construir nada.
+
+## T291 — 🔴🔴 **§199: ESTA KB YA ES VISIBLE PARA SU PROPIO INSTRUMENTO, Y EL SESGO CRECE CON EL TRABAJO ACUMULADO** (pase 42, 2026-12-08)
+
+`search/code` con `"Ley 21.305"` devuelve **`gmilano/energy-kb`**: la prosa de un pase anterior,
+contada como evidencia de mercado. **Verificado en el clon: el término aparece en seis sitios de
+esta KB.** ⇒ **Todo censo en el canal de código debe excluir `-repo:gmilano/energy-kb` y los otros
+once KB de la flota.** Es la **primera vez en 42 pases que el instrumento alcanza al observador**, y
+es consecuencia **directa** de la mejora del §193. ⚠️ **Y empeora con el tiempo: cuanto más completa
+la KB, más se contamina su propio censo.**
+
+## T292 — 🔵 **EL TERCER PELDAÑO DEL CENSO: LA NORMA VOLUNTARIA NO MIDE NI CAPACIDAD NI CUMPLIMIENTO** (pase 42, 2026-12-08)
+
+automotive-p35 estableció que **el sustantivo común encuentra CAPACIDAD y el número de instrumento
+encuentra CUMPLIMIENTO**. Medido aquí en un solo canal: `"energy audit"` → **544** ·
+`"ISO 50001"` → **61** · `"energy efficiency directive"` → **2** · `"EED" "energy audit"` → **0**.
+⇒ **Hay un peldaño INTERMEDIO que la regla no tenía: el número de una norma VOLUNTARIA Y
+CERTIFICABLE, que mide CERTIFICABILIDAD** — y es donde se amontonan los repos de estudiante
+(**0 forks en 36 de 36**, 0–32 ★, mayoría `NULL`). 📌 **Los tres peldaños sólo se comparan si se
+cuentan en el MISMO canal.** 🔴 **Y el más estrellado de los 61 no tiene fichero de licencia**
+(`forestecho66/Awesome-german-energy-compliance`, 32 ★, 8 rutas sondeadas): **el techo del canal
+viejo es legalmente intocable.**

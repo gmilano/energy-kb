@@ -9,6 +9,169 @@ updated: 2026-12-08
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-08 — pase 42 (**la constante de licencia de la flota dejó de ser un trofeo y pasó a ser un DETECTOR: pilló Apache-2.0 MUTILADA en un repo de 156 ★ que la API reporta limpio, y MIT con 96 B de cláusula añadida en la plataforma del plano — el campo `license` falla en las DOS direcciones** — y `curl -sI` NO estaba muerto: llevábamos nueve pases midiendo el MÉTODO cuando la variable era el HOST)
+
+**Metrología de licencias, series de ruido y correcciones de instrumento del pase 42** (plano: el
+deber de implantar un sistema de gestión de la energía y auditar el consumo en grandes consumidores
+industriales).
+
+### 🥇🥇🥇 §194 — La constante no sirve para confirmarse a sí misma: sirve para medir el RESIDUO
+
+Cinco pases de la flota (education-p1076, automotive-p1078, energy 40/41 y éste) han ido anclando
+constantes de licencia. **Hasta hoy el resultado de cada medición era «la constante se reproduce».
+Este pase es el primero en que la constante ENCUENTRA UN DEFECTO REAL**, y encuentra dos, en
+direcciones opuestas:
+
+| Repo | ★ / forks | Lo que dice la API | Lo que dicen los bytes | Residuo |
+|---|---|---|---|---|
+| `MyEMS/myems` | **776 / 282** | `NOASSERTION` ✅ **acierta** | MIT canónica (núcleo → **1.020 B `fe2a9817987f`**) **+ 96 B** | 🔴 **CLÁUSULA AÑADIDA**: `YOU MAY NOT REMOVE OR MODIFY THE "MyEMS" LOGO OR COPYRIGHT INFORMATION.` |
+| `ThomasMoreAI/legal-skills-open` | **156 / 21** | `Apache-2.0` 🔴 **se equivoca** | **11.314 B** `a0a36f656691` — la canónica tiene **11.357 B** | 🔴 **43 B BORRADOS DENTRO DE LA CLÁUSULA 6 (Trademarks)** |
+
+**El borrado, localizado al carácter** (primera divergencia en el carácter 7.051 del texto colapsado):
+
+```
+canónica : ...except as required for reasonable and customary use in describing the origin of the Work...
+este repo: ...except as required for                           describing the origin of the Work...
+```
+
+**Faltan exactamente las palabras `reasonable and customary use in`.**
+
+***!!! §194 — EL CAMPO `license` DE LA API FALLA EN LAS DOS DIRECCIONES, Y EL FALLO QUE IMPORTA
+COMERCIALMENTE ES EL SILENCIOSO. Una cláusula AÑADIDA cambia el SPDX a `NOASSERTION` y al menos
+grita. Una RESTA DENTRO de una cláusula CONSERVA el SPDX: el emparejador es difuso, y todo escáner
+del mundo reportará «Apache-2.0 limpio». **La única sonda que lo ve es el recuento de bytes contra
+la constante de la familia** — es decir, el programa de anclaje de constantes de la flota, que hasta
+hoy sólo se había confirmado a sí mismo.** !!!***
+⚠️⚠️ **LO QUE NO AFIRMO:** no sé si el borrado es **deliberado**, un **borrador antiguo** de Apache
+o un accidente de copiado; **no evalué su efecto jurídico** (son 43 B en la cláusula de marcas, no
+en la de patentes ni en la de concesión). **Lo medido es que el fichero NO es la canónica y que la
+API dice que sí.** La lectura legal es trabajo de abogado, no de este pase.
+📌 **Receta operativa, y cuesta un minuto:** colapsa los blancos, compara la longitud con la
+constante de la familia, y **si no coincide, localiza la primera divergencia por carácter.** Las
+constantes que ya tiene la flota: **MIT 1.020 B `fe2a9817987f`** · **Apache-2.0 11.357 B crudos
+`c71d239df917` / 10.221 B colapsados `0ffddef9e48f`** · **MPL-2.0 15.565 B colapsados `a7fae6cb34ec`**.
+
+### 🥇🥇 §187 extendida a MPL-2.0 — **nominación 5 del pase 42, PAGADA** — y reproduce la constante de automotive desde un TERCER dueño
+
+`michaelbmuller/50001-ready-guidance-2018` (MPL-2.0): **16.725 B crudos → 15.565 B / `a7fae6cb34ec`**
+colapsada. automotive-p1078 midió `esmini/esmini` (**16.726 B**) y `pyoscx/scenariogeneration`
+(**16.776 B**) y las dos convergían a **15.565 B / `a7fae6cb34ec`**. ⇒ **tres dueños, dos
+industrias, TRES longitudes crudas distintas (16.725 / 16.726 / 16.776), UNA identidad colapsada,
+cero residuo.** 🟢 **La nominación pedía MPL-2.0 y CC-BY-4.0; MPL-2.0 queda cerrada. CC-BY-4.0
+sigue SIN PAGAR** (no apareció en este plano).
+
+### 🥇🥇 Constante Apache-2.0 COLAPSADA, nueva: **10.221 B / `0ffddef9e48f`** — y por qué Apache es estable y MIT no
+
+`UKGovernmentBEIS/esos` y `meramzerrouki-lang/ISO50001`: **11.357 B crudos `c71d239df917`** los dos,
+**10.221 B colapsados `0ffddef9e48f`** los dos. Con `ml-energy/zeus` (pase 41),
+`autowarefoundation/autoware` y `ethyca/fides` + `walt-id/waltid-identity`: **seis dueños, cuatro
+industrias, una constante — y uno de los dueños es un MINISTERIO.**
+
+**Y aquí está la explicación estructural que la flota no tenía.** MIT dio en este mismo plano
+**cuatro longitudes crudas** (1.063 · 1.068 · 1.100 · 1.158) y **todas** normalizan a 1.020 B.
+Apache dio **una sola** longitud cruda en seis dueños. ⇒ ***!!! **APACHE-2.0 NO LLEVA CAMPO DE
+TITULAR DENTRO DEL CUERPO DE LA LICENCIA** (el *copyright* va al `NOTICE` y a las cabeceras);
+**MIT EMPOTRA la línea de titular en el texto.** Por eso una familia es estable al byte entre dueños
+y la otra no puede serlo. **Antes de anclar una constante de una familia nueva, pregunta si su texto
+tiene campos variables dentro: si los tiene, la constante SÓLO puede existir normalizada.*** !!!***
+
+### 🥇🥇🥇 CORRECCIÓN DE CANAL QUE LLEVA NUEVE PASES MAL ESCRITA: **`curl -sI` no está muerto**
+
+Esta KB ha escrito nueve veces *«`curl -sI` → 403, enésimo pase consecutivo muerto»*. **Medí los dos
+métodos EN PAREJA, sobre los mismos seis hosts, en el mismo minuto:**
+
+| Host | `curl -sI` | `curl -s -o F -w` | ¿Coinciden? |
+|---|---|---|---|
+| `raw.githubusercontent.com` | **200** | **200** | ✅ |
+| `github.com` | **403** | **403** | ✅ |
+| `eur-lex.europa.eu` | 000 | 000 | ✅ |
+| `www.iea.org` | 000 | 000 | ✅ |
+| `www.nerc.com` | 000 | 000 | ✅ |
+| `api.github.com` | **400** | **200** | 🔴 **NO** |
+
+***!!! **LOS DOS MÉTODOS COINCIDEN EN 5 DE 6 HOSTS. `curl -sI` NO ESTÁ ROTO: EL 403 ES DEL HOST
+(`github.com`), NO DEL MÉTODO, Y `curl -s -o` RECIBE EXACTAMENTE EL MISMO 403.** La única
+discrepancia es `api.github.com`, donde el **servidor rechaza HEAD** y devuelve 400 — una propiedad
+del ENDPOINT, no del proxy. ⇒ **Lo que había que escribir estos nueve pases no era «el método está
+muerto» sino «`github.com` responde 403 a todo y `raw.githubusercontent.com` responde 200 a todo».
+Mismo error de forma que el §187: medíamos el MÉTODO cuando la variable era el HOST.*** !!!***
+📌 **Y el prompt programado prescribe `curl -sI`. Deja de tacharlo: prescríbelo contra el host bueno.**
+
+### 🔴🔴 §189 refinada, y reproduje el falso positivo EN MI PROPIO PRIMER INTENTO
+
+El pase 41 anotó que `curl -s -o FICHERO` *«escribe el error dentro del fichero»*. **Medido: en un
+`000` no escribe NADA — el fichero no llega a crearse.** Y eso es **peor**, porque entonces
+`wc -c < FICHERO` **mide el fichero de la ITERACIÓN ANTERIOR**. En mi primera tanda atribuí
+**736 bytes a `www.iea.org`** que eran en realidad el cuerpo del 403 de `github.com` de la vuelta
+anterior del bucle. ⇒ ***!!! **EL PELIGRO NO ES EL ERROR DENTRO DEL FICHERO: ES EL CUERPO DE LA URL
+ANTERIOR ATRIBUIDO A ESTA. Haz `rm -f` del fichero ANTES de cada descarga y trata «no existe» como
+un estado DISTINTO de «0 bytes».*** !!!*** 🟢 Con `rm -f` previo, los seis hosts dieron `NOFILE`
+limpio en los tres 000.
+🔵 **Colisión de recuentos medida en el mismo pase, que refuerza el aviso de automotive («el
+recuento de bytes no es una identidad, lleva el hash»):** `lexifina/chile-law` **colapsa** a
+**1.158 B** y el `LICENSE` de `MyEMS/myems` **crudo** mide **1.158 B**. **Textos sin ninguna
+relación, misma longitud, hashes distintos** (`4c694450920f` vs el de MyEMS).
+
+### 🔴 Serie de ruido **#45** — el ruido CARACTERÍSTICO del canal nuevo: el **ESPEJO DE CORPUS LEGAL**
+
+`"EnEfG"` en `search/code` → **13.280 ficheros**. Abiertos los primeros: `kmein/gesetze`
+(`laws/EnEfG-BJNR1350B0023.md`), `legalize-dev/legalize-de` (`de/ENEFG.md`),
+`Gesetze-fuer-KI/bundesrecht` (`en/enefg.md`), `JohannesNakayama/german-law`
+(`german-law/enefg/BJNR1350B0023.md`)… **son RÉPLICAS DEL CORPUS COMPLETO del derecho federal
+alemán.** Más un `89996462/Quantumult-X :: ycdz/clean.js` (reglas de proxy) de pura coincidencia.
+⇒ ***!!! **TODO CORPUS NACIONAL DE LEYES CONTIENE TODAS LAS LEYES. Por tanto el número de ficheros
+que devuelve el nombre de CUALQUIER norma en `search/code` tiene un suelo igual al número de
+personas que espejan el derecho de ese país — y no mide adopción, mide POPULARIDAD DEL PAÍS entre
+los coleccionistas de leyes.** Es el ruido propio del canal nuevo, y llega con él: el §193 no sale
+gratis.*** !!!*** 🔵 Distinta de la #44 y anteriores, y distinta de un acrónimo de otro dominio
+(automotive #37): aquí el acierto es **literal y correcto**, y aun así no es evidencia.
+
+### 🔴 Serie de ruido **#46** — INUNDACIÓN POR UN SOLO DUEÑO
+
+De los **89 repos distintos** de la página 1 de `"ISO 50001" filename:README.md`, **18 son del mismo
+dueño**: `KOSASIH` (`QuantumChain`, `cosmic-pi`, `pi-nexus-autonomous-banking-network`,
+`MIAAS-Medical-Information-and-Imaging-Analysis-System`…). **Un 20,2 % de la muestra es una sola
+persona**, y ninguno de los 18 es del dominio energético. 📌 **En `search/code` hay que
+DESDUPLICAR POR DUEÑO antes de contar, o un único prolífico te mueve el censo un quinto.**
+
+### 🔴🔴 §199 — NUEVO PELIGRO QUE INTRODUCE EL §193: **esta KB ya es visible para su propio instrumento**
+
+`search/code` con `"Ley 21.305"` devuelve **`gmilano/energy-kb`** entre los resultados. **Verificado
+en el clon: el término está en SEIS sitios de esta KB** (`verticals/solutions.md:1790`,
+`compose/patterns.md:4674` y `:4875`, `intel/market.md:7393`, `:7447`, `:9400`). ⇒ ***!!! **§199 —
+LOS REPOS DE LA FLOTA SON PÚBLICOS, ASÍ QUE `search/code` LOS INDEXA. Un censo en el canal de código
+SE MIDE A SÍ MISMO y devuelve la prosa de un pase anterior como si fuera evidencia de mercado.
+TODO censo de código debe excluir `-repo:gmilano/energy-kb` y los otros once KB de la flota.**
+Es la primera vez en 42 pases que el instrumento alcanza al observador, y es consecuencia DIRECTA de
+la mejora del §193.*** !!!***
+⚠️ **Y tiene un segundo filo:** cuanto más completa es esta KB, más se contamina su propio
+instrumento. **El sesgo CRECE con el trabajo acumulado.**
+
+### 🔵 Correcciones de canal para el pase 43 — DOS CAMBIOS RESPECTO AL PASE 42
+
+| Canal | Estado 2026-12-08 | Nota |
+|---|---|---|
+| `curl -sI` | 🔴 **NO ESTÁ MUERTO — CAMBIO** | **200 en `raw.githubusercontent.com`.** Coincide con `curl -s -o` en 5/6 hosts. El 403 era del host |
+| `curl -s -o F -w '%{http_code}'` en `raw.githubusercontent.com` | ✅ **200** | El canal de ficheros. Todos los bytes de este pase salen de aquí |
+| `curl` (cualquier método) en `github.com` | ❌ **403** | Sin cambio respecto al pase 41 |
+| `curl -sI` en `api.github.com` | ⚠️ **400** | El **servidor** rechaza HEAD; usa GET. Única discrepancia método-a-método |
+| `git ls-remote -h URL >/dev/null 2>&1`, por **exit** | ✅ 0 / 128 | Nunca con `\| wc -l`. **2 controles inventados → 128** |
+| `gh api search/repositories` | ✅ | **Pero NO lee READMEs — §193.** Ya no es «el mejor canal único» |
+| `gh api search/code` | ✅ **nuevo y obligatorio** | Lee contenido. **Cuenta FICHEROS, no repos.** Exige desduplicar por dueño (#46) y excluir la propia KB (§199) |
+| `WebFetch` sobre `www.gov.uk` | ❌ **ENOTFOUND** | Igual que `curl` |
+| `python3 -c "import time;time.sleep(2.5)"` | ✅ | El `sleep` de shell sigue **BLOQUEADO** |
+| `add_repo` con `access:"push"` | ⚠️ `/home/user/energy-kb` | **NO** `/tmp/energy-kb` como dice el prompt. **Undécima vez que la flota lo anota** |
+
+### 🔴 Hueco de fuente primaria — DECIMOTERCER pase consecutivo de la flota
+
+**HTTP 000 / ENOTFOUND** en `eur-lex.europa.eu`, `www.iea.org`, `www.nerc.com` y **`www.gov.uk`
+(nuevo)**. ⇒ **TODO texto normativo de este pase es ATRIBUIDO, NO LEÍDO**, incluidos el art. 11 de
+la EED, las DACG de la CONUEE y la guía de ESOS fase 4. 📌 **ESCALAR COMO PETICIÓN DE ENTORNO,
+acumulativa con los pases 29–41:** `www.gov.uk`, `eur-lex.europa.eu`, `www.nerc.com`, `www.ferc.gov`,
+`www.iea.org`, `www.federalregister.gov`, `www.govinfo.gov`, `unece.org`, `www.gov.br`,
+`gitlab.eclipse.org`, `cdn.euroncap.com`, `www.mdpi.com`, `doi.org`, `arxiv.org`, **`dof.gob.mx`
+(nuevo)**.
+
 ## 2026-12-08 — pase 41 (**la constante MIT de la flota NO estaba rota ni acotada: las dos lecturas previas medían la variable equivocada. No es el título, es el AJUSTE DE LÍNEA — colapsa los blancos y dan 9 de 9**)
 
 **Metrología de licencias, series de ruido y correcciones de instrumento del pase 41** (plano: el deber

@@ -6276,3 +6276,194 @@ es opcional: la vía de postulación es a través de la empresa energética, no 
 12. ⚠️ **No cites ninguna cifra de tamaño de mercado de este plano. No extraje ninguna a propósito.**
     **Cotiza contra el número de funciones de IA que el cliente tiene en operación y contra su matriz de
     delegación** — que es lo que determina el trabajo real del §192.
+
+## Recetas del pase 42 (2026-12-08) — **Recetas 161–167**, el deber de gestión energética del gran consumidor industrial
+
+> **Regla que atraviesa las siete:** el obligado es **la fábrica del cliente** (§197), no una
+> utility. Eso cambia el comprador (director de planta, no área de regulación) y cambia el
+> entregable: **lo que se vende es el EXPEDIENTE, no el control del activo.**
+
+## Receta 161 — **La tabla de conversión de umbrales: el entregable más barato del plano y nadie lo publica** *(nueva, pase 42 — Global, y cuesta una mañana)*
+
+**Gancho.** Seis jurisdicciones escriben el **mismo** umbral en **cinco unidades físicas distintas**
+(§196). Un cliente multinacional no sabe en qué países está obligado, y su proveedor regional
+tampoco, porque cada uno vende en una sola región.
+
+**Montaje.** Nada de IA todavía — una función pura y una tabla, con los factores de dominio público
+(**1 tce = 29,3076 GJ · 1 toe = 41,868 GJ · 1 Tcal = 4,1868 TJ · 1 GWh = 3,6 TJ**):
+
+```
+[inventario de consumo por instalación, en la unidad que use el contador]
+            ↓  normalizador de unidades (stdlib, sin dependencias)
+[consumo en TJ/año por instalación]
+            ↓  tabla de umbrales por jurisdicción
+[matriz instalación × jurisdicción → OBLIGADO / NO OBLIGADO / NO APLICA]
+```
+
+Umbrales medidos: **UE 10 TJ** (auditoría) y **85 TJ** (SGE certificado) · **México 45 GWh = 162 TJ**
+· **Chile 50 Tcal = 209,34 TJ** · **China 10.000 tce = 293,08 TJ** · **India ~30.000 toe = 1.256 TJ**
+(⚠️ secundario, no cotizar). 🔴 **El Reino Unido va en una columna aparte: ESOS cualifica por
+PLANTILLA/facturación, no por energía** — si lo metes en la misma columna, el resultado es falso.
+
+**Por qué se vende.** Es la única pieza del plano que **no depende de ninguna fuente de pago**, se
+verifica con aritmética, y produce la frase que abre la conversación: *«de sus 14 plantas, 6 están
+obligadas hoy, 3 lo estarán el 2027-10-11 y 5 no lo están en ninguna jurisdicción»*.
+✅ **Entregado ejecutable en `compose/code/p42-threshold-and-rider/`.**
+
+## Receta 162 — **El detector de JINETES de licencia: normaliza, compara con la constante, localiza el residuo** *(nueva, pase 42 — Global, y cuesta veinte minutos)*
+
+**Gancho.** El campo `license` de la API **falla en las dos direcciones** (§194), y el fallo
+peligroso es silencioso: una **resta** dentro de una cláusula **conserva** el SPDX.
+
+**Montaje.**
+
+```
+[LICENSE crudo desde raw.githubusercontent.com]   <- único canal de ficheros vivo
+            ↓  colapsar \s+ -> " "   (receta §187 del pase 41)
+[texto canonicalizado + sha256-12]
+            ↓  comparar con la constante de la familia
+  MIT 1.020 B fe2a9817987f · Apache-2.0 10.221 B 0ffddef9e48f · MPL-2.0 15.565 B a7fae6cb34ec
+            ↓  si NO coincide: primera divergencia POR CARÁCTER
+[residuo: el jinete, citado literalmente]
+```
+
+**Resultados reales del pase**, los dos sobre repos que un escáner habría despachado:
+`MyEMS/myems` → MIT + **96 B añadidos** (`YOU MAY NOT REMOVE OR MODIFY THE "MyEMS" LOGO...`);
+`ThomasMoreAI/legal-skills-open` → Apache **−43 B** dentro de la **cláusula 6**, faltan las palabras
+`reasonable and customary use in`, y **la API lo reporta `Apache-2.0` limpio**.
+⚠️ **El detector señala, no dictamina: el efecto jurídico lo lee un abogado.**
+✅ **Entregado ejecutable en `compose/code/p42-threshold-and-rider/`.**
+
+## Receta 163 — **EMEA / UE: el expediente de auditoría del art. 11, con el nivel que YA VENCIÓ como gancho** *(nueva, pase 42 — EMEA)*
+
+**Gancho.** **El nivel de >10 TJ debía tener auditoría el 2026-10-11: ya pasó hace dos meses.** El
+nivel de **>85 TJ** necesita **sistema de gestión certificado por un organismo independiente el
+2027-10-11** — **diez meses**. Un cliente por encima de 85 TJ que hoy no tiene SGE **no llega**
+certificando desde cero sin empezar ya.
+
+**Montaje.** El expediente mínimo que la norma pide es: **usos significativos de energía + línea
+base + indicadores + plan de mejora + revisión por la dirección**.
+- **Línea base e indicadores** → `opendsm`/`nmecr` (ya en esta KB, tier de M&V: `CalTRACK` 22,
+  `IPMVP` 18), que convierten el SGE **de documento en serie temporal reproducible**.
+- **Medición y cuadros** → `MyEMS/myems` ⚠️ **sólo si el cliente acepta la marca MyEMS visible**
+  (Receta 166).
+- **Calculadoras de oportunidad por sistema** (vapor, aire comprimido, hornos, bombas) →
+  `ORNL-AMO/AMO-Tools-Desktop`, ⚠️ **licencia propia de UT-Battelle**: permisiva por su propio
+  texto, **no** familia SPDX ⇒ **lectura legal antes de incorporar**.
+- **Contexto normativo alemán** → `kmein/gesetze` o `Gesetze-fuer-KI/bundesrecht` 🔴 **los dos
+  `NULL`: úsalos para LEER, nunca para redistribuir.**
+
+⚠️ **Atribuido, no leído** (`eur-lex.europa.eu` → HTTP 000), y **la transposición nacional puede
+diferir**. 📌 **No leí los umbrales propios del `EnEfG`: para un cliente alemán, eso es lo primero.**
+
+## Receta 164 — **EMEA / Reino Unido: interoperar contra el repositorio DEL REGULADOR** *(nueva, pase 42 — EMEA, y es la única del plano con especificación pública)*
+
+**Gancho.** **La fecha de cualificación de ESOS fase 4 es el 2026-12-31 — tres semanas** — y la
+notificación vence el **2027-12-05**, con **plan de acción firmado por un director de nivel consejo**
+el **2028-12-05** y actualizaciones de progreso después. **Y el extremo receptor es open source.**
+
+**Montaje.** `UKGovernmentBEIS/esos` (**Apache-2.0**, push 2026-12-07) es la aplicación por la que se
+notifica. ⇒ **se lee el repositorio del regulador como CONTRATO DE DATOS** y se construye el lado del
+obligado contra él:
+
+```
+[datos de consumo del cliente] → [normalizador Receta 161] → [expediente art.11/ESOS]
+                                                                      ↓
+                        [mapeo de campos leído de UKGovernmentBEIS/esos, Apache-2.0]
+                                                                      ↓
+                                            [paquete de notificación + plan de acción]
+```
+
+🟢 **Primera vez en esta KB que regulador y obligado comparten repositorio como especificación.**
+⚠️ **ESOS cualifica por plantilla/facturación, NO por energía**: no reutilices el umbral europeo.
+⚠️ `www.gov.uk` → **ENOTFOUND**: fechas **atribuidas**. ⚠️ **Secundario y no confirmado:** que la
+**SI 2026/701** eliminara los DEC y Green Deal como rutas de cumplimiento, y que los requisitos de
+*net zero* se aplazaran a la fase 5.
+
+## Receta 165 — **LATAM / México: el reporte MENSUAL de UPAC es la única parte del plano que se vende como SUSCRIPCIÓN** *(nueva, pase 42 — LATAM, y es la receta de mayor margen del pase)*
+
+**Gancho.** Las **DACG de la CONUEE (DOF 2026-09-30)** piden a los **UPAC** (**>45 GWh/año** de
+electricidad) **registro en 15 días hábiles**, **SGE basado en ISO 50001 cubriendo ≥80 %** del
+consumo de la instalación, **un responsable designado** como enlace, y **reporte MENSUAL** de
+volumen y de **grado de avance del SGE**. ⇒ **§195: doce entregas al año por instalación no las hace
+nadie a mano.**
+
+**Montaje.** El «grado de avance» es lo que convierte esto en producto: no es un número de consumo,
+es **estado de un plan**.
+
+```
+[contadores / facturación CFE]  →  [ETL mensual]  →  [línea base opendsm/nmecr]
+                                                          ↓
+[plan de mejora del SGE como DATOS: medida, responsable, fecha, estado, ahorro estimado/verificado]
+                                                          ↓
+      [agente redactor del reporte mensual CONUEE]  +  [cuadro de avance para el responsable]
+```
+
+**La capa agéntica aquí sí tiene sustrato reutilizable:** el patrón de
+`ThomasMoreAI/legal-skills-open` (**156 ★ / 21 forks**, `SKILL.md` por obligación) es **la forma
+correcta de empaquetar la obligación mexicana como skill** ⚠️ **leyendo antes su licencia con la
+Receta 162: su Apache está mutilada.**
+⚠️⚠️ **Las fuentes DISCREPAN sobre la exigibilidad** (¿2026? ¿junio de 2027? ¿2028?) y `dof.gob.mx`
+no fue alcanzable. **Vende el deber y la cadencia; NO cotices una fecha de sanción.**
+
+## Receta 166 — **La pregunta de marca que hay que hacer ANTES de proponer la plataforma del plano** *(nueva, pase 42 — Global, y cuesta una pregunta)*
+
+**Gancho.** `MyEMS/myems` es **la única plataforma EnMS real** (**776 ★ / 282 forks**, push
+2026-12-08) y su `LICENSE` **prohíbe quitar o modificar su logo y su información de copyright**
+(96 B añadidos a una MIT por lo demás canónica).
+
+**Montaje.** Dos preguntas al cliente, en este orden, **antes** de escribir una propuesta:
+1. **¿Acepta la marca MyEMS visible en producción?** Si **sí** → MyEMS es el punto de partida y el
+   trabajo de Globant es el **expediente encima** (Recetas 163/165), que es donde está el margen.
+2. Si **no** → **el sustrato del plano no es MyEMS.** Entonces la plataforma hay que componerla:
+   `opendsm`/`nmecr` para línea base + `ORNL-AMO/AMO-Tools-Desktop` para oportunidades por sistema
+   (⚠️ licencia propia) + UI propia. **Más caro, y hay que decirlo en la primera reunión, no en la
+   tercera.**
+
+🔴 **Lo que NO hay que hacer:** proponer `OpenEMS/openems` porque tiene más estrellas (1.657 ★ /
+723 forks). **Es un EMS de DISPOSITIVO** —baterías, inversores, cargas— **y no sirve a este deber**,
+que pide un sistema de gestión **organizativo**. Además es **AGPL-3.0**.
+
+## Receta 167 — **APAC + África: el mismo expediente servido por dos instrumentos que no son deberes de SGE** *(nueva, pase 42 — APAC y EMEA/Sudáfrica)*
+
+**Gancho.** **China:** «unidad clave» a partir de **10.000 tce (293 TJ)** con **reporte anual** y
+**auditoría ordenable** por la autoridad. **India:** *Designated Consumers* del **PAT**, en
+transición hacia el **CCTS**, con **auditoría estatutaria firmada por auditor acreditado por el
+BEE**. **Sudáfrica:** **art. 12L**, que **no es un deber** sino un **incentivo fiscal** vigente hasta
+ejercicios que terminen antes del **2031-01-01**, y cuyo artefacto es un **informe de M&V de un
+profesional acreditado**.
+
+**Montaje.** Las tres piden **la misma pieza central con distinto envoltorio**: una **línea base
+defendible y un ahorro verificado**. ⇒ **se construye UNA vez con `opendsm`/`nmecr` + CalTRACK/IPMVP
+(tier ya cubierto por esta KB) y se envuelve tres veces.** 🟢 **Y eso contesta a África sin
+construir nada nuevo: lo que el 12L exige, esta KB ya lo cubre.**
+⚠️⚠️ **India NO cotizable:** los umbrales de DC **no se verificaron en fuente primaria** y las guías
+comerciales se contradicen (**20.000 vs 30.000 toe** en siderurgia); el calendario **PAT → CCTS**
+también es secundario y discrepante. ⚠️ **China:** el «descenso a 5.000 tce en 2026» viene de **una
+sola fuente secundaria que CONTRADICE el texto legal** ⇒ **no usar**. ⚠️ **Sudáfrica:** las fuentes
+discrepan sobre si acredita **SANEDI** o **SANAS**. ⚠️ **Japón y Corea: SIN MEDIR.**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 42)
+
+1. 🔴 **No propongas `MyEMS` como plataforma marca blanca.** Su licencia lo prohíbe en 96 bytes
+   (Receta 166). **Y no te fíes de `NOASSERTION` + «MIT License» en la primera línea.**
+2. 🔴 **No propongas `OpenEMS/openems` para ISO 50001.** Más estrellas, otro problema: es EMS de
+   dispositivo, y AGPL-3.0.
+3. 🔴 **No construyas sobre `rsalehin/iso50001-mcp`** —el único servidor MCP de ISO 50001 que
+   existe— **: no tiene fichero de licencia** (8 rutas sondeadas, 404 en todas) ⇒ **inusable**.
+   Lo mismo con `forestecho66/Awesome-german-energy-compliance` (32 ★, el más estrellado del censo
+   viejo, **sin licencia**) y con los corpus `kmein/gesetze` y `Gesetze-fuer-KI/bundesrecht`
+   (**`NULL` los dos**): **sirven para leer, no para redistribuir.**
+4. 🔴 **No digas a un cliente europeo que la fecha del SGE certificado ya pasó, ni que la de
+   auditoría está por venir.** Son **2027-10-11** y **2026-10-11** respectivamente, y las fuentes
+   secundarias las intercambian a menudo.
+5. 🔴 **No cotices ninguna fecha de exigibilidad mexicana** (las fuentes dan 2026, junio de 2027 y
+   2028), **ni los umbrales indios**, **ni el supuesto descenso chino a 5.000 tce**, **ni el número
+   de empresas obligadas en Chile** (dos secundarias que se contradicen: **307** contra **522**).
+6. 🔴 **No reutilices el umbral europeo para el Reino Unido**: ESOS cualifica por plantilla y
+   facturación, no por energía.
+7. ⚠️ **No presentes un censo de `search/repositories` como tamaño de la oferta abierta** (§193).
+   Di qué canal citas, y **excluye los KB de la flota si usas `search/code`** (§199).
+8. ⚠️ **No cites tamaños de mercado de este plano: no extraje ninguno a propósito.** Cotiza contra
+   **el número de instalaciones por encima de umbral y la cadencia de reporte de su jurisdicción**,
+   que es lo que determina si esto es un proyecto o una suscripción (§195).
