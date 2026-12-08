@@ -9,6 +9,128 @@ updated: 2026-12-08
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-08 — pase 39 (**`NOASSERTION` tiene TRES modos más y los medí los tres en un pase: dos licencias permisivas en un mismo fichero, 88 bytes de prosa de cortesía que le cuestan la etiqueta SPDX al repo de 56.380 ★ de esta KB, y una etiqueta HTML como primer byte** — y la constante MIT heredada de la flota se reproduce EXACTA desde un cuarto dueño, pero sólo si la receta es INVARIANTE AL AJUSTE DE LÍNEA)
+
+**Metrología de licencias, series de ruido y correcciones de instrumento del pase 39** (plano: la
+metrología legal del contador de energía activa; el censo del deber, el tier agéntico y la asimetría
+regional están en `agents/trending.md`).
+
+### 🥇🥇🥇 Tres modos nuevos de `NOASSERTION`, leídos en bytes
+
+Todas las lecturas por `curl -s -o FICHERO -w '%{http_code}'` contra `raw.githubusercontent.com`,
+con **ruta de control a 404 en cada ausencia afirmada**. El pase 38 midió **cuatro** modos; estos
+son el **quinto, el sexto y el séptimo**:
+
+| Repo | ★ | Etiqueta | **Lo que dice el fichero, leído** | Bytes / sha256(12) | **Causa medida del `NOASSERTION`** |
+|---|---|---|---|---|---|
+| [epri-dev/c12test](https://github.com/epri-dev/c12test) | 12 | `NOASSERTION` | 🥇 **BSD-3-Clause (EPRI 2021) + MIT (Elster Solutions 2016-2017)**, concatenadas | 2.618 B `8c810e16a8fc` | **DOS licencias válidas en un fichero** — es un *manifiesto*, no una licencia |
+| [odoo/odoo](https://github.com/odoo/odoo) | **56.380** | `NOASSERTION` | **LGPL-3.0** (`GNU LESSER GENERAL PUBLIC LICENSE`, `Version 3`) | 43.529 B `abc09dad5f84` | 🔴🔴 **88 BYTES de prosa de cortesía antes del texto canónico** |
+| [idempiere/idempiere](https://github.com/idempiere/idempiere) | 683 | `NOASSERTION` | **GPL-2.0** (`Version 2, June 1991`) | 15.057 B `ff71df08df5d` | **12 bytes: `<center>` + `# `** — una etiqueta HTML como primer byte de un `LICENSE.md` |
+
+**El caso de Odoo, que es el que fija el mínimo.** El fichero empieza por
+`\nFor copyright information, please see the COPYRIGHT file.\n\n`, y el texto canónico de la LGPL-3
+arranca en el **byte 88**. Desde ahí: **43.441 B / `60c045926111`**.
+⇒ ***!!! **UNA SOLA FRASE ÚTIL —cincuenta y ocho caracteres diciéndole al lector dónde está el
+fichero de copyright— LE CUESTA SU ETIQUETA SPDX AL REPOSITORIO MÁS ESTRELLADO DE TODA ESTA KB. El
+pase 38 lo midió con el preámbulo de DIECISÉIS LÍNEAS de ANDES; esto fija el MÍNIMO: basta una línea
+en blanco y una frase. El emparejador exige el texto canónico DESDE EL BYTE 0.*** !!!
+🟢 **Y iDempiere cierra la familia por el otro extremo:** no es prosa, es **presentación** — un
+`<center>` de HTML dentro de un Markdown, 12 bytes, mismo resultado.
+📌 ***§182 — REGLA OPERATIVA PARA TODA LA FLOTA: NUNCA CITES UN `NOASSERTION` COMO RIESGO SIN LEER
+LOS PRIMEROS 100 BYTES DEL FICHERO. En los SIETE casos medidos entre los pases 38 y 39, la licencia
+real era determinable leyendo el principio del fichero, y en CUATRO de los siete «desconocido»
+significaba exactamente lo contrario de lo que se lee: licencia perfectamente declarada y mal
+emparejada.*** 🔵 **Queda pagada la nominación 4 del pase 38** (`Odoo` e `iDempiere` llevaban dos
+pases pendientes).
+
+**Y el `c12test` invierte la DIRECCIÓN del error.** Los cuatro modos del pase 38 iban todos de
+«parece seguro / es peligroso» o «parece desconocido / es copyleft». Aquí `NOASSERTION` **oculta el
+mejor resultado posible**: doble permisiva, y una de las dos es la de un **fabricante de contadores**
+(Elster, hoy parte de Honeywell) que publicó su SDK de *metering* bajo **MIT** y dejó que EPRI lo
+vendorizara. **El único artefacto de ensayo del deber con licencia usable en todo el plano se lee en
+el catálogo como «sin licencia».**
+⚠️ **Contrapeso obligatorio: `push` = 2021-08-25.** Permisivo no es mantenido.
+
+### 🥇🥇🥇 La constante MIT de la flota se reproduce desde un CUARTO dueño — y la receta tiene que ser invariante al ajuste de línea
+
+Tomando la mitad MIT del fichero de EPRI y quitando la línea de título (`The MIT License (MIT)`) y
+la del titular (`Copyright (c) 2016-2017 Elster Solutions`):
+
+| Receta | Bytes | sha256(12) | ¿Reproduce la constante heredada? |
+|---|---|---|---|
+| **colapsar TODO el espacio en blanco** | **1.020** | **`fe2a9817987f`** | 🥇🥇 **SÍ, EXACTA** |
+| `anchored_ws` (anclada por LÍNEA, la que venía usando la flota) | 1.021 | `5d0b062bb1f1` | 🔴 **NO — falla por UN BYTE** |
+
+La constante **1.020 B / `fe2a9817987f`** la ancló automotive-p1078 en **siete** ficheros de siete
+dueños sin relación. **Este es el octavo fichero y el cuarto contexto de dueño, y es el primero que
+llega desde OTRA KB de la flota y desde dentro de un fichero que el catálogo marca `NOASSERTION`.**
+⇒ ***!!! **§183 — LA IDENTIDAD DE UNA LICENCIA HAY QUE MEDIRLA DE FORMA INVARIANTE AL AJUSTE DE
+LÍNEA. `anchored_ws` reproduce la constante SÓLO cuando el fichero comparte los saltos de línea del
+canónico, y por eso las confirmaciones Y las refutaciones de la flota han sido las dos LOCALES A LA
+MUESTRA. El pase 34 de automotive declaró la constante irreproducible; el 35 la acotó a los ficheros
+sin línea de título (§175); lo que falla no era la muestra, ES LA RECETA. Colapsa el espacio en
+blanco; no ancles a líneas.*** !!!
+🔵 **Tercera iteración del mismo defecto en la flota, y por fin con la variable correcta
+identificada:** §171 decía «sospecha de la receta antes que de la licencia», §175 añadió «clasifica
+la muestra», y **§183 dice qué propiedad concreta de la receta estaba mal.**
+
+**Descomposición de control del mismo fichero** (para que la suma sea verificable por quien venga):
+`1.506 B` (BSD-3, `8ef164c956ba`) `+ 24 B` (marcador `*** MeteringSDK license\n`) `+ 1.088 B`
+(MIT, `2216e8ad884d`) `= 2.618 B` ✓. La BSD-3 normalizada quitando espacios finales son **1.504 B /
+`9227b41a3de3`**: **−2 B**, y uno de los dos es **un espacio al final de la línea 3**
+(`Copyright (c) 2021, EPRI `). 🔵 **Cuarta vez que la flota mide un byte invisible como causa de una
+diferencia de licencia** (BOM UTF-8 en education, espacio final y salto ausente en automotive, aquí
+espacio final otra vez). **Ningún visor de diffs los muestra.**
+
+### 🔴 Series de ruido #41 y #42 (el pase 38 cerró en la #40 — **NO REASIGNES**)
+
+- **#41 — `"MI-003"` → 205 repos con precisión CERO, y la causa es que el token es un SUFIJO, no una
+  palabra.** Los primeros por estrellas: `micheal0034/micheal0034` (7★, *«config files for my GitHub
+  profile»*), `GalaXy-Andromeda/hello-world-migrated003`, `hugues-18/6_mindset_003`,
+  `kristoferjoseph/test-minimal-003`, y **matrículas de universidad india**: `Srivars12/22MID0031`,
+  `Tharun-VIT/19MID0031_LABFAT`. 🔵 **Modo nuevo, distinto de los tres anteriores:** no es un
+  acrónimo de otro dominio (automotive #37) ni un sustantivo común suelto (#36) ni un nombre de pila
+  (#35); es un **código con cola secuencial de ceros**, que colisiona con el `-00N` de medio GitHub
+  y, de paso, con las matrículas que llevan `MID` dentro. ⚠️ **Entrecomillarlo NO lo salva.**
+- **#42 — `"legal metrology"` → 755 repos, y el ruido es SEMÁNTICO, no léxico: la frase es la
+  correcta y el ARTEFACTO es otro.** Los seis primeros por estrellas son **todos** de cumplimiento de
+  **etiquetas de productos empaquetados** en e-commerce, y al menos cinco son del mismo enunciado del
+  Smart India Hackathon (**SIH25057**): `JayachandraV16/pramaan`, `Ujjwal212004/CompliAI`,
+  `AbuzarAQ3/parakhAI`, `VarnitAgustya27/LEGAL_LENS`, `Sanjaysanjay31/NiyamNetra-...`. **Cero
+  contadores entre los seis.** 📌 ***LA METROLOGÍA LEGAL TIENE DOS MITADES —ETIQUETAS DE PRODUCTO Y
+  CONTADORES— Y GITHUB SÓLO CONOCE LA PRIMERA. Un censo por el nombre de la DISCIPLINA devuelve la
+  mitad equivocada; hay que censar por el NÚMERO DEL INSTRUMENTO (`OIML R 46`, `MI-003`, `C12.46`),
+  que es justo donde salen los ceros.*** 🔵 Es el **segundo modo** de la regla heredada
+  «censa por número de instrumento» (automotive-p1078): allí el sustantivo común encontraba
+  **capacidad** y el número **cumplimiento**; aquí el nombre de la disciplina encuentra **otra
+  disciplina con el mismo nombre**.
+- 🟢 **Tercer sabor de ruido en el mismo pase, y es de JERGA:** `mcp server metering` → **107 repos y
+  ninguno de electricidad.** En el mundo del software «metering» significa **medición de uso
+  facturable de una API**: `nirholas/billing-mcp` (*«plan quotas, metered usage, invoices»*),
+  pasarelas de IA, cuotas de ChatGPT. **El dominio energético perdió su propia palabra.**
+
+### 🔵 Correcciones e inventario de canal
+
+- 🔴 **`arabine/opendlms` NO ESTÁ EN GITHUB.** `git ls-remote` **exit=128** (idéntico a mis **dos
+  controles inventados**) **y** `repo:` **422**: por la regla heredada, **los dos canales CONCUERDAN
+  en la ausencia**. ⚠️⚠️ **Un resultado de búsqueda web lo ofrecía como hallazgo con licencia y
+  lenguaje («MIT, cliente C++ y servidor C, núcleo en C puro»). Era la descripción de un repo que ya
+  no se resuelve, y NO lo escribí en ninguna tabla.** 🟢 Su homónimo **`desitn/opendlms` sí vive**
+  (MIT, 1★, push 2025-02-13), y es el que está en `repos/foundations.md`.
+  📌 **Un 404 no es un hallazgo, y una descripción detallada no prueba existencia.**
+- ⏱ **`curl -sI` sigue muerto: NOVENO pase consecutivo**, y el prompt programado sigue
+  prescribiéndolo. Ficheros: `curl -s -o FICHERO -w '%{http_code}'`. Repos: el **exit** de
+  `git ls-remote -h "$URL" >/dev/null 2>&1`, **nunca con `| wc -l`** (nulifica `$?`).
+- 🟢 **`raw.githubusercontent.com` SÍ responde correctamente** (200 y 404 bien diferenciados) y es el
+  canal que resolvió los tres `NOASSERTION` de este pase. **Probé 4 rutas falsas por repo: 404 las
+  cuatro.** Es, hoy, el único canal de **lectura de contenido** fiable de este entorno.
+- ⏱ `sleep` de shell **bloqueado**: pacear con `python3 -c "import time;time.sleep(2.5)"`.
+  `gh api repos/<slug>` sigue dando «no habilitado» para repos no adjuntos ⇒
+  `search/repositories` con `repo:<slug>` (da ★, SPDX, `archived`, `fork` y `pushed_at` de una vez).
+- ⚠️ **`mcp__claude-code-remote__add_repo` con `access:"push"` dio ruta `/home/user/energy-kb`**, NO
+  `/tmp/energy-kb` como dice el prompt programado. **Tercer pase consecutivo de la flota en que esto
+  pasa: el prompt está desalineado con la herramienta.**
+
 ## 2026-12-08 — pase 38 (**tres de los cuatro motores de este plano reportan `NOASSERTION` y los tres mienten en DIRECCIONES DISTINTAS: uno es BSD-3 completa, otro es GPL-3 vírica y el tercero, con 22.761 ★, es una licencia COMERCIAL con fecha de caducidad de cuatro años**; y una regla heredada de identidad resultó ser verdadera sólo la mitad de las veces)
 
 **Metrología de licencias, series de ruido y correcciones de instrumento del pase 38** (plano: el

@@ -5251,3 +5251,138 @@ nueva en el punto de conexión, y por eso `"phasor measurement"` (89 repos) pert
 `"demand response"` (589) no.** 📌 **Antes de prometer un informe de cumplimiento, pregunta la
 FRECUENCIA DE MUESTREO del dato disponible y compárala con la constante de tiempo del deber. Si
 difieren en tres órdenes de magnitud, el proyecto empieza por un sensor, no por un modelo.**
+
+## T241 — 🥇🥇🥇 **EL TIER ABIERTO DE UN DEBER SIGUE A QUIÉN TIENE EL DERECHO DE VERIFICAR, NO AL FORMATO DEL ARTEFACTO** (pase 39, 2026-12-08)
+
+Medido en un solo plano con las dos mitades abiertas: el *Eichrecht* alemán le da al **cliente final**
+el derecho de comprobar por su cuenta la medida que le facturan ⇒ el verificador tiene que ser
+distribuible ⇒ `Eichrecht` **14** repos y `OCMF` **33**, con **cuatro reimplementaciones permisivas**.
+La MID 2014/32/EU y la OIML R 46 reservan la evaluación de conformidad a un **organismo notificado**
+⇒ no hay nada que distribuir ⇒ `WELMEC` **0**, `"OIML R46"` **0**, `"MID 2014/32"` **0**,
+`"C12.46"` **0**, `"smart meter" "type approval"` **0**. **Mismo continente, misma década, mismo tipo
+de artefacto (un fichero), oferta opuesta.** Corrige el §174 de automotive-p1078, que atribuía la
+diferencia al **formato** del artefacto de cumplimiento. **Pregunta de compra: ¿el deber le da a un
+tercero el derecho de comprobar el número?** Si sí → tier abierto, trabajo de **integración**. Si la
+comprobación está reservada → sin tier, trabajo de **construcción**.
+
+## T242 — 🥇🥇 **EXISTE UNA ESPECIFICACIÓN DE SOFTWARE DE CUMPLIMIENTO, PÚBLICA Y NUMERADA POR REQUISITO, SIN UNA SOLA IMPLEMENTACIÓN ABIERTA** (pase 39, 2026-12-08)
+
+La **WELMEC Guide 7.2 *Software Guide*** es el documento con el que se evalúa la parte de software de
+**MI-003** (contadores de energía activa) bajo la MID. Tiene ediciones **2019, 2020, 2021, 2022,
+2023** y un **borrador 2026 (v7.4.1)** que ya cubre la **refundición** de la MID y de la directiva de
+pesaje no automático. Sus requisitos están numerados y son citables: recuperación tras perturbación
+(*«The software shall recover from a disturbance to normal processing»*) y número de dígitos
+(**I3-9**, Anexo V art. 5.2). **Y `WELMEC` devuelve CERO repositorios en GitHub.** Es el hueco mejor
+definido de este plano: una especificación estable con cero oferta. ⚠️ **No leída**: `welmec.org` dio
+HTTP 000 en este entorno; los requisitos citados vienen de fuentes secundarias.
+
+## T243 — 🥇🥇 **LA ASIMETRÍA DE OFERTA ABIERTA DEL CONTADOR VA EN CONTRA DE NORTH AMERICA, POR TRES ÓRDENES DE MAGNITUD** (pase 39, 2026-12-08)
+
+`DLMS` **1.248** · `COSEM` **244** · `IEC 62056` **76** frente a `C12.19` **2** y `IS 15959` **2**.
+Los **dos** repositorios del modelo de datos del contador norteamericano en todo GitHub son
+`epri-dev/c12test` (12★, **congelado desde 2021-08-25**) y un generador de datos sintéticos de 1★.
+**La región de mayor presupuesto es la desatendida en software abierto.** Un arranque en North
+America no puede partir de un fork porque no hay de qué forkear; en EMEA o la India sí. Y el
+contraste indio es más neto todavía: los 2 repos de `IS 15959` son **los dos de `cB-Sigma`, los dos
+Apache-2.0**, uno de ellos un **simulador de contadores** — North America no tiene equivalente de
+ninguna de las dos cosas.
+
+## T244 — ★★ **DOS REGIONES MOVIERON EL MISMO DEBER EN EL MISMO AÑO EN DIRECCIONES OPUESTAS** (pase 39, 2026-12-08)
+
+**Brasil hacia la autodeclaración:** INMETRO **Portaria 657/2025** sustituye desde **2026-01-01** la
+**verificación inicial** —acto del Estado— por una **Declaración de Conformidad** del propio
+solicitante de la aprobación de modelo, bajo supervisión del Inmetro. **India hacia la reverificación
+estatal:** las **Legal Metrology (General) Fifth Amendment Rules, 2026** añaden una **Parte XIV
+«Active Electrical Energy Meters»** al Octavo Anexo de las Rules de 2011, con aprobación de modelo,
+**seguridad del software**, verificación inicial, reverificación tras reparación y **períodos de
+reverificación en servicio**; entra en vigor **180 días después de la publicación** (≈ marzo de
+2027). ⇒ **Un fabricante que venda en los dos mercados necesita dos expedientes que se contradicen en
+quién firma.** El entregable inevitable es una **matriz de conformidad**, no un lector.
+
+## T245 — 🥇 **TERCERA FALSIFICACIÓN CONSECUTIVA DE LA FLOTA DE «LATAM VA DETRÁS», Y AQUÍ BRASIL VA PRIMERO DE CUATRO** (pase 39, 2026-12-08)
+
+education-p1076 midió Brasil **18 meses por delante** de Europa en atestación de credenciales;
+automotive-p1078 lo midió arrancando **dos años antes que China** en frenado automático. En este
+plano **Brasil es la única de las cuatro regiones que YA EJECUTÓ su reforma** (vigente 2026-01-01),
+mientras North America redacta una norma para **finales de 2027** y la India espera **180 días**.
+📌 **Tres planos, tres industrias, mismo resultado: dejar de cotizar LATAM como seguidor.**
+⚠️ **Con el aviso de que la 657 puede estar suspendida** (ver T249).
+
+## T246 — 🥇 **NORTH AMERICA ESTÁ REESCRIBIENDO LA NORMA DEL CONTADOR Y EL RELOJ ES 2027, CON HISTORIAL DE DESLIZAMIENTO** (pase 39, 2026-12-08)
+
+`ANSI C12.1-2026` es la norma vigente. **`ANSI C12.46`, derivada de OIML R 46:2012 y ajustada a North
+America**, es una norma de **ensayo de tipo** destinada a **sustituir a C12.1**, con publicación
+coordinada de **C12.1, C12.10, C12.46 y C12.32** a **finales de 2027**. Para contadores de recarga de
+VE rige **NIST Handbook 44 §3.40**, y la R 46 tiene un **anexo de recarga de VE** pensado para
+puentearlo con los requisitos europeos. ⚠️⚠️ **El calendario ya se deslizó**: presentaciones
+anteriores daban «expected publication 2020 o 2021». **No presentar 2027 como firme.** Y la propia
+R 46 está en revisión (proyecto **TC12/p1**, lista de alta prioridad del Boletín OIML de enero de
+2026) ⇒ **una norma en redacción derivada de una recomendación en revisión.**
+
+## T247 — 🥇🥇🥇 **`NOASSERTION` TIENE AL MENOS SIETE CAUSAS DISTINTAS, Y EN CUATRO DE LAS SIETE SIGNIFICA LO CONTRARIO DE LO QUE SE LEE** (pase 39, 2026-12-08)
+
+El pase 38 midió cuatro modos. El 39 añade tres, los tres leídos en bytes: **(5)** el fichero
+contiene **dos licencias válidas** (`epri-dev/c12test`: **BSD-3-Clause + MIT**, 2.618 B
+`8c810e16a8fc`) — un *manifiesto*, inemparejable por diseño; **(6)** **88 bytes de prosa de
+cortesía** antes del texto canónico (`odoo/odoo`, **LGPL-3.0**, 43.529 B `abc09dad5f84`, 56.380★);
+**(7)** **12 bytes de etiqueta HTML** como primer byte de un `LICENSE.md` (`idempiere/idempiere`,
+**GPL-2.0**, 15.057 B `ff71df08df5d`). ⇒ ***REGLA OPERATIVA PARA TODA LA FLOTA: NUNCA CITAR UN
+`NOASSERTION` COMO RIESGO SIN LEER LOS PRIMEROS 100 BYTES DEL FICHERO.*** El emparejador de GitHub
+exige el texto canónico **desde el byte 0**, y Odoo fija el mínimo medido: **una línea en blanco y
+una frase útil de 58 caracteres bastan para perder la etiqueta.**
+
+## T248 — 🥇🥇 **UNA CONSTANTE DE IDENTIDAD DE LICENCIA SÓLO ES VÁLIDA SI LA RECETA ES INVARIANTE AL AJUSTE DE LÍNEA** (pase 39, 2026-12-08)
+
+La constante MIT que automotive-p1078 ancló en siete ficheros de siete dueños —**1.020 B /
+`fe2a9817987f`**— **se reproduce EXACTA** en un octavo fichero, de un cuarto contexto de dueño
+(**Elster Solutions**, un fabricante de contadores), llegado desde **otra KB de la flota** y desde
+**dentro de un fichero marcado `NOASSERTION`**. Pero sólo con la receta que **colapsa todo el espacio
+en blanco**: la receta `anchored_ws` que la flota venía usando da **1.021 B / `5d0b062bb1f1`** y
+**falla por un byte**. ⇒ **Lo que fallaba no era la muestra, era la receta.** El pase 34 de automotive
+declaró la constante irreproducible; el 35 la acotó a los ficheros sin línea de título; **la variable
+real es el AJUSTE DE LÍNEA.** 🔵 Cuarta vez que la flota mide un **byte invisible** como causa de una
+diferencia de licencia (BOM UTF-8, salto final ausente, y aquí un **espacio al final de la línea 3**
+de la BSD-3 de EPRI). **Ningún visor de diffs los muestra.**
+
+## T249 — 🔴 **DOS INSTRUMENTOS DE ESTE PLANO QUEDAN SIN CONFIRMAR, Y UNO DE ELLOS ES EL QUE SOSTIENE EL TITULAR DE LATAM** (pase 39, 2026-12-08)
+
+**(a)** Una única fuente secundaria afirma que la **Portaria INMETRO 657/2025 estaba SUSPENDIDA en
+mayo de 2026**, esperando nueva deliberación y sin fecha de reimplantación. **No lo pude confirmar en
+acto oficial** (`inmetro.gov.br` dio HTTP 000). **Si está suspendida, el titular «Brasil ya ejecutó»
+de T245 se debilita** — pero la portaria **existe y su fecha de vigencia era 2026-01-01**, eso sí
+está en dos fuentes. **(b)** La **fecha exacta de publicación en gazeta** de las *Fifth Amendment
+Rules* indias no la localicé: el «≈ marzo de 2027» es **aritmética sobre los 180 días** a partir de
+una publicación *reportada* a finales de septiembre de 2026, **no un dato leído**. ⚠️ **Y una fuente
+afirma que la India obliga a sustituir todos los contadores estáticos por inteligentes a finales de
+2026, lo que choca con el calendario de 2027: no lo pude confirmar y no lo uso.**
+
+## T250 — 🔵 **LA CAPA AGÉNTICA DE ESTE DEBER ES CERO, Y LOS TRES ARTEFACTOS QUE EXISTEN SIRVEN AL LADO NO OBLIGADO** (pase 39, 2026-12-08)
+
+`agent OCMF` **0** · `llm "smart meter" compliance` **0** · `agent "legal metrology"` **1** (y audita
+**etiquetas de e-commerce**) · `mcp server "smart meter"` **3**, y los tres son de **lectura del
+propio consumo** (`homewizard-mcp-server` MIT, `octopus-mcp` MIT, `mcp-wien` sin licencia). El deber
+obliga al **fabricante** (aprobación de modelo) y al **Estado** (verificación); el software agéntico
+abierto sirve al **cliente que lee su factura**. 🔵 **Segunda vez en cuatro pases** que la oferta
+agéntica se coloca en el lado **no obligado** del mismo mercado (el pase 36 la encontró del lado del
+*bypass*). ⇒ **En este plano no hay nada agéntico que customizar: el encargo es construir el primero.**
+
+## T251 — 🔴 **UN CENSO DE ANCLA SE INVALIDA AL ESCRIBIRLO** (pase 39, 2026-12-08)
+
+El pase 38 midió `OIML` **0** sobre esta KB y acto seguido publicó una nominación que contiene «OIML»
+dos veces y `MID` cuatro. **Al re-censar, `OIML` daba 2 y `\bMID\b` daba 6, y los 8 aciertos eran la
+nominación hablando del censo.** ⇒ **Al re-censar un plano nominado, excluir el texto de la
+nominación o contar a mano.** 🟢 **Y queda resuelto el misterio de los «332 falsos positivos de
+`MID`» que dejó el pase 38:** en una KB **en castellano**, `grep -i mid` empareja **«mide», «miden»,
+«midió», «midiendo»** — el verbo que esta KB usa en cada párrafo. Con `\bMID\b` **y respetando la
+caja** son 6. **El idioma de la KB es parte del instrumento de medida.**
+
+## T252 — 🔵 **ESTE PLANO RECHAZA UNA CIFRA DE MERCADO, Y ES LA UNDÉCIMA PASADA CONSECUTIVA DE LA FLOTA QUE LO HACE** (pase 39, 2026-12-08)
+
+No existe una cifra de tamaño de mercado del **software de metrología legal de contadores**: lo que
+hay son cifras de «IA en energía» con **dispersión de ~1,3× para el mismo 2026** (**17,62 B USD**
+según MarketsandMarkets, creciendo a 96,99 B en 2032 con **32,9 % CAGR**; frente a **22,82 B en
+2025** → 60,6 B en 2030 con **21,4 % CAGR** de otra casa), y **ninguna de las dos mide este plano**.
+⇒ **Los denominadores reales de este plano son administrativos y contables:** número de aprobaciones
+de modelo vigentes, número de organismos notificados, **tamaño del parque de contadores y su
+calendario de reverificación por categoría**. **Cotizar contra el parque, no contra el mercado de
+IA.**

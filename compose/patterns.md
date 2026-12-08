@@ -5778,3 +5778,150 @@ flota, no de industria.**
   **no tiene licencia** (`LICENSE` → 404, control `README` → 200). Sin concesión no hay uso.
 - ❌ **No vender el mismo entregable en las cuatro regiones:** norma de fiabilidad, contrato,
   condición de obra e incentivo fiscal — cuatro interlocutores distintos (`T238`).
+
+## Receta 143 — **El módulo de integridad WELMEC 7.2 que no existe** (EMEA, y es el hueco mejor definido de esta KB)
+
+**El hueco, medido:** la **WELMEC Guide 7.2** numera requisito por requisito el software de un
+instrumento MID, y `WELMEC` devuelve **0 repositorios**. No hay implementación abierta de la
+especificación de software de cumplimiento más usada de Europa.
+
+**Qué construir.** Una biblioteca que implemente los requisitos de software *legalmente relevante*
+de 7.2 sobre un contador, como componente separable:
+
+1. **Separación de software** — partición entre software legalmente relevante y el resto, con
+   interfaz declarada. Patrón de referencia disponible: `hupe1980/dlms-cosem-kit`
+   ([repo](https://github.com/hupe1980/dlms-cosem-kit), **MIT o Apache-2.0**, Rust *sans-I/O* y
+   `no_std`) — **`sans-I/O` ES la separación que 7.2 pide**, ya resuelta arquitectónicamente.
+2. **Integridad y checksum del ejecutable legalmente relevante** + registro de versión.
+3. **Recuperación tras perturbación** (*«the software shall recover from a disturbance to normal
+   processing»*): máquina de estados con reanudación verificable.
+4. **Número de dígitos** (I3-9, Anexo V art. 5.2) como invariante comprobable, no como formato de
+   presentación.
+5. **Registro de eventos** no borrable para intervenciones y actualizaciones de firmware.
+
+**Cableado:** `dlms-cosem-kit` (MIT/Apache-2.0) como capa de protocolo → el módulo nuevo como *crate*
+aparte → `cB-Sigma/dlms-sim` ([repo](https://github.com/cB-Sigma/dlms-sim), **Apache-2.0**) como
+banco de pruebas, que ya trae **contadores simulados y concentrador**.
+🟢 **Toda la cadena es permisiva**: el entregable puede publicarse o cerrarse a voluntad del cliente.
+⚠️ **No reclamar conformidad.** Esto produce un **candidato a examen** por un organismo notificado,
+no una certificación. **Decirlo en la propuesta, por escrito.**
+
+## Receta 144 — **Servidor MCP sobre el único banco de ensayo del deber con licencia usable** (North America, y es el entregable más limpio del pase)
+
+**Pieza central:** `epri-dev/c12test` ([repo](https://github.com/epri-dev/c12test)) — la herramienta
+de EPRI que prueba la conformidad de contadores con **ANSI C12.18/C12.19/C12.21/C12.22**, **12★**.
+🥇 **Su licencia, leída en bytes, es BSD-3-Clause + MIT** (2.618 B `8c810e16a8fc`: BSD-3 de EPRI
+1.506 B + MIT de Elster Solutions 1.088 B). **El catálogo la muestra como `NOASSERTION`, y eso es lo
+único que la separa de ser una elección obvia.**
+
+**Cableado**, calcado del patrón `Power-Agent/PowerMCP` (**MIT**, 250★, anclado en el pase 38):
+un servidor MCP por motor, herramientas de sólo lectura primero.
+
+- `run_conformance(meter_profile, standard)` → ejecuta `c12test` contra un perfil y devuelve el
+  resultado estructurado.
+- `explain_failure(result)` → mapea el fallo al apartado de la norma.
+- `diff_profiles(a, b)` → compara dos perfiles de contador, que es la tarea real cuando cambia el
+  firmware.
+
+⚠️⚠️ **Dos avisos que van en la propuesta.** **(a)** `c12test` tiene **push de 2021-08-25**: cinco
+años congelado — hay que presupuestar su mantenimiento, no sólo su uso. **(b)** La norma que prueba
+(**C12.1**) es **justo la que `C12.46` viene a sustituir a finales de 2027**: el trabajo tiene valor
+hoy y **vencimiento conocido**. 📌 **Eso no lo invalida, lo cotiza: es un puente de tres años con
+fecha, y el cliente lo entiende mejor que una promesa indefinida.**
+
+## Receta 145 — **La matriz de firma: un producto, cuatro expedientes, y dos de ellos se contradicen** (Global, y es el entregable que la divergencia regional hace inevitable)
+
+**El problema, medido:** el mismo contador necesita en 2026-2027 cuatro expedientes incompatibles, y
+**Brasil e India se contradicen en quién firma**:
+
+| Región | Instrumento | Quién certifica la unidad | Estado |
+|---|---|---|---|
+| **EMEA** | MID 2014/32/EU Anexo V **MI-003** + **WELMEC 7.2** | **Organismo notificado** | 🟢 **en vigor** |
+| **North America** | `ANSI C12.1-2026` hoy → **`C12.46`** (de OIML R 46) | Laboratorio acreditado | 🟡 **publicación ≈ fin de 2027, ya deslizada antes** |
+| **APAC / India** | **Parte XIV** del Octavo Anexo, *Legal Metrology (General) Fifth Amendment Rules, 2026* | **El Estado**, con **reverificación periódica** | 🟡 **180 días tras publicación (≈ mar-2027)** |
+| **LATAM / Brasil** | INMETRO **Portaria 657/2025** (RTM: **Portaria 221/2022**) | 🔴 **EL PROPIO FABRICANTE**, por Declaración de Conformidad | 🟢 **vigente 2026-01-01** ⚠️ *posible suspensión sin confirmar* |
+
+**Qué se entrega:** no un lector, **una matriz de conformidad de cuatro columnas** con, por fila de
+requisito: el instrumento aplicable, **quién firma**, qué evidencia exige, y la fecha. Más un
+**registro de versiones de firmware trazado contra las cuatro columnas**, porque es ahí donde el
+cliente se rompe: una actualización de firmware que en Brasil la declara el fabricante, en EMEA toca
+reexamen de organismo notificado y en India puede disparar **reverificación en servicio**.
+
+⇒ ***!!! **NINGUNA CALIBRACIÓN NI NINGÚN EXPEDIENTE ÚNICO SATISFACE LAS CUATRO REGIONES, Y LA RAZÓN
+NO ES TÉCNICA SINO DE FIRMA: BRASIL QUITÓ AL ESTADO DE LA VERIFICACIÓN INICIAL EL MISMO AÑO EN QUE LA
+INDIA METIÓ AL ESTADO EN LA REVERIFICACIÓN PERIÓDICA Y EN EL SOFTWARE.*** !!!
+📌 **Es el mismo entregable que la `Receta 142` de automotive (matriz de cuatro columnas), y es la
+tercera vez que la flota llega a esa forma desde un plano distinto. Trátalo como patrón, no como
+hallazgo.**
+
+## Receta 146 — **Inventario de instrumentos legalmente aprobados: el ERP que no existe, reducido a lo vendible** (APAC / India y EMEA)
+
+**Por qué ahora:** la **Parte XIV** india escribe por primera vez **períodos de reverificación en
+servicio por categoría**. Eso convierte el parque de contadores de una distribuidora en un
+**inventario con fechas de caducidad legales**, y `"smart meter" "type approval"` da **0** repos:
+no existe software abierto que lo gestione.
+
+**Cableado mínimo, todo permisivo:**
+1. **Base de inventario:** `EnAccess/micropowermanager`
+   ([repo](https://github.com/EnAccess/micropowermanager), **MIT**, 32★, push 2026-12-08) — ya
+   modela **cliente ↔ dispositivo ↔ tarifa**, que es dos tercios del esquema. **Es el CRM de utility
+   abierto más cercano que tiene esta KB.**
+2. **Lectura del parque:** `cB-Sigma/dlms` ([repo](https://github.com/cB-Sigma/dlms),
+   **Apache-2.0**) — Go puro, **perfiles IS 15959 de la India**, suites de seguridad 0-2.
+3. **Campos nuevos:** nº de aprobación de modelo, organismo/autoridad emisora, fecha de verificación
+   inicial, **fecha límite de reverificación por categoría**, versión de firmware y su *checksum*
+   legalmente relevante.
+4. **Salida:** informe de vencimientos por categoría — el documento que el inspector pide.
+
+⚠️ **Lo que NO sirve aquí, y conviene decirlo antes de que lo pregunten:** **Odoo** (**LGPL-3.0**,
+43.529 B `abc09dad5f84`, 56.380★) e **iDempiere** (**GPL-2.0**, 15.057 B `ff71df08df5d`) no tienen
+módulo de metrología legal; servirían de soporte documental, **no de cumplimiento**.
+🟢 **Y sus licencias ya están resueltas por este pase**, así que la conversación de licencia no
+bloquea la decisión: lo que las descarta es el alcance funcional, no el permiso.
+
+## Receta 147 — **Verificador OCMF permisivo: el único tier abierto del plano, y cómo tomarlo sin AGPL** (EMEA / Alemania)
+
+**La situación de licencia, por escalones** (ver `repos/foundations.md`):
+la **especificación** (`SAFE-eV/OCMF-Open-Charge-Metering-Format`, **33★**) está **sin licencia**;
+la implementación **certificada en Alemania** (`OpenChargingCloud/Chargy*`) es **AGPL-3.0**; y hay
+**cuatro reimplementaciones permisivas**.
+
+**Si el cliente necesita verificar medidas firmadas sin heredar AGPL**, el camino está medido:
+- `road-labs/ocmf-js` ([repo](https://github.com/road-labs/ocmf-js), **MIT**, 3★) — TypeScript/JS.
+- `BSVKey/ocmf-kit` ([repo](https://github.com/BSVKey/ocmf-kit), **Apache-2.0**, 1★) — **genera y
+  comprueba**, con simulador: el mejor para pruebas.
+- `hupe1980/ocmf` ([repo](https://github.com/hupe1980/ocmf), **Apache-2.0**) — cuya descripción
+  —*«read without disturbing the bytes its signature covers»*— **es el requisito central de todo
+  este plano dicho en nueve palabras**: si tu parser normaliza, la firma deja de validar.
+- `Namoshek/OpenChargeMeteringFormat` ([repo](https://github.com/Namoshek/OpenChargeMeteringFormat),
+  **MIT**, 5★) — .NET.
+
+⚠️⚠️ **El aviso que importa de verdad:** **ninguna de las cuatro está certificada.** En Alemania la
+pieza certificada es **Chargy (AGPL-3.0)**. ⇒ **Si el entregable va a sostener una factura
+impugnable, el camino es Chargy y hay que aceptar el copyleft de red; las permisivas valen para
+herramienta interna, pruebas y producto propio.** 📌 **Decidir esto en la primera semana, no en la
+última: determina la licencia del producto entero.**
+
+## Qué **no** proponer en este plano (medido en el pase 39)
+
+- ❌ **No proponer «un agente de cumplimiento de metrología legal» como adaptación de algo
+  existente.** Es **cero medido**: `agent OCMF` 0, `llm "smart meter" compliance` 0. El único repo
+  del mundo que se llama así audita **etiquetas de e-commerce**. Se construye, no se adapta.
+- ❌ **No prometer conformidad WELMEC 7.2 ni aprobación de modelo.** Quien certifica es un organismo
+  notificado (EMEA), un laboratorio acreditado (NA), el Estado (India) o —desde 2026— **el propio
+  fabricante bajo supervisión** (Brasil). **Globant produce el expediente y el candidato a examen.**
+- ❌ **No presentar `C12.46` como una fecha firme.** Fin de 2027 es la previsión actual **y el
+  calendario ya se deslizó desde 2020/2021**.
+- ❌ **No decirle a un cliente brasileño que la 657/2025 está plenamente operativa** sin comprobarlo
+  en el DOU: una fuente secundaria la da **suspendida desde mayo de 2026** y no pude confirmarlo.
+- ❌ **No citar un `NOASSERTION` como riesgo de licencia** sin leer los primeros 100 bytes: en los
+  **siete** casos medidos entre los pases 38 y 39 la licencia real era determinable, y en **cuatro**
+  significaba lo contrario de «sin licencia».
+- ❌ **No censar este dominio por el nombre de la disciplina.** `"legal metrology"` → **755 repos de
+  etiquetas de producto** (ruido **#42**); `"MI-003"` → **205 con precisión cero** (ruido **#41**);
+  `mcp server metering` → **107 de facturación de APIs**. **Censa por el número del instrumento.**
+- ❌ **No partir de un fork en North America.** `C12.19` tiene **2 repos** en todo GitHub y uno está
+  congelado desde 2021. En EMEA y la India sí hay de dónde partir.
+- ❌ **No cotizar contra el «mercado de IA en energía».** Su dispersión para 2026 es de ~1,3× entre
+  casas y **ninguna cifra mide este plano**. Cotizar contra el **parque de contadores y su calendario
+  de reverificación**.

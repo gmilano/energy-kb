@@ -9,6 +9,112 @@ updated: 2026-12-08
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-08 — pase 39 (**el tier abierto de la metrología legal existe en UNA jurisdicción y UN caso de uso: `Eichrecht` 14 y `OCMF` 33 contra CINCO CEROS del deber universal del contador — y lo que decide no es el formato ni el permiso, es QUIÉN TIENE EL DERECHO DE VERIFICAR**; la capa agéntica del deber es cero medido y los tres artefactos que existen sirven al consumidor, no al obligado)
+
+**Plano del pase:** la **validez legal del número que marca el contador** de energía activa —
+aprobación de modelo, verificación inicial, reverificación y seguridad del software— bajo
+**MID 2014/32/EU Anexo V (MI-003)**, **OIML R 46**, **ANSI C12.46**, la **Parte XIV** india y las
+*portarias* del **INMETRO**. (La metrología de licencias, las series de ruido y las correcciones de
+instrumento de este pase están en `repos/trending.md`.)
+
+### 🥇🥇🥇 El censo del deber, y la ley que sale de él
+
+| Término | Repos | Lado |
+|---|---|---|
+| `"OIML R46"` · `"OIML R 46"` | **0** · **0** | deber universal |
+| `WELMEC` | **0** | deber universal (**guía de software**) |
+| `"C12.46"` | **0** | deber universal (NA) |
+| `"MID 2014/32"` | **0** | deber universal (EMEA) |
+| `"smart meter" "type approval"` | **0** | deber universal |
+| `Eichrecht` | **14** | 🟢 deber **alemán** de recarga de VE |
+| `OCMF` | **33** | 🟢 el formato firmado que lo satisface |
+
+⇒ ***!!! **§179 — EL TIER ABIERTO NO SIGUE AL FORMATO NI AL PERMISO: SIGUE A QUIÉN TIENE EL DERECHO
+DE VERIFICAR. El *Eichrecht* le da al CLIENTE FINAL el derecho de comprobar por su cuenta la medida
+que le facturan; para que pueda ejercerlo, el verificador tiene que ser DISTRIBUIBLE, y de ahí salen
+33 repos con cuatro reimplementaciones permisivas. La MID y la OIML R 46 reservan la evaluación de
+conformidad a un ORGANISMO NOTIFICADO; no hay nada que distribuir, y de ahí salen cinco ceros.*** !!!
+🔵 **Corrige el §174 de automotive-p1078** («pregunta si el artefacto de cumplimiento es un
+fichero»): **aquí los dos son ficheros** y la oferta es 33 contra 0. 📌 **Pregunta de compra de una
+línea: ¿el deber le da a un TERCERO el derecho de comprobar el número? Si sí → habrá tier abierto y
+el trabajo es INTEGRACIÓN. Si la comprobación está reservada a un organismo → no lo habrá y el
+trabajo es CONSTRUCCIÓN.**
+
+### 🥇🥇 El tier agéntico del deber es CERO, y los tres que existen están en el lado NO obligado
+
+`agent OCMF` **0** · `llm "smart meter" compliance` **0** · `agent "legal metrology"` **1** (y es de
+**etiquetas de e-commerce**) · `mcp server "smart meter"` **3**, y los tres son de **lectura del
+propio consumo**: `mrksmts/homewizard-mcp-server` (**MIT**), `mattoddie/octopus-mcp` (**MIT**),
+`mariofellner/mcp-wien` (**sin licencia**).
+⇒ **El deber obliga al FABRICANTE y al ESTADO; el software agéntico abierto sirve al CLIENTE.**
+🔵 **Segunda vez en cuatro pases que la oferta agéntica se coloca en el lado no obligado del mismo
+mercado** (el pase 36 lo encontró del lado del *bypass*). 📌 **No hay nada agéntico que customizar en
+este plano: el encargo es construir el primero.**
+
+### 🥇🥇 La asimetría regional, y por primera vez en esta KB va EN CONTRA de North America
+
+`DLMS` **1.248** · `COSEM` **244** · `IEC 62056` **76** — frente a `C12.19` **2** y `IS 15959` **2**.
+Los **dos** repos del modelo de datos norteamericano son `epri-dev/c12test` (12★, **congelado desde
+2021-08-25**) y un generador de datos sintéticos de 1★.
+⇒ ***!!! **TRES ÓRDENES DE MAGNITUD DE DIFERENCIA, Y LA REGIÓN DESATENDIDA ES LA DE MAYOR
+PRESUPUESTO. Un arranque en North America no puede partir de un fork porque no hay de qué forkear;
+en EMEA o la India sí.*** !!! 🟢 Y los 2 de `IS 15959` son **los dos de `cB-Sigma`, Apache-2.0**: la
+India tiene perfil nacional permisivo **y** banco de simulación (`dlms-sim`); North America, ninguno
+de los dos.
+
+### 🥇🥇 Las dos regiones que movieron el deber este año lo movieron en DIRECCIONES OPUESTAS
+
+- **LATAM / Brasil — hacia la AUTODECLARACIÓN.** INMETRO **Portaria 657/2025**: desde
+  **2026-01-01** la **verificación inicial** (acto del Estado) se sustituye por una **Declaración de
+  Conformidad** del propio solicitante de la aprobación de modelo, bajo supervisión del Inmetro.
+  **El deber se mueve del Estado al fabricante.** ⚠️ **Una sola fuente secundaria dice que en mayo de
+  2026 la 657 estaba SUSPENDIDA esperando nueva deliberación: NO lo pude confirmar en acto oficial.**
+- **APAC / India — hacia la REVERIFICACIÓN ESTATAL.** Las **Legal Metrology (General) Fifth
+  Amendment Rules, 2026** añaden una **Parte XIV «Active Electrical Energy Meters»** al Octavo Anexo
+  de las Rules de 2011: aprobación de modelo, **seguridad del software**, verificación inicial,
+  reverificación tras reparación y **períodos de reverificación en servicio** por categoría.
+  Entrada en vigor **180 días después de la publicación** (≈ marzo de 2027). **El deber se amplía y
+  el Estado entra en el software.**
+
+⇒ ***!!! **MISMO INSTRUMENTO, MISMO AÑO, REFORMAS DE SIGNO CONTRARIO. Brasil quita al Estado de la
+verificación inicial mientras la India mete al Estado en la reverificación periódica Y en el
+software. Un fabricante que venda en los dos mercados necesita DOS expedientes que se contradicen en
+quién firma. El entregable inevitable es la matriz de conformidad, no un lector.*** !!!
+📌 **TERCERA falsificación consecutiva de la flota de «LATAM va detrás»**: education-p1076 midió
+Brasil 18 meses por delante de Europa, automotive-p1078 lo midió arrancando dos años antes que
+China, y **aquí Brasil es la única de las cuatro regiones que YA EJECUTÓ su reforma.** **Deja de
+cotizarlo como seguidor.**
+
+### 🥇 EMEA tiene la única especificación de software del plano, y no tiene NI UNA implementación abierta
+
+La parte de software de **MI-003** se evalúa con la **WELMEC Guide 7.2 *Software Guide*** —ediciones
+2019, 2020, 2021, 2022, 2023 y un **borrador 2026 (v7.4.1)** que ya cubre la **refundición** de la
+MID y de la directiva de pesaje no automático—. Requisitos citables: **recuperación tras
+perturbación** (*«The software shall recover from a disturbance to normal processing»*) y **número de
+dígitos** (I3-9, Anexo V art. 5.2). **Y `WELMEC` da CERO repositorios.**
+⇒ **Existe una especificación de software de cumplimiento, pública, versionada y numerada por
+requisito, y no hay una sola implementación abierta de ella.** Es el hueco mejor definido del plano y
+el más fácil de explicar a un cliente en una frase.
+
+### 🔵 North America: el deber está en REESCRITURA y el reloj es 2027, con historial de deslizamiento
+
+`ANSI C12.1-2026` es la norma de hoy. **`ANSI C12.46`, derivada de OIML R 46:2012 y ajustada a
+North America**, es una norma de **ensayo de tipo** destinada a **sustituir a C12.1**, con
+publicación coordinada (C12.1, C12.10, C12.46, C12.32) **a finales de 2027**. Para contadores de
+**recarga de VE** rige **NIST Handbook 44 §3.40**, y la R 46 tiene un **anexo de recarga de VE**
+pensado para puentearlo con los requisitos europeos.
+⚠️⚠️ **El calendario YA SE DESLIZÓ**: presentaciones anteriores daban «expected publication 2020 o
+2021». **No le digas a un cliente que 2027 es firme.** Y la R 46 de la que deriva **está ella misma
+en revisión** (proyecto TC12/p1, lista de alta prioridad del Boletín OIML de enero de 2026).
+
+### 🧭 Lección transversal del pase 39
+
+**Un deber puede estar en vigor en las cuatro regiones y no tener oferta abierta en ninguna, y la
+causa no es técnica ni de licencia: es PROCESAL.** Cuando la ley designa a un tercero acreditado como
+único verificador, el software de verificación deja de tener mercado de distribución y por tanto deja
+de existir en abierto. **El único sitio donde este plano tiene tier abierto es el único donde la ley
+le dio el derecho de comprobar al que paga la factura.**
+
 ## 2026-12-08 — pase 38 (**el deber se juega en MILISEGUNDOS y en el lado de la CARGA, y ahí el censo vale 1; la misma física en el lado del GENERADOR vale 448 y el mismo lado de la carga en el dominio del PRECIO vale 741** — la oferta abierta llena tres de las cuatro celdas y el deber nuevo cae exactamente en la vacía)
 
 **Plano del pase:** el **comportamiento eléctrico de la gran carga computacional ante una

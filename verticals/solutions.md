@@ -2184,3 +2184,48 @@ raros: está en el más grande y más obvio.**
 `NOASSERTION` queda sin resolver aquí); de OpenEMS afirmo **ausencia en 8 rutas de la raíz de
 `HEAD`**, no ausencia en el repositorio; y **no desplegué ni ejecuté ninguna de las cinco
 plataformas**.
+
+## ⚖️ Pase 39 (2026-12-08) — la vertical de la metrología legal **no es una plataforma, ni un registro, ni un libro mayor, ni un bróker, ni un fichero de modelo: es un CERTIFICADO DE APROBACIÓN DE MODELO que custodia un ORGANISMO NOTIFICADO**; y la **vigesimoprimera** confirmación de que no hay ERP de utility abierto
+
+**Qué es la vertical de este plano.** El artefacto que cierra el deber no es software ni un envío a
+un registro: es un **certificado de aprobación de modelo** emitido por un organismo notificado
+(EMEA), por un laboratorio acreditado (NA), por el **Legal Metrology Department** (India) o por la
+**Dimel/INMETRO** (Brasil), y una **declaración sobre el software** que acompaña al instrumento.
+⇒ ***!!! **ES LA PRIMERA VERTICAL DE ESTA KB CUYO INCUMBENTE NO ES UN PRODUCTO NI UNA AGENCIA QUE
+PUBLICA, SINO UN TERCERO ACREDITADO QUE GUARDA UN PAPEL Y NO PUBLICA NADA. No hay plataforma que
+customizar porque no hay plataforma: hay un expediente, un laboratorio y un sello.*** !!!
+
+**Lo que eso cambia en la conversación comercial.** En las veinte verticales anteriores había
+siempre un incumbente señalable —un PIM, un registro de estado, un bróker de consentimiento, la
+propia Comisión Europea—. Aquí **el incumbente es un servicio profesional**, no un sistema, y por
+eso el hueco de software no está *dentro* de la vertical sino **alrededor**: en el expediente que el
+fabricante tiene que armar y mantener versión a versión de su firmware.
+
+| Plataforma | Repo | Licencia (medida) | ★ | Push | Encaje real con este plano |
+|---|---|---|---|---|---|
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ `NOASSERTION` (**sigue sin resolver**, ver abajo) | **56.380** | 2026-12-08 | ERP generalista. **Sin módulo de metrología legal ni de aprobación de modelo.** Serviría de soporte documental, no de cumplimiento |
+| **iDempiere** | [idempiere/idempiere](https://github.com/idempiere/idempiere) | ⚠️ `NOASSERTION` (**sigue sin resolver**) | 683 | 2026-12-08 | ERP de comunidad. Igual: nada del plano |
+| **MicroPowerManager** | [EnAccess/micropowermanager](https://github.com/EnAccess/micropowermanager) | 🟢 **MIT** | 32 | 2026-12-08 | Gestión de clientes, tarifas y **dispositivos** de mini-red. **Lo más cercano a un CRM de utility abierto que tiene esta KB**, y no cubre metrología legal |
+| **OpenEMS** | [OpenEMS/openems](https://github.com/OpenEMS/openems) | 🟡 **AGPL-3.0** | **1.657** | 2026-12-08 | Gestión de energía. No es metrología legal y su copyleft es de red |
+| **volkszaehler** | [volkszaehler/volkszaehler.org](https://github.com/volkszaehler/volkszaehler.org) | 🟡 **GPL-3.0** | 234 | 2026-11-22 | Registro de lecturas de contador. **Mide, pero no acredita**: no produce medida legalmente válida |
+| **Chargy** | [OpenChargingCloud/ChargyDesktopApp](https://github.com/OpenChargingCloud/ChargyDesktopApp) | 🟡 **AGPL-3.0** | 11 | 2026-12-05 | 🥇 **La única pieza de esta tabla que SÍ es un artefacto de cumplimiento certificado**, y sólo para recarga de VE en Alemania |
+
+⇒ **Vigesimoprimera confirmación consecutiva: no existe un ERP/CRM de utility abierto.** Y este pase
+añade un matiz que las veinte anteriores no podían dar: **aquí no sólo falta el ERP, falta la
+CATEGORÍA.** No hay ninguna plataforma abierta —ni buena ni mala ni abandonada— cuyo objeto sea
+**gestionar el ciclo de vida de la aprobación de modelo y la verificación de un parque de
+contadores**. `WELMEC` **0** repos, `"smart meter" "type approval"` **0** repos.
+
+### 🥇 El hueco de vertical, dicho en una frase vendible
+
+**El parque de contadores de una distribuidora es un inventario de instrumentos legalmente
+aprobados, con fecha de caducidad de verificación por categoría, y nadie lo gestiona con software
+abierto.** La India acaba de poner **períodos de reverificación en servicio** por escrito (Parte
+XIV, ver `intel/market.md` · APAC); Brasil acaba de mover la **verificación inicial** a una
+declaración del propio fabricante (Portaria 657/2025, ver LATAM). **Las dos reformas crean trabajo de
+expediente, en direcciones opuestas, sobre el mismo inventario.** Eso es la `Receta 145`.
+
+⚠️ **Deuda heredada que NO pagué:** el `NOASSERTION` de **Odoo** (56.380★) y de **iDempiere** lo
+nominó el pase 38 (nominación 4) y **sigue abierto**: no leí sus ficheros de licencia en este pase.
+Lo re-nomino abajo con la ruta exacta, porque ya son dos pases pendiente y uno de los dos es el
+repositorio más estrellado de toda esta KB.

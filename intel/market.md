@@ -1602,6 +1602,41 @@ por el consejo de NERC en octubre de 2026** (fuente única, sin verificar), ni l
 **cada GW de centro de datos baje la tarifa un 1-2 %** (previsión de la propia utility), ni
 **64,4 GW (2025) → 75,8 GW (2026)** de potencia de centro de datos (fuente única).
 
+### Actualización del pase 39 (2026-12-08) — North America · la metrología legal del contador: **el deber está en REESCRITURA con reloj a 2027, y la oferta abierta del modelo de datos norteamericano es de DOS repositorios en todo GitHub**
+
+**El instrumento.** `ANSI C12.1-2026` es la norma de exactitud vigente. **`ANSI C12.46`, derivada de
+**OIML R 46:2012** y ajustada a North America, es una norma de **ensayo de tipo** (cómo demuestra un
+fabricante que un diseño mide bien) destinada a **sustituir a C12.1**, con publicación coordinada de
+**C12.1, C12.10, C12.46 y C12.32 a finales de 2027**. Para contadores de **recarga de VE** rige
+**NIST Handbook 44 §3.40**, y la R 46 incorpora un **anexo de recarga de VE** pensado para puentear
+HB 44 con los requisitos europeos.
+⚠️⚠️ **El calendario ya se deslizó**: presentaciones anteriores daban *«expected publication 2020 o
+2021»*. **No presentar 2027 como firme ante un cliente.** Y la R 46 de la que deriva **está ella misma
+en revisión**: proyecto **TC12/p1** en la lista de alta prioridad del Boletín OIML de enero de 2026.
+⇒ **Una norma en redacción derivada de una recomendación en revisión: es exactamente la situación en
+la que un cliente paga por que alguien le siga el expediente.**
+
+🔴 **Y la oferta abierta de la región es la peor de las cuatro, por tres órdenes de magnitud.**
+`C12.19` (el modelo de datos del contador norteamericano) → **2 repositorios** en todo GitHub, frente
+a `DLMS` **1.248** y `COSEM` **244**. Los dos son `epri-dev/c12test` (12★, **congelado desde
+2021-08-25**) y un generador de datos sintéticos de 1★. ⇒ ***!!! **PARA UN ENCARGO DE NORTH AMERICA
+ESTO INVIERTE EL SUPUESTO HABITUAL DE ESTA KB: LA REGIÓN DE MAYOR PRESUPUESTO ES LA DESATENDIDA EN
+SOFTWARE ABIERTO, Y UN ARRANQUE AQUÍ NO PUEDE PARTIR DE UN FORK PORQUE NO HAY DE QUÉ FORKEAR.*** !!!
+
+🥇 **La pieza que sí se puede tomar, y su licencia estaba mal etiquetada.** `epri-dev/c12test`
+([repo](https://github.com/epri-dev/c12test)) prueba la conformidad con **C12.18/C12.19/C12.21/
+C12.22**. El catálogo dice `NOASSERTION`; **leído en bytes es BSD-3-Clause + MIT** (2.618 B
+`8c810e16a8fc`). **Es el único artefacto de ensayo del deber con licencia usable del plano entero.**
+→ `Receta 144`.
+
+**Contexto regulatorio de IA de la región que toca a este plano** (de pases y fuentes secundarias de
+este): la **FERC** actuó en junio de 2026 sobre interconexión de grandes cargas, exigiendo a los
+operadores regionales salvaguardas para que los costes no se trasladen a los consumidores; el
+**NIST** desarrolla desde 2026-04-07 un *Trustworthy AI in Critical Infrastructure Profile* del AI
+RMF, que puede volverse estándar de facto para IA operativa en energía; y a agosto de 2026
+**ninguna comisión estatal había abordado específicamente la IA operativa de una utility salvo
+Arizona** (expediente **AU-00000A-26-0060**). ⚠️ **Secundarias, no leídas.**
+
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -3484,6 +3519,47 @@ la hoja de ruta), y la discrepancia entre las dos descripciones de la dotación 
 (**30/20 M€** contra **100/75/190 M€**), **registrada sin promediar** — pueden ser alcances
 distintos, y no pude leer el programa.
 
+### Actualización del pase 39 (2026-12-08) — EMEA · la metrología legal del contador: **la región tiene la ÚNICA especificación de software del plano y CERO implementaciones abiertas de ella; y el único tier abierto del mundo está aquí, pero sólo en Alemania y sólo para recarga de VE**
+
+**El instrumento.** La **MID 2014/32/EU, Anexo V, MI-003** (contadores de energía activa) regula la
+puesta en mercado; la parte de **software** se evalúa con la **WELMEC Guide 7.2 *Software Guide***,
+que es el documento recomendado para examen y ensayo de software de instrumentos MID (**la WELMEC
+7.1 issue 2 NO se aplica a eso**). Ediciones **2019, 2020, 2021, 2022, 2023**, y un **borrador 2026
+(v7.4.1)** que ya cubre la **refundición** de la MID y de la directiva de instrumentos de pesaje no
+automático. Requisitos citables y numerados: **recuperación tras perturbación** (*«The software shall
+recover from a disturbance to normal processing»*) y **número de dígitos** (**I3-9**, Anexo V art.
+5.2). Un contador inteligente comunicante cae en **MI-003 por sus funciones metrológicas**; las no
+metrológicas van por otras directivas.
+
+🥇🥇 **El hueco, y es el mejor definido de esta KB: `WELMEC` devuelve CERO repositorios.** Existe una
+especificación de software de cumplimiento pública, versionada y numerada requisito a requisito, y
+**no hay una sola implementación abierta de ella.** → `Receta 143`.
+
+🟢 **Y aquí está el único tier abierto del plano en el mundo, con nombre y jurisdicción:** el
+***Eichrecht*** alemán, que le da al **cliente final** el derecho de comprobar por su cuenta la
+medida que le facturan. `Eichrecht` **14** repos · `OCMF` **33** · `"Open Charge Metering Format"`
+**9**. ⇒ **El derecho de verificación del consumidor es lo que creó la oferta** (§179, ver `Global`).
+**Gradiente de licencia, por escalones:** la **especificación**
+(`SAFE-eV/OCMF-Open-Charge-Metering-Format`, **33★**) está **sin licencia**; la implementación
+**certificada en Alemania** (`OpenChargingCloud/Chargy*`) es **AGPL-3.0**; y hay **cuatro
+reimplementaciones permisivas** (MIT/Apache-2.0). ⚠️ **Ninguna de las cuatro está certificada** →
+decisión de licencia del producto en la primera semana, `Receta 147`.
+
+**Contexto de política de IA de la región.** La Comisión adoptó el **2026-06-03** una *Strategic
+Roadmap for Digitalisation and AI in the Energy Sector*, con dos pilares («energía para la IA» y
+«digitalización e IA para el sistema energético»); el programa de trabajo **2026-2027** destina
+≈ **100 M€** a redes inteligentes avanzadas, **75 M€** a aplicaciones de IA en energía y **190 M€** a
+soluciones digitales, e incluye apoyo a **modelos fundacionales para gestión y planificación de red**
+mediante un consorcio de **48 socios** iniciales. El dictamen del **CESE** sobre la *roadmap* estaba
+previsto para el pleno del **16-17 de diciembre de 2026**.
+⚠️ **AI Act, y es la fecha que más preguntan:** el **2026-05-07** Parlamento y Consejo alcanzaron
+acuerdo político sobre el *Digital Omnibus* de IA, que mueve el plazo de los sistemas de **alto
+riesgo del Anexo III** —donde cae la mayor parte de la IA operativa de energía e infraestructura
+crítica— de **2026-08-02 a 2027-12-02**. 🔴 **No es ley todavía: los plazos originales siguen en
+vigor hasta la adopción y publicación formales. No decirle a un cliente que tiene dos años más.**
+Capas que concurren: **AI Act, NIS2, REMIT** (integridad de mercado para negociación algorítmica) y
+**CSRD**. ⚠️ **Secundarias, no leídas**: `welmec.org` y `eur-lex.europa.eu` dieron HTTP 000.
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -5320,6 +5396,49 @@ indicador de ese otro recurso. **Los dos planos se venden juntos en APAC.**
 **~90 %** japonés llega por cita de consultora sobre un libro blanco que **no leí**. ⚠️ **No medí
 ningún deber de conducta de carga en India ni en Japón: busqué y encontré cuellos de botella de
 conexión, no obligaciones de *ride-through*. Declarado como hueco, no como ausencia.**
+
+### Actualización del pase 39 (2026-12-08) — APAC · la metrología legal del contador: **la India acaba de meter al ESTADO en el software del contador y en su reverificación periódica, y es la única región con perfil nacional de implementación PERMISIVA**
+
+**El instrumento, y es nuevo.** Las **Legal Metrology (General) Fifth Amendment Rules, 2026** añaden
+una **Parte XIV «Active Electrical Energy Meters»** al **Octavo Anexo** de las *Legal Metrology
+(General) Rules, 2011*. Cubren requisitos **metrológicos, técnicos, de ensayo, de aprobación de
+modelo, de SEGURIDAD DEL SOFTWARE y de verificación**: **verificación inicial** obligatoria,
+**reverificación** de los contadores reparados o alterados, y **períodos de reverificación
+prescritos para categorías de contadores en servicio**. Entrada en vigor **180 días después de la
+publicación**.
+⚠️ **La fecha exacta de gazeta no la localicé**: el «≈ marzo de 2027» es **aritmética sobre los 180
+días** a partir de una publicación *reportada* a finales de septiembre de 2026, **no un dato leído**.
+⚠️ **Y no confundir con las *Fourth Amendment Rules, 2026*** (sustitución de pesas patrón en la
+verificación, vigentes 2026-07-04): **no son de contadores**.
+
+**Las capas que ya existían y concurren con la nueva.** Bajo la **Smart Meters (Quality Control)
+Order, 2023** los contadores inteligentes deben conformar **IS 16444** y llevar **certificación
+BIS**; el módulo de comunicaciones se certifica aparte por **TEC/MTCTE**. ⇒ ***!!! **UN CONTADOR
+INTELIGENTE EN LA INDIA ACUMULA AHORA TRES SELLOS DE TRES AUTORIDADES DISTINTAS —BIS (producto), TEC
+(radio) Y LEGAL METROLOGY (medida y SOFTWARE)—, Y EL TERCERO ES NUEVO. Es la pila de cumplimiento más
+densa de las cuatro regiones, y la única donde el Estado se mete explícitamente en el software.*** !!!
+
+🟢 **Y es la única región con implementación abierta de su propio perfil nacional.** `IS 15959` (el
+perfil DLMS indio) → **2 repositorios, y los dos son de `cB-Sigma`, los dos Apache-2.0**:
+[`cB-Sigma/dlms`](https://github.com/cB-Sigma/dlms) (Go puro, HDLC, *gateway*, **suites de seguridad
+0-2**, firma general, OBIS) y [`cB-Sigma/dlms-sim`](https://github.com/cB-Sigma/dlms-sim)
+(**contadores simulados con perfiles IS 15959** + concentrador). ⇒ **Perfil nacional + banco de
+simulación, los dos permisivos. North America no tiene equivalente de ninguna de las dos cosas.**
+→ `Receta 146`.
+
+⚠️ **Lo que NO uso:** una fuente afirma que la India obliga a sustituir **todos** los contadores
+estáticos por inteligentes a finales de 2026, lo que **choca** con el calendario de 2027 de la Parte
+XIV. No lo pude confirmar y **no lo cito como hecho**.
+
+**Contexto de política de IA de la región.** No hay modelo único: la **AI Basic Act** de Corea del
+Sur está **en vigor desde 2026-01-22** y, según una fuente, impone deberes a la IA de **alto impacto
+en energía**; la ley de IA de **Vietnam** siguió el **2026-03-01**; **Japón** promueve sin sanciones;
+**Singapur, India y Australia** van por guía voluntaria. En centros de datos, reguladores de
+**Singapur, Malasia, Tailandia e Indonesia** estarían atando métricas de eficiencia (**PUE**) a
+asignación de capacidad e incentivos fiscales —Tailandia con **PUE ≤ 1,3** en su categoría BOI—.
+⚠️ **Secundarias, no leídas.** 🔴 **Japón y China NO se midieron en este plano**: no localicé
+instrumento de metrología legal de contadores para ninguno de los dos. **Es un hueco, no una
+ausencia probada.**
 
 ### LATAM
 
@@ -7324,6 +7443,52 @@ promediar**), los **>10 GW** de capacidad lista para red en la región (fuente p
 proyecto chileno de **500 MW con conexión objetivo en 2030** (fuente única). ⚠️ **Argentina,
 Colombia y Perú NO se midieron en este plano.**
 
+### Actualización del pase 39 (2026-12-08) — LATAM · la metrología legal del contador: **Brasil es la ÚNICA de las cuatro regiones que YA EJECUTÓ su reforma, y la ejecutó en la dirección CONTRARIA a la India: quitó al Estado de la verificación inicial**
+
+**El instrumento.** La **Portaria INMETRO nº 657/2025** establece que, **desde el 1 de enero de
+2026**, la **verificación inicial** de instrumentos de medida —los contadores de energía eléctrica
+entre ellos— se sustituye por una **Declaración de Conformidad** emitida por **el propio solicitante
+de la aprobación de modelo**, bajo supervisión del Inmetro. Una fuente técnica precisa que incide
+sobre instrumentos **nuevos fabricados o importados** a partir de esa fecha. El reglamento técnico
+metrológico de contadores sigue siendo la **Portaria INMETRO nº 221/2022**; el acto pre-mercado es la
+**Aprovação de Modelo** de la **Dimel/Inmetro**.
+⇒ ***!!! **BRASIL MOVIÓ EL DEBER DEL ESTADO AL FABRICANTE EL MISMO AÑO EN QUE LA INDIA METIÓ AL
+ESTADO EN LA REVERIFICACIÓN PERIÓDICA Y EN EL SOFTWARE. MISMO INSTRUMENTO, MISMO AÑO, REFORMAS DE
+SIGNO CONTRARIO: UN FABRICANTE QUE VENDA EN LOS DOS MERCADOS NECESITA DOS EXPEDIENTES QUE SE
+CONTRADICEN EN QUIÉN FIRMA.*** !!! → `Receta 145`.
+
+🔴🔴 **EL AVISO QUE VA ANTES QUE EL TITULAR.** Una **única** fuente secundaria afirma que en **mayo
+de 2026 la Portaria 657 estaba SUSPENDIDA**, esperando nueva deliberación del Inmetro y **sin fecha
+de reimplantación**. **No lo pude confirmar en acto oficial** (`inmetro.gov.br` dio HTTP 000, y
+`WebFetch` falla igual que `curl`). ⇒ **NO afirmar ante un cliente brasileño que la 657 está
+plenamente operativa sin comprobarlo en el DOU.** Lo que sí está en más de una fuente: **la portaria
+existe y su fecha de vigencia declarada era 2026-01-01.**
+⚠️ **También de fuente única:** que los modelos sometidos a examen hasta **2026-09-30** tendrían un
+conjunto reducido de ensayos, debiendo cumplir el RTM íntegro hasta **2028-12-31**. **Sin confirmar.**
+
+📌 **TERCERA falsificación consecutiva de la flota de «LATAM va detrás».** education-p1076 midió
+Brasil **18 meses por delante** de Europa en atestación de credenciales; automotive-p1078 lo midió
+arrancando **dos años antes que China** en frenado automático de emergencia; **aquí Brasil es el
+único de los cuatro que ya tiene su reforma vigente**, mientras North America redacta para finales de
+2027 y la India espera 180 días. **Dejar de cotizar LATAM como seguidor: en los tres planos llegó
+antes.**
+
+🔴 **Oferta abierta de la región en este plano: CERO MEDIDO.** `INMETRO` → **0** apariciones en esta
+KB antes de este pase, y no localicé ningún repositorio de aprobación de modelo, declaración de
+conformidad o gestión de parque metrológico brasileño. **Es el patrón que esta KB ya midió en el pase
+23: marco legal completo, parque enorme y cero software propio.**
+
+**Contexto de política de IA de la región.** Regulación fragmentada: **Perú** tiene la primera ley de
+IA promulgada de la región (Ley **31814** y su reglamento); **Brasil** sigue con su proyecto en
+comisión especial de la Cámara, pendiente del dictamen del relator; **Chile** tiene proyecto basado
+en riesgo en desarrollo; sobre **México** las fuentes **se contradicen**. Un estudio de 2026 de la
+Universidad de los Andes identificó **716 instrumentos** regulatorios y propuestas de IA en **23
+países y territorios**. En energía, un informe de **CAF** señala que la IA reconfigura los sistemas
+eléctricos a la vez que crea demanda nueva vía centros de datos, con incentivos fiscales y permisos
+acelerados para atraer operadores (caso del hub de **Querétaro**, México), y cita **Chile** en
+planificación de red. ⚠️ **Secundarias.** 🔴 **Argentina, Colombia y Perú no se midieron en el plano
+metrológico**: LATAM de este pase es **Brasil**. **Hueco, no ausencia.**
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -8115,6 +8280,122 @@ exactamente para eso. **Es una integración, no una investigación.**
    recuperar la etiqueta SPDX: **es una contribución de una línea con efecto de catálogo** y hace
    visible un GPL-3 que hoy se lee como «desconocido».
 6. ⚠️ **Medir ÁFRICA y MEDIO ORIENTE en el plano que toque**, que llevan dos pases sin aparecer.
+
+### Actualización del pase 39 (2026-12-08) — Global · **el tier abierto de un deber sigue a QUIÉN TIENE EL DERECHO DE VERIFICAR, y eso corrige la «ley del formato» que esta flota venía usando**
+
+**El censo del plano, por si alguien quiere reproducirlo** (`search/repositories`, término a término):
+
+| Término | Repos | Lado del deber |
+|---|---|---|
+| `"OIML R46"` · `"OIML R 46"` | **0** · **0** | universal |
+| `WELMEC` | **0** | universal — **la guía de SOFTWARE** |
+| `"C12.46"` | **0** | North America |
+| `"MID 2014/32"` | **0** | EMEA |
+| `"smart meter" "type approval"` | **0** | universal |
+| `Eichrecht` | **14** | 🟢 Alemania, recarga de VE |
+| `OCMF` | **33** | 🟢 el formato firmado que lo satisface |
+| `DLMS` · `COSEM` · `IEC 62056` | **1.248** · **244** · **76** | protocolo (europeo-indio) |
+| `C12.19` | **2** | 🔴 modelo de datos (North America) |
+| `IS 15959` | **2** | perfil nacional (India), **ambos Apache-2.0** |
+
+⇒ ***!!! **§179 — EL TIER ABIERTO NO SIGUE AL FORMATO DEL ARTEFACTO NI AL PERMISO DE ACCESO: SIGUE A
+QUIÉN TIENE EL DERECHO DE VERIFICAR. El *Eichrecht* alemán le da al CLIENTE FINAL el derecho de
+comprobar la medida que le facturan; para ejercerlo el verificador tiene que ser DISTRIBUIBLE, y de
+ahí salen 33 repos con cuatro reimplementaciones permisivas. La MID y la OIML R 46 reservan la
+evaluación de conformidad a un ORGANISMO NOTIFICADO; no hay nada que distribuir, y de ahí salen cinco
+ceros. MISMO CONTINENTE, MISMA DÉCADA, MISMO TIPO DE ARTEFACTO —UN FICHERO—, OFERTA OPUESTA.*** !!!
+
+🔵 **Qué corrige.** El pase 31 atribuyó una diferencia de oferta de 372× al **PERMISO**; el pase 34
+de automotive lo corrigió a **«el FORMATO domina al permiso»**; el 35 añadió el §174 **«pregunta si
+el artefacto de cumplimiento es un fichero»**. **Aquí los dos lados son ficheros y el permiso está
+abierto en los dos, y la oferta sigue siendo 33 contra 0.** ⇒ **La variable que manda es procesal:
+quién está legitimado para comprobar.** 📌 **Pregunta de compra de una línea: ¿el deber le da a un
+TERCERO el derecho de comprobar el número?** Si sí → habrá tier abierto, el trabajo es
+**INTEGRACIÓN**. Si la comprobación está reservada a un organismo → no lo habrá, y el trabajo es
+**CONSTRUCCIÓN**, que se cotiza distinto.
+
+**El gradiente de licencia de este plano tiene CUATRO escalones, y el único permisivo es el que no es
+ni normativo ni certificado:** especificación normativa **sin licencia**
+(`SAFE-eV/OCMF-Open-Charge-Metering-Format`, **33★**) → implementación **certificada** en Alemania
+**AGPL-3.0** (`OpenChargingCloud/Chargy*`) → **reimplementaciones limpias permisivas** (MIT /
+Apache-2.0) → motor de protocolo de facto **GPL-2.0 uniforme** (familia **Gurux**, 8 repos, **542★
+sumados**). 📌 **CUARTA repetición en esta KB de «el artefacto normativo es el repo más estrellado y
+no tiene licencia»** (pases 31, 32, 34 y 39). **Ya no es una observación: es una regularidad, y
+conviene darla por supuesta al entrar en un plano nuevo.**
+
+🥇🥇 **Hallazgo transversal de licencias, útil fuera de energy:** `NOASSERTION` tiene **al menos
+siete causas** y en **cuatro de las siete significa lo contrario de lo que se lee. Tres son nuevas de
+este pase y están medidas en bytes:** `epri-dev/c12test` = **BSD-3 + MIT en el mismo fichero** (2.618
+B `8c810e16a8fc`); `odoo/odoo` = **LGPL-3.0** con **88 bytes de prosa de cortesía** delante (43.529 B
+`abc09dad5f84`, **56.380★**); `idempiere/idempiere` = **GPL-2.0** con **12 bytes de `<center>` + `# `**
+delante (15.057 B `ff71df08df5d`). ⇒ ***NUNCA CITAR UN `NOASSERTION` COMO RIESGO SIN LEER LOS
+PRIMEROS 100 BYTES.*** Detalle en `repos/trending.md`. 🟢 **Queda pagada la nominación 4 del pase
+38**, que llevaba dos pases abierta.
+
+### 🔴 Huecos declarados del pase 39 (que no se confundan con cobertura)
+
+1. 🔴 **NINGUNA fuente primaria de este plano se pudo leer. TODO el texto regulatorio es ATRIBUIDO.**
+   HTTP 000 / `curl_rc=56` en **`welmec.org`, `oiml.org`, `inmetro.gov.br`, `nist.gov`** y en el
+   análisis secundario de `radianresearch.com`. **Sin leer:** el texto de la **WELMEC Guide 7.2**
+   (incluido su borrador 2026 v7.4.1), el **Boletín OIML** de enero de 2026, el estado real de la
+   **Portaria 657/2025** en el DOU, y las páginas de proyecto de **ANSI/NIST**.
+   📌 **ESCALAR COMO PETICIÓN DE ENTORNO, acumulativa con los pases 29-38:** `welmec.org`,
+   `oiml.org`, `inmetro.gov.br`, `nist.gov`, `in.gov.br`, `egazette.gov.in`, `nerc.com`, `ferc.gov`,
+   `ercot.com`, `eur-lex.europa.eu`, `aneel.gov.br`, `cne.cl`, `arxiv.org`.
+   🟢 **Lo que SÍ funciona y conviene heredar:** `raw.githubusercontent.com` responde 200/404 bien, y
+   es el canal que resolvió los tres `NOASSERTION`.
+2. ⛔ **El número de la *Fifth Amendment Rules* y su fecha de gazeta no se identificaron.** El
+   «≈ marzo de 2027» es **aritmética sobre 180 días**, no un dato leído.
+3. ⛔ **El estado vigente de la Portaria INMETRO 657/2025 queda SIN RESOLVER** (posible suspensión
+   desde mayo de 2026, **una sola fuente**). Es el hueco que más pesa: **sostiene el titular de
+   LATAM.**
+4. ⛔ **China y Japón no se midieron en este plano.** No localicé instrumento de metrología legal de
+   contadores para ninguno de los dos. **Hueco, no ausencia probada.**
+5. ⛔ **ÁFRICA Y MEDIO ORIENTE siguen sin medirse: TERCER pase consecutivo.** Cero búsquedas
+   dirigidas. **El silencio se lee igual que la cobertura, y por eso lo escribo.**
+6. ⛔ **Argentina, Colombia, Perú y México no se midieron en el plano metrológico.** LATAM de este
+   pase es **Brasil**.
+7. ⚠️ **De las piezas fundacionales leí el fichero de licencia y el metadato, NO el código.** No
+   afirmo nada sobre la calidad de ningún parser OCMF ni de ninguna pila DLMS, ni verifiqué que
+   `dlms-cosem-kit` cumpla ningún requisito de la WELMEC 7.2: afirmo que su **arquitectura
+   (`sans-I/O`) encaja** con la separación que 7.2 pide. **Encaje arquitectónico, no conformidad.**
+8. ⚠️ **Nada de terceros se ejecutó.** `c12test` no se compiló ni se corrió; su descripción y su
+   licencia se **leyeron**. **Ningún número de ensayo de este pase es propio.**
+9. ⚠️ **`arabine/opendlms` queda DECLARADO AUSENTE, no medido:** `ls-remote` exit=128 **y** `repo:`
+   422. No está en GitHub, lo que **no** es lo mismo que «no existe» (puede estar en otro *host*).
+10. ⚠️ **`latonita/esphome-dlms-cosem` aparece en la capa de lectura con licencia NO medida.**
+    Existencia y descripción verificadas; licencia, no.
+11. ⚠️ **La afirmación «ninguna de las cuatro reimplementaciones OCMF está certificada» es
+    razonada, no verificada contra la lista de la PTB:** se apoya en que la pieza certificada
+    documentada es Chargy. **No leí el registro de certificaciones alemán.**
+
+### Nominaciones para el `pase 40`
+
+1. 🥇🥇 **CERRAR EL ESTADO DE LA PORTARIA 657/2025 EN EL DOU.** Es el titular de LATAM de este pase y
+   descansa en **una** fuente secundaria. Vía: `in.gov.br` / `inmetro.gov.br` si el entorno los
+   alcanza; si no, **marcarlo como no citable en la próxima propuesta a cliente brasileño.**
+2. 🥇🥇 **ESCRIBIR EL MÓDULO DE INTEGRIDAD WELMEC 7.2** (`Receta 143`) sobre
+   `hupe1980/dlms-cosem-kit` (MIT/Apache-2.0) con `cB-Sigma/dlms-sim` (Apache-2.0) de banco. **Es un
+   hueco con cero competencia abierta, cadena de licencias limpia y entregable publicable.**
+3. 🥇 **PROBAR EL §179 EN OTRA INDUSTRIA DE LA FLOTA, QUE ES UNA COMPROBACIÓN BARATA Y BINARIA.**
+   Buscar un deber donde el consumidor tenga derecho de verificación propia (etiquetado alimentario,
+   trazabilidad farmacéutica, telemetría de peajes) y censar si aparece tier abierto. **Si se cumple
+   fuera de energy, §179 pasa de hallazgo a ley de la flota.**
+4. 🥇 **AUDITAR EL GRAFO DE `extras` DE LAS OTRAS CAPAS AGÉNTICAS** — nominación 3 del pase 38,
+   **sin pagar**: si una capa MIT instala copyleft por un `extra` en energy, mirar lo mismo en
+   healthcare, financial y legal. **Barata y de resultado binario.**
+5. 🔵 **MEDIR ÁFRICA Y MEDIO ORIENTE EN EL PLANO QUE TOQUE: llevan TRES pases sin aparecer.**
+   Candidato natural de este plano: **SASO/GSO** en Golfo y **SABS** en Sudáfrica para contadores.
+6. 🔵 **RESOLVER `SanPen/GridCal`** (nominación 4 del pase 38, **sin pagar**: vive por `ls-remote`,
+   no indexado, sin dueño nuevo localizado).
+7. 🔵 **ABRIR `issue` a `CURENT/andes`** (nominación 5 del pase 38, **sin pagar**) para mover su
+   preámbulo al `README` y recuperar la etiqueta SPDX. **Y ahora hay tres candidatos más del mismo
+   defecto, uno con 56.380★:** `odoo/odoo` (88 bytes de prosa delante de la LGPL-3.0),
+   `idempiere/idempiere` (un `<center>`) y `epri-dev/c12test` (dos licencias en un fichero →
+   se arregla con `LICENSE` + `LICENSE.MeteringSDK` y un `SPDX-License-Identifier`).
+   **Son contribuciones de una línea con efecto de catálogo.**
+8. ⚠️ **MEDIR LA LICENCIA DE `latonita/esphome-dlms-cosem`** y el **registro de certificaciones de la
+   PTB**, los dos huecos menores de este pase que se cierran con una lectura cada uno.
 
 ## Posicionamiento Globant
 

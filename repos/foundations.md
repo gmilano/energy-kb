@@ -3377,3 +3377,116 @@ repositorio; **no leí el código de ninguna** salvo el `pyproject.toml` y el `R
 **No afirmo nada sobre la calidad numérica de ningún motor de transitorios**, y en particular **no
 verifiqué que PowerSimulationsDynamics.jl o Dynawo modelen la electrónica de un centro de datos**:
 afirmo que están en el dominio del tiempo correcto y en una licencia usable.
+
+## ⚖️ Pase 39 (2026-12-08) — la capa fundacional de la metrología legal del contador: **el tier abierto existe en UNA jurisdicción y UN caso de uso; el deber universal del contador son CINCO CEROS, y el modelo de datos NORTEAMERICANO tiene DOS repos en todo GitHub**
+
+**El censo que define la capa.** `search/repositories`, cada término por separado:
+
+| Término | Repos | Qué mide |
+|---|---|---|
+| `"OIML R46"` | **0** | la recomendación internacional del contador de energía activa |
+| `"OIML R 46"` | **0** | (misma, con el espacio canónico — **también cero**) |
+| `WELMEC` | **0** | 🥇🥇 **la guía de software de cumplimiento europea** |
+| `"C12.46"` | **0** | la norma norteamericana de ensayo de tipo en redacción |
+| `"MID 2014/32"` | **0** | la directiva europea de instrumentos de medida |
+| `"smart meter" "type approval"` | **0** | aprobación de modelo de contador inteligente |
+| `Eichrecht` | **14** | 🟢 la ley de metrología **alemana** aplicada a recarga de VE |
+| `OCMF` | **33** | 🟢 el formato de medida **firmada** que la satisface |
+| `"Open Charge Metering Format"` | **9** | (el mismo, escrito largo) |
+| `DLMS` | **1.248** | el protocolo de contador europeo-indio |
+| `COSEM` | **244** | su modelo de objetos |
+| `IEC 62056` | **76** | su número de norma |
+| `C12.19` | **2** | 🔴 **el modelo de datos del contador NORTEAMERICANO** |
+| `IS 15959` | **2** | el perfil DLMS **indio** |
+
+⇒ ***!!! **§179 — EL TIER ABIERTO NO SIGUE AL FORMATO NI AL PERMISO: SIGUE A QUIÉN TIENE EL DERECHO
+DE VERIFICAR. El *Eichrecht* alemán le da al CLIENTE FINAL el derecho de comprobar por su cuenta la
+medida que le facturan; para ejercerlo el verificador tiene que ser DISTRIBUIBLE, y de ahí salen 33
+repos y cuatro reimplementaciones permisivas. La MID y la OIML R 46 reservan la evaluación de
+conformidad a un ORGANISMO NOTIFICADO; no hay nada que distribuir, y de ahí salen CINCO CEROS. Mismo
+continente, misma década, mismo tipo de artefacto —un fichero—, oferta opuesta.*** !!!
+🔵 **Esto CORRIGE el §174 de automotive-p1078**, que decía «pregunta primero si el artefacto de
+cumplimiento es un fichero». **Aquí los dos son ficheros** y la oferta es 33 contra 0. La variable
+que manda es **el derecho de verificación**, no el formato ni el permiso. 📌 **Pregunta de compra de
+una línea: ¿el deber le da a un TERCERO el derecho de comprobar el número? Si sí, habrá tier abierto
+y el trabajo es INTEGRACIÓN. Si la comprobación está reservada a un organismo, no lo habrá y el
+trabajo es CONSTRUCCIÓN.**
+
+### 🥇 La capa, por escalones, y el gradiente de licencia tiene CUATRO
+
+Todas las licencias **leídas en bytes** por `curl -s -o FICHERO -w '%{http_code}'` contra
+`raw.githubusercontent.com`, o tomadas del campo SPDX de `search/repositories` cuando se indica.
+**Las 22 URLs de esta sección se re-resolvieron por EXIT CODE de `git ls-remote`: 22 vivas.**
+
+| Escalón | Repo | Licencia | ★ | Push | Papel |
+|---|---|---|---|---|---|
+| **Especificación normativa** | [SAFE-eV/OCMF-Open-Charge-Metering-Format](https://github.com/SAFE-eV/OCMF-Open-Charge-Metering-Format) | 🔴 **SIN LICENCIA** | **33** | 2026-10-15 | 🥇 El formato de medida firmada, publicado por la **S.A.F.E. e.V.** — **el repo más estrellado del plano y no tiene licencia** |
+| **Implementación CERTIFICADA (DE)** | [OpenChargingCloud/ChargyDesktopApp](https://github.com/OpenChargingCloud/ChargyDesktopApp) | **AGPL-3.0** | 11 | 2026-12-05 | *Chargy*, la software de transparencia **certificada en Alemania** (ya anclada en el pase 31) |
+| | [OpenChargingCloud/ChargyCore.TS](https://github.com/OpenChargingCloud/ChargyCore.TS) | **AGPL-3.0** | 2 | 2026-12-05 | Núcleo compartido entre escritorio, web y móvil |
+| **Reimplementación limpia** | [road-labs/ocmf-js](https://github.com/road-labs/ocmf-js) | 🟢 **MIT** | 3 | 2026-11-13 | OCMF en TypeScript/JavaScript |
+| | [BSVKey/ocmf-kit](https://github.com/BSVKey/ocmf-kit) | 🟢 **Apache-2.0** | 1 | 2026-10-29 | **Genera y comprueba** lecturas firmadas OCMF, con simulador |
+| | [hupe1980/ocmf](https://github.com/hupe1980/ocmf) | 🟢 **Apache-2.0** | 0 | 2026-11-20 | 🥇 *«read without disturbing the bytes its signature covers»* — **la frase que define el problema entero de este plano** |
+| | [Namoshek/OpenChargeMeteringFormat](https://github.com/Namoshek/OpenChargeMeteringFormat) | 🟢 **MIT** | 5 | 2025-01-20 | OCMF en .NET |
+| | [ChargePi/ocmf-go](https://github.com/ChargePi/ocmf-go) | 🔴 **SIN LICENCIA** | 3 | 2026-07-20 | OCMF en Go |
+| **Ensayo de conformidad (NA)** | [epri-dev/c12test](https://github.com/epri-dev/c12test) | 🥇 **BSD-3-Clause + MIT** (el SPDX dice `NOASSERTION` — **ver abajo**) | **12** | ⚠️ **2021-08-25** | 🥇🥇🥇 **El único artefacto de ENSAYO DEL DEBER con licencia usable: prueba la conformidad de contadores con ANSI C12.18/C12.19/C12.21/C12.22.** De **EPRI** |
+| **Motor de protocolo (de facto)** | [Gurux/GuruxDLMS.c](https://github.com/Gurux/GuruxDLMS.c) | 🟡 **GPL-2.0** | **139** | 2026-12-04 | DLMS en C |
+| | [Gurux/Gurux.DLMS.Python](https://github.com/Gurux/Gurux.DLMS.Python) | 🟡 **GPL-2.0** | **125** | 2026-11-19 | DLMS en Python |
+| | [Gurux/gurux.dlms.java](https://github.com/Gurux/gurux.dlms.java) | 🟡 **GPL-2.0** | 99 | 2026-10-13 | DLMS en Java |
+| | [Gurux/Gurux.DLMS.Net](https://github.com/Gurux/Gurux.DLMS.Net) | 🟡 **GPL-2.0** | 83 | 2026-12-07 | DLMS en C# |
+| **Protocolo permisivo** | [cB-Sigma/dlms](https://github.com/cB-Sigma/dlms) | 🟢 **Apache-2.0** | 0 | 2026-10-11 | 🥇 DLMS/COSEM en Go puro: HDLC, *gateway*, **suites de seguridad 0-2**, firma general, OBIS y **IS 15959 de la India** |
+| | [cB-Sigma/dlms-sim](https://github.com/cB-Sigma/dlms-sim) | 🟢 **Apache-2.0** | 0 | 2026-10-11 | 🥇 **Contadores DLMS SIMULADOS con perfiles IS 15959** + concentrador — el banco de pruebas que el plano necesita |
+| | [hupe1980/dlms-cosem-kit](https://github.com/hupe1980/dlms-cosem-kit) | 🟢 **MIT o Apache-2.0** | 0 | 2026-11-30 | DLMS/COSEM en **un crate de Rust**, *sans-I/O*, `no_std`, cliente **y servidor** |
+| | [desitn/opendlms](https://github.com/desitn/opendlms) | 🟢 **MIT** | 1 | 2025-02-13 | Cliente/servidor DLMS en C |
+| | [f0rw4rd/pydlms](https://github.com/f0rw4rd/pydlms) | 🟡 **GPL-3.0 o comercial** (SPDX: `NOASSERTION`) | 0 | 2026-12-07 | Cliente DLMS en Python, **doble licencia** |
+| **Lectura / adquisición** | [volkszaehler/volkszaehler.org](https://github.com/volkszaehler/volkszaehler.org) | 🟡 **GPL-3.0** | **234** | 2026-11-22 | Registro de contador con foco en **privacidad** |
+| | [latonita/esphome-dlms-cosem](https://github.com/latonita/esphome-dlms-cosem) | (no medida en este pase) | — | — | Componente ESPHome para leer por RS-485 / puerto óptico |
+
+**Son 20 filas reales de 19 repos distintos vivos.** El mínimo del encargo son 5; están cubiertos
+con holgura **en la capa de protocolo**, y deliberadamente **no** inflé la capa del deber, que es
+donde están los ceros.
+
+### 🥇🥇🥇 El `NOASSERTION` de `epri-dev/c12test` no es información que falte: son DOS LICENCIAS PERMISIVAS EN EL MISMO FICHERO
+
+El `LICENSE` de `epri-dev/c12test` son **2.618 B / `8c810e16a8fc`** (leído, `http=200`) y contiene
+**dos licencias concatenadas**, descompuestas al byte:
+
+| Tramo | Contenido | Bytes | sha256(12) |
+|---|---|---|---|
+| 1 | **BSD 3-Clause License** — `Copyright (c) 2021, EPRI` | **1.506** | `8ef164c956ba` |
+| 2 | marcador literal `*** MeteringSDK license\n` | **24** | — |
+| 3 | **The MIT License (MIT)** — `Copyright (c) 2016-2017 Elster Solutions` | **1.088** | `2216e8ad884d` |
+| | **suma comprobada** 1.506 + 24 + 1.088 | **2.618** ✓ | `8c810e16a8fc` |
+
+⇒ ***!!! **QUINTO MODO DE `NOASSERTION`, y su error va en DIRECCIÓN CONTRARIA a los cuatro del pase
+38: aquí la etiqueta no oculta un riesgo, OCULTA EL MEJOR RESULTADO POSIBLE —doble permisiva—, y una
+de las dos licencias es la de un FABRICANTE DE CONTADORES (Elster Solutions, hoy parte de Honeywell)
+que publicó su SDK de *metering* bajo MIT y dejó que EPRI lo vendorizara. §181 — UN `LICENSE` QUE ES
+UN MANIFIESTO (una licencia por componente vendorizado) ES INEMPAREJABLE POR DISEÑO. ANTES DE TRATAR
+UN `NOASSERTION` COMO RIESGO, CUENTA CUÁNTAS LICENCIAS HAY DENTRO DEL FICHERO.*** !!!
+
+⚠️ **Y el aviso que va con el hallazgo: `push` = 2021-08-25.** La única herramienta de ensayo del
+deber con licencia usable está **congelada desde hace cinco años**, y la norma que prueba
+(**C12.1**) es justo la que **C12.46** viene a sustituir a finales de 2027. **Permisivo no es
+mantenido, y mantenido no es vigente.**
+
+### 🔴 La asimetría regional de la capa, y va EN CONTRA de North America
+
+`DLMS` **1.248** + `COSEM` **244** + `IEC 62056` **76** frente a `C12.19` **2**. Los **dos** repos de
+`C12.19` en todo GitHub son `epri-dev/c12test` (12★, congelado en 2021) y un generador de datos
+sintéticos de 1★. ⇒ ***!!! **EL MODELO DE DATOS DEL CONTADOR NORTEAMERICANO TIENE TRES ÓRDENES DE
+MAGNITUD MENOS DE OFERTA ABIERTA QUE EL EUROPEO-INDIO. Para un encargo de North America esto
+invierte el supuesto habitual: la región de mayor presupuesto es la DESATENDIDA en software abierto,
+y el arranque de un proyecto allí no puede partir de un fork porque no hay de qué forkear.*** !!!
+🟢 **Y el contraste es aún más neto por el lado indio:** los **2** repos de `IS 15959` son **los dos
+de `cB-Sigma`, los dos Apache-2.0** — la India tiene perfil nacional con implementación permisiva y
+banco de simulación; North America no tiene equivalente de ninguna de las dos cosas.
+
+### 🔴 `arabine/opendlms` NO ESTÁ EN GITHUB, y un resultado de búsqueda lo ofrecía como hallazgo MIT
+
+`git ls-remote` **exit=128** —idéntico a mis **dos controles inventados**— **y** `repo:` devuelve
+**422**. Por la regla heredada de identidad (automotive-p1078, cuarta vía): **los dos canales
+CONCUERDAN en la ausencia** ⇒ no está en GitHub, que no es lo mismo que «no existe».
+⚠️⚠️ **Un resultado de búsqueda web lo describía con licencia y lenguaje («MIT, cliente C++ y
+servidor C, núcleo en C puro»): era la descripción de un repo que ya no se resuelve. NO está en
+ninguna tabla de este pase.** 🟢 Su homónimo **`desitn/opendlms` sí vive** (MIT, 1★) y es el que
+escribí. 📌 **Un 404 no es un hallazgo, y una descripción detallada no prueba existencia.**

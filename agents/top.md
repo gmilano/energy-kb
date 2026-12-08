@@ -2484,3 +2484,65 @@ práctica, no tomable: sin licencia no hay concesión, y 69 % de acierto no conc
 bytes**, con **control a 200 en cada ausencia afirmada**. `curl -sI` **no usado** (ciego por octavo
 pase de la flota). **Nada de terceros ejecutado:** ANDES, PowerMCP y su `pyproject.toml` se
 **leyeron**.
+
+## ⚖️ Pase 39 (2026-12-08) — la metrología legal del contador: **la capa agéntica del deber es CERO medido, y los tres artefactos agénticos que existen están del lado del CONSUMIDOR, no del obligado**
+
+**Plano del pase:** la **validez legal del número que marca el contador** — aprobación de modelo,
+verificación inicial, reverificación y **seguridad del software** bajo **MID 2014/32/EU Anexo V
+(MI-003)**, **OIML R 46**, **ANSI C12.46** (en redacción), la nueva **Parte XIV** india y las
+*portarias* del **INMETRO**. **No** es el plano del acceso al dato de consumo (pase 36) ni el del
+punto de recarga como punto de venta (pase 31): aquí el deber no es *entregar* el dato ni *cobrar*
+con él, es **que el instrumento esté legalmente autorizado a producirlo**.
+
+> 🧭 **Por qué este plano y no otro.** Lo nominó el pase 38 como «el plano virgen mejor censado que
+> queda». **Lo verifiqué y es virgen, con un matiz que importa:** `WELMEC` **0**, `MI-003` **0**,
+> `C12.46` **0**, `type approval` **0**, `INMETRO` **0**, `Handbook 44` **0**,
+> `verificación inicial` **0** en los nueve ficheros de esta KB. ⚠️ **Pero `OIML` da 2 y `\bMID\b`
+> da 6, y los 8 son la nominación del pase 38 hablando del censo.** ⇒ ***!!! **§180 — UN CENSO DE
+> ANCLA SE INVALIDA AL ESCRIBIRLO. El pase 38 midió `OIML` 0 y acto seguido publicó una nominación
+> que contiene «OIML» dos veces, de modo que su propio cero dejó de ser cierto en el mismo commit.
+> Al re-censar un plano nominado, EXCLUYE el texto de la nominación o cuenta a mano los aciertos.***
+> !!! 🟢 **Y queda resuelto de dónde salían los 332 falsos positivos de `MID`:** en una KB en
+> castellano, `grep -i mid` empareja **«mide», «miden», «midió», «midiendo»** — el verbo que esta KB
+> usa en cada párrafo. Con `\bMID\b` **y respetando la caja** son 6, y los 6 son autorreferencia.
+
+### 🥇🥇 El censo agéntico del plano, y está del lado contrario al del deber
+
+| Agente / pieza | Repo | Licencia (medida) | ★ | Push | Papel en el plano |
+|---|---|---|---|---|---|
+| HomeWizard MCP | [mrksmts/homewizard-mcp-server](https://github.com/mrksmts/homewizard-mcp-server) | **MIT** | 1 | 2026-04-26 | Servidor MCP de **sólo lectura** sobre la API local HomeWizard (puerto **P1** del contador) ⚠️ lado **consumidor** |
+| Octopus MCP | [mattoddie/octopus-mcp](https://github.com/mattoddie/octopus-mcp) | **MIT** | 1 | 2026-12-06 | Servidor MCP de consumo, tarifas y precios *Agile* de Octopus Energy ⚠️ lado **consumidor**, y es **comercializadora**, no metrología |
+| mcp-wien | [mariofellner/mcp-wien](https://github.com/mariofellner/mcp-wien) | 🔴 **SIN LICENCIA** | 0 | 2026-03-14 | APIs municipales de Viena, incluida **Wiener Netze** (distribuidora) ⚠️ lado **consumidor** |
+| legal-metrology-agent | [MuhammedRazeen11/legal-metrology-agent](https://github.com/MuhammedRazeen11/legal-metrology-agent) | 🔴 **SIN LICENCIA** | 0 | 2026-11-16 | 🔴 **El único repo del mundo que llama «agente de metrología legal» a lo que hace — y audita ETIQUETAS DE E-COMMERCE, no contadores** (enunciado **SIH25057**) |
+
+**Son CUATRO filas reales, y las escribo como cuatro.** No hay quinta: no inventé relleno para
+llegar al mínimo de cinco, porque el hallazgo **es** que no hay cinco. Lo que busqué y lo que dio:
+
+| Consulta `search/repositories` | Repos | Lectura |
+|---|---|---|
+| `agent OCMF` | **0** | ningún agente sobre el formato de medida firmada |
+| `llm "smart meter" compliance` | **0** | ningún agente de cumplimiento de contador |
+| `mcp server "smart meter"` | **3** | **los tres de la tabla**, los tres de lectura de consumo |
+| `agent "legal metrology"` | **1** | y es de etiquetas de producto |
+| `mcp metrology` | 12 | revisados: ninguno de metrología legal |
+| `mcp server energy meter` | 11 | revisados: lectura doméstica, ninguno del deber |
+| `mcp server metering` | **107** | 🔴 **ninguno es de electricidad** — ver ruido **#42** en `repos/trending.md` |
+
+⇒ ***!!! **EL DEBER DE ESTE PLANO OBLIGA A DOS PARTES —EL FABRICANTE (aprobación de modelo) Y EL
+ESTADO (verificación)— Y LA CAPA AGÉNTICA ABIERTA NO SIRVE A NINGUNA DE LAS DOS: SIRVE AL CLIENTE
+QUE LEE SU PROPIO CONSUMO. Es el mismo patrón que el pase 36 encontró en el acceso al dato (el único
+artefacto agéntico permisivo estaba del lado del BYPASS), y es la segunda vez en cuatro pases que la
+oferta agéntica se coloca en el lado NO OBLIGADO del mismo mercado.*** !!!
+
+📌 **Consecuencia comercial directa:** en este plano **no hay nada agéntico que customizar**. El
+encargo no es «adaptar un agente», es **construir el primero**, y el sitio donde construirlo está
+medido: la **WELMEC 7.2** es una especificación de software pública y versionada con **cero
+implementaciones abiertas** (ver `repos/foundations.md` y la `Receta 143`).
+
+### 🔵 La pieza agéntica que este plano SÍ puede reutilizar, y no es suya
+
+La capa agéntica fundacional de esta KB —`Power-Agent/PowerMCP` (**MIT**, 250★, pase 38)— **no
+toca metrología legal**, pero sí es el patrón de cableado: *un servidor MCP por motor*. La
+`Receta 143` lo aplica al único motor normativo del plano que tiene licencia usable
+(`epri-dev/c12test`, **BSD-3 + MIT**, ver abajo). ⚠️ **`c12test` no se ha tocado desde 2021-08-25:
+permisivo no es lo mismo que mantenido.**
