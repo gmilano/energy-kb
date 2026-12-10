@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -3805,3 +3805,51 @@ El único artefacto del lado del obligado europeo —`Monjur1311/energy-trading-
    `diatoner/nemcp`, `OpenSourceRisk/Engine` y `tasharafna/friendly_ferc` son **`master`**.
    `gh api repos/{owner}/{repo}` da **403** aquí para repos no adjuntos, así que la rama se resuelve
    con **`git ls-remote --symref`** y no se asume.
+
+## 🔌 Pase 44 (2026-12-10) — la capa fundacional del deber de conectar: **el sustrato existe, es Apache-2.0 y lo publica el gremio de los obligados — pero el motor que disuelve la puerta real es BSD-3 de un laboratorio federal, etiquetado `NOASSERTION`, con 0 ★**
+
+> **El hallazgo de sustrato del pase, y sólo se ve buscando en el idioma de la región.**
+> `hosting capacity Netherlands` devuelve **0** repos. `capaciteitskaart` devuelve **8**, y **cinco
+> son del gremio de distribuidoras neerlandés**, todos **Apache-2.0**. Ver §213.
+
+| Repo | Licencia **leída por bytes** | Qué aporta al plano | ★ | Tamaño | Último push | Región |
+|---|---|---|---|---|---|---|
+| [netbeheernederland/im-capaciteitskaart](https://github.com/netbeheernederland/im-capaciteitskaart) | **Apache-2.0** (11.358 B `094bedda295c`) | **El modelo de información del mapa de capacidad de acogida.** Es el esquema del deber, no una muestra de dato | 0 | 3.608 KB | 2025-01-27 | EMEA (NL) |
+| [netbeheernederland/dp-capaciteitskaart-ls](https://github.com/netbeheernederland/dp-capaciteitskaart-ls) | **Apache-2.0** (11.358 B `094bedda295c`) | **Baja tensión.** La Comunicación C/2025/6703 pide que los mapas lleguen a BT y actualicen idealmente **cada mes**; esto es el modelo de ese nivel | 0 | 764 KB | 2025-11-19 | EMEA (NL) |
+| [netbeheernederland/dp-capaciteitskaart](https://github.com/netbeheernederland/dp-capaciteitskaart) | **Apache-2.0** (11.358 B `094bedda295c`) | Producto de dato publicable | 0 | 309 KB | 2025-11-05 | EMEA (NL) |
+| [netbeheernederland/capaciteitskaart](https://github.com/netbeheernederland/capaciteitskaart) | **Apache-2.0** (11.358 B `094bedda295c`) | Raíz del producto de dato | 0 | 27 KB | 2026-02-28 | EMEA (NL) |
+| [netbeheernederland/dp-capaciteitskaart-groengas](https://github.com/netbeheernederland/dp-capaciteitskaart-groengas) | **Apache-2.0** (11.358 B `094bedda295c`) | **Gas verde.** El deber de publicar capacidad **no es sólo eléctrico**, y el gremio ya modeló el vector gas | 0 | 121 KB | 2025-04-07 | EMEA (NL) |
+| [sandialabs/MoHCA](https://github.com/sandialabs/MoHCA) | ⚠️ **BSD-3-Clause** (1.670 B `8b0d321c841d`) · API: `NOASSERTION` | **El motor que disuelve la puerta de la confidencialidad del modelo de red:** capacidad de acogida **desde dato AMI, sin modelo de circuito**. `pip install git+…` | 0 | 27.267 KB | 2025-10-13 | North America |
+| [nreca-bts/omf](https://github.com/nreca-bts/omf) | 🔴 API: **GPL-2.0** · **no leída por bytes** (6 rutas → 404) | La plataforma que **envuelve** MoHCA: `omf/models/hostingCapacity.py`, 26.918 B, `from omf.solvers import mohca_cl` | **128** | **2.038.553 KB** | **2026-12-10** | North America |
+| [sandialabs/DREAMS](https://github.com/sandialabs/DREAMS) | **MIT** (1.085 B `97227912d763`) | Mismo laboratorio, texto MIT **estándar**. Entra como **control de instrumento** de §215 | 2 | 8.582 KB | 2026-11-04 | North America |
+
+**Siete repos de sustrato nuevos y un control** (`DREAMS`). 🟢 **Los cinco Apache-2.0 son
+byte-idénticos entre sí** (mismo `sha256[:12]`), lo que es coherente con un único gremio aplicando
+una plantilla, y **no** con cinco autores independientes.
+
+### El gradiente de licencia de este plano tiene una inversión que no había aparecido antes
+
+En los planos anteriores el gradiente iba de **especificación permisiva → implementación copyleft**.
+Aquí va al revés en la pieza que importa:
+
+```
+Modelo de información del mapa   → Apache-2.0  (netbeheernederland, 5 repos)   ← el ESQUEMA es permisivo
+Motor de cálculo sin modelo      → BSD-3       (sandialabs/MoHCA, 0 ★)         ← el MOTOR es permisivo
+Plataforma que lo ejecuta        → GPL-2.0     (nreca-bts/omf, 128 ★, ~2 GB)   ← el ENVOLTORIO es copyleft
+Dato del expediente real (ES)    → SIN LICENCIA (ree-grid-tracker)             ← el DATO no se puede usar
+```
+
+📌 **Consecuencia de encargo: las dos piezas que un cliente querría REUTILIZAR (esquema y motor) son
+permisivas, y la pieza que querría EJECUTAR es GPL-2.0.** Por eso la receta 174 llama a MoHCA
+**directamente por su CLI** (`mohca_cl algo_name in.csv out.csv`) en vez de a través de OMF: el
+motor es BSD-3 y se deja fuera del contenedor GPL. 🟢 **Y esto se puede hacer porque MoHCA declara
+su propia CLI en su README, medido, no inferido.**
+
+⚠️ **`G44-3`: la licencia de `nreca-bts/omf` NO está leída por bytes.** Se probaron `LICENSE`,
+`LICENSE.md`, `LICENSE.txt`, `COPYING`, `COPYING.txt` y `license` en `master`: **404 las seis.** La
+API dice `GPL-2.0` y **así se etiqueta, como dato de API y no como lectura** — que es exactamente la
+clase de dato que §183 y §215 demuestran que falla.
+
+⚠️ **`G44-2`: `ElectriGrid/hosting-capacity-calculation` (2 ★, 17.735 KB, push 2026-06-05) no tiene
+fichero de licencia** y es, por descripción, el cálculo más ambicioso del plano (todo edificio
+residencial de un territorio). **No se puede construir sobre él sin preguntar.**

@@ -1,13 +1,96 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-10 — pase 44 (**el primer plano de esta KB cuyo sustrato abierto lo publica el PROPIO OBLIGADO — y estuvo invisible 43 pases porque el censo se hizo siempre en inglés: `hosting capacity Netherlands` 0, `capaciteitskaart` 8, cinco de ellos Apache-2.0 del gremio de distribuidoras**; y la puerta nº 17 es la primera de ASIGNACIÓN, la única que LATAM ya convirtió en un precio)
+
+**Plano del pase:** el deber de **tramitar la solicitud de conexión** y de **publicar la capacidad
+de acogida** disponible, más el **mecanismo de asignación** cuando la demanda física excede la
+capacidad. **Art. 31 Dir. (UE) 2019/944 + Art. 50 Reg. (UE) 2019/943** y la **Comunicación
+C/2025/6703** (EMEA) · **FERC Order 2023** + órdenes *show-cause* de gran carga del **2026-06-18**,
+expediente **RM26-4** (North America) · **AEMO / NER cap. 5** y la guía interina de **cargas basadas
+en inversor** (APAC) · **PNAST — Decreto 12.772 del 2025-12-05 + Portaria Normativa MME 129/2026**
+(LATAM).
+
+Censo de ancla **antes** de buscar, sobre las 39.347 líneas de esta KB y **sólo sobre los 8
+ficheros**: `Order 2023` **0**, `connection request` **0**, `capacity map` **0**, `cola de conexión`
+**0**, `acceso y conexión` **0**, `PNAST` **0**, `Capacitypedia` **0**, `MoHCA` **0**, `DREAMS`
+**0**, con límite de palabra. **Plano virgen.** 🟢 Y se declara lo que **no** era virgen en vez de
+revenderlo: `curtailment` **39** y `large load` **11** son el plano del *ride-through* del pase 38;
+`gridstatus` **33**, `pudl` **12**, `power-grid-model` **25**, `bdgd2opendss` **10** y `PyPSA`
+**197** ya son sustrato de esta KB y **se citan como lo que ya hay.**
+
+⚠️ **El censo de ancla de este pase se tuvo que REHACER.** El primero recursó sobre `.` con el
+`--include` mal colocado, así que **grep entró en `.git`** y midió bytes de *packfile*: dio `PUE`
+**1.533** y `EED` **178** sobre un corpus que no es la KB. **Rehecho sobre los 8 ficheros: 82 y 13.**
+📌 **Un censo contaminado por `.git` no falla: devuelve números plausibles y más altos, que es la
+dirección que hace abandonar un plano virgen por creerlo cubierto.**
+
+### 🥇🥇🥇 El hallazgo: el obligado como proveedor de open source, y el eje de idioma que lo ocultaba
+
+**Netbeheer Nederland** —el **gremio de las distribuidoras neerlandesas**, es decir el conjunto de
+los sujetos obligados— publica el **modelo de información del `Capaciteitskaart`**, el mapa de
+capacidad de acogida, en **cinco repositorios Apache-2.0**, incluido el de **baja tensión**
+(`dp-capaciteitskaart-ls`), que es justo el nivel que la Comunicación C/2025/6703 pide y que casi
+ningún mapa nacional cubre, y uno de **gas verde** (`dp-capaciteitskaart-groengas`), que prueba que
+el deber no es sólo eléctrico.
+
+| Lado del deber | Quién publica el sustrato | Licencia | ★ |
+|---|---|---|---|
+| **EMEA (NL)** | **El gremio de los obligados** (Netbeheer Nederland) | **Apache-2.0** ×5 | 0 cada uno |
+| **EMEA (ES)** | Un particular (`ree-grid-tracker`) | 🔴 **ninguna** | 0 |
+| **North America** | Terceros (`capacity-atlas`) y **laboratorio federal** (MoHCA, DREAMS, OMF) | BSD-3 / MIT / GPL-2.0 | 0 / 2 / 128 |
+| **LATAM (BR)** | Un académico (`HostingCapacity_OpenDSS`) | MIT | 7 |
+| **APAC** | 🔴 **Nadie medido** (`G44-5`) | — | — |
+
+📌 **Esto invierte la tesis del pase 43** («el sustrato está del lado del que RE-PUBLICA, y por eso
+vive en Norteamérica»): en este plano el sustrato más limpio está del lado del **que debe cumplir**,
+y vive en **EMEA**. **La regla general no es geográfica: es que el sustrato aparece donde el deber
+se ha convertido en un PRODUCTO DE DATO con dueño institucional.** En NL el gremio lo modeló; en ES
+el mismo deber lo raspa un particular sin licencia.
+
+🟢 **Y el eje que lo ocultaba se midió con controles:** `hosting capacity` **441**,
+`hosting capacity Netherlands` **0**, `capaciteitskaart` **8**, `netcapaciteit` 0,
+`Netzanschluss Kapazitat` 0, `raccordement reseau capacite` 0, `capacidade de conexao rede` 1.
+Controles inventados de la misma forma: `capaciteitzkaart` **0**, `netzcapazitat zorp` **0**,
+`capacidadx alojamientox` **0**. **Ver §213: el censo monolingüe borra sistemáticamente al obligado
+regional, y esta KB lleva 43 pases haciéndolo.**
+
+### La capa agéntica del deber es CERO, y el cero se midió en dos ejes
+
+No hay agente, copiloto ni MCP del deber de conectar. `grid connection request` = **11** repos en
+todo GitHub, ninguno es un agente; `interconnection queue` = **84**, y los **8 primeros por
+estrellas son 0 ★** y personales. Controles inventados: `hosting capacitance analysis` **0**,
+`interconnexion queue zorp` **0**, así que 11 y 84 son poblaciones reales. **Lo que existe es una
+capa de dato y mapa**, y por eso `agents/top.md` lista *artefactos* en vez de agentes.
+
+### 🥇🥇 La puerta nº 17: la primera que no retiene información, y la única que LATAM ya tasó
+
+Las puertas de los planos anteriores eran informativas y **las tres están abiertas** aquí: el
+artefacto es un fichero, su codificación es gratis de leer, y nadie exige canal acreditado para
+pedir conexión. El plano sigue bloqueado porque **esta puerta retiene un recurso físico finito**:
+la capacidad se agota y dos solicitantes legítimos no pueden ser los dos atendidos.
+
+⚠️ **Y la predicción de `automotive` no transfiere.** De la puerta de acreditación se predijo oferta
+abierta **cero a cualquier presupuesto**, porque retenía un permiso ligado a una persona jurídica.
+**Esta puerta sí se disuelve con dinero — y en Brasil se disuelve con dinero POR LEY:** el PNAST
+ordena las solicitudes por **oferta de prima** cuando la demanda excede la capacidad disponible, y
+la 1.ª Temporada de Acceso de 2026 **adjudicó 228 MW a tres proyectos de centro de datos** en São
+Paulo. **Mismo deber en las cuatro regiones, y sólo una ha convertido la cola en un precio.**
+🔵 **Para quien recoja la taxonomía: la variable que predice la oferta abierta no es la dureza del
+deber, es si lo retenido es INFORMACIÓN (se puede republicar) o un RECURSO (no se puede).**
+
+⚠️ **Huecos declarados en `intel/trends.md` como `G44-1`..`G44-10`.** El que más pesa: **ningún
+texto legal primario fue legible** (`eur-lex.europa.eu`, `ferc.gov`, `aemo.com.au`, `in.gov.br`
+inalcanzables, decimotercer pase consecutivo), así que **toda fecha regulatoria del pase es prensa
+secundaria y se etiqueta como tal.**
 
 ## 2026-12-09 — pase 43 (**el primer plano de esta KB en que el MISMO deber existe en las cuatro regiones y sólo cambia QUIÉN PUEDE TRANSMITIRLO — y la oferta abierta va 644★ : 1★ a favor del lado que no exige acreditación**; y el acrónimo del deber europeo es, en GitHub, la industria de las REMESAS: 4.369 repos, 0 energéticos)
 

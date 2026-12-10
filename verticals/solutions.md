@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -2489,3 +2489,45 @@ proceso**. Compárese con el pase 42, cuya plataforma (`MyEMS`) estaba bloqueada
    por ACER. La vertical abierta llega hasta la puerta y se para ahí.
 4. 🔴 **Censo re-corrido y negativo, por VIGESIMOCUARTA vez:** `energy ERP open source
    in:name,description` → **0**; `utility billing CIS open source in:name,description` → **0**.
+
+## 🔌 Pase 44 (2026-12-10) — la vertical del deber de conectar **SÍ es una plataforma, y por tercera vez consecutiva lo es: un framework de modelado de ~2 GB con 128 ★ que ya trae el modelo de capacidad de acogida de serie** — pero la pieza reutilizable no es la plataforma, es el motor BSD-3 que lleva dentro
+
+> Medido por bytes y por importación real, no inferido de la descripción.
+
+**Candidato incumbente:** [`nreca-bts/omf`](https://github.com/nreca-bts/omf) — *Open Modeling
+Framework* de **NRECA** (la asociación nacional de cooperativas eléctricas rurales de EE. UU.).
+**128 ★**, **2.038.553 KB (~2 GB)**, push **2026-12-10** (hoy). 🔴 **Licencia: la API dice
+`GPL-2.0` y NO se pudo leer por bytes** — seis nombres de fichero probados, 404 los seis (`G44-3`).
+
+**Por qué es la vertical del plano y no otra cosa:** no es un mapa ni un registro ni un bróker —
+es una **plataforma de modelado de distribución con modelos enchufables**, y uno de sus modelos
+**es** el deber:
+
+| Pieza | Medida | Qué es realmente |
+|---|---|---|
+| `omf/models/hostingCapacity.py` | **HTTP 200, 26.918 B** | El modelo de capacidad de acogida de la plataforma. 🟢 **Control negativo en el mismo directorio: `hostingCapacityZZINVENTED.py` → 404** |
+| `from omf.solvers import mohca_cl` | línea **17** | La plataforma **no implementa** el cálculo: **importa MoHCA** |
+| menciones de `mohca` en ese fichero | **25** | No es una referencia de cortesía: es la integración |
+| nombres de algoritmo | `sandia1` ×4, `iastate` ×2 | Los **dos** algoritmos que MoHCA declara en su README |
+
+📌 **Y de ahí sale la decisión de arquitectura del plano, que es contraintuitiva: la vertical
+incumbente NO es lo que hay que adoptar.** El valor reutilizable es
+[`sandialabs/MoHCA`](https://github.com/sandialabs/MoHCA) —**BSD-3-Clause leída por bytes**
+(1.670 B, `8b0d321c841d`)— que **OMF sólo envuelve**. MoHCA expone su propia CLI
+(`mohca_cl algo_name in_file.csv out_file_name.csv`), así que **se puede invocar sin arrastrar los
+~2 GB ni el copyleft de la plataforma.** La vertical sirve para **validar** contra una referencia
+reconocida del sector; el producto se construye sobre el motor.
+
+### Qué NO existe en esta vertical, medido
+
+| Pieza que un cliente pedirá | Estado medido |
+|---|---|
+| Mapa de capacidad de acogida listo para desplegar | 🔴 **No existe usable.** `hosting capacity map` = **11** repos en todo GitHub; **4 de ellos tienen `0 KB` y están VACÍOS** (`ls-remote` rc=2, sin refs), y el único MIT con pinta de producto declara **dato sintético** |
+| Implementación abierta de **Capacitypedia** (la vista paneuropea de ENTSO-E + EU DSO Entity) | 🔴 **`Capacitypedia` = 0 repos.** La Acción 6 del plan de redes no tiene código público |
+| Gestor del expediente de solicitud de conexión (el *workflow* del obligado) | 🔴 **No existe.** `grid connection request` = 11, ninguno es un gestor de expediente |
+| Dato real de solicitudes de conexión reutilizable en EMEA | 🔴 Existe el *scraper* (`ree-grid-tracker`, REE España, push 2026-12-09) y **no tiene licencia** |
+| ERP de utility abierto | 🔴 **Sigue sin existir.** ⚠️ **La cuenta de confirmaciones NO avanza este pase y se queda en la vigesimotercera (pase 41)**, porque —igual que en los pases 42 y 43— la vertical de este plano **sí** es una plataforma. **No reasignes la vigesimocuarta hasta que un plano vuelva a no tener vertical.** |
+
+🔵 **Tercer pase consecutivo con vertical real (42 fábrica, 43 ETRM, 44 framework de modelado), y es
+un cambio de régimen de la serie, no una casualidad:** los tres planos recientes tocan al **cliente
+industrial o al operador**, no al hogar ni al contador, y ahí el open source sí tiene plataformas.

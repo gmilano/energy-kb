@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -9,6 +9,59 @@ updated: 2026-12-09
 > Key players, market map y oportunidades **por región**.
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
+
+## 🔌 Qué cambió el 2026-12-10 — pase 44 (el plano del **deber de CONECTAR**: el primero cuyo sustrato abierto lo publica el propio obligado, y el primero cuya puerta retiene un RECURSO y no información)
+
+**El plano:** el deber de **tramitar la solicitud de conexión** y de **publicar la capacidad de
+acogida** disponible, más el **mecanismo de asignación** cuando la demanda física excede la
+capacidad. **Art. 31 Dir. (UE) 2019/944 + Art. 50 Reg. (UE) 2019/943** y la **Comunicación
+C/2025/6703** (EMEA) · **FERC Order 2023** + *show-cause* de gran carga, **RM26-4** (North America) ·
+**AEMO / NER cap. 5**, guía de cargas basadas en inversor (APAC) · **PNAST — Decreto 12.772/2025 +
+Portaria Normativa MME 129/2026** (LATAM).
+
+1. 🥇🥇🥇 **§213 / T301 — EL OBLIGADO ES EL PROVEEDOR DEL OPEN SOURCE, Y EL CENSO EN INGLÉS LO DABA
+   EN CERO.** `hosting capacity Netherlands` **0**; `capaciteitskaart` **8**, y **cinco son
+   `netbeheernederland/*`, Apache-2.0** (11.358 B `094bedda295c`, leída por bytes): el **gremio de
+   las distribuidoras neerlandesas** publica el **modelo de información del mapa de capacidad de
+   acogida**, incluida la **baja tensión** y el **gas verde**. Controles inventados en los mismos
+   idiomas: `capaciteitzkaart` 0, `netzcapazitat zorp` 0, `capacidadx alojamientox` 0.
+   📌 **Invierte la tesis del pase 43:** el sustrato no está del lado del que republica, está del
+   lado del que **cumple** — y vive en EMEA, no en Norteamérica.
+2. 🥇🥇🥇 **§214 — UN REPO RENOMBRADO ES INDISTINGUIBLE DE UNO INEXISTENTE.** `repo:dpinney/omf` →
+   **422 idéntico a un control inventado**, mientras `git ls-remote` (rc=0) y `raw` (HTTP 200)
+   **siguen el renombre en silencio**. El repo real es **`nreca-bts/omf`**, 128 ★, ~2 GB, push
+   2026-12-10. **Corrige §186 y el remedio que la flota venía recomendando.**
+3. 🥇🥇🥇 **T302 / T303 — LA PUERTA Nº 17 ES LA PRIMERA DE ASIGNACIÓN, Y SÓLO LATAM LA HA TASADO.**
+   Las tres puertas informativas están **abiertas** aquí y el plano sigue bloqueado, porque lo
+   retenido es **capacidad física finita**. Brasil la convirtió en **precio**: el **PNAST** ordena
+   por **oferta de prima** y la 1.ª Temporada de Acceso de 2026 **adjudicó 228 MW a tres centros de
+   datos** en São Paulo.
+4. 🥇🥇 **§215 / T306 — `NOASSERTION` CAUSA #6: EL PREÁMBULO DE CONTRATO FEDERAL.**
+   `sandialabs/MoHCA` es **BSD-3-Clause** (1.670 B `8b0d321c841d`) y la API dice `NOASSERTION` por
+   **209 B** de `Contract DE-NA0003525 with NTESS`. **Control: `sandialabs/DREAMS`, mismo
+   laboratorio, MIT estándar, `DE-NA`=0 → detectado.** Expone a **todo el open source de los
+   laboratorios nacionales de EE. UU.**, que en energía es una fracción enorme del sustrato.
+   Y MoHCA es la pieza de mayor apalancamiento del plano: **capacidad de acogida desde dato AMI,
+   sin modelo de circuito** — disuelve la confidencialidad del modelo de red.
+5. 🥇🥇 **§216 — la invariante Apache-2.0 de §205 llega a 9 de 9** (norm 10.223 B), con un **tercer
+   sha crudo** (`094bedda295c`), y **las dos diferencias quedan aisladas**: el byte 11.357 vs
+   11.358 es **una línea en blanco inicial**, y el `normsha` distinto es la sustitución `"[]"`→`"{}"`
+   en las líneas 182 y 190 del **apéndice no normativo** — reproduce la causa de `automotive` §178.
+6. 🔴 **T304 — EL UMBRAL DE «GRAN CARGA» SIGUE SIENDO NO CITABLE, Y AHORA CON TRES TENSIONES.**
+   Esta KB ya tenía «50 MW a ≥100 kV contra 20 MW a 60 kV»; este pase añade **«≥50 MW a >69 kV»**.
+   **La etiqueta de no citable queda confirmada por medición independiente, no sustituida.**
+7. 🔴 **§217 / §218 / §220 — tres instrumentos corregidos, dos de ellos míos:** un cuerpo **404 son
+   14 bytes de texto plano** que entraron como dato en mi primera comparación y produjeron un
+   `diff` de 206 líneas con aspecto de hallazgo; `johncarmack1984/interconnection-atlas` **pasa el
+   filtro de licencia (MIT) y de vida (2026-12-02) y declara `synthetic demo data` en su propia
+   descripción**; y `grep -oW` **no existe** en GNU grep y deja el campo **vacío**, que en una tabla
+   se lee como ausencia medida.
+
+⚠️ **Huecos `G44-1`..`G44-10` en `intel/trends.md` (T312). El que más pesa: ningún texto legal
+primario fue legible** —`eur-lex.europa.eu`, `ferc.gov`, `aemo.com.au`, `in.gov.br` inalcanzables,
+decimotercer pase consecutivo—, así que **toda fecha regulatoria del pase es prensa secundaria.**
+🔴 **APAC no tiene ningún artefacto open source medido en este plano (`G44-5`): su cero es NO
+MEDIDO, no demostrado.** 🔴 **México (CENACE/CFE) y Japón (OCCTO) sin cubrir (`G44-9`, `G44-7`).**
 
 ## 🏛️ Qué cambió el 2026-12-09 — pase 43 (el plano del **deber de reportar la operación mayorista**: el primero en que el MISMO deber existe en las cuatro regiones y sólo cambia el canal)
 
@@ -1829,6 +1882,40 @@ integración de carga computacional **antes del 2026-12-31**.
 leyó:** `www.federalregister.gov` sigue fuera de la lista blanca de egreso.
 🔴 **No embarcar `contextkits/ferc-compliance-codes`** («the industry standard MCP server for
 FERC»): su LICENSE son **123 B terminados en «...»**, sin renuncia de garantía (§207).
+
+
+#### 🆕 Pase 44 (2026-12-10) — North America · el deber de conectar: **el antecedente que faltaba es la Order 2023 y el `first-ready`; el sustrato es de laboratorio federal y pierde su licencia por declararla**
+
+**Lo que esta KB NO tenía y es el marco de todo lo demás:** `Order 2023` **0** y `first-ready` **0**
+antes de este pase. La **FERC Order 2023** (julio de 2023) convirtió la cola de **generación** de
+*first-come, first-served* en ***first-ready***, con compromisos financieros y penalizaciones
+escalonadas de retirada. **Es el antecedente directo de la actuación de la FERC sobre la demanda**
+(órdenes *show-cause* del 2026-06-18, **RM26-4**, ya registradas en esta KB).
+🔵 Desempeño medido de la cola: **ciclo de estudio aprobado de PJM = 540 días** frente a ~**315** de
+objetivo de diseño. Y en **diciembre de 2025** la FERC declaró la tarifa de PJM **«unjust and
+unreasonable»** por falta de reglas claras de **co-ubicación** de generación y carga.
+⚠️ **ERCOT fuera de jurisdicción FERC.**
+
+🔴 **El umbral de gran carga sigue NO CITABLE y este pase lo confirma con una tercera lectura:**
+esta KB tenía «50 MW a ≥100 kV» y «20 MW a 60 kV»; se añade **«≥50 MW a >69 kV, sin co-ubicación»**.
+**Tres tensiones, ninguna leída en fuente primaria (T304).**
+
+**El sustrato, y la anomalía de licencia que lo esconde:**
+
+| Artefacto | Licencia | ★ | Qué aporta |
+|---|---|---|---|
+| [sandialabs/MoHCA](https://github.com/sandialabs/MoHCA) | ⚠️ **BSD-3** leída por bytes (1.670 B `8b0d321c841d`); **API: `NOASSERTION`** | 0 | **Capacidad de acogida desde dato AMI, sin modelo de circuito.** La pieza de mayor apalancamiento del plano |
+| [nreca-bts/omf](https://github.com/nreca-bts/omf) | 🔴 API: GPL-2.0, **no leída** (`G44-3`) | **128** | Plataforma NRECA que **envuelve** MoHCA (`hostingCapacity.py`, 26.918 B) |
+| [sandialabs/DREAMS](https://github.com/sandialabs/DREAMS) | **MIT** (1.085 B `97227912d763`) | 2 | **Control de instrumento de §215** |
+| [SRINIVASRAVIKANTH/capacity-atlas](https://github.com/SRINIVASRAVIKANTH/capacity-atlas) | ⚠️ `NOASSERTION`, no leída (`G44-4`) | 1 | Agrega mapas de capacidad de varias utilities y **marca problemas de calidad de dato** |
+
+📌 **Oportunidad: el cribado de cartera contra las tres variables del umbral (potencia × tensión ×
+co-ubicación), con la tensión PARAMETRIZADA** porque las fuentes no se reconcilian. Se apoya en
+`gridstatus` (BSD-3, 458 ★) y `pudl` (MIT, 627 ★), **que esta KB ya tenía**. **Receta 175.**
+📌 **Y la oportunidad técnica de mayor margen es la receta 174:** vender análisis de capacidad de
+acogida **a clientes que no pueden entregar su modelo de red**, usando MoHCA por CLI.
+🔴 **No embarcar `johncarmack1984/interconnection-atlas`** (MIT, push 2026-12-02): **dato sintético
+por su propia descripción** (§218).
 
 ### EMEA
 
@@ -3956,6 +4043,48 @@ EMEA construye abierto. Donde acredita, no.**
 Diario Oficial** (`eur-lex.europa.eu` fuera de la lista blanca, decimotercer pase). **El número de
 RRM registrados es DESCONOCIDO.**
 
+
+#### 🆕 Pase 44 (2026-12-10) — EMEA · el deber de conectar: **la región que tiene la obligación vinculante es también la que tiene el MEJOR sustrato abierto del plano, y lo publica el gremio de los propios obligados — estuvo invisible 43 pases por buscar sólo en inglés**
+
+**El deber, con frecuencia y nivel de tensión:** la **Comunicación C/2025/6703** de la Comisión,
+apoyada en el **Art. 31 de la Dir. (UE) 2019/944** y el **Art. 50 del Reg. (UE) 2019/943**, fija
+transparencia **sobre la capacidad de acogida y sobre la tramitación de solicitudes**; los DSO
+informan **al menos trimestralmente**, incluyendo **la capacidad ya comprometida por solicitudes en
+curso**; y los mapas deben cubrir **también la baja tensión**, actualizarse **idealmente cada mes** y
+mostrar **el desarrollo planificado y las capacidades en cola**.
+**Estado: mapas ya disponibles en 22 países a nivel DSO, con detalle muy desigual.**
+⚠️ **La Comunicación NO es legislación vinculante**; la obligación vive en la Directiva y el
+Reglamento que cita (`G44-1`). ⚠️ Una fuente de mayo de 2026 describe además una propuesta de
+directiva con **plazo de 1 mes** para responder a solicitudes de puntos de recarga **≤100 kW**, con
+**concesión automática en caso de silencio** si hay capacidad; **no se pudo confirmar el texto final
+ni su estado de adopción** y se registra como no confirmado.
+
+**🥇🥇🥇 El sustrato, y es el hallazgo del pase entero:**
+
+| Repo (`netbeheernederland/*`) | Licencia **leída por bytes** | Tamaño | Push | Qué es |
+|---|---|---|---|---|
+| [im-capaciteitskaart](https://github.com/netbeheernederland/im-capaciteitskaart) | **Apache-2.0** (11.358 B `094bedda295c`) | 3.608 KB | 2025-01-27 | **El modelo de información del mapa de capacidad** |
+| [dp-capaciteitskaart-ls](https://github.com/netbeheernederland/dp-capaciteitskaart-ls) | **Apache-2.0** | 764 KB | 2025-11-19 | **Baja tensión** — el nivel que la Comunicación pide y casi nadie cubre |
+| [dp-capaciteitskaart](https://github.com/netbeheernederland/dp-capaciteitskaart) | **Apache-2.0** | 309 KB | 2025-11-05 | Producto de dato |
+| [capaciteitskaart](https://github.com/netbeheernederland/capaciteitskaart) | **Apache-2.0** | 27 KB | 2026-02-28 | Raíz del producto de dato |
+| [dp-capaciteitskaart-groengas](https://github.com/netbeheernederland/dp-capaciteitskaart-groengas) | **Apache-2.0** | 121 KB | 2025-04-07 | **Gas verde** — el deber no es sólo eléctrico |
+
+🟢 **Los cinco son byte-idénticos en licencia** (mismo `sha256[:12]`), coherente con un gremio
+aplicando una plantilla. **Y `hosting capacity Netherlands` devuelve 0: el hallazgo sólo aparece
+buscando `capaciteitskaart` (§213).**
+
+📌 **Oportunidad EMEA, y es la de arranque más barato del plano: adoptar el modelo de información
+del gremio como CONTRATO DE INTEGRACIÓN** en vez de diseñar el esquema del mapa. **Receta 173.**
+⚠️ **`G44-10`: no se leyó el contenido de los modelos, sólo licencias y descripciones.** Decidir
+cobertura es la primera tarea facturable.
+
+🔴 **El contraste dentro de la propia región:** el único artefacto EMEA que toca el **expediente
+real de solicitudes** es [`marcodallastella/ree-grid-tracker`](https://github.com/marcodallastella/ree-grid-tracker)
+— *git-scraping* mensual del dato de **acceso y solicitudes de conexión de Red Eléctrica de
+España**, push **2026-12-09** — y **no tiene fichero de licencia**: se puede leer para entender el
+formato, no incorporar. 🔴 **`Capacitypedia`** (la vista paneuropea de ENTSO-E + EU DSO Entity,
+Acción 6 del plan de redes) **sigue en desarrollo y tiene 0 repositorios públicos.**
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -5998,6 +6127,44 @@ datacenter hacia 2034.
 ⚠️ **Deber medido por su CANAL DE PUBLICACIÓN, no por su norma** (`G43-5`): no se leyó ninguna regla
 de reporte de AEMO, JEPX ni CERC. ⚠️ Las cifras de capacidad vienen de prensa secundaria y
 **no reconcilian** entre sí (China 28,15 % del consumo regional vs «~70 % de la demanda de IA»).
+
+
+#### 🆕 Pase 44 (2026-12-10) — APAC · el deber de conectar: **Australia es el único regulador del plano que trata al centro de datos como CARGA BASADA EN INVERSOR, con consulta cerrando el 2026-12-17 — y la oferta open source de la región es CERO NO MEDIDO, no cero demostrado**
+
+**Australia (AEMO/NEM) — el embudo se publica:** **Connections Scorecard trimestral**; en la
+entrega de **abril de 2026**, **67,3 GW** de proyectos avanzando por el proceso de conexión del
+NEM, con **~la mitad baterías**. AEMO abrió una **guía interina para la conexión de cargas basadas
+en inversor**, centros de datos incluidos, con **alegaciones hasta el 2026-12-17**, y una
+**Streamlined Connection Process** con etapa opcional de **pre-solicitud** (webinar 2026-02-24).
+El proceso lo gestiona el **NSP** que conecta, no AEMO directamente.
+📌 **Es el único regulador del plano que mete la gran carga en la MISMA categoría técnica que la
+generación —comportamiento de inversor— en vez de tratarla como un consumidor grande.** Eso enlaza
+directamente con el régimen de *ride-through* del **pase 38**: **la misma capacidad técnica sirve
+para los dos deberes y se cotizan juntos. Receta 177.**
+
+**India — el contraste: derecho sin proceso.** **Sin política nacional de centros de datos y sin
+proceso competitivo estándar de asignación de capacidad de red.** El *open access* es **estatutario
+por encima de 1 MW** y **100 kW para *green open access*** (Reglas de 2022), pero **cada estado fija
+wheeling, banking y conectividad**, con contratos y procedimientos propios. La **CEA** publicó
+**normas técnicas de conexión en borrador en julio de 2026**; **Delhi (DERC)** eliminó el requisito
+de estar conectado en **11 kV o más** para acceder a *green open access*. **MERC** sacó borrador de
+reglas de *open access* 2026 con propuesta de **mandato de almacenamiento**.
+⚠️ Varias fuentes de India son resúmenes de despacho o consultoría; las que describen «reglas 2026»
+que atan subsidios estatales al abastecimiento renovable están **peor fundamentadas** y se marcan
+como no confirmadas.
+
+**Contexto de región:** muchas economías APAC siguen con **monopolios de utility respaldados por el
+Estado**, lentos en adoptar tarifas flexibles o compra por acceso abierto (IBM). **Tailandia**
+tramita reglas que permitirían a los centros de datos promovidos por el **BOI** contratar
+**directamente** con generadores renovables. Un informe sitúa el software de gestión energética con
+IA en APAC en **USD 1,14 B en 2026** creciendo al **22,15 % CAGR** — **fuente única, no citable
+como consenso.**
+
+🔴 **`G44-5` — APAC no tiene NINGÚN artefacto de software medido en este plano.** Se midió la norma
+y el embudo; **no se buscó oferta open source específica de la región**, y el eje de idioma de §213
+**no se aplicó a japonés, chino, coreano ni hindi**. **El cero de APAC es NO MEDIDO.**
+🔴 **`G44-7` — Japón (`connect & manage`, OCCTO) y China sin medir:** dos de las mayores redes del
+mundo quedan fuera del pase.
 
 ### LATAM
 
@@ -8228,6 +8395,53 @@ coste y plazo**.
 de reporte de CCEE, CAMMESA, CENACE ni del Coordinador. ⚠️ **Ninguna jurisdicción LATAM ha publicado
 aún un marco de consumo energético/hídrico de datacenters** (fuente secundaria, julio de 2026).
 
+
+#### 🆕 Pase 44 (2026-12-10) — LATAM · el deber de conectar: **la única región del mundo que convirtió la cola de conexión en un PRECIO, y lo hizo por decreto — con 228 MW ya adjudicados a centros de datos y calendario hasta mayo de 2027**
+
+**Brasil — el PNAST sustituye la cola por una subasta.** La *Política Nacional de Acesso ao Sistema
+de Transmissão* fue creada por el **Decreto 12.772 del 2025-12-05** y reglada por la **Portaria
+Normativa MME 129/2026** (en vigor **2026-04-24**). **Cuando la capacidad solicitada excede la
+disponible, el ONS asigna mediante Temporadas de Acceso con proceso competitivo ordenado por oferta
+de prima.** Resultado medido: la **1.ª Temporada de Acceso de 2026 adjudicó 228 MW a tres proyectos
+de centro de datos** en el estado de **São Paulo** (operados por Pahlavan One, Pahlavan Three y
+Digital DC Brasil). **Desde 2027, dos Temporadas al año**; inscripciones a partir de **enero de
+2027** y proceso competitivo en **mayo de 2027**. La **Consulta Pública ANEEL 36/2026** trata una
+regla de transición para ampliaciones de gran carga bajo PNAST.
+
+📌 **Es la puerta nº 17 —la de ASIGNACIÓN— y es la única región que la ha tasado (T302, T303).**
+A diferencia de la puerta de acreditación de `automotive`, de la que se predijo oferta abierta cero
+a cualquier presupuesto, **esta puerta se disuelve con dinero y en Brasil se disuelve con dinero por
+ley.** 📌 **Consecuencia comercial: el entregable de un encargo brasileño no es un expediente
+técnico, es una RECOMENDACIÓN DE PUJA con fecha. Receta 176. Ventana: quien llegue después de mayo
+de 2027 espera a la temporada siguiente.**
+
+⛔ **NO CITABLE, registrado sin promediar (`G44-6`):** la magnitud de la demanda de conexión en
+Brasil aparece como **367 proyectos con >20 GW solicitados**, **38 GW** contabilizados por el MME a
+junio de 2026, y **~7 GW** aceptados a trámite por el ONS a comienzos de 2026. **No son
+estimaciones discrepantes de un mismo número: son tres categorías distintas** —solicitado,
+contabilizado y aceptado— y una fuente avisa explícitamente de que **la aceptación a trámite no
+constituye aprobación técnica ni garantía de conexión**. **Promediarlas no significa nada.**
+🔵 Contexto ya en esta KB: el MME sólo pudo identificar **22 centros de datos** conectados a la red
+básica y **13 de los 22 pidieron confidencialidad** sobre su consumo.
+
+**Chile — el embudo cuantificado, y la brecha es de ~5×.** Según prensa sectorial, **~2 GW** de
+carga de centros de datos esperan conexión mientras **sólo 407 MW en siete instalaciones** se
+conectaron entre **junio de 2020 y mayo de 2026**. El **Coordinador Eléctrico Nacional** proyecta la
+capacidad de centros de datos de **~398 MW (2025) a 1.381 MW (2030)**; **seis proyectos
+(1.125 MW)** con autorización de acceso abierto hasta **2028** y **seis más (260 MW)** en trámite.
+La **CNE** advirtió en mayo de 2026 que la expansión de red va por detrás de la demanda.
+⚠️ **`G44-8`: una sola fuente reporta además seis solicitudes (1.420 MW) con respuesta desfavorable
+del Coordinador; sin confirmar en segunda fuente.**
+
+**El sustrato LATAM del plano** es el que esta KB ya tenía y sigue siendo el correcto:
+[`PauloRadatz/bdgd2opendss`](https://github.com/PauloRadatz/bdgd2opendss) (**MIT**, 20 ★ — BDGD de
+ANEEL → OpenDSS) y [`ONSBR/TIAGO-Dados-Abertos`](https://github.com/ONSBR/TIAGO-Dados-Abertos)
+(**Apache-2.0**, 29 ★ — MCP oficial del ONS). **Nuevo de este pase:**
+[`PauloRadatz/HostingCapacity_OpenDSS`](https://github.com/PauloRadatz/HostingCapacity_OpenDSS)
+— **MIT** (1.069 B `532ef1ab6fa8`), 7 ★, **push 2022-11-30 (estancado)**: material docente del
+mismo autor, el único artefacto de capacidad de acogida de la región.
+🔴 **`G44-9`: México (CENACE, CFE) NO SE CUBRIÓ** — la búsqueda regional volvió sólo con Chile.
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -9562,6 +9776,48 @@ como «sin licencia» (§208); **(c)** una medición de licencia de **14 B / `d5
 ACER **no descargados**, así que la lista de campos de `REMITTable1` está **sin verificar**; el
 número de **RRM registrados, desconocido**; y las fechas de REMIT II **en conflicto** entre fuentes
 secundarias. **Registro completo en `intel/trends.md`, `G43-1`..`G43-10`.**
+
+
+#### 🆕 Pase 44 (2026-12-10) — Global · el deber de conectar: **lo que predice si un deber tendrá oferta abierta no es su dureza, es la NATURALEZA DE LO RETENIDO — y con diecisiete puertas medidas la regla ya es falsable**
+
+**La generalización que este plano cierra.** Comparando las diecisiete puertas que la flota ha
+medido, la variable que predice la existencia de una capa abierta **no** es la dureza de la
+obligación, ni su fecha, ni el tamaño del mercado:
+
+| Naturaleza de lo retenido | Qué aparece | Evidencia |
+|---|---|---|
+| **Información** | Alguien la **republica** y nace una capa abierta grande | Pase 43: el ancla del plano tiene **627 ★** y vive en NA porque el dato **se publica** |
+| **Permiso ligado a una persona jurídica** | **Nada**, a cualquier presupuesto | `automotive`: la puerta de acreditación SERMI, oferta abierta **0** |
+| **Un recurso físico finito** | Aparece un **MERCADO**, no una herramienta | Este pase: el único artefacto institucional es un **mecanismo de subasta** (PNAST) |
+
+📌 **La predicción es falsable y conviene escribirla antes de medirla: en cualquier plano futuro
+cuyo objeto sea un recurso agotable —capacidad de red, agua de refrigeración, cupo de emisión,
+espectro, suelo— hay que esperar oferta abierta ESCASA en la herramienta y DENSA en el mecanismo de
+asignación.** Este pase lo cumple: `grid connection request` **11**, `interconnection queue` **84**
+mayoritariamente 0 ★, `hosting capacity map` **11** de los que **4 están vacíos** — y en cambio el
+PNAST, la Order 2023 y las Temporadas de Acceso son instrumentos muy elaborados.
+
+**La segunda generalización, y es metodológica.** El sustrato abierto aparece **donde el deber se ha
+convertido en un PRODUCTO DE DATO con dueño institucional**, no donde la ley es más dura.
+Mismo deber europeo, dos países: en **NL** el gremio de distribuidoras lo modeló y lo publicó
+**Apache-2.0 en cinco repos**; en **ES** lo raspa **un particular sin licencia**. 📌 **Para un
+encargo eso se traduce en una pregunta de cualificación: ¿existe en tu jurisdicción un dueño
+institucional del producto de dato? Si sí, hay contrato de integración y el proyecto es de
+adopción. Si no, el proyecto es de construcción y cuesta otra cosa.**
+
+**La tercera, y es de instrumento.** §213 muestra que **el censo monolingüe borra al obligado
+regional**: el mejor sustrato del plano era inalcanzable desde el inglés. **Para una compañía global
+eso no es un detalle de método, es un sesgo sistemático de cobertura a favor de Norteamérica**, y
+explica parte de por qué EMEA, APAC y LATAM aparecen vacías en los censos de esta flota.
+⚠️ **En este mismo pase el sesgo sigue sin corregir en APAC (`G44-5`): no se buscó en japonés,
+chino, coreano ni hindi, así que el cero de APAC es NO MEDIDO.**
+
+**Posicionamiento Globant en este plano.** Las dos piezas reutilizables son **permisivas** (esquema
+Apache-2.0, motor BSD-3) y la que hay que ejecutar es **copyleft** (OMF, GPL-2.0, ~2 GB), así que
+la arquitectura se decide sola: **llamar al motor por su CLI y dejar la plataforma fuera del
+contenedor** (receta 174). Y el producto cambia de naturaleza con la región: **posición y plazo**
+donde hay cola (EMEA, NA, APAC), **una puja** donde hay precio (Brasil). **Las tres preguntas de
+cualificación están en la receta 178 y cuestan tres preguntas.**
 
 ## Posicionamiento Globant
 

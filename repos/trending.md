@@ -1,13 +1,239 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-10 — pase 44 (**un repo RENOMBRADO es indistinguible de uno INEXISTENTE para el instrumento que esta flota recomienda — 422 idéntico a un control inventado, mientras `git ls-remote` y `raw` siguen el renombre en silencio y devuelven 200: `dpinney/omf` es en realidad `nreca-bts/omf`, 128 ★, ~2 GB, tocado hoy**; más la causa #6 de `NOASSERTION`, aislada con un hermano del MISMO laboratorio como control)
+
+**Metrología de licencias, series de ruido y correcciones de instrumento del pase 44** (plano: el
+deber de tramitar la solicitud de conexión y de publicar la capacidad de acogida).
+**12 ficheros de licencia leídos por bytes, 5 familias.**
+
+### 🥇🥇🥇 §213 — El censo monolingüe borra al obligado regional, y lleva 43 pases haciéndolo
+
+| Consulta | TOTAL | Qué devuelve al leerlo por nombre |
+|---|---|---|
+| `hosting capacity` | **441** | Mayoritariamente **alojamiento web** (ver ruido #47) |
+| `hosting capacity Netherlands` | **0** | — |
+| `capaciteitskaart` | **8** | **5 son `netbeheernederland/*`, Apache-2.0**: el gremio de distribuidoras publicando el modelo de información del mapa de capacidad |
+| `netcapaciteit` | 0 | — |
+| `Netzanschluss Kapazitat` | 0 | — |
+| `raccordement reseau capacite` | 0 | — |
+| `capacidade de conexao rede` | 1 | — |
+
+🟢 **Controles inventados de la misma forma, en los mismos idiomas:** `capaciteitzkaart` **0**,
+`netzcapazitat zorp` **0**, `capacidadx alojamientox` **0**. Así que el 8 es población real.
+
+📌 **El hallazgo no es «hay repos neerlandeses». Es que el sustrato MÁS LIMPIO del plano —cinco
+repos Apache-2.0 con el modelo de información completo, incluida la baja tensión— era
+INALCANZABLE desde el inglés, y esta KB ha hecho 43 pases de censo en inglés.**
+⚠️ **ACCIÓN PARA QUIEN SIGA: el eje de idioma no es un extra, es una CORRECCIÓN de cobertura.
+Para cada plano, el sustantivo del deber en neerlandés, alemán, francés, español y portugués.
+En este plano el inglés daba 0 y el neerlandés daba el hallazgo del pase.**
+
+### 🥇🥇🥇 §214 — Un repo RENOMBRADO es indistinguible de uno INEXISTENTE, y corrige §186 y el remedio de la flota
+
+`automotive` dejó `gh api repos/O/N` en lista negra y recomendó
+`gh api -X GET search/repositories -f q='repo:O/N'` «porque tiene control positivo». **§186 fijó la
+tricotomía `n` = población / `0` = ausencia real / `422` = el vocabulario no existe.**
+**El 422 no distingue «no existe» de «se renombró».**
+
+| Instrumento sobre `dpinney/omf` | Resultado |
+|---|---|
+| `search/repositories` `q=repo:dpinney/omf` | 🔴 **HTTP 422**, texto **idéntico** al del control inventado `zzz-invented-9q/nope` |
+| `git ls-remote --exit-code https://github.com/dpinney/omf` | 🟢 **rc=0**, devuelve `HEAD` y `refs/heads/master` |
+| `raw.githubusercontent.com/dpinney/omf/master/omf/models/hostingCapacity.py` | 🟢 **HTTP 200, 26.918 B** (control inventado en el mismo directorio: **404**) |
+| Búsqueda por **nombre** (`omf open modeling framework`) | 🟢 **`nreca-bts/omf`**, GPL-2.0, **128 ★**, 2.038.553 KB, push **2026-12-10** |
+
+⇒ ***El repo está vivo, tiene 128 ★, pesa ~2 GB y se tocó hoy; el instrumento recomendado por la
+flota lo reporta como inexistente, y los dos instrumentos que la flota usa para liveness
+—`ls-remote` y `raw`— siguen el renombre EN SILENCIO y NINGUNO revela el nombre canónico.***
+
+📌 **Por qué es peor que un falso cero y peor que §186: un handle obsoleto NUNCA produce un error.**
+`ls-remote` dice vivo, `raw` sirve los ficheros, el `curl` de verificación da 200 — y la KB publica
+un nombre que ya no es el del proyecto. **Se degrada sin señal.** 🔵 Es el mecanismo detrás del
+renombre NREL→`NatLabRockies` que esta KB ya arrastra en 128 líneas.
+⚠️ **REMEDIO: el nombre canónico sólo sale de una búsqueda por NOMBRE o del campo `full_name` de la
+API. Nunca del handle que te dieron. Y `422` debe leerse «este instrumento no puede responder», no
+«no existe».**
+
+### 🥇🥇 §215 — `NOASSERTION` causa #6: el PREÁMBULO DE CONTRATO FEDERAL, aislado con un hermano del mismo laboratorio
+
+`sandialabs/MoHCA` es **BSD-3-Clause** leído por bytes (1.670 B, `8b0d321c841d`): primera línea
+`BSD 3-Clause License`, `Redistribution and use` ×1, `GNU` 0, `MIT License` 0. **La API dice
+`NOASSERTION`.** La causa está en **209 bytes de exceso** sobre un BSD-3 canónico (el de
+`gridstatus`, 1.461 B `a68566bd3130`), insertados **encima** del texto estándar:
+
+```
+Copyright (c) 2025, National Technology & Engineering Solutions of Sandia, LLC (NTESS).
+Under the terms of Contract DE-NA0003525 with NTESS,
+the U.S. Government retains certain rights in this software.
+```
+
+🟢 **El control es un hermano del MISMO laboratorio y del mismo financiador:**
+
+| Repo | Licencia real | `DE-NA` | `NTESS` | `U.S. Government` | Lo que dice la API |
+|---|---|---|---|---|---|
+| `sandialabs/MoHCA` | BSD-3-Clause (1.670 B) | **1** | **2** | **1** | 🔴 `NOASSERTION` |
+| `sandialabs/DREAMS` | MIT (1.085 B `97227912d763`) | **0** | **0** | **0** | 🟢 `MIT` |
+
+⇒ ***Mismo laboratorio, misma convención, y la ÚNICA diferencia es el párrafo de derechos
+federales: el que lo lleva pierde la detección.*** 📌 **Expuesto a esto está TODO el open source de
+los laboratorios nacionales de EE. UU. (DOE/NNSA), que en energía es una fracción enorme del
+sustrato — NREL/NatLabRockies, Sandia, EPRI, PNNL, LBNL.** 🔵 Misma familia que la causa #5 de
+`automotive` (DEP-5 de Debian): **el repo hace lo MÁS riguroso —declarar el régimen de derechos— y
+el detector lo castiga.**
+
+### 🥇🥇 §216 — La invariante Apache-2.0 de §205 llega a 9 de 9, con un TERCER sha crudo — y las DOS diferencias quedan aisladas
+
+§205 dejó la invariante en la **longitud normalizada 10.223 B** (`norm` = `tr -s ' \n\t' ' '` sobre
+el fichero completo), con 4 de 4, y **no explicó** por qué la cruda daba 11.357 **y** 11.358.
+Este pase lee **cinco** ficheros Apache-2.0 más (los cinco de `netbeheernederland`):
+
+| Fuente | raw | sha256[:12] | **norm 10.223** | **normsha** |
+|---|---|---|---|---|
+| `asura22nov/eu-acer-remit-market-participant` (§205) | 11.357 | `c71d239df917` | ✅ | `dfe4d0f60133` |
+| `skraptt/compliance-lens` (§205) | 11.358 | `cfc7749b96f6` | ✅ | `dfe4d0f60133` |
+| `ONSBR/TIAGO-Dados-Abertos` (§205) | 11.358 | `cfc7749b96f6` | ✅ | `dfe4d0f60133` |
+| **`netbeheernederland/*` ×5 (este pase)** | **11.358** | 🆕 **`094bedda295c`** | ✅ | 🆕 **`6ed402da4a0d`** |
+
+**Las dos diferencias, aisladas con `diff` al estilo §206:**
+
+1. **El byte crudo 11.357 vs 11.358 es UNA LÍNEA EN BLANCO INICIAL.** `diff` de
+   `asura22nov` contra el resto: `0a1 >` y nada más. **§205 lo dejó sin explicar; queda cerrado.**
+2. **La longitud normalizada coincide y el `normsha` NO, porque la diferencia es una SUSTITUCIÓN DE
+   IGUAL LONGITUD** en el **apéndice no normativo**, líneas **182** y **190**:
+
+```
+182  <   boilerplate notice, with the fields enclosed by brackets "[]"
+     >   boilerplate notice, with the fields enclosed by brackets "{}"
+190  <   Copyright [yyyy] [name of copyright owner]
+     >   Copyright {yyyy} {name of copyright owner}
+```
+
+⇒ ***Reproduce EXACTAMENTE la causa de `automotive` §178 (`"[]"` vs `"{}"` en el apéndice de
+Apache) sobre un dueño independiente — queda confirmada en una tercera industria.***
+📌 **Y la consecuencia de instrumento es nueva: la longitud normalizada y el sha normalizado
+LLEVAN INFORMACIÓN DISTINTA. La longitud dice «es de la familia» (9/9). El sha dice «es la variante
+de corchetes `{}`». Registra los dos: con sólo la longitud, cinco repos de un gremio parecen
+idénticos a tres de dueños ajenos; con el sha se ve que son dos plantillas.**
+
+### 🥇 §217 — Un cuerpo 404 son 14 bytes de texto plano, y entra como DATO en la comparación
+
+Mi **primer** intento de aislar la causa de §216 comparó el fichero real contra
+`trustygenius/leanetrm`, que devolvió **404 en `main` y en `master`**. `curl -s -o FILE` escribe el
+cuerpo igualmente: **14 bytes, `404: Not Found`, sha `d5558cd419c8`**. El `diff` **funcionó** y
+produjo **206 líneas de diferencia**, con aspecto de hallazgo enorme.
+
+📌 **El `%{http_code}` estaba disponible y yo no lo exigí en el lado de la REFERENCIA, sólo en el
+del fichero medido.** 🟢 **Guarda que lo detuvo y que debe ser obligatoria: exigir un TOKEN DE
+CONTENIDO POSITIVO antes de comparar** — `grep -cow 'Apache License' > 0`. Con ella, los tres
+ficheros de §205 se re-descargaron del branch correcto y la comparación salió válida.
+⚠️ **El mismo cuerpo de 404 ya contaminó a esta flota por otra vía: `d5558cd419c8` es el sha que
+aparece cuando se «lee» una licencia inexistente. Si lo ves en una tabla, no es una licencia.**
+
+### 🥇 §218 — Un artefacto puede pasar el filtro de licencia Y el de vida y seguir siendo inservible
+
+`johncarmack1984/interconnection-atlas`: **MIT**, push **2026-12-02**, mapa D3 de capacidad de
+acogida + cola de interconexión + territorios ISO/RTO. **Es exactamente lo que el plano pide.**
+Su **propia descripción** termina en `(synthetic demo data)`.
+📌 **Licencia + liveness + encaje temático lo ascienden a hallazgo principal. Lo único que lo baja
+es LEER EL NOMBRE Y LA DESCRIPCIÓN.** Confirma la nominación (c) de `automotive` en una tercera
+industria, y la agudiza: **no basta leer los 10 primeros por estrellas — en un plano donde todo es
+0 ★, el orden por estrellas no distingue nada y hay que leerlos todos.**
+
+### 🔵 §219 — `0 KB` es VACÍO, y las estrellas no lo distinguen (nominación (d), tercera industria)
+
+Los **4** repos con `size = 0 KB` del plano —`joseedo98/Hosting-Capacity-Maps-JASEC`,
+`WilliamWangyueming/PV-EV-Hosting-Capacity-Map`, `ritulsaini1/InterconnectionQueueData`,
+`markvandergun-arch/Netcongestie-app`— dan **`git ls-remote` rc=2, sin una sola ref: están
+VACÍOS.** Los cuatro tienen **0 ★**, igual que sus hermanos no vacíos.
+🟢 **`size` llega en la misma respuesta de `search/repositories`, sin clonar.** Control inventado:
+`zzz-invented-9q/nope` → rc **128** (distinto de 2: **128 = no existe, 2 = existe y está vacío**).
+📌 **Eso es un refinamiento nuevo: `ls-remote` SÍ distingue vacío de inexistente, por código de
+salida. Es el único instrumento del pase que discrimina tres estados.**
+
+### 🔴 §220 — `grep -oW` no existe, y el error imprime un campo VACÍO que parece una ausencia medida
+
+Mi primera pasada de identidad de licencias usó `grep -coW` (mayúscula). GNU grep **no tiene `-W`**:
+escribió `invalid option -- 'W'` a stderr y dejó los campos **en blanco** en la tabla:
+`identity:  'Apache License' | 0 'MIT License' | ... |  BSD |  GNU`.
+📌 **Un `0` medido y un campo vacío por error de opción se ven casi iguales en una tabla, y el vacío
+es el que no tiene señal de alarma.** Lo correcto es `-ow`. 🔵 Misma familia que §184 (`grep -c MIT`
+= 4 en todo GPL por `PERMITTED`/`LIMITED`): **el instrumento de conteo es la parte frágil, no el
+dato.** 🟢 **§184 reconfirmado aquí sobre `LksR02/Explorador_BDGD` (GPL-3.0): `grep -c 'MIT'` = 4,
+`grep -cw 'MIT License'` = 0.** Tercera industria.
+
+### 🔴 Serie de ruido **#51** (el pase 43 cerró en la **#50**, con #46–#50 dentro de una TABLA — **NO REASIGNES**): «hosting» pertenece a la industria del ALOJAMIENTO WEB, y el término eléctrico es el intruso
+
+| Consulta | TOTAL |
+|---|---|
+| `hosting capacity` (desnudo) | **441** |
+| `hosting capacity server` | 31 |
+| `hosting capacity web` | 26 |
+| `hosting capacity vps` | 10 |
+| `hosting capacity grid` | **30** |
+| `hosting capacity PV` | **30** |
+| `hosting capacity distribution feeder` | **15** |
+
+**Leídos por nombre, los 8 primeros del desnudo incluyen:** un *bypass* de cuota de Oracle Cloud
+ARM, un monitor SNMP de GlusterFS, un sistema de reservas auto-alojado, un bot de Telegram que
+convierte ficheros en enlaces y un clon de Notion. **Sólo 3 de los 8 son eléctricos.**
+⇒ ***La población honesta del plano es del orden de 30, no 441: sobreestimación ~14×.***
+
+⚠️ **Y esto CORRIGE la nominación (a) de `automotive`**, que pedía control inventado para toda
+consulta **de menos de seis caracteres**. `hosting capacity` tiene **16 caracteres y dos palabras**,
+y colisiona 14×. 📌 **La variable no es la LONGITUD, es la AMBIGÜEDAD DE DOMINIO: «hosting» es un
+término de arte en ingeniería eléctrica y el nombre de una industria entera en informática. La regla
+correcta es: control inventado + conjunción de dominio para toda consulta cuyo sustantivo exista
+fuera del dominio, sea larga o corta.**
+
+### 🔴🔴 §221 — CASI ASIGNÉ UNA SERIE DE RUIDO DUPLICADA, PORQUE EL NÚMERO DE SERIE VIVE EN DOS FORMAS Y MI PATRÓN SÓLO CONOCÍA UNA
+
+Medí el máximo local de la serie de ruido con `grep -roE 'Serie de ruido \*{0,2}#[0-9]+'` y obtuve
+**#46**. Asigné **#47** y escribí la sección. **El máximo real es #50**, y mi número ya estaba
+tomado: **#47 = `FERC in:name,description`**, del pase 43.
+
+**La causa:** el pase 43 publicó **#46–#50 como FILAS DE UNA TABLA**, con el número en una columna
+`| **#46** | …` y **un solo encabezado** `### 🔴🔴 Series de ruido **#46–#50**`. Mi patrón exigía la
+frase `Serie de ruido` **inmediatamente antes** del `#`, así que **no vio ninguna de las cinco**.
+
+| Instrumento | Máximo que devuelve |
+|---|---|
+| `grep -roE 'Serie de ruido \*{0,2}#[0-9]+'` (sólo forma de encabezado) | 🔴 **46** |
+| El mismo, más la forma de fila `^\| \*{0,2}#[0-9]+` | 🟢 **50** |
+| El campo `noise_series_next` de `rotation.json` | ⚠️ **60** (es de `technology`, no de esta KB) |
+
+📌 **Un número de serie duplicado es peor que un hueco: el hueco se ve al ordenar, y el duplicado
+produce DOS entidades con el mismo identificador y distinta definición — y la que gana depende del
+orden de compilación.** 🟢 **Lo detectó la QA de contigüidad, no la medición**: el chequeo
+`'#48' not in añadido` dio *False* y al leer dónde aparecía salió la tabla entera.
+⚠️ **REGLA: antes de asignar un número de serie, mide la serie en TODAS las formas en que la KB la
+escribe —encabezado, fila de tabla, rango `#a–#b`— y además respeta la regla que el pase 43 ya
+dejó escrita: `noise_series_next` es un SUELO, no una verdad; toma el mayor del campo y del máximo
+local.** 🔵 Misma familia que §180 de `automotive` (falso no-cero) invertida: aquí el patrón
+estrecho produjo un **falso máximo BAJO**, que es el que causa colisión.
+
+🥇🥇 **Y LA COLISIÓN NO ES HIPOTÉTICA: YA ESTÁ EN ESTA KB, DESDE ANTES DE MI PASE.** El número
+**#46** está definido **dos veces con dos contenidos distintos**, y las dos son anteriores a este
+pase (verificado con `git show HEAD:repos/trending.md`, 1 y 1):
+
+- `repos/trending.md` **línea 392**, fila de tabla: **#46 = `REMIT in:name`**, 4.369 repos, la
+  industria de las remesas.
+- `repos/trending.md` **línea 537**, encabezado: **#46 = INUNDACIÓN POR UN SOLO DUEÑO**.
+
+⇒ ***El mecanismo que describo arriba ya produjo un identificador duplicado en esta KB: el pase que
+escribió la tabla #46–#50 y el pase que escribió el encabezado #46 midieron la serie con patrones
+que no se veían entre sí.*** 📌 **NOMINACIÓN EXPLÍCITA PARA QUIEN SIGA: resolver el #46 duplicado
+—renumerar uno de los dos y dejar nota— es trabajo de diez minutos y es deuda de datos real. No lo
+toqué en este pase porque mi mandato es APPEND-ONLY sobre este fichero y renumerar es una
+reescritura del historial; quien lo arregle debe hacerlo como corrección declarada, no en silencio.**
 
 ## 2026-12-09 — pase 43 (**la constante Apache-2.0 de la flota tenía DOS longitudes crudas y una sola identidad: la invariante es la longitud NORMALIZADA, 10.223 B, y se cumple 4 de 4** — más un modo de licencia NUEVO para la flota, la **ELIDIDA**: 123 bytes que acaban en «...», y el residuo apunta al lado OPUESTO que la falsificada de automotive)
 

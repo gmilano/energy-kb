@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🎯 Agentes AI — energy
@@ -2911,3 +2911,81 @@ propio operador**. 🔵 **Sexta confirmación del §186 (0 forks): 0 de 6 en el 
 ⚠️ **No leído:** ningún texto legal primario (`eur-lex.europa.eu` fuera de la lista blanca de
 egreso por decimotercer pase). ⚠️ **`FredBiogas/REMIT-reporting` lo devuelve el índice de búsqueda
 y es inalcanzable por `git ls-remote`, igual que un control negativo inventado: no se lista.**
+
+## 🔌 Pase 44 (2026-12-10) — el deber de CONECTAR: **el primer plano de esta KB cuyo sustrato abierto lo publica el PROPIO OBLIGADO, y el censo en inglés lo daba en CERO — cinco repos Apache-2.0 del gremio de distribuidoras neerlandés, invisibles hasta buscar en neerlandés**
+
+> **Plano**: el deber de **tramitar la solicitud de conexión a red** y el deber de **publicar la
+> capacidad de acogida disponible** (*hosting capacity*), más el mecanismo de **asignación** cuando
+> la demanda excede la capacidad física. **Art. 31 Dir. (UE) 2019/944 + Art. 50 Reg. (UE) 2019/943**,
+> con la **Comunicación C/2025/6703** de la Comisión (EMEA) · **FERC Order 2023** y las órdenes
+> *show-cause* de **gran carga** del 2026-06-18, expediente **RM26-4** (North America) ·
+> **AEMO / NER cap. 5** y la guía interina de **cargas basadas en inversor** (APAC) ·
+> **PNAST, Decreto 12.772/2025 + Portaria Normativa MME 129/2026** (LATAM).
+> Censo de ancla **antes** de buscar, sobre las 39.347 líneas de esta KB y **sólo sobre los 8
+> ficheros** (`.git` excluido): `Order 2023` **0**, `connection request` **0**, `capacity map` **0**,
+> `cola de conexión` **0**, `acceso y conexión` **0**, `PNAST` **0**, `Capacitypedia` **0**,
+> `MoHCA` **0**, `DREAMS` **0** (límite de palabra). **Plano virgen.**
+> 🟢 Y se declara lo que **no** era virgen en vez de revenderlo: `curtailment` **39** y
+> `large load` **11** ya estaban —son el plano del *ride-through* del pase 38—, `interconnection`
+> **8** y `hosting capacity` **4** aparecen como etiqueta suelta, y `gridstatus` **33**, `pudl`
+> **12**, `bdgd2opendss` **10**, `power-grid-model` **25** y `PyPSA` **197** ya son sustrato de esta
+> KB: **se citan como lo que ya hay, no como hallazgo del pase.** Licencias **leídas por bytes**.
+
+### La capa agéntica del deber: **CERO**, y esta vez el cero se midió dos veces
+
+No hay un solo agente, copiloto ni servidor MCP del deber de conectar. Lo que existe es una capa de
+**dato y mapa**, y por eso la tabla de abajo lista *artefactos*, no agentes. 🟢 **El cero se midió en
+los dos ejes**: `grid connection request` devuelve **11** repos en todo GitHub y ninguno es un
+agente (el primero es un servicio web de 2022, el resto son TFG y dos mapas sin relación); y
+`interconnection queue` devuelve **84**, de los que los **8 primeros por estrellas son 0★** y
+personales. ⚠️ **Control negativo inventado de la misma forma: `hosting capacitance analysis` 0 y
+`interconnexion queue zorp` 0 — así que 11 y 84 son poblaciones reales, no ruido del índice.**
+
+| Artefacto | Licencia **leída por bytes** | Qué hace en el plano | ★ / forks | Tamaño | Último push | Región |
+|---|---|---|---|---|---|---|
+| [netbeheernederland/capaciteitskaart](https://github.com/netbeheernederland/capaciteitskaart) | **Apache-2.0** (11.358 B · `094bedda295c` · norm 10.223 B) | **Modelo de información del producto de dato «Capaciteitskaart»** — el mapa de capacidad de acogida, publicado por el **gremio de distribuidoras** | 0 / 0 | 27 KB | 2026-02-28 | EMEA (NL) |
+| [netbeheernederland/dp-capaciteitskaart-ls](https://github.com/netbeheernederland/dp-capaciteitskaart-ls) | **Apache-2.0** (11.358 B · `094bedda295c`) | El mismo producto en **baja tensión** (`LS` = *laagspanning*) — **exactamente el nivel que la Comunicación C/2025/6703 pide y que casi ningún mapa cubre** | 0 / 0 | 764 KB | 2025-11-19 | EMEA (NL) |
+| [netbeheernederland/im-capaciteitskaart](https://github.com/netbeheernederland/im-capaciteitskaart) | **Apache-2.0** (11.358 B · `094bedda295c`) | Informatiemodel NBNL del mapa de capacidad | 0 / 0 | 3.608 KB | 2025-01-27 | EMEA (NL) |
+| [netbeheernederland/dp-capaciteitskaart](https://github.com/netbeheernederland/dp-capaciteitskaart) | **Apache-2.0** (11.358 B · `094bedda295c`) | Modelos de información del producto de dato | 0 / 0 | 309 KB | 2025-11-05 | EMEA (NL) |
+| [netbeheernederland/dp-capaciteitskaart-groengas](https://github.com/netbeheernederland/dp-capaciteitskaart-groengas) | **Apache-2.0** (11.358 B · `094bedda295c`) | La misma figura aplicada a **capacidad de gas verde** — el deber no es sólo eléctrico | 0 / 0 | 121 KB | 2025-04-07 | EMEA (NL) |
+| [sandialabs/MoHCA](https://github.com/sandialabs/MoHCA) | ⚠️ **BSD-3-Clause** (1.670 B · `8b0d321c841d`) · **la API dice `NOASSERTION`** — causa aislada en §215 | *MOdel-free Hosting Capacity Analysis*: calcula capacidad de acogida **desde dato AMI, sin modelo de circuito**. Dos algoritmos: `sandia1`, `iastate` | 0 / **2** | 27.267 KB | 2025-10-13 | North America |
+| [nreca-bts/omf](https://github.com/nreca-bts/omf) | 🔴 API dice **GPL-2.0**; **NO leída por bytes** (`LICENSE`, `COPYING`, `LICENSE.md`, `LICENSE.txt`, `COPYING.txt`, `license` → **404 los seis**) → `G44-3` | *Open Modeling Framework* de **NRECA**. Su modelo `hostingCapacity.py` (26.918 B, HTTP 200) **importa MoHCA**: `from omf.solvers import mohca_cl`, 25 menciones, `sandia1`×4 / `iastate`×2 | **128** / — | **2.038.553 KB** | **2026-12-10** | North America |
+| [sandialabs/DREAMS](https://github.com/sandialabs/DREAMS) | **MIT** (1.085 B · `97227912d763`) | Hermano de MoHCA del mismo laboratorio; **es el control de §215**: mismo financiador, texto MIT estándar, `DE-NA`=0 → la API **sí** lo detecta | 2 / **4** | 8.582 KB | 2026-11-04 | North America |
+| [SRINIVASRAVIKANTH/capacity-atlas](https://github.com/SRINIVASRAVIKANTH/capacity-atlas) | ⚠️ `NOASSERTION` (no leída por bytes) → `G44-4` | **Agrega mapas de capacidad de acogida de varias utilities, sigue sus cambios en el tiempo y marca problemas de calidad de dato.** Python, GeoPandas, ArcGIS REST | 1 / 0 | 15.351 KB | 2026-12-07 | North America |
+| [marcodallastella/ree-grid-tracker](https://github.com/marcodallastella/ree-grid-tracker) | 🔴 **sin fichero de licencia** | *Git-scraping* mensual del **dato de acceso y solicitudes de conexión de Red Eléctrica de España**. **El único artefacto EMEA del plano que toca el expediente real, y no se puede usar** | 0 / 0 | 5.326 KB | **2026-12-09** | EMEA (ES) |
+| [crisvdkooij/stroomzicht](https://github.com/crisvdkooij/stroomzicht) | **GPL-3.0** | *«Vervolgvisie op de capaciteitskaart»* — visión sucesora del mapa de capacidad neerlandés | 0 / 0 | 14.069 KB | 2026-11-19 | EMEA (NL) |
+| [PauloRadatz/HostingCapacity_OpenDSS](https://github.com/PauloRadatz/HostingCapacity_OpenDSS) | **MIT** (1.069 B · `532ef1ab6fa8`) | Cálculo de capacidad de acogida sobre OpenDSS, material docente del autor de `bdgd2opendss` | 7 / 2 | 199 KB | 2022-11-30 (estancado) | LATAM (BR) |
+| [ElectriGrid/hosting-capacity-calculation](https://github.com/ElectriGrid/hosting-capacity-calculation) | 🔴 **sin fichero de licencia** | Capacidad de acogida de generación para **todo edificio residencial** de un territorio | 2 / 2 | 17.735 KB | 2026-06-05 | Global |
+| [xb00dx/Distribution-Networks-for-Hosting-Capacity-Analysis](https://github.com/xb00dx/Distribution-Networks-for-Hosting-Capacity-Analysis) | **GPL-3.0** | Redes de distribución de prueba para análisis de capacidad de acogida | 15 / 3 | **329.942 KB** | 2021-01-08 (estancado) | Global |
+| [johncarmack1984/interconnection-atlas](https://github.com/johncarmack1984/interconnection-atlas) | **MIT** | ⚠️ **NO USAR COMO DATO: su propia descripción dice `synthetic demo data`.** Mapa D3 de capacidad de acogida + cola de interconexión + territorios ISO/RTO | 0 / 0 | 1.791 KB | 2026-12-02 | North America |
+
+**Catorce artefactos reales, y el reparto invierte la tesis con la que empecé el pase.** Mi
+hipótesis a mitad de camino era *«EMEA tiene el deber vinculante y Norteamérica tiene la
+herramienta»* —que es lo que encontró el pase 43— y **es falsa en este plano**: el sustrato más
+limpio del deber (cinco repos, **Apache-2.0**, modelo de información completo, incluida la **baja
+tensión**) lo publica **Netbeheer Nederland, el gremio de las propias distribuidoras obligadas**.
+📌 **Es el primer plano de esta KB en que el obligado es el proveedor del open source, no su
+consumidor ni su objeto.** En Norteamérica el sustrato sigue siendo de **terceros**
+(`capacity-atlas`, `gridstatus`, `pudl`) o de **laboratorio federal** (MoHCA, DREAMS, OMF).
+
+### Lo que decide no es el formato ni la acreditación: es **quién se queda sin megavatios**
+
+> Las puertas de los planos anteriores eran **informativas** —¿el artefacto es un fichero (§175)?
+> ¿su codificación es gratis de leer (§175)? ¿tengo derecho a transmitir (§200)?— y **las tres están
+> abiertas** aquí: los mapas se publican, el modelo de información es Apache-2.0 y nadie exige un
+> canal acreditado para pedir conexión. Y aun así el plano está bloqueado, porque **esta puerta no
+> retiene información: retiene un recurso físico finito.** La capacidad de acogida se **agota**, y
+> dos solicitantes correctos, completos y legítimos no pueden ser los dos atendidos.
+> 📌 **Es la puerta nº 17 de la taxonomía que abrió `automotive`, y la primera de ASIGNACIÓN.**
+> ⚠️ **Y a diferencia de la puerta de acreditación de `automotive` —de la que se predijo que la
+> oferta abierta sería cero *a cualquier presupuesto*— esta puerta SÍ se disuelve con dinero, y en
+> LATAM se disuelve con dinero POR LEY:** el PNAST brasileño ordena las solicitudes por **oferta de
+> prima** cuando la demanda excede la capacidad (ver `intel/market.md`). **Mismo deber, cuatro
+> regiones, y sólo una ha convertido la cola en un precio.**
+
+⚠️ **No leído:** ningún texto legal primario. `eur-lex.europa.eu`, `ferc.gov`, `aemo.com.au` y
+`in.gov.br` **no son alcanzables desde esta sesión** (decimotercer pase consecutivo), así que
+**toda fecha regulatoria de este pase es prensa sectorial secundaria y se etiqueta como tal**
+(`G44-1`). ⚠️ **`johncarmack1984/interconnection-atlas` pasa el filtro de licencia (MIT) y el de
+vida (push 2026-12-02) y aun así es inservible como dato: lo dice su propia descripción.** Se lista
+**con la advertencia encima**, porque un filtro automático lo habría ascendido a hallazgo (§218).

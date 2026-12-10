@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -6597,3 +6597,161 @@ REMIT y la oferta abierta sigue siendo cero, así que la variable decisiva es é
 8. ⚠️ **No afirmes «no existe» desde un `LICENSE` en 404**: la ruta es **sensible a la caja**
    (`license.txt` ≠ `LICENSE.txt`, §208) y un 404 mal guardado mide **14 B / `d5558cd419c8`**, que
    es el cuerpo del error, no una licencia (§209).
+
+## Receta 173 — **EMEA: adoptar el modelo de información del gremio neerlandés como contrato de integración, en vez de inventar el esquema del mapa** *(nueva, pase 44 — EMEA, y es la receta de arranque más barato de todo el plano)*
+
+**Para quién:** un DSO europeo que debe publicar capacidad de acogida bajo el **Art. 31 Dir. (UE)
+2019/944** y el **Art. 50 Reg. (UE) 2019/943**, con la frecuencia que fija la **Comunicación
+C/2025/6703** (al menos **trimestral**, mapas idealmente **mensuales**, y **llegando a baja tensión**).
+
+**Por qué esta receta existe:** el error por defecto es diseñar el esquema del mapa desde cero.
+**Ya está hecho, por el gremio de los propios obligados, y es Apache-2.0.**
+
+```
+[netbeheernederland/im-capaciteitskaart]  Apache-2.0, 3.608 KB   ← el modelo de información
+[netbeheernederland/dp-capaciteitskaart]  Apache-2.0, 309 KB     ← el producto de dato
+[netbeheernederland/dp-capaciteitskaart-ls] Apache-2.0, 764 KB   ← BAJA TENSIÓN (el nivel que casi nadie cubre)
+                     ↓  (se adopta como ESQUEMA, no como código)
+[ETL del cliente: GIS + SCADA + expediente de solicitudes]       ← código propietario
+                     ↓
+[Publicación trimestral/mensual conforme]  +  [capa MCP de consulta — MIT, del cliente]
+```
+
+**Cableado concreto:** los repos `dp-*` son **productos de dato**, así que se consumen como
+contrato de esquema y se mapean campo a campo contra el GIS del cliente; `im-*` es el modelo de
+información del que derivan. **No se despliega el repo: se implementa su esquema.**
+⚠️ **`G44-10`: no se leyó el CONTENIDO de los modelos, sólo licencias y descripciones.** La primera
+tarea facturable del encargo es **leer los cinco y decidir cobertura**, y es exactamente lo que el
+cliente paga. 🟢 Licencia **Apache-2.0 leída por bytes** en los cinco (11.358 B `094bedda295c`).
+
+## Receta 174 — **Capacidad de acogida SIN el modelo de red del cliente: MoHCA por CLI, dejando OMF fuera del contenedor** *(nueva, pase 44 — Global, y es la receta de mayor apalancamiento técnico del pase)*
+
+**El bloqueo que disuelve:** el análisis de capacidad de acogida clásico exige el **modelo de
+circuito** de la distribuidora, que es confidencial y suele ser el motivo por el que el proyecto no
+arranca. **MoHCA no lo necesita: calcula desde dato AMI.**
+
+```
+[Dato AMI del cliente: CSV de medidas por bus]
+                     ↓
+[sandialabs/MoHCA — BSD-3-Clause (1.670 B, 8b0d321c841d), invocado por su CLI]
+   mohca_cl sandia1  in_file.csv out_file.csv
+   mohca_cl iastate  in_file.csv out_file.csv      ← los dos algoritmos, para contraste
+                     ↓
+[Capa de herramientas MCP — MIT, código del cliente]
+                     ↓
+[Agente de cribado de solicitudes de conexión — propietario]
+```
+
+📌 **La decisión de arquitectura, y es contraintuitiva:** la plataforma incumbente
+[`nreca-bts/omf`](https://github.com/nreca-bts/omf) (**128 ★**, ~2 GB, push 2026-12-10) **ya trae
+este modelo** (`omf/models/hostingCapacity.py`, 26.918 B, `from omf.solvers import mohca_cl`,
+`sandia1`×4 / `iastate`×2) — **y aun así no es lo que se adopta.** OMF es **GPL-2.0 (dato de API,
+`G44-3`)** y pesa ~2 GB; **MoHCA es BSD-3 y tiene CLI propia.** Se llama al motor directamente y
+OMF se usa sólo como **banco de validación** contra una referencia reconocida del sector (NRECA).
+🟢 **Esto es verificable, no inferido: la CLI está declarada en el README de MoHCA y la importación
+está leída en la línea 17 del fichero de OMF.**
+
+⚠️ **MoHCA tiene 0 ★ y 2 forks y su último push es 2025-10-13.** Es un laboratorio federal, no un
+producto: **hay que presupuestar mantenimiento propio del motor**, y decirlo en la propuesta.
+
+## Receta 175 — **North America: cribar la cola antes de que el umbral de 50 MW decida por el cliente** *(nueva, pase 44 — North America)*
+
+**El reloj (ya en esta KB, no es hallazgo del pase):** la FERC emitió el **2026-06-18** órdenes *show-cause* a los **seis** RTO/ISO sobre
+grandes cargas (**expediente RM26-4**). ⚠️ **ERCOT queda fuera: no es jurisdicción FERC.**
+🔴 **El umbral NO ES CITABLE y este pase lo CONFIRMA con una tercera lectura:** esta KB ya tenía
+«50 MW a ≥100 kV contra 20 MW a 60 kV» y el pase 44 añade **«≥50 MW a >69 kV, sin co-ubicación»**
+(T304). **Tres tensiones, ninguna primaria. Se cotiza el cribado, no el umbral.**
+
+```
+[gridstatus/gridstatus — BSD-3, 458★, push 2026-12-10]   ← YA EN ESTA KB: colas de los 7 ISO/RTO
+[catalyst-cooperative/pudl — MIT, 627★]                  ← YA EN ESTA KB: FERC/EIA reproducible
+[SRINIVASRAVIKANTH/capacity-atlas — NOASSERTION ⚠️]      ← mapas de utilities + deriva temporal
+                     ↓
+[Normalizador de umbral: potencia × tensión × co-ubicación]  ← las 3 variables, con la tensión PARAMETRIZADA (100/69/60 kV)
+                     ↓
+[Agente de posicionamiento de cartera — propietario]
+```
+
+**Lo que se vende:** no un informe de cola, sino **la clasificación de cada proyecto del cliente
+frente a las tres variables de la definición**, más el seguimiento de qué hace cada RTO con su
+tarifa. 📌 **Referencia de desempeño para la propuesta: el ciclo de estudio aprobado de PJM es de
+540 días frente a ~315 de objetivo de diseño; y en diciembre de 2025 la FERC declaró la tarifa de
+PJM «unjust and unreasonable» por falta de reglas de co-ubicación.**
+⚠️ **`capacity-atlas` es `NOASSERTION` sin leer (`G44-4`): leer su licencia ANTES de cotizar.**
+
+## Receta 176 — **LATAM: el encargo es la OFERTA DE PRIMA, no el expediente técnico** *(nueva, pase 44 — LATAM, y es la única receta de la KB cuyo entregable es una decisión de puja)*
+
+**Por qué es distinta de todo lo anterior:** Brasil **no tiene cola, tiene subasta**. El **PNAST**
+(Decreto **12.772** del 2025-12-05 + Portaria Normativa **MME 129/2026**, en vigor 2026-04-24)
+asigna por **Temporadas de Acceso** ordenadas por **oferta de prima** cuando la demanda excede la
+capacidad. Desde **2027, dos temporadas al año**: inscripciones **enero de 2027**, proceso
+competitivo **mayo de 2027**.
+
+```
+[PauloRadatz/bdgd2opendss — MIT, 20★]   ← YA EN ESTA KB: BDGD de ANEEL → OpenDSS
+[ONSBR/TIAGO-Dados-Abertos — Apache-2.0, 29★] ← YA EN ESTA KB: MCP oficial del ONS
+[sandialabs/MoHCA — BSD-3]              ← capacidad de acogida desde AMI
+                     ↓
+[Modelo de localización: ¿dónde hay capacidad y a qué prima?]
+                     ↓
+[Agente de preparación de temporada: cartera de nodos × prima × plazo]  ← propietario
+```
+
+**El entregable es una recomendación de puja con fecha**, y el calendario ya está publicado:
+inscripciones en enero de 2027. 📌 **Ventana comercial: quien llegue después de mayo de 2027
+espera a la temporada siguiente.**
+⚠️ **NO prometer una cifra de demanda.** Esta KB tiene **>20 GW solicitados / 38 GW contabilizados /
+~7 GW aceptados**, que son **tres categorías distintas**, y una fuente avisa de que la aceptación a
+trámite **no es aprobación técnica ni garantía de conexión** (`G44-6`, T310).
+
+## Receta 177 — **APAC / Australia: tratar el centro de datos como CARGA BASADA EN INVERSOR, porque es como lo trata el regulador** *(nueva, pase 44 — APAC)*
+
+**AEMO** abrió una **guía interina para la conexión de cargas basadas en inversor** (centros de
+datos incluidos), con **alegaciones hasta el 2026-12-17**, y publica un **Connections Scorecard
+trimestral** (abril de 2026: **67,3 GW** en proceso, ~la mitad baterías).
+
+📌 **El encaje técnico con lo que esta KB ya tiene es directo y es el argumento de venta:** el
+régimen de *ride-through* del **pase 38** se midió sobre este mismo tipo de carga. **La misma
+capacidad técnica sirve para los dos deberes —conectar y aguantar el hueco— y se cotizan juntos.**
+
+```
+[PowerGridModel/power-grid-model — MPL-2.0, 262★]  ← YA EN ESTA KB: cálculo de red
+[el modelo de inversor del pase 38]                 ← mismo artefacto, otro deber
+                     ↓
+[Dossier de conexión: comportamiento de inversor + capacidad solicitada]
+```
+
+⚠️ **`G44-5`: no se midió NINGÚN artefacto open source de este plano en APAC.** El cero de APAC
+aquí es **no medido**, no demostrado — y es la primera tarea de quien tome un encargo en la región.
+⚠️ **`G44-7`: Japón (OCCTO, `connect & manage`) y China sin medir.**
+
+## Receta 178 — **Las TRES preguntas que hay que hacer antes de cotizar cualquier cosa de este plano** *(nueva, pase 44 — Global, y cuesta tres preguntas)*
+
+1. **¿Tu jurisdicción asigna por COLA o por PRECIO?** Si es cola (EMEA, NA, APAC) el entregable es
+   **posición y plazo**. Si es precio (LATAM/Brasil, PNAST) el entregable es **una puja**.
+   **Cambia el producto entero, no el alcance.**
+2. **¿El número que me das es SOLICITADO, ACEPTADO A TRÁMITE o CON DICTAMEN FIRME?** Las tres cifras
+   circulan como si fueran la misma y difieren por múltiplos (T310). **Sin esta respuesta, cualquier
+   dimensionamiento es ficción.**
+3. **¿Tienes el modelo de circuito, o sólo dato AMI?** Si sólo hay AMI, **la receta 174 sigue siendo
+   viable** y es la diferencia entre proyecto y no-proyecto. 📌 **Esta pregunta es la que más veces
+   va a cambiar el signo del encargo, porque la respuesta habitual es «el modelo es confidencial».**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 44)
+
+- 🔴 **No proponer un mapa de capacidad de acogida «listo para desplegar».** `hosting capacity map`
+  = **11** repos en todo GitHub y **4 están VACÍOS** (`0 KB`, `ls-remote` rc=2, sin refs). No hay
+  producto.
+- 🔴 **No usar `johncarmack1984/interconnection-atlas` como dato.** Es MIT, vivo (push 2026-12-02) y
+  temáticamente perfecto, y **su propia descripción dice `synthetic demo data`** (§218).
+- 🔴 **No construir sobre `marcodallastella/ree-grid-tracker`** (el único artefacto EMEA que toca el
+  expediente real de solicitudes, Red Eléctrica de España, push 2026-12-09): **no tiene fichero de
+  licencia.** Se puede leer para entender el formato; no se puede incorporar.
+- 🔴 **No construir sobre `ElectriGrid/hosting-capacity-calculation`** (`G44-2`): sin licencia.
+- 🔴 **No prometer una implementación de `Capacitypedia`.** La vista paneuropea de ENTSO-E + EU DSO
+  Entity **sigue en desarrollo y tiene 0 repositorios públicos**.
+- 🔴 **No desplegar `nreca-bts/omf` como base del producto.** ~2 GB, `GPL-2.0` **sin leer por bytes**
+  (`G44-3`), y lo único que se necesita de él es el motor BSD-3 que envuelve. Úsalo para validar.
+- ⚠️ **No citar una cifra de GW de demanda de conexión sin decir de qué categoría es** (T310).
+- ⚠️ **No prometer cumplimiento basado en fechas de este pase sin verificar la fuente primaria:
+  ningún texto legal fue legible** (`G44-1`).
