@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -9,6 +9,36 @@ updated: 2026-12-08
 > Key players, market map y oportunidades **por región**.
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
+
+## 🏛️ Qué cambió el 2026-12-09 — pase 43 (el plano del **deber de reportar la operación mayorista**: el primero en que el MISMO deber existe en las cuatro regiones y sólo cambia el canal)
+
+**El plano:** el deber de **reportar la operación mayorista al regulador** y de **publicar la
+información privilegiada**. **REMIT (UE) 1227/2011** + **REMIT II (UE) 2024/1106** (EMEA) ·
+**FERC EQR / Form 920**, 18 CFR §35.10b (North America) · **AEMO / NEM** (APAC) ·
+**ONS-CCEE, CAMMESA, CENACE, Coordinador Eléctrico Nacional** (LATAM).
+
+1. 🥇🥇🥇 **§200 / T293 — la TERCERA PUERTA, y es una comparación controlada.** Las dos puertas de
+   automotive §175 (¿el artefacto es un fichero? ¿su codificación es gratis de leer?) están **las
+   dos ABIERTAS** en REMIT —XML `REMITTable1`, y TRUM v8.0 / MoP v10 / XSD gratuitos en
+   `acer.europa.eu`— y la oferta abierta europea es **1★ / 0 forks**. La variable que faltaba es
+   **el derecho a TRANSMITIR**: ACER exige un **RRM registrado**. En FERC se presenta directo y el
+   expediente **se publica**: **644★ / 159 forks**. ⇒ *Mismo deber, mismo tipo de obligado, sólo
+   cambia el canal — por eso vale más que el 12.174:0 de automotive, que comparaba roles distintos.*
+2. 🥇🥇🥇 **§201 / T294 — el acrónimo del deber europeo es la industria de las REMESAS.**
+   `REMIT in:name` → **4.369 repos, 0 de 30 energéticos**; `REMIT energy` → **5, 5 de 5**.
+   **874× de inflación curada por un token.** Tercera vez en la flota tras `ecall`/«re**call**»
+   (108×) y `DCIM` (~95 %). ⇒ *Nunca censes un acrónimo solo.*
+3. 🥇🥇 **§203 / T296 — el operador de red open source llega a LATAM, y con un MCP oficial.**
+   `ONSBR/TIAGO-Dados-Abertos`, **Apache-2.0 leída por bytes**, 29★, PyPI, ODCS v3.1.0: **el techo
+   de LATAM en este plano es el del propio obligado.**
+4. 🥇🥇 **§202 / T295 — la capa europea del deber está NACIENDO**: los cuatro artefactos permisivos
+   se tocaron entre 2026-09-09 y 2026-12-07, y el art. 3 aplica el **2027-10-29**. *Ventana de
+   entrada, no pico.*
+5. 🥇 **T297 — la vertical del negocio MAYORISTA existe y es permisiva** (`leanetrm`, Apache-2.0,
+   push 2026-12-09), lo que **delimita** —no refuta— las 24 confirmaciones del ERP de utility
+   ausente. 🔴 **Pero no genera el `REMITTable1`: esa pieza no existe abierta.**
+6. 🔴 **T298 — no se cita ningún tamaño de mercado de este plano**: el rango recogido llega a **48×**
+   entre el nicho agéntico y los agregados sectoriales del mismo año base.
 
 ## 🏭 Qué cambió el 2026-12-08 — pase 42 (el plano del **deber de gestionar la propia energía**: el primer obligado que es el CLIENTE de Globant)
 
@@ -1771,6 +1801,34 @@ desde un agente, y es tarea del pase 43.
 
 🔴 **Canadá: SIN MEDIR** en este plano (ni el programa CIPEC ni obligaciones provinciales). Hueco
 declarado, no cobertura.
+
+### 🏛️ El deber de reporte mayorista — North America (added 2026-12-09, pase 43)
+
+**El deber:** **FERC EQR / Form 920** (18 CFR §35.10b). Todo vendedor jurisdiccional resume
+trimestralmente sus contratos y transacciones mayoristas. **Se presenta DIRECTO a FERC, sin
+intermediario acreditado, y FERC REPUBLICA el expediente** (descarga masiva por año en ZIP).
+
+**Lo que eso produce, medido:** el ecosistema abierto más grande del plano en cualquier región.
+[`catalyst-cooperative/pudl`](https://github.com/catalyst-cooperative/pudl) (**MIT** leída por
+bytes, **627★ / 156 forks, push 2026-12-09**) republica **todos los EQR de 2013 a hoy en Apache
+Parquet**, actualizados por trimestre, en un bucket S3 gratuito del **AWS Open Data Registry**;
+[`ferc-xbrl-extractor`](https://github.com/catalyst-cooperative/ferc-xbrl-extractor) (**MIT**, 17★)
+pasa el XBRL de FERC a SQLite; [`pipeworx-io/mcp-ferc-eqr`](https://github.com/pipeworx-io/mcp-ferc-eqr)
+(**MIT**) ya es un servidor **MCP** del EQR. **Total: 644★ / 159 forks, todo MIT verificado.**
+
+**La oportunidad:** aquí **no se vende cumplimiento** —el EQR se presenta solo y es rutina— se vende
+**inteligencia competitiva sobre un expediente público que casi nadie lee**: a quién le vende cada
+competidor, a qué precio medio, qué contratos vencen por zona. Margen alto y riesgo regulatorio
+nulo, porque el dato ya es público. **Receta 168.**
+
+**Contexto regulatorio de 2026 que mueve el presupuesto:** FERC emitió **órdenes de *show cause* a
+PJM, MISO, SPP, CAISO, ISO-NE y NYISO el 2026-06-18** (sección 206 FPA) para acelerar la conexión de
+grandes cargas, y el **2026-07-16** ordenó a **NERC** presentar estándares de fiabilidad de
+integración de carga computacional **antes del 2026-12-31**.
+⚠️ **Los plazos de respuesta CONFLICTAN entre fuentes (30 vs 60 días) y ninguna orden primaria se
+leyó:** `www.federalregister.gov` sigue fuera de la lista blanca de egreso.
+🔴 **No embarcar `contextkits/ferc-compliance-codes`** («the industry standard MCP server for
+FERC»): su LICENSE son **123 B terminados en «...»**, sin renuncia de garantía (§207).
 
 ### EMEA
 
@@ -3857,6 +3915,47 @@ discrepan: **SANEDI** o **SANAS**). ⇒ **el tier de M&V que esta KB ya cubre lo
 nuevo.** 🔴 **Nigeria y Kenia: buscados y NO encontrados** deberes de SGE. **Golfo (SASO/GSO): SIN
 MEDIR en este plano** — deuda con tres pases.
 
+### 🏛️ El deber de reporte mayorista — EMEA (added 2026-12-09, pase 43)
+
+**El deber:** **REMIT, Reg. (UE) 1227/2011**, modificado por **REMIT II, Reg. (UE) 2024/1106**, más
+su Reglamento de Ejecución y el Delegado **2026/255**. Dos obligaciones: **reportar transacciones y
+órdenes** (XML `REMITTable1` / `REMITTable2` según XSD de ACER) y **publicar la información
+privilegiada** (UMM, vía IIP).
+
+**La puerta cerrada, y es la única de las tres:** el artefacto **es** un fichero y su codificación
+**es gratis de leer** —**TRUM v8.0 (2026-10-29)**, **MoP v10** y los XSD, PDF gratuitos en
+`acer.europa.eu`— pero **la transmisión está acreditada**: *«all transactions must be reported to
+ACER via an RRM selected among those registered»*. Un participante puede ser **su propio RRM**, y
+**aun así debe ser registrado por la Agencia**. **Y el dato reportado es confidencial: ACER no lo
+republica.**
+
+**Lo que eso produce, medido:** **1★ y 0 forks** en seis repos.
+[`petitoandrea-jpg/energy-regulatory-ai-copilot`](https://github.com/petitoandrea-jpg/energy-regulatory-ai-copilot)
+(**MIT**, push **2026-12-07**, RAG agéntico ARERA/GME/Terna/REMIT),
+[`skraptt/compliance-lens`](https://github.com/skraptt/compliance-lens) (**Apache-2.0**, add-in de
+Word que audita procedimientos contra REMIT **con Claude en local**),
+[`It-Energy-Ai/Logistica_Gas_Natural_Up_Stream`](https://github.com/It-Energy-Ai/Logistica_Gas_Natural_Up_Stream)
+(**MIT**, 1★, REMIT/XML ACER + EDIG@S 6.1),
+[`asura22nov/eu-acer-remit-market-participant`](https://github.com/asura22nov/eu-acer-remit-market-participant)
+(**Apache-2.0**), más dos **sin fichero de licencia**
+([`Monjur1311/...`](https://github.com/Monjur1311/energy-trading-regulatory-compliance) para EMIR +
+REMIT II + MiFID II, y [`VHPL-UIS/NordpoolUMM`](https://github.com/VHPL-UIS/NordpoolUMM) para UMM).
+**Los cuatro permisivos se tocaron entre 2026-09-09 y 2026-12-07.**
+
+**La oportunidad, y es la de mayor valor del pase:** **el serializador `REMITTable1` validado contra
+el XSD no existe en ningún repo abierto medido.** El art. 3 aplica desde el **2027-10-29**: hay
+~13 meses de ventana y **ningún incumbente open source**. Se vende **construcción** —no análisis— y
+se cierra con la integración a un RRM contratado. **Receta 169.**
+🔵 **Y la puerta (c) no la cierra una cultura anti-open-source:** el **regulador francés** publica
+**MIT** ([`cre-dev/pub-data-visualization`](https://github.com/cre-dev/pub-data-visualization),
+21★), y hay MCPs permisivos del **SMARD alemán** (`akquisio-dev/smard-mcp`, **MIT**) y de las
+**decisiones del Kurul de la EPDK turca** (`iturkguler/epdk-mcp`, **MIT**). **Donde EMEA publica,
+EMEA construye abierto. Donde acredita, no.**
+⚠️ **Las fechas CONFLICTAN:** T+2/T+10 «desde 2026-04-29» (KOR, Innobu) contra «art. 3 el
+2027-10-29» (ACER); primer reporte de exposición **2027-10-31 o 2028-01-31**. **No citar sin el
+Diario Oficial** (`eur-lex.europa.eu` fuera de la lista blanca, decimotercer pase). **El número de
+RRM registrados es DESCONOCIDO.**
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -5865,6 +5964,40 @@ declarado, no cobertura.**
 forks**, push **2026-12-08**) y es **la única plataforma EnMS real que existe**. ⇒ **la oferta
 abierta de este plano la escribió la región con el umbral más laxo**, no la que tiene el deber más
 duro. 🔴 **Y su licencia prohíbe quitarle el logo (§194): no es marca blanca.**
+
+### 🏛️ El deber de reporte mayorista — APAC (added 2026-12-09, pase 43)
+
+**El deber:** participación y reporte en el **NEM** australiano de **AEMO** —que **publica NEMWeb
+abiertamente**—, más **JEPX** (Japón) e **IEX** (India).
+
+**Lo que eso produce, medido: 170★ / 58 forks**, el segundo ecosistema del plano y **todo del lado
+de la LECTURA del canal publicado**: [`aguinane/nem-reader`](https://github.com/aguinane/nem-reader)
+(**MIT**, 56★/**29 forks**) parsea **NEM12/NEM13**, los formatos regulados de dato de intervalo;
+[`cabberley/HA_AemoNemData`](https://github.com/cabberley/HA_AemoNemData) (⚠️ **GPL-3.0**, 39★);
+[`djouallah/aemo_fabric`](https://github.com/djouallah/aemo_fabric) (**MIT**, 33★);
+[`jufemaiz/aemo`](https://github.com/jufemaiz/aemo) (**MIT**, 24★);
+[`ADGEfficiency/nem-data`](https://github.com/ADGEfficiency/nem-data) (18★, 🔴 **sin licencia**);
+[`Erio-Harrison/nemweb-rs`](https://github.com/Erio-Harrison/nemweb-rs) (**MIT**).
+
+**El artefacto más cercano al deber en la región es indio y no se puede usar como dependencia:**
+[`abhiagrdm/Energy-Trading-AI-Agent`](https://github.com/abhiagrdm/Energy-Trading-AI-Agent) —sistema
+**multiagente autónomo de vigilancia de mercado** para el sector eléctrico indio— **no tiene fichero
+de licencia** (14 rutas y variantes de caja sondeadas, control `README`→200). Sirve de **referencia
+de diseño**. Y [`vansh-attention/peakshift`](https://github.com/vansh-attention/peakshift) (3★)
+optimiza despacho de baterías contra el **IEX**.
+🔴 **`JackDevine/nembot` está PROHIBIDO:** la API dice `NOASSERTION` y el fichero es **PolyForm
+Noncommercial 1.0.0**. 🔴 **`diatoner/nemcp` es AGPL-3.0** (34.523 B · `0d96a4ff68ad`): al
+contenedor aislado.
+
+**La oportunidad:** el formato regulado **ya tiene parser permisivo y con forks reales** (29 en
+`nem-reader`), así que un encargo australiano **empieza por la capa de agentes, no por la de
+ingesta** — el único plano de esta KB donde eso es cierto en APAC. **Receta 170.**
+**Contexto que mueve presupuesto:** un regulador australiano reporta **~5 TWh/año en ~165
+datacenters** y **67 GW de conexiones propuestas** en cola; Japón espera **triplicar** la demanda de
+datacenter hacia 2034.
+⚠️ **Deber medido por su CANAL DE PUBLICACIÓN, no por su norma** (`G43-5`): no se leyó ninguna regla
+de reporte de AEMO, JEPX ni CERC. ⚠️ Las cifras de capacidad vienen de prensa secundaria y
+**no reconcilian** entre sí (China 28,15 % del consumo regional vs «~70 % de la demanda de IA»).
 
 ### LATAM
 
@@ -8060,6 +8193,41 @@ de leyes, no software de cumplimiento** (más esta propia KB: §199). ⇒ **la f
 tier» ni «no hay tier», es «no hay artefacto de cumplimiento, pero el TEXTO LEGAL es legible por
 máquina en corpus abiertos».** 🔴 **Brasil y Argentina: SIN MEDIR en este plano.** Hueco declarado.
 
+### 🏛️ El deber de reporte mayorista — LATAM (added 2026-12-09, pase 43)
+
+**El deber:** reporte y liquidación ante los operadores y cámaras del mercado mayorista —**ONS y
+CCEE** (Brasil), **CAMMESA** (Argentina), **CENACE** (México), **Coordinador Eléctrico Nacional**
+(Chile), **XM/ASIC** (Colombia)—, todos con **portal de datos abierto y sin intermediario
+acreditado**.
+
+**Lo que eso produce, y es el hallazgo regional del pase (~89★):** por primera vez en esta KB **el
+techo de LATAM lo publica el propio obligado**.
+[`ONSBR/TIAGO-Dados-Abertos`](https://github.com/ONSBR/TIAGO-Dados-Abertos) es el **servidor MCP
+oficial** de `dados.ons.org.br` del **Operador Nacional do Sistema Elétrico** brasileño:
+**Apache-2.0 leída por bytes** (11.358 B · `cfc7749b96f6`), **29★ / 4 forks**, publicado en **PyPI**
+como `mcp-tiago-dados-abertos`, con **CI de tests, DuckDB y Open Data Contract Standard v3.1.0**. La
+organización `ONSBR` tiene **15 repos**, entre ellos [`DadosAbertos`](https://github.com/ONSBR/DadosAbertos)
+(**44★**) y [`smapOnsR`](https://github.com/ONSBR/smapOnsR) (14★, el modelo hidrológico SMAP/ONS en
+R). Al lado: [`fcingolani/cammesa-api`](https://github.com/fcingolani/cammesa-api) (**MIT**, 9★,
+Argentina), [`luscaarmstrong1/mercado-livre-energia-simulador`](https://github.com/luscaarmstrong1/mercado-livre-energia-simulador)
+(**MIT**, simulador técnico-regulatorio de migración al mercado libre) y
+[`AngelCarballoCremades/CENACE-Scraper-Dashboard`](https://github.com/AngelCarballoCremades/CENACE-Scraper-Dashboard)
+(7★/3 forks, 🔴 **sin fichero de licencia**: se reimplementa, no se depende de él).
+
+**La oportunidad: es el arranque más barato de toda esta KB para una cuenta LATAM.** El operador ya
+publica, y en Brasil **ya publica en MCP y en PyPI**, así que el primer entregable demostrable
+cuesta **días** y **el cliente no tiene que abrir ningún dato nuevo**. **Receta 171.**
+
+**Contexto que mueve presupuesto:** Brasil aprobó la **Ley 15.269 (noviembre de 2025)** de
+modernización del marco eléctrico, y su ***curtailment* de eólica y solar alcanzó el 20,6 % de la
+generación en 2025** (~20 TWh) — un problema de despacho que se analiza con el dato que el ONS ya
+publica. Chile lidera BESS en la región con **1,6 GW operativos**. México necesita multiplicar por
+seis su capacidad de datacenter hacia 2030 con un proceso de interconexión descrito como **opaco en
+coste y plazo**.
+⚠️ **Deber medido por su canal de publicación, no por su norma** (`G43-5`): no se leyó ninguna regla
+de reporte de CCEE, CAMMESA, CENACE ni del Coordinador. ⚠️ **Ninguna jurisdicción LATAM ha publicado
+aún un marco de consumo energético/hídrico de datacenters** (fuente secundaria, julio de 2026).
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -9353,6 +9521,47 @@ energía:** `ThomasMoreAI/legal-skills-open`, 156 ★ / 21 forks (§198).
    **Y a los heredados de los pases 40–42, que siguen pendientes.**
 9. ⚠️ **DECIDIR SOBRE CANADÁ**, que este pase declaró sin medir, antes de que se convierta en la
    nominación perpetua que fue África durante seis pases.
+
+### 🏛️ El deber de reporte mayorista — Global (added 2026-12-09, pase 43)
+
+**La lectura que atraviesa las cuatro regiones, y es la tesis del pase:** este es **el primer plano
+de esta KB en que el mismo deber existe en las cuatro regiones**, así que el deber queda **constante**
+y sólo varían **dos** cosas: si el canal de presentación está **acreditado** y si el regulador
+**republica** lo presentado. La oferta abierta sigue a esas dos variables y a nada más:
+
+| Región | Canal acreditado | Se republica | Oferta abierta del deber | Qué se vende |
+|---|---|---|---|---|
+| North America (FERC EQR) | no | 🟢 sí | **644★ / 159 forks** (MIT) | Inteligencia competitiva |
+| APAC (AEMO/NEM) | no | 🟢 sí | **170★ / 58 forks** | Capa agéntica sobre parser existente |
+| LATAM (ONS, CAMMESA, CENACE) | no | 🟢 sí | **~89★**, techo **del propio operador** | Arranque rápido sobre MCP oficial |
+| EMEA (REMIT) | 🔴 **sí** | 🔴 no | 🔴 **1★ / 0 forks** | **Construcción del generador** |
+
+⇒ ***La tercera puerta, enunciada: no es el formato y no es el precio —las dos puertas de automotive
+§175 están ABIERTAS en REMIT— es el DERECHO A TRANSMITIR y la PUBLICACIÓN del resultado.*** El
+sustrato de un deber de reporte **no crece junto al obligado: crece junto a quien RE-PUBLICA lo
+reportado.**
+
+**Dos corolarios que se usan en una reunión:**
+
+1. **Si el dato se publica, el sustrato te lo regalan y vendes ANÁLISIS.** Si el canal se acredita,
+   no hay de dónde partir y vendes **CONSTRUCCIÓN**. **Receta 172** es la pregunta de dos líneas que
+   lo decide antes de cotizar.
+2. **La capa agéntica permisiva de este deber existe en las cuatro regiones y suma ~800★**, pero
+   **ninguno de sus artefactos presenta el reporte**: todos **leen** el expediente. **La pieza que
+   obliga la norma es exactamente la que falta en abierto.**
+
+🔵 **Y el instrumento de esta KB aprendió tres cosas reutilizables en cualquier industria:**
+**(a)** el acrónimo de una norma energética es, en GitHub, una palabra de otra industria —`REMIT`
+da 4.369 repos y ~0 energéticos, y **un token lo arregla** (§201); **(b)** la ruta del fichero de
+licencia es **sensible a la caja** y por eso un repo de **844★ perfectamente usable** casi entra
+como «sin licencia» (§208); **(c)** una medición de licencia de **14 B / `d5558cd419c8`** es el
+**cuerpo de un 404**, no una licencia (§209).
+
+⚠️ **Lo que este pase NO sabe:** ningún texto legal primario leído (`eur-lex.europa.eu` y
+`www.federalregister.gov` fuera de la lista blanca de egreso, **decimotercer pase**); los XSD de
+ACER **no descargados**, así que la lista de campos de `REMITTable1` está **sin verificar**; el
+número de **RRM registrados, desconocido**; y las fechas de REMIT II **en conflicto** entre fuentes
+secundarias. **Registro completo en `intel/trends.md`, `G43-1`..`G43-10`.**
 
 ## Posicionamiento Globant
 

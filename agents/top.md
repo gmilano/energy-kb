@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🎯 Agentes AI — energy
@@ -2860,3 +2860,54 @@ pase 42 pedía probarlo en otra industria; no la pago, pero queda reforzada dent
 🔴 **Y la cumbre del censo es inusable:** `forestecho66/Awesome-german-energy-compliance`, **32 ★**,
 el más estrellado de los 61, **no tiene fichero de licencia** (8 rutas sondeadas). ⇒ **el techo del
 canal viejo, en este plano, es legalmente intocable.**
+
+## 🏛️ Pase 43 (2026-12-09) — el deber de REPORTAR LA OPERACIÓN MAYORISTA: **el primer plano de esta KB donde el mismo deber existe en las cuatro regiones y sólo cambia quién puede transmitirlo — y la capa agéntica se concentra 644★ a 1★ en el lado que NO exige acreditación**
+
+> **Plano**: el deber de **reportar la operación mayorista al regulador** y de **publicar la
+> información privilegiada**. **REMIT (UE) 1227/2011** + **REMIT II (UE) 2024/1106** (EMEA) ·
+> **FERC EQR / Form 920**, 18 CFR §35.10b (North America) · **AEMO / NEM** (APAC) ·
+> **ONS-CCEE, CAMMESA, CENACE, Coordinador** (LATAM).
+> Censo de ancla **antes** de buscar: `1227/2011` 0, `RRM` 0, `EQR` 0, `inside information` 0,
+> `transaction reporting` 0, `market manipulation` 0, `Order 760` 0, `CFTC` 0, `TRUM` 0 (límite de
+> palabra). **Plano virgen.** Lo que **no** era virgen y no se revende: `REMIT` aparece 7 veces,
+> todas como **etiqueta suelta** en la lista «AI Act + NIS2 + REMIT» sobre negociación algorítmica;
+> ninguna toca el deber de reportar. Licencias **leídas por bytes**, no tomadas de la API.
+
+### La capa agéntica del deber, por región — y el reparto es el hallazgo
+
+| Agente / artefacto | Licencia **leída por bytes** | Qué hace en el plano | ★ / forks | Último push | Región |
+|---|---|---|---|---|---|
+| [pipeworx-io/mcp-ferc-eqr](https://github.com/pipeworx-io/mcp-ferc-eqr) | **MIT** (1.070 B · `42501667035e`) | Servidor **MCP del FERC EQR**: ventas mayoristas, quién vende a quién. El artefacto más directo del deber en NA | 0 / 0 | 2026-11-09 | North America |
+| [petitoandrea-jpg/energy-regulatory-ai-copilot](https://github.com/petitoandrea-jpg/energy-regulatory-ai-copilot) | **MIT** (1.070 B · `a0de74407ce8`) | RAG + microservicio agéntico del mercado eléctrico italiano (ARERA, GME, Terna, **REMIT**); FastAPI, PostgreSQL 16 + pgvector, guardas de alucinación | 0 / 0 | **2026-12-07** | EMEA |
+| [skraptt/compliance-lens](https://github.com/skraptt/compliance-lens) | **Apache-2.0** (11.358 B · `cfc7749b96f6`) | Add-in de Word que **audita procedimientos de trading energético contra REMIT** con fuente legal por hallazgo; **corre en local con Claude** | 0 / 0 | 2026-11-18 | EMEA |
+| [ONSBR/TIAGO-Dados-Abertos](https://github.com/ONSBR/TIAGO-Dados-Abertos) | **Apache-2.0** (11.358 B · `cfc7749b96f6`) | Servidor **MCP oficial del ONS brasileño** sobre `dados.ons.org.br`; PyPI `mcp-tiago-dados-abertos`, DuckDB, **ODCS v3.1.0** | **29 / 4** | 2026-12 | LATAM |
+| [akquisio-dev/smard-mcp](https://github.com/akquisio-dev/smard-mcp) | **MIT** (1.069 B · `3f9636a4a5e3`) | Servidor MCP del **SMARD de la Bundesnetzagentur** — dato oficial del mercado eléctrico alemán | 2 / 0 | 2026 | EMEA |
+| [iturkguler/epdk-mcp](https://github.com/iturkguler/epdk-mcp) | **MIT** (1.106 B · `a2e3bb40f0d8`) | Servidor MCP de las **regulaciones y decisiones del Kurul de la EPDK turca** — el único MCP del plano que sirve NORMA, no dato | 0 / 0 | 2026 | EMEA |
+| [diatoner/nemcp](https://github.com/diatoner/nemcp) | ⚠️ **AGPL-3.0** (34.523 B · `0d96a4ff68ad`) · la API decía `AGPL-3.0` | Servidor MCP del **National Electricity Market australiano** | 0 / 0 | 2026 | APAC |
+| [abhiagrdm/Energy-Trading-AI-Agent](https://github.com/abhiagrdm/Energy-Trading-AI-Agent) | 🔴 **sin fichero de licencia** (14 rutas, variantes de caja; control `README`→200) | Sistema **multiagente autónomo de vigilancia de mercado** para el sector eléctrico indio | 0 / 0 | 2026 | APAC |
+| [Monjur1311/energy-trading-regulatory-compliance](https://github.com/Monjur1311/energy-trading-regulatory-compliance) | 🔴 **sin fichero de licencia** (14 rutas) | Clasificación de operaciones, calidad de dato y excepciones regulatorias para **EMIR, REMIT II y MiFID II/MiFIR** en mercados energéticos europeos | 0 / 0 | 2026-09-09 | EMEA |
+| [VHPL-UIS/NordpoolUMM](https://github.com/VHPL-UIS/NordpoolUMM) | 🔴 **sin fichero de licencia** (14 rutas) | *Urgent Market Messages* de Nord Pool: **el lado de la información privilegiada**, el otro deber de REMIT | 0 / 0 | 2024-10-04 | EMEA |
+| [RaySatish/Market-Surveillance-System](https://github.com/RaySatish/Market-Surveillance-System) | **MIT** (1.074 B · `809aee97d3f4`) | Detección de *wash trading* y *pump & dump* con Spark + Kafka. **No es energético**: es el motor genérico que le falta al plano | 8 / 2 | 2026-08-02 | Global |
+| [contextkits/ferc-compliance-codes](https://github.com/contextkits/ferc-compliance-codes) | 🔴 **MIT ELIDIDA — 123 B** (`9d96b8ba3402`), acaba en «...», **sin renuncia de garantía** | Se anuncia como *«the industry standard MCP server for FERC»* | 0 / 0 | 2026 | North America |
+| [zavora-ai/mcp-regulatory](https://github.com/zavora-ai/mcp-regulatory) | ⚠️ **referencia** a Apache-2.0 (738 B · `b3886fcd4f82`), no el texto | MCP regulatorio genérico: requisitos y revisiones de cumplimiento con artefactos | 2 / 0 | 2026 | Global |
+
+**Doce artefactos reales, y el reparto es el hallazgo, no la lista**: la capa agéntica del deber
+**existe en las cuatro regiones**, pero en EMEA —donde el deber es más duro y tiene fecha— los seis
+artefactos suman **1★ y 0 forks**, mientras el lado norteamericano del **mismo** deber suma
+**644★/159 forks** (contando el sustrato de §204) y el techo de LATAM es **el MCP oficial del
+propio operador**. 🔵 **Sexta confirmación del §186 (0 forks): 0 de 6 en el lado EMEA.**
+
+### Lo que decide no es el formato ni el precio: es el DERECHO A TRANSMITIR
+
+> Las dos puertas de automotive §175 están **abiertas** en REMIT —el artefacto **es** un fichero
+> (XML `REMITTable1`/`REMITTable2`) y su codificación **es gratis de leer** (TRUM v8.0 del
+> 2026-10-29, MoP v10 y los XSD, PDF gratuitos en `acer.europa.eu`)— y aun así la oferta abierta
+> europea es ~0. La puerta que faltaba es la **(c)**: *«all transactions must be reported to ACER
+> via an RRM selected among those registered»*. El participante puede ser **su propio RRM**, pero
+> **tiene que estar registrado por la Agencia**. En FERC no hay intermediario acreditado y el dato
+> **se publica**. 📌 **Primera pregunta a cualquier cliente de este plano: ¿tu jurisdicción exige
+> un canal acreditado, y republica lo que entregas? Cambia el producto entero.**
+
+⚠️ **No leído:** ningún texto legal primario (`eur-lex.europa.eu` fuera de la lista blanca de
+egreso por decimotercer pase). ⚠️ **`FredBiogas/REMIT-reporting` lo devuelve el índice de búsqueda
+y es inalcanzable por `git ls-remote`, igual que un control negativo inventado: no se lista.**

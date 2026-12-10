@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -2447,3 +2447,45 @@ plan de mejora, revisión por la dirección). 📌 **Las dos cosas se llaman «E
 ver. Un pase que ordene por estrellas y no lea la descripción propondrá OpenEMS para ISO 50001 y
 entregará un controlador de baterías.** Y además `OpenEMS` es **AGPL-3.0**, lo que en la regla de
 arquitectura de este fichero lo manda al contenedor aislado.
+
+## 🏛️ Pase 43 (2026-12-09) — la vertical del deber de reporte mayorista **SÍ es una plataforma, y por primera vez en la serie es PERMISIVA, VIVA y no hay que pedirle permiso a nadie: un ETRM Apache-2.0 que se tocó hoy**
+
+> **El sistema que contiene lo que hay que reportar es un ETRM** (*Energy Trading and Risk
+> Management*): el libro de operaciones, las posiciones y los contratos. No es un ERP de utility
+> —que esta KB lleva 23 pases confirmando que no existe— sino la categoría de al lado. Medido por
+> bytes sobre el fichero, no inferido de la descripción.
+
+**Candidato incumbente:** [`trustygenius/leanetrm`](https://github.com/trustygenius/leanetrm) —
+**Apache-2.0 leída por bytes** (11.358 B · `cfc7749b96f6`), **19★ / 9 forks**, **push 2026-12-09
+(hoy)**. ETRM open source para **electricidad, gas, GNL y crudo**. Su propio README declara abiertos
+el *settlement* de futuros, el costeo de inventario, la valoración de crudo post-entrega y la
+aceptación/pago de caja de PPA — **es un proyecto en construcción, y lo dice.**
+
+| Candidato | Licencia **leída por bytes** | ★ / forks | Último push | Veredicto de arquitectura |
+|---|---|---|---|---|
+| [trustygenius/leanetrm](https://github.com/trustygenius/leanetrm) | **Apache-2.0** (11.358 B · `cfc7749b96f6`) | **19 / 9** | **2026-12-09** | 🟢 **La vertical.** Permisiva: **no necesita el contenedor aislado** de la regla de arquitectura de este repo |
+| [OpenSourceRisk/Engine](https://github.com/OpenSourceRisk/Engine) | **BSD-style** (1.628 B · `cae7892665c0`, `license.txt` minúscula) · API: `NOASSERTION` | **844 / 325** | 2026-12-02 | 🟢 **La pata de riesgo que el ETRM no trae.** Permisiva y 44× más grande que la vertical |
+| [badge/etrims](https://github.com/badge/etrims) | **MIT** (1.071 B · `d2e4d0764a77`) | 0 / 0 | **2019-10-23** | 🔴 Abandonado hace 7 años |
+| [Anknoit/Enerra](https://github.com/Anknoit/Enerra) | 🔴 **sin fichero de licencia** (14 rutas, variantes de caja; `README`→200) | 0 / 0 | 2026-05-29 | 🔴 ETRM en Django **sin licencia**: intocable |
+| [goreshv/ETRM-Master](https://github.com/goreshv/ETRM-Master) | 🔴 **sin fichero de licencia** (14 rutas) | 0 / 0 | 2026-11-07 | 🔴 Intocable, y sin descripción |
+
+### 🥇🥇 Por qué este pase ROMPE la serie de las 23 confirmaciones, y por qué no la contradice
+
+Veintitrés pases han confirmado que **no hay ERP de utility abierto**. Este pase no lo refuta: lo
+**delimita**. ⇒ ***El hueco está en el ERP del negocio REGULADO (facturar al cliente final,
+gestionar la red); la categoría del negocio MAYORISTA —el ETRM— SÍ tiene oferta abierta, permisiva
+y viva.*** 📌 **Y es la primera vertical de toda la serie que no obliga al contenedor aislado:**
+`leanetrm` es Apache-2.0 y `ORE` es BSD, así que la capa agéntica MIT puede vivir **en el mismo
+proceso**. Compárese con el pase 42, cuya plataforma (`MyEMS`) estaba bloqueada por una cláusula de
+96 bytes, y con el pase 28, cuyo incumbente (`navariltd/utility-billing`) es **AGPL-3.0**.
+
+### 🔴 Lo que esta vertical NO resuelve, y hay que decirlo antes de proponerla
+
+1. **`leanetrm` no reporta a nadie.** Es el libro de operaciones; **el deber es la presentación**, y
+   el generador de `REMITTable1` **no está en ningún repo abierto medido en este pase**.
+2. **19★ y 9 forks no son una plataforma de producción.** Es la vertical **correcta**, no una
+   vertical **madura**. Cotizarla como Odoo sería deshonesto.
+3. **En EMEA, aunque el ETRM sea perfecto, el fichero no se puede ENTREGAR** sin un RRM registrado
+   por ACER. La vertical abierta llega hasta la puerta y se para ahí.
+4. 🔴 **Censo re-corrido y negativo, por VIGESIMOCUARTA vez:** `energy ERP open source
+   in:name,description` → **0**; `utility billing CIS open source in:name,description` → **0**.

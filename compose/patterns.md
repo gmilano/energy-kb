@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -6467,3 +6467,133 @@ discrepan sobre si acredita **SANEDI** o **SANAS**. ⚠️ **Japón y Corea: SIN
 8. ⚠️ **No cites tamaños de mercado de este plano: no extraje ninguno a propósito.** Cotiza contra
    **el número de instalaciones por encima de umbral y la cadencia de reporte de su jurisdicción**,
    que es lo que determina si esto es un proyecto o una suscripción (§195).
+
+## Receta 168 — **North America: vender el EXPEDIENTE YA PÚBLICO antes de vender cumplimiento** *(nueva, pase 43 — North America, y es la única receta del plano que arranca con sustrato de 627★)*
+
+**Deber:** FERC **EQR / Form 920** (18 CFR §35.10b), trimestral, presentado **directamente** a FERC
+y **republicado** por FERC.
+
+**Cableado:**
+
+1. **Dato**: [`catalyst-cooperative/pudl`](https://github.com/catalyst-cooperative/pudl) (**MIT**,
+   627★) — EQR 2013→hoy en **Apache Parquet**, actualizado por trimestre, en el bucket S3 gratuito
+   del **AWS Open Data Registry**. No se raspa FERC: se monta el Parquet.
+2. **Filings nuevos**: [`ferc-xbrl-extractor`](https://github.com/catalyst-cooperative/ferc-xbrl-extractor)
+   (**MIT**, 17★) convierte el XBRL de FERC a SQLite.
+3. **Capa de herramientas**: [`pipeworx-io/mcp-ferc-eqr`](https://github.com/pipeworx-io/mcp-ferc-eqr)
+   (**MIT**) como servidor **MCP** — o se escribe uno, que son dos días sobre el Parquet.
+4. **Agentes**: código del cliente. Preguntas que se contestan solas con 1+2+3: *¿a quién le vende
+   mi competidor y a qué precio medio?*, *¿qué contratos vencen en mi zona el próximo trimestre?*
+5. 🔴 **Lo que NO se usa:** [`contextkits/ferc-compliance-codes`](https://github.com/contextkits/ferc-compliance-codes),
+   que se anuncia como *«the industry standard MCP server for FERC»* y tiene un **LICENSE de 123
+   bytes terminado en «...», sin renuncia de garantía** (§207).
+
+**Por qué se vende:** el entregable no es cumplimiento —el EQR ya se presenta— es **inteligencia
+competitiva sobre un expediente público que nadie lee**. Margen alto, riesgo regulatorio nulo.
+
+## Receta 169 — **EMEA: el generador de `REMITTable1` NO EXISTE, y ahí está el encargo** *(nueva, pase 43 — EMEA, y es la receta de mayor valor y mayor riesgo del pase)*
+
+**Deber:** **REMIT (UE) 1227/2011** + **REMIT II (UE) 2024/1106**. Artefacto: XML `REMITTable1` /
+`REMITTable2` según XSD de ACER. Canal: **RRM registrado por ACER, obligatorio**.
+
+**Cableado:**
+
+1. **Libro de operaciones**: [`trustygenius/leanetrm`](https://github.com/trustygenius/leanetrm)
+   (**Apache-2.0**, 19★, push 2026-12-09) — **permisiva, así que va EN EL MISMO PROCESO** que la
+   capa agéntica. Es la vertical correcta, **no una vertical madura**.
+2. **Riesgo y valoración**: [`OpenSourceRisk/Engine`](https://github.com/OpenSourceRisk/Engine)
+   (**BSD-style** leída en `license.txt` **minúscula**, 844★/325 forks).
+3. **Lectura de la norma**: [`skraptt/compliance-lens`](https://github.com/skraptt/compliance-lens)
+   (**Apache-2.0**) audita procedimientos contra REMIT **con Claude en local** y cita la fuente
+   legal de cada hallazgo — el patrón de *citación obligatoria* ya resuelto.
+4. **Contexto de participantes**: [`asura22nov/eu-acer-remit-market-participant`](https://github.com/asura22nov/eu-acer-remit-market-participant)
+   (**Apache-2.0**) sobre el registro de ACER.
+5. 🔴 **La pieza que hay que CONSTRUIR**: el serializador `REMITTable1` validado contra el XSD. **No
+   existe en ningún repo abierto medido en este pase.** Es el núcleo del encargo.
+6. 🔴 **La pieza que NO se puede construir**: la **transmisión**. Hay que contratar un RRM, o
+   registrarse como RRM propio ante ACER. **Dilo en la primera reunión.**
+
+**Por qué se vende:** art. 3 aplicable desde el **2027-10-29**, y la oferta abierta europea del
+deber son **1★ y 0 forks** repartidos en seis repos de los últimos tres meses. 🔵 **Hay ~13 meses de
+ventana y no hay incumbente open source.**
+
+## Receta 170 — **APAC / Australia: el formato regulado ya tiene parser permisivo, así que se empieza por arriba** *(nueva, pase 43 — APAC)*
+
+**Deber:** reporte y participación en el **NEM** de **AEMO**, que publica **NEMWeb** abiertamente.
+
+**Cableado:** [`aguinane/nem-reader`](https://github.com/aguinane/nem-reader) (**MIT**, 56★/29
+forks) parsea **NEM12/NEM13** → [`djouallah/aemo_fabric`](https://github.com/djouallah/aemo_fabric)
+(**MIT**, 33★) da el patrón de lakehouse → [`jufemaiz/aemo`](https://github.com/jufemaiz/aemo)
+(**MIT**, 24★) si la casa es Ruby → [`Erio-Harrison/nemweb-rs`](https://github.com/Erio-Harrison/nemweb-rs)
+(**MIT**) si hace falta ingesta en Rust → capa MCP propia.
+🔴 **No se usa [`diatoner/nemcp`](https://github.com/diatoner/nemcp)** si el entregable es
+propietario: es **AGPL-3.0** (34.523 B · `0d96a4ff68ad`, leída por bytes) y se va al contenedor
+aislado. 🔴 **Tampoco [`JackDevine/nembot`](https://github.com/JackDevine/nembot)**: la API dice
+`NOASSERTION` y el fichero es **PolyForm Noncommercial 1.0.0** — **prohibida**.
+⚠️ **`abhiagrdm/Energy-Trading-AI-Agent`** (vigilancia de mercado multiagente para India) es el
+artefacto más cercano al deber en APAC y **no tiene fichero de licencia**: sirve como **referencia
+de diseño**, no como dependencia.
+
+## Receta 171 — **LATAM: empezar por el MCP del PROPIO OPERADOR, que ya está publicado y es Apache-2.0** *(nueva, pase 43 — LATAM, y es la receta de menor coste de arranque del pase)*
+
+**Cableado por país:**
+
+1. **Brasil**: [`ONSBR/TIAGO-Dados-Abertos`](https://github.com/ONSBR/TIAGO-Dados-Abertos)
+   (**Apache-2.0**, 29★/4 forks) — **MCP oficial del ONS**, en PyPI como
+   `mcp-tiago-dados-abertos`, con **ODCS v3.1.0** y DuckDB. **Se instala, no se construye.** Al
+   lado, [`ONSBR/DadosAbertos`](https://github.com/ONSBR/DadosAbertos) (44★) y
+   [`luscaarmstrong1/mercado-livre-energia-simulador`](https://github.com/luscaarmstrong1/mercado-livre-energia-simulador)
+   (**MIT**) para la migración al mercado libre.
+2. **Argentina**: [`fcingolani/cammesa-api`](https://github.com/fcingolani/cammesa-api) (**MIT**,
+   9★) — API, CLI y librería sobre las series de CAMMESA.
+3. **México**: [`AngelCarballoCremades/CENACE-Scraper-Dashboard`](https://github.com/AngelCarballoCremades/CENACE-Scraper-Dashboard)
+   (7★/3 forks) 🔴 **sin fichero de licencia** (14 rutas sondeadas): **se reimplementa, no se
+   depende de él.**
+
+**Por qué se vende:** el operador ya publica, y en Brasil **ya publica en MCP**, así que el primer
+entregable demostrable cuesta días. 🔵 **Y es el argumento de entrada más fácil de toda la KB para
+una cuenta LATAM: el cliente no tiene que abrir ningún dato nuevo.**
+
+## Receta 172 — **La pregunta de DOS LÍNEAS que hay que hacer antes de cotizar cualquier cosa de este plano** *(nueva, pase 43 — Global, y cuesta dos preguntas)*
+
+1. **¿Tu jurisdicción exige un canal ACREDITADO para presentar?** (EMEA/REMIT: **sí**, RRM
+   registrado por ACER. NA/EQR, APAC/AEMO, LATAM: **no**.)
+2. **¿El regulador REPUBLICA lo que entregas?** (NA, APAC, LATAM: **sí**. EMEA/REMIT: **no**, es
+   confidencial.)
+
+**Las respuestas cambian el producto, no el precio:**
+
+| (1) canal acreditado | (2) se republica | Qué se vende | Sustrato abierto disponible |
+|---|---|---|---|
+| no | **sí** | **Inteligencia competitiva** sobre el expediente público | 🟢 **644★** (NA) · 170★ (APAC) · ~89★ (LATAM) |
+| **sí** | no | **Construcción del generador + integración con un RRM** | 🔴 **1★ / 0 forks** (EMEA) |
+
+⇒ ***Donde el dato se publica vendes ANÁLISIS y el sustrato te lo regalan. Donde el canal se
+acredita vendes CONSTRUCCIÓN y no hay de dónde partir.*** 📌 **Es la misma pregunta que automotive
+§175 hacía sobre el formato y el precio, corregida: las dos puertas de automotive están ABIERTAS en
+REMIT y la oferta abierta sigue siendo cero, así que la variable decisiva es ésta.**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 43)
+
+1. 🔴 **No prometas presentar el reporte REMIT por el cliente.** No puedes: hace falta un **RRM
+   registrado por ACER**. Ser «su propio RRM» también exige registro ante la Agencia.
+2. 🔴 **No embarques [`contextkits/ferc-compliance-codes`](https://github.com/contextkits/ferc-compliance-codes)
+   como MIT.** Su LICENSE son **123 B terminados en «...»**: sin frase de condiciones, **sin
+   renuncia de garantía ni limitación de responsabilidad** (§207).
+3. 🔴 **No uses `JackDevine/nembot`** (PolyForm **Noncommercial**, vía `NOASSERTION`) ni, en
+   entregables propietarios, `diatoner/nemcp` (**AGPL-3.0**) o `cabberley/HA_AemoNemData`
+   (**GPL-3.0**).
+4. 🔴 **No dependas de los cinco repos SIN FICHERO DE LICENCIA** del plano
+   (`Monjur1311/energy-trading-regulatory-compliance`, `VHPL-UIS/NordpoolUMM`,
+   `abhiagrdm/Energy-Trading-AI-Agent`, `AngelCarballoCremades/CENACE-Scraper-Dashboard`,
+   `ADGEfficiency/nem-data`): **14 rutas y variantes de caja sondeadas, control `README`→200.**
+   Sirven de referencia de diseño.
+5. ⚠️ **No cotices `leanetrm` como si fuera Odoo.** 19★, 9 forks, y su propio README declara
+   abiertos el *settlement* de futuros y la aceptación de caja de PPA.
+6. ⚠️ **No presentes un censo de `search/repositories` como tamaño de la oferta abierta** (§193), y
+   **nunca censes el acrónimo solo**: `REMIT` da 4.369 repos y ~0 energéticos (§201/T294).
+7. ⚠️ **No cites tamaños de mercado de este plano**: el rango recogido llega a **48×** entre el
+   nicho agéntico y los agregados sectoriales del **mismo año base** (T298).
+8. ⚠️ **No afirmes «no existe» desde un `LICENSE` en 404**: la ruta es **sensible a la caja**
+   (`license.txt` ≠ `LICENSE.txt`, §208) y un 404 mal guardado mide **14 B / `d5558cd419c8`**, que
+   es el cuerpo del error, no una licencia (§209).

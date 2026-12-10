@@ -1,13 +1,147 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-09 — pase 43 (**el primer plano de esta KB en que el MISMO deber existe en las cuatro regiones y sólo cambia QUIÉN PUEDE TRANSMITIRLO — y la oferta abierta va 644★ : 1★ a favor del lado que no exige acreditación**; y el acrónimo del deber europeo es, en GitHub, la industria de las REMESAS: 4.369 repos, 0 energéticos)
+
+**Plano del pase:** el deber de **reportar la operación mayorista al regulador** y de **publicar la
+información privilegiada**. **REMIT, Reg. (UE) 1227/2011**, modificado por **REMIT II, Reg. (UE)
+2024/1106** (EMEA) · **FERC EQR / Form 920, 18 CFR §35.10b** (North America) · **AEMO / NEM**
+(APAC, Australia) · **ONS-CCEE, CAMMESA, CENACE, Coordinador Eléctrico Nacional** (LATAM).
+
+Censo de ancla **antes** de buscar, sobre las 38.436 líneas de esta KB: `1227/2011` **0**,
+`2024/1106` **0**, `REMIT II` **0**, `inside information` **0**, `transaction reporting` **0**,
+`market manipulation` **0**, `Registered Reporting Mechanism` **0**, `RRM` **0**,
+`Manual of Procedures` **0**, `wholesale energy market` **0**, `insider dealing` **0**,
+`EQR` **0**, `Electric Quarterly` **0**, `Order 760` **0**, `CFTC` **0**, `large trader` **0**,
+`TRUM` **0** con límite de palabra. **Plano virgen.** 🟢 Y se declara lo que **no** era virgen en
+vez de revenderlo: **`REMIT` aparece 7 veces** en `intel/market.md`, pero las 7 son la **misma
+etiqueta suelta** en una lista de marcos («AI Act + NIS2 + REMIT») referida a la *negociación
+algorítmica*; **ninguna toca el deber de reportar, ni el artefacto, ni el canal**. `ACER` con
+límite de palabra y respetando mayúsculas: **2**.
+
+### 🥇🥇🥇 §200 — La tercera puerta: no es el formato ni el precio, es **si la SALIDA del deber se vuelve dato público**
+
+automotive-pase36 (§175) dejó un modelo de **dos puertas** para predecir si existe oferta abierta:
+**(a)** ¿el artefacto de cumplimiento es un **fichero**? **(b)** ¿su codificación es **gratis de
+leer**? Este plano es el **caso de control que al modelo le faltaba**, porque **las dos puertas
+están ABIERTAS y la oferta abierta europea sigue siendo prácticamente cero**:
+
+| Puerta | REMIT (EMEA) | ¿Abierta? |
+|---|---|---|
+| (a) el artefacto es un fichero | XML `REMITTable1` / `REMITTable2` | 🟢 **SÍ** |
+| (b) la codificación es gratis de leer | TRUM v8.0 (2026-10-29), MoP v10 y los XSD, **PDF gratuitos en acer.europa.eu** | 🟢 **SÍ** |
+| **(c) el derecho a TRANSMITIR es libre** | **obligatorio vía RRM registrado/autorizado por ACER** | 🔴 **NO** |
+
+⇒ ***El modelo de dos puertas es INCOMPLETO, y la variable que faltaba es medible: el DERECHO A
+TRANSMITIR y la PUBLICACIÓN del resultado.*** La guía de ACER es explícita: *«all transactions must
+be reported to ACER via an RRM selected among those registered»*. Un participante puede ser **su
+propio RRM**, pero **igual tiene que ser registrado por la Agencia**: no hay vía no acreditada.
+
+🔵 **Y la comparación es CONTROLADA, lo que la hace más fuerte que el 12.174:0 de automotive.** Allí
+se comparaban un obligado y un **no** obligado (confundido: cambia el rol). Aquí el **deber es el
+mismo** —reporta tus operaciones mayoristas al regulador—, el obligado es el **mismo tipo** de
+sujeto (un participante del mercado mayorista) y **sólo cambia el canal y la publicación**:
+
+| Región | Canal de presentación | ¿El regulador republica el dato? | Oferta abierta del deber |
+|---|---|---|---|
+| North America (EQR) | **directo** a FERC, sin acreditar | 🟢 **sí**, descarga pública | **644★ / 159 forks**, todo MIT |
+| APAC (AEMO/NEM) | directo | 🟢 **sí**, NEMWeb abierto | **170★ / 58 forks** |
+| LATAM (ONS, CAMMESA, CENACE) | directo | 🟢 **sí**, portales abiertos | **~89★**, y el techo es **del propio operador** |
+| EMEA (REMIT) | 🔴 **sólo vía RRM acreditado** | 🔴 **no**, dato confidencial | 🔴 **1★ / 0 forks** |
+
+### 🥇🥇🥇 §201 — El acrónimo del deber europeo es la industria de las REMESAS: 874× de inflación, curada por UNA palabra
+
+`REMIT` es también el verbo inglés *to remit* y la raíz de *remittance*. Medido, no supuesto:
+
+| Consulta | `total_count` | Energéticos en la muestra |
+|---|---|---|
+| `REMIT in:name` | **4.369** | **0 de 30** |
+| `REMIT reporting in:name,description` | 19 | 6 de 19 (11 son remesas) |
+| `REMIT energy in:name,description` | **5** | **5 de 5** |
+
+⇒ ***4.369 → 5 añadiendo UNA palabra, y la precisión pasa de ~0 % a 100 %: 874× de inflación cuyo
+discriminador cuesta un token.*** Es la tercera vez que la flota tropieza con esto —`ecall` dentro
+de «re**call**» (automotive, 108×) y `DCIM` como carpeta de cámara de Android (energy pase 37,
+~95 %)— y ya se puede enunciar la ley: 📌 **el acrónimo de una norma energética es, en el espacio de
+nombres de GitHub, casi siempre una palabra de OTRA industria. Nunca censes un acrónimo solo.**
+⚠️ **Y mi propio clasificador falló en la dirección contraria:** marcó «ENERGY» a
+`HorizonBridgeLabs/StellarRemit-Contract` por la cadena **«power»** dentro de *«powered by»*. El
+recuento honesto de `REMIT in:name` es **0 de 30**, no 1. **Un regex de tema necesita su propio
+control.**
+
+### 🥇🥇 §202 — La capa agéntica europea de este deber NO es cero: es **recién nacida, permisiva y sin una sola estrella** — y eso tiene fecha
+
+Los cuatro artefactos permisivos del lado REMIT se crearon o se tocaron por última vez entre
+**2026-09-09 y 2026-12-07**, es decir **en los tres meses anteriores a este pase**:
+
+| Artefacto | Licencia **leída por bytes** | Qué hace | ★ / forks | Último push |
+|---|---|---|---|---|
+| [petitoandrea-jpg/energy-regulatory-ai-copilot](https://github.com/petitoandrea-jpg/energy-regulatory-ai-copilot) | **MIT** (1.070 B · `a0de74407ce8`) | RAG + microservicio agéntico para el mercado eléctrico italiano (ARERA, GME, Terna, **REMIT**), FastAPI + pgvector, guardas de alucinación | 0 / 0 | **2026-12-07** |
+| [skraptt/compliance-lens](https://github.com/skraptt/compliance-lens) | **Apache-2.0** (11.358 B · `cfc7749b96f6`) | Add-in de Word que **contrasta procedimientos de trading energético contra REMIT** citando la fuente legal de cada hallazgo; **corre en local con Claude** | 0 / 0 | 2026-11-18 |
+| [It-Energy-Ai/Logistica_Gas_Natural_Up_Stream](https://github.com/It-Energy-Ai/Logistica_Gas_Natural_Up_Stream) | **MIT** (1.086 B · `3453a089f2b7`) | Portal de shipper de gas italiano: nominaciones EDIG@S 6.1, **REMIT/XML ACER**, PDR GME, balance y almacenamiento | 1 / 0 | 2026-10-11 |
+| [asura22nov/eu-acer-remit-market-participant](https://github.com/asura22nov/eu-acer-remit-market-participant) | **Apache-2.0** (11.357 B · `c71d239df917`) | Mapa de participantes del mercado a partir del **registro Excel de ACER** | 0 / 0 | 2026-04-12 |
+| [Monjur1311/energy-trading-regulatory-compliance](https://github.com/Monjur1311/energy-trading-regulatory-compliance) | 🔴 **sin fichero de licencia** (14 rutas, variantes de caja) | Clasificación de operaciones, calidad de dato y excepciones regulatorias para **EMIR, REMIT II y MiFID II/MiFIR** en mercados energéticos europeos | 0 / 0 | 2026-09-09 |
+| [VHPL-UIS/NordpoolUMM](https://github.com/VHPL-UIS/NordpoolUMM) | 🔴 **sin fichero de licencia** (14 rutas) | *Urgent Market Messages* de Nord Pool — **el lado de la información privilegiada**, no el de las transacciones | 0 / 0 | 2024-10-04 |
+
+⇒ ***La especie que está naciendo no es el cumplidor: es el VENDEDOR DE PREPARACIÓN para una fecha
+que todavía no llegó.*** El art. 3 del Reglamento de Ejecución de REMIT se aplica desde el
+**2027-10-29**, y los constructores empezaron hace tres meses. 🔵 **Quinta confirmación consecutiva
+del §186 heredado (0 forks): 0 de 6 aquí.**
+
+### 🥇🥇 §203 — El operador/regulador como proveedor open source llega a LATAM, y es lo más estrellado del plano en su región
+
+El T2 de esta KB («los operadores de red se volvieron proveedores de open source») estaba medido en
+**RTE, Alliander y Elia** — todo EMEA. Este pase lo extiende, y con el artefacto más moderno
+posible: **[ONSBR/TIAGO-Dados-Abertos](https://github.com/ONSBR/TIAGO-Dados-Abertos) es el servidor
+**MCP oficial** de `dados.ons.org.br`, del Operador Nacional do Sistema Elétrico brasileño** —
+**Apache-2.0 leída por bytes** (11.358 B · `cfc7749b96f6`), **29★ / 4 forks**, publicado en PyPI
+como `mcp-tiago-dados-abertos`, con CI de tests, DuckDB y **Open Data Contract Standard v3.1.0**.
+La organización `ONSBR` tiene **15 repos**, entre ellos `DadosAbertos` (**44★**) y `smapOnsR` (14★,
+el modelo hidrológico SMAP/ONS en R).
+
+⇒ ***Un TSO estatal latinoamericano publica un servidor MCP oficial y permisivo de sus datos de
+operación. En este plano, el techo de LATAM no es un repo de estudiante: es el del propio
+obligado.*** 📌 **Y el mismo patrón, del lado del regulador, en EMEA:
+[cre-dev/pub-data-visualization](https://github.com/cre-dev/pub-data-visualization) es de la
+**Commission de Régulation de l'Énergie francesa**, **MIT** (1.096 B · `9d47a0d1e815`), 21★ — la
+CRE publica código MIT, sólo que **no para el canal REMIT**. La puerta (c) no la cierra una cultura
+anti-open-source: la cierra la ACREDITACIÓN.**
+
+### 🥇 §204 — El lado norteamericano del mismo deber tiene un proyecto de 627★ que republica el expediente entero cada trimestre
+
+[catalyst-cooperative/pudl](https://github.com/catalyst-cooperative/pudl) —**MIT** (1.065 B ·
+`5b210309799a`), **627★ / 156 forks, push 2026-12-09 (hoy)**— publica **todos los FERC EQR de 2013
+a hoy en Apache Parquet, actualizados trimestralmente de forma automática**, y los sirve en un
+bucket S3 gratuito del **AWS Open Data Registry**. A su lado,
+[ferc-xbrl-extractor](https://github.com/catalyst-cooperative/ferc-xbrl-extractor) (**MIT**, 1.082 B
+· `90d08de9909a`, 17★, push 2026-12-08) convierte los *filings* XBRL de FERC en SQLite, y
+[pipeworx-io/mcp-ferc-eqr](https://github.com/pipeworx-io/mcp-ferc-eqr) (**MIT**, 1.070 B ·
+`42501667035e`, 0★, push 2026-11-09) es ya un **servidor MCP del EQR**.
+
+⇒ ***El mismo deber, la misma clase de obligado, y del lado donde el dato se publica hay un
+ecosistema de 644★ con 159 forks; del lado donde se acredita y se confidencializa, 1★ y 0 forks.***
+
+### ⚠️ Lo que NO se afirma de este pase
+
+- **Ningún texto legal primario leído**: `eur-lex.europa.eu` sigue fuera de la lista blanca de
+  egreso (decimotercer pase). REMIT, REMIT II, el Reglamento de Ejecución, el Delegado 2026/255 y
+  18 CFR §35.10b están **citados por intermediarios**, no leídos.
+- **Las fechas de REMIT II CONFLICTAN entre fuentes secundarias**: T+2/T+10 «ya en vigor desde
+  2026-04-29» (KOR, Innobu) frente a «art. 3 aplicable el 2027-10-29» (guía de ACER); y el primer
+  reporte de exposición es **2027-10-31 o 2028-01-31** según la fuente. **No citar ninguna sin el
+  Diario Oficial.**
+- **El número de RRM registrados NO se midió**: la lista vive en `acer-remit.eu/portal/list-of-rrm`,
+  que no se alcanzó.
+- **`FredBiogas/REMIT-reporting` apareció en el índice de búsqueda y es INALCANZABLE** por
+  `git ls-remote` — igual que mi control negativo inventado. **No se publica como hallazgo.**
 
 ## 2026-12-08 — pase 42 (**el obligado es la FÁBRICA DEL CLIENTE, por primera vez en 42 pases — y el censo de los 42 estaba leyendo un canal que NO LEE READMEs: la plataforma del plano tiene 776 ★ y estaba AUSENTE de los 61 resultados**)
 

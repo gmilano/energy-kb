@@ -1,13 +1,210 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-09 — pase 43 (**la constante Apache-2.0 de la flota tenía DOS longitudes crudas y una sola identidad: la invariante es la longitud NORMALIZADA, 10.223 B, y se cumple 4 de 4** — más un modo de licencia NUEVO para la flota, la **ELIDIDA**: 123 bytes que acaban en «...», y el residuo apunta al lado OPUESTO que la falsificada de automotive)
+
+**Metrología de licencias, series de ruido y correcciones de instrumento del pase 43** (plano: el
+deber de reportar la operación mayorista al regulador y de publicar la información privilegiada).
+**19 ficheros de licencia leídos por bytes, 7 familias.**
+
+### 🥇🥇🥇 §205 — Apache-2.0: la constante heredada era UNA de dos variantes de longitud, y la identidad real es la longitud NORMALIZADA
+
+automotive-pase36 (§178) dejó anclado `11357 B / c71d239df917` (sha256[:12]) y advirtió que era
+**una de ≥2 variantes de igual longitud**. Este pase lee **cuatro** ficheros Apache-2.0 auténticos y
+encuentra una variante de **longitud distinta**:
+
+| Repo | raw | sha256[:12] | **norm** |
+|---|---|---|---|
+| [asura22nov/eu-acer-remit-market-participant](https://github.com/asura22nov/eu-acer-remit-market-participant) | **11.357** | `c71d239df917` | **10.223** |
+| [skraptt/compliance-lens](https://github.com/skraptt/compliance-lens) | **11.358** | `cfc7749b96f6` | **10.223** |
+| [ONSBR/TIAGO-Dados-Abertos](https://github.com/ONSBR/TIAGO-Dados-Abertos) | **11.358** | `cfc7749b96f6` | **10.223** |
+| [trustygenius/leanetrm](https://github.com/trustygenius/leanetrm) | **11.358** | `cfc7749b96f6` | **10.223** |
+
+⇒ ***La longitud cruda da DOS valores (11.357 y 11.358) y la normalizada da UNO (10.223) en 4 de 4.
+La invariante de la familia es la NORMALIZADA.*** 🟢 **Y `11358/cfc7749b96f6` no es un accidente: se
+reproduce desde TRES dueños independientes y mutuamente ajenos** —un autor europeo de herramientas
+de cumplimiento, **un TSO estatal brasileño** y un proyecto de ETRM—, así que **entra como segunda
+constante Apache-2.0 de la flota, no como anomalía.** 📌 **`norm` aquí es
+`tr -s ' \n\t' ' '` (colapso de blancos) sobre el fichero COMPLETO. NO es el 10.174 B de
+automotive §178, que es el texto SIN el apéndice. Son dos medidas distintas: no las compares.**
+🔵 Extiende a Apache-2.0 lo que el pase 41 probó para MIT: **la invariante correcta es insensible al
+ajuste de línea.**
+
+### 🥇🥇🥇 §206 — AGPL-3.0: misma longitud cruda, sha distinto — y esta vez AISLÉ LA CAUSA a dos líneas
+
+`verticals/solutions.md` traía `navariltd/utility-billing` como **AGPL-3.0, 34.523 B,
+`8486a10c4393`**. [diatoner/nemcp](https://github.com/diatoner/nemcp) da **34.523 B** y
+**`0d96a4ff68ad`**. Mismo tamaño, hash distinto. `cmp` + `diff` sobre los dos ficheros:
+**difieren en EXACTAMENTE 2 líneas**, y la diferencia es **dónde cae el salto de línea**:
+
+```
+<     it under the terms of the GNU Affero General Public License as published
+<     by the Free Software Foundation, either version 3 of the License, or
+---
+>     it under the terms of the GNU Affero General Public License as published by
+>     the Free Software Foundation, either version 3 of the License, or
+```
+
+Normalizados, **los dos dan 33.692 B**. Y las dos líneas están **dentro del apéndice NO NORMATIVO**
+`How to Apply These Terms to Your New Programs`.
+
+⇒ ***Tercera familia (tras MIT en el pase 41 y Apache-2.0 hoy) en que la longitud normalizada es la
+invariante y el sha256 NO lo es — y la primera en que la causa queda aislada a dos líneas.*** 🟢
+**§178 de automotive generaliza: la variación del texto de una licencia se CONCENTRA EN EL APÉNDICE
+NO NORMATIVO.** Allí fueron 4 bytes (`"[]"` vs `"{}"`) en el apéndice de Apache; aquí son 0 bytes
+netos y 2 saltos de línea en el apéndice de AGPL. 📌 **Un pase que mida `34523/0d96a4ff68ad` NO debe
+concluir «no es AGPL-3.0».**
+⚠️ **Control del hash corrido, no asumido:** `md5` del fichero de referencia es `4ae09d45eac4`, que
+**no** es `8486a10c4393`; el `sha256[:12]` sí coincide. **La constante heredada es sha256[:12],
+CONFIRMADO por medición y no por herencia.**
+
+### 🥇🥇🥇 §207 — Modo de licencia NUEVO para la flota: la **ELIDIDA**. 123 bytes que terminan en «...»
+
+[contextkits/ferc-compliance-codes](https://github.com/contextkits/ferc-compliance-codes) —que se
+anuncia como *«The Industry Standard MCP Server for FERC»*— reporta `NOASSERTION`. Su `LICENSE`
+**completo** son **123 bytes**:
+
+```
+MIT License
+Copyright (c) 2026 ContextKits
+Permission is hereby granted, free of charge, to any person obtaining a copy...
+```
+
+Eso es todo. **Termina en puntos suspensivos literales.** Faltan la frase de condiciones, **la
+renuncia de garantía y la limitación de responsabilidad**.
+
+⇒ ***La flota tenía cuatro modos (ausente, mal etiquetada, restrictiva, FALSIFICADA de automotive
+§177). Éste es el quinto: ELIDIDA — ni falsificada ni mal etiquetada, sino TRUNCADA.*** 🔵 **Y el
+residuo apunta al lado OPUESTO:** automotive §177 midió **+205 B** normalizados de cláusulas
+**añadidas**; aquí son **−940 B** contra el rango MIT medido hoy (1.058–1.103 normalizados).
+📌 **El detector de automotive (`p1079-licence-identity`) lo caza, y lo caza por la razón correcta:
+está anclado en la frase de CONDICIONES, no en la de concesión. Validado en vivo, en otra industria
+y en la dirección contraria a la que se diseñó.** 🔴 **Sin renuncia de garantía no es MIT: no lo
+embarques como MIT.**
+
+### 🥇🥇 §208 — El instrumento de licencias tiene un defecto de CAJA, y me produjo siete falsos negativos antes de cazarlo
+
+`raw.githubusercontent.com` **distingue mayúsculas de minúsculas en la ruta.**
+[OpenSourceRisk/Engine](https://github.com/OpenSourceRisk/Engine) —**844★ / 325 forks**— da:
+
+| Ruta | HTTP |
+|---|---|
+| `LICENSE` · `LICENSE.md` · `LICENSE.txt` · `COPYING` | **404** |
+| `license.txt` | 🟢 **200** |
+
+Con la lista corta de 5 rutas lo habría publicado como «sin fichero de licencia». Con las **14
+rutas y variantes de caja** resuelve a **BSD-style (QuantLib/Quaternion), 1.628 B,
+`cae7892665c0`** — es decir **usable**, y la API decía `NOASSERTION`.
+📌 **Re-sondeé los SIETE repos que había marcado «sin licencia» con las 14 variantes: los siete lo
+confirman** (`Monjur1311/energy-trading-regulatory-compliance`, `VHPL-UIS/NordpoolUMM`,
+`abhiagrdm/Energy-Trading-AI-Agent`, `AngelCarballoCremades/CENACE-Scraper-Dashboard`,
+`tasharafna/friendly_ferc`, `Anknoit/Enerra`, `goreshv/ETRM-Master`), **todos con control positivo
+`README.md`→200.** ⚠️ **`verticals/solutions.md` ya traía el aviso de la minúscula
+(`navariltd/utility-billing`, `license.txt`) y YO LO REPETÍ IGUAL. Estaba escrito en esta misma KB.**
+
+### 🥇🥇 §209 — Mi propio script publicó una medición de licencia de un fichero que NO EXISTE. La centinela es `d5558cd419c8`
+
+El bucle de sondeo de la variante corta **no guardaba el código HTTP final**, así que cuando las 4
+rutas dieron 404 imprimió tan campante: `raw=14 norm=14 sha12=d5558cd419c8`. Esos 14 bytes son el
+**cuerpo del 404 de `raw.githubusercontent.com`**, literalmente `404: Not Found`. Verificado:
+
+```
+printf '404: Not Found' | sha256sum   ->  d5558cd419c8…
+printf '404: Not Found' | wc -c       ->  14
+```
+
+⇒ ***`raw = 14 B` con `sha256[:12] = d5558cd419c8` NO ES UNA LICENCIA: es un 404 medido como si lo
+fuera.*** 📌 **Centinela para toda la flota: si una medición de licencia da 14/`d5558cd419c8`, el
+fichero no existe. Y la lección de fondo es la heredada: un número limpio, con formato correcto y
+plausible, no te ha dicho nada hasta que el GUARD del código de estado existe.**
+
+### 🥇 §210 — MIT sigue sin tener longitud, y hoy dio DOS pares de igual tamaño con sha distinto
+
+Trece ficheros MIT auténticos leídos (frase de condiciones presente en todos): longitudes crudas
+**1.062 · 1.064 · 1.069 · 1.070 · 1.070 · 1.071 · 1.074 · 1.074 · 1.082 · 1.085 · 1.086 · 1.096 ·
+1.106 · 1.107** — un rango de **45 B**, y **ninguno es el 1.020 B heredado de la flota**.
+`repos/foundations.md` ya explicó la causa (MIT **empotra** la línea de titular en el cuerpo).
+Lo nuevo son **dos colisiones de longitud con identidad distinta**:
+
+| raw | repos | sha256[:12] |
+|---|---|---|
+| **1.070** | [pipeworx-io/mcp-ferc-eqr](https://github.com/pipeworx-io/mcp-ferc-eqr) · [petitoandrea-jpg/energy-regulatory-ai-copilot](https://github.com/petitoandrea-jpg/energy-regulatory-ai-copilot) | `42501667035e` / `a0de74407ce8` |
+| **1.074** | [aguinane/nem-reader](https://github.com/aguinane/nem-reader) · [RaySatish/Market-Surveillance-System](https://github.com/RaySatish/Market-Surveillance-System) | `483d97b8fcf9` / `809aee97d3f4` |
+
+⇒ ***«El tamaño no es una identidad» (automotive §178) se reproduce DOS veces en un solo pase, en la
+familia MIT y no en Apache — y aquí ni siquiera hay apéndice al que culpar: es la línea del
+titular.*** 📌 **El 1.020 B de la flota es la longitud de UN titular concreto, no una invariante de
+familia. No lo uses como prueba de nada.**
+
+### 🔴 §211 — `NOASSERTION` resolvió a cuatro cosas distintas en un pase, y una está PROHIBIDA
+
+| Repo | Lo que dice la API | Lo que hay en el fichero |
+|---|---|---|
+| [JackDevine/nembot](https://github.com/JackDevine/nembot) | `NOASSERTION` | 🔴 **PolyForm Noncommercial 1.0.0** (4.635 B · `3d296154bce7`) — **PROHIBIDA** |
+| [contextkits/ferc-compliance-codes](https://github.com/contextkits/ferc-compliance-codes) | `NOASSERTION` | 🔴 **MIT ELIDIDA**, 123 B (§207) |
+| [zavora-ai/mcp-regulatory](https://github.com/zavora-ai/mcp-regulatory) | `NOASSERTION` | **referencia** a Apache-2.0, 738 B — no es el texto (11.357/11.358) |
+| [OpenSourceRisk/Engine](https://github.com/OpenSourceRisk/Engine) | `NOASSERTION` | 🟢 **BSD-style usable**, 1.628 B · `cae7892665c0`, en `license.txt` minúscula (§208) |
+
+⇒ ***El campo abarca «prohibida», «truncada», «un puntero» y «perfectamente usable». Informa de la
+AUSENCIA DE UNA COINCIDENCIA, nunca del contenido.*** 🟢 **PolyForm Noncommercial → `NOASSERTION`
+se reproduce entre industrias: automotive lo midió en `Yeely0162/Ecall`, yo en un servidor MCP del
+mercado eléctrico australiano.**
+
+### 🔴🔴 §212 — `noise_series_next` de `rotation.json` iba SEIS por detrás del máximo local de esta KB
+
+automotive-pase36 creó el campo `noise_series_next` en `rotation.json` precisamente para que la
+serie de ruido, que es **de flota**, dejara de duplicarse, y lo dejó en **39**. Medido hoy en este
+repo: las series de ruido publicadas aquí llegan a **#45** (`#38, #39, #41, #43, #44, #45`).
+
+⇒ ***El campo compartido no arregla nada si los pases intermedios no lo escriben: los pases 38–42 de
+`energy` avanzaron la serie LOCAL sin tocar el campo de `rotation.json`, así que el contador
+«de flota» quedó 6 por detrás del máximo de la única KB que lo estaba moviendo.*** 📌 **Tomo la
+**#46–#50** (arrancando en `max(local)+1`, no en `campo+1`) y escribo **51** en el campo. Y la regla para el siguiente:
+**`noise_series_next` es un SUELO, no una verdad. Mide siempre el máximo local del repo que clonas y
+toma el mayor de los dos.**
+
+### 🔴🔴 Series de ruido **#46–#50** de la flota (tomadas en este pase; el contador queda en **51**)
+
+Cinco consultas de censo cuyo `total_count` es ruido, medidas y clasificadas una a una. **La columna
+que importa es la última: lo que el número NO está contando.**
+
+| # | Consulta | `total_count` | Energéticos | Qué está contando en realidad |
+|---|---|---|---|---|
+| **#46** | `REMIT in:name` | **4.369** | **0 de 30** | La industria de las **REMESAS** (*remittance*). `REMIT energy` da **5** y **5 de 5**: 874× de inflación curada por un token |
+| **#47** | `FERC in:name,description` | **1.498** | ~2 reales | Un **token ERC-20** (`gaoxiang9457/ferc20_contracts`) y un **teclado partido** (`Dachtire/fercus`, **34★**, GPL-3.0) |
+| **#48** | `registered reporting mechanism in:name,description` | **10** | **0** | Un *stage-1 report* de psicología, una **plantilla de admin de CodeIgniter** (14★) y un repo llamado `peretesan` |
+| **#49** | `EQR filing in:name,description` | **19** | **0** | **Personas que se llaman «Eqra»** (`eqramul01`, `Eqra1`, `Eqra23`, `eqrw3e`…) |
+| **#50** | `TRUM` sobre esta KB (`grep -oiF`) | **332** | **0** | La subcadena de **«ins·TRUM·ento»** en castellano. Con `grep -oiwE`: **0** |
+
+⇒ ***Las cinco tienen la misma forma: un acrónimo regulatorio de 3-5 letras que ya era una palabra,
+un nombre propio o un ticker en otro dominio.*** 📌 **Regla operativa: un `total_count` de un
+acrónimo solo NO ES UN CENSO. Añade una palabra del dominio y vuelve a medir; si el número cae dos
+órdenes de magnitud, el primero era ruido y el segundo es el dato.**
+🔵 **Y el #47 es el más peligroso de los cinco**, porque **sí** devuelve repos energéticos reales
+(`catalyst-cooperative/*`) mezclados con el token y el teclado: **un censo contaminado que funciona
+a medias es peor que uno que falla entero, porque pasa la inspección por muestreo.**
+
+### ⚠️ Correcciones de instrumento de este pase, en una lista
+
+1. **`REMIT` sin cualificar mide remesas** (§201): 4.369 → 5 con una palabra.
+2. **Mi clasificador temático dio un falso positivo** por «power» dentro de «powered by» (§201).
+3. **La caja de la ruta importa** (§208): `license.txt` ≠ `LICENSE.txt`.
+4. **Un bucle de sondeo sin guard de HTTP publica 404s como licencias** (§209).
+5. **`gh api repos/{owner}/{repo}` sigue dando 403** para repos no adjuntos a la sesión: *«GitHub
+   access to this repository is not enabled for this session»*. La vía que funciona es
+   `search/repositories` con `repo:owner/name`, y la rama por omisión con
+   `git ls-remote --symref`. **Tres repos de este pase son `master`, no `main`.**
+6. **`curl -sI` no se usó**; vivacidad por `exit` de `git ls-remote`, ficheros por
+   `curl -s -o FILE -w '%{http_code}'`. **Control negativo inventado → inalcanzable, igual que
+   `FredBiogas/REMIT-reporting`, que el índice de búsqueda SÍ devuelve.**
 
 ## 2026-12-08 — pase 42 (**la constante de licencia de la flota dejó de ser un trofeo y pasó a ser un DETECTOR: pilló Apache-2.0 MUTILADA en un repo de 156 ★ que la API reporta limpio, y MIT con 96 B de cláusula añadida en la plataforma del plano — el campo `license` falla en las DOS direcciones** — y `curl -sI` NO estaba muerto: llevábamos nueve pases midiendo el MÉTODO cuando la variable era el HOST)
 

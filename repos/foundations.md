@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -3760,3 +3760,48 @@ QUE EL TEXTO DE APACHE-2.0 NO LLEVA CAMPO DE TITULAR DENTRO DEL CUERPO** (el *co
 eso MIT dio en este plano cuatro longitudes crudas (1.063 / 1.068 / 1.100 / 1.158) y Apache dio una
 sola. **Antes de anclar una constante de una familia nueva, pregunta si su texto tiene campos
 variables dentro.*** !!!***
+
+## 🏛️ Pase 43 (2026-12-09) — la capa fundacional del deber de reporte mayorista: **el sustrato NO está del lado del que reporta, está del lado del que RE-PUBLICA — y por eso el proyecto ancla del plano tiene 627★ y vive en Norteamérica, no en Europa**
+
+> **El hallazgo fundacional del pase, y sólo se ve comparando regiones del MISMO deber.** No hay
+> una librería para «cumplir REMIT»: hay un ecosistema entero para **leer el expediente ya
+> presentado**, y existe exactamente donde el regulador lo republica. Licencias leídas por bytes.
+
+| Repo | Licencia **leída por bytes** | Qué aporta al plano | ★ | Forks | Último push | Región |
+|---|---|---|---|---|---|---|
+| [catalyst-cooperative/pudl](https://github.com/catalyst-cooperative/pudl) | **MIT** (1.065 B · `5b210309799a`) | **El ancla del plano.** Republica **todos los FERC EQR de 2013 a hoy en Apache Parquet**, actualizados por trimestre, en un bucket S3 gratuito del **AWS Open Data Registry** | **627** | **156** | **2026-12-09** | North America |
+| [OpenSourceRisk/Engine](https://github.com/OpenSourceRisk/Engine) | **BSD-style** (1.628 B · `cae7892665c0`, en `license.txt` **minúscula**) · la API dice `NOASSERTION` | Motor de valoración y riesgo (Monte Carlo, XVA, derivados de *commodity*): la pata cuantitativa que un ETRM necesita y no trae | **844** | **325** | 2026-12-02 | Global |
+| [aguinane/nem-reader](https://github.com/aguinane/nem-reader) | **MIT** (1.074 B · `483d97b8fcf9`) | Parser de **NEM12/NEM13**, los formatos de dato de intervalo del mercado australiano — el formato regulado del plano en APAC | 56 | **29** | 2026 | APAC |
+| [cabberley/HA_AemoNemData](https://github.com/cabberley/HA_AemoNemData) | ⚠️ **GPL-3.0** | Integración de datos del NEM de AEMO en Home Assistant: el canal abierto llegando al borde | 39 | 5 | 2026 | APAC |
+| [djouallah/aemo_fabric](https://github.com/djouallah/aemo_fabric) | **MIT** (1.064 B · `c8bf7bb9e82a`) | Ingesta del dato de AEMO sobre Microsoft Fabric: el patrón «expediente público → lakehouse» ya resuelto | 33 | 13 | 2026 | APAC |
+| [ONSBR/TIAGO-Dados-Abertos](https://github.com/ONSBR/TIAGO-Dados-Abertos) | **Apache-2.0** (11.358 B · `cfc7749b96f6`) | **MCP oficial del ONS brasileño**, con **Open Data Contract Standard v3.1.0** y DuckDB: el sustrato de LATAM lo publica el propio operador | 29 | 4 | 2026-12 | LATAM |
+| [jufemaiz/aemo](https://github.com/jufemaiz/aemo) | **MIT** (1.107 B · `5fcb16ec2545`) | Gema Ruby para los **formatos de dato del mercado australiano** | 24 | 5 | 2026 | APAC |
+| [cre-dev/pub-data-visualization](https://github.com/cre-dev/pub-data-visualization) | **MIT** (1.096 B · `9d47a0d1e815`) | **Del regulador francés (CRE)**: visualización de datos públicos de energía. Prueba que la puerta (c) no la cierra una cultura anti-open-source | 21 | 3 | 2026 | EMEA |
+| [catalyst-cooperative/ferc-xbrl-extractor](https://github.com/catalyst-cooperative/ferc-xbrl-extractor) | **MIT** (1.082 B · `90d08de9909a`) | Convierte los *filings* **XBRL** de FERC en SQLite: el puente entre el formato regulado y una base consultable | 17 | 3 | 2026-12-08 | North America |
+| [ADGEfficiency/nem-data](https://github.com/ADGEfficiency/nem-data) | 🔴 **sin fichero de licencia** (14 rutas; control `README`→200) | Descarga del dato de red australiano desde AEMO | 18 | 6 | 2026 | APAC |
+| [fcingolani/cammesa-api](https://github.com/fcingolani/cammesa-api) | **MIT** (1.085 B · `88d5dfb6887a`) | API REST, CLI y librería sobre las series de **CAMMESA** (Argentina) | 9 | 0 | 2026 | LATAM |
+| [Erio-Harrison/nemweb-rs](https://github.com/Erio-Harrison/nemweb-rs) | **MIT** | Cliente Rust de **NEMWeb**, el canal de publicación de AEMO | 0 | 0 | 2026 | APAC |
+
+**Doce repos reales.** 🟢 **Y la forma de la tabla ES el hallazgo:** ordénala por estrellas y las
+**nueve primeras** sirven a **leer o republicar** el expediente; **ninguna** ayuda a **presentarlo**.
+El único artefacto del lado del obligado europeo —`Monjur1311/energy-trading-regulatory-compliance`—
+**no tiene fichero de licencia** y tiene 0★.
+
+> ⇒ ***El sustrato de un deber de reporte no crece junto al obligado: crece junto a quien
+> RE-PUBLICA lo reportado.*** En NA (FERC publica) hay 644★; en APAC (AEMO publica) 170★; en LATAM
+> (ONS/CAMMESA publican) ~89★; en EMEA, donde el dato REMIT es confidencial y el canal está
+> acreditado, **1★**. 📌 **Corolario de compra: si el cliente está en EMEA, el sustrato que
+> necesita NO EXISTE y hay que traerlo de otra región y enseñarle el formato europeo — y eso es un
+> proyecto, no una integración.**
+
+### ⚠️ Dos defectos de instrumento que esta tabla estuvo a punto de llevar dentro
+
+1. **La caja de la ruta.** `OpenSourceRisk/Engine` da **404** en `LICENSE`, `LICENSE.md`,
+   `LICENSE.txt` y `COPYING`, y **200** en `license.txt`. Con una lista de 5 rutas habría entrado
+   como «sin licencia» un repo de **844★ perfectamente usable**. **Esta KB ya traía el aviso**
+   (`navariltd/utility-billing`, `license.txt` minúscula) **y lo repetí igual.**
+2. **La rama por omisión no es `main`.** `fcingolani/cammesa-api`,
+   `luscaarmstrong1/mercado-livre-energia-simulador`, `AngelCarballoCremades/CENACE-Scraper-Dashboard`,
+   `diatoner/nemcp`, `OpenSourceRisk/Engine` y `tasharafna/friendly_ferc` son **`master`**.
+   `gh api repos/{owner}/{repo}` da **403** aquí para repos no adjuntos, así que la rama se resuelve
+   con **`git ls-remote --symref`** y no se asume.

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📡 Tendencias — energy
@@ -5892,3 +5892,106 @@ CERTIFICABLE, que mide CERTIFICABILIDAD** — y es donde se amontonan los repos 
 cuentan en el MISMO canal.** 🔴 **Y el más estrellado de los 61 no tiene fichero de licencia**
 (`forestecho66/Awesome-german-energy-compliance`, 32 ★, 8 rutas sondeadas): **el techo del canal
 viejo es legalmente intocable.**
+
+## T293 — 🥇🥇🥇 **LA TERCERA PUERTA: EL DERECHO A TRANSMITIR, Y SE MIDE 644★ CONTRA 1★ CON EL DEBER CONSTANTE** (pase 43, 2026-12-09)
+
+automotive-pase36 dejó un modelo de dos puertas para predecir oferta abierta: **(a)** ¿el artefacto
+es un fichero? **(b)** ¿su codificación es gratis de leer? El deber de reporte mayorista tiene
+**las dos abiertas** —XML `REMITTable1`/`REMITTable2`, y TRUM v8.0 (2026-10-29), MoP v10 y los XSD
+gratuitos en `acer.europa.eu`— y la oferta abierta europea es **1★ / 0 forks**.
+La puerta que faltaba: **ACER exige que el reporte llegue por un RRM registrado**, y aunque el
+participante puede ser su propio RRM, debe estar **registrado por la Agencia**. En FERC no hay
+intermediario acreditado y **el expediente se publica**: 644★ / 159 forks.
+⇒ **Es una comparación CONTROLADA —mismo deber, mismo tipo de obligado, sólo cambia el canal— y por
+eso es más fuerte que el 12.174:0 de automotive, donde se comparaban roles distintos.**
+
+## T294 — 🥇🥇🥇 **EL ACRÓNIMO DE UNA NORMA ENERGÉTICA ES, EN GITHUB, UNA PALABRA DE OTRA INDUSTRIA: TERCERA VEZ, Y AHORA ES LEY** (pase 43, 2026-12-09)
+
+`REMIT in:name` → **4.369 repos, 0 de 30 energéticos** (la industria de las **remesas**).
+`REMIT energy in:name,description` → **5 repos, 5 de 5 energéticos**. **874× de inflación, curada
+por un solo token.** Precedentes de la flota: `ecall` dentro de «re**call**» (automotive, 108×) y
+`DCIM` como carpeta de cámara de Android y Dear ImGui (energy pase 37, ~95 %).
+⇒ **Nunca censes un acrónimo solo. Y pon un control a tu propio clasificador temático: el mío marcó
+«energético» un monedero Stellar por la cadena «power» dentro de «powered by».**
+
+## T295 — 🥇🥇 **LA CAPA EUROPEA DE ESTE DEBER ESTÁ NACIENDO AHORA, Y LA FECHA LO EXPLICA** (pase 43, 2026-12-09)
+
+Los cuatro artefactos permisivos del lado REMIT se tocaron entre **2026-09-09 y 2026-12-07** —los
+tres meses previos a este pase— y entre los seis suman **1★ y 0 forks**. El art. 3 del Reglamento
+de Ejecución de REMIT se aplica desde el **2027-10-29**.
+⇒ **La especie que nace primero no es el cumplidor: es el VENDEDOR DE PREPARACIÓN, y aparece ~13
+meses antes de la fecha.** Mismo patrón que el pasaporte de batería (pase 40). 🔵 **Señal comercial:
+este plano está en su ventana de entrada, no en su pico.**
+
+## T296 — 🥇🥇 **EL OPERADOR DE RED COMO PROVEEDOR OPEN SOURCE LLEGA A LATAM, Y CON UN MCP OFICIAL** (pase 43, 2026-12-09)
+
+El T2 de esta KB estaba medido sólo en EMEA (RTE, Alliander, Elia). **`ONSBR/TIAGO-Dados-Abertos` es
+el servidor MCP oficial del Operador Nacional do Sistema Elétrico brasileño** — **Apache-2.0 leída
+por bytes**, 29★/4 forks, en PyPI, con CI, DuckDB y **Open Data Contract Standard v3.1.0**. La org
+`ONSBR` tiene 15 repos (`DadosAbertos` 44★, `smapOnsR` 14★).
+⇒ **El techo de LATAM en este plano es el del PROPIO OBLIGADO, no un repo de estudiante — la
+primera vez que esta KB lo mide así en esa región.** 🔵 Y en EMEA el regulador francés publica
+**MIT** (`cre-dev/pub-data-visualization`, 21★): **la puerta (c) no la cierra una cultura
+anti-open-source, la cierra la acreditación.**
+
+## T297 — 🥇 **LA VERTICAL DEL NEGOCIO MAYORISTA EXISTE, ES PERMISIVA Y VIVA — Y DELIMITA LAS 23 CONFIRMACIONES DEL ERP AUSENTE** (pase 43, 2026-12-09)
+
+`trustygenius/leanetrm` es un **ETRM Apache-2.0**, 19★/9 forks, **push 2026-12-09**, para
+electricidad, gas, GNL y crudo; y `OpenSourceRisk/Engine` (**BSD-style**, 844★/325 forks) aporta la
+pata cuantitativa. Censo re-corrido: `energy ERP open source` **0**, `utility billing CIS open
+source` **0** (vigesimocuarta confirmación).
+⇒ **El hueco está en el ERP del negocio REGULADO; la categoría del MAYORISTA sí tiene oferta
+abierta. Es la primera vertical de la serie que NO obliga al contenedor aislado.**
+🔴 **Pero `leanetrm` no reporta a nadie: el generador de `REMITTable1` no existe en ningún repo
+abierto medido en este pase.**
+
+## T298 — 🔴🔴 **EL DATO DE MERCADO DE ESTE PLANO NO SE CITA, Y ESTA VEZ EL RANGO ES DE 48×** (pase 43, 2026-12-09)
+
+Para «IA agéntica en energía y utilities» en **el mismo año base 2026** se recogieron **US$0,87 B**
+(Mordor) y **US$897 M** (MarketsandMarkets) —compatibles— pero el agregado «IA en energía» de otras
+casas y el «IA en distribución de energía a 2033: US$42,7 B» (Persistence) **no reconcilian con
+ellos ni entre sí**, y esta KB ya arrastra para 2026 un rango de **3,5×** en IA automotriz y de
+**48×** entre el nicho agéntico y los agregados sectoriales.
+⇒ **Cotiza contra el NÚMERO DE PARTICIPANTES REGISTRADOS Y LA CADENCIA DE REPORTE de la
+jurisdicción —T+2/T+10 en REMIT, trimestral en EQR—, que es lo que decide si esto es un proyecto o
+una suscripción.** 🔴 **Tampoco se cita el «sólo la mitad de las utilities reporta ROI positivo en
+IA» (Kyndryl): fuente de consultora única.**
+
+## T299 — 🔵 **LA DEMANDA DE DATACENTER SIGUE SIENDO EL MOTOR, Y EN 2026 PASÓ DE TENDENCIA A ORDEN ADMINISTRATIVA** (pase 43, 2026-12-09)
+
+Refuerzo del T1, con hechos de 2026 y no proyecciones: **FERC emitió órdenes de *show cause* a seis
+operadores regionales (PJM, MISO, SPP, CAISO, ISO-NE, NYISO) el 2026-06-18** bajo la sección 206 de
+la *Federal Power Act*, y el 2026-07-16 ordenó a **NERC** presentar estándares de fiabilidad para
+integración de carga computacional **antes del 2026-12-31**. **La UE** publicó el *Strategic Roadmap
+for Digitalisation and AI in the Energy Sector* (**COM(2026) 501, 2026-06-03**), con un **Common
+European Energy Data Space para el Q1 2027** y transparencia de conexión con principio
+*use-it-or-lose-it*.
+⚠️ **Los plazos de respuesta de las órdenes de FERC CONFLICTAN entre fuentes (30 vs 60 días) y
+ninguna orden primaria se leyó: `www.federalregister.gov` sigue fuera de la lista blanca.**
+
+## T300 — 🔴 **HUECOS DECLARADOS DEL PASE 43 — que no se confundan con cobertura** (pase 43, 2026-12-09)
+
+- **`G43-1` · Ningún texto legal primario leído.** REMIT (UE) 1227/2011, REMIT II (UE) 2024/1106, el
+  Reglamento de Ejecución, el Delegado 2026/255 y 18 CFR §35.10b: **citados por intermediarios**.
+  `eur-lex.europa.eu` y `www.federalregister.gov` siguen **fuera de la lista blanca de egreso**,
+  decimotercer pase consecutivo.
+- **`G43-2` · Las fechas de REMIT II CONFLICTAN.** T+2 / T+10 «en vigor desde 2026-04-29» (KOR,
+  Innobu) contra «art. 3 aplicable el 2027-10-29» (guía de ACER); primer reporte de exposición
+  **2027-10-31 o 2028-01-31** según la fuente. **Sin resolver.**
+- **`G43-3` · El número de RRM registrados es DESCONOCIDO.** La lista vive en
+  `acer-remit.eu/portal/list-of-rrm`; no se alcanzó.
+- **`G43-4` · Los XSD de ACER no se descargaron**, así que **la lista de campos de `REMITTable1`
+  está SIN VERIFICAR**. Gratis de leer ≠ leída.
+- **`G43-5` · APAC y LATAM: el deber se midió por su CANAL DE PUBLICACIÓN, no por su norma.** No se
+  leyó ninguna regla de reporte de AEMO, JEPX, CCEE, CAMMESA, CENACE ni del Coordinador; sólo se
+  midió que **publican**.
+- **`G43-6` · `FredBiogas/REMIT-reporting`** lo devuelve `search/repositories` y es **inalcanzable**
+  por `git ls-remote`, igual que un control negativo inventado. **No se publicó como hallazgo.**
+- **`G43-7` · Si `leanetrm` u ORE implementan algo específico de REMIT/EQR: NO MEDIDO.**
+  `search/code` sólo alcanza los repos adjuntos a la sesión.
+- **`G43-8` · Cuántos de los 4.369 repos de `REMIT in:name` son energéticos: NO ENUMERADO.** Se
+  muestreó 30.
+- **`G43-9` · La confidencialidad del dato REMIT** se tomó de fuentes secundarias; **no se leyó la
+  regla de acceso de ACER**, ni si alguna parte del expediente se publica agregada.
+- **`G43-10` · El reporte de información privilegiada (UMM/IIP)** se midió con **un solo
+  artefacto** (`NordpoolUMM`, sin licencia): la plataforma IIP no se censó aparte.
