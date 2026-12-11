@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📡 Tendencias — energy
@@ -6195,3 +6195,203 @@ expediente administrativo con número** (FERC RM26-4, ANEEL CP 36/2026, AEMO con
   contenido de los modelos**. Es la diferencia entre «hay un contrato de integración» y «hay un
   contrato de integración que cubre lo que el cliente necesita», y es justo lo que un encargo paga
   por averiguar.
+
+## T313 — 🥇🥇🥇 **EL CERTIFICADOR ACREDITADO PUBLICA SU PROPIO BANCO DE ENSAYO BAJO MIT: LA PRIMERA PUERTA EN 45 PASES QUE NO SE ABRE CON DINERO NI CON PERMISO** (pase 45, 2026-12-11)
+
+La certificación **CSIP-AUS v1.2** (`SA TS 5573:2025`) en Australia **se tramita a través de la
+ANU**, con **4–6 semanas** típicas según el Clean Energy Council. Y el banco de ensayo lo publica el
+**Battery Storage and Grid Integration Program de la ANU** (`bsgip`): **seis repositorios, los seis
+MIT leídos por bytes, los seis tocados entre el 2026-11-26 y el 2026-12-08**, con las definiciones
+de los procedimientos de ensayo empaquetadas como **YAML versionado y publicado en PyPI**
+(`cactus-test-definitions`).
+
+📌 **Esto es un régimen nuevo para esta KB.** Las puertas anteriores se disolvían con **dinero**
+(la de acreditación de `automotive`, que se predijo cero *a cualquier presupuesto*), con un
+**derecho a verificar** (pase 39, metrología legal del contador) o con un **formato** (pases 31, 34
+y 35). **Ésta se disuelve porque el organismo que emite el certificado publicó su instrumento.**
+📌 **Consecuencia comercial: se puede correr la suite EXACTA del certificador, gratis, antes de
+entrar en su cola.** Y el tráfico va en los dos sentidos: **SwitchDin reporta haber pasado los 61
+ensayos de la suite v1.2 de servidor y haber encontrado defectos que corregir en el propio CACTUS**
+— el proveedor depura el instrumento del certificador.
+
+## T314 — 🥇🥇🥇 **LA CAPA AGÉNTICA LLEGÓ A ESTA PUERTA *ANTES* QUE LA DE INGENIERÍA, Y ES LA INVERSIÓN EXACTA DEL PASE 41** (pase 45, 2026-12-11)
+
+El pase 41 midió el deber sobre la capa agéntica y encontró **2.851 repos de tier abierto y CERO en
+la rodaja eléctrica**. En esta puerta pasa lo contrario. Fuera de Australia, **los artefactos vivos
+son agentes y servidores MCP**: `omari91/rt-grid-screening-agent` (2026-11-06),
+`JoshilFernandes/grid-intake-agent` (2026-11-25), `mahrukhzulfiqar/gridwise` (2026-11-28),
+`the78mole/zerez-mcp` (2026-12-02), `Linker-Technology-GmbH/eu-bess-grid-mcp` (2026-12-04),
+`azmartone67/dchub-mcp-server` (2026-12-09) y `eu-ci-bess-grid-reference` (**2026-12-11, hoy**).
+**Siete artefactos agénticos en cinco semanas.** Y los dos bancos de ensayo reales de la región
+grande están **parados 15 meses y 4 años**.
+
+📌 **Primera vez en 45 pases que la capa agéntica es la que está viva y la de ingeniería la que está
+muerta.** Para una práctica de IA esto invierte el orden de la conversación: **aquí no hay que
+convencer al cliente de poner agentes encima de una plataforma madura; hay que avisarle de que la
+plataforma que los agentes dicen envolver no está mantenida.**
+
+## T315 — 🥇🥇 **LA CAPA DE COMUNICACIÓN ES 47× MAYOR QUE LA DE ENSAYO, Y ESTA KB LO TENÍA TODO DE UN LADO** (pase 45, 2026-12-11)
+
+Con la misma forma de consulta entrecomillada: **comunicación** `"SunSpec"` **226** +
+`"IEEE 2030.5"` **56** = **282**. **Ensayo** `"UL 1741"` **4** + `"IEEE 1547.1"` **1** +
+`"AS/NZS 4777"` **1** + `"EN 50549"` **0** = **6**. **Factor 47.**
+
+El control positivo que hace citable el cero de `"EN 50549"` es que **la misma forma de consulta da
+1 en `"IEEE 1547.1"` y 1 en `"AS/NZS 4777"`**: el instrumento está vivo, el cero es del objeto.
+⚠️ **Y la sonda de vocabulario sobre esta KB, ejecutada antes de la primera búsqueda web, dio 81
+menciones de `SunSpec`, 53 de `IEEE 2030.5` y CERO de `IEEE 1547.1`, `UL 1741`, `EN 50549` y
+`AS/NZS 4777`.** 📌 **Esta KB sabía cómo habla el aparato y nada sobre cómo se le permite
+existir.** La sonda de vocabulario acotado lleva tres pases siendo el instrumento de mayor valor por
+token de esta flota.
+
+## T316 — 🔴🔴 **EMEA: LA NORMA QUE PRUEBA LA CONFORMIDAD LLEGARÁ TARDE A LA FECHA QUE LA EXIGE** (pase 45, 2026-12-11)
+
+El **Expert Group** del *Grid Connection European Stakeholder Committee* (informe final
+**2026-05-01**) dice que CENELEC debe actualizar la serie **EN 50549** para reflejar el
+**NC RfG 2.0**, y que esa actualización **llegará demasiado tarde para la fecha de cumplimiento del
+propio NC RfG 2.0** — y específicamente que **no cree que las actualizaciones de EN 50549-10 lleguen
+a tiempo para que los fabricantes cumplan**. Una hoja de ruta de UNECE sitúa la actualización
+**después** de la entrada en vigor de los códigos de red (**~2029**). Entrada en vigor del NC RfG
+2.0 esperada **a finales de 2026 / principios de 2027**; en el borrador, la fecha de cumplimiento
+para EVSE es **3 años tras la publicación**. VDE/FNN pide en su posición un plazo más largo.
+
+📌 **Es la primera vez que esta KB mide una puerta cuyo INSTRUMENTO llega tarde, no cuya OBLIGACIÓN
+llega tarde.** La ley exigirá conformidad **antes de que exista la norma con la que se prueba**.
+🔴 **Y el tier abierto responde con cero:** `"EN 50549"` = **0 repos**. Lo que sí hay son **cuatro
+artefactos de la regla NACIONAL alemana** (`"VDE-AR-N 4105"` = 4), **tres de ellos creados en los
+últimos ocho días**. ⚠️ **No citable como fecha de cumplimiento:** ningún texto legal primario fue
+legible (`G45-1`). **Sirve para orientar una estrategia; no para firmar un plan de cumplimiento.**
+
+## T317 — 🥇🥇 **APAC TIENE LA ÚNICA FECHA DURA Y YA PASÓ UN HITO: 1 DE NOVIEMBRE DE 2026 EN VICTORIA** (pase 45, 2026-12-11)
+
+Las distribuidoras australianas nombran **`SA TS 5573:2025` (CSIP-AUS v1.2)** como la versión
+aplicable desde finales de 2026. **United Energy y AusNet: desde el 1 de noviembre de 2026 todo
+inversor solar instalado en Victoria debe cumplir CSIP-AUS 1.2.** El Clean Energy Council:
+**desde el 1 de octubre de 2026 NEPKI ya no acepta certificación a CSIP-AUS v1.1a.** Ausgrid:
+desde finales de 2026 los inversores nuevos y actualizados en NSW deberán soportar los requisitos
+del *Emergency Backstop Mechanism* del gobierno de NSW. Y además de certificar, **los fabricantes y
+agregadores tienen que darse de alta en CADA distribuidora** en la que quieran operar.
+
+⚠️ **Hay conflicto de fechas entre fuentes y se declara:** una FAQ de la ANU (enero de 2026) dice
+«desde mediados de 2026» y la página del CEC «desde julio de 2026 en algunas jurisdicciones»,
+mientras las fuentes de distribuidora y de estado dicen **1 de noviembre de 2026**. 📌 **La fecha
+mejor respaldada para Victoria es el 1-11-2026, y hay que verificarla con la distribuidora concreta
+antes de usarla ante un cliente** (`G45-3`).
+
+## T318 — 🔴🔴 **NORTH AMERICA: EL ÚNICO BANCO ABIERTO DE LA REGIÓN ENSAYA LA NORMA QUE YA NO APLICA** (pase 45, 2026-12-11)
+
+`UL 1741 SB` es lo que evalúa el cumplimiento de `IEEE 1547-2018` + `IEEE 1547.1-2020`, y valida la
+interoperabilidad con **uno de tres protocolos**: `IEEE 2030.5`, `SunSpec Modbus` o
+`IEEE 1815 (DNP3)`. **Rule 21 de California exige `SB`**, y una fuente sectorial advierte
+explícitamente que **un listado `SA` no prueba cobertura `SB`**.
+
+Medido: `sunspec/svp_UL1741SA` es **`SA`**, el suplemento **superado**; está parado desde
+**2022-09-20**; y **no tiene fichero de licencia** (404 en `LICENSE`, `LICENSE.md`, `LICENSE.txt`,
+`COPYING`, `COPYING.txt`, `LICENCE`, `license`). `sandialabs/svp_1547.1` —**el único repo del mundo
+que casa `"IEEE 1547.1"`**— está parado desde **2025-09-18** y declara Apache-2.0 **por referencia**
+(714 B normalizados, sin texto legal).
+
+📌 **La prensa sectorial llama a estos dos «la herramienta open source de conformidad». Es el caso
+más limpio que esta KB ha medido de «open source» como adjetivo de prensa y no como propiedad
+verificable del artefacto.** 🟢 Lo que sí es señal real: la *Distributed Wind Energy Association*
+trabaja en **automatizar el ensayo de certificación `UL 1741 SB`** para convertidores de viento
+distribuido — **la demanda existe; el artefacto abierto, no.**
+
+## T319 — 🥇 **LATAM: MÉXICO QUEDA CUBIERTO (CIERRA `G44-9`), Y EL SUJETO REGULADOR CAMBIÓ** (pase 45, 2026-12-11)
+
+El pase 44 dejó México declarado como no cubierto. Medido este pase: la **CRE** sometió a consulta
+en **abril de 2026** una actualización de las disposiciones de **generación distribuida**, que
+incorpora **almacenamiento**, revisa los límites de capacidad y detalla los **estudios de
+interconexión**; **no está confirmado que haya entrado en vigor**. El **17 de marzo de 2026** se
+publicó un nuevo **modelo de contrato de interconexión** que **excluye expresamente** la generación
+distribuida de **menos de 0,7 MW**, que se rige por las disposiciones de GD. La **CNE** publica
+estadística de solicitudes de interconexión de GD, con documento del **primer semestre de 2026**.
+
+🔴 **Dos avisos que invalidan citas antiguas.** (a) **Desde marzo de 2025 la Comisión Nacional de
+Energía (CNE) sustituye a la CRE** — cualquier cita de esta KB que atribuya un acto a «la CRE»
+después de esa fecha hay que re-verificarla. (b) **El límite de GD tiene dos cifras en circulación:
+0,7 MW** (reglamento del DOF de octubre de 2025) y **500 kW** (probablemente desactualizada).
+**No citar el límite sin decir cuál de las dos y de qué fecha** (`G45-6`).
+
+**Brasil:** la certificación **INMETRO** es **requisito para la aprobación de la conexión por la
+distribuidora**. 🔴 **Y la norma aplicable también tiene discrepancia:** unas fuentes citan la
+**Portaria 004/2011** y otras la **140/2022 modificada por la 515/2023**, ésta con inversores de
+hasta **75 kW**. Hay registros INMETRO de 2026 (`002319/2026` on-grid, `006268/2026` con batería).
+**Verificar en el INMETRO antes de usar** (`G45-7`).
+
+🔴 **Chile: BUSCADO DOS VECES Y NADA.** Ni `NTCO`, ni certificación de equipos del **Coordinador
+Eléctrico Nacional**. `"NTCO" Chile` = **0 repos** y las búsquedas web no devolvieron nada
+pertinente. **Se declara como hueco, no como ausencia** (`G45-4`).
+
+## T320 — 🥇🥇 **LA LONGITUD DE UNA LICENCIA NO ES SU IDENTIDAD: LA AUTO-AUDITORÍA DE ESTE PASE TUMBA LA CLAIM MÁS REPETIDA DE ESTA KB** (pase 45, 2026-12-11)
+
+Esta KB cita longitudes de licencia como si identificaran el fichero («MIT (1.069 B)» aparece 25
+veces; «MIT (1.068 B)», 16; «1.020 B», 57). Leídos **19 ficheros por bytes** en este pase, hay
+**tres colisiones sobre once longitudes normalizadas distintas**: **1.059 B** (`bsgip` ×4 contra
+`gridwise`), **1.062 B** (`open-dynamic-export` contra `apifyforge`) y **1.068 B**
+(`rt-grid-screening-agent` contra `grid-intake-agent`) — misma longitud, **sha distinto**.
+
+📌 **La longitud es un componente de huella, nunca una identidad. Cite longitud + sha, o no cite la
+longitud.** 🔵 Y el mismo instrumento da un segundo resultado: **`bsgip` publica DOS textos MIT
+distintos dentro de la misma organización y el mismo programa** (`LICENSE.txt` «The MIT License
+(MIT)», 1.059 B; `LICENSE` «MIT License», 1.057 B). **La «constante MIT de la flota» no es constante
+ni dentro de un solo dueño.**
+
+🥇🥇 **Y el corolario que vuelve atrás sobre el pase 44: la invariante Apache-2.0 (10.223 B
+normalizados, 9/9) tiene un PUNTO CIEGO.** `sandialabs/svp_1547.1` **es** Apache-2.0 y mide **714
+B**: la invariante lo rechaza por **14,3×**. **La invariante responde «¿está íntegro el texto
+legal?», no «¿es este repo Apache-2.0?».** Sigue valiendo 9/9 para lo que mide; **queda prohibido
+usarla al revés.** Todo re-ejecutable en `compose/code/p45-licence-class/`.
+
+## T321 — 🔵 **LA DEMANDA DE IA SIGUE SIENDO EL MOTOR, Y EN ESTE PLANO SE NOTA EN QUE EL EQUIPO PEQUEÑO SE VOLVIÓ INFRAESTRUCTURA REGULADA** (pase 45, 2026-12-11)
+
+El marco macro no cambia y se registra sin re-citarlo como nuevo: la EIA proyecta el consumo
+eléctrico de EE. UU. de **4.195 TWh (2025) a 4.268 TWh (2026)**; la IEA describe una carrera por
+electricidad, conexiones de red, capacidad de fabricación, chips y capital; BCG cifra en **3,2
+billones de USD** la necesidad de APAC hasta 2030. **Europa:** la Comisión publicó el
+**3 de junio de 2026** su *Strategic Roadmap for Digitalisation and AI in the Energy Sector*
+(comunicación de política, **no** legislación vinculante), con ~**75 M€** para IA en energía y
+~**190 M€** para soluciones digitales, y en **julio de 2026** una propuesta de modificación del
+Reglamento del Mercado Eléctrico. **China:** plan de acción de la NEA de **mayo de 2026** con **51
+escenarios** de aplicación de IA y energía y objetivo de capacidad a 2030. **LATAM:** OLADE sitúa el
+presupuesto de IA al alza en el **67 %** de las organizaciones.
+
+📌 **Lo que este plano añade a la tesis: el cuello de botella ya no se gestiona sólo con grandes
+activos, se gestiona REGULANDO EL APARATO PEQUEÑO.** Que Victoria exija CSIP-AUS 1.2 a **todo
+inversor instalado** y que NSW lo ligue a su *Emergency Backstop* significa que **el inversor
+doméstico pasó a ser infraestructura de red con deber de ensayo**. Ahí es donde esta puerta se
+convierte en encargo.
+
+## T322 — 🔴 **HUECOS DECLARADOS DEL PASE 45 — que no se confundan con cobertura** (pase 45, 2026-12-11)
+
+- **`G45-1` · Ningún texto legal primario fue legible.** `eur-lex.europa.eu`, `ferc.gov`,
+  `standards.org.au`, `inmetro.gov.br` y `dof.gob.mx` **siguen fuera del egreso de esta sesión
+  (decimocuarto pase consecutivo)**. **Toda fecha regulatoria de este pase es prensa sectorial o
+  documento de gremio.**
+- **`G45-2` · Los dos bancos de North America no se inspeccionaron por dentro.** Se leyó su licencia
+  por bytes y su metadato; **no** se leyó si sus *scripts* cubren los ensayos de `1547.1-2020` o
+  sólo los de la edición anterior. Es exactamente la diferencia entre «hay un banco» y «hay un banco
+  que sirve», y es lo que un encargo paga por averiguar.
+- **`G45-3` · La fecha australiana tiene tres versiones en fuentes distintas** (mediados de 2026 /
+  julio de 2026 / 1-11-2026). Se publica la mejor respaldada y **se declara el conflicto**.
+- **`G45-4` · Chile NO SE MIDIÓ pese a dos búsquedas.** `NTCO`, Coordinador Eléctrico Nacional,
+  certificación de equipos: cero resultados pertinentes.
+- **`G45-5` · India, Japón, Corea y China NO SE MIDIERON en este plano.** APAC quedó cubierto **sólo
+  por Australia**, que es donde está la fecha dura — pero cuatro de los mayores mercados de
+  inversores del mundo quedan fuera del pase. ⚠️ **Japón y China acumulan ya DOS pases consecutivos
+  sin medir en esta KB (`G44-7`).**
+- **`G45-6` · México: la vigencia de la consulta de abril de 2026 NO está confirmada**, y el cambio
+  CRE→CNE (marzo de 2025) **obliga a re-verificar las citas previas de esta KB a «la CRE»**.
+- **`G45-7` · Brasil: la Portaria aplicable tiene dos candidatas** (004/2011 vs. 140/2022+515/2023)
+  y **no se resolvió en fuente primaria**.
+- **`G45-8` · El contenido de `cactus-test-definitions` NO SE LEYÓ.** Se verificó que existe, su
+  licencia por bytes, su tamaño (1.052 KB) y que es YAML versionado en PyPI; **no** se leyó si cubre
+  los ensayos completos de la v1.2 o un subconjunto. **Es el artefacto de mayor valor del pase y su
+  cobertura real está sin medir.**
+- **`G45-9` · `EN 50549` como cero: medido sólo en inglés y por el número de norma.** El pase 44
+  demostró que un censo monolingüe borra al obligado regional (`capaciteitskaart`). **No se probó
+  `Netzverträglichkeit`, `Konformitätsnachweis`, `certificat de conformité` ni equivalentes.** El
+  cero es citable como «no hay repo que lo nombre así», **no** como «no existe código europeo».
+- **`G45-10` · El umbral `POR_REFERENCIA` del clasificador está ajustado a UN caso.** Con una sola
+  instancia en el snapshot, el umbral (`< invariante/4`) **no está validado** y debe re-ajustarse en
+  cuanto aparezca un segundo.

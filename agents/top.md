@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🎯 Agentes AI — energy
@@ -2989,3 +2989,76 @@ consumidor ni su objeto.** En Norteamérica el sustrato sigue siendo de **tercer
 (`G44-1`). ⚠️ **`johncarmack1984/interconnection-atlas` pasa el filtro de licencia (MIT) y el de
 vida (push 2026-12-02) y aun así es inservible como dato: lo dice su propia descripción.** Se lista
 **con la advertencia encima**, porque un filtro automático lo habría ascendido a hallazgo (§218).
+
+## 🧪 Pase 45 (2026-12-11) — el deber de ENSAYAR el equipo antes de conectarlo: **el certificador ACREDITADO publica su propio banco de ensayo bajo MIT, y es la primera puerta en 45 pases que se abre sin dinero y sin permiso**
+
+**Plano del pase:** la **puerta nº 18, la puerta de ENSAYO.** El pase 44 midió el deber de
+*tramitar* la conexión; este mide el deber anterior, el que decide si el aparato tiene **derecho a
+existir** en la red: `IEEE 1547-2018` + `IEEE 1547.1-2020` / `UL 1741 SB` (North America),
+`NC RfG` + `EN 50549` (EMEA), `AS/NZS 4777.2` + **CSIP-AUS v1.2 = `SA TS 5573:2025`** (APAC),
+`INMETRO` + `PRODIST` (LATAM).
+
+🥇🥇🥇 **§222 — EL HALLAZGO DEL PASE, Y NO TIENE PRECEDENTE EN ESTA KB: EL ORGANISMO QUE EMITE EL
+CERTIFICADO ES EL MISMO QUE PUBLICA EL BANCO DE ENSAYO, BAJO MIT.** La certificación CSIP-AUS en
+Australia **se hace a través de la ANU** (Clean Energy Council, 4–6 semanas típicas), y el banco de
+ensayo `cactus` lo publica el **Battery Storage and Grid Integration Program de la ANU** (`bsgip`):
+**seis repositorios, los seis MIT leídos por bytes, los seis tocados entre el 2026-11-26 y el
+2026-12-08.** 📌 **Consecuencia comercial directa: se puede ejecutar la suite EXACTA que ejecutará
+el certificador, gratis, antes de entrar en su cola.** Las puertas anteriores de esta KB se
+disolvían con **dinero** (`automotive`), con un **derecho a verificar** (pase 39) o con un
+**formato** (pases 31/34/35). Ésta se disuelve porque **el certificador publicó su instrumento**.
+
+🥇🥇🥇 **§223 — Y LA CAPA AGÉNTICA LLEGÓ A ESTA PUERTA *ANTES* QUE LA CAPA DE INGENIERÍA, EN CINCO
+SEMANAS.** Es la **inversión exacta** de la estructura del pase 41 (allí: 2.851 repos de tier
+abierto y **cero** en la rodaja eléctrica). Aquí, fuera de Australia, **los artefactos vivos de
+esta puerta son agentes y servidores MCP** —`2026-11-06`, `2026-11-25`, `2026-12-02`, `2026-12-04`,
+`2026-12-11`— **y los dos bancos de ensayo reales son cadáveres** (§226). **Primera vez en 45 pases
+que la capa agéntica es la que está viva y la de ingeniería la que está muerta.**
+
+### La tabla del plano — agentes y capa agéntica de la puerta de ensayo
+
+Toda fila verificada el **2026-12-11**: metadatos por `search/repositories`, **licencia leída por
+bytes** en `raw.githubusercontent.com`, y **vida comprobada con `git ls-remote --exit-code`**
+(18/18 rc=0; dos controles negativos inventados rc=128).
+
+| Agente / artefacto | Licencia (leída por bytes) | ★ / forks | Último push | Región | Qué hace, y por qué importa en este plano |
+|---|---|---|---|---|---|
+| [omari91/rt-grid-screening-agent](https://github.com/omari91/rt-grid-screening-agent) | **MIT** (1.074 B raw / 1.068 B norm `66c8f4b5966b`) | 0 / 0 | 2026-11-06 | APAC | **El ÚNICO repo en todo GitHub que casa `"AS/NZS 4777"`.** Agente + servidor MCP de cribado de conexión LV/MV/HV: flujo de carga AC con OpenDSS, SCR N-1, **droop de AS/NZS 4777.2** y **recibos de auditoría SHA-256** |
+| [JoshilFernandes/grid-intake-agent](https://github.com/JoshilFernandes/grid-intake-agent) | **MIT** (1.073 B raw / 1.068 B norm `f54cff8c84d0`) | 0 / 0 | 2026-11-25 | EMEA | **Admisión agéntica del alta de conexión alemana** (wallbox, bomba de calor, almacenamiento): MCP + *Agent Skills* + LangGraph con humano en el bucle y **evals en CI**. Es la capa que al pase 44 le faltaba |
+| [the78mole/zerez-mcp](https://github.com/the78mole/zerez-mcp) | **MIT** (1.070 B raw / 1.065 B norm `afdf57627b7d`) | 0 / 0 | 2026-12-02 | EMEA | **MCP sobre el REGISTRO de certificados de unidad alemán (ZEREZ).** No implementa el certificado: lo **consulta**. Es el único artefacto abierto del mundo que toca el certificado de este deber |
+| [Linker-Technology-GmbH/eu-bess-grid-mcp](https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp) | **MIT** (1.079 B raw / 1.074 B norm `a23311289680`) | 0 / 0 | 2026-12-04 | EMEA | MCP de solo lectura de cumplimiento de red para BESS C&I europeo (30 kW–5 MWh): **VDE-AR-N 4105/4110**, reglas DE/AT/CH/DK |
+| [azmartone67/dchub-mcp-server](https://github.com/azmartone67/dchub-mcp-server) | **MIT** (1.077 B raw / 1.072 B norm `b22ea1bcc33a`) | 3 / 0 | 2026-12-09 | North America | Capa de orquestación de datos de red, interconexión, fibra y suelo **para agentes**, con índice propio (DCPI). ⚠️ **El dato que sirve es CC-BY-4.0, el código MIT: dos licencias en un artefacto** |
+| [mahrukhzulfiqar/gridwise](https://github.com/mahrukhzulfiqar/gridwise) | **MIT** (1.064 B raw / 1.059 B norm `ffb96fa1e91f`) | 0 / 0 | 2026-11-28 | EMEA | MCP + agente sobre los **datos abiertos de Energinet** (Dinamarca). Pequeño, pero es el patrón «agente sobre dato de operador» del pase 43 reproducido por un tercero |
+| [apifyforge/energy-transition-intelligence-mcp](https://github.com/apifyforge/energy-transition-intelligence-mcp) | **MIT** (1.067 B raw / 1.062 B norm `ffd2c7a2af2b`) | 0 / 0 | 2026-03-21 | Global | MCP con 7 fuentes vivas y 4 modelos de puntuación (estrés de red, riesgo de activo varado, hueco de infraestructura EV). **El más antiguo de la lista y el único no nacido este trimestre** |
+
+🔴🔴 **§226 — EL BANCO DE ENSAYO ABIERTO DE NORTH AMERICA ENSAYA LA NORMA QUE YA NO APLICA, Y NO
+TIENE LICENCIA.** Son los dos únicos artefactos del mundo que casan `"IEEE 1547.1"` y `"UL 1741"`:
+
+| Banco | Licencia **leída por bytes** | ★ / forks | Último push | Veredicto |
+|---|---|---|---|---|
+| [sandialabs/svp_1547.1](https://github.com/sandialabs/svp_1547.1) | 🔴 **Apache-2.0 POR REFERENCIA** (761 B raw / **714 B norm** `d53dbcb69518`): nombra la licencia y la apunta por URL, **sin el texto legal**. API: `NOASSERTION` (§227) | 11 / **12** | **2025-09-18** (15 meses) | ⚠️ **Usable** —la concesión es explícita— pero **ningún chequeo automático de SPDX o de longitud lo ve** |
+| [sunspec/svp_UL1741SA](https://github.com/sunspec/svp_UL1741SA) | 🔴🔴 **NINGUNA. 404 en `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `COPYING.txt`, `LICENCE` y `license`** | 5 / **7** | **2022-09-20** (4 años) | 🔴 **NO CONSTRUIR.** Y además es **`SA`, no `SB`**: el suplemento **superado**. Rule 21 de California exige **SB** |
+
+📌 **La literatura sectorial llama a estos dos «la herramienta open source de conformidad
+1547.1/UL 1741». Medido: uno declara su licencia por referencia y está parado 15 meses; el otro no
+tiene licencia y ensaya el suplemento anterior.** Es el ejemplo más limpio que esta KB ha medido de
+**«open source» como adjetivo de prensa y no como propiedad verificable del artefacto.**
+
+🥇🥇 **§225 — `forks ≥ estrellas`: EL INSTRUMENTO DEL PASE 40, CONFIRMADO DESDE UNA DIRECCIÓN NUEVA
+Y AHORA CON SIGNIFICADO.** En la capa de **ensayo**, 4 de 5 repos tienen **forks > estrellas**
+(`svp_1547.1` 11/12, `svp_UL1741SA` 5/7, `cactus-test-definitions` 11/12, `cactus-client` 2/7;
+`envoy` 29/26 queda en 0,90). En la capa de **comunicación** del mismo plano, **0 de 5**
+(`evcc` 7.718/1.673 = 0,22; `sunspec/models` 137/67 = 0,49; `pysunspec` 91/52 = 0,57;
+`epri-dev/IEEE-2030.5-Client` 95/56 = 0,59; `open-dynamic-export` 56/16 = 0,29).
+📌 **Mediana ≈ 1,09 contra ≈ 0,49, factor 2,2.** Y el mecanismo es legible: **un banco de ensayo se
+BIFURCA para ejecutarlo contra tu propio aparato; una librería de protocolo se MARCA para
+admirarla.** `forks > estrellas` no es una curiosidad: **es la firma de un artefacto que se corre,
+no que se lee.**
+
+⚠️ **No leído:** ningún texto legal primario. `eur-lex.europa.eu`, `ferc.gov`, `standards.org.au`,
+`inmetro.gov.br` y `dof.gob.mx` **siguen fuera del egreso de esta sesión (decimocuarto pase
+consecutivo)**, así que **toda fecha regulatoria de este pase es prensa sectorial o documento de
+gremio, y se etiqueta como tal** (`G45-1`). ⚠️ **`§233`: `repos/{owner}/{repo}` de la GitHub API
+está FUERA DE ALCANCE en esta sesión (HTTP 403 en 11 de 11 intentos). El sustituto que SÍ funciona
+es `search/repositories?q=repo:owner/name`, y da descripción, licencia, ★, forks, tamaño y
+`pushed_at`.** Quien repita este pase: no gaste el turno en `repos/`.

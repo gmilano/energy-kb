@@ -1,13 +1,143 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-11 — pase 45 (**`NOASSERTION` gana TRES causas nuevas en un solo pase —licencia POR REFERENCIA, RECORTE DE ALCANCE y licencia DE CONTENIDO— y la invariante Apache-2.0 que el pase 44 llevó a 9/9 resulta tener un PUNTO CIEGO: un repo que SÍ es Apache-2.0 la falla por un factor de 14**; más la auto-auditoría que le quita la condición de identidad a la longitud de licencia, y cuatro series de ruido)
+
+**Metrología de licencias, auto-auditoría, series de ruido y correcciones de instrumento del pase
+45** (plano: el deber de **ENSAYAR el equipo antes de conectarlo**, puerta nº 18).
+
+**Base de medida:** **19 ficheros de licencia leídos por bytes** el 2026-12-11 desde
+`raw.githubusercontent.com`, probando siete rutas candidatas por repo (`LICENSE`, `LICENSE.md`,
+`LICENSE.txt`, `COPYING`, `COPYING.txt`, `LICENCE`, `license`). Normalización = colapsar `\s+` a un
+espacio, que es la regla de esta KB. **Todo lo que sigue es re-ejecutable sin red** desde
+`compose/code/p45-licence-class/` (`python3 -I compose/code/p45-licence-class/licence_class.py`).
+
+### 🔴🔴 §227 · Causa **#7** de `NOASSERTION`: la licencia **POR REFERENCIA**
+
+`sandialabs/svp_1547.1` — **761 B raw / 714 B normalizados** (`d53dbcb69518`). Su `LICENSE`
+contiene el preámbulo de contrato federal (`Copyright 2021 National Technology & Engineering
+Solutions of Sandia, LLC (NTESS)`, `Contract DE-NA0003525`) **y a continuación la estrofa de
+cabecera de Apache-2.0**: «Licensed under the Apache License, Version 2.0 … You may obtain a copy
+of the License at http://www.apache.org/licenses/LICENSE-2.0». **Nombra la licencia y la apunta por
+URL. El texto legal no está.**
+
+📌 **Esto ACOTA el `§215` del pase 44, no lo repite.** El pase 44 aisló el preámbulo NTESS como
+causa #6 con `sandialabs/DREAMS` como control del mismo laboratorio. Este pase añade un **tercer**
+repo del mismo laboratorio y muestra que **el preámbulo no es la causa suficiente**: `DREAMS` lleva
+el texto **MIT completo** (1.085 B) y la API lo etiqueta bien; `MoHCA` lleva **BSD-3 completo**
+(1.670 B) y la API falla; `svp_1547.1` **no lleva texto ninguno** y la API falla. **La causa no es
+el preámbulo: es que el texto legal esté AUSENTE o DESPLAZADO.**
+
+### 🥇🥇 §231 · Y de ahí el hallazgo que vuelve atrás sobre esta KB: **la invariante Apache-2.0 tiene un punto ciego**
+
+El pase 44 llevó la invariante Apache-2.0 a **9/9 con longitud normalizada 10.223 B** y la usó como
+**identificador de licencia**. `sandialabs/svp_1547.1` **es Apache-2.0** —su propio `LICENSE` lo
+concede en texto explícito— y mide **714 B normalizados**: la invariante **lo rechaza**, por un
+factor de **14,3×**.
+
+📌 **La invariante responde «¿está íntegro el texto legal?» y NO responde «¿es este repo
+Apache-2.0?».** Son dos preguntas distintas y esta KB las tenía fundidas en una. **La invariante
+sigue siendo correcta y sigue valiendo 9/9 para lo que de verdad mide.** Lo que queda prohibido es
+usarla al revés: **un fallo de la invariante NO es prueba de que el repo no sea Apache-2.0.**
+
+### 🔴🔴 §228 · Causa **#8** de `NOASSERTION`: el **RECORTE DE ALCANCE**, y RESCATA el único artefacto LATAM del plano
+
+`Janderson-eng/seb-normas` — API: `NOASSERTION`. Fichero leído: **MIT, 1.258 B raw / 1.247 B
+normalizados** (`ab67f831f3f5`), es decir **~180 B por encima de la banda MIT estándar observada
+(1.057–1.074 B)**. Los 180 B son una coletilla en portugués, tras un separador `---`:
+
+> «Os documentos normativos e conjuntos de dados referenciados por este software pertencem aos
+> respectivos órgãos emissores e não estão cobertos por esta licença.»
+
+📌 **Es la licencia más honesta del plano y la API la castiga por ello.** El autor concede MIT sobre
+**su código** y declara que el corpus normativo (PRODIST, REN ANEEL, Procedimentos de Rede ONS)
+**no es suyo para licenciarlo**. 🟢 **Veredicto corregido: el código SÍ se puede incorporar**
+—habría quedado escrito como «sin licencia» si sólo se hubiera leído la API—, **y el corpus hay que
+obtenerlo de ANEEL/ONS.** Es el **único** artefacto normativo abierto de LATAM en este plano.
+
+### 🔴 §229 · Causa **#9** de `NOASSERTION`: la licencia **DE CONTENIDO**
+
+`Linker-Technology-GmbH/eu-ci-bess-grid-reference` — API: `NOASSERTION`. Fichero leído:
+**Creative Commons Attribution 4.0 International, 17.447 B raw / 16.818 B normalizados**
+(`c85d6963db1e`), el código legal completo. **No es una licencia de software.** Veredicto:
+**utilizable como DATO con atribución, no incorporable como código.** ⚠️ Y el repo fue **tocado
+hoy, 2026-12-11**.
+
+🔵 **Patrón de dos licencias en un artefacto, segunda instancia del pase:**
+`azmartone67/dchub-mcp-server` es **MIT en el código y CC-BY-4.0 en el dato que sirve**, declarado
+en su propia descripción. **Cuando un artefacto sirve datos de cumplimiento, hay que leer DOS
+licencias, no una.**
+
+### 📊 El recuento del clasificador (19 ficheros, ejecutado)
+
+| Clase | Instancias | Construible como código |
+|---|---|---|
+| `TEXTO_COMPLETO` | **15** | ✅ |
+| `POR_REFERENCIA` (§227) | 1 | ✅ (con advertencia) |
+| `RECORTADA` (§228) | 1 | ✅ (sólo el código) |
+| `LICENCIA_DE_CONTENIDO` (§229) | 1 | 🔴 dato con atribución |
+| `ABSENTE` | 1 | 🔴 no |
+
+📌 **La API discrepa del fichero en 3 de 19 (16 %), y en los tres el fichero es legible y no
+ambiguo.** Las tres discrepancias son `NOASSERTION` contra un fichero que **nombra su licencia en
+la primera línea**. 📌 **Veredicto de construibilidad: 17 de 19.**
+
+### 🎯 Predicciones selladas ANTES de la primera medición — y su puntuación honesta
+
+Sha256 (12 primeros caracteres) publicados como prueba de precedencia; el texto íntegro se sella al
+inicio del pase, antes de la primera búsqueda web y de la primera llamada a la API.
+
+| id | sha256 | Predicción (resumen) | Resultado |
+|---|---|---|---|
+| **P1** | `c0ed8c154ad0` | La capa de ensayo será ≥1 orden de magnitud menor que la de comunicación | ✅ **CUMPLE, muy por encima del umbral**: 6 contra 282, **factor 47** |
+| **P2** | `ebac6ebed993` | Habrá ≥1 banco abierto publicado por el obligado o su brazo de investigación en APAC, <50 ★ | ✅ **CUMPLE y se queda corta**: **seis** repos `bsgip`, los seis MIT, los seis <30 ★ |
+| **P3** | `10665f7945ee` | Ninguna región tendrá implementación abierta del **certificado** en sí: 0 repos | ⚠️ **PARTIDA.** El certificado como artefacto: **0** en las cuatro regiones (`"unit certificate" inverter` 0, `"Anlagenzertifikat"` 0, `"certificado de conformidad" inversor` 0, `"INMETRO" inverter/inversor` 0, `"conformance test" inverter` 0). **Pero falló al no prever el REGISTRO:** `the78mole/zerez-mcp` (MIT, 9 días) consulta el registro ZEREZ, y es justo la pieza con valor comercial |
+| **P4** | `b1d79801f553` | `IEEE 1547.1` <10 repos; `UL 1741` <5 | ✅ **CUMPLE** (1 y 4) — ⚠️ **pero es una predicción DÉBIL: es casi un corolario de P1 y no debería contarse como un acierto independiente** |
+| **P5** | `c41f58c9dd07` | ≥1 banco con `NOASSERTION` o sin fichero de licencia | ✅ **CUMPLE en su forma más dura**: `svp_UL1741SA` **no tiene fichero de licencia** (404 × 7 rutas) y `svp_1547.1` es `NOASSERTION` |
+
+📌 **Decir «tres cumplen con fuerza, una cumple pero es un corolario de otra, y una queda
+PARTIDA», nunca «cuatro de cinco».** Lo que P3 no vio es el hallazgo comercial del pase: **nadie
+implementa el certificado, pero alguien ya implementó el acceso al REGISTRO de certificados.**
+
+### 🔴 Series de ruido #52 · #53 · #54 · #55 (el pase 44 cerró en la **#51** — **NO REASIGNES**)
+
+Las cuatro medidas **leyendo las rutas de los resultados**, no el `total_count`. Detalle en
+`agents/trending.md` de este mismo pase. Resumen: `"50549"` 13→**0** energéticos (un super-badge de
+Salesforce y un libro de Gutenberg); `"1547.1"` 12→**1** (el resto es el **siglo XVI**:
+`Histoire-de-France-1547-1572`, `The-Age-of-Elizabeth-1547-1603`); `"PRODIST"` 52→**2** (mide
+**PRODISTIK**, un sistema escolar indonesio, y un **ERP**); `"ZEREZ"` 18→**1** (el resto son
+nombres de persona).
+
+### 🔵 Correcciones de instrumento del pase 45 — cuatro, las cuatro con instancia real
+
+- **§233 · `repos/{owner}/{repo}` está FUERA DE ALCANCE en esta sesión: HTTP 403 en 11 de 11
+  intentos**, con un mensaje que invita a `add_repo` (que **no** procede para repos de terceros que
+  sólo se quieren leer). 🟢 **El sustituto que SÍ funciona es
+  `search/repositories?q=repo:owner/name`**, y devuelve descripción, `license.spdx_id`, ★, forks,
+  `size` y `pushed_at` — todo lo que esta KB censa. **Quien repita este pase: no gaste el turno en
+  `repos/`.** ⚠️ Esto **acota el `§214` del pase 44**: allí el problema era que `repo:` no distingue
+  un repo renombrado de uno inexistente; aquí `repo:` es la **única** vía disponible, así que **la
+  verificación de vida tiene que venir de `git ls-remote`, obligatoriamente y aparte.**
+- 🟢 **`git ls-remote --exit-code` sigue siendo el instrumento de vida correcto: 18/18 rc=0 sobre
+  repos reales, y rc=128 en los dos controles negativos inventados**
+  (`bsgip/NO-SUCH-REPO-p45-control`, `sandialabs/svp_1547_2-invented-control`). **Sin los controles,
+  un rc=0 universal no sería citable.**
+- 🟢 **`raw.githubusercontent.com` está vivo y es el único canal de licencias por bytes.** Confirma
+  el `§` del pase 42: *«`curl -sI` nunca estuvo muerto: medíamos el MÉTODO cuando la variable era
+  el HOST»*. **Catorce pases consecutivos con los hosts legales primarios caídos y éste en pie.**
+- **§234 · El acrónimo del regulador también colisiona, y no sólo en GitHub: `CRE` devolvió
+  `cre.com.bo`, una COOPERATIVA BOLIVIANA**, en una búsqueda sobre el regulador **mexicano**. 📌 **La
+  patología de acrónimos de esta KB no es una propiedad de GitHub: es una propiedad de los
+  acrónimos.** Y en México hay además un cambio de sujeto que invalida citas antiguas: **desde marzo
+  de 2025 la Comisión Nacional de Energía (CNE) sustituye a la CRE** (fuente secundaria, `G45-6`).
 
 ## 2026-12-10 — pase 44 (**un repo RENOMBRADO es indistinguible de uno INEXISTENTE para el instrumento que esta flota recomienda — 422 idéntico a un control inventado, mientras `git ls-remote` y `raw` siguen el renombre en silencio y devuelven 200: `dpinney/omf` es en realidad `nreca-bts/omf`, 128 ★, ~2 GB, tocado hoy**; más la causa #6 de `NOASSERTION`, aislada con un hermano del MISMO laboratorio como control)
 

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -3853,3 +3853,57 @@ clase de dato que §183 y §215 demuestran que falla.
 ⚠️ **`G44-2`: `ElectriGrid/hosting-capacity-calculation` (2 ★, 17.735 KB, push 2026-06-05) no tiene
 fichero de licencia** y es, por descripción, el cálculo más ambicioso del plano (todo edificio
 residencial de un territorio). **No se puede construir sobre él sin preguntar.**
+
+## 🧪 Pase 45 (2026-12-11) — la capa fundacional del deber de ENSAYAR: **el banco de ensayo del certificador es la base, y el procedimiento regulado viene empaquetado como YAML versionado**
+
+> Verificado el **2026-12-11**: metadatos por `search/repositories?q=repo:…`, licencias **leídas por
+> bytes** en `raw.githubusercontent.com`, vida por `git ls-remote --exit-code` (**18/18 rc=0**, dos
+> controles negativos inventados **rc=128**).
+
+**El sustrato de esta puerta es, por primera vez en 45 pases, el instrumento del propio
+certificador.** La certificación CSIP-AUS v1.2 (`SA TS 5573:2025`) **se tramita a través de la
+ANU**, y la ANU publica el banco bajo **MIT**. Lo que sigue es la base construible, ordenada por lo
+que aporta y no por estrellas.
+
+| Repo | Licencia (leída por bytes) | ★ / forks | Tamaño | Push | Qué aporta como cimiento |
+|---|---|---|---|---|---|
+| [bsgip/cactus-test-definitions](https://github.com/bsgip/cactus-test-definitions) | **MIT** (1.074 B raw / 1.059 B norm `aa671735a391`) | 11 / **12** | 1.052 KB | 2026-12-07 | 🥇🥇🥇 **El procedimiento de ensayo regulado, en YAML, versionado y en PyPI.** Es lo más parecido a «la norma como dato» que esta KB ha encontrado en 45 pases. Se puede diffear entre versiones de la norma |
+| [bsgip/cactus-runner](https://github.com/bsgip/cactus-runner) | **MIT** (1.074 / 1.059 `aa671735a391`) | 7 / 5 | 2.614 KB | 2026-12-08 | 🥇🥇🥇 **El ejecutor.** Corre los ensayos de cliente CSIP-AUS. Es la pieza que permite pre-certificar **antes** de entrar en la cola de 4–6 semanas |
+| [bsgip/envoy](https://github.com/bsgip/envoy) | **MIT** (1.074 / 1.059 `aa671735a391`) | 29 / 26 | 3.959 KB | 2026-11-26 | 🥇🥇 **Servidor de utility 2030.5 / CSIP-AUS completo.** El único artefacto del plano que es una **plataforma** desplegable por el obligado |
+| [bsgip/cactus-client](https://github.com/bsgip/cactus-client) | **MIT** (1.062 / **1.057** `0ed5d91d38d5`) | 2 / **7** | 962 KB | 2026-11-26 | 🥇🥇 **El lado espejo:** evalúa *servidores* desde un cliente virtual. Es el banco que necesita una **distribuidora**, no un fabricante |
+| [bsgip/cactus-orchestrator](https://github.com/bsgip/cactus-orchestrator) | **MIT** (1.074 / 1.059 `aa671735a391`) | 3 / 2 | 2.079 KB | 2026-12-08 | 🥇 API de orquestación: convierte el banco en servicio multi-inquilino. La pieza que hace viable ofrecerlo **como producto** |
+| [bsgip/cactus-ui](https://github.com/bsgip/cactus-ui) | **MIT** (1.062 / **1.057** `0ed5d91d38d5`) | 4 / 2 | 1.407 KB | 2026-12-07 | 🥇 La interfaz. Baja el coste de que el cliente **vea** el resultado del ensayo |
+| [longzheng/open-dynamic-export](https://github.com/longzheng/open-dynamic-export) | **MIT** (1.067 / 1.062 `666639bc0be1`) | **56** / 16 | 3.045 KB | 2026-12-10 | 🥇🥇 **El lado producto, y el más estrellado del plano.** Control dinámico de exportación / recorte solar sobre CSIP-AUS / SEP2 / IEEE 2030.5. Demuestra que la pila certificada **ya tiene implementación de campo** |
+| [epri-dev/IEEE-2030.5-Client](https://github.com/epri-dev/IEEE-2030.5-Client) | **BSD-3-Clause** (API) | **95** / 56 | — | 2023-02-27 | 🔵 Cliente 2030.5 del EPRI. **El más estrellado de la capa de comunicación y el más parado**: push 2023-02-27. Útil como referencia de protocolo, **no** como base viva |
+| [sunspec/pysunspec2](https://github.com/sunspec/pysunspec2) | **Apache-2.0** (API) | 77 / 33 | — | 2026-10-21 | 🔵 La librería SunSpec Modbus viva. **Es uno de los tres protocolos con los que `UL 1741 SB` valida la interoperabilidad** (los otros: IEEE 2030.5 e IEEE 1815/DNP3) |
+| [sunspec/models](https://github.com/sunspec/models) | **Apache-2.0** (API) | 137 / 67 | — | 2026-08-20 | 🔵 Los modelos de información SunSpec. El contrato de datos sobre el que se ensaya |
+
+🔴🔴 **`G45-2`: los dos bancos de ensayo de North America NO son cimiento.**
+`sandialabs/svp_1547.1` (**único** repo del mundo que casa `"IEEE 1547.1"`, 11 ★ / **12 forks**,
+10.970 KB) declara **Apache-2.0 por referencia** —761 B raw, **714 B normalizados**, el preámbulo
+de contrato federal `DE-NA0003525`/NTESS más el puntero a la URL de la licencia, **sin el texto
+legal**— y está parado desde **2025-09-18**. **Es usable: la concesión es explícita.** Pero
+`sunspec/svp_UL1741SA` (5 ★ / **7 forks**, 283 KB) **no tiene fichero de licencia en ninguna de las
+siete rutas candidatas** y está parado desde **2022-09-20**, y además ensaya **`UL 1741 SA`**, el
+suplemento **superado**: California Rule 21 exige **`SB`**. **No se puede incorporar.**
+
+🥇🥇 **§230 — AUTO-AUDITORÍA DEL PASE, Y LA CLAIM MÁS REPETIDA DE ESTA KB PIERDE: LA LONGITUD
+NORMALIZADA NO ES UNA IDENTIDAD DE LICENCIA.** Esta KB cita longitudes como si identificaran el
+fichero («MIT (1.069 B)», 25 veces; «MIT (1.068 B)», 16; «1.020 B», 57). Leídos **19 ficheros por
+bytes** en este pase, hay **tres colisiones sobre once longitudes normalizadas distintas**:
+
+| Longitud normalizada | sha distintos | Repos que colisionan |
+|---|---|---|
+| **1.059 B** | 2 | `bsgip/cactus-test-definitions`, `cactus-runner`, `cactus-orchestrator`, `envoy` (`aa671735a391`) **contra** `mahrukhzulfiqar/gridwise` (`ffb96fa1e91f`) |
+| **1.062 B** | 2 | `longzheng/open-dynamic-export` (`666639bc0be1`) **contra** `apifyforge/energy-transition-intelligence-mcp` (`ffd2c7a2af2b`) |
+| **1.068 B** | 2 | `omari91/rt-grid-screening-agent` (`66c8f4b5966b`) **contra** `JoshilFernandes/grid-intake-agent` (`f54cff8c84d0`) |
+
+📌 **La longitud es un COMPONENTE DE HUELLA, nunca una identidad.** Dos MIT con el mismo número de
+bytes normalizados y contenido distinto es lo normal, no la excepción: basta una línea de copyright
+de igual longitud. **Cite siempre longitud + sha, o no cite la longitud.** El cálculo está
+ejecutado y es re-ejecutable en `compose/code/p45-licence-class/`.
+
+🔵 **Y un segundo resultado del mismo instrumento: `bsgip` publica DOS textos MIT distintos dentro
+de la MISMA organización y el MISMO programa** — `LICENSE.txt` que empieza «The MIT License (MIT)»
+(1.059 B norm) en cuatro repos, y `LICENSE` que empieza «MIT License» (1.057 B norm) en dos. **La
+«constante MIT de la flota» no es constante ni dentro de un solo dueño.**

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -6755,3 +6755,214 @@ aquí es **no medido**, no demostrado — y es la primera tarea de quien tome un
 - ⚠️ **No citar una cifra de GW de demanda de conexión sin decir de qué categoría es** (T310).
 - ⚠️ **No prometer cumplimiento basado en fechas de este pase sin verificar la fuente primaria:
   ningún texto legal fue legible** (`G44-1`).
+
+## Receta 179 — **North America: escribir la capa de PROCEDIMIENTO de `UL 1741 SB` reutilizando el transporte australiano** *(nueva, pase 45 — North America, y es el hueco más limpio del pase)*
+
+**El reloj:** `UL 1741 SB` evalúa el cumplimiento de `IEEE 1547-2018` + `IEEE 1547.1-2020` y valida
+la interoperabilidad con **uno de tres protocolos**: `IEEE 2030.5`, `SunSpec Modbus` o
+`IEEE 1815 (DNP3)`. **Rule 21 de California exige `SB`**, y **un listado `SA` no prueba cobertura
+`SB`**. 🔴 **El banco abierto NO EXISTE:** `sunspec/svp_UL1741SA` es **`SA`** (superado), está
+parado desde **2022-09-20** y **no tiene fichero de licencia** (404 × 7 rutas);
+`sandialabs/svp_1547.1` está parado desde **2025-09-18**. 🟢 **Y la demanda está declarada en
+público:** la *Distributed Wind Energy Association* trabaja en automatizar el ensayo `SB`.
+
+**El atajo medido:** dos de los tres protocolos de `UL 1741 SB` son **los mismos** que usa el banco
+australiano, que **sí** está vivo y es MIT. **Lo que hay que escribir es la capa de procedimiento,
+no la de transporte.**
+
+```
+[bsgip/cactus-runner — MIT (1.059 B norm aa671735a391), 7★/5f, push 2026-12-08]
+        ← el EJECUTOR: reutilizable tal cual
+[bsgip/cactus-test-definitions — MIT, 11★/12f]
+        ← el PATRÓN: procedimientos como YAML versionado. Se copia la FORMA, no el contenido
+[sunspec/pysunspec2 — Apache-2.0, 77★, push 2026-10-21]
+        ← SunSpec Modbus, uno de los 3 protocolos que SB admite
+[sandialabs/svp_1547.1 — Apache-2.0 POR REFERENCIA ⚠️ (714 B norm), 11★/12f]
+        ← LEER para extraer los procedimientos; NO desplegar (parado 15 meses)
+                     ↓
+[Definiciones YAML de los ensayos de UL 1741 SB — nuevo, propietario o contribuido]
+                     ↓
+[Informe de pre-certificación + trazabilidad ensayo→requisito — propietario]
+```
+
+**Lo que se vende:** **pre-certificación `SB` antes de entrar en el laboratorio**, con el
+procedimiento como artefacto versionado y diffeable contra la edición de la norma.
+⚠️ **No prometer cobertura de la norma: `G45-2` dice que NO se inspeccionó por dentro ninguno de
+los dos bancos de Sandia/SunSpec.** Primera tarea facturable del encargo: **leerlos**.
+⚠️ **`svp_1547.1` es usable —la concesión Apache-2.0 es explícita en su `LICENSE`— pero ningún
+chequeo automático de SPDX lo ve** (§227). Documentarlo en el ADR, o el pipeline de cumplimiento
+del cliente lo rechazará.
+
+## Receta 180 — **EMEA: el expediente de certificación del fabricante, contra una base normativa que llegará TARDE** *(nueva, pase 45 — EMEA, y el calendario es el argumento de venta)*
+
+**El reloj, y es un agujero:** el Expert Group del GC ESC (informe final **2026-05-01**) dice que la
+actualización de **EN 50549** para reflejar el **NC RfG 2.0** **llegará demasiado tarde para la
+fecha de cumplimiento del propio NC RfG 2.0**; UNECE la sitúa **~2029**. Entrada en vigor del NC RfG
+2.0: **finales de 2026 / principios de 2027**. 📌 **El cliente tendrá que demostrar conformidad
+contra una base interina** (`NC RfG 2.0` + `EN 50549-1` y `-10`, con los certificados de 2026
+citando `EN 50549-1:2019+A1:2023`) **y re-demostrarla cuando la norma salga.** 🔴 **Y el tier abierto
+de la norma europea es CERO: `"EN 50549"` = 0 repos.**
+
+```
+[the78mole/zerez-mcp — MIT (1.065 B norm afdf57627b7d), 0★, push 2026-12-02]
+        ← ACCESO AL REGISTRO ZEREZ: IDs de certificado de unidad + datos técnicos publicados
+[Linker-Technology-GmbH/eu-bess-grid-mcp — MIT (1.074 B norm a23311289680), 0★, 2026-12-04]
+        ← reglas VDE-AR-N 4105/4110 + DE/AT/CH/DK, solo lectura
+[eu-ci-bess-grid-reference — 🔴 CC BY 4.0 (16.818 B norm), 2026-12-11]
+        ← DATO con atribución, NO código. Citar, no incorporar (§229)
+                     ↓
+[Expediente de certificación versionado: modelo × variante × norma × fecha]  ← NO EXISTE, es el encargo
+                     ↓
+[Diff de requisitos entre base interina y norma publicada]  ← el entregable que se repite en 2029
+```
+
+**Lo que se vende:** **el expediente como producto vivo**, no como PDF. La variable de valor es que
+**la base cambia de forma conocida**: el mismo entregable se factura dos veces, y el cliente lo sabe.
+⚠️ **No prometer cumplimiento basado en estas fechas: ningún texto legal primario fue legible**
+(`G45-1`). ⚠️ **No afirmar que «no hay código europeo»: `G45-9` dice que el cero se midió sólo en
+inglés y por el número de norma.** Re-censar en alemán, francés y neerlandés es la primera tarea.
+
+## Receta 181 — **EMEA: la admisión agéntica del alta, enganchada al registro de certificados** *(nueva, pase 45 — EMEA, y es la receta de menor coste de arranque del pase)*
+
+**Lo que ya existe y es MIT:** `JoshilFernandes/grid-intake-agent` trae **MCP + Agent Skills +
+LangGraph con humano en el bucle y evals en CI** para el alta alemana (wallbox, bomba de calor,
+almacenamiento). `the78mole/zerez-mcp` trae el **acceso al registro ZEREZ**. **Son piezas
+complementarias del mismo expediente y nadie las ha conectado.**
+
+```
+[JoshilFernandes/grid-intake-agent — MIT (1.068 B norm f54cff8c84d0), 0★, push 2026-11-25]
+        ← admisión: formulario → datos estructurados, con humano en el bucle y evals en CI
+                     ↓  (el hueco: nadie ha cableado esto)
+[the78mole/zerez-mcp — MIT (1.065 B norm afdf57627b7d), 0★, push 2026-12-02]
+        ← verificación: ¿el aparato declarado TIENE certificado de unidad inscrito?
+                     ↓
+[the78mole/grid-flow-oss — MIT (1.073 B norm 0414fc028f63), 0★, 52 KB ⚠️ esqueleto]
+        ← orquestación BPMN del proceso (SpiffWorkflow + FastAPI + Next.js)
+                     ↓
+[Rechazo temprano del alta por equipo no certificado — propietario]
+```
+
+**Lo que se vende:** **rechazar el alta en la admisión en vez de en la mesa del ingeniero.** El valor
+es el coste evitado por expediente devuelto, que es la métrica que el pase 44 ya midió en forma de
+ratio 18:1 en Alemania. 🟢 **Y los `evals` en CI del `grid-intake-agent` son el patrón correcto:
+es el único artefacto agéntico del plano que trae su propia medida de calidad.**
+⚠️ **`grid-flow-oss` son 52 KB y 0 ★: es un esqueleto.** Usarlo como **mapa del proceso**, no como
+base de producto.
+
+## Receta 182 — **APAC / Australia: pre-certificación CSIP-AUS como servicio, con la suite EXACTA del certificador** *(nueva, pase 45 — APAC, y es la receta de mayor margen del pase)*
+
+**El reloj, y es la única fecha dura del pase:** **1 de noviembre de 2026**, Victoria: todo inversor
+solar instalado debe cumplir **CSIP-AUS 1.2 (`SA TS 5573:2025`)**. **1 de octubre de 2026**: NEPKI
+ya no acepta **v1.1a**. **Finales de 2026**, NSW: *Emergency Backstop Mechanism*. **La
+certificación se tramita a través de la ANU, 4–6 semanas típicas.** ⚠️ **`G45-3`: tres versiones de
+la fecha en fuentes distintas; la mejor respaldada para Victoria es el 1-11-2026. Verificar con la
+distribuidora antes de usarla ante el cliente.**
+
+🥇🥇🥇 **La asimetría que hace la receta: el banco de ensayo lo publica la ANU, que es el organismo
+a través del cual se certifica. Se corre la suite exacta del certificador, gratis, antes de pagar
+la cola.**
+
+```
+[bsgip/cactus-test-definitions — MIT (1.059 B norm aa671735a391), 11★/12f, push 2026-12-07]
+        ← los procedimientos de ensayo de CLIENTE en YAML, versionados y en PyPI
+[bsgip/cactus-runner — MIT, 7★/5f, push 2026-12-08]        ← el ejecutor
+[bsgip/cactus-orchestrator — MIT, 3★/2f, push 2026-12-08]  ← API: lo vuelve multi-inquilino
+[bsgip/cactus-ui — MIT (1.057 B norm 0ed5d91d38d5), 4★/2f] ← el cliente VE el resultado
+                     ↓
+[Banco de pre-certificación alojado, un inquilino por fabricante — propietario]
+                     ↓
+[Alta en CADA distribuidora (Ausgrid, Endeavour, AusNet, United Energy…)]  ← ⚠️ certificar NO basta
+```
+
+**Lo que se vende:** **el aparato entra en la cola de la ANU con los ensayos ya pasados**, más el
+alta por distribuidora, que es un trabajo repetitivo y obligatorio que el fabricante no quiere
+hacer. 🔵 **Prueba de que el banco es real y no decorativo: SwitchDin reporta haber pasado los 61
+ensayos de la suite v1.2 de servidor y haber encontrado defectos que corregir en el propio CACTUS.**
+⚠️ **`G45-8`: NO se leyó el contenido de `cactus-test-definitions`** — si cubre la v1.2 completa o un
+subconjunto. **No prometer cobertura total de la suite hasta leerlo. Es la primera tarea del
+encargo y cuesta una tarde.**
+
+## Receta 183 — **APAC: el cribado de conexión con recibo auditable, que es lo que el regulador pide y casi nadie trae** *(nueva, pase 45 — APAC)*
+
+**La pieza:** `omari91/rt-grid-screening-agent` es **el único repo del mundo que casa
+`"AS/NZS 4777"`**, es **MIT** (1.068 B norm `66c8f4b5966b`), y trae **flujo de carga AC con
+OpenDSS**, **SCR N-1**, **droop de AS/NZS 4777.2** y —la parte que importa— **recibos de auditoría
+SHA-256**.
+
+```
+[omari91/rt-grid-screening-agent — MIT (1.068 B norm 66c8f4b5966b), 0★, push 2026-11-06]
+        ← cribado LV/MV/HV: OpenDSS + SCR N-1 + droop 4777.2 + recibos SHA-256
+[bsgip/envoy — MIT (1.059 B norm aa671735a391), 29★/26f, push 2026-11-26]
+        ← el servidor de utility 2030.5/CSIP-AUS donde aterriza el aparato aprobado
+[longzheng/open-dynamic-export — MIT (1.062 B norm 666639bc0be1), 56★/16f, push 2026-12-10]
+        ← control dinámico de exportación: la prueba de que la pila tiene implementación de campo
+                     ↓
+[Cribado con recibo criptográfico por solicitud — propietario]
+```
+
+**Lo que se vende:** **la decisión de conexión con prueba de cómo se tomó.** 📌 **El recibo
+SHA-256 es el diferenciador: convierte un cribado en evidencia reproducible ante el regulador, y es
+exactamente lo que un dictamen de conexión necesita y lo que casi ningún artefacto abierto trae.**
+⚠️ **0 ★ y 509 KB: es un prototipo de un autor.** Leer el código antes de construir encima; el
+patrón del recibo es copiable aunque el resto no sirva.
+
+## Receta 184 — **LATAM: el cribado «¿cumple este inversor la Portaria vigente?», donde la AMBIGÜEDAD de la norma ES el valor** *(nueva, pase 45 — LATAM)*
+
+**El deber:** la certificación **INMETRO** es **requisito para la aprobación de la conexión por la
+distribuidora** brasileña. 🔴 **Y la norma aplicable tiene DOS candidatas en circulación:**
+**Portaria 004/2011** contra **140/2022 modificada por la 515/2023** (ésta hasta **75 kW**).
+**`G45-7`: no resuelto en fuente primaria.**
+
+📌 **Esa ambigüedad no es un obstáculo del encargo: es el encargo.** El cliente no sabe contra qué
+norma lo van a medir.
+
+```
+[Janderson-eng/seb-normas — ⚠️ API NOASSERTION → leída por bytes: MIT (1.247 B norm ab67f831f3f5), 1★, push 2026-12-06]
+        ← acervo buscable: PRODIST + REN ANEEL + Procedimentos de Rede ONS
+        ⚠️ el CÓDIGO es MIT; el CORPUS normativo NO está cubierto por la licencia (§228)
+                     ↓
+[Obtener el corpus de ANEEL/ONS directamente]  ← obligatorio, no opcional
+                     ↓
+[Cribado: potencia × Portaria candidata × registro INMETRO]  ← con la Portaria PARAMETRIZADA
+                     ↓
+[Dictamen con las DOS lecturas y su consecuencia]  ← el entregable
+```
+
+**Lo que se vende:** **no «cumple / no cumple», sino las dos lecturas y qué cambia entre ellas**,
+que es la única respuesta honesta mientras `G45-7` esté abierto. 🟢 **Y la licencia de `seb-normas`
+es el modelo a imitar:** concede MIT sobre el código y **declara explícitamente que el corpus
+normativo no es suyo para licenciarlo.** **Copiar ese patrón en cualquier entregable de Globant que
+empaquete normativa de tercero.**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 45)
+
+- 🔴🔴 **No incorporar `sunspec/svp_UL1741SA`.** **No tiene fichero de licencia** (404 en `LICENSE`,
+  `LICENSE.md`, `LICENSE.txt`, `COPYING`, `COPYING.txt`, `LICENCE`, `license`), está parado desde
+  **2022-09-20** y ensaya **`UL 1741 SA`**, el suplemento **superado**. Rule 21 exige **`SB`**.
+- 🔴 **No desplegar `sandialabs/svp_1547.1` como base de producto.** Parado 15 meses. **Sí leerlo**:
+  su Apache-2.0 es válida aunque esté declarada **por referencia** (714 B norm, §227) — pero
+  **documentar la anomalía**, porque ningún chequeo automático de SPDX la ve.
+- 🔴 **No incorporar `Linker-Technology-GmbH/eu-ci-bess-grid-reference` como código: es CC BY 4.0**
+  (16.818 B norm, §229). **Dato con atribución, no software.**
+- 🔴 **No construir sobre `the78mole/grid-flow-oss` como plataforma: 52 KB y 0 ★.** Es un esqueleto.
+  Úsalo como **mapa del proceso**.
+- 🔴 **No prometer una implementación del certificado de conformidad.** **0 repos en las cuatro
+  regiones**, con cinco consultas distintas. Lo que existe es **el acceso al registro** (`zerez-mcp`).
+- ⚠️ **No citar NINGUNA fecha regulatoria de este pase como base de cumplimiento** (`G45-1`):
+  ningún texto legal primario fue legible, decimocuarto pase consecutivo. Y la fecha australiana
+  **tiene tres versiones** (`G45-3`).
+- ⚠️ **No afirmar «no existe código europeo de conformidad».** `"EN 50549"` = 0 se midió **sólo en
+  inglés y por el número de norma** (`G45-9`). El cero es citable como «no hay repo que lo nombre
+  así».
+- ⚠️ **No prometer cobertura de la suite CSIP-AUS v1.2** hasta leer el contenido de
+  `cactus-test-definitions` (`G45-8`).
+- ⚠️ **No citar el límite mexicano de generación distribuida sin decir cuál y de qué fecha**: hay
+  **0,7 MW** (DOF, octubre de 2025) y **500 kW** (probablemente desactualizada), y **desde marzo de
+  2025 la CNE sustituye a la CRE** (`G45-6`).
+- ⚠️ **No citar la longitud de un fichero de licencia como si lo identificara.** **Tres colisiones
+  sobre once longitudes** en este pase (§230). **Longitud + sha, o nada.**
+- ⚠️ **No usar la invariante Apache-2.0 (10.223 B) al revés:** un fallo de la invariante **NO** es
+  prueba de que el repo no sea Apache-2.0 (§231). Sirve para «¿está íntegro el texto?», no para
+  «¿qué licencia es?».
+- 🔴 **No citar una cifra de mercado del ensayo de conformidad DER: no se encontró ninguna**, y no se
+  sustituye por la del mercado adyacente. **Lo único cuantificado es el plazo: 4–6 semanas en la ANU.**

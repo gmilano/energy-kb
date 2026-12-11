@@ -1,0 +1,25 @@
+# Snapshot fijado el 2026-12-11 (pase 45). Licencias leidas por bytes desde
+# raw.githubusercontent.com; api_spdx viene de GitHub search/repositories.
+# norm_bytes = longitud tras colapsar \s+ a un espacio (regla de esta KB).
+# norm_bytes = -1 significa: NINGUN fichero de licencia (404 en LICENSE,
+# LICENSE.md, LICENSE.txt, COPYING, COPYING.txt, LICENCE, license).
+#repo	licence_file	raw_bytes	norm_bytes	norm_sha12	api_spdx	first_line
+sandialabs/svp_1547.1	LICENSE	761	714	d53dbcb69518	NOASSERTION	Copyright 2021 National Technology & Engineering Solutions of Sandia
+sunspec/svp_UL1741SA	-	-1	-1	-	NONE	-
+bsgip/cactus-test-definitions	LICENSE.txt	1074	1059	aa671735a391	MIT	The MIT License (MIT)
+bsgip/cactus-runner	LICENSE.txt	1074	1059	aa671735a391	MIT	The MIT License (MIT)
+bsgip/cactus-orchestrator	LICENSE.txt	1074	1059	aa671735a391	MIT	The MIT License (MIT)
+bsgip/envoy	LICENSE.txt	1074	1059	aa671735a391	MIT	The MIT License (MIT)
+bsgip/cactus-ui	LICENSE	1062	1057	0ed5d91d38d5	MIT	MIT License
+bsgip/cactus-client	LICENSE	1062	1057	0ed5d91d38d5	MIT	MIT License
+mahrukhzulfiqar/gridwise	LICENSE	1064	1059	ffb96fa1e91f	MIT	MIT License
+longzheng/open-dynamic-export	LICENSE	1067	1062	666639bc0be1	MIT	MIT License
+apifyforge/energy-transition-intelligence-mcp	LICENSE	1067	1062	ffd2c7a2af2b	MIT	MIT License
+the78mole/zerez-mcp	LICENSE	1070	1065	afdf57627b7d	MIT	MIT License
+omari91/rt-grid-screening-agent	LICENSE	1074	1068	66c8f4b5966b	MIT	MIT License
+JoshilFernandes/grid-intake-agent	LICENSE	1073	1068	f54cff8c84d0	MIT	MIT License
+azmartone67/dchub-mcp-server	LICENSE	1077	1072	b22ea1bcc33a	MIT	MIT License
+the78mole/grid-flow-oss	LICENSE	1078	1073	0414fc028f63	MIT	MIT License
+Linker-Technology-GmbH/eu-bess-grid-mcp	LICENSE	1079	1074	a23311289680	MIT	MIT License
+Janderson-eng/seb-normas	LICENSE	1258	1247	ab67f831f3f5	NOASSERTION	MIT License
+Linker-Technology-GmbH/eu-ci-bess-grid-reference	LICENSE	17447	16818	c85d6963db1e	NOASSERTION	Creative Commons Attribution 4.0 International (CC BY 4.0)

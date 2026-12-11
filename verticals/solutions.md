@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -2531,3 +2531,41 @@ reconocida del sector; el producto se construye sobre el motor.
 🔵 **Tercer pase consecutivo con vertical real (42 fábrica, 43 ETRM, 44 framework de modelado), y es
 un cambio de régimen de la serie, no una casualidad:** los tres planos recientes tocan al **cliente
 industrial o al operador**, no al hogar ni al contador, y ahí el open source sí tiene plataformas.
+
+## 🧪 Pase 45 (2026-12-11) — la vertical del deber de ENSAYAR **SÍ es una plataforma, y por cuarta vez consecutiva lo es porque el plano toca al OPERADOR y al FABRICANTE, no al hogar**
+
+> Verificado el **2026-12-11**. Licencias **leídas por bytes**; vida por `git ls-remote --exit-code`.
+
+**La vertical de este plano son dos plataformas reales y una tercera a medio camino**, y las tres
+son del lado del obligado, no del consumidor:
+
+| Plataforma | Licencia (bytes) | ★ / forks | Push | Qué es, en términos de producto |
+|---|---|---|---|---|
+| [bsgip/envoy](https://github.com/bsgip/envoy) | **MIT** (1.074 / 1.059 norm `aa671735a391`) | 29 / 26 | 2026-11-26 | **Servidor de utility IEEE 2030.5 / CSIP-AUS completo y desplegable.** Es el *OpenMRS* de esta puerta: el sistema que una distribuidora opera, customizable con una capa agéntica encima. Publicado por la **ANU**, que es también **el organismo a través del cual se certifica** |
+| [bsgip/cactus-orchestrator](https://github.com/bsgip/cactus-orchestrator) + [cactus-runner](https://github.com/bsgip/cactus-runner) + [cactus-ui](https://github.com/bsgip/cactus-ui) | **MIT** (dos textos distintos, 1.059 y 1.057 norm) | 3 / 2 · 7 / 5 · 4 / 2 | 2026-12-07/08 | **Banco de ensayo de conformidad como servicio.** API de orquestación + ejecutor + interfaz: los tres componentes que hacen falta para ofrecer **pre-certificación** como producto facturable |
+| [the78mole/grid-flow-oss](https://github.com/the78mole/grid-flow-oss) | **MIT** (1.078 / 1.073 norm `0414fc028f63`) | 0 / 0 | 2026-07-21 | ⚠️ **A medio camino, pero es la forma correcta.** Plataforma **BPMN** de orquestación del alta de conexión (VDE-AR-N 4105) con eID/Passkey y validación del armario de contador **por IA**, sobre SpiffWorkflow + FastAPI + Next.js. **52 KB y 0 ★: es un esqueleto, no un producto.** Se cita porque **nombra el proceso correcto** |
+
+🥇🥇 **Lo que hace a esta vertical distinta de las 44 anteriores: el banco de ensayo del
+certificador ES el producto.** En todas las puertas anteriores de esta KB, lo que se podía vender
+era *ayudar al obligado a pasar* una puerta cuyo instrumento era privado. Aquí el instrumento es
+**MIT y público**, y lo publica **quien certifica**. 📌 **Eso convierte la pre-certificación en un
+servicio de márgenes reales: se corre la suite EXACTA del certificador antes de pagar la cola de
+4–6 semanas**, y lo que se vende es la ingeniería de hacer pasar el aparato, no el acceso.
+
+### Lo que un cliente pedirá en este plano, y el estado medido
+
+| Pieza que un cliente pedirá | Estado medido |
+|---|---|
+| Banco de ensayo de conformidad CSIP-AUS listo para correr | 🟢 **Existe, es MIT y lo publica el certificador.** `cactus-*` + `envoy`, seis repos, los seis tocados en las últimas tres semanas |
+| El procedimiento de ensayo como dato legible por máquina | 🟢 **Existe:** `cactus-test-definitions`, **YAML versionado y en PyPI**. Se puede diffear entre versiones de la norma |
+| Banco de ensayo `IEEE 1547.1` / `UL 1741 SB` para North America | 🔴 **No existe usable.** El único `1547.1` está parado 15 meses y declara su licencia por referencia; el único `UL 1741` **no tiene licencia** y ensaya el suplemento **superado** (`SA`, no `SB`) |
+| Implementación abierta de `EN 50549` | 🔴 **`"EN 50549"` = 0 repos en todo GitHub.** La norma europea de conformidad **no tiene código público ninguno** |
+| Implementación del certificado de unidad (el artefacto que prueba el ensayo) | 🔴 **0 en las cuatro regiones.** Lo que sí existe es el **acceso al registro**: `the78mole/zerez-mcp` (MIT, 9 días de vida) |
+| Gestor del expediente de certificación del fabricante | 🔴 **No existe.** Ni en APAC, donde el banco sí existe |
+| ERP de utility abierto | 🔴 **Sigue sin existir.** ⚠️ **La cuenta de confirmaciones NO avanza este pase y se queda en la vigesimotercera (pase 41)**, porque —igual que en los pases 42, 43 y 44— la vertical de este plano **sí** es una plataforma. **No reasignes la vigesimocuarta hasta que un plano vuelva a no tener vertical.** |
+
+🔵 **Cuarto pase consecutivo con vertical real (42 fábrica, 43 ETRM, 44 framework de modelado, 45
+servidor de utility + banco de ensayo), y el régimen ya está confirmado, no es casualidad:** cuando
+el plano toca al **operador, al fabricante o al cliente industrial**, el open source tiene
+plataformas; cuando toca al **hogar o al contador**, tiene *notebooks* de 0 ★. **Esta es la variable
+que predice si una vertical existe, y lleva cuatro pases acertando.**

@@ -1,13 +1,88 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-11 — pase 45 (**la primera puerta en 45 pases que se abre sin dinero y sin permiso: el certificador ACREDITADO —la ANU— publica su propio banco de ensayo bajo MIT, seis repos tocados en las últimas tres semanas; y la capa agéntica llegó a esta puerta ANTES que la de ingeniería, invirtiendo la estructura del pase 41**)
+
+**Plano del pase:** el deber de **ENSAYAR el equipo antes de conectarlo** — la **puerta nº 18**, la
+puerta de **ENSAYO**. El pase 44 midió el deber de *tramitar* la conexión; éste mide el deber
+anterior: el que decide si el aparato tiene **derecho a existir** en la red.
+
+**La asimetría central del plano (§224), medida con la MISMA forma de consulta entrecomillada:**
+
+| Capa | Consulta | Repos |
+|---|---|---|
+| **Comunicación** (cómo habla el aparato) | `"SunSpec"` | **226** |
+| **Comunicación** | `"IEEE 2030.5"` | **56** |
+| **Ensayo** (si el aparato tiene derecho a existir) | `"UL 1741"` | **4** |
+| **Ensayo** | `"IEEE 1547.1"` | **1** |
+| **Ensayo** | `"AS/NZS 4777"` | **1** |
+| **Ensayo** | `"EN 50549"` | **0** |
+
+📌 **282 contra 6: factor 47.** Y el control positivo que vuelve citable el cero de `"EN 50549"` es
+que **la misma forma de consulta da 1 en `"IEEE 1547.1"` y 1 en `"AS/NZS 4777"`**: el instrumento
+está vivo, el cero es del objeto. ⚠️ **Esta KB tenía 81 menciones de `SunSpec` y 53 de
+`IEEE 2030.5`, y CERO de `IEEE 1547.1`, `UL 1741`, `EN 50549` y `AS/NZS 4777`** (sonda de
+vocabulario acotado sobre los 8 ficheros, ejecutada **antes** de la primera búsqueda web).
+**Esta KB sabía cómo habla el aparato y nada sobre cómo se le permite existir.**
+
+### 🥇🥇🥇 Lo nuevo y vivo: el banco de ensayo del propio certificador (APAC)
+
+Seis repos de **`bsgip`** = *Battery Storage and Grid Integration Program* de la **ANU**, que es
+**el organismo a través del cual se certifica CSIP-AUS**. Licencias leídas por bytes, vida por
+`git ls-remote --exit-code` (rc=0 los seis):
+
+| Repo | Licencia (bytes) | ★ / forks | Push | Qué es |
+|---|---|---|---|---|
+| [bsgip/envoy](https://github.com/bsgip/envoy) | **MIT** (1.074 / 1.059 norm `aa671735a391`) | 29 / 26 | 2026-11-26 | **Servidor de utility 2030.5 / CSIP-AUS de referencia.** El vertical del plano |
+| [bsgip/cactus-test-definitions](https://github.com/bsgip/cactus-test-definitions) | **MIT** (1.074 / 1.059 `aa671735a391`) | 11 / **12** | 2026-12-07 | **Las definiciones YAML de los procedimientos de ensayo de cliente CSIP-AUS.** El procedimiento regulado, como artefacto legible por máquina y versionado |
+| [bsgip/cactus-runner](https://github.com/bsgip/cactus-runner) | **MIT** (1.074 / 1.059 `aa671735a391`) | 7 / 5 | 2026-12-08 | El ejecutor del banco de ensayo de cliente |
+| [bsgip/cactus-orchestrator](https://github.com/bsgip/cactus-orchestrator) | **MIT** (1.074 / 1.059 `aa671735a391`) | 3 / 2 | 2026-12-08 | La API de orquestación del banco |
+| [bsgip/cactus-ui](https://github.com/bsgip/cactus-ui) | **MIT** (1.062 / **1.057** `0ed5d91d38d5`) | 4 / 2 | 2026-12-07 | La interfaz de usuario del banco |
+| [bsgip/cactus-client](https://github.com/bsgip/cactus-client) | **MIT** (1.062 / **1.057** `0ed5d91d38d5`) | 2 / **7** | 2026-11-26 | Evalúa **servidores** CSIP-AUS desde la óptica de un cliente virtual |
+
+🔵 **Y el banco se depura en los dos sentidos:** SwitchDin reporta haber **pasado los 61 ensayos**
+de la suite v1.2 de servidor de utility **y haber encontrado defectos que corregir en el propio
+proyecto abierto CACTUS**. El proveedor depura el instrumento del certificador.
+
+### 🔴🔴 Lo muerto: la capa de ensayo de North America
+
+`sandialabs/svp_1547.1` (**único** repo que casa `"IEEE 1547.1"`): Apache-2.0 **por referencia**,
+714 B normalizados, push **2025-09-18**. `sunspec/svp_UL1741SA`: **sin ningún fichero de licencia**
+(404 en las 7 rutas candidatas), push **2022-09-20**, y es **`SA`**, el suplemento **superado** —
+Rule 21 de California exige **`SB`**. 📌 **La única capa de ensayo abierta de la región ensaya la
+norma que ya no aplica y no se puede incorporar.**
+
+### Series de ruido del pase 45 — #52, #53, #54, #55 (el pase 44 cerró en la **#51**; **NO REASIGNES**)
+
+Las cuatro se midieron **leyendo las rutas, no el `total_count`**, que es el instrumento que el
+pase 44 dejó nominado:
+
+- 🔴 **Serie #52 — `"50549"` = 13 repos, CERO energéticos.** El número de la norma europea de
+  conformidad mide un *super-badge* de Salesforce (`SPSGP-50549-Salesforce-Administrator`), un libro
+  de Gutenberg (`Three-Wisconsin-Cushings…__50549`) y repos de prueba. **`"EN 50549"` entrecomillado
+  da 0; el número suelto da 13 y ninguno es eléctrico.**
+- 🔴 **Serie #53 — `"1547.1"` = 12 repos, UNO energético.** El resto mide **el siglo XVI**:
+  `Histoire-de-France-1547-1572`, `The-Age-of-Elizabeth-1547-1603`, más un id de proyecto IBM
+  (`IBM-Project-15477-1659599109`) y repos de prueba de la API. **El número de la norma de ensayo es
+  un año de la historia europea.**
+- 🔴 **Serie #54 — `"PRODIST"` = 52 repos, DOS normativos.** Mide **PRODISTIK** (un sistema escolar
+  indonesio), un **ERP** (`Web-Based-ProdistERP`), una consultora peruana (`prodistec`) y un
+  apellido. **26× de curado por leer las rutas.**
+- 🔴 **Serie #55 — `"ZEREZ"` = 18 repos, UNO real.** El registro alemán de certificados de unidad
+  compite con nombres de persona (`zereza`, `zerezhka`, `zerezoya`, `zerezainab`), una cabina
+  brasileña (`Cabine-Zerezes`) y un grupo empresarial. **El único real, `the78mole/zerez-mcp`, tiene
+  9 días de vida.**
+
+📌 **Las cuatro repiten la misma lección y ya es ley de esta KB: consulta LAS PALABRAS, no el
+número ni el acrónimo.** `"EN 50549"` (0) es un dato; `"50549"` (13) es ruido disfrazado de dato.
 
 ## 2026-12-10 — pase 44 (**el primer plano de esta KB cuyo sustrato abierto lo publica el PROPIO OBLIGADO — y estuvo invisible 43 pases porque el censo se hizo siempre en inglés: `hosting capacity Netherlands` 0, `capaciteitskaart` 8, cinco de ellos Apache-2.0 del gremio de distribuidoras**; y la puerta nº 17 es la primera de ASIGNACIÓN, la única que LATAM ya convirtió en un precio)
 
