@@ -6395,3 +6395,150 @@ convierte en encargo.
 - **`G45-10` · El umbral `POR_REFERENCIA` del clasificador está ajustado a UN caso.** Con una sola
   instancia en el snapshot, el umbral (`< invariante/4`) **no está validado** y debe re-ajustarse en
   cuanto aparezca un segundo.
+
+## T323 — 🥇🥇🥇 **LA CONFORMIDAD SE CERTIFICA SOBRE UN SOFTWARE QUE NADIE REGISTRA: EL STACK ABIERTO CUENTA LA IDENTIDAD DEL EQUIPO 922 VECES Y SU VERSIÓN CERO** (pase 46, 2026-12-11)
+
+El régimen de conexión de inversores exige certificar el equipo **y** el certificado se refiere a una
+versión de firmware concreta (certificados EESS con versiones listadas, tablas de firmware mínimo de
+SMA, *bundles* de Fronius, firmware 2623495 en un certificado Victron). Pero los artefactos abiertos
+que **producen** esa evidencia no tienen el campo: sobre 739 ficheros fuente de
+`cactus-test-definitions` + `envoy` + `open-dynamic-export` (los tres **MIT**), `EndDevice` aparece
+**922** veces y `DERCapability` **240**, mientras `DeviceInformation`, `swVer`, `mfSerNum`, `mfModel`,
+`firmware` y `model variant` aparecen **0** — con control positivo por repo y control inventado a 0.
+**IEEE 2030.5 define `swVer`; nadie lo puebla.** ⇒ *«¿qué firmware pasó el ensayo?»* no se puede
+responder desde la evidencia abierta, y es la única pregunta que decide si el certificado sigue vivo
+tras una OTA. **La puerta nº 19 no está cerrada: está sin instrumentar** (`§238`, `§239`).
+
+## T324 — 🥇🥇 **EMEA, NO APAC, ES DONDE ESTE DEBER YA ES OPERATIVO — Y LO ES PORQUE HAY UNA BASE DE DATOS** (pase 46, 2026-12-11)
+
+Alemania ata el firmware al certificado de forma explícita: el **Einheitenzertifikat** de
+VDE-AR-N 4105 se refiere a un *dokumentierter Softwarestand*; si el software cambia, el organismo de
+certificación comprueba si el certificado sigue valiendo; y **si hay que re-certificar, la versión
+actualizada debe notificarse a la base de datos de Einheitenzertifikate**. Eso es un deber con
+sujeto, objeto y registro — más operativo que el régimen australiano, que opera por **listas de
+producto aprobado** y por **acuerdo de conexión**.
+📌 **Y es exactamente la lección que el pase 45 dejó escrita y este pase no aplicó: predije el
+certificado y me perdí el REGISTRO** (ver puntuación de `P3`). El valor comercial de los tres últimos
+planos de esta KB ha estado **en el registro, no en el certificado**, tres veces seguidas.
+
+## T325 — 🥇 **UN PLAZO DE CONFORMIDAD QUE FLOTA SOBRE UNA NORMA DE ENSAYO QUE AÚN NO EXISTE** (pase 46, 2026-12-11)
+
+VDE-AR-N 4105:2026-03 se publicó el **27-02-2026** y sustituye a la edición 2018-11; el periodo
+transitorio termina el **01-03-2027**. Pero para los certificados emitidos bajo la edición anterior
+el plazo **no es una fecha**: está atado a la publicación de la norma de ensayo revisada
+**DIN VDE V 0124-100**, que en marzo de 2027 previsiblemente aún no existirá, y entonces el plazo
+vence **12 meses después de que aparezca, como máximo 24 meses tras la entrada en vigor**.
+⇒ Un obligado no puede planificar su re-certificación con un calendario: **depende de la fecha de
+publicación de un documento de un tercero**. Para una propuesta, eso convierte el seguimiento de la
+publicación de normas en un entregable con valor propio. *(Fuente secundaria; `vde.com` no fue
+alcanzable — `§247`.)*
+
+## T326 — 🥇🥇 **EL REGULADOR ACEPTÓ SOFTWARE EN LUGAR DE HARDWARE DENTRO DE UN RÉGIMEN DE CONFORMIDAD** (pase 46, 2026-12-11)
+
+Caso Deye (microinversores, Alemania): los equipos de producción en serie **carecían de un relé de
+protección que sí estaba presente en las unidades certificadas**, y la **Bundesnetzagentur aprobó la
+solución propuesta por el fabricante vía actualización de firmware**. Es el punto más fuerte del
+plano: demuestra que el regulador trata el firmware como **parte sustantiva de la conformidad** —
+hasta el extremo de que puede sustituir una pieza física ausente. Si el software puede *crear*
+conformidad, el software puede *destruirla*, y eso es precisamente lo que ningún artefacto abierto
+registra (`§238`). ⚠️ **Fuente secundaria (prensa técnica alemana), no el acto administrativo. No
+citar como decisión formal sin leer el expediente** (`G46-3`).
+
+## T327 — 🥇🥇 **AUTO-AUDITORÍA: LA «INVARIANTE APACHE-2.0» DE ESTA KB NO ES UNA INVARIANTE, ES UN MODO — Y LA CONDICIÓN QUE LA GOBIERNA ES NO HABER TOCADO EL FICHERO** (pase 46, 2026-12-11)
+
+`§245`. Siguiendo la nominación nº 4 del pase 45, re-medí la claim cuantitativa más repetida de esta KB
+(`11.358` aparece **74** veces, `cfc7749b96f6` **35**, `11.357` **102**). **Primero reconstruí la
+normalización desde los propios números publicados de la KB**, para no comparar peras con manzanas:
+colapsar el espacio de cada línea, eliminar líneas vacías y añadir un salto final da **exactamente
+10.223 B** sobre `esp-idf`, el valor que la KB usa para la invariante; y *rstrip* tras quitar el
+apéndice da **10.173 B**, el otro valor que la KB registra. **Las dos cifras heredadas quedan
+identificadas.**
+
+Aplicada **sobre su propia base normalizada** a una muestra fresca de cuatro proyectos Apache-2.0
+grandes y bien gobernados:
+
+| Repo | Bytes crudos | Normalizado | ¿= 10.223? | Mecanismo |
+|---|---|---|---|---|
+| `espressif/esp-idf` | 11.358 | **10.223** | **SÍ** | apéndice intacto **y placeholders `[yyyy]` SIN sustituir** |
+| `mcu-tools/mcuboot` | 11.527 | 10.384 | no | apéndice intacto, placeholders sustituidos, texto propio añadido |
+| `balena-os/balena-engine` | 10.765 | 9.683 | no | **apéndice eliminado** |
+| `theupdateframework/python-tuf` | 9.694 | 9.102 | no | **apéndice eliminado** |
+
+**1 de 4 = 25 %.** ⚠️ **Esto NO refuta el 9/9 del pase 44: es otra muestra.** Lo que hace es
+identificar **la condición**: la invariante se cumple cuando el proyecto **no tocó el fichero** —
+mantuvo el apéndice no normativo y dejó los placeholders en blanco. 📌 **Corolario, y es la frase
+que esta flota debería llevarse: la identidad byte a byte de un fichero de licencia entre
+repositorios es evidencia de DESCUIDO, no de higiene.** Confirmado dos veces de forma independiente
+en este mismo pase (`§245`, y la segunda confirmación en `§246`).
+
+## T328 — 🔴 **LA SEGUNDA CONFIRMACIÓN, Y ES EN LA ORGANIZACIÓN QUE CERTIFICA: TRES REPOS COMPARTEN UNA PLANTILLA MIT CON EL TITULAR EN BLANCO** (pase 46, 2026-12-11)
+
+`§246`. De los cinco repos `bsgip` leídos por bytes, **tres** llevan `LICENSE.txt` byte-idéntico
+(**1.074 B / `c42abea1f899`**) cuyo encabezado es `Copyright © 2024` **seguido de nada** — el
+titular nunca se sustituyó. Los otros **dos** llevan un fichero distinto y correcto
+(**1.062 B / `43dd92800923`**, `Copyright (c) 2025 bsgip`). La API etiqueta los cinco `MIT`, y
+**sustantivamente acierta**: la concesión MIT está íntegra. Pero el control interno es
+demoledor — **es la propia organización la que publica después el fichero corregido**, luego no es
+un error tipográfico sino un **artefacto de migración**: los tres defectuosos son byte-idénticos
+*porque* están sin rellenar. Segunda industria que documenta esta causa (`automotive` `§209`, con
+`pyfar` y sus placeholders `[2020] [The pyfar developers]`).
+
+🔵 **Y una colisión de longitud entre un fichero DEFECTUOSO y uno SANO, al mismo byte exacto:**
+`c42abea1f899` (bsgip, titular vacío) y `52f742758d02` (`omari91`, `Copyright (c) 2026 Clifford
+Ondieki`, correcto) **miden los dos 1.074 B**. El pase 45 le quitó a la longitud la condición de
+identidad; este pase añade el caso que más duele: **al mismo tamaño caben la versión sana y la
+defectuosa de la misma licencia.** (`§246`)
+
+🔵 **Lo que la longitud SÍ hace, y conviene no tirarlo:** separa la **clase**. Banda MIT medida
+1.062–1.074 B (n=7), banda Apache-2.0 9.694–11.527 B (n=4); hueco entre bandas **8.620 B**, ratio
+**9,03×**. **El tamaño distingue la clase de licencia con holgura y la identidad del fichero en
+absoluto.**
+
+## T329 — 🔴🔴 **MUERTE DE INSTRUMENTO: `curl` YA NO DISTINGUE UNA PÁGINA VIVA DE UNA MUERTA, Y EL CONTROL INVENTADO LO PRUEBA** (pase 46, 2026-12-11)
+
+`§247`. Los ocho hosts no-GitHub consultados devolvieron **`000`** con
+`connect_rejected, HTTP 403 (this session's network settings don't allow this host)`:
+`cleanenergycouncil.org.au`, `energy.vic.gov.au`, `powercor.com.au`, `energex.com.au`, `vde.com`,
+`registro.inmetro.gov.br`, `elevate.energy`. **Y el control inventado
+(`cleanenergycouncil.org.au/this-page-does-not-exist-zqvx`) devolvió el MISMO `000`.** ⇒ **un `000`
+no transporta ninguna información**: no se puede verificar ni refutar una URL no-GitHub desde esta
+sesión. `WebFetch` confirmó por otra vía (`ENOTFOUND` en los dos intentos).
+
+**Lo que SÍ sigue funcionando, y es la vía que hay que usar:** `git ls-remote` (15/15 `rc=0`, dos
+controles inventados `rc=128`) y **`raw.githubusercontent.com`** (13 licencias leídas con HTTP 200).
+⇒ **La existencia de un repo y el contenido de un fichero se verifican; una página web no.**
+**Decimoséptimo pase consecutivo sin fuente primaria**, y el primero en que el fallo es de
+**política de red de la sesión**, no de DNS. ⚠️ **Toda cita regulatoria de este pase es secundaria y
+está etiquetada como tal en el sitio donde se usa.**
+
+## T330 — 🔵 **LA DEMANDA DE IA SIGUE SIENDO EL MOTOR DEL SECTOR, Y EN ESTE PLANO APARECE COMO PRESIÓN SOBRE EL PROCEDIMIENTO** (pase 46, 2026-12-11)
+
+El contexto macro no cambió de dirección y se re-confirma: la IEA describe una carrera por
+electricidad, conexiones de red, chips y capital; la EIA proyecta el consumo eléctrico de EEUU de
+**4.195** a **4.268 TWh** entre 2025 y 2026; USEA proyecta crecimiento de demanda del **1,2 % en
+2026** y **3,3 % en 2027**; FERC ordenó en junio de 2026 a seis RTO/ISO acelerar la integración de
+grandes consumidores. La Comisión Europea publicó el **3 de junio de 2026** su *Strategic Roadmap for
+Digitalisation and AI in the Energy Sector* (comunicación, **no** legislación; ~**75 M€** asignados a
+IA en energía) y propuso el **17 de julio de 2026** modificar el Reglamento del Mercado Eléctrico.
+**Conexión con este plano:** cuanta más prisa hay por conectar equipo, más caro sale que el régimen
+de conformidad no sepa qué software corre lo ya conectado — **la deuda que `§238` mide se paga en el
+momento de mayor presión de conexión de la historia del sector.**
+
+## T331 — 🔴 **HUECOS DECLARADOS DEL PASE 46 — que no se confundan con cobertura** (pase 46, 2026-12-11)
+
+| Hueco | Qué falta | Coste de cerrarlo |
+|---|---|---|
+| `G46-1` | **Ninguna fuente primaria.** Todo lo regulatorio de este pase es secundario (blogs de distribuidoras, prensa técnica, guías de certificadores). 17º pase consecutivo | Red: hay que permitir los hosts en la sesión |
+| `G46-2` | **IEEE 2030.5 e IEEE 1547-2018 no leídos en su texto.** Que `DeviceInformation` lleve el campo `swVer` lo afirmo **por práctica del protocolo, no leyendo la norma** (es de pago) | Precio de IEEE 2030.5 sin obtener |
+| `G46-3` | **El caso Deye está en prensa, no en el expediente** de la Bundesnetzagentur. La frase «el regulador aceptó firmware en vez de hardware» descansa en una fuente secundaria | Una lectura del acto administrativo |
+| `G46-4` | **`SA TS 5573:2025` no leído**: es el perfil que Victoria exige desde el 01-11-2026 y no sé si contiene cláusula de versión de firmware | Norma de pago (Standards Australia) |
+| `G46-5` | **No ejecuté el banco `cactus-runner`.** Medí el CONTENIDO de las definiciones de ensayo, no su ejecución; que `swVer` no aparezca en el código no prueba que el certificador no lo apunte **fuera** del repo | `uv sync` + una ejecución contra `envoy` |
+| `G46-6` | **Japón y China: TERCER pase consecutivo sin medir** (heredado `G45-5`, sin cerrar) | Dos búsquedas en japonés y chino |
+| `G46-7` | **Chile: cuarto intento pendiente** (heredado `G45-4`, sin cerrar) | Una búsqueda |
+| `G46-8` | **`EN 50549` re-censado sólo en ALEMÁN** (heredado `G45-9`, cerrado **a un tercio**): el alemán dio el mejor hallazgo del pase (`T324`); **francés y neerlandés siguen sin medir** | Dos búsquedas |
+| `G46-9` | **El registro INMETRO no se abrió**: sé que existe y que registra cambios a nivel de MODELO porque lo dicen los resultados de búsqueda, pero `registro.inmetro.gov.br` es inalcanzable (`§247`). **No sé si es consultable por máquina**, que es justo lo que decide la receta `Receta 189` | Red |
+| `G46-10` | **No medí el inventario de `fwupd` por dentro.** Lo clasifico como «sabe qué versión corre cada equipo» por su descripción y función conocida, **no** por lectura de su modelo de datos | Un clon y un `grep` |
+| `G46-11` | **El informe FINOS/Linux Foundation 2026 sigue sin leer** — heredado *fleet-wide*, 16 pases | Una lectura |
+
+🔵 **NINGÚN TIPO DE PUERTA NUEVO: la nº 19 es una puerta de MANTENIMIENTO, y es la primera de esta
+serie que no se abre ni con dinero ni con permiso, sino con un CAMPO QUE NADIE ESCRIBIÓ.**

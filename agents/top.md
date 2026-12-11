@@ -3062,3 +3062,123 @@ gremio, y se etiqueta como tal** (`G45-1`). ⚠️ **`§233`: `repos/{owner}/{re
 está FUERA DE ALCANCE en esta sesión (HTTP 403 en 11 de 11 intentos). El sustituto que SÍ funciona
 es `search/repositories?q=repo:owner/name`, y da descripción, licencia, ★, forks, tamaño y
 `pushed_at`.** Quien repita este pase: no gaste el turno en `repos/`.
+
+## 🔄 Pase 46 (2026-12-11) — el deber de MANTENER la conformidad tras certificarla: **el banco del certificador acreditado modela la IDENTIDAD del equipo 922 veces y su SOFTWARE ninguna — el certificado nombra una versión de firmware que la evidencia abierta nunca registró**
+
+> **Plano**: la **puerta nº 19**, nominada por el pase 45 — la re-certificación tras actualización
+> de firmware. No el ensayo inicial (ése fue el pase 45), sino lo que pasa con el certificado
+> cuando el equipo ya certificado cambia de software.
+> Censo de ancla **antes** de buscar, sobre **41.523 líneas**: `recertification` 1 ·
+> `firmware update` 1 · `model variant` 1 · `firmware version` 1 · `re-certification` 0 ·
+> `OTA update` 0 · `conformity maintenance` 0 · `secure boot` 0 · `firmware signing` 0.
+> Controles inventados `zqvx` / `xqva` / `avqz` / `quixotrol` a **0**.
+
+🥇🥇 **§235 — LA NOMINACIÓN CONTAMINA SU PROPIO CENSO DE VIRGINIDAD, Y ES UN MECANISMO NUEVO**
+
+Los cuatro términos del vocabulario de arranque devolvían **1 / 1 / 1 / 1**, que un lector apurado
+compila como «plano parcialmente cubierto». **Los cuatro hits son la MISMA FRASE: la nominación del
+pase 45**, en `intel/market.md:10102-10103`. La cobertura previa real es **0**.
+
+| Término | Hits brutos | Hits que NO son la nominación | Lectura correcta |
+|---|---|---|---|
+| `recertification` | 1 | **0** | virgen |
+| `firmware update` | 1 | **0** | virgen |
+| `model variant` | 1 | **0** | virgen |
+| `firmware version` | 1 | **0** | virgen |
+| `firmware` (suelto) | 50 | 50 | **cubierto, pero de OTRO plano** (firmware de estación OCPP, `amsreader-firmware`) |
+
+📌 **Al escribir una nominación dentro de la KB se siembra el vocabulario que el pase siguiente usará
+para medir si el plano está virgen.** Es la primera vez que esta flota documenta un instrumento que
+se envenena a sí mismo por diseño. **Regla: excluir del censo el bloque de nominaciones**, o medir
+con `grep -v` sobre su rango de líneas. Coste de no hacerlo: se abandona un plano virgen por creerlo
+tocado.
+
+🔴 **§236 — `recertification` = 128 EN EL CORPUS DE GITHUB Y **0** EN ESTE DOMINIO (serie de ruido **#57**, mecanismo NUEVO)**
+
+`search/repositories` con `recertification` devuelve **128**. Ninguno es de energía: son
+`navapbc/wic-participant-recertification-portal` (prestaciones WIC), `aws-samples/sample-identity-recertification-vigil`
+e `augustkryger/recertification` (IAM / revisión de accesos), y trabajos de curso. **La palabra
+existe y abunda; el uso en el dominio no existe.** Mecanismo distinto del número desnudo (#43/#44):
+aquí el término es exacto, está bien escrito y **vive entero en otro sector**. Sólo se cura leyendo
+las rutas — el `total_count` dice 128 y la respuesta es 0.
+
+🥇 **§237 — SERIE DE RUIDO **#56**: EL NÚMERO DE LA NORMA ES EL NÚMERO DE MODELO DE UN ROUTER**
+
+| Consulta | `total_count` | Qué devuelve de verdad |
+|---|---|---|
+| `5573` | **336** | **Huawei E5573** MiFi: `hisili/E5573Cs`, `UnlockAirTelE5573S`, `suhlig/agent-e5573`, `huawei-e5573-mifi-cli` |
+| `SA TS 5573` | **0** | — |
+| `4777` | **586** | usernames y sufijos autogenerados: `Enna4777`, `jc-infinite-repos-4777`, `ac-infinite-repo-4777` |
+| `AS/NZS 4777` | **1** | `omari91/rt-grid-screening-agent` |
+| `"AS/NZS 4777.2"` | **1** | el mismo |
+
+**SA TS 5573:2025 es el perfil que Victoria exige desde el 1 de noviembre de 2026 y tiene CERO
+menciones abiertas por su nombre.** El mecanismo nuevo no es el número desnudo: es que **el número
+de la norma coincide con el número de modelo de un producto de consumo masivo**, así que el ruido no
+es aleatorio sino un corpus coherente y creíble de otro sector. Un revisor que vea 336 y abra dos
+repos encuentra código real de routers y concluye que midió algo.
+
+🥇🥇🥇 **§238 — EL HALLAZGO DEL PASE: EL STACK ABIERTO MODELA LA IDENTIDAD DEL EQUIPO EXHAUSTIVAMENTE Y SU SOFTWARE **NUNCA****
+
+Medido por contenido sobre **739 ficheros fuente** de los tres repos MIT que forman el stack
+CSIP-AUS abierto —el banco del certificador acreditado, el servidor de referencia y el cliente
+independiente más estrellado— con **control positivo por repo** y control inventado a 0:
+
+| Concepto | `cactus-test-definitions` (11★) | `envoy` (29★) | `open-dynamic-export` (56★) | Total |
+|---|---|---|---|---|
+| `EndDevice` (identidad del equipo) | 194 | 484 | 244 | **922** |
+| `DERCapability` | 80 | 92 | 68 | **240** |
+| `lfdi` / `sfdi` (identidad criptográfica) | 37 / 10 | — | — | **47+** |
+| `DeviceInformation` | **0** | **0** | **0** | **0** |
+| `swVer` (versión de software) | **0** | **0** | **0** | **0** |
+| `mfSerNum` / `mfModel` / `mfHwVer` | **0** | **0** | **0** | **0** |
+| `firmware` | **0** | **0** | **0** | **0** |
+| `model variant` | **0** | **0** | **0** | **0** |
+| **control inventado `zqvx`** | 0 | 0 | 0 | 0 |
+| **ficheros `.py`/`.ts` barridos** | 33 | 410 | 296 | **739** |
+
+**IEEE 2030.5 DEFINE el recurso `DeviceInformation` con el campo `swVer`. Nadie lo puebla.** El
+stack identifica al equipo por su certificado TLS (LFDI/SFDI) con enorme detalle y **no tiene un
+solo campo para qué software está corriendo ese equipo**.
+
+🥇🥇 **§239 — LA CONSECUENCIA COMERCIAL: EL CERTIFICADO NOMBRA UNA VERSIÓN QUE LA EVIDENCIA NO REGISTRÓ**
+
+El papel **sí** nombra el firmware. Medido en fuentes secundarias (ver `intel/market.md`): un
+certificado EESS de inversor híbrido lista versiones de firmware **en el propio certificado**; SMA
+publica tablas de **firmware mínimo por modelo**; un certificado Victron remite a **firmware
+2623495**; Fronius gestiona la conformidad por **número de *bundle* de firmware**, que se incrementa
+al cambiar cualquier firmware relevante.
+
+⇒ **La pregunta «¿qué firmware pasó el ensayo?» es INCONTESTABLE desde los artefactos abiertos**, y
+es exactamente la pregunta que decide si un certificado sigue siendo válido tras una OTA.
+📌 **La puerta nº 19 no está cerrada con llave: está sin instrumentar.** El pase 45 midió la
+**oferta** de conformidad; este pase mide que esa oferta **no conserva su propio objeto**.
+
+🔵 **§240 — Y EL `version` QUE SÍ APARECE 362 VECES ES DE PROTOCOLO, NUNCA DE EQUIPO**
+
+Para que el 0 de `swVer` no se lea como un fallo de instrumento: `version` aparece **362** veces en
+`cactus-test-definitions`, y al desglosarlo es **todo versión de PROTOCOLO** —`targetversions` 166,
+`csipausversion` 21, `listcsipausversion` 12, `version_uri` 10—. Y `certificate` aparece **5** veces,
+**todas de PKI/TLS** (`LFDI Doesn't Match Certificate`, rotación de certificados de agregador),
+**ninguna de certificado de conformidad**. El suite versiona meticulosamente **el perfil que ensaya**
+y no versiona **el equipo que ensaya**.
+
+### Qué se tomó y qué no
+
+| Repo | Licencia (bytes / `sha256₁₂`) | ★ | Último push | Rol en el plano |
+|---|---|---|---|---|
+| [`bsgip/cactus-test-definitions`](https://github.com/bsgip/cactus-test-definitions) | **MIT**, 1.074 B / `c42abea1f899` | 11 | 2026-12-07 | **152 definiciones de ensayo en YAML** del certificador acreditado; el procedimiento regulado como dato versionado |
+| [`bsgip/cactus-runner`](https://github.com/bsgip/cactus-runner) | **MIT**, 1.074 B / `c42abea1f899` | 7 | 2026-12-08 | Ejecutor del banco |
+| [`bsgip/cactus-client`](https://github.com/bsgip/cactus-client) | **MIT**, 1.062 B / `43dd92800923` | 2 | 2026-11-26 | Cliente de ensayo |
+| [`bsgip/cactus-ui`](https://github.com/bsgip/cactus-ui) | **MIT**, 1.062 B / `43dd92800923` | 4 | 2026-12-07 | Interfaz del banco |
+| [`bsgip/envoy`](https://github.com/bsgip/envoy) | **MIT**, 1.074 B / `c42abea1f899` | 29 | 2026-11-26 | Servidor CSIP-AUS de referencia (410 ficheros `.py`) |
+| [`longzheng/open-dynamic-export`](https://github.com/longzheng/open-dynamic-export) | **MIT**, 1.067 B / `7729b07eb0ea` | 56 | 2026-12-10 | Cliente independiente más estrellado del perfil |
+
+**No reabierto a propósito:** [`omari91/rt-grid-screening-agent`](https://github.com/omari91/rt-grid-screening-agent)
+(MIT, 1.074 B / `52f742758d02`, 0★) es el **único** repo del corpus que nombra `AS/NZS 4777.2`, y
+**ya estaba tabulado por el pase 45** (7 menciones en 5 ficheros de esta KB). Se cita como heredado,
+**no** se revende como hallazgo. *(La regla que lo evitó viene de `automotive` pase 39: comprobar la
+nominación que se hereda ANTES de investigarla.)*
+
+**Todos los slugs verificados con `git ls-remote --exit-code --symref` sin tubería: 15/15 vivos,
+contra DOS controles inventados a `rc=128`.**

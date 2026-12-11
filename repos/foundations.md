@@ -3907,3 +3907,61 @@ ejecutado y es re-ejecutable en `compose/code/p45-licence-class/`.
 de la MISMA organización y el MISMO programa** — `LICENSE.txt` que empieza «The MIT License (MIT)»
 (1.059 B norm) en cuatro repos, y `LICENSE` que empieza «MIT License» (1.057 B norm) en dos. **La
 «constante MIT de la flota» no es constante ni dentro de un solo dueño.**
+
+## 🔄 Pase 46 (2026-12-11) — la capa fundacional del deber de MANTENER la conformidad: **las primitivas de actualización son Apache-2.0 y enormes; los dos que gestionan la CAMPAÑA sobre una flota son copyleft — y ninguno de los siete sabe nada de conformidad**
+
+> **Plano**: la puerta nº 19 — re-certificación tras actualización de firmware.
+> La pregunta fundacional de este plano no es «¿se puede actualizar un equipo?» (se puede, y muy
+> bien), sino **«¿queda constancia de qué quedó instalado, de forma que un certificado pueda
+> referirse a ello?»**.
+
+🥇 **§241 — LA ASIMETRÍA DE ESTE PLANO NO ES EMITIR : CONFORMAR, ES **ENTREGAR : CONSTAR****
+
+| Capa | Madurez | Licenciamiento | Veredicto |
+|---|---|---|---|
+| **Entrega** (firmar, arrancar, verificar, desplegar un binario) | **Altísima**: 41.459 ★ en cinco proyectos | **Permisivo**: Apache-2.0 ×5 | Existe, se puede tomar **tal cual** |
+| **Campaña** (gestionar la actualización sobre una flota, con rollback y estado por equipo) | Alta | **Copyleft**: LGPL-2.1 y EPL-2.0 | Existe y **hay que envolverlo, no enlazarlo** |
+| **Constancia de conformidad** (atar la versión instalada a un certificado) | **Nula** | — | **No existe: 0 repos** |
+
+La capa que falta **no es la difícil**. Es un campo, un registro y una firma. Lo notable es que la
+capa de entrega la resolvió la industria embarcada hace una década y **nadie tendió el puente de
+cinco metros hasta el régimen de conformidad que la norma ya exige**.
+
+🔴 **§242 — Y EL PUENTE QUE FALTA ES PRECISAMENTE DONDE EL LICENCIAMIENTO SE PONE HOSTIL**
+
+Los dos proyectos que **sí** modelan «qué versión corre cada equipo de una flota» —el estado que un
+régimen de re-certificación necesita— son **los dos no permisivos**. `fwupd` (LGPL-2.1, 4.259★)
+mantiene el inventario de versiones por dispositivo; `hawkbit` (EPL-2.0, 620★) es un gestor de
+campañas de actualización con estado por equipo. **Para Globant eso significa que el componente más
+cercano al entregable es el que no se puede enlazar**, y la ruta limpia es tomar las primitivas
+Apache-2.0 y escribir la capa de constancia, que es poca.
+
+### La base medida
+
+| Repo | Licencia (bytes / `sha256₁₂`) | ★ | Rama por defecto | Último push | Por qué está en la base |
+|---|---|---|---|---|---|
+| [`espressif/esp-idf`](https://github.com/espressif/esp-idf) | **Apache-2.0**, 11.358 B / `cfc7749b96f6` | 19.731 | `master` | 2026-12-09 | SDK del SoC que llevan dentro muchos inversores y *dataloggers*; OTA de serie |
+| [`zephyrproject-rtos/zephyr`](https://github.com/zephyrproject-rtos/zephyr) | **Apache-2.0** | 17.318 | `main` | 2026-12-11 | RTOS con gestor de arranque y actualización integrados |
+| [`mcu-tools/mcuboot`](https://github.com/mcu-tools/mcuboot) | **Apache-2.0**, 11.527 B / `864381641199` | 2.231 | `main` | 2026-12-11 | **El gestor de arranque seguro de referencia**: firma, verifica y revierte la imagen |
+| [`theupdateframework/python-tuf`](https://github.com/theupdateframework/python-tuf) | **Apache-2.0**, 9.694 B / `d3174ad63e72` | 1.733 | `develop` | 2026-12-07 | TUF: metadatos firmados sobre **qué versión es la buena**; la pieza más cercana a «constancia» |
+| [`balena-os/balena-engine`](https://github.com/balena-os/balena-engine) | **Apache-2.0**, 10.765 B / `7c87873291f2` | 746 | `release/v25.0` | 2026-12-11 | Motor de contenedores para equipo embarcado con actualización atómica |
+| [`fwupd/fwupd`](https://github.com/fwupd/fwupd) | ⚠️ **LGPL-2.1**, 90.719 KB | 4.259 | `main` | 2026-12-11 | **Inventario de versión por dispositivo** — la pieza que el plano necesita, con la licencia que estorba |
+| [`eclipse-hawkbit/hawkbit`](https://github.com/eclipse-hawkbit/hawkbit) | ⚠️ **EPL-2.0**, 14.198 B / `0becf16567be` | 620 | `master` | 2026-12-11 | Campañas de actualización con estado por equipo |
+| [`RIOT-OS/RIOT`](https://github.com/RIOT-OS/RIOT) | ⚠️ **LGPL-2.1**, 26.526 B / `20c17d8b8c48` | 5.854 | `master` | 2026-12-11 | **La implementación de referencia de SUIT (RFC 9019/9124)** — y es copyleft |
+
+**8 filas, 8 repos reales, 8 slugs verificados vivos con `git ls-remote` (`rc=0`), 7 licencias
+leídas POR BYTES** (de `zephyr` se publica etiqueta y no byte-read: no se leyó, y se dice).
+Ramas por defecto resueltas con `--symref`: **4 de 8 no son `main`**.
+
+🔵 **§243 — SUIT: EL ESTÁNDAR QUE RESOLVERÍA ESTE PLANO LLEVA **OCHO AÑOS** EN BORRADOR**
+
+El grupo IETF SUIT especifica exactamente el objeto que falta: un **manifiesto firmado** que declara
+qué imagen debe correr un equipo. `RFC 9019` (arquitectura) y `RFC 9124` (modelo de información)
+**sí** son RFC publicadas, pero **el formato del manifiesto sigue siendo `draft-ietf-suit-manifest`**
+— el borrador **37** aparece fechado en junio de 2026, y el hilo de borradores va de 2022 a 2026.
+La única implementación abierta que los resultados nombran es la de **RIOT**, cuyo *wiki* describe
+una versión temprana (`suit-cbor-manifest-01`) y **está LGPL-2.1**.
+⇒ **No hay implementación permisiva de SUIT que tomar.** Para un entregable, la ruta es
+`python-tuf` (Apache-2.0, metadatos firmados, maduro) **en vez de** esperar a SUIT.
+*(Fuente secundaria: resultados de búsqueda sobre `datatracker.ietf.org`; `ietf.org` **no** fue
+alcanzable desde esta sesión — ver `§247`.)*

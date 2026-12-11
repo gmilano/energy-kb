@@ -1,0 +1,117 @@
+{
+  "_note": "Snapshot FIJADO del pase 46 (2026-12-11), p1083. TODA constante medida vive aqui y NINGUNA en el codigo, para que una mutacion tenga un solo sitio donde morder. Sin red: los ficheros de licencia estan commiteados en licences/.",
+  "pase": 46,
+  "pass_id": "p1083",
+  "measured_utc": "2026-12-11",
+
+  "kb_inherited_claims": {
+    "_note": "Cifras que esta KB ya afirmaba antes del pase 46, y que este harness re-mide.",
+    "raw_canonical_bytes": 11358,
+    "raw_canonical_sha12": "cfc7749b96f6",
+    "normalized_invariant_bytes": 10223,
+    "appendix_stripped_rstrip_bytes": 10173,
+    "raw_canonical_assertions_in_kb": 74,
+    "raw_canonical_sha_assertions_in_kb": 35,
+    "pase44_invariant_claim": "9/9"
+  },
+
+  "licence_files": [
+    {"file":"apache_esp-idf.txt","repo":"espressif/esp-idf","api_label":"Apache-2.0","klass":"apache","raw":11358,"sha12":"cfc7749b96f6","appendix_present":true,"placeholders_unsubstituted":true},
+    {"file":"apache_mcuboot.txt","repo":"mcu-tools/mcuboot","api_label":"Apache-2.0","klass":"apache","raw":11527,"sha12":"864381641199","appendix_present":true,"placeholders_unsubstituted":false},
+    {"file":"apache_python-tuf.txt","repo":"theupdateframework/python-tuf","api_label":"Apache-2.0","klass":"apache","raw":9694,"sha12":"d3174ad63e72","appendix_present":false,"placeholders_unsubstituted":false},
+    {"file":"apache_balena-engine.txt","repo":"balena-os/balena-engine","api_label":"Apache-2.0","klass":"apache","raw":10765,"sha12":"7c87873291f2","appendix_present":false,"placeholders_unsubstituted":false},
+    {"file":"mit_bsgip-empty-holder.txt","repo":"bsgip/cactus-test-definitions","api_label":"MIT","klass":"mit","raw":1074,"sha12":"c42abea1f899","holder_named":false},
+    {"file":"mit_bsgip-corrected.txt","repo":"bsgip/cactus-ui","api_label":"MIT","klass":"mit","raw":1062,"sha12":"43dd92800923","holder_named":true},
+    {"file":"mit_open-dynamic-export.txt","repo":"longzheng/open-dynamic-export","api_label":"MIT","klass":"mit","raw":1067,"sha12":"7729b07eb0ea","holder_named":true},
+    {"file":"mit_rt-grid-screening.txt","repo":"omari91/rt-grid-screening-agent","api_label":"MIT","klass":"mit","raw":1074,"sha12":"52f742758d02","holder_named":true}
+  ],
+
+  "shared_licence_file_repos": {
+    "_note": "Repos bsgip que comparten el MISMO LICENSE.txt byte-identico con el titular SIN rellenar.",
+    "sha12": "c42abea1f899",
+    "repos": ["bsgip/cactus-test-definitions","bsgip/cactus-runner","bsgip/envoy"],
+    "corrected_sibling_sha12": "43dd92800923",
+    "corrected_sibling_repos": ["bsgip/cactus-client","bsgip/cactus-ui"]
+  },
+
+  "github_census": {
+    "_note": "search/repositories, UNA consulta por termino, nunca un OR. Leidas las rutas antes de creer el total_count.",
+    "plane_terms_expected_zero": {
+      "inverter firmware certificate": 0,
+      "inverter recertification": 0,
+      "firmware conformity": 0,
+      "CSIP-AUS firmware": 0,
+      "grid code firmware compliance": 0,
+      "SA TS 5573": 0,
+      "AS4777": 0
+    },
+    "positive_controls_expected_nonzero": {
+      "inverter firmware": 163,
+      "firmware certificate": 83,
+      "firmware update compliance": 6,
+      "recertification": 128,
+      "CSIP-AUS": 16,
+      "inverter": 22224
+    },
+    "invented_controls_expected_zero": {
+      "quixotrol inverter firmware": 0,
+      "zqvx firmware certificate": 0
+    },
+    "domain_displaced": {
+      "_note": "recertification: la palabra abunda y NINGUN hit es de energia (serie de ruido #57).",
+      "term": "recertification",
+      "total_count": 128,
+      "in_domain_count": 0
+    },
+    "model_number_collision": {
+      "_note": "serie de ruido #56: el numero de la norma es el numero de modelo de un router Huawei.",
+      "bare_number": "5573", "bare_total": 336,
+      "named_standard": "SA TS 5573", "named_total": 0
+    }
+  },
+
+  "code_census": {
+    "_note": "Medido por contenido sobre los tres repos MIT del stack CSIP-AUS, con control positivo POR REPO y control inventado por repo.",
+    "repos": [
+      {"repo":"bsgip/cactus-test-definitions","source_files":33,"EndDevice":194,"DERCapability":80,"DeviceInformation":0,"swVer":0,"mfSerNum":0,"firmware":0,"model_variant":0,"invented_zqvx":0},
+      {"repo":"bsgip/envoy","source_files":410,"EndDevice":484,"DERCapability":92,"DeviceInformation":0,"swVer":0,"mfSerNum":0,"firmware":0,"model_variant":0,"invented_zqvx":0},
+      {"repo":"longzheng/open-dynamic-export","source_files":296,"EndDevice":244,"DERCapability":68,"DeviceInformation":0,"swVer":0,"mfSerNum":0,"firmware":0,"model_variant":0,"invented_zqvx":0}
+    ],
+    "protocol_version_breakdown": {
+      "_note": "Las 362 apariciones de 'version' en cactus-test-definitions son de PROTOCOLO, no de equipo.",
+      "total_version_hits": 362,
+      "targetversions": 166, "csipausversion": 21, "listcsipausversion": 12, "version_uri": 10,
+      "certificate_hits": 5, "certificate_hits_that_are_conformity": 0
+    }
+  },
+
+  "kb_anchor_census": {
+    "_note": "Censo sobre la KB ANTES de la primera busqueda. Los 4 terminos del vocabulario de arranque devolvian 1 y los 4 hits eran la frase de la nominacion misma.",
+    "kb_lines": 41523,
+    "terms_raw": {"recertification":1,"firmware update":1,"model variant":1,"firmware version":1},
+    "terms_excluding_nomination_block": {"recertification":0,"firmware update":0,"model variant":0,"firmware version":0},
+    "unrelated_firmware_hits": 50
+  },
+
+  "liveness": {
+    "_note": "git ls-remote --exit-code --symref, sin tuberia.",
+    "slugs_checked": 15, "slugs_live": 15,
+    "invented_controls_checked": 2, "invented_controls_rc128": 2,
+    "default_branch_not_main": 5
+  },
+
+  "expected_derived": {
+    "_note": "Conclusiones que el script DEBE re-derivar desde lo de arriba. Si una mutacion cambia un dato, estas fallan.",
+    "normalized_invariant_holds": 1,
+    "normalized_invariant_total": 4,
+    "mit_band_min": 1062, "mit_band_max": 1074,
+    "apache_band_min": 9694, "apache_band_max": 11527,
+    "band_gap_bytes": 8620,
+    "band_ratio_2dp": 9.03,
+    "length_collision_bytes": 1074,
+    "total_EndDevice": 922,
+    "total_DERCapability": 240,
+    "total_source_files": 739,
+    "total_swVer": 0
+  }
+}

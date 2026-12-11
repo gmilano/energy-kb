@@ -10,6 +10,43 @@ updated: 2026-12-11
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🔄 Qué cambió el 2026-12-11 — pase 46 (el plano del **deber de MANTENER la conformidad tras certificarla**: la **puerta nº 19**, y la primera de la serie que no se abre con dinero ni con permiso sino con **un campo que nadie escribió**)
+
+**El hallazgo.** El stack abierto que ensaya y opera inversores bajo CSIP-AUS modela la **identidad**
+del equipo con enorme detalle y su **software** nunca: sobre **739 ficheros fuente** de tres repos
+**MIT** —el banco del certificador acreditado, el servidor de referencia y el cliente independiente
+más estrellado— `EndDevice` aparece **922** veces y `DERCapability` **240**, mientras
+`DeviceInformation`, `swVer`, `mfSerNum`, `mfModel`, `firmware` y `model variant` aparecen **0**
+(control positivo por repo, control inventado a 0). **IEEE 2030.5 define el campo; nadie lo puebla.**
+Y el certificado de papel **sí** nombra una versión de firmware. ⇒ *«¿qué firmware pasó el ensayo?»*
+es **incontestable desde la evidencia abierta** (`§238`, `§239`).
+
+**El giro regional, y contradice lo que predije:** **EMEA, no APAC, es donde este deber ya es
+operativo — porque hay una BASE DE DATOS.** Alemania ata el Einheitenzertifikat a un
+*dokumentierter Softwarestand* y obliga a **notificar al registro** la versión re-certificada
+(`T324`). Es la tercera vez consecutiva en esta KB que **el valor comercial está en el registro y no
+en el certificado**, y la segunda vez que se predice el certificado y se pierde el registro.
+
+**Lo más fuerte del plano:** la **Bundesnetzagentur aceptó una actualización de firmware como
+remedio de un relé de protección físicamente ausente** en producción en serie (caso Deye). Si el
+software puede *crear* conformidad, puede *destruirla* — y eso es exactamente lo que ningún artefacto
+abierto registra (`T326`).
+
+**Auto-auditoría:** la «invariante Apache-2.0» de esta KB **no es una invariante, es un modo**, y la
+condición que la gobierna es **no haber tocado el fichero**; de paso queda **reconstruida la
+normalización** (10.223 B y 10.173 B identificadas) y, con ella, el corolario que cambia cómo se lee
+un `sha256` de licencia: **la identidad byte a byte entre repos es evidencia de DESCUIDO, no de
+higiene** (`T327`, `T328`).
+
+**Instrumentos:** `curl` **murió** como verificador — ocho hosts rechazados por la política de red y
+**el control inventado devolvió el mismo `000`** (`§247`). Siguen vivos `git ls-remote` (15/15) y
+`raw.githubusercontent.com` (13 licencias leídas). **Decimoséptimo pase sin fuente primaria.**
+
+**Predicciones selladas** (`compose/predictions_pase46.md`, 2.913 B / `5033dab01990`, sellado
+15:35:06Z antes de la primera búsqueda): **dos cumplen con fuerza (`P1`, `P6`), una queda partida
+(`P2`), tres fallan (`P3` en su cláusula principal, `P4`, `P5`)** — y **la cláusula de
+inmedibilidad acertó**, que es lo mejor del sobre.
+
 ## 🧪 Qué cambió el 2026-12-11 — pase 45 (el plano del **deber de ENSAYAR el equipo antes de conectarlo**: la **puerta nº 18**, la puerta de ENSAYO, y la primera en 45 pases que se abre porque **el certificador acreditado publicó su propio banco de ensayo bajo MIT**)
 
 **El plano.** El pase 44 midió el deber de *tramitar* la conexión. Éste mide el deber anterior: el
@@ -1986,6 +2023,29 @@ Leer las dos antes de embarcarlo.
 
 ⚠️ **`G45-2`: no se inspeccionó por dentro ninguno de los dos bancos.** Se leyó licencia y metadato;
 **no** si sus *scripts* cubren los ensayos de la edición `1547.1-2020` o sólo de la anterior.
+
+#### 🆕 Pase 46 (2026-12-11) — North America · el deber de MANTENER la conformidad: **no hay registro ni notificación, hay LISTAS POR UTILITY y la re-confirmación escrita del fabricante — y el plazo duro que llega es de RIDE-THROUGH, que se arregla con firmware**
+
+- **Forma del deber:** la región **no** tiene base de datos de certificados ni obligación de
+  notificar una re-certificación. El alcance se gestiona con **listas por utility** (p. ej. la lista
+  de *advanced legacy equipment* de Hawaiian Electric) y, cuando un *update* de campo cambia la
+  curva volt-var o la tabla de disparo, con **re-confirmación escrita del fabricante**.
+- **Vía de ensayo:** **UL 1741 Supplement SB** como procedimiento para las funciones avanzadas de
+  **IEEE 1547-2018**. Se registran revisiones de UL 1741 fechadas **21-05-2026** y **14-08-2026**
+  (sin confirmar qué cambió en cada una). **No se encontró vía de certificación UL para IEEE 2800**
+  a 2026.
+- **El plazo duro:** **NERC PRC-029-1**, aprobada vía **Orden FERC 909** (24-07-2025), **efectiva el
+  01-10-2026**; requisitos de diseño para recursos **no-BES** hacia **01-01-2027** (o la fecha
+  efectiva, la que sea posterior). Un recurso basado en inversores que no aguante la perturbación
+  como especifica la norma queda **fuera de cumplimiento** — y la vía práctica de arreglo es
+  **firmware**, lo que mete a esta región de lleno en el plano aunque no tenga registro.
+- **Límite de alcance que conviene decir en una propuesta:** un certificado UL 1741 SB **sobre el
+  inversor no hace conforme a la planta en su punto de interconexión**.
+- **Oportunidad:** `Receta 190` — comprobador de **alcance** de certificado por utility, con el
+  expediente de re-confirmación del fabricante como adjunto.
+- ⚠️ **Todo lo anterior es secundario** (blogs de proveedor, guías de certificadores, resúmenes de
+  despacho). los registros del sector (NERC, FERC, UL) **no fueron alcanzables** (`§247`).
+  **Verificar con el NRTL emisor antes de contractualizar** (`G46-1`).
 
 ### EMEA
 
@@ -4198,6 +4258,38 @@ demostró que un censo monolingüe borra al obligado regional. **No se probó `N
 `Konformitätsnachweis` ni `certificat de conformité`.** El cero es citable como «no hay repo que lo
 nombre así», **no** como «no existe código europeo».
 
+#### 🆕 Pase 46 (2026-12-11) — EMEA · el deber de MANTENER la conformidad: **la región MÁS operativa del plano, y lo es porque Alemania tiene una BASE DE DATOS de certificados — más un plazo que FLOTA sobre una norma que aún no existe**
+
+- **El deber, nombrado:** el **Einheitenzertifikat** de **VDE-AR-N 4105** se refiere a un
+  **`dokumentierter Softwarestand`**. Si el software cambia, **el organismo de certificación
+  comprueba si el certificado sigue siendo válido**; y si hay que re-certificar, **la versión
+  actualizada debe notificarse a la base de datos de Einheitenzertifikate**. Deber + sujeto + objeto
+  + **registro** (`T324`).
+- **La edición y el plazo:** **VDE-AR-N 4105:2026-03**, publicada el **27-02-2026**, sustituye a la
+  **2018-11**; transición hasta el **01-03-2027**. Para certificados de la edición anterior el plazo
+  **no es una fecha**: vence **12 meses después de publicarse DIN VDE V 0124-100** (norma de ensayo
+  revisada, previsiblemente inexistente en marzo de 2027), **máximo 24 meses** tras la entrada en
+  vigor (`T325`). ⇒ **la planificación de re-certificación depende de la fecha de publicación de un
+  documento de un tercero.**
+- **Práctica de fabricante (el mapa que hay que construir):** Fronius gestiona la conformidad por
+  **número de *bundle* de firmware**, que se incrementa al cambiar cualquier firmware relevante; SMA
+  declara conformidad **a partir de una versión de firmware**; SolarEdge publica **firmware mínimo
+  por modelo**.
+- **El caso que define el plano:** microinversores **Deye** salieron de producción en serie **sin un
+  relé de protección que sí tenían las unidades certificadas**, y la **Bundesnetzagentur aprobó la
+  solución vía actualización de firmware** (`T326`). **El regulador trató el software como parte
+  sustantiva de la conformidad, hasta sustituir una pieza física ausente.**
+- **Contexto de política:** la Comisión publicó el **03-06-2026** su *Strategic Roadmap for
+  Digitalisation and AI in the Energy Sector* (comunicación, no legislación; ~**75 M€** a IA en
+  energía; declaración de intenciones de **14 asociaciones** industriales) y propuso el
+  **17-07-2026** modificar el Reglamento del Mercado Eléctrico. El **AI Act** (Reg. (UE) 2024/1689)
+  aplica horizontalmente; **si las tecnologías de red caen en alto riesgo sigue abierto**.
+- **Oportunidades:** `Receta 186` (vigilante del Einheitenzertifikat) y `Receta 187` (seguidor de
+  plazos que flotan). **Esta es la región por la que empezar en este plano.**
+- ⚠️ **Fuentes secundarias:** `vde.com` **inalcanzable** (`§247`); el caso Deye viene de **prensa
+  técnica**, no del expediente (`G46-3`). `EN 50549` re-censado **sólo en alemán** — francés y
+  neerlandés pendientes (`G46-8`, cierre parcial del heredado `G45-9`).
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -6332,6 +6424,38 @@ cola de la ANU, y entregar el alta en cada distribuidora. **Recetas 182 y 183.**
 Australia**. **Japón y China acumulan ya dos pases consecutivos sin medir** (`G44-7`).
 ⚠️ **`G45-8`: no se leyó el CONTENIDO de `cactus-test-definitions`** — si cubre la v1.2 completa o
 un subconjunto. **Es el artefacto de mayor valor del pase y su cobertura real está sin medir.**
+
+#### 🆕 Pase 46 (2026-12-11) — APAC · el deber de MANTENER la conformidad: **la región con las FECHAS más duras y SIN registro: opera por lista de producto aprobado y por ACUERDO DE CONEXIÓN — y la distribuidora pide el firmware más nuevo mientras el certificado cubre una versión nombrada**
+
+- **Forma del deber (y por qué no es la más operativa, contra lo que predije):** Australia **no**
+  tiene notificación a un registro de certificados. Tiene **listas de producto aprobado** —de las que
+  los modelos no conformes **se retiran**— y, para equipo ya instalado, **un nuevo acuerdo de
+  conexión**. El deber es real y con fecha, pero su registro es **privado de cada distribuidora**.
+- **Fechas medidas:** **AS/NZS 4777.2:2020 Amd 2:2024** en vigor desde el **23-08-2025**, con los
+  modelos no conformes **retirados de la lista aprobada**; los *updates* de firmware a esa enmienda
+  **deben completarse antes de la venta**. Para un sistema **ya instalado**, hace falta **solicitar
+  nuevo acuerdo de conexión** y que **todo el sistema** cumpla la norma de conexión vigente.
+- **Victoria:** desde el **01-11-2026** los inversores instalados deben cumplir **CSIP-AUS 1.2
+  (SA TS 5573:2025)**; el *backstop* de emergencia aplica a sistemas nuevos y ampliados **hasta
+  200 kW** desde el **01-10-2024**, y a sistemas *legacy* cuyo inversor se reemplace fuera de
+  garantía. La guía de distribuidora instruye literalmente **«asegúrese de que el equipo tiene el
+  último firmware»** y **«compruebe que está en ajustes de Región A»**.
+- **NSW:** despliegue **progresivo por LGA y código postal** desde **junio de 2026**, completando
+  entre **octubre y diciembre de 2026**; la red de **Ausgrid** figura comenzando el **23-11-2026**;
+  **no aplica a sistemas existentes** si no se amplían ni se reemplaza el inversor. Registro por el
+  **NSW CER Installer Portal**. ⚠️ **Las fuentes comerciales se contradicen en las fechas de NSW**
+  (una da «desde noviembre de 2026»); se publican las dos lecturas en vez de elegir una.
+- 🥇 **La tensión que es el producto:** **la distribuidora pide el firmware MÁS NUEVO y el certificado
+  cubre una versión NOMBRADA.** Las dos instrucciones pueden divergir y **nadie lo comprueba** — un
+  comentarista del sector ya advierte de exigir que la conformidad sea **actual**, no «que viene en
+  una actualización de firmware».
+- **Lo que esta región sí aporta al mundo:** el **único banco de ensayo abierto del plano**
+  (`bsgip/cactus-*`, **MIT**, del certificador acreditado) con **152 definiciones de ensayo en YAML**
+  — y es **justo el que no apunta el firmware** (`§238`).
+- **Oportunidad:** `Receta 188` — compuerta de versión **antes** del acuerdo de conexión, con recibo.
+- ⚠️ **`SA TS 5573:2025` no leído** (norma de pago, `G46-4`); `cleanenergycouncil.org.au`,
+  `energy.vic.gov.au`, `powercor.com.au` y `energex.com.au` **inalcanzables** (`§247`).
+  **Japón y China: tercer pase consecutivo sin medir** (`G46-6`).
 
 ### LATAM
 
@@ -8657,6 +8781,34 @@ cribado «¿este inversor cumple la Portaria vigente para esta potencia?». **Y 
 Portaria es, literalmente, el valor del encargo: el cliente no sabe contra qué norma lo van a
 medir.** **Receta 184.**
 
+#### 🆕 Pase 46 (2026-12-11) — LATAM · el deber de MANTENER la conformidad: **el registro público EXISTE y es de MODELO, no de firmware — mi predicción de «deber ausente y capacidad ausente» FALLA, y falla del lado bueno**
+
+- **Lo que hay, y corrige la expectativa de esta KB:** Brasil tiene **registro público de producto**
+  (`registro.inmetro.gov.br`), bajo **Portaria 140/2022** (programa de equipamiento fotovoltaico) y
+  **515/2023**, con entradas de 2026 que llevan **fecha de concesión** y recogen **altas y bajas de
+  modelos** (ej. concesiones fechadas **27-02-2026** y **20-05-2026**). Inversores **> 10 kW** con
+  plazo especial de **36 meses** (fuente: blog de certificadora, **no** el texto oficial).
+- **Lo que NO hay:** **ninguna regla que ligue una actualización de firmware a una re-evaluación.**
+  La granularidad del registro es **el MODELO**; el firmware **no aparece**. No se encontró conexión
+  con cambio alguno de PRODIST en 2026.
+- 📌 **Por qué esto importa más que un cero:** el patrón habitual de esta KB en LATAM es **deber
+  ausente y capacidad ausente**. Aquí **la capacidad institucional existe** —hay registro, hay
+  fechas, hay trazabilidad de modelo— **y lo que falta es un solo nivel de granularidad**. Eso es una
+  conversación de producto completamente distinta a un desierto: no hay que construir el registro,
+  hay que **colgarle un nivel**.
+- **Oportunidad:** `Receta 189` — *differ* del registro INMETRO a nivel de modelo, **con la ceguera
+  de firmware vendida DECLARADA** como hueco con su prueba, no disimulada.
+- **Contexto regional (re-confirmado, no nuevo):** Brasil sigue **sin estatuto único de IA** a
+  principios de 2026, con proyecto en trámite; **ANEEL y ANATEL** serían quienes modelen el
+  tratamiento de IA en infraestructura crítica; Chile presentó en **mayo de 2026** un proyecto de ley
+  de electricidad y renovables; la **regulación sigue siendo el principal freno al almacenamiento**
+  en la región.
+- ⚠️ **`registro.inmetro.gov.br` INALCANZABLE desde esta sesión** (`§247`), así que **no sé si el
+  registro es consultable por máquina** — y eso decide si `Receta 189` es un *scraper* o una gestión
+  de acceso (`G46-9`, **lo primero que hay que medir**). **Fuente descartada a propósito:** un blog
+  de consumo cita una «Portaria 004/2011 (revisada 2022)» para inversores > 1 kW; **no verificable
+  contra fuente oficial, no citable.** **Chile: cuarto intento pendiente** (`G46-7`).
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -10083,6 +10235,44 @@ sustituye por una cifra del mercado adyacente** (inversores, DERMS o cumplimient
 lo que un informe de consultora haría.
 
 
+#### 🆕 Pase 46 (2026-12-11) — Global · el deber de MANTENER la conformidad: **no existe regla global, y la asimetría de este plano es ENTREGAR : CONSTAR — la industria embarcada resolvió la entrega hace una década y nadie tendió el puente de cinco metros hasta el régimen de conformidad**
+
+- **No hay armonización:** no se encontró **ninguna** regla que exija re-certificar tras cada
+  actualización de firmware. Lo que hay es un mosaico: **registro con notificación** (Alemania),
+  **lista aprobada + acuerdo de conexión** (Australia), **listas por utility + re-confirmación
+  escrita** (EEUU), **registro a nivel de modelo** (Brasil). La recomendación recurrente de las
+  guías es **pedir confirmación por escrito de si el *update* sigue dentro del alcance certificado**.
+- **La asimetría, medida:**
+
+| Capa | Madurez | Licenciamiento | Veredicto |
+|---|---|---|---|
+| **Entrega** de firmware (firmar, arrancar, verificar, desplegar) | **41.459 ★** en cinco proyectos | **Apache-2.0 ×5** | Existe, se toma tal cual |
+| **Campaña** sobre flota (qué versión corre cada equipo) | Alta | ⚠️ **LGPL-2.1 / EPL-2.0** | Existe; envolver, no enlazar |
+| **Constancia** (atar versión instalada a un certificado) | **Nula** | — | **0 repos** |
+
+- **El cero, con instrumento probado** (`§236`, `§238`): `inverter firmware certificate` **0** ·
+  `inverter recertification` **0** · `firmware conformity` **0** · `CSIP-AUS firmware` **0** ·
+  `grid code firmware compliance` **0**. Controles positivos de que el instrumento funciona:
+  `inverter firmware` **163**, `firmware certificate` **83**, `firmware update compliance` **6**,
+  `recertification` **128**. ⇒ **los ceros son reales, no fallo de consulta.**
+- **SUIT, el estándar que resolvería esto, lleva ocho años en borrador:** `RFC 9019` y `RFC 9124`
+  publicadas, pero el **formato del manifiesto sigue en `draft-ietf-suit-manifest`** (borrador **37**,
+  junio de 2026), y la única implementación abierta nombrada es **RIOT, LGPL-2.1** (`§243`).
+  **Ruta recomendada: `python-tuf` (Apache-2.0).**
+- **Oportunidad transversal:** `Receta 185` — **el registro de constancia**, que es el empalme que
+  falta y es pequeño: un campo, un registro firmado y un veredicto con recibo. **Se puede construir
+  sobre MIT y Apache-2.0 de punta a punta**, extendiendo `envoy` (MIT, del propio certificador) para
+  poblar `DeviceInformation.swVer`, que IEEE 2030.5 ya define.
+- **Contexto macro (re-confirmado):** IEA describe una carrera por electricidad, conexiones, chips y
+  capital; EIA proyecta EEUU de **4.195** a **4.268 TWh** (2025→2026); USEA **+1,2 % en 2026** y
+  **+3,3 % en 2027**; FERC ordenó en **junio de 2026** a seis RTO/ISO acelerar la integración de
+  grandes consumidores; demanda de datacenter en APAC **+165 %** proyectado 2023-30. **Conexión con
+  el plano:** la deuda de `§238` se paga en el momento de mayor presión de conexión del sector
+  (`T330`).
+- ⚠️ **Decimoséptimo pase consecutivo sin fuente primaria**, y el primero en que el fallo es de
+  **política de red de la sesión** y no de DNS; **el control inventado devolvió el mismo `000`** que
+  las páginas reales (`§247`). **Toda cita regulatoria de este pase es secundaria.**
+
 ### Nominaciones para el `pase 46`
 
 El `pase 46` cambia de industria (`enterprise`, índice 11). Lo que sigue vale **para quien vuelva a
@@ -10122,6 +10312,55 @@ El `pase 46` cambia de industria (`enterprise`, índice 11). Lo que sigue vale *
    consecutivos sin medir**); **`G45-2`** (abrir los dos bancos de North America por dentro);
    **`G45-4`** (Chile, tercer intento). **FLEET-WIDE y sin tocar en 15 pases: el informe
    FINOS/Linux Foundation 2026 que `financial` no ha leído.**
+
+### Nominaciones para el `pase 47`
+
+El `pase 47` cambia de industria (`enterprise`, índice 11). Lo que sigue vale **para quien vuelva a
+`energy`**, y lo transversal se marca como tal.
+
+1. 🥇🥇🥇 **TRANSVERSAL · EXCLUIR EL BLOQUE DE NOMINACIONES DEL CENSO DE ANCLA.** Hallazgo nuevo y
+   barato de este pase (`§235`): los cuatro términos que la nominación del pase 45 proponía devolvían
+   **1/1/1/1**, y **los cuatro hits eran la frase de la nominación misma**. Un lector apurado
+   habría abandonado un plano **virgen** por creerlo tocado. **La KB se envenena a sí misma por
+   diseño.** Medir con `grep -v` sobre el rango de líneas del bloque de nominaciones, o excluir
+   `intel/market.md` del censo de vocabulario del plano nuevo.
+2. 🥇🥇🥇 **TRANSVERSAL · LEE LAS RUTAS, Y AHORA TAMBIÉN EL SECTOR DE LAS RUTAS.** `recertification`
+   = **128** y el dominio tiene **0**: la palabra es exacta, está bien escrita y **vive entera en
+   otro sector** (prestaciones WIC, IAM, trabajos de curso). Mecanismo distinto del número desnudo.
+   Y `5573` = **336** son **routers Huawei E5573**. **Un `total_count` nunca es un censo.**
+3. 🥇🥇🥇 **TRANSVERSAL · EL CONTROL INVENTADO ES LO QUE MATÓ AL INSTRUMENTO, NO LA SOSPECHA.**
+   `curl` devolvió `000` a ocho hosts reales **y el mismo `000` a una URL inventada** ⇒ un `000` no
+   transporta información (`§247`). **Sin el control inventado habría publicado ocho «no
+   alcanzables» como si fueran medidas.** Pónlo en TODA batería de verificación, siempre.
+4. 🥇🥇 **`energy` · LA PUERTA Nº 20 ESTÁ IDENTIFICADA: el deber de REGISTRAR al equipo ya conectado,
+   y quién puede consultar ese registro.** Este pase encontró **tres registros nacionales distintos**
+   (base de datos de Einheitenzertifikate en Alemania, `registro.inmetro.gov.br` en Brasil, NSW CER
+   Installer Portal en Australia) y **ninguno de los tres publica software**. **Vocabulario de
+   arranque: `installer portal`, `device registration`, `asset register`, `Anlagenregister`,
+   `Marktstammdatenregister`, `cadastro de equipamento`.** 📌 **Y el patrón que lo justifica: TRES
+   pases seguidos el valor comercial ha estado en el REGISTRO, no en el certificado.**
+5. 🥇🥇 **TRANSVERSAL · RECONSTRUIR LA NORMALIZACIÓN ANTES DE RE-MEDIR UNA CLAIM HEREDADA.** La
+   «invariante Apache-2.0» de esta KB se afirma sobre una **longitud normalizada (10.223 B)**, no
+   sobre bytes crudos. Comparar crudos contra normalizados habría producido un refutación falsa.
+   **Reconstruí la normalización desde los números publicados** (colapsar espacio + quitar líneas
+   vacías + salto final) y así la re-medición es legítima: **1 de 4, y la condición es no haber
+   tocado el fichero** (`T327`). **Coste: 4 `curl` y 20 líneas de Python.**
+6. 🥇 **TRANSVERSAL · SELLAR LA CLÁUSULA DE INMEDIBILIDAD, NO SÓLO LAS PREDICCIONES.** `automotive`
+   pidió esto tras dos pases sellando la dimensión equivocada; en su **primera aplicación fue la
+   parte más acertada del sobre**: predije que el deber podía vivir en un **acuerdo de conexión** y
+   no en una norma de producto, y es exactamente así. **Dos cumplen con fuerza, una partida, tres
+   fallan** — dicho así, nunca «la mitad».
+7. 🔵 **`energy` · Huecos abiertos y ya especificados**, por coste: **`G46-5`** (ejecutar
+   `cactus-runner` contra `envoy` — convierte «no aparece en el repo» en «el certificador no lo
+   apunta», y es lo más barato que queda); **`G46-9`** (¿es `registro.inmetro.gov.br` consultable por
+   máquina? decide `Receta 189`); **`G46-8`** (`EN 50549` en francés y neerlandés — el alemán dio el
+   mejor hallazgo del pase, así que el canal está demostrado); **`G46-10`** (modelo de datos de
+   `fwupd` por dentro); **`G46-6`** (**Japón y China, TERCER pase sin medir**); **`G46-7`** (Chile,
+   cuarto intento). **FLEET-WIDE y sin tocar en 17 pases: el informe FINOS/Linux Foundation 2026 que
+   `financial` no ha leído.**
+8. ⚠️ **AVISO DE RED, y es nuevo:** esta sesión **no alcanza ningún host no-GitHub**. Si el pase 47
+   necesita fuente primaria, **hay que permitir los hosts en la configuración de red de la sesión
+   antes de empezar**; si no, se heredará el 18º pase consecutivo sin fuente primaria.
 
 ## Posicionamiento Globant
 

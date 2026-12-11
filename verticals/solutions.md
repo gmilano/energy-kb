@@ -2569,3 +2569,40 @@ servidor de utility + banco de ensayo), y el régimen ya está confirmado, no es
 el plano toca al **operador, al fabricante o al cliente industrial**, el open source tiene
 plataformas; cuando toca al **hogar o al contador**, tiene *notebooks* de 0 ★. **Esta es la variable
 que predice si una vertical existe, y lleva cuatro pases acertando.**
+
+## 🔄 Pase 46 (2026-12-11) — la vertical del deber de MANTENER la conformidad **NO es una plataforma, y rompe cuatro pases consecutivos de que sí lo era**
+
+> El pase 45 abrió con «*por cuarta vez consecutiva la vertical SÍ es una plataforma*». **Este pase
+> la racha se corta, y el motivo es estructural, no de suerte de muestreo.**
+
+🥇 **§244 — POR QUÉ AQUÍ NO HAY PLATAFORMA: EL OBLIGADO NO ES UN OPERADOR, ES UN **FABRICANTE CON UNA FLOTA DESPLEGADA****
+
+Los planos de los pases 43-45 tocaban al **operador** (reporte mayorista, conexión, ensayo): un
+actor con un centro de control, presupuesto de software y un sistema que ya existe — y ahí siempre
+aparece una plataforma. Este plano toca a **quien fabricó el equipo y ya lo vendió**. Su obligación
+se ejecuta sobre equipo de terceros, en tejados de terceros, con conectividad de terceros. **No hay
+un sitio donde instalar una plataforma**, y por eso lo que existe son dos mitades que no se hablan:
+un banco de ensayo (en el laboratorio) y un gestor de OTA (en la nube del fabricante).
+
+| Mitad que existe | Dónde vive | Qué sabe | Qué NO sabe |
+|---|---|---|---|
+| Banco de ensayo CSIP-AUS (`cactus-*`, MIT) | Laboratorio del certificador | El perfil ensayado, con 152 procedimientos en YAML | **Qué firmware ensayó** (`swVer` 0) |
+| Gestor de OTA (`hawkbit` EPL-2.0, `fwupd` LGPL-2.1) | Nube del fabricante | Qué versión corre cada equipo | **Que exista un certificado** |
+
+**El producto que falta es el empalme**, y es pequeño: un registro que diga «*el certificado X cubre
+las versiones de firmware {A, B}; este equipo corre C; por tanto está / no está cubierto*».
+
+### Las plataformas reales de referencia en este plano
+
+| Plataforma | Licencia | Qué es | Cómo se le pone IA encima |
+|---|---|---|---|
+| [`bsgip/envoy`](https://github.com/bsgip/envoy) + [`bsgip/cactus-ui`](https://github.com/bsgip/cactus-ui) | **MIT** | Servidor CSIP-AUS de referencia y la interfaz del banco de ensayo del certificador acreditado | Es el único sitio del stack donde se puede **añadir** el campo de versión sin pedir permiso: es MIT y es del propio certificador |
+| [`eclipse-hawkbit/hawkbit`](https://github.com/eclipse-hawkbit/hawkbit) | ⚠️ EPL-2.0 | Gestión de campañas de actualización con estado por equipo | Como **servicio separado** (EPL-2.0: envolver por API, no enlazar) |
+| [`fwupd/fwupd`](https://github.com/fwupd/fwupd) | ⚠️ LGPL-2.1 | Inventario de versiones de firmware por dispositivo | Igual: proceso aparte, frontera de proceso, no de enlace |
+| [`theupdateframework/python-tuf`](https://github.com/theupdateframework/python-tuf) | **Apache-2.0** | Metadatos firmados de versión | **La base permisiva del registro de constancia**: ya firma «esta versión es la buena» |
+
+⚠️ **Lo que NO se encontró, y se declara en vez de rellenarlo:** ninguna plataforma abierta de
+**gestión de certificados de conformidad** (el objeto «certificado» con su alcance de versiones) en
+ninguna de las cuatro regiones. No es que sea copyleft o caro: **no aparece**. Los registros que
+existen son **de la autoridad** (base de datos de Einheitenzertifikate en Alemania, registro INMETRO
+en Brasil, listas de producto aprobado en Australia) y **ninguno publica software**.

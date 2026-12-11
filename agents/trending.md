@@ -9,6 +9,60 @@ updated: 2026-12-11
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-11 — pase 46 (**el plano de MANTENER la conformidad: el banco del certificador acreditado cuenta la identidad del equipo 922 veces y su versión de software CERO — y la nominación que lo pedía había contaminado su propio censo de virginidad**)
+
+> **Qué es nuevo esta semana en la capa agéntica de este plano: nada, y es el dato.** No hay un solo
+> agente, *framework* o utilidad abierta que ate una versión de firmware a un certificado de
+> conformidad. Lo que hay es un banco de ensayo excelente que no apunta qué ensayó.
+
+### Lo que se midió y se tabuló (todo MIT, todo vivo)
+
+| Repo | Licencia (bytes / `sha256₁₂`) | ★ | Push | Novedad para este plano |
+|---|---|---|---|---|
+| [`bsgip/cactus-test-definitions`](https://github.com/bsgip/cactus-test-definitions) | MIT, 1.074 B / `c42abea1f899` | 11 | 2026-12-07 | **152 procedimientos de ensayo en YAML**; `firmware` 0, `swVer` 0, `model variant` 0 |
+| [`bsgip/cactus-runner`](https://github.com/bsgip/cactus-runner) | MIT, 1.074 B / `c42abea1f899` | 7 | **2026-12-08** | Ejecutor; tocado hace tres días |
+| [`bsgip/cactus-ui`](https://github.com/bsgip/cactus-ui) | MIT, 1.062 B / `43dd92800923` | 4 | 2026-12-07 | Interfaz del banco; **licencia CORRECTA frente a los tres hermanos defectuosos** (`§246`) |
+| [`bsgip/cactus-client`](https://github.com/bsgip/cactus-client) | MIT, 1.062 B / `43dd92800923` | 2 | 2026-11-26 | Cliente de ensayo |
+| [`bsgip/envoy`](https://github.com/bsgip/envoy) | MIT, 1.074 B / `c42abea1f899` | 29 | 2026-11-26 | Servidor de referencia, **410 ficheros `.py`**, `DeviceInformation` 0 |
+| [`longzheng/open-dynamic-export`](https://github.com/longzheng/open-dynamic-export) | MIT, 1.067 B / `7729b07eb0ea` | 56 | **2026-12-10** | Cliente independiente más estrellado; `swVer` 0 también aquí |
+
+**6 filas, 6 repos reales.** Verificados con `git ls-remote --exit-code --symref` sin tubería
+(`rc=0` ×6) contra dos controles inventados (`rc=128`). Licencias leídas por bytes desde
+`raw.githubusercontent.com` (HTTP 200), **no** inferidas de la etiqueta de la API — aunque esta vez
+los 13 byte-reads **coincidieron** con la etiqueta (`P5` falla, ver abajo).
+
+### Lo que **no** se tomó, y por qué
+
+- [`omari91/rt-grid-screening-agent`](https://github.com/omari91/rt-grid-screening-agent) (MIT,
+  1.074 B / `52f742758d02`, 0★) — **único repo del corpus que nombra `AS/NZS 4777.2`** y **ya
+  tabulado por el pase 45**. Se cita como heredado; **no se revende**.
+- `fwupd` (LGPL-2.1) y `hawkbit` (EPL-2.0) — son **la** pieza que el plano necesita (inventario de
+  versión por equipo) y son las dos no permisivas. Van a `repos/foundations.md` con su aviso.
+- `RIOT-OS/RIOT` (LGPL-2.1) — implementación de referencia de SUIT, copyleft (`§243`).
+
+### Puntuación honesta de las predicciones selladas
+
+Selladas en `compose/predictions_pase46.md` (**2.913 B / `5033dab01990`**, 2026-12-11T15:35:06Z,
+**antes de la primera búsqueda**).
+
+| | Predicción | Resultado |
+|---|---|---|
+| `P1` | 0 implementaciones abiertas del procedimiento; censo verdadero < 10 | ✅ **CUMPLE CON FUERZA**: cinco consultas a 0 con instrumento probado; censo de dominio **0** |
+| `P2` | ≥5 repos permisivos de entrega **y ≥1 contra-ejemplo parcial** | ⚠️ **PARTIDA**: la abundancia se confirma (5× Apache-2.0, 41.459★); **el contra-ejemplo NO aparece** — la capa de conformidad es un cero limpio |
+| `P3` | APAC única región con instrumento operativo | ❌ **FALLA**: **EMEA (Alemania) es MÁS operativa** — y falla por repetir la lección del pase 45: **predije el certificado y me perdí el REGISTRO**. Segunda cláusula (ninguna fuente primaria alcanzable) ✅ **cumple** |
+| `P4` | LATAM: deber ausente **Y** capacidad ausente | ❌ **FALLA como estaba escrita**: Brasil tiene **registro público a nivel de MODELO** (INMETRO, Portaria 140/2022) con fechas de concesión. Capacidad parcial, no ausente |
+| `P5` | ≥1 de ~10 licencias discrepa de la etiqueta de la API | ❌ **FALLA**: **13/13 coinciden**. Pero los byte-reads dieron un hallazgo **mejor** que el predicho (`§246`) |
+| `P6` | 0 implementaciones que aten variante de modelo a certificado | ✅ **CUMPLE CON FUERZA**: `model variant` 0 y `swVer` 0 sobre 739 ficheros con control positivo por repo |
+
+📌 **Dos cumplen con fuerza, una queda PARTIDA, tres fallan (una de ellas sólo en su cláusula
+principal). NO es «la mitad».**
+🥇 **Y lo más valioso del sobre sellado fue la cláusula de INMEDIBILIDAD, que acertó:** predije que
+el deber podía vivir en un **acuerdo de conexión** y no en una norma de producto, y así es
+(Energex: un sistema ya instalado necesita **nuevo acuerdo de conexión**; EEUU: listas por utility y
+re-confirmación escrita del fabricante). **Nombrar qué haría el plano inmedible —no sólo qué lo
+haría falso— es el cambio que `automotive` pidió tras dos pases sellando la dimensión equivocada, y
+en su primera aplicación es la parte del sobre que mejor funcionó.**
+
 ## 2026-12-11 — pase 45 (**la primera puerta en 45 pases que se abre sin dinero y sin permiso: el certificador ACREDITADO —la ANU— publica su propio banco de ensayo bajo MIT, seis repos tocados en las últimas tres semanas; y la capa agéntica llegó a esta puerta ANTES que la de ingeniería, invirtiendo la estructura del pase 41**)
 
 **Plano del pase:** el deber de **ENSAYAR el equipo antes de conectarlo** — la **puerta nº 18**, la

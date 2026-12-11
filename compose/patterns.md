@@ -6966,3 +6966,147 @@ empaquete normativa de tercero.**
   «¿qué licencia es?».
 - 🔴 **No citar una cifra de mercado del ensayo de conformidad DER: no se encontró ninguna**, y no se
   sustituye por la del mercado adyacente. **Lo único cuantificado es el plazo: 4–6 semanas en la ANU.**
+
+## Receta 185 — **Global: el REGISTRO DE CONSTANCIA, que es el empalme de cinco metros que nadie tendió** *(nueva, pase 46 — las cuatro regiones)*
+
+**Problema que resuelve.** Un fabricante o integrador tiene equipo certificado en campo y despliega
+firmware por OTA. Nadie puede responder, con evidencia, *«¿sigue cubierto por su certificado el
+equipo que está conectado?»* — porque el banco de ensayo no apunta qué firmware ensayó (`§238`) y el
+gestor de OTA no sabe que exista un certificado (`§244`).
+
+**Piezas, con su licencia y su rol exacto:**
+
+1. [`theupdateframework/python-tuf`](https://github.com/theupdateframework/python-tuf) **(Apache-2.0,
+   1.733★)** — **la base**. Ya firma metadatos que dicen «esta versión es la buena». Se extiende el
+   *custom metadata* del target para llevar `{certificate_id, standard, profile_version}`.
+2. [`bsgip/cactus-test-definitions`](https://github.com/bsgip/cactus-test-definitions) **(MIT, 11★)** —
+   los **152 procedimientos de ensayo en YAML**. Se consume tal cual como la definición de *qué*
+   se ensayó; es dato versionado, no código que haya que replicar.
+3. [`bsgip/envoy`](https://github.com/bsgip/envoy) **(MIT, 29★)** — servidor CSIP-AUS de referencia.
+   **Aquí se añade el campo que falta**: poblar `DeviceInformation.swVer` del equipo (IEEE 2030.5 ya
+   define el recurso; `envoy` simplemente no lo implementa). **Es MIT y es del propio certificador
+   acreditado: se puede extender sin pedir permiso a nadie.**
+4. [`mcu-tools/mcuboot`](https://github.com/mcu-tools/mcuboot) **(Apache-2.0, 2.231★)** — del lado
+   del equipo, el gestor de arranque que **firma y verifica** la imagen y permite revertirla.
+5. `eclipse-hawkbit/hawkbit` **(⚠️ EPL-2.0)** o `fwupd` **(⚠️ LGPL-2.1)** — **sólo si el cliente ya
+   los tiene**, y **siempre como servicio separado detrás de una API**, nunca enlazados.
+
+**Cómo se cablea.** `mcuboot` reporta la versión instalada → `envoy` extendido la expone como
+`swVer` en `DeviceInformation` → un servicio de constancia (nuevo, propietario del cliente) la
+compara contra el metadato TUF firmado que lleva el `certificate_id` y su conjunto de versiones
+cubiertas → emite un **veredicto con recibo**: *cubierto / no cubierto / certificado desconocido*.
+
+**El entregable es el veredicto con recibo, no el dashboard.** ⚠️ **Y se vende como gestión de
+riesgo de conformidad, NUNCA como «certificación automática»**: el certificado lo emite un organismo
+acreditado y esto no lo sustituye.
+
+## Receta 186 — **EMEA / Alemania: el vigilante del Einheitenzertifikat, donde el deber YA es operativo porque hay una BASE DE DATOS** *(nueva, pase 46 — EMEA)*
+
+**Por qué aquí primero.** Es la única jurisdicción medida en este pase donde el deber tiene registro:
+el Einheitenzertifikat de **VDE-AR-N 4105** se refiere a un *dokumentierter Softwarestand*, el
+organismo comprueba la validez tras un cambio de software, y **la versión re-certificada debe
+notificarse a la base de datos** (`T324`). Deber + sujeto + objeto + registro = producto.
+
+**Montaje:** `Receta 185` como núcleo, más dos cosas específicas:
+- **Mapa de *bundle* a certificado.** Fronius gestiona la conformidad por **número de bundle** que se
+  incrementa al cambiar cualquier firmware relevante; SMA y SolarEdge publican **firmware mínimo por
+  modelo**. El mapa `{modelo → bundle/versión mínima → certificado}` es la tabla maestra y **se
+  construye leyendo las fichas de fabricante**, no la norma de pago.
+- **Cola de notificación al registro.** Cuando el veredicto es «no cubierto» y el organismo
+  re-certifica, la salida es **el expediente de notificación a la base de datos**.
+
+⚠️ **Fuente secundaria (`§247`): ninguna página de VDE/FNN fue alcanzable desde la sesión. Antes de
+comprometer alcance contractual, leer VDE-AR-N 4105:2026-03 y DIN VDE V 0124-100 en su texto
+(`G46-1`).**
+
+## Receta 187 — **EMEA: el seguidor de plazos que FLOTAN sobre una norma no publicada** *(nueva, pase 46 — EMEA)*
+
+**El hecho explotable.** Para los certificados bajo la edición anterior de VDE-AR-N 4105 el plazo
+**no es una fecha**: vence **12 meses después de que se publique DIN VDE V 0124-100** (la norma de
+ensayo revisada, que previsiblemente no existirá en marzo de 2027), **con tope de 24 meses** tras la
+entrada en vigor (`T325`). Un obligado **no puede planificar con un calendario**.
+
+**Entregable:** un servicio que vigila la publicación de un conjunto corto de normas de ensayo y
+**deriva la fecha límite de cada certificado de la cartera** en el momento en que la norma aparece,
+con el histórico de por qué la fecha es esa. Pequeño, barato, y **no existe**.
+**Piezas:** cualquier *scraper* programado + el mapa de certificados de `Receta 186`. **Sin IA en el
+núcleo**; la IA sirve para clasificar si una publicación nueva es *la* norma esperada.
+⚠️ **Depende de `G46-1`: hoy esta sesión no alcanza los registros de normas.** Se propone con esa
+dependencia declarada, no como capacidad ya probada.
+
+## Receta 188 — **APAC / Australia: la compuerta de versión ANTES del acuerdo de conexión** *(nueva, pase 46 — APAC)*
+
+**El hecho explotable.** El régimen australiano opera por **lista de producto aprobado** y por
+**acuerdo de conexión**, no por notificación a un registro. Medido (fuentes secundarias): AS/NZS
+4777.2:2020 Amd 2:2024 en vigor desde el **23-08-2025**, con los modelos no conformes **retirados de
+la lista**; los *updates* de firmware a esa enmienda deben completarse **antes de la venta**; y para
+un sistema **ya instalado** hace falta **un nuevo acuerdo de conexión** con todo el sistema conforme
+a la norma vigente. Victoria exige **CSIP-AUS 1.2 (SA TS 5573:2025) desde el 01-11-2026** y la guía
+de distribuidora dice literalmente *«asegúrese de que el equipo tiene el último firmware»*.
+
+**La tensión que es el producto:** la distribuidora pide **el firmware más nuevo** y el certificado
+cubre **una versión nombrada**. Las dos instrucciones pueden no coincidir, y nadie lo comprueba.
+
+**Montaje:** `Receta 185` + los **152 YAML de `cactus-test-definitions`** como definición de ensayo
++ `cactus-runner`/`cactus-client` (MIT) para ejecutarlo. Salida: un **recibo pre-conexión** que dice
+qué versión se ensayó, con qué perfil CSIP-AUS y contra qué definición de ensayo, **fechado**.
+⚠️ `SA TS 5573:2025` **no leído** (norma de pago, `G46-4`): la receta se apoya en la fecha y el
+nombre del perfil, **no** en su contenido.
+
+## Receta 189 — **LATAM / Brasil: el *differ* del registro INMETRO, y la ceguera de firmware se vende DECLARADA** *(nueva, pase 46 — LATAM)*
+
+**El hecho explotable, que corrige la expectativa de esta KB.** Brasil **sí** tiene registro público
+de producto (`registro.inmetro.gov.br`, Portaria **140/2022** + **515/2023**), con entradas fechadas
+y **altas y bajas de modelos**. Lo que **no** registra es firmware: la granularidad es **el modelo**.
+
+**Entregable en dos mitades, y la honestidad es parte del producto:**
+1. **Lo que sí se puede hacer hoy:** vigilar el registro y detectar **cambios de modelo** —altas,
+   bajas y re-concesiones— con sus fechas. Eso ya es inteligencia comercial y de riesgo real.
+2. **Lo que NO se puede prometer:** cobertura de firmware. **No existe el dato en el registro.** Se
+   entrega como **hueco nombrado con su prueba**, igual que en el resto de esta KB.
+
+⚠️ **`G46-9`: no sé si el registro es consultable por máquina** — `registro.inmetro.gov.br` es
+inalcanzable desde esta sesión (`§247`) y eso decide si la mitad 1 es un *scraper* o una gestión de
+acceso. **Es la primera cosa que hay que medir antes de prometer esta receta.**
+
+## Receta 190 — **North America: el comprobador de ALCANCE del certificado, por utility** *(nueva, pase 46 — North America)*
+
+**El hecho explotable.** Aquí no hay registro nacional ni notificación: hay **listas por utility**
+(p. ej. la lista de *advanced legacy equipment* de Hawaiian Electric), **UL 1741 SB** como vía de
+ensayo de las funciones avanzadas de IEEE 1547-2018, y **re-confirmación escrita del fabricante**
+cuando un *update* de campo cambia la curva volt-var o la tabla de disparo. Encima, **NERC PRC-029-1
+entra en vigor el 01-10-2026** (Orden FERC 909), con requisitos de diseño para recursos no-BES hacia
+**01-01-2027** — y la vía de arreglo de un fallo de *ride-through* es, en la práctica, **firmware**.
+
+**Montaje:** `Receta 185` + un catálogo de **listas por utility** + el *tracker* de
+`Receta 187` aplicado a revisiones de UL 1741. Salida: por cada activo, **qué utility, qué lista,
+qué versión certificada y si el firmware desplegado sigue dentro del alcance**, con el expediente de
+re-confirmación del fabricante como adjunto.
+⚠️ **Lo más frágil de esta receta, y se dice:** que un *update* «anula la configuración ensayada
+hasta que el fabricante lo re-confirme por escrito» proviene de **blogs de proveedor**, no de UL ni
+de un regulador (`G46-1`). **Verificar con el NRTL emisor antes de ponerlo en un contrato.**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 46)
+
+- 🔴 **No prometer «certificación automática» ni «re-certificación por IA».** El certificado lo emite
+  un organismo acreditado. Todo lo de arriba es **gestión de riesgo de conformidad y preparación de
+  expediente**, y así debe escribirse en la propuesta.
+- 🔴 **No proponer un producto sobre SUIT.** `RFC 9019`/`RFC 9124` existen, pero **el formato del
+  manifiesto sigue en borrador** (`draft-ietf-suit-manifest-37`, junio de 2026) y la única
+  implementación abierta que aparece es la de **RIOT, LGPL-2.1** (`§243`). **Usar `python-tuf`
+  (Apache-2.0).**
+- 🔴 **No enlazar `fwupd` (LGPL-2.1) ni `hawkbit` (EPL-2.0) dentro de un entregable propietario.**
+  Son justo las piezas que el plano necesita y justo las dos no permisivas (`§242`). Frontera de
+  **proceso**, no de enlace.
+- 🔴 **No citar ninguna cifra regulatoria de este pase como primaria.** Decimoséptimo pase sin fuente
+  primaria; ocho hosts rechazados por la política de red y **el control inventado devolvió el mismo
+  `000`** (`§247`). Todo lo normativo aquí es **secundario**.
+- 🔴 **No afirmar que el certificador «no apunta el firmware».** Lo medido es que **no aparece en sus
+  artefactos abiertos** (739 ficheros, control positivo por repo). Puede apuntarlo **fuera del
+  repositorio**; `G46-5` dice cómo comprobarlo y **no se comprobó**.
+- 🔴 **No usar el `total_count` de GitHub como censo en este plano:** `recertification` dice **128** y
+  el dominio tiene **0** (serie **#57**); `5573` dice **336** y son routers Huawei (serie **#56**).
+- ⚠️ **No usar la coincidencia byte a byte de una licencia como señal de calidad.** Este pase midió
+  dos veces que **es evidencia de descuido** (`§245`, `§246`). Y **no** usar la invariante
+  Apache-2.0 al revés: fallarla **no** prueba que el repo no sea Apache-2.0 — este pase la falla en
+  **3 de 4 repos que SÍ son Apache-2.0**.

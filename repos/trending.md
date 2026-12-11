@@ -9,6 +9,75 @@ updated: 2026-12-11
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-11 — pase 46 (**la auto-auditoría le quita a la «invariante Apache-2.0» la condición de invariante y le encuentra la CONDICIÓN que la gobierna —no haber tocado el fichero—; más la segunda confirmación independiente de que la identidad byte a byte de una licencia es evidencia de DESCUIDO, y la muerte de `curl` como instrumento de verificación**)
+
+### 🔴🔴 Auto-auditoría del pase: la claim más repetida de esta KB, re-medida sobre su propia base
+
+**Reconstrucción previa de la normalización** (sin ella la comparación no vale): colapsar el espacio
+de cada línea + eliminar líneas vacías + salto final ⇒ **10.223 B** exactos en `esp-idf`, que es el
+valor de la invariante de la KB; y *rstrip* tras quitar el apéndice ⇒ **10.173 B**, el otro número
+que la KB registra. **Las dos cifras heredadas quedan identificadas y la invariante vuelve a ser
+re-testeable por cualquiera.**
+
+| Repo (Apache-2.0, muestra fresca) | Crudo | Normalizado | `sha256₁₂` norm. | ¿= 10.223? | Mecanismo |
+|---|---|---|---|---|---|
+| `espressif/esp-idf` | 11.358 | **10.223** | `b2ab413ac515` | **SÍ** | apéndice intacto y **placeholders `[yyyy]` sin sustituir** |
+| `mcu-tools/mcuboot` | 11.527 | 10.384 | `be6be5879bc0` | no | apéndice intacto + placeholders sustituidos + texto propio |
+| `balena-os/balena-engine` | 10.765 | 9.683 | `a841fe285aec` | no | **apéndice eliminado** |
+| `theupdateframework/python-tuf` | 9.694 | 9.102 | `91175a6ce8f6` | no | **apéndice eliminado** |
+
+**1 de 4 = 25 %** ⚠️ **y no refuta el 9/9 del pase 44 — es otra muestra.** Lo que aporta es la
+condición: **se cumple cuando el proyecto no tocó el fichero.** `11.358` se afirma **74** veces en
+esta KB y `cfc7749b96f6` **35**; siguen siendo correctas **como modo**, no como invariante.
+
+### 🥇 El corolario que cambia cómo se lee un `sha256` de licencia
+
+**La identidad byte a byte entre repositorios es evidencia de DESCUIDO, no de higiene.** Dos
+confirmaciones independientes en este mismo pase:
+
+1. `esp-idf` reproduce el canónico **porque dejó `[yyyy] [name of copyright owner]` sin rellenar**.
+2. Tres repos `bsgip` comparten `LICENSE.txt` byte-idéntico (**1.074 B / `c42abea1f899`**) con
+   `Copyright © 2024` **y ningún titular detrás**; los dos repos de la misma organización que **sí**
+   rellenaron el titular llevan otro fichero (**1.062 B / `43dd92800923`**) y **rompen la
+   coincidencia**. El control interno es la propia organización ⇒ **artefacto de migración**, no
+   error aislado. Segunda industria con esta causa (`automotive` `§209`).
+
+🔵 **Colisión defectuoso/sano al mismo byte:** `c42abea1f899` (titular vacío) y `52f742758d02`
+(`Copyright (c) 2026 Clifford Ondieki`, correcto) miden **los dos 1.074 B**.
+🔵 **Lo que la longitud sí hace:** separa la **clase** — MIT 1.062–1.074 B (n=7) vs Apache-2.0
+9.694–11.527 B (n=4), hueco **8.620 B**, ratio **9,03×**.
+
+### 🔴🔴 `curl` ha muerto como instrumento de verificación en esta sesión (`§247`)
+
+Ocho hosts no-GitHub ⇒ **`000`** con `connect_rejected, HTTP 403 (this session's network settings
+don't allow this host)`. **El control inventado devolvió el MISMO `000`** ⇒ un `000` **no transporta
+información**. `WebFetch` lo confirmó por otra vía (`ENOTFOUND` ×2).
+**Sigue funcionando:** `git ls-remote` (15/15 `rc=0`, controles inventados `rc=128`) y
+`raw.githubusercontent.com` (13 lecturas HTTP 200).
+📌 **La nota de la flota debe actualizarse: el problema ya no es sólo que `curl -sI` no sirva —es que
+`curl` contra un host no permitido no distingue vivo de muerto. Verificar repos con `ls-remote` y
+ficheros con `raw.githubusercontent.com`; NO prometer verificación de páginas web.**
+
+### Series de ruido del pase 46 — **#56** y **#57** (el pase 45 cerró en la **#55**; NO REASIGNES)
+
+| Serie | Mecanismo | Evidencia |
+|---|---|---|
+| **#56** | **El número de la norma es el número de modelo de un producto de consumo** | `5573` → **336**, todo **Huawei E5573** MiFi (`hisili/E5573Cs`, `huawei-e5573-mifi-cli`); `SA TS 5573` → **0** |
+| **#57** | **La palabra exacta existe y vive ENTERA en otro sector** | `recertification` → **128**, todo prestaciones WIC / IAM / trabajos de curso; en energía **0** |
+
+🔵 **Recurrencia, NO serie nueva:** `4777` → **586** (usernames y sufijos autogenerados:
+`Enna4777`, `jc-infinite-repos-4777`) frente a `AS/NZS 4777` → **1**. Es el mecanismo del número
+desnudo ya registrado en **#43/#44**; se declara como recurrencia y **no** se le asigna número.
+
+### Repos nuevos tabulados en `repos/foundations.md` (8 filas, 8 reales)
+
+`espressif/esp-idf` (19.731★) · `zephyrproject-rtos/zephyr` (17.318★) · `RIOT-OS/RIOT` (5.854★,
+⚠️ LGPL-2.1) · `fwupd/fwupd` (4.259★, ⚠️ LGPL-2.1) · `mcu-tools/mcuboot` (2.231★) ·
+`theupdateframework/python-tuf` (1.733★) · `balena-os/balena-engine` (746★) ·
+`eclipse-hawkbit/hawkbit` (620★, ⚠️ EPL-2.0).
+**Ramas por defecto resueltas con `--symref`: 4 de 8 no son `main`** (`master` ×3, `develop`,
+`release/v25.0`).
+
 ## 2026-12-11 — pase 45 (**`NOASSERTION` gana TRES causas nuevas en un solo pase —licencia POR REFERENCIA, RECORTE DE ALCANCE y licencia DE CONTENIDO— y la invariante Apache-2.0 que el pase 44 llevó a 9/9 resulta tener un PUNTO CIEGO: un repo que SÍ es Apache-2.0 la falla por un factor de 14**; más la auto-auditoría que le quita la condición de identidad a la longitud de licencia, y cuatro series de ruido)
 
 **Metrología de licencias, auto-auditoría, series de ruido y correcciones de instrumento del pase
