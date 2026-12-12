@@ -3248,3 +3248,45 @@ mejor documentación de la API del registro, y SIN FICHERO DE LICENCIA** (confir
 nombres **y** por `search/code` = 0). Es el **segundo repo más estrellado del plano** y es
 **inadoptable**. 📌 Esta KB ya tiene medido que la ausencia de licencia es un bloqueo real, no un
 descuido menor; aquí **le cuesta al plano su documentación de referencia**.
+
+## 2026-12-12 — pase 48: la capa agéntica del plano cubre EXACTAMENTE la transición que no se puede auditar
+
+> **Hallazgo de este pase sobre los agentes, y es de una línea:** el único servidor MCP adoptable
+> del registro expone el estado de **baja** (`Stilllegung`), que es la transición **NO auditable**,
+> y **no** expone el **cambio de operador** (`Betreiberwechsel`), que es la única **auditable**
+> (`T344`). La capa agéntica llega justo hasta donde el dato deja de servir para medir
+> cumplimiento.
+
+### Medido repo-scoped, no inferido
+
+| Agente | Licencia (campo / bytes) | ★ | `EinheitBetriebsstatus` | `Stilllegung` | `Betreiberwechsel` |
+|---|---|---|---|---|---|
+| [`UliRCS/mastr-mcp-server`](https://github.com/UliRCS/mastr-mcp-server) | **MIT** (campo; bytes leídos en el `pase 47`: 1.073 B) | 6 | **1** | **1** | 🔴 **0** |
+
+Control inventado repo-scoped `StilllegungQZXV` → **0**. ⇒ **El `1` y el `0` son medidas, no
+ausencia de instrumento.**
+
+### La capa agéntica y de acceso del plano, con metadatos verificados hoy
+
+| Repo | Licencia (`spdx_id`) | ★ | `default_branch` | Último push | Rol en el plano de ACTUALIZAR |
+|---|---|---|---|---|---|
+| [`UliRCS/mastr-mcp-server`](https://github.com/UliRCS/mastr-mcp-server) | **MIT** | 6 | `master` | 2026-04-15 | **el único adoptable**; lee estado de baja, no el cambio de operador |
+| [`jamct/mastr-mcp`](https://github.com/jamct/mastr-mcp) | 🔴 `null` | 6 | `main` | 2025-07-24 | segundo MCP, **mismas 6 ★ y sin licencia**: inadoptable |
+| [`energychain/willi-mastr`](https://github.com/energychain/willi-mastr) | ⚠️ **GPL-3.0** | 0 | `main` | 2025-09-23 | recuperación con LLM; copyleft fuerte |
+| [`maschinenlesbar-org/marktstammdatenregister-cli`](https://github.com/maschinenlesbar-org/marktstammdatenregister-cli) | ⚠️ **AGPL-3.0** | 0 | `main` | **2026-11-25** | cliente de API + CLI, lo más fresco del acceso |
+| [`norman27/mastr-energy-cli`](https://github.com/norman27/mastr-energy-cli) | **MIT** | 1 | `main` | 2026-06-18 | herramienta invocable por un agente |
+| [`meetunix/mastr-app`](https://github.com/meetunix/mastr-app) | **MIT** | 0 | `main` | **2026-12-12** | **tocado hoy**; par de `mastr-tool` |
+| [`meetunix/mastr-tool`](https://github.com/meetunix/mastr-tool) | **MIT** (bytes: 1.066 B / `ffd19ca525c2`) | 0 | `main` | 2026-11-16 | lee los campos del plano; base más limpia de licencia |
+| [`OpenEnergyPlatform/open-dapro`](https://github.com/OpenEnergyPlatform/open-dapro) | ⚠️ **LGPL-3.0** | 2 | `main` | 2024-01-24 | pipeline de datos; usa `AnzeigeEinerStilllegung` |
+
+**8 filas, 8 repos reales**, metadatos de `search/repositories` (el endpoint directo
+`repos/{owner}/{repo}` sigue rechazado: **21ª confirmación**). **`default_branch` pedido ANTES de
+leer bytes**: `master` en 1 de 8, `main` en 7 — la mezcla que obliga a preguntarlo.
+
+### 🔴 Lo que esto significa para una propuesta
+
+La `Receta 197` (auditor de retraso del `Betreiberwechsel`, la única casilla auditable del plano)
+**no se puede construir sobre el MCP existente**: le falta el campo. Es **una adición de un campo**
+a un repo **MIT de 6 ★** — la intervención más pequeña de valor más alto que este plano ofrece.
+⚠️ **No se ha abierto ni *issue* ni PR:** una acción hacia fuera necesita aprobación de la persona
+(regla vigente desde `education` `p1082`). Queda **especificada**, no ejecutada.

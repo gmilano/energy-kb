@@ -9,6 +9,59 @@ updated: 2026-12-12
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-12 — pase 48 (**lo mejor de la semana es un repo de 238 ★ que figura SIN LICENCIA y es MIT: `license.spdx_id` es ciego a la especificación REUSE, y el punto ciego es enumerable y predecible desde el árbol**)
+
+### 🥇🥇🥇 El hallazgo de la semana no es un repo nuevo: es un punto ciego del instrumento que la flota usa en todos sus censos
+
+| | `PyPSA/powerplantmatching` | `assume-framework/assume` |
+|---|---|---|
+| ★ | **238** | 133 |
+| `license.spdx_id` | 🔴 **`null`** | 🟢 `MIT` |
+| Licencia real (bytes) | **MIT**, 1.078 B / `b05785f9f18e` | **MIT**, 1.078 B / `b85dcd3e453d` |
+| Dónde vive | **sólo** `LICENSES/MIT.txt` | `LICENSE.txt` **y** `LICENSES/MIT.txt` |
+| `REUSE.toml` en raíz | **sí** (HTTP 200) | **sí** (HTTP 200) |
+| Sidecars `*.license` | 0 | **207** |
+
+⇒ **El detector de GitHub mira la RAÍZ, no `LICENSES/`.** `assume` es el contrafactual perfecto:
+misma convención REUSE, pero conserva el fichero de raíz y el campo acierta. **No es azar: es un
+punto ciego enumerable.**
+
+📌 **La sonda de licencias de esta flota pasa de 11 a 12 nombres: `LICENSES/<SPDX>.txt`.** La de 11
+del `pase 47` **habría devuelto «sin licencia» para un repo MIT de 238 ★**.
+📌 **Predictor gratis desde el árbol, familia de `Cargo.toml` y `DESCRIPTION`: `REUSE.toml` o
+`.reuse/dep5` ⇒ `spdx_id` NO FIABLE.** Y es la convención de la **investigación energética
+europea** (PyPSA, ASSUME, OpenEgo): la población de la que vive esta KB.
+
+### 🥇 Y el caso límite que remata la banda de tamaño
+
+Los **dos** `LICENSES/MIT.txt` miden **1.078 B exactos** y tienen **hashes distintos**
+(`b05785f9f18e` / `b85dcd3e453d`): difieren en el titular del copyright con longitud compensada.
+⇒ El `pase 47` perdió su primer caso de banda **por cercanía**; esto es **igualdad exacta con
+contenido distinto**. **La longitud no identifica ni cuando coincide al byte** (`T351`).
+
+### Los repos del plano que se movieron esta semana
+
+| Repo | Licencia | ★ | Push | Por qué entra |
+|---|---|---|---|---|
+| [`open-energy-transition/earthpv`](https://github.com/open-energy-transition/earthpv) | **MIT** | 23 | **2026-12-12** | **hoy**; 5 hits de campos de baja del MaStR |
+| [`meetunix/mastr-app`](https://github.com/meetunix/mastr-app) | **MIT** | 0 | **2026-12-12** | **hoy**; par de `mastr-tool` |
+| [`PyPSA/powerplantmatching`](https://github.com/PyPSA/powerplantmatching) | `null` → **MIT** | 238 | 2026-12-11 | el caso REUSE |
+| [`openego/eGon-data`](https://github.com/openego/eGon-data) | ⚠️ **AGPL-3.0** | 16 | 2026-12-11 | mayor consumidor de los campos del plano |
+| [`assume-framework/assume`](https://github.com/assume-framework/assume) | **MIT** | 133 | 2026-12-11 | el contrafactual REUSE |
+| [`OpenEnergyPlatform/open-MaStR`](https://github.com/OpenEnergyPlatform/open-MaStR) | ⚠️ **AGPL-3.0** | 151 | 2026-11-18 | el ancla; **390 campos** leídos de su código |
+| [`maschinenlesbar-org/marktstammdatenregister-cli`](https://github.com/maschinenlesbar-org/marktstammdatenregister-cli) | ⚠️ **AGPL-3.0** | 0 | 2026-11-25 | cliente más activo del acceso |
+
+**7 filas, 7 repos reales**, metadatos de `search/repositories`. **Cuatro de los siete tienen push
+de los últimos cuatro días**, lo que en este plano es señal de comunidad viva de **lectura** —
+nunca de escritura (`T345`).
+
+### 🔴 El censo que NO se hizo, dicho antes de que parezca cobertura
+
+**No se re-midió el censo de 50 repos del `pase 47`** (consultar el registro). Lo que este pase
+midió es la **tercera y la cuarta columna** (actualizar: **0**; auditar: **1 de 2 transiciones**).
+Y **`G47-9` sigue abierto**: de los 50, cuántos usan el **volcado** y cuántos la **API** sigue
+siendo «la mayoría» a partir de descripciones, que es más débil de lo que suena.
+
 ## 2026-12-12 — pase 47 (**el par controlado del plano: mismo deber, comunidades comparables, 50 repos contra 1 — y la variable que lo explica es una licencia de DATO que `license.spdx_id` no puede ver; más `spdx_id` fallando 4 de 22 en las DOS direcciones y la banda MIT perdiendo su primer caso en 15 industrias**)
 
 ### 🥇🥇🥇 Lo mejor de la semana no es un repo: es un par de censos que se comparan

@@ -7265,3 +7265,184 @@ que negociar acceso?»*. ⚠️ **Y la ficha debe declarar `G47-2`**: el campo (
 - ❌ **Citar plazos regulatorios de este pase como primarios.** **19º pase sin fuente primaria**
   alcanzable (`G47-1`): todo —1 mes, 20 días, 3ª modificación de la MaStRV, ~1.000 cartas/mes— es
   **secundario**.
+
+## Receta 197 — **EMEA / Alemania: el AUDITOR DE RETRASO del `Betreiberwechsel`, que es la ÚNICA casilla auditable del plano** *(nueva, pase 48 — EMEA, y es la receta central del pase)*
+
+**Por qué existe.** De las dos transiciones del MaStR, sólo el cambio de operador guarda **el par**
+`DatumDesBetreiberwechsels` (hecho) + `DatumRegistrierungDesBetreiberwechsels` (inscripción). Con
+el par y el plazo de **1 mes** se puede emitir un veredicto de cumplimiento **desde el volcado
+público, sin permiso de escritura y sin convenio con el regulador** (`T344`).
+
+**Cómo se cablea, con nombres propios:**
+1. **Ingesta** — `OpenEnergyPlatform/open-MaStR` (**151 ★, AGPL-3.0**) para bajar y normalizar el
+   volcado. ⚠️ **Herramienta interna, NO vendorizable**: se ejecuta del lado del estudio y se
+   entrega el **resultado**, no el binario (`vendorable()` devuelve `False`).
+2. **Conciliación de activos** — `PyPSA/powerplantmatching` (**238 ★, MIT real vía
+   `LICENSES/MIT.txt`**, `T350`) para casar la unidad del registro con el inventario del cliente.
+   **Esta sí se embarca.**
+3. **Veredicto de plazo** — `compose/code/p48-registry-lateness/`: `auditable()` filtra la
+   transición, `due_date(evento, 1, "month")` construye el vencimiento y `deadline_met()` decide.
+   🔴 **No usar un conteo truncado de meses: deja pasar hasta dos meses menos un día** (`T348`).
+4. **Entrega** — lista de unidades con `retraso_dias`, `vencimiento`, `veredicto`, y la cláusula de
+   procedencia: **el plazo es fuente SECUNDARIA** (`G48-1`).
+
+**Lo que NO puede prometer:** nada sobre `Stilllegung`. Ahí no hay fecha de inscripción y el
+producto sería una invención (`Receta 198`).
+**Tamaño:** el arnés ya está escrito y verde; el trabajo real es la ingesta y la conciliación.
+
+## Receta 198 — **EMEA / Alemania: el detector de BAJA NO INSCRITA, vendido con su sucedáneo DECLARADO** *(nueva, pase 48 — EMEA)*
+
+**El problema honesto.** La `Stilllegung` tiene **cuatro** fechas de hecho y **cero** de
+inscripción. No se puede medir el retraso. Lo que **sí** se puede:
+
+1. **Detectar la contradicción de estado**: unidades con `EinheitBetriebsstatus` operativo y
+   `DatumEndgueltigeStilllegung` relleno, o al revés. Es una **inconsistencia del registro**, no un
+   retraso, y se vende como tal.
+2. **Usar `DatumLetzteAktualisierung` como sucedáneo** de la fecha de inscripción —
+   ⚠️ **`proxy_is_decaying()` devuelve `True`: cualquier edición posterior lo sobrescribe y el
+   retraso original se pierde para siempre.** Es una medida **de un solo uso** y hay que escribirlo
+   en el entregable, no en una nota al pie.
+3. **Cruzar con el `post-EEG`**: las instalaciones que pierden tarifa son **transiciones de estado
+   masivas** y es donde la desactualización se concentra (`post-eeg-solar-germany`, ya en esta KB).
+
+**Dónde está el límite:** con el esquema actual, un auditor de baja **no puede** emitir veredicto
+de plazo. Si el cliente lo pide, la respuesta correcta es que **el registro no lo permite** — y esa
+frase, dicha con el campo delante, es credibilidad.
+
+## Receta 199 — **APAC / Australia: el RESOLUTOR DE CANAL por código postal, con cortafuegos de unidad de plazo** *(nueva, pase 48 — APAC)*
+
+**La ventana.** El **NSW CER Installer Portal** está sustituyendo la entrada directa al **AEMO DER
+Register** **por tramos de código postal** (Ausgrid consigna 23-11-2026). Durante la transición
+**coexisten dos canales obligatorios** según dónde esté la instalación (`T356`).
+
+**El producto:** dado (código postal, fecha, tipo de equipo) → **a qué canal va esta anotación** y
+**con qué plazo**. Dos piezas:
+1. **Tabla de tramos** con fecha de obligatoriedad. ⚠️ **No está establecida** (`G48-4`): el
+   entregable arranca con la tabla **declarada incompleta**, no con una inventada.
+2. **Cortafuegos de plazo** — `comparable("calendar_day","business_day")` → **`False`**. Ausgrid
+   dice **20 días**; AEMO FAQ y Essential Energy dicen **20 días HÁBILES**. Desde el 2-nov eso es
+   **22-nov** o **30-nov**: **ocho días** sobre el mismo numeral (`T347`, eje 1). **Un sistema que
+   los promedie incumple la mitad de las veces.**
+
+**Por qué se vende:** el instalador no tiene cómo saberlo y la sanción es suya. Y la ventana se
+cierra cuando acabe el despliegue: es trabajo **con fecha de caducidad conocida**, que es el mejor
+argumento de urgencia que hay.
+
+## Receta 200 — **APAC / Japón: el expediente de RESERVA y RETIRADA, que no es un producto de registro** *(nueva, pase 48 — APAC)*
+
+**Por qué es distinta a las otras cuatro regiones.** Japón regula **el dinero y el residuo** de la
+baja antes que su anotación (`T355`): reserva de desmantelamiento obligatoria desde **07-2022**
+para FIT/FIP **≥ 10 kW**; plan de retirada **previo** propuesto para **≥ 50 t** de paneles **con
+cláusula anti-fraccionamiento** (~1 año = un solo desecho); aviso **previo** a **OCCTO** para baja
+de planta **≥ 100 MW**.
+
+**El producto:** un **expediente de fin de vida** con tres comprobaciones independientes:
+`¿reserva constituida (externa o plan interno aprobado)?`, `¿masa de paneles ≥ 50 t en ventana de
+~1 año agregando retiradas de la misma planta?`, `¿capacidad ≥ 100 MW ⇒ aviso previo a OCCTO?`.
+⚠️ **La tercera es PROSPECTIVA**: usa `due_date_signed(..., "prospectivo")`, que vence **antes**
+del hecho (`T347`, eje 2).
+🔴 **Todo secundario** y el estado de la ley de reciclaje es **contradictorio entre fuentes**
+(promulgada en 2026 vs presentada a la Dieta): **no se publica cuál** (`G48-1`).
+
+## Receta 201 — **LATAM / Brasil: el GUARDIÁN del estado `desativada`, que es un deber de PERMANENCIA y no de plazo** *(nueva, pase 48 — LATAM)*
+
+**El deber, y tiene una forma que ninguna otra región comparte.** La **REN 1.000/2021 § 9º**
+establece que *la condición de instalación desactivada debe constar en el catastro de la
+distribuidora **hasta que haya reactivación** por un nuevo pedido de conexión*. ⇒ **No es «avisa en
+N días»: es «este estado NO se borra».** El `pase 48` no encontró plazo (`unidad = none` en la
+fixture, declarado, **no inventado**).
+
+**El producto:** un **validador de permanencia** para la distribuidora — detecta filas donde el
+estado `desativada` **desapareció sin un nuevo pedido de conexión**, que es exactamente la
+operación que un CRUD ingenuo hace con un `DELETE`.
+📌 **Y la convergencia que lo justifica, medida en dos continentes: Alemania MARCA como
+`stillgelegt` y NO borra (el histórico se conserva); Brasil exige que el estado PERMANEZCA.
+Dos instrumentos legales distintos, la misma regla de modelo de datos: el registro NUNCA borra,
+TRANSICIONA.** Es la primera regla de ingeniería de este plano que vale en más de una región.
+
+🔴 **Y el dato comercial incómodo: LATAM da CERO en este sub-plano.** `baixa de empreendimento` →
+**0 hits** en GitHub. Tras dos pases suministrando (46 y 47), **la racha de LATAM se rompe aquí**
+(`P10`). Lo que falta en Brasil **no es el dato: es el oficio encima**.
+
+## Receta 202 — **North America: el RASTREADOR DE AVISOS por utility y por estado, porque no hay registro que sincronizar** *(nueva, pase 48 — North America)*
+
+**El encuadre correcto, y es un cambio de producto.** No hay registro federal ni deber federal
+(`T354`). Hay **obligaciones de aviso** repartidas entre estado y **contrato de interconexión**,
+que no comparten plazo, ni dirección, ni destinatario:
+
+| Jurisdicción | Plazo | Dirección | Destinatario |
+|---|---|---|---|
+| Luisiana | **30 días** tras último día de generación (+ desmantelar en 18 meses) | retrospectivo | departamento estatal |
+| Maryland (borrador) | **30 días** | **prospectivo** | PSC + condado |
+| RCMU (contrato) | **30 días** | **prospectivo** | la utility |
+| California (borrador) | sin plazo leído | — | la utility; deber **del cliente** |
+
+**El producto:** matriz `(estado × utility) → (plazo, unidad, dirección, hecho generador,
+destinatario)`, con `sign_collision()` ejecutándose **sobre la matriz del cliente** como control de
+calidad. **Las dos colisiones medidas son de signo y valen 60 días de horquilla** (`T347`).
+🔴 **El argumento de venta no es velocidad: es legitimidad.** En el borrador de California la
+**propia Comisión duda de su competencia** para exigir parte del reporte; y FERC acelera **altas**
+de gran carga (órdenes § 206 del **18-06-2026**) sin tocar **bajas**, lo que **degrada el censo de
+activos** sobre el que se decide la cola de conexión (`T357`).
+
+## Receta 203 — **Global: el CORTAFUEGOS DE PLAZOS DE TRES EJES, que es la pieza reutilizable del pase** *(nueva, pase 48 — las cinco regiones)*
+
+**Qué es.** La única pieza de este pase que vale en las cinco regiones sin cambios, ya ejecutable
+en `compose/code/p48-registry-lateness/` (**`PASS=67 FAIL=0`**, exit `0`, offline):
+
+| Eje | Función | Qué rechaza |
+|---|---|---|
+| **Magnitud** | `comparable()` | `20 calendar_day` vs `20 business_day` (**8 días**) |
+| **Signo** | `due_date_signed()` | `30 días` antes vs después (**60 días**) |
+| **Hecho generador** | `trigger_census()` | **11 plazos → 11 hechos distintos**: ni uno se repite |
+
+📌 **Regla de cabecera para cualquier ingesta regulatoria de esta KB: parsea a
+`(número, unidad, dirección, hecho_generador)` y niégate a comparar dos plazos que no coincidan en
+los tres últimos.** Es la generalización de la trampa de `automotive` (0,3 m/s vs 0,3 m) al eje del
+tiempo, **y el eje del signo es nuevo para la flota entera**.
+
+## Receta 204 — **Global: el RESOLUTOR DE LICENCIA REUSE-AWARE, de 11 nombres a 12** *(nueva, pase 48 — las cinco regiones)*
+
+**Qué cambia.** La sonda de 11 nombres del `pase 47` **devuelve «sin licencia» para un repo MIT de
+238 ★** (`PyPSA/powerplantmatching`), porque su licencia vive en **`LICENSES/MIT.txt`** según la
+especificación **REUSE** y el detector de GitHub mira la raíz (`T350`).
+
+**La receta, en orden de coste:**
+1. **Predecir desde el árbol, gratis:** `REUSE.toml` o `.reuse/dep5` presentes ⇒ **`spdx_id` no
+   fiable**. Misma familia que `Cargo.toml ⇒ licencia doble` (`pase 47`) y
+   `DESCRIPTION ⇒ campo no fiable` (`automotive pase 40`).
+2. **Sonda de 12 nombres**, con `LICENSES/<SPDX>.txt` añadido.
+3. **Nombrar el fichero** con `gh api search/code -f q='repo:… filename:LICENSE'`, que es lo que
+   cazó el caso dual del `pase 47` — y aquí delata **207 sidecars `*.license`** en `assume`.
+4. **Decidir por HASH, nunca por longitud:** los dos `LICENSES/MIT.txt` del pase miden **1.078 B
+   exactos** con **hashes distintos** (`T351`).
+5. **Separar «qué licencia es» de «qué puedo hacer»:** `vendorable()` saca AGPL/GPL/LGPL/SSPL/OSL/
+   EUPL del entregable de cliente. **El ancla de este plano es AGPL-3.0 y por eso este arnés no
+   vendoriza un solo byte suyo.**
+
+**Por qué se vende:** es diligencia de licencias con **números propios y mecanismo nombrado**, no
+una opinión. Y corrige a las dos narrativas enfrentadas de la flota a la vez: el campo **no** es
+aleatoriamente malo ni fiable sin más — **es fiable salvo contra un conjunto enumerable de
+convenciones** (acuerdo **7 de 8** en este pase).
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 48)
+
+1. 🔴 **No prometer «mantenemos tu registro al día» por integración.** La capa de escritura es
+   **0** en Alemania y **0** en Australia por tres vías, con controles inventados a 0 (`T345`). No
+   existe plataforma de sincronización registral **ni abierta ni comercial encontrada** — y ⚠️ **no
+   está establecido cuál de las dos cosas es** (`G48-7`).
+2. 🔴 **No prometer auditoría de plazo de la `Stilllegung`.** No hay fecha de inscripción; el único
+   sucedáneo **caduca al primer cambio posterior** (`T344`, `Receta 198`).
+3. 🔴 **No vender un sincronizador de registro en North America.** No hay registro: hay avisos
+   contractuales por utility y estado (`T354`).
+4. 🔴 **No tratar «20 días» como un plazo ni «30 días» como una dirección.** Ocho días en el eje de
+   magnitud, **sesenta** en el de signo (`T347`).
+5. 🔴 **No embarcar `open-MaStR` en un entregable.** **AGPL-3.0-or-later**, 34.520 B leídos por
+   bytes. Herramienta interna, resultado entregable.
+6. 🔴 **No citar `license.spdx_id` como diligencia hecha.** Falló **1 de 8** en este pase, y el
+   fallo es **sistemático contra REUSE**, justo la convención de la investigación energética
+   europea (`T350`).
+7. 🔴 **No describir a Japón como un plano de registro.** Su deber es de **reserva financiera y
+   residuo** (`T355`).
+8. ⚠️ **No generalizar `T344` a «los registros europeos»**: está medido **sólo** en el MaStR
+   (`G48-9`).

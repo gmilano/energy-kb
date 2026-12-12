@@ -2652,3 +2652,38 @@ el ERP/CRM en **2019** para irse a *smart energy* sobre VOLTTRON; **Dolibarr**, 
 resultado que anuncia «Apache» se refiere al **servidor web**, no a la licencia. ⚠️ **Odoo aparece
 listado con licencia *custom*: no es MIT ni Apache y no debe presentarse como tal.** ⇒ **Para el
 plano del registro, la vertical sigue siendo el dataset estatal + piezas MIT, no un ERP.**
+
+## Plataformas del plano de ACTUALIZAR el registro (pase 48, 2026-12-12)
+
+> **La pregunta de esta sección es la de siempre: ¿qué sistema real existe, con nombre, que se
+> pueda personalizar con IA encima?** En este plano la respuesta tiene una forma incómoda y hay
+> que decirla entera: **los registros son plataformas de Estado y ninguno de los cuatro publica
+> software**, mientras las plataformas abiertas que tocan sus campos son de **análisis**, no de
+> **transacción**.
+
+| Plataforma / registro | Quién la opera | ¿Software abierto? | ¿Se puede ACTUALIZAR por máquina? | Qué se puede poner encima |
+|---|---|---|---|---|
+| **Marktstammdatenregister (MaStR)** | Bundesnetzagentur (DE) | 🔴 **no** | 🔴 **ningún repo lo hace** (`T345`) | **auditoría de retraso** del `Betreiberwechsel` desde el volcado (`Receta 197`) |
+| **AEMO DER Register** | AEMO (AU-NEM) | 🔴 **no** | 🔴 **0** por tres vías | conmutación de canal durante la migración al portal CER (`Receta 199`) |
+| **NSW CER Installer Portal** | CER / NSW (AU) | 🔴 **no** | 🔴 **0** | **resolución de canal por código postal** (`T356`) |
+| **Cadastro da distribuidora** (REN 1.000/2021) | cada distribuidora (BR) | 🔴 **no** | 🔴 **0**; `baixa de empreendimento` → **0 hits** | guardián del estado `desativada` que **no se borra** (`Receta 201`) |
+| **`open-MaStR`** | OpenEnergyPlatform | 🟢 **sí**, ⚠️ **AGPL-3.0** | 🔴 no: **lee** el volcado y la API SOAP | herramienta interna; **no vendorizable** en entregable |
+| **`assume-framework/assume`** | ASSUME (DE, investigación) | 🟢 **sí**, **MIT** | — (simulación de mercado) | el motor permisivo más grande del plano (133 ★) |
+| **`PyPSA/powerplantmatching`** | PyPSA | 🟢 **sí**, **MIT** vía REUSE | — (conciliación de activos) | **conciliar censos de activos** entre fuentes: la pieza que `Receta 202` necesita |
+| **`oklabflensburg/open-data-api`** | OK Lab Flensburg | 🟢 **sí**, **CC0-1.0** | — (publicación) | patrón de **API municipal** sobre campos del registro |
+
+**8 filas: 4 registros de Estado sin software, 4 plataformas abiertas sin transacción.**
+
+🔴 **La conclusión vertical del pase, y es la que cambia una propuesta:** en este plano **no existe
+—ni abierta ni comercial— una plataforma de SINCRONIZACIÓN REGISTRAL**. Lo que existe es
+**análisis sobre el volcado**. ⇒ **Un estudio no puede prometer «mantenemos tu registro al día»
+por integración: puede prometer «te decimos qué hay desactualizado y con cuánto retraso», y eso
+sólo donde existe el par de fechas** (`T344`). ⚠️ **Y no está establecido si el hueco de
+sincronización es de open source o de TODO el mercado** — no se buscó proveedor comercial de
+sincronización registral; es el `G48-7` colindante y **cambia el discurso por completo**.
+
+📌 **La plataforma personalizable del plano, en una línea:** el par
+**`open-MaStR` (lectura, AGPL, herramienta interna) + `powerplantmatching` (conciliación, MIT,
+embarcable)** cubre leer y conciliar; **la capa de veredicto de plazo no existe en ningún sitio y
+es la que este pase dejó escrita y ejecutable** (`compose/code/p48-registry-lateness/`, 67
+aserciones verdes).

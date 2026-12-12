@@ -4050,3 +4050,42 @@ escribir la normalización que `open-MaStR` ya trae.
 
 📌 **Segundo pase consecutivo en que la pieza más cercana al entregable es la que no se puede
 enlazar** (pase 46: `fwupd` LGPL-2.1 y `hawkbit` EPL-2.0). **Dicho como patrón de dos, no como ley.**
+
+## Fundacionales del plano de ACTUALIZAR el registro (pase 48, 2026-12-12)
+
+> **Criterio de entrada, y es nuevo:** no «habla del registro», sino **toca por nombre al menos uno
+> de los 11 campos de baja / cambio de operador / estado** (`T344`). Es un criterio de **nombre de
+> campo**, que rinde **100 %** de precisión donde la palabra del dominio rinde ~0 (`T349`).
+
+### Los que leen el estado registral, con licencia verificada POR BYTES
+
+| Repo | Licencia (campo) | Bytes / `sha256₁₂` | ★ | `br` | Push | Papel |
+|---|---|---|---|---|---|---|
+| [`OpenEnergyPlatform/open-MaStR`](https://github.com/OpenEnergyPlatform/open-MaStR) | **AGPL-3.0** | **34.520 B** / `76a97c878c9c` (`LICENSE.md`, texto *GNU AFFERO*) | 151 | `develop` | 2026-11-18 | **el ancla.** De su código salen los **390 campos** mapeados y los **11** del plano |
+| [`PyPSA/powerplantmatching`](https://github.com/PyPSA/powerplantmatching) | 🔴 **`null`** → **MIT real** | **1.078 B** / `b05785f9f18e` en **`LICENSES/MIT.txt`** | **238** | `master` | 2026-12-11 | **el caso REUSE de `T350`**: el más estrellado del pase y el campo lo da sin licencia |
+| [`assume-framework/assume`](https://github.com/assume-framework/assume) | **MIT** | **1.078 B** / `b85dcd3e453d` en `LICENSES/MIT.txt` (+ `LICENSE.txt` en raíz) | 133 | `main` | 2026-12-11 | simulación de mercados; **el contrafactual que prueba el mecanismo REUSE** |
+| [`open-energy-transition/earthpv`](https://github.com/open-energy-transition/earthpv) | **MIT** | 1.079 B / `042800f3c5d3` | 23 | `main` | **2026-12-12** | lee `DatumEndgueltigeStilllegung` y `EinheitBetriebsstatus`; **tocado hoy** |
+| [`openego/eGon-data`](https://github.com/openego/eGon-data) | ⚠️ **AGPL-3.0** | campo (no leído por bytes — `G48-5` colindante) | 16 | `dev` | 2026-12-11 | **el mayor consumidor de los campos del plano**: 8 hits de estado, 5 de baja |
+| [`oklabflensburg/open-data-api`](https://github.com/oklabflensburg/open-data-api) | **CC0-1.0** | **7.048 B** / `a2010f343487` | 6 | `main` | 2026-04-12 | API de dato abierto municipal; **la licencia más permisiva del plano** |
+| [`meetunix/mastr-tool`](https://github.com/meetunix/mastr-tool) | **MIT** | **1.066 B** / `ffd19ca525c2` | 0 | `main` | 2026-11-16 | herramienta mínima: la base más limpia para construir encima |
+| [`FlorianK13/verify-marktstammdaten`](https://github.com/FlorianK13/verify-marktstammdaten) | ⚠️ **LGPL-2.1** | **26.526 B** / `20c17d8b8c48` (texto *GNU LESSER*) | 1 | `main` | 2025-08-12 | **verificación** de datos del registro: el vecino más cercano a `Receta 197` |
+| [`marktstammdatenregister-dev/mastr`](https://github.com/marktstammdatenregister-dev/mastr) | **MIT** | **1.073 B** / `6b02a522a63c` | 9 | `main` | 2023-11-25 | segundo en hits de campos de baja (9); **sin tocar desde 2023** |
+
+**9 filas, 9 repos reales.** **7 licencias leídas POR BYTES** desde `raw.githubusercontent.com`
+(HTTP **200** comparado con el texto, nunca inferido de `wc -c`), contra **2 rutas inventadas a
+HTTP 404** en el mismo host. ⚠️ **`curl` queda confirmado como ACOTADO AL HOST** (`§247` del
+`pase 47`): discrimina 200/404 en `raw.githubusercontent.com`. 🔴 **Pero los hosts primarios NO
+se probaron en este pase** y no por rechazo suyo: la llamada **fue denegada por el clasificador de
+la sesión** (`T353`, `G48-1`).
+
+### 🔴 La advertencia de licencia que decide el diseño
+
+**El ancla del plano es AGPL-3.0-or-later.** Se puede **usar** `open-MaStR` como herramienta y
+**leer** su esquema; **embarcarla dentro de un entregable de cliente contagia**. Por eso el arnés
+de este pase **no vendoriza un solo byte suyo** y guarda **nombres de campo** (hechos del
+registro) — `vendorable()` en `compose/code/p48-registry-lateness/` lo dice en código y el
+directorio acata su propia función.
+
+**Reparto de licencias de las 9 filas: MIT 4 · AGPL-3.0 2 · CC0-1.0 1 · LGPL-2.1 1 · `null`→MIT 1.**
+⇒ **El tier permisivo existe pero el ancla no está en él**, que es el patrón inverso al de la capa
+agéntica (toda MIT, 6 ★).

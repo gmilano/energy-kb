@@ -6761,3 +6761,369 @@ comprobar que no sean el nombre de una persona famosa en tecnología.**
 | `G47-8` | **No ejecuté `open-MaStR`.** Mi lectura de «baja el volcado y envuelve la API» viene de su descripción y de su documentación, **no de correrlo**. Es el ancla de 151★ del plano | **barato y es lo que más valor añade**: convierte «parece» en «hace» |
 | `G47-9` | **No conté cuántos de los 50 usan el volcado frente a la API.** Digo «la mayoría» a partir de las descripciones, que es más débil de lo que suena | barato: leer los 50 `README` |
 | `G47-10` | **El informe FINOS/Linux Foundation 2026 sigue sin leerse por la flota: 18 pases.** Hueco heredado, no mío | — |
+
+## T344 — 🥇🥇🥇 **EL MISMO REGISTRO, EL MISMO PLAZO Y LA AUDITABILIDAD OPUESTA: 5 FECHAS DE HECHO CONTRA 1 DE INSCRIPCIÓN** (pase 48, 2026-12-12)
+
+La pregunta de los pases 36-47 era *«¿existe código abierto para este deber?»*. Este pase cambia
+la pregunta, y el cambio es el hallazgo:
+
+> **¿guarda el registro el PAR (fecha del hecho, fecha de su inscripción)?**
+
+Sin el segundo elemento no se puede saber **si la actualización llegó dentro de plazo**, aunque el
+hecho conste en el volcado y aunque el plazo esté publicado. Leído del código de
+`OpenEnergyPlatform/open-MaStR` (**390 campos mapeados** en `open_mastr/utils/constants.py`), el
+plano tiene **11 campos** y esta estructura:
+
+| Transición | Fechas de HECHO | Fechas de INSCRIPCIÓN | ¿Auditable desde el dato abierto? |
+|---|---|---|---|
+| `Betreiberwechsel` (cambio de operador) | 1 — `DatumDesBetreiberwechsels` | **1** — `DatumRegistrierungDesBetreiberwechsels` | 🟢 **SÍ** |
+| `Stilllegung` final | 1 — `DatumEndgueltigeStilllegung` | **0** | 🔴 no |
+| `Stilllegung` temporal | 2 — `DatumBeginnVoruebergehendeStilllegung`, `DatumBeendigungVorlaeufigenStilllegung` | **0** | 🔴 no |
+| `Stilllegung` mixta | 1 — `DatumBeginnVorlaeufigenOderEndgueltigenStilllegung` | **0** | 🔴 no |
+
+⇒ **Un solo campo de inscripción en todo el plano, y le toca a la transición que NO lleva la
+sanción interesante.** Las dos transiciones comparten el plazo de **1 mes** (secundario, citado
+como `§ 5 Abs. 3 MaStRV`), el mismo registro y el mismo regulador. Una se puede auditar desde el
+volcado público; la otra no, y no por falta de permiso ni de licencia, **sino porque el campo no
+existe**. Búsqueda exhaustiva de `Datum*Stilllegung*Registrierung*` en el árbol: **cero**.
+
+📌 **LEY NUEVA, y es la que esta KB llevaba 12 pases rozando: «¿hay oferta abierta?» y «¿es
+auditable el deber?» son preguntas DISTINTAS. Cuenta los PARES, no los campos.** Un deber con
+diez campos abiertos y ninguna marca de tiempo de inscripción es, en términos de cumplimiento,
+tan opaco como uno cerrado.
+
+🟢 **Ejecutable y verde:** `compose/code/p48-registry-lateness/` (`PASS=67 FAIL=0`, exit `0`,
+offline). `auditable()` devuelve `True` sólo para `betreiberwechsel` y `False` para las tres
+formas de `Stilllegung`.
+
+## T345 — 🥇🥇🥇 **LA TERCERA COLUMNA DE LA ASIMETRÍA ES CERO, COMO SE PREDIJO — Y APARECE UNA CUARTA QUE NO ESTABA EN EL MAPA** (pase 48, 2026-12-12)
+
+El `pase 47` publicó la asimetría **CONSULTAR 50 : INSCRIBIR 0**. Este pase midió la tercera
+columna y encontró la cuarta:
+
+| Acto | Repos abiertos | Cómo se midió |
+|---|---|---|
+| **CONSULTAR** el registro | **50** | censo del `pase 47`, no re-medido aquí |
+| **INSCRIBIR** una alta | **0** | `pase 47` |
+| **ACTUALIZAR / DAR DE BAJA** | **0** | este pase: `AnzeigeEinerStilllegung` → 9 hits / 6 repos, **6 de 6 en plano**, y **ninguno escribe**: el token aparece como NOMBRE DE COLUMNA en quien lee el volcado |
+| **AUDITAR el retraso** | **1 de 2 transiciones** | `T344` — posible para `Betreiberwechsel`, imposible para `Stilllegung` |
+
+⚠️ **La cuarta columna es la interesante y nadie la había mirado**, porque no requiere permiso de
+escritura: **el propio volcado público lleva la prueba del retraso** cuando el par de fechas
+existe. Es la única casilla de este plano que un estudio puede llenar **hoy**, con dato abierto y
+sin convenio con el regulador.
+
+🔴 **Y el canal de escritura australiano es cero por tres vías independientes:**
+`AEMO DER Register submit` → **0**, `CER Installer Portal` → **0**, `aemo installer portal` → **0**;
+controles inventados `SetEinheitQZXV` y `AnzeigeEinerStilllegungZZQ` → **0 / 0**.
+
+## T346 — 🥇🥇 **EL MODELO DE DATOS RESOLVIÓ LO QUE DOS FUENTES SECUNDARIAS SE CONTRADECÍAN — Y HAY QUE DECIR EXACTAMENTE QUÉ RESOLVIÓ** (pase 48, 2026-12-12)
+
+Dos guías alemanas de red se contradicen sobre la **baja temporal**: *Stadtwerke Iserlohn* dice que
+registrar una `vorübergehende Stilllegung` es **voluntario**; otra guía dice que **ambas**, final y
+temporal, **deben** declararse. Sin fuente primaria alcanzable (`G48-1`), la flota habría tenido
+que promediar o callar.
+
+🥇 **El código lo acota sin ser fuente de derecho.** El registro **modela la baja temporal como
+estado de primera clase**: `DatumBeginnVoruebergehendeStilllegung`, `DatumBeendigungVorlaeufigenStilllegung`,
+`ArtDerStilllegung` (*tipo* de baja) y `AnzeigeEinerStilllegung` (*el acto de declararla*). El
+canal existe y está diferenciado.
+
+⚠️ **Y aquí está el límite, que importa más que el hallazgo:** un esquema dice **qué puede
+registrar** el regulador, **no qué obliga**. La contradicción sobre la **obligatoriedad** sigue
+**ABIERTA** (`G48-2`). Lo que el código cierra es el **espacio de estados**; lo que no cierra es
+el deber.
+
+📌 **INSTRUMENTO NUEVO PARA LA FLOTA: cuando dos fuentes secundarias se contradicen, lee el
+ESQUEMA de la implementación abierta. Acota el espacio de lo declarable y cuesta un `grep`. No
+confundas esa cota con la norma.**
+
+## T347 — 🥇🥇🥇 **LA TRAMPA DE ESTE PLANO ES DE TIEMPO Y TIENE TRES EJES, NO UNO** (pase 48, 2026-12-12)
+
+`automotive` `pase 41` nominó para `energy` una trampa de **unidad física** (kWh vs kW, MWh vs MW).
+**No es eso.** La trampa de este plano es el **plazo**, y se descompone en tres ejes
+independientes que hay que separar porque mezclarlos produce veredictos falsos:
+
+| Eje | Caso medido | Consecuencia |
+|---|---|---|
+| **1 · Magnitud de tiempo** | `20 calendar_day` (Ausgrid) vs `20 business_day` (AEMO FAQ / Essential Energy) | desde el 2-nov: vence **22-nov** o **30-nov**. **Ocho días** sobre el mismo numeral |
+| **2 · Signo** | `30 calendar_day` **retrospectivo** (Luisiana, aviso tras el último día de generación) vs **prospectivo** (Maryland y RCMU, aviso 30 días ANTES) | desde el 20-dic: vence **20-nov** o **19-ene**. **60 días de horquilla** sobre el mismo numeral y la misma unidad |
+| **3 · Hecho generador** | **11 plazos de 9 jurisdicciones → 11 hechos distintos**, ni uno repetido | un plazo sin su hecho **no es una obligación, es un número** |
+
+🥇 **El eje 2 es nuevo para esta flota entera.** `automotive` encontró numeral compartido con
+**dimensión** distinta (0,3 m/s vs 0,3 m). Aquí el numeral, la unidad **y** la dimensión coinciden
+y lo único que cambia es **hacia qué lado corre el reloj** — y produce el error más grande de los
+tres. Un sistema que trate los «30 días» de Maryland como los de Luisiana avisa **dos meses tarde**.
+
+🟢 `numeral_collision()` → 1, `sign_collision()` → 2, `trigger_census()` → 11 de 11, con
+`due_date_signed()` lanzando `ValueError` antes que inventar un prospectivo en días hábiles.
+
+## T348 — 🔴🔴 **EL ARNÉS CAZÓ UN DEFECTO DE MODELADO EN SU PROPIO AUTOR, Y ES UN DEFECTO QUE CUALQUIER ESTUDIO VA A COMETER** (pase 48, 2026-12-12)
+
+La primera versión comprobaba el plazo alemán de un mes **truncando** una diferencia de meses:
+
+```
+lateness(15-ene, 1-mar, "month") == 1     # mes y medio real, truncado a 1
+deadline_met(..., limit=1, "month")       # 1 <= 1  -> CUMPLE. FALSO.
+```
+
+Un contero truncado de meses **deja pasar hasta dos meses menos un día** contra un plazo de un mes.
+⇒ **Un plazo en meses se comprueba contra una FECHA DE VENCIMIENTO construida
+(`add_months` con recorte al último día del mes), nunca contra un conteo truncado.**
+`31-ene + 1 mes = 28-feb` (y `29-feb` en bisiesto): la aserción está en el arnés.
+
+📌 **Y el método importa más que el bug: lo cazó una ASERCIÓN, no una revisión.** El valor de
+escribir el arnés **antes** de publicar la receta es exactamente éste; el `pase 47` publicó
+`PASS=82` sin que ninguna aserción tocase aritmética de plazos. **Un `FAIL` en el propio banco es
+el hallazgo más barato de todo el pase.**
+
+## T349 — 🥇🥇🥇 **LA LEY DEL VOCABULARIO NO ES MORFOLÓGICA: ES REFERENCIAL. `Stilllegung` ES LARGA, ALEMANA Y FEA — Y FALLA POR DOS ÓRDENES DE MAGNITUD** (pase 48, 2026-12-12)
+
+Esta KB afirma desde el `pase 35`, y el `pase 47` lo reforzó con un experimento de referente fijo,
+que **el nombre largo y feo gana al corto**. Sellé una predicción con la versión **morfológica** de
+esa ley (`Stilllegung` < 150 hits, precisión > 50 %) y **falló por 114×**:
+
+| Token | Hits | Precisión en plano | Qué es morfológicamente |
+|---|---|---|---|
+| `Stilllegung` | **17.152** | baja | palabra alemana larga, compuesta, sin acentos |
+| `decommissioning` | **237.406** | <10 % (nuclear, petróleo-gas, retirada de activos TI) | palabra inglesa larga |
+| `deregistration` | **445.440** | ~0 (IAM, dispositivos) | palabra inglesa larga |
+| `Betreiberwechsel` | **1.020** | baja | compuesto alemán largo |
+| `SetEinheit` | **1.396** | **0 de 14 repos** (ERP, software de cervecería, historiales médicos, prácticas de alumnos) | compuesto alemán |
+| `DatumEndgueltigeStilllegung` | **304** | **alta: 23 repos, todos del plano** | nombre de campo |
+| `EinheitBetriebsstatus` | **385** | alta: 31 repos del plano | nombre de campo |
+| `AnzeigeEinerStilllegung` | **9** | **6 de 6 = 100 %** | nombre de campo |
+
+⇒ 📌 **LA LEY CORREGIDA: lo que decide la precisión no es la LONGITUD ni el IDIOMA ni la FEALDAD,
+es la ESPECIFICIDAD REFERENCIAL. Un NOMBRE PROPIO DE ARTEFACTO (campo, registro, norma) acierta;
+un SUSTANTIVO COMÚN o un COMPUESTO GENÉRICO falla, por largo y feo que sea.** `Stilllegung` es el
+acto jurídico **en general** y vive en catastros municipales, minería y obra civil;
+`AnzeigeEinerStilllegung` sólo puede referirse a **un campo de un registro**.
+
+🥇 **Corolario operativo y barato: el mejor vocabulario de arranque de un plano no son sus
+palabras, son los NOMBRES DE CAMPO de su implementación abierta.** Se obtienen con un `grep` al
+árbol y rinden 100 % de precisión donde la palabra del dominio rinde ~0.
+
+## T350 — 🥇🥇🥇 **`license.spdx_id` ES CIEGO A UNA CONVENCIÓN ENTERA Y ESTANDARIZADA: REUSE. UN REPO DE 238 ★ FIGURA SIN LICENCIA Y ES MIT** (pase 48, 2026-12-12)
+
+`PyPSA/powerplantmatching` — **238 ★**, el repo más estrellado que este pase tocó — tiene
+`license.spdx_id` = **`null`**. No le falta licencia: la tiene en
+**`LICENSES/MIT.txt`** (**1.078 B**, HTTP **200**, texto `MIT License`), según la
+**especificación REUSE** (`REUSE.toml` presente en la raíz, HTTP **200**).
+
+| Repo | ★ | Campo | Bytes | Causa |
+|---|---|---|---|---|
+| `PyPSA/powerplantmatching` | 238 | 🔴 `null` | **MIT** en `LICENSES/MIT.txt` | **REUSE sin `LICENSE` en raíz** |
+| `assume-framework/assume` | 133 | 🟢 `MIT` | MIT en `LICENSE.txt` **y** `LICENSES/MIT.txt` | REUSE **con** `LICENSE.txt` en raíz ⇒ el campo lo ve |
+
+⇒ 🥇 **EL MECANISMO, y es predecible sin leer nada: el detector de GitHub mira la RAÍZ, no el
+directorio `LICENSES/`. Un repo REUSE-conforme SIN fichero en raíz figura como `null`.**
+`assume` prueba el contrafactual: misma convención, pero conserva el fichero de raíz y el campo
+acierta. **No es un fallo aleatorio del campo: es un punto ciego enumerable.**
+
+📌 **LA SONDA DE LICENCIAS PASA DE 11 A 12 NOMBRES: añadir `LICENSES/<SPDX>.txt`.** La del
+`pase 47` (11 nombres, tras añadir `LICENSE-MIT`/`LICENSE-APACHE`) **habría devuelto «sin
+licencia» para un repo MIT de 238 ★.**
+📌 **Y PREDICTOR GRATIS, de la familia de `Cargo.toml ⇒ licencia doble` (`pase 47`) y
+`DESCRIPTION ⇒ campo no fiable` (`automotive pase 40`): `REUSE.toml` o `.reuse/dep5` en el árbol
+⇒ `spdx_id` NO FIABLE.** Señal secundaria: **207 ficheros `*.license`** de acompañamiento en
+`assume`. Y es una convención de la **investigación energética europea** (PyPSA, ASSUME, OpenEgo),
+justo la población de la que esta KB vive.
+
+🔴 **Esto refuta mi propia predicción `P5`, que se puso del lado de `automotive` contra el
+`pase 47` de esta casa:** acuerdo campo↔bytes **7 de 8 (87,5 %)**, por debajo del ≥90 % predicho.
+⇒ **La síntesis de las dos narrativas enfrentadas: el campo NO es aleatoriamente malo (contra el
+`pase 47`) y NO es fiable sin más (contra `automotive`). Es fiable salvo contra un conjunto
+ENUMERABLE de convenciones, y REUSE es una que la flota no tenía fichada.**
+
+## T351 — 🥇 **DOS FICHEROS MIT DE LONGITUD IDÉNTICA Y HASH DISTINTO: LA REFUTACIÓN MÁS LIMPIA QUE HA TENIDO LA BANDA DE TAMAÑO** (pase 48, 2026-12-12)
+
+`LICENSES/MIT.txt` de `powerplantmatching` y de `assume` miden **1.078 B los dos**, y sus hashes
+son **`b05785f9f18e`** y **`b85dcd3e453d`**. Difieren en la línea de titular del copyright, con
+longitud compensada.
+
+⇒ El `pase 47` (`T338`) perdió su primer caso de banda MIT **por cercanía** (1.258 B contra la
+banda). **Esto es peor y mejor: igualdad EXACTA de longitud con contenido distinto.** Confirma
+`T338` con el caso límite perfecto: **la longitud no identifica ni siquiera cuando coincide al
+byte. Úsala de alarma, jamás de clasificador** — y la identidad se decide por **hash**, nunca por
+`wc -c`.
+
+## T352 — 🥇🥇🥇 **EL CONTADOR `pNNNN` DE LA FLOTA: MEDIDO EN LOS DOCE REPOS, Y NO ES UN CONTADOR DE FLOTA** (pase 48, 2026-12-12)
+
+La nominación nº 9 del `pase 47` pidió *decidirlo midiendo, no asumiendo*. **Clonado `--depth 1`
+los once repos restantes** (`rc=0` × 11) y censado `p10[0-9][0-9]`:
+
+| Hecho medido | Valor |
+|---|---|
+| KBs que **nunca** escriben un `pNNNN` | **7 de 12** (`financial`, `gaming`, `healthcare`, `media`, `retail`, `technology`, `travel`) |
+| KBs que lo usan | **5** (`automotive`, `education`, `enterprise`, `legal`, `energy`) |
+| Colisiones **verdaderas** (dos KBs emiten el mismo valor como identidad propia) | **4 CONSECUTIVAS: `p1081`, `p1082`, `p1083`, `p1084`** |
+| Causa raíz | **`education` usa `pNNNN` COMO id de pase** (`predicciones_p1081.md`); `automotive` usa `pase NN` y le **asigna aparte** un `pNNNN`. Dos contadores independientes sobre el mismo espacio ⇒ **colisión garantizada en cada pase** |
+| Valor libre más bajo | **`p1086`** (`p1085` lo emitió `gaming`, y **la única constancia de ello vive en la prosa de `legal`**) |
+
+🔴 **Y el dato que lo liquida: el valor más alto emitido no consta en el repo que lo emitió.**
+`gaming` tomó `p1085` y en su repo **no aparece**; se sabe sólo porque `legal` lo cita dos veces
+(«regla heredada de `gaming` (p1085)»). **Un contador cuyo estado sólo es legible en los repos
+ajenos no es un contador: es un rumor con formato.**
+
+⚠️ **CONSECUENCIA PARA MI PROPIO SOBRE: lo sellé declarando `p1085` como «primer valor libre
+observable desde aquí», y la medición que el propio sobre prometía (`P4`) lo refutó.** El sobre
+**no se reescribe** (`7.119 B` / `sha256₁₂ 2623e03781d8`, intacto): **este pase se publica como
+`p1086`** y la cabecera del sobre queda **superada por su propia predicción**. Es la primera vez
+en esta KB que una predicción sellada corrige la identidad del pase que la sella.
+
+📌 **RECOMENDACIÓN A LA FLOTA, con número detrás: o se deja de llamar global al contador y cada KB
+usa su ordinal local (`pase NN`), o quien lo tome CLONA Y MIDE los doce — cuesta 11 `git clone
+--depth 1` y dos `grep`.** `rotation.json` **no** sirve: lleva el estado del pase anterior, no de
+los doce repos.
+
+## T353 — 🔴🔴 **UNA SONDA PUEDE FALLAR POR UNA TERCERA CAUSA QUE ESTA FLOTA NO TENÍA FICHADA: EL GUARDARRAÍL DE LA PROPIA SESIÓN** (pase 48, 2026-12-12)
+
+Veinte pases de esta flota han atribuido los fallos de sonda a **dos** causas: el host rechaza, o
+el host no existe. **Hay una tercera, y me pasó en este pase:** la orden que probaba
+`download.marktstammdatenregister.de` + `marktstammdatenregister.de` + un control `.invalid`
+**fue denegada por el clasificador de permisos de la sesión** y **nunca salió de la máquina**.
+
+⇒ 🔴 **Un «no alcanzado» tiene ahora tres causas posibles, y sólo dos son hechos sobre el mundo.**
+Atribuir al host un rechazo que puso la propia sesión **mete un dato falso en la KB**, y es
+exactamente el error que el `pase 47` cometió al revés (`§247`, «curl ha muerto») y que el
+`pase 42` había resuelto bien.
+
+📌 **REGLA: distingue en el registro `HOST_RECHAZA` / `HOST_NO_EXISTE` / `LLAMADA_NO_EMITIDA`.
+Si la herramienta devuelve una denegación de permiso en vez de un código HTTP, NO es una medida de
+red y no se publica como tal.** Consecuencia honesta de este pase: **`P6` queda SIN PUNTUAR** — no
+medí los cuatro hosts ni su control, y **no se hereda el «21º pase sin fuente primaria» como
+medido**: lo que se hereda es que **no se midió** (`G48-1`).
+
+## T354 — 🥇🥇 **NORTH AMERICA NO TIENE REGISTRO QUE ACTUALIZAR: EL DEBER ES CONTRACTUAL, FRAGMENTADO, Y SU PROPIO REGULADOR DUDA DE SU COMPETENCIA** (pase 48, 2026-12-12)
+
+No hay registro federal ni deber federal de aviso de baja. El deber existe **repartido entre
+estado y contrato de interconexión**, y las cuatro piezas medidas **no comparten ni plazo ni
+dirección ni destinatario**:
+
+| Jurisdicción | Plazo | Dirección | A quién se avisa |
+|---|---|---|---|
+| Luisiana (regla publicada) | **30 días** tras el último día de generación; desmantelar en **18 meses** | retrospectivo | **departamento estatal**, no la utility |
+| California (borrador 30-04-2026) | sin plazo leído | — | **la utility**, y el deber recae en **el cliente** |
+| Maryland (borrador, 04-2026) | **30 días** | **prospectivo** | **PSC** y **el condado** |
+| RCMU (acuerdo de interconexión) | **30 días** | **prospectivo** | **la utility** |
+
+🔴 **Y el dato que cambia el encuadre comercial: en el borrador de California la propia Comisión
+afirma que CARECE DE COMPETENCIA para exigir parte de ese reporte.** ⇒ **No es un plano de
+«sincronizar un registro»: es un plano de OBLIGACIONES DE AVISO por utility y por estado.** Vender
+un sincronizador de registro en North America es vender un producto para el que no existe el
+registro. Lo vendible es un **rastreador de avisos** (`Receta 202`), y el eje del **signo**
+(`T347`) es su requisito número uno.
+
+## T355 — 🥇 **JAPÓN ENTRA EN ESTA KB TRAS CUATRO PASES NOMINADO Y NO MEDIDO — Y SU DEBER DE BAJA ES FINANCIERO ANTES QUE REGISTRAL** (pase 48, 2026-12-12)
+
+`G47-5` (Japón y China) llevaba **cuatro pases** sin tocar. Japón, medido (secundario):
+
+- **Reserva de desmantelamiento obligatoria desde 07-2022** para FIT/FIP **≥ 10 kW**: fondos
+  apartados, con **reserva interna** admisible si el plan de negocio cumple criterios.
+- **Propuesta (MoE + METI)**: plan de retirada **previo** para quien deseche **≥ 50 toneladas** de
+  paneles, **con cláusula anti-fraccionamiento** — los paneles retirados de una misma planta en
+  **~1 año** cuentan como **un solo desecho**.
+- **Aviso PREVIO a OCCTO** por los *Network Codes* para dar de baja planta **≥ 100 MW**.
+- FIT/FIP **se cierra** para nueva solar en suelo ≥ 10 kW desde el **ejercicio 2027**
+  (arranca **2027-04-01**).
+
+🥇 **La forma del deber es distinta a las otras cuatro regiones: Japón regula el DINERO y el
+RESIDUO de la baja antes que su ANOTACIÓN.** Alemania quiere saber *cuándo*; Japón quiere saber
+*quién paga y dónde acaban los paneles*. **Un producto de «actualizar el registro» no toca el
+deber japonés.**
+⚠️ **Coincidencia que NO se debe conflar: el `2027-04-01` japonés y las cláusulas de la 3ª
+modificación de la MaStRV con esa misma fecha son deberes distintos** (`G48-3`). Dos fechas
+iguales no son un régimen. 🔴 **China sigue sin medir: QUINTO pase** (`G48-8`).
+
+## T356 — 🥇🥇 **EL CANAL DE ESCRITURA AUSTRALIANO SE ESTÁ MUDANDO AHORA MISMO, Y POR CÓDIGO POSTAL** (pase 48, 2026-12-12)
+
+El **NSW CER Installer Portal** sustituye la entrada directa al **AEMO DER Register**, con
+**despliegue obligatorio por tramos de código postal**; Ausgrid consigna **23-11-2026** para el
+registro en el portal (secundario). Hasta que entre, la instalación se anota en el DER Register
+**en 20 días**.
+
+⇒ 🔴 **Cualquier integración construida contra el camino de escritura de AEMO está siendo
+deprecada por tramos geográficos, no de golpe** — es decir, durante la transición **coexisten dos
+canales obligatorios según el código postal del emplazamiento**. Un producto que resuelva «¿a qué
+canal va ESTA instalación hoy?» es trabajo facturable con fecha de caducidad conocida, y es la
+`Receta 199`.
+⚠️ **El fondo documental sigue siendo secundario y de 2020 en parte** (Essential Energy,
+SolarQuotes): **la fecha de obligatoriedad por tramo no está establecida** (`G48-4`).
+
+## T357 — 🔵 **EL MOTOR DEL SECTOR SIGUE SIENDO LA DEMANDA DE IA, Y EN ESTE PLANO LLEGA COMO PRESIÓN SOBRE EL CENSO DE ACTIVOS** (pase 48, 2026-12-12)
+
+Contexto no-plano, re-confirmado y ya cubierto por `T1` y `T341`, con los números de este pase
+(todos secundarios y de consultora): EE. UU. pasa de **61,8 GW** (2025) a **134,4 GW** (2030) de
+demanda de datacenter (451 Research vía prensa); esperas de **3-4 años** para conexiones de
+**300-500 MW** en Europa y EE. UU.; plazos de transformador de **2,5-4 años**; China invirtió
+**>600.000 M RMB** en red en 2024 con **4 billones RMB** planificados a 2030; LATAM proyecta que la
+IA sea el **5 %** del consumo regional en 2035 con **455** datacenters hoy (OLADE).
+
+📌 **La conexión con el plano, que es lo único nuevo:** FERC emitió el **18-06-2026** órdenes del
+**§ 206 FPA** a los seis operadores regionales para acelerar la conexión de gran carga, con
+**30 días** para responder. **Acelerar altas sin arreglar las bajas degrada el censo de activos**:
+el mismo registro que decide la cola de conexión es el que nadie actualiza cuando algo sale de
+servicio. **Es el argumento de venta de `Receta 194` del `pase 47` y ahora también de `Receta 202`.**
+
+## T358 — ⚠️ **ESPECIES DE RUIDO DEL PASE, Y LA MÁS INSTRUCTIVA ES UN SOFTWARE DE CERVECERÍA** (pase 48, 2026-12-12)
+
+| Especie | Caso | Por qué engaña |
+|---|---|---|
+| **Compuesto alemán genérico** | `SetEinheit` **1.396** hits, **0 de 14 repos** en plano: ERP (`OpenXE`), **`kleiner-brauhelfer`** (cervecería), historiales médicos (`elexis`), prácticas de alumnos | parece una operación de API del registro y es **«poner unidad»** en cualquier dominio |
+| **Acto jurídico municipal** | `SetStilllegung` **3** hits, 2 repos: software del **Ayuntamiento de Bielefeld** y catastro de **Wuppertal** | es el plano **adyacente correcto** (baja administrativa) y el **registro equivocado** |
+| **Sustantivo común largo** | `Stilllegung` **17.152** | ver `T349`: la fealdad no da precisión |
+| **Palabra que vive en otro sector** | `deregistration` **445.440** (IAM, dispositivos), `decommissioning` **237.406** (nuclear, petróleo-gas) | mecanismo de `recertification`=128 del `pase 46`, reconfirmado |
+| **Acrónimo que es HEXADECIMAL** | **`ABB`** → `2747`. Y `BAFA` → `47866`, `ADAC`, `FFE`, `DEA`, `EDA`, `CAFE`, `FADE` | mecanismo de `automotive p1084`, **reencontrado en este plano y peor: `ABB` es un proveedor de red de primer nivel**. Casa dentro de hashes y blobs ⇒ **sin cero certificado** |
+
+🟢 **Controles: 6 cadenas inventadas a `0`** (`Stilllegungzzqx`, `decommissioningqzxv`,
+`DatumEndgueltigeStilllegungXQ`, `Betreiberwechselqzz`, `SetEinheitQZXV`,
+`AnzeigeEinerStilllegungZZQ`), **1 control repo-scoped a `0`** (`StilllegungQZXV` en
+`mastr-mcp-server`) y **2 rutas inventadas a HTTP 404** en `raw.githubusercontent.com`.
+⚠️ **`MaStR` y `DER` NO son hex** (`R` no es dígito hexadecimal): comprobado, no supuesto.
+
+## T359 — 🔴 **HUECOS DECLARADOS DEL PASE 48 — que no se confundan con cobertura** (pase 48, 2026-12-12)
+
+| id | Hueco |
+|---|---|
+| `G48-1` | **CERO fuentes primarias, y esta vez NO por rechazo del host: la llamada fue DENEGADA por el clasificador de la sesión y no se emitió** (`T353`). **Las 11 filas de `fixtures/deadlines.tsv` están marcadas `secundaria`.** No se puede afirmar «21º pase sin fuente primaria»: se puede afirmar que **no se midió** |
+| `G48-2` | **¿Es obligatorio declarar la baja TEMPORAL en Alemania?** Dos guías se contradicen; el esquema prueba que el estado existe, **no que obligue** (`T346`) |
+| `G48-3` | Qué cláusulas de la **3ª modificación de la MaStRV** entran el **2027-04-01** y si alcanzan a la baja — **predicho como inmedible en `P9` y sigue inmedible** |
+| `G48-4` | La **fecha de obligatoriedad por tramo de código postal** del NSW CER Installer Portal (`T356`) |
+| `G48-5` | **`sciencemediacenter/DataCollection`**: campo `NOASSERTION`, **0 ficheros de licencia** por 11 nombres y por `search/code`. Excluido del cociente de `T350`; sin resolver |
+| `G48-6` | **No se ejecutó `open-MaStR` contra datos.** Se leyó y se parseó su código (390 campos) y se construyó el arnés, pero **ninguna llamada de datos se intentó**: `G47-8` queda **cerrado en su mitad de modelo y ABIERTO en su mitad de ejecución**, y `G47-9` (cuántos de los 50 usan volcado vs API) **sin tocar** |
+| `G48-7` | **`G47-2` heredado y sin cerrar**: ¿es consultable/actualizable por terceros el **AEMO DER Register**? De ello depende `T333` del `pase 47` |
+| `G48-8` | **China, QUINTO pase sin medir.** India y Sudáfrica (`G47-6`), **sin tocar**. Chile (`G47-7`), **sexto intento fallido** |
+| `G48-9` | ¿Existe un **campo de inscripción** equivalente en los registros de **otros** Estados miembros (Austria, Países Bajos)? `T344` está medido **sólo** en el MaStR y **no se debe generalizar a «los registros europeos»** |
+| `G48-10` | **FLEET-WIDE, 19 pases sin tocar:** el informe **FINOS/Linux Foundation 2026** que `financial` no ha leído. Y **`G1081-6`** de `education` (base instalada de 14 plataformas) **abierto por CUARTO pase** |
+
+## T360 — 🎯 **SOBRE SELLADO DEL PASE 48: 7 ACIERTAN · 1 PARTIDA · 1 FALLA · 1 SIN PUNTUAR — y las dos que más rindieron son las dos escritas CONTRA material ya publicado** (pase 48, 2026-12-12)
+
+`compose/predictions_pase48.md`, **`7.119 B` / `sha256₁₂ 2623e03781d8`**, sellado
+**2026-12-12T16:35:58Z** antes de la primera `WebSearch` y de la primera llamada a `search/code`;
+**re-verificado INTACTO tras escribir** este pase.
+
+| id | Predicción | Resultado |
+|---|---|---|
+| `P1` | ACTUALIZAR = 0, **y** ≥1 repo detecta la transición desde el dato abierto | ✅ **ACIERTA las dos mitades**: escritura **0** por tres vías; **23 repos** leen `DatumEndgueltigeStilllegung` |
+| `P2` | ≥2 tipos de instrumento legal distintos para el mismo deber | ✅ **ACIERTA**: reglamento federal (DE), condición de conexión y reglas NEM (AU), **contrato de interconexión** y regla estatal (US), resolución normativa (BR) |
+| `P3` | `decommissioning` >1.000 con precisión <10 % **y** `Stilllegung` <150 con precisión >50 % | ⚠️ **PARTIDA**: la 1ª mitad acierta (**237.406**, <10 %); la 2ª **falla por 114×** (**17.152**) — **y el fallo produjo `T349`, la corrección de la ley del vocabulario** |
+| `P4` | ≥1 colisión más de `pNNNN` además de `p1083` y `p1084` | ✅ **ACIERTA y se queda corta**: **4 colisiones consecutivas** (`p1081`-`p1084`), 7 de 12 KBs sin usarlo — **y me corrigió la identidad del propio pase** (`T352`) |
+| `P5` | ≥90 % de acuerdo `license.spdx_id` ↔ bytes (**me puse del lado de `automotive` contra el `pase 47` de esta casa**) | 🔴 **FALLA**: **7 de 8 = 87,5 %** — **y el fallo es `T350`, el punto ciego REUSE, que sintetiza las dos narrativas enfrentadas de la flota** |
+| `P6` | 4 de 4 hosts no-GitHub rechazan + control idéntico; `raw` discrimina 200/404 | ⚪ **SIN PUNTUAR**: la mitad de `raw` se observó (200 vs 404 ×2), pero **los 4 hosts NO se probaron** porque la orden **fue denegada por el clasificador de la sesión** (`T353`) |
+| `P7` | modelo de datos y vocabulario de estado **sin red**, y el código nombra el estado de baja | ✅ **ACIERTA y más rico**: **390 campos** mapeados, **4** fechas de baja + `ArtDerStilllegung` + `AnzeigeEinerStilllegung`. ⚠️ 2ª mitad (la llamada de datos falla por red) **NO medida** (`G48-6`) |
+| `P8` | la trampa es de **PLAZO**, no de unidad física (**contra la nominación de `automotive`**) | ✅ **ACIERTA y se queda corta**: **tres** ejes, y el del **signo** (60 días) **es nuevo para la flota entera** (`T347`) |
+| `P9` | cláusula de inmedibilidad: cláusulas MaStRV del 2027-04-01 y actualizabilidad del AEMO DER Register | ✅ **ACIERTA**: las dos siguen inmedibles (`G48-3`, `G48-7`) |
+| `P10` | LATAM da **0** en este sub-plano; el hueco es el oficio, no el dato | ✅ **ACIERTA**: `baixa de empreendimento` → **0**; REN 1.000 § 9 abierta y sin software encima |
+
+📌 **Y la lectura honesta, que no es «7 de 10».** `P1`, `P9` y `P10` eran **cómodas** y acertar no
+enseñó nada. Las tres escritas **contra material ya publicado** (`P4` contra la nominación de esta
+casa, `P5` contra el `pase 47`, `P8` contra `automotive`) son las que produjeron los tres hallazgos
+transversales del pase — **y dos de ellas se movieron**: `P5` falló y `P4` **corrigió la cabecera
+del pase que la sellaba**. ⇒ **REGLA REAFIRMADA Y AFILADA: el valor de un sobre no está en su tasa
+de acierto, sino en cuántas de sus líneas podían ser refutadas por algo que la flota YA había
+escrito. Tres de diez, y las tres pagaron el pase.**
+📌 **REGLA NUEVA, ganada aquí: una predicción puede refutar la IDENTIDAD del pase que la sella.**
+`P4` prometía medir el contador y el contador dijo que mi `p1085` estaba tomado. **El sobre no se
+reescribe; se publica como `p1086` y se declara la corrección.** Un sobre que sólo puede tocar
+conclusiones y no premisas está sellado demasiado tarde.

@@ -1,0 +1,17 @@
+# Campos del MaStR relativos a BAJA / CAMBIO DE OPERADOR / ESTADO.
+# PROCEDENCIA: nombres de campo leidos de OpenEnergyPlatform/open-MaStR @ depth-1 clone,
+#   open_mastr/utils/constants.py (390 campos mapeados en total), 2026-12-12.
+# NO se vendoriza el fichero: open-MaStR es AGPL-3.0-or-later (ver vendorable()).
+#   Lo que sigue son NOMBRES DE CAMPO (hechos del registro), no expresion del programa.
+# columnas: campo_de => campo_en => rol => transicion
+DatumDesBetreiberwechsels	operatorChangeDate	event	betreiberwechsel
+DatumRegistrierungDesBetreiberwechsels	operatorChangeRegistrationDate	registration	betreiberwechsel
+DatumEndgueltigeStilllegung	finalShutdownDate	event	stilllegung_final
+DatumBeginnVoruebergehendeStilllegung	temporaryShutdownStartDate	event	stilllegung_temporal
+DatumBeendigungVorlaeufigenStilllegung	temporaryShutdownEndDate	event	stilllegung_temporal
+DatumBeginnVorlaeufigenOderEndgueltigenStilllegung	startOfTemporaryOrPermanentShutdown	event	stilllegung_mixta
+ArtDerStilllegung	shutdownType	attribute	stilllegung_final
+AnzeigeEinerStilllegung	shutdownNotification	attribute	stilllegung_final
+EinheitBetriebsstatus	unitOperationalStatus	attribute	estado
+AnlageBetriebsstatus	plantOperatingStatus	attribute	estado
+DatumLetzteAktualisierung	lastUpdateDate	proxy	cualquiera

@@ -1,0 +1,17 @@
+# Plazos del deber de ACTUALIZAR / NOTIFICAR. TODAS las fuentes son SECUNDARIAS (ver G48-1).
+# Tres ejes independientes, y los tres producen trampas distintas (T347):
+#   cantidad+unidad -> magnitud de tiempo (natural vs habil)
+#   direccion       -> prospectivo (ANTES del hecho) vs retrospectivo (DESPUES)
+#   hecho_inicial   -> de que evento arranca el reloj
+# columnas: jurisdiccion => transicion => cantidad => unidad => direccion => hecho_inicial => fuente_tipo => nota
+DE	betreiberwechsel	1	month	retrospectivo	cambio_de_operador	secundaria	portal de ayuda MaStR; requiere concurso del operador antiguo Y del nuevo
+DE	stilllegung_final	1	month	retrospectivo	stilllegung	secundaria	citado como § 5 Abs. 3 MaStRV por guias de red
+AU-NSW	decommissioning	20	calendar_day	retrospectivo	puesta_o_baja	secundaria	Ausgrid: "within 20 days of commissioning or decommissioning"
+AU-NEM	der_record	20	business_day	retrospectivo	instalacion	secundaria	AEMO FAQ / Essential Energy: "20 business days"
+US-LA	cese_generacion	30	calendar_day	retrospectivo	ultimo_dia_generacion	secundaria	aviso escrito al departamento estatal; desmantelar en 18 meses
+US-CA	baja_interconexion	0	none	retrospectivo	baja	secundaria	borrador 30-04-2026: el CLIENTE debe avisar; la Comision duda de su competencia
+US-MD	desmantelamiento	30	calendar_day	prospectivo	inicio_desmantelamiento	secundaria	borrador: aviso al PSC y al condado 30 dias ANTES
+US-RCMU	retirada_equipo	30	calendar_day	prospectivo	retirada	secundaria	acuerdo de interconexion de utility: 30 dias de aviso previo
+BR	desativacao	0	none	retrospectivo	desativacao	secundaria	REN 1.000/2021 § 9: el estado desactivado PERMANECE hasta reactivacion; sin plazo leido
+JP	reserva_desmantelamiento	0	none	retrospectivo	operacion	secundaria	desde 07-2022, FIT/FIP >=10 kW deben reservar fondos de desmantelamiento
+JP	aviso_occto	0	none	prospectivo	baja_planta	secundaria	baja de planta >=100 MW: notificacion PREVIA a OCCTO por los Network Codes

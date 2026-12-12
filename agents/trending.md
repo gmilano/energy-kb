@@ -9,6 +9,35 @@ updated: 2026-12-12
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-12 — pase 48 (**la novedad de la semana en la capa agéntica es una AUSENCIA MEDIDA: el único MCP adoptable del registro expone la baja y NO el cambio de operador, que es la única transición auditable del plano**)
+
+> **Qué es nuevo esta semana: nada que se haya publicado, y un hueco que ahora está medido.**
+> La capa agéntica del registro alemán sigue siendo **un** servidor MCP usable de **6 ★**
+> (`UliRCS/mastr-mcp-server`, MIT, sin tocar desde 2026-04-15). Lo nuevo es que este pase midió
+> **qué campos expone**, repo-scoped: estado de unidad **1**, `Stilllegung` **1**,
+> `Betreiberwechsel` **0**, control inventado **0**.
+
+### La ausencia, dicha con precisión
+
+`T344` demostró que de las dos transiciones del plano **sólo el cambio de operador es auditable**
+desde el dato abierto, porque es la única con fecha de inscripción. **El agente llega a la que no
+lo es.** ⇒ Para un estudio esto no es un detalle de cobertura: es la diferencia entre un producto
+que puede decir *«esta planta se dio de baja»* y uno que puede decir *«esta planta se inscribió
+once días tarde»*. El segundo se factura; el primero ya lo da el volcado.
+
+### Movimiento real de la semana, medido por `pushed_at`
+
+| Repo | Licencia | ★ | Push | Qué cambió para este plano |
+|---|---|---|---|---|
+| [`meetunix/mastr-app`](https://github.com/meetunix/mastr-app) | **MIT** | 0 | **2026-12-12** | **tocado hoy**: la pieza más fresca de la capa de acceso |
+| [`maschinenlesbar-org/marktstammdatenregister-cli`](https://github.com/maschinenlesbar-org/marktstammdatenregister-cli) | ⚠️ **AGPL-3.0** | 0 | 2026-11-25 | sigue siendo el cliente más activo, y sigue siendo copyleft de red |
+| [`meetunix/mastr-tool`](https://github.com/meetunix/mastr-tool) | **MIT** 1.066 B / `ffd19ca525c2` | 0 | 2026-11-16 | licencia leída **por bytes** este pase: limpia |
+| [`open-energy-transition/earthpv`](https://github.com/open-energy-transition/earthpv) | **MIT** 1.079 B / `042800f3c5d3` | 23 | **2026-12-12** | **tocado hoy**; lee los campos de baja del MaStR |
+
+🔴 **Y la advertencia que no cambia: los dos MCP del registro tienen 6 ★ cada uno y licencias
+opuestas (MIT / ninguna).** El plano sigue teniendo **un** servidor MCP adoptable, de 6 ★. En la
+primera página de una propuesta, no en el anexo.
+
 ## 2026-12-12 — pase 47 (**el plano del registro del equipo conectado: la capa agéntica son DOS servidores MCP con las MISMAS 6 ★, y uno de los dos no tiene licencia — más la abreviatura oficial del registro, que devuelve 4.588 resultados con un 20 % de precisión**)
 
 > **Qué es nuevo esta semana en la capa agéntica de este plano: poco, y está muy concentrado.**
