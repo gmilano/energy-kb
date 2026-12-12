@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -7110,3 +7110,158 @@ de un regulador (`G46-1`). **Verificar con el NRTL emisor antes de ponerlo en un
   dos veces que **es evidencia de descuido** (`§245`, `§246`). Y **no** usar la invariante
   Apache-2.0 al revés: fallarla **no** prueba que el repo no sea Apache-2.0 — este pase la falla en
   **3 de 4 repos que SÍ son Apache-2.0**.
+
+## Receta 191 — **EMEA / Alemania: el INSCRIPTOR, que es la única casilla vacía de un plano con cincuenta lectores** *(nueva, pase 47 — EMEA, y es la receta central del pase)*
+
+**El hueco, medido:** de los **50** repositorios del `Marktstammdatenregister`, **0** inscriben un
+equipo (`T332`). El deber es **alta en 1 mes** desde la puesta en servicio, con pérdida de
+retribución **EEG/KWKG** y multa, y la BNetzA escribiendo a **~1.000 operadores no registrados al
+mes**. El cliente es el **instalador o el gestor de cartera** que repite ese trámite cientos de veces.
+
+**Cómo se cablea, con piezas medidas y sin tocar AGPL:**
+
+1. **Lector del estado actual** — [`stevemeier/mastr2sql`](https://github.com/stevemeier/mastr2sql)
+   (**MIT**, 1.068 B / `adc9268e361e`) vuelca el `Gesamtdatenexport` a **SQLite**. Es lo más barato
+   que hay para tener el registro entero en local.
+2. **Normalización y modelo** — [`FlorianK13/mastr-cim`](https://github.com/FlorianK13/mastr-cim)
+   (**MIT**, 1.073 B / `7928fc1b2fc2`) expresa el registro en **CIM**, que es el idioma en el que el
+   resto del stack de red ya habla.
+3. **Conciliación «mi cartera vs el registro»** — ésta es **la pieza que se escribe**, y es poca:
+   emparejar las instalaciones del cliente contra el volcado y **listar las que no constan o constan
+   mal**. Precedente directo a imitar:
+   [`FlorianK13/verify-marktstammdaten`](https://github.com/FlorianK13/verify-marktstammdaten)
+   (⚠️ **LGPL-2.1** — leer, no enlazar) y `timpettenkofer/BEEva` (GPL-3.0), que ya hacen el
+   *Abgleich* en otro contexto.
+4. **Alta asistida** — la API es la **hoja con llave** de la puerta (clave + cupo diario,
+   `§255`), así que esta mitad **es integración facturable, no producto**: tramitar la clave con la
+   BNetzA es parte del encargo. Cliente de referencia para el canal:
+   [`alexanderblinn/MaStR`](https://github.com/alexanderblinn/MaStR) (**MIT**, 1.072 B).
+5. **Capa agéntica** — [`UliRCS/mastr-mcp-server`](https://github.com/UliRCS/mastr-mcp-server)
+   (**MIT**, 1.073 B / `052ae1fa5108`) para que el operador pregunte en lenguaje natural.
+   ⚠️ **Es un repo de 6★ de una persona: punto único de fallo, dilo en la propuesta.**
+
+🔴 **Lo que NO se enlaza:** [`open-MaStR`](https://github.com/OpenEnergyPlatform/open-MaStR) (151★)
+es **AGPL-3.0-or-later**; si el entregable es un servicio, **la AGPL alcanza a los usuarios por
+red**. Y `bundesAPI/marktstammdaten-api` (**37★**, la mejor documentación de la API) **no tiene
+licencia**: se lee como se lee una web, **no se copia**.
+
+⚠️ **Obligación que no está en ningún repositorio:** el dato es `DL-DE-BY-2.0` ⇒ **mención de la
+fuente y enlace al dataset (URI)** en todo entregable que lo incorpore.
+
+## Receta 192 — **APAC / Australia: el PUENTE AL REGISTRO CERRADO, que se vende porque el corpus NO es público** *(nueva, pase 47 — APAC)*
+
+**La situación, medida:** el deber existe (**alta en 20 días** tras la puesta en servicio, portal de
+instalador de AEMO, **registro de dispositivo desplegándose durante el 2º semestre de 2026** en
+paralelo al **CER Installer Portal** de NSW, y un **borrador de *DER data connection rules* de
+Australia Occidental fechado en 2026-12**). Y el tier abierto es **1 repo, 0★, sin licencia, sin
+tocar desde 2025-06-18**: [`alec-shirazi/aemo-derr-data-etl`](https://github.com/alec-shirazi/aemo-derr-data-etl).
+
+**Por qué eso es una oportunidad y no un desierto:** la comunidad abierta australiana **existe y es
+fuerte** — [`opennem/opennem`](https://github.com/opennem/opennem) (**138★ MIT**),
+[`UNSW-CEEM/NEMOSIS`](https://github.com/UNSW-CEEM/NEMOSIS) (**113★**, ⚠️ **GPL-3.0-or-later** aunque
+la API diga `NOASSERTION`),
+[`aguinane/nem-reader`](https://github.com/aguinane/nem-reader) (**56★ MIT**). **Sabe hacer
+ingeniería de datos de energía; simplemente no puede leer este registro.**
+
+**Cómo se cablea:** el entregable es **el lado del instalador**, no el del analista.
+`nem-reader` (MIT) para el dato de contador + una capa propia de **envío y acuse** contra el portal
+de AEMO + conciliación con el *job number* y el NMI que el portal exige. **`opennem` (MIT) es la
+referencia de arquitectura** a imitar; `NEMOSIS` se **lee**, no se enlaza.
+
+⚠️ **Antes de proponer, cerrar `G47-2`**: no confirmé si un tercero puede consultar el registro por
+instalación. **Si resulta que sí, esta receta cambia de forma** (pasaría a parecerse a la 191).
+
+## Receta 193 — **LATAM / Brasil: el dato ya está abierto y lo que falta es LICENCIA Y OFICIO** *(nueva, pase 47 — LATAM)*
+
+**Medido:** ANEEL publica datos abiertos de **MMGD**; `ANEEL geracao distribuida` = **9 repos**
+reales (cuadros de mando, colectores, análisis) con **techo de 1★** y **licencias casi ausentes**.
+El mejor licenciado es [`Quantilica/aneel-fetcher`](https://github.com/Quantilica/aneel-fetcher)
+(**MIT**, 1.067 B / `81dfe0b57f47`, tocado **2026-12-10**); el más completo,
+`RodrigoLuisRibeiro/dadosaneel`, **no tiene licencia**.
+
+**Cómo se cablea:** tomar `aneel-fetcher` (MIT) como colector, añadir el corpus normativo de
+[`Janderson-eng/seb-normas`](https://github.com/Janderson-eng/seb-normas) (**MIT** + apéndice de
+171 B) para resolver **qué norma aplica a cada empreendimento**, y construir encima la pieza que
+nadie tiene: **el expediente por instalación** que cruce registro ANEEL + certificación Inmetro del
+inversor.
+
+🥇 **Y el detalle de licencia que hay que leer antes de facturar:** el apéndice de `seb-normas` dice
+que **los documentos normativos y los datasets referenciados NO están cubiertos por su licencia MIT**
+(`T338`). ⇒ **El software es MIT; el corpus no lo es.** Es la distinción del pase entero escrita a
+mano por el autor, y **es exactamente la diligencia que un cliente regulado va a pedir.**
+
+⚠️ **Inmetro: lo que sé y lo que no.** El registro de producto existe y es obligatorio para
+comercializar módulos (Portaria 140/2022) e inversores; hay portaria sobre **inversores híbridos**,
+una regla **AFCI** en movimiento durante 2026 y un trámite vía sistema **Orquestra** con informe de
+ensayo de **validez 12 meses**. **No confirmé ninguna fecha límite de 2026 en fuente oficial** y
+`registro.inmetro.gov.br` sigue **inalcanzable** desde la sesión (`G46-9` abierto desde el pase 46).
+
+## Receta 194 — **North America: el CENSO DE LO YA CONECTADO para quien no tiene registro, vendido por la cola de conexión** *(nueva, pase 47 — North America)*
+
+**Medido:** no hay registro federal por equipo. La **FERC Order 2222** obliga a RTO/ISO y
+distribuidoras a tener **procesos** de registro y revisión de DER; **Maryland** sigue redactando un
+*DER Registry Roadmap* (y ha ordenado informes trimestrales **confidenciales** de registro de DER a
+Exelon y Potomac Edison); **Indiana** propone registro de **agregadores** a nivel estatal. Y la
+oferta abierta está **en el trámite ANTERIOR**: `interconnection queue` = **85 repos**, con
+[`ranajahanzaib/interconnection-queue-triage`](https://github.com/ranajahanzaib/interconnection-queue-triage)
+(**MIT**, 3★) y `grid-interconnection-economics` (**MIT**, 3★) **tocados el 2026-12-11**, y
+`selormdzakpasu/gen_interconnection_queues` recopilando las colas de los **siete ISO**.
+
+**Cómo se cablea, y el encuadre comercial es lo importante:** a una utility norteamericana **no se
+le vende «cumplimiento del registro», porque no hay registro que cumplir**. Se le vende
+**«inventario de lo que ya tienes conectado»**, que es deuda de datos reconocida por el propio
+sector (Deloitte: utilities entrando en 2026 lastradas por **deuda técnica y de datos**). Piezas:
+las MIT de cola de interconexión como esqueleto + EIA-860 (`EIA-860` = 26 repos, techo 1★) para la
+generación grande + la capa de conciliación de la **Receta 191**, que es **la misma pieza** y por eso
+es reutilizable entre regiones.
+
+## Receta 195 — **Global: el RESOLUTOR DE LICENCIA, que es la receta que este pase EJECUTÓ** *(nueva, pase 47 — las cuatro regiones)*
+
+**Está escrita, corre y pasa:** `compose/code/p47-licence-probe/`,
+**PASS=82 / FAIL=0**, sólo biblioteca estándar, `python3 -I`, con **9 controles de mutación** y los
+**bytes reales** de 10 ficheros de licencia dentro del repo.
+
+**Qué resuelve que un filtro de un campo no resuelve:** en 22 repos sondeados, `license.spdx_id`
+falló **4 veces (18 %) en las dos direcciones** (`T336`): escondió un **GPL-3.0 de 113★**, escondió
+**la opción MIT** de un repo dual, y marcó `NOASSERTION` a una **MIT canónica** y a una
+**concesión por aviso**. **Se vende como diligencia de licencias para adopción de open source**, y
+el argumento de venta es que **el entregable viene con sus propios controles negativos**.
+
+📌 **Dos reglas predecibles desde el árbol de ficheros, sin leer nada:** repo **Rust** (`Cargo.toml`)
+⇒ sospechar `LICENSE-MIT` + `LICENSE-APACHE` y que el campo dé **uno** de los dos; raíz con
+**`DESCRIPTION`** (regla importada de `automotive` pase 40, CRAN) ⇒ `spdx_id` no es fiable.
+
+## Receta 196 — **Global: el VIGILANTE DE APERTURA DE REGISTROS, que convierte `T333` en producto** *(nueva, pase 47 — las cuatro regiones)*
+
+**La tesis, medida:** el tamaño del tier abierto de un registro **no** lo predice el deber ni la
+comunidad, sino **si el corpus se publica entero y bajo qué licencia de dato** (50 contra 1 entre
+Alemania y Australia con comunidades comparables, `T333`).
+
+**Qué se construye:** una ficha de una página por jurisdicción con **cuatro campos medibles** —
+(1) ¿hay volcado masivo?, (2) ¿bajo qué licencia de **dato**?, (3) ¿la API pide llave o cupo?,
+(4) ¿el registro es **por instalación** o **agregado**? — y el **tier abierto observado** al lado.
+Rellenadas en este pase: **Alemania 🟢/`DL-DE-BY-2.0`/llave+cupo/por instalación → 50 repos** ·
+**Australia 🔴/—/portal/por instalación no publicado → 1 repo** · **Brasil 🟢/abiertos/—/por
+empreendimento → 9 repos** · **EE. UU. 🔴/—/—/no existe → 0**.
+
+**Por qué se vende:** es la pregunta que un cliente global hace antes de presupuestar y que hoy
+**nadie tiene escrita**: *«¿en qué países puedo construir esto con dato público y en cuáles tengo
+que negociar acceso?»*. ⚠️ **Y la ficha debe declarar `G47-2`**: el campo (4) de Australia lo tengo
+**por ausencia de evidencia de publicación**, no por una regla leída.
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 47)
+
+- ❌ **Un «cumplidor del registro» genérico y multi-país.** El deber existe en tres regiones y el
+  **corpus** sólo en dos; el producto no es portable. **Lo portable es la pieza de conciliación**
+  (`Receta 191` paso 3), y por eso aparece también en la 194.
+- ❌ **Enlazar `open-MaStR`** si el entregable es un servicio: **AGPL-3.0-or-later** (`§254`).
+- ❌ **Copiar `bundesAPI/marktstammdaten-api`** (37★) o **`jamct/mastr-mcp`** (6★) o
+  **`kiezpower/Grid-Lookup-Service`**: los tres **sin licencia** = todos los derechos reservados.
+- ❌ **Presentar un ERP abierto como base de utility.** Vigesimocuarta confirmación de que no existe;
+  **opentaps** abandonó ERP/CRM en 2019 y **Odoo** figura con licencia *custom*, **no** MIT/Apache.
+- ❌ **Censar este plano con `MaStR`, `asset register`, `device registration` o las siglas de un
+  regulador.** `MaStR` da **4.588** con **1/5** útil; `ANEEL` lo encabeza **spam cripto citando a
+  Aneel Bhusri** (`T334`, `T342`). **Usa el compuesto largo: `Marktstammdatenregister`, 50/50.**
+- ❌ **Citar plazos regulatorios de este pase como primarios.** **19º pase sin fuente primaria**
+  alcanzable (`G47-1`): todo —1 mes, 20 días, 3ª modificación de la MaStRV, ~1.000 cartas/mes— es
+  **secundario**.

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🎯 Agentes AI — energy
@@ -3182,3 +3182,69 @@ nominación que se hereda ANTES de investigarla.)*
 
 **Todos los slugs verificados con `git ls-remote --exit-code --symref` sin tubería: 15/15 vivos,
 contra DOS controles inventados a `rc=128`.**
+
+## 🗂️ Pase 47 (2026-12-12) — el deber de REGISTRAR el equipo ya conectado: **la capa agéntica de este plano existe, está en una sola jurisdicción y toda ella CONSULTA — ni un solo agente de los 50 INSCRIBE, que es lo único que la ley obliga a hacer**
+
+> **Plano**: la **puerta nº 20** — inscribir el equipo en un registro oficial una vez conectado, y
+> quién puede consultar ese registro. Nominada por el pase 46 (nominación nº 4).
+> **Identidad de flota: `p1084`** (ver `§248`).
+
+🥇🥇🥇 **§249 — LA ASIMETRÍA DE ESTE PLANO ES `CONSULTAR : INSCRIBIR`, Y ES LA MÁS LIMPIA QUE ESTA KB HA MEDIDO: 50 A 0**
+
+El censo de `Marktstammdatenregister` devuelve **50 repositorios y los 50 están en el plano**
+(precisión 50/50, caso único en 47 pases — ver `T334`). Leí **las 50 descripciones una por una**
+y las clasifiqué por el verbo:
+
+| Verbo sobre el registro | Repos | Ejemplos |
+|---|---|---|
+| **Descargar / parsear el volcado** | ~18 | `open-MaStR`, `mastr2sql`, `mastr-export`, `mastr-r` |
+| **Consultar la API / servir el dato** | ~9 | `mastr-mcp-server`, `mastr-mcp`, `alexanderblinn/MaStR`, `Grid-Lookup-Service` |
+| **Visualizar / mapear / cuadro de mando** | ~13 | `open-energy-map`, `mastr-city-dashboard`, `windrad-atlas` |
+| **Analizar / derivar un dataset** | ~9 | `post-eeg-solar-germany`, `open-grid-fees`, `photovoltaic-roadmap` |
+| **Verificar / conciliar** | 2 | `verify-marktstammdaten`, `BEEva` |
+| 🔴 **INSCRIBIR un equipo (lo que la ley obliga)** | **0** | **ninguno** |
+
+⇒ **El deber alemán es dar de alta la instalación en un mes desde la puesta en servicio**, con
+pérdida de la retribución EEG/KWKG y multa (EnWG) si no se hace, y la Bundesnetzagentur escribiendo
+a **~1.000 operadores no registrados cada mes** en 2026. **Para ese acto —el único obligatorio—
+no hay software abierto.** Lo que hay, y es excelente, es **cincuenta formas de leer lo que otros
+inscribieron a mano**.
+
+📌 **Es la cuarta vez que esta KB encuentra la forma y la primera vez que la encuentra con el lado
+abierto LLENO**: `EMITIR : CONFORMAR` (pases 31-35), `ENTREGAR : CONSTAR` (pase 46, capa de
+constancia = 0) y ahora `CONSULTAR : INSCRIBIR` (**consulta = 50**). En los tres casos anteriores el
+lado del deber valía 0 y el otro lado valía poco; **aquí el otro lado vale 50, y eso vuelve la
+ausencia mucho más informativa: no es que nadie sepa hacerlo, es que a nadie le compensa.**
+
+### La capa agéntica medida
+
+| Repo | Licencia (bytes / `sha256₁₂`) | ★ | Último push | Rol en el plano | Región |
+|---|---|---|---|---|---|
+| [`UliRCS/mastr-mcp-server`](https://github.com/UliRCS/mastr-mcp-server) | **MIT**, 1.073 B / `052ae1fa5108` | 6 | 2026-04-15 | **Servidor MCP sobre el MaStR**; la pieza agéntica más limpia del plano, y **ya estaba en esta KB** desde antes del pase 47 | EMEA |
+| [`jamct/mastr-mcp`](https://github.com/jamct/mastr-mcp) | 🔴 **SIN LICENCIA** (0 de 11 nombres sondeados; `search/code` = 0) | 6 | 2025-07-24 | Segundo servidor MCP sobre el registro — **inutilizable: sin concesión = todos los derechos reservados** | EMEA |
+| [`energychain/willi-mastr`](https://github.com/energychain/willi-mastr) | ⚠️ **GPL-3.0-or-later**, 35.149 B / `3972dc9744f6` | 0 | 2025-09-23 | Recuperación del dato del MaStR **con LLM**; copyleft fuerte: envolver, no enlazar | EMEA |
+| [`maschinenlesbar-org/marktstammdatenregister-cli`](https://github.com/maschinenlesbar-org/marktstammdatenregister-cli) | ⚠️ **AGPL-3.0-or-later**, 34.523 B / `0d96a4ff68ad` | 0 | 2026-11-25 | Cliente de API + CLI en TypeScript; **tocado hace 17 días** | EMEA |
+| [`alexanderblinn/MaStR`](https://github.com/alexanderblinn/MaStR) | **MIT**, 1.072 B / `d585dc50ac71` | 2 | 2025-01-02 | Acceso a la API SOAP del registro | EMEA |
+| [`norman27/mastr-energy-cli`](https://github.com/norman27/mastr-energy-cli) | **MIT**, 1.071 B / `746f7ac9ee60` | 1 | 2026-06-18 | CLI en Rust; la herramienta que un agente invocaría | EMEA |
+| [`kiezpower/Grid-Lookup-Service`](https://github.com/kiezpower/Grid-Lookup-Service) | 🔴 **SIN LICENCIA** (0 de 11 nombres) | 0 | 2026-06-17 | REST que resuelve **qué distribuidora alemana** corresponde — la herramienta de contexto del plano | EMEA |
+| [`Janderson-eng/seb-normas`](https://github.com/Janderson-eng/seb-normas) | **MIT** + apéndice, 1.258 B / `1383f43990d6` | 1 | 2026-12-06 | Acervo consultable de normas del sector eléctrico brasileño; **heredado del pase 46, no se revende** | LATAM |
+
+**8 filas, 8 repos reales, 8 slugs verificados vivos con `git ls-remote` (`rc=0`)** contra
+**dos controles inventados correctamente DEAD**. **6 licencias leídas POR BYTES**; las dos marcadas
+🔴 no tienen fichero y eso se confirmó por **dos** vías (sonda de 11 nombres + `gh api search/code`),
+porque una sonda que falla en silencio es indistinguible de un repo sin licencia (`T336`).
+
+🔴 **§250 — DE LOS 8, SÓLO 3 SON USABLES POR GLOBANT TAL CUAL, Y LOS DOS SERVIDORES MCP SE REPARTEN EL PEOR RESULTADO POSIBLE**
+
+Los dos únicos servidores MCP del plano tienen **las mismas 6 ★** y licencias **opuestas en el
+sentido que importa**: `UliRCS/mastr-mcp-server` es **MIT** y `jamct/mastr-mcp` **no tiene ninguna**.
+⇒ **La capa agéntica de este plano es, en la práctica, UN repositorio de 6 ★ mantenido por una
+persona.** Para una propuesta de estudio eso no es un stack, es un punto único de fallo, y hay que
+decirlo en la primera página.
+
+⚠️ **Y el ancla documental del plano tampoco se puede tomar:**
+[`bundesAPI/marktstammdaten-api`](https://github.com/bundesAPI/marktstammdaten-api) — **37 ★, la
+mejor documentación de la API del registro, y SIN FICHERO DE LICENCIA** (confirmado por sonda de 11
+nombres **y** por `search/code` = 0). Es el **segundo repo más estrellado del plano** y es
+**inadoptable**. 📌 Esta KB ya tiene medido que la ausencia de licencia es un bloqueo real, no un
+descuido menor; aquí **le cuesta al plano su documentación de referencia**.

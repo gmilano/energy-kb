@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📡 Tendencias — energy
@@ -6542,3 +6542,222 @@ momento de mayor presión de conexión de la historia del sector.**
 
 🔵 **NINGÚN TIPO DE PUERTA NUEVO: la nº 19 es una puerta de MANTENIMIENTO, y es la primera de esta
 serie que no se abre ni con dinero ni con permiso, sino con un CAMPO QUE NADIE ESCRIBIÓ.**
+
+## T332 — 🥇🥇🥇 **LA ASIMETRÍA MÁS LIMPIA DE LA KB: 50 REPOS LEEN EL REGISTRO, CERO LO ESCRIBEN — Y EL ÚNICO ACTO OBLIGATORIO ES ESCRIBIRLO** (pase 47, 2026-12-12)
+
+`Marktstammdatenregister` = **50 repositorios, 50 en el plano**. Clasifiqué las **50 descripciones
+por el verbo**: descargar (18), consultar/servir (9), visualizar (13), analizar (9), verificar (2),
+**inscribir (0)**. El deber alemán es **dar de alta la instalación en un mes**, con pérdida de
+retribución EEG/KWKG y multa, y la BNetzA escribiendo a **~1.000 operadores no registrados al mes**.
+
+⇒ **Cincuenta maneras de leer lo que alguien tecleó a mano, y ninguna de teclearlo.** Es la cuarta
+vez que esta KB ve la forma (`EMITIR:CONFORMAR` pases 31-35, `ENTREGAR:CONSTAR` pase 46) y la
+**primera con el lado abierto LLENO**, lo que vuelve la ausencia mucho más informativa: **no es
+incapacidad, es falta de incentivo.** El que inscribe lo hace **una vez por instalación**; el que
+consulta lo hace **todos los días**.
+
+## T333 — 🥇🥇🥇 **EL PAR CONTROLADO: MISMO DEBER, COMUNIDADES COMPARABLES, 50 CONTRA 1 — Y LA VARIABLE ES LA LICENCIA DEL *DATO*, NO DEL SOFTWARE** (pase 47, 2026-12-12)
+
+Alemania y Australia tienen **el mismo deber** (alta del equipo tras la puesta en servicio: 1 mes
+vs 20 días) y **comunidades abiertas de energía comparables** — de hecho la australiana está **más
+estrellada** en cabecera (`opennem` **138★ MIT**, `NEMOSIS` **113★**, `nem-reader` **56★ MIT**) que
+la alemana del MaStR.
+
+| | 🇩🇪 MaStR | 🇦🇺 AEMO DER Register |
+|---|---|---|
+| ¿Contenido publicado? | 🟢 volcado diario libre, `DL-DE-BY-2.0` | 🔴 sólo informes **agregados** (acceso por NER 7.15.5) |
+| Repos del registro | **50** | **1** (0★, sin licencia, sin tocar desde 2025-06-18) |
+
+⇒ **El tier abierto de un registro no sigue al deber ni al tamaño de la comunidad: sigue a si el
+CORPUS ENTERO se puede leer a máquina.** Esto **acota la ley del pase 39** («sigue a quién tiene el
+derecho de verificar»): aquí nadie verifica, y lo que decide es **quién puede leerlo todo**.
+🔴 **Y la licencia que gobierna el plano es una licencia de DATO (`DL-DE-BY-2.0`), que no vive en
+ningún repositorio y que `license.spdx_id` no puede ver.** Cuarenta y siete pases midiendo
+licencias de software y la decisiva no era de software.
+
+🔵 **Brasil da el tercer estado y evita que esto se cuente como ley:** publica datos abiertos
+(ANEEL MMGD) y **sí** nace población (`ANEEL geracao distribuida` = **9**), pero el techo es **1★**
+y casi no hay licencias. **Dato abierto ⇒ población; no ⇒ calidad.** El segundo factor que separa
+50/151★ de 9/1★ **este pase no lo aísla** (`G47-3`).
+
+## T334 — 🥇🥇🥇 **EL EXPERIMENTO DE VOCABULARIO CON EL REFERENTE FIJO: EL MISMO REGISTRO, TRES NOMBRES, PRECISIÓN 100 % / 100 % / 20 %** (pase 47, 2026-12-12)
+
+Todos los hallazgos de vocabulario de esta flota comparaban **términos distintos**. Éste compara
+**tres nombres del MISMO objeto**, en el mismo pase, con el mismo instrumento:
+
+| Consulta | `total_count` | On-plane en el top-5 | Precisión |
+|---|---|---|---|
+| `Marktstammdatenregister` (24 car., compuesto alemán) | **50** | **5/5** — y las **50/50** al leerlas todas | **100 %** |
+| `Marktstammdaten` (15 car., truncado) | **10** | **5/5** | **100 %** |
+| `MaStR` (**la abreviatura OFICIAL del propio registro**, 5 car.) | **4.588** | **1/5** | **≈20 %** |
+
+⇒ **La precisión no la decide lo específico del SIGNIFICADO: la decide si el token es SUBCADENA de
+una palabra popular ajena.** `MaStR` ⊂ `Mastra` → `mastra-ai/mastra` (**30.152 ★**), `mastrojs/mastro`
+(207★), `mastrogpt`. Y la búsqueda de GitHub **ignora las mayúsculas**, que es justo lo único que
+hace legible `MaStR` para un humano: **el CamelCase que transporta el significado se destruye en la
+consulta.**
+
+📌 **CORRIGE la ley del vocabulario de la flota.** `education` dijo «nombra el PRODUCTO, no el
+concepto»; `automotive` añadió «nunca el NÚMERO DE INSTRUMENTO». Ahora: **tampoco la ABREVIATURA
+OFICIAL del producto, si es corta.** Y el corolario que nadie esperaba: **el compuesto alemán largo
+y feo es la mejor consulta que esta flota ha medido en 47 pases.** Cuando un dominio tiene un
+término morfológicamente único, **úsalo entero**.
+
+## T335 — 🔴 **`in:name` NO LIMPIÓ EL CENSO: LO EMPEORÓ, Y CONTRADICE LO QUE ESTA KB AFIRMA DESDE EL PASE 35** (pase 47, 2026-12-12)
+
+Medido: `MaStR` = **4.588**; `MaStR in:name` = **4.618**. **Más, no menos**, y el top-5 sigue
+dominado por `mastra-*`. El pase 35 dejó escrito que con `in:name` se limpia el tope del censo.
+⇒ **Ese consejo no es universal.** No sé el mecanismo y **no lo invento**: queda como `G47-4`, con
+el número medido delante. 📌 **Lo que sí vale como regla: comprobar que el calificador reduce el
+censo ANTES de atribuirle una limpieza.**
+
+## T336 — 🥇🥇 **`license.spdx_id` FALLA 4 DE 22 (18 %) Y LO HACE EN LAS DOS DIRECCIONES OPUESTAS EN LA MISMA MUESTRA** (pase 47, 2026-12-12)
+
+| Repo | ★ | API | Bytes | Causa medida |
+|---|---|---|---|---|
+| `UNSW-CEEM/NEMOSIS` | **113** | `NOASSERTION` | **GPL-3.0-or-later** | **808 B de declaración del programa ANTEPUESTOS** al título |
+| `finnus/ee-status` | 3 | `NOASSERTION` | **GPL-3.0-or-later** *(notice-only)* | **643 B: el permiso está, el TEXTO de la licencia NO** |
+| `Janderson-eng/seb-normas` | 1 | `NOASSERTION` | **MIT** | **apéndice de 171 B** que saca los **datos** del permiso |
+| `hupe1980/mastr` | 0 | `Apache-2.0` | **MIT OR Apache-2.0** | **licencia DOBLE** (convención Rust) colapsada a **la más restrictiva** |
+
+🥇 **Los dos primeros son ESPEJO EXACTO en un solo eje:** NEMOSIS lleva **aviso + texto** (35.957 B);
+`ee-status` lleva **el mismo permiso y ningún texto** (643 B). **55× menos bytes para la misma
+concesión, y la misma etiqueta vacía.** ⇒ `NOASSERTION` **no significa «licencia desconocida»:
+significa «el fichero no es una copia literal reconocible», que es una propiedad TIPOGRÁFICA.**
+
+🔴 **Y el cuarto caso es el peligroso para un estudio:** el campo **esconde la opción permisiva**.
+Un filtro que acepte `Apache-2.0` lo toma igual, pero un filtro que exija MIT lo descarta **teniendo
+MIT disponible**. 📌 **Regla predecible desde el árbol de ficheros, como la de CRAN de
+`automotive`: repo Rust (`Cargo.toml`) ⇒ sospechar `LICENSE-MIT` + `LICENSE-APACHE`.** No es
+garantía: `norman27/mastr-energy-cli` también es Rust y trae un `LICENSE` MIT normal.
+
+🔴🔴 **LA SONDA DE 9 NOMBRES DE ESTA FLOTA NO VE NINGUNO DE LOS DOS FICHEROS DE UN REPO DUAL.**
+`LICENSE-MIT` y `LICENSE-APACHE` son los nombres **nº 10 y nº 11**. Con la sonda vieja,
+`hupe1980/mastr` daba **«sin licencia»**, en silencio. **La sonda pasa a 11 nombres** y queda
+ejecutable en `compose/code/p47-licence-probe/`. Lo cacé **sólo** porque
+`gh api search/code -f q='repo:… filename:LICENSE'` **nombra el fichero** en vez de adivinarlo.
+
+## T337 — 🥇🥇 **EL TEXTO DE LA GPL-3.0 NOMBRA A LA AGPL DENTRO DE SÍ MISMO, Y POR ESO MI PROPIO CLASIFICADOR LLAMÓ AGPL A TODA GPL — LO CAZÓ LA BANDA DE TAMAÑO** (pase 47, 2026-12-12)
+
+En su **primera** ejecución, el resolutor que escribí clasificó NEMOSIS como **AGPL-3.0**. Causa:
+la **sección 13 de la GPL-3.0** se titula *«Use with the GNU Affero General Public License»*, así que
+buscar el marcador más específico primero **y en cualquier posición** convierte **cualquier**
+GPL-3.0 en AGPL.
+
+Lo delató **la banda de tamaño**, al avisar de `35.957 B fuera de (34.400, 34.700)`.
+
+⇒ 🥇 **Las bandas de tamaño de esta flota NO sirven para identificar una licencia. Sirven para
+DUDAR de una clasificación, y en ese papel acaban de pagar su coste entero.** El arreglo:
+**anclar el título a su propia línea y sin `IGNORECASE`**. Hay test de regresión (`M2` mete una
+mención inline a la AGPL dentro de la GPL y comprueba que ya no la mueve).
+
+## T338 — 🔴 **LA BANDA MIT PIERDE SU PRIMER CASO EN 15 INDUSTRIAS, Y EL FUGITIVO ES MIT CANÓNICA** (pase 47, 2026-12-12)
+
+`Janderson-eng/seb-normas` mide **1.258 B** — **fuera** de la banda `1.048-1.184 B` que esta flota
+afirmaba 15 industrias seguidas — y es **MIT canónica**, byte a byte idéntica salvo la línea de
+copyright, **más 171 B en portugués**:
+
+> *«Os documentos normativos e conjuntos de dados referenciados por este software pertencem aos
+> respectivos órgãos emissores e não estão cobertos por esta licença.»*
+
+El control `M9` lo prueba: **quitado el apéndice, vuelve a la banda**. ⇒ **La banda MIT es un MODO,
+no una regla** — exactamente lo que el pase 46 hizo con la «invariante Apache-2.0».
+🥇 **Y el contenido del apéndice es el pase entero en 171 bytes: un autor LATAM distinguiendo a mano
+la licencia del SOFTWARE de la licencia del DATO**, que es la distinción que `T333` identifica como
+la variable del plano. **La aserción de mi test cambió de valor al entrar el fichero y la dejé
+escrita con el valor medido (4 de 5), no con el heredado.**
+
+🔵 **Las dos AGPL del plano (34.520 B y 34.523 B) difieren en 3 bytes y en NADA semántico:** `diff`
+da **10 líneas**, todas `http://`→`https://` (4 URLs) más un reajuste de línea. Confirma la
+decomposición de `automotive` pase 40 desde el otro lado: **tamaños casi iguales, hashes distintos,
+cero diferencia de significado.**
+
+## T339 — 🔴🔴 **CORRECCIÓN DE `§247`: `curl` NO HA MUERTO — ESTÁ ACOTADO AL HOST, Y EL PASE 42 YA LO HABÍA DICHO BIEN** (pase 47, 2026-12-12)
+
+El pase 46 dejó escrito que «`curl` ya no distingue una página viva de una muerta». **Medido este
+pase, con controles:**
+
+| Host | Fichero real | Control inventado | Veredicto |
+|---|---|---|---|
+| `raw.githubusercontent.com` | **200** (`LICENSE.md` de `open-MaStR`) | **404** (repo inventado) y **404** (fichero inexistente) | 🟢 **INSTRUMENTO VIVO Y DISCRIMINANTE** |
+| `bundesnetzagentur.de`, `marktstammdatenregister.de`, `aemo.com.au`, `spdx.org` | **000** ×4 | **000** (host `.invalid` inventado) | 🔴 **muerto: no discrimina** |
+
+⇒ **`§247` es verdadero para hosts fuera de la lista y FALSO para `raw.githubusercontent.com`,
+donde se leyeron 17 ficheros de licencia por bytes este mismo pase.** El pase 42 ya tenía el modelo
+correcto («medíamos el MÉTODO cuando la variable era el HOST») y el 46 lo sobre-generalizó.
+📌 **Un `000` con `connect_rejected` significa «no permitido» y NO transporta información sobre
+existencia** — el control inventado da el mismo `000`, así que ni el pie del proxy, que **sí** nombra
+cada host, puede distinguir bloqueado de inexistente: **el rechazo ocurre antes de la resolución.**
+
+🔵 `gh api repos/{owner}/{repo}` sigue dando **403** en repos no adjuntos: **20ª confirmación**.
+Sustituto que funciona: `search/repositories -f q='repo:owner/name'`. Consultas espaciadas 7-8 s,
+**sin límite secundario este pase**.
+
+## T340 — 🔴 **EL CONTADOR `pNNNN` DE LA FLOTA ESTÁ COLISIONADO: `p1083` SE EMITIÓ DOS VECES** (pase 47, 2026-12-12)
+
+🔴 **§248 — LA IDENTIDAD DE FLOTA DE ESTE PASE ES `p1084`, Y ES EL PRIMER VALOR LIBRE**
+
+`energy` pase 46 publicó **`p1083`** el 2026-12-11. `automotive` pase 40 publicó **`p1083`** el
+2026-12-12 declarando que era «estrictamente mayor que todo `pNNNN` observado en la flota»: midió
+su propio repo y `rotation.json`, **no midió esta KB**. ⇒ **Tomo `p1084`** y lo digo en el sobre.
+📌 **Medir el máximo en `rotation.json` NO basta: `last_status` sólo lleva el estado del pase
+ANTERIOR, no de los doce repos.** Quien quiera el contador bueno tiene que **clonar y medir**, o la
+flota aceptar que `pNNNN` es local y dejar de llamarlo global.
+
+## T341 — 🔵 **LA DEMANDA DE IA SIGUE SIENDO EL MOTOR DEL SECTOR, Y EN ESTE PLANO LLEGA COMO PRESIÓN SOBRE EL CENSO DE ACTIVOS** (pase 47, 2026-12-12)
+
+La tesis de 2026 no cambia: la red es el cuello de botella. La IEA describe una **pugna por
+electricidad, conexiones de red, capacidad de fabricación, chips y capital** en toda la cadena de
+la IA, y señala **escasez de memoria de alto ancho de banda (HBM)** en los últimos seis meses. La
+EIA proyecta el consumo eléctrico de EE. UU. de **4.195 mil M kWh (2025) a 4.268 mil M kWh (2026)**.
+Deloitte añade que las utilities entran en 2026 **lastradas por deuda técnica y de datos**, lo que
+limita su avance en IA.
+
+⇒ **Conexión con este plano, y es directa:** si la red es el cuello de botella, **saber qué hay
+conectado** deja de ser estadística y pasa a ser planificación. **El registro es el inventario del
+cuello de botella.** Alemania lo publica; Australia no; Norteamérica no lo tiene y trabaja la cola
+de conexión (85 repos, dos tocados el 2026-12-11). ⚠️ **Todas estas cifras son de consultoría o de
+agencia vía buscador: ninguna fuente primaria fue alcanzable** (`§247`, `T339`).
+
+## T342 — ⚠️ **CUATRO ESPECIES DE RUIDO NUEVAS Y LA MÁS INSTRUCTIVA ES EL NOMBRE DE PILA DE UNA PERSONA** (pase 47, 2026-12-12)
+
+Serie de ruido: **adopto el contador de FLOTA (#134-#143)**, no el local de `energy`, que estaba
+cerrado en **#57**. Como `134 > 57` **no hay colisión** y el historial local `#1`-`#57` sigue
+válido — mismo criterio que usó `automotive` pase 40.
+
+| # | Consulta | `total_count` | On-plane | Especie |
+|---|---|---|---|---|
+| #134 | `MaStR` | **4.588** | **1/5** | **SUBCADENA de producto popular**: `mastra-ai/mastra` 30.152★ |
+| #135 | `asset register` | **1.073** | **0/5** | **vive entero en otro sector**: ITAM, ISO 27001, catálogos Excel |
+| #136 | `device registration` | **1.174** | **0/5** | **automatización de cuentas**: TikTok, Google GSF, plugin GPU de k8s |
+| #137 | `installer portal` | **521** | **0/5** | **instaladores de portales IPTV** (Stalker/Ministra MW) |
+| #138 | `cadastro de equipamento` | **162** | **0/5** | **CRUD de clase**: trabajos de Java/C/JavaFX |
+| #139 | `DER registry` | **33** | **0/5** | **acrónimo de 3 letras**: `der` alemán, cripto DERO, `ppx_derivers` |
+| #140 | `ANEEL` | **628** | **2/5** | 🥇 **NOMBRE DE PILA**: el nº1 es spam cripto citando a **Aneel** Bhusri, cofundador de Workday |
+| #141 | `AEMO` | **723** | **0/5 para el REGISTRO** | **on-industry, off-plano**: todo es mercado NEM, no el DER Register |
+| #142 | `Anlagenregister` | **2** | **0/2** | **el término correcto en el país equivocado**: el nº1 es `anlagenregister.at`, **Austria** |
+| #143 | `MaStR in:name` | **4.618** | 1/5 | **el calificador que EMPEORA el censo** (`T335`) |
+
+🟢 **Tres controles negativos, los tres `0`, ejecutados ANTES de anotar cualquier número:**
+`marktstamm zebra quixote pelican p1084`, `energy device register unicorn quantum p1084`,
+`aneel marktstamm aemo wombat p1084`. **Controles inventados de repo (`git ls-remote`): DEAD 2/2.**
+
+🥇 **#140 es la especie más instructiva del pase y es nueva en esta KB:** un acrónimo de regulador
+que es **también el nombre de pila de un fundador de software muy citado**. No es homografía de
+dominio ni prefijo numérico: es **antroponimia**. ⇒ **Antes de censar las siglas de un regulador,
+comprobar que no sean el nombre de una persona famosa en tecnología.**
+
+## T343 — 🔴 **HUECOS DECLARADOS DEL PASE 47 — que no se confundan con cobertura** (pase 47, 2026-12-12)
+
+| id | Hueco | Coste de cerrarlo |
+|---|---|---|
+| `G47-1` | **CERO fuentes primarias, 19º pase consecutivo.** Los 4 hosts no-GitHub probados dieron `000`, y el control inventado también. **Toda cita regulatoria de este pase es secundaria**: el plazo de 1 mes, la 3ª modificación de la MaStRV (08-10-2026, vigor 15-10-2026, partes desde 01-04-2027), las ~1.000 cartas/mes, los 20 días de Ausgrid y la NER 7.15.5 | **permitir los hosts en la configuración de red ANTES de empezar**. No es trabajo de investigación |
+| `G47-2` | **No confirmé si el registro por instalación del AEMO DER Register es consultable por un tercero.** Es la variable central de `T333` y la tengo **por ausencia de evidencia de publicación**, no por una regla leída. Lo que sí medí es el efecto: 1 repo contra 50 | leer **NER cap. 7 (incl. 7.15.5)** y las *DER Register information guidelines*. **Alto valor: si me equivoco, `T333` cae** |
+| `G47-3` | **El segundo factor que separa Alemania (50 repos/151★) de Brasil (9/1★) con el dato abierto en ambos.** `T333` lo deja nombrado y **sin aislar** | comparar esquema, estabilidad y granularidad de los dos volcados. Medio |
+| `G47-4` | **Por qué `in:name` AUMENTA el censo** (4.588 → 4.618). Contradice al pase 35 y no sé el mecanismo | barato: 3-4 consultas con y sin calificador sobre términos de control |
+| `G47-5` | **China y Japón: CUARTO pase sin medir.** No sé si tienen registro de equipo conectado. **No afirmo ausencia** | buscar en chino y japonés. El pase 44 demostró el canal con el neerlandés |
+| `G47-6` | **India y Sudáfrica (EMEA ampliada) sin tocar**, igual que los dos anteriores | medio |
+| `G47-7` | **Chile: quinto intento fallido.** El plano LATAM lo cubrí sólo por Brasil | medio |
+| `G47-8` | **No ejecuté `open-MaStR`.** Mi lectura de «baja el volcado y envuelve la API» viene de su descripción y de su documentación, **no de correrlo**. Es el ancla de 151★ del plano | **barato y es lo que más valor añade**: convierte «parece» en «hace» |
+| `G47-9` | **No conté cuántos de los 50 usan el volcado frente a la API.** Digo «la mayoría» a partir de las descripciones, que es más débil de lo que suena | barato: leer los 50 `README` |
+| `G47-10` | **El informe FINOS/Linux Foundation 2026 sigue sin leerse por la flota: 18 pases.** Hueco heredado, no mío | — |

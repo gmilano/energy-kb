@@ -1,0 +1,28 @@
+# Medido el 2026-12-12 (pase 47, p1084). Licencias leidas POR BYTES desde
+# raw.githubusercontent.com con sonda de 11 nombres; slugs verificados con
+# `git ls-remote` (LIVE 37/37, control inventado DEAD).
+# spdx_api = lo que devuelve `license.spdx_id` de search/repositories.
+# spdx_bytes = lo que dicen los bytes. Las dos columnas DISCREPAN en 2 de 17.
+repo	branch	stars	pushed	spdx_api	file	bytes	sha256_12	spdx_bytes	agree
+OpenEnergyPlatform/open-MaStR	develop	151	2026-11-18	AGPL-3.0	LICENSE.md	34520	76a97c878c9c	AGPL-3.0-or-later	yes
+bundesAPI/marktstammdaten-api	main	37	2022-07-17	NONE	-	0	-	UNLICENSED	yes
+marktstammdatenregister-dev/mastr	main	9	2023-11-25	MIT	LICENSE	1073	6b02a522a63c	MIT	yes
+jamct/mastr-mcp	main	6	2025-07-24	NONE	-	0	-	UNLICENSED	yes
+UliRCS/mastr-mcp-server	master	6	2026-04-15	MIT	LICENSE	1073	052ae1fa5108	MIT	yes
+FlorianK13/mastr-cim	main	2	2026-06-15	MIT	LICENSE.txt	1073	7928fc1b2fc2	MIT	yes
+norman27/mastr-energy-cli	main	1	2026-06-18	MIT	LICENSE	1071	746f7ac9ee60	MIT	yes
+maschinenlesbar-org/marktstammdatenregister-cli	main	0	2026-11-25	AGPL-3.0	LICENSE	34523	0d96a4ff68ad	AGPL-3.0-or-later	yes
+hupe1980/mastr	main	0	2026-12-06	Apache-2.0	LICENSE-MIT+LICENSE-APACHE	0	-	MIT OR Apache-2.0	NO
+stevemeier/mastr2sql	main	0	2026-05-30	MIT	LICENSE	1068	adc9268e361e	MIT	yes
+curiousleo/mastr-export	main	0	2026-07-19	MIT	LICENSE	1073	f2cac76ea2e9	MIT	yes
+energychain/Markstammdaten-Validator	main	2	2024-01-09	Apache-2.0	LICENSE	11357	c71d239df917	Apache-2.0	yes
+opennem/opennem	main	138	2026-12-10	MIT	LICENSE	1089	0cf4a8fa135f	MIT	yes
+UNSW-CEEM/NEMOSIS	master	113	2026-10-05	NOASSERTION	LICENSE	35957	f262cbf565a5	GPL-3.0-or-later	NO
+aguinane/nem-reader	main	56	2026-10-21	MIT	LICENSE	1074	483d97b8fcf9	MIT	yes
+alec-shirazi/aemo-derr-data-etl	main	0	2025-06-18	NONE	-	0	-	UNLICENSED	yes
+Quantilica/aneel-fetcher	main	0	2026-12-10	MIT	LICENSE	1067	81dfe0b57f47	MIT	yes
+energychain/willi-mastr	main	0	2025-09-23	GPL-3.0	LICENSE	35149	3972dc9744f6	GPL-3.0-or-later	yes
+alexanderblinn/MaStR	main	2	2025-01-02	MIT	LICENSE	1072	d585dc50ac71	MIT	yes
+kiezpower/Grid-Lookup-Service	main	0	2026-06-17	NONE	-	0	-	UNLICENSED	yes
+Janderson-eng/seb-normas	main	1	2026-12-06	NOASSERTION	LICENSE	1258	1383f43990d6	MIT	NO
+finnus/ee-status	main	3	2026-12-07	NOASSERTION	LICENSE	643	d83b49913122	GPL-3.0-or-later (notice-only)	NO

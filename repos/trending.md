@@ -1,13 +1,77 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-12 — pase 47 (**el par controlado del plano: mismo deber, comunidades comparables, 50 repos contra 1 — y la variable que lo explica es una licencia de DATO que `license.spdx_id` no puede ver; más `spdx_id` fallando 4 de 22 en las DOS direcciones y la banda MIT perdiendo su primer caso en 15 industrias**)
+
+### 🥇🥇🥇 Lo mejor de la semana no es un repo: es un par de censos que se comparan
+
+| | 🇩🇪 `Marktstammdatenregister` | 🇦🇺 AEMO DER Register |
+|---|---|---|
+| Deber | alta en **1 mes** | alta en **20 días** |
+| Corpus publicado | 🟢 volcado diario, `DL-DE-BY-2.0` | 🔴 sólo **agregados** |
+| **Repos** | **50** (precisión **50/50**) | **1** — 0★, sin licencia, sin tocar desde 2025-06-18 |
+| Comunidad abierta de energía | sí | **sí, y más estrellada**: 138★ / 113★ / 56★ |
+
+⇒ **El tier abierto de un registro sigue a si el CORPUS se puede leer entero, no al deber ni a la
+comunidad** (`T333`). 🔴 **Y la licencia que decide el plano es de DATO, no de software: no vive en
+ningún repositorio.**
+
+### Los repos nuevos de la semana, medidos
+
+| Repo | Licencia (bytes / `sha256₁₂`) | ★ | Push | Por qué entra |
+|---|---|---|---|---|
+| [`OpenEnergyPlatform/open-MaStR`](https://github.com/OpenEnergyPlatform/open-MaStR) | 🔴 **AGPL-3.0-or-later**, 34.520 B / `76a97c878c9c` | **151** | 2026-11-18 | **El ancla del plano, y su licencia es la más hostil.** Volcado + API SOAP |
+| [`opennem/opennem`](https://github.com/opennem/opennem) | **MIT**, 1.089 B / `0cf4a8fa135f` | **138** | **2026-12-10** | 🇦🇺 La **prueba** de que la comunidad APAC existe y no toca su registro |
+| [`UNSW-CEEM/NEMOSIS`](https://github.com/UNSW-CEEM/NEMOSIS) | ⚠️ **GPL-3.0-or-later**, 35.957 B / `f262cbf565a5` | **113** | 2026-10-05 | 🇦🇺 **La API decía `NOASSERTION`**: copyleft fuerte escondido tras una etiqueta vacía |
+| [`aguinane/nem-reader`](https://github.com/aguinane/nem-reader) | **MIT**, 1.074 B / `483d97b8fcf9` | 56 | 2026-10-21 | 🇦🇺 Parser NEM12/NEM13 |
+| [`bundesAPI/marktstammdaten-api`](https://github.com/bundesAPI/marktstammdaten-api) | 🔴 **SIN LICENCIA** | **37** | 2022-07-17 | **2º del plano por ★ y es inadoptable** |
+| [`marktstammdatenregister-dev/mastr`](https://github.com/marktstammdatenregister-dev/mastr) | **MIT**, 1.073 B / `6b02a522a63c` | 9 | 2023-11-25 | Ruta permisiva al `Gesamtexport`, en Go |
+| [`hupe1980/mastr`](https://github.com/hupe1980/mastr) | 🟢 **MIT OR Apache-2.0** (DOBLE) | 0 | **2026-12-06** | **La API decía sólo `Apache-2.0`**: escondía la opción MIT |
+| [`stevemeier/mastr2sql`](https://github.com/stevemeier/mastr2sql) | **MIT**, 1.068 B / `adc9268e361e` | 0 | 2026-05-30 | Volcado → SQLite: la pieza más barata del plano |
+| [`Quantilica/aneel-fetcher`](https://github.com/Quantilica/aneel-fetcher) | **MIT**, 1.067 B / `81dfe0b57f47` | 0 | **2026-12-10** | 🇧🇷 El mejor licenciado del lado LATAM |
+| [`Janderson-eng/seb-normas`](https://github.com/Janderson-eng/seb-normas) | **MIT** + apéndice, 1.258 B / `1383f43990d6` | 1 | **2026-12-06** | 🇧🇷 **MIT canónica FUERA de la banda** por 171 B que excluyen los datos |
+| [`finnus/ee-status`](https://github.com/finnus/ee-status) | ⚠️ **GPL-3.0-or-later** *(notice-only)*, 643 B / `d83b49913122` | 3 | **2026-12-07** | **El permiso está y el TEXTO no**: 55× menos bytes que NEMOSIS para la misma concesión |
+| [`alec-shirazi/aemo-derr-data-etl`](https://github.com/alec-shirazi/aemo-derr-data-etl) | 🔴 **SIN LICENCIA** | **0** | 2025-06-18 | 🇦🇺 **El único repo del DER Register en todo GitHub** |
+| [`ranajahanzaib/interconnection-queue-triage`](https://github.com/ranajahanzaib/interconnection-queue-triage) | **MIT** | 3 | **2026-12-11** | 🇺🇸 **Tocado ayer**: donde North America sí construye, la **cola**, no el registro |
+
+**13 filas, 13 repos reales, `git ls-remote` LIVE 13/13**, control inventado **DEAD**.
+
+### 🔴🔴 Auto-auditoría del pase: `license.spdx_id` falla 4 de 22 y en las DOS direcciones
+
+**18 % de error en una sola muestra**, con las cuatro causas **leídas en bytes** (`T336`):
+**808 B de prosa antepuesta** (NEMOSIS, 113★) · **643 B de aviso sin texto** (`ee-status`) ·
+**171 B de apéndice que recorta el alcance** (`seb-normas`) · **licencia DOBLE colapsada a la más
+restrictiva** (`hupe1980/mastr`).
+
+🔴 **Y la sonda de 9 nombres de esta flota no veía NINGUNO de los dos ficheros de un repo dual:**
+`LICENSE-MIT` y `LICENSE-APACHE` son los nombres **nº 10 y nº 11**. Un repo dual devolvía
+**«sin licencia»**, en silencio. **La sonda pasa a 11** y está ejecutable con sus controles en
+`compose/code/p47-licence-probe/` (**PASS=82 / FAIL=0**, 9 controles de mutación).
+
+### 🥇 La banda MIT pierde su primer caso en 15 industrias — y lo pierde con razón
+
+`seb-normas` mide **1.258 B**, fuera de `1.048-1.184`, y es **MIT canónica**. Quitado el apéndice de
+171 B (control `M9`) **vuelve a la banda**. ⇒ **La banda es un MODO, no una regla**, como el pase 46
+hizo con la «invariante Apache-2.0». 🔵 Las dos AGPL del plano (**34.520** y **34.523 B**) difieren
+en **10 líneas**, todas `http://`→`https://` más un reajuste: **hashes distintos, cero diferencia
+semántica.**
+
+### 🔴 Y una corrección a esta propia KB: `curl` no ha muerto, está acotado al host
+
+El pase 46 declaró `curl` muerto como instrumento (`§247`). **Medido con controles:**
+`raw.githubusercontent.com` da **200** al fichero real y **404** a los **dos** controles inventados
+⇒ **vivo y discriminante** (17 licencias leídas con él este pase). Los 4 hosts no-GitHub dan **000**
+⇒ muertos, **y el host `.invalid` inventado también da `000`**, así que un `000` **no dice nada
+sobre existencia**. **El pase 42 ya tenía el modelo bueno: la variable es el HOST, no el método**
+(`T339`).
 
 ## 2026-12-11 — pase 46 (**la auto-auditoría le quita a la «invariante Apache-2.0» la condición de invariante y le encuentra la CONDICIÓN que la gobierna —no haber tocado el fichero—; más la segunda confirmación independiente de que la identidad byte a byte de una licencia es evidencia de DESCUIDO, y la muerte de `curl` como instrumento de verificación**)
 

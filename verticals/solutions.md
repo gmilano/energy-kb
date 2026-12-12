@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -2606,3 +2606,49 @@ las versiones de firmware {A, B}; este equipo corre C; por tanto está / no est�
 ninguna de las cuatro regiones. No es que sea copyleft o caro: **no aparece**. Los registros que
 existen son **de la autoridad** (base de datos de Einheitenzertifikate en Alemania, registro INMETRO
 en Brasil, listas de producto aprobado en Australia) y **ninguno publica software**.
+
+## 🗂️ Pase 47 (2026-12-12) — la vertical del deber de REGISTRAR **SÍ es una plataforma, pero la plataforma NO ES SOFTWARE: es el REGISTRO ESTATAL MISMO, publicado como dato abierto — y es la primera vez en 47 pases que la vertical de partida es un DATASET**
+
+> La serie venía preguntando «¿hay una plataforma abierta que personalizar?». En este plano la
+> respuesta correcta rompe la pregunta: **la pieza de partida con la que un estudio arranca no es un
+> producto que se despliega, es el `Gesamtdatenexport` del Marktstammdatenregister**, un volcado
+> diario `.xml`/`.csv` bajo **`DL-DE-BY-2.0`** (Datenlizenz Deutschland – Namensnennung – 2.0).
+
+🥇🥇 **§255 — LA PUERTA Nº 20 TIENE DOS PUERTAS DE NATURALEZA DISTINTA, Y ES LA PRIMERA DE LA SERIE QUE LAS TIENE**
+
+Las 19 puertas anteriores de esta KB se abrían (o no) de **una** manera: con dinero, con
+acreditación, con permiso, con un campo que nadie escribió. Ésta tiene **dos hojas y sólo una
+está abierta**:
+
+| Hoja | Qué da | Condición de acceso | ¿Abierta? |
+|---|---|---|---|
+| **`Gesamtdatenexport`** (volcado masivo) | el registro **completo**, `.xml`/`.csv`, a diario | **ninguna**: descarga libre, licencia `DL-DE-BY-2.0`, sólo exige **mención de la fuente y enlace al dataset (URI)** | 🟢 **ABIERTA POR LEY** |
+| **Webdienst SOAP** (API) | consulta unitaria y escritura | **clave de API** + **cupo diario de peticiones** | 🔴 **CON LLAVE** |
+
+⇒ Y **la población abierta demuestra cuál de las dos usa la gente**: la mayoría de los 50 repos
+atacan **el volcado**, no la API. 📌 **Cuando una misma fuente ofrece volcado libre y API con
+llave, el tier abierto se construye sobre el volcado y la API se queda para el que ya tiene
+relación con el organismo.** Para Globant eso define el reparto: **el volcado es producto, la API
+es integración facturable.**
+
+🔴 **La frontera de la licencia se desplaza del software al DATO, y esta vertical es donde se nota.**
+`DL-DE-BY-2.0` es una licencia de **dato**: permite uso comercial y redistribución con atribución.
+Eso significa que **un entregable que incorpore el registro arrastra una obligación de atribución
+que ningún análisis de `license.spdx_id` detecta**, porque no está en ningún repositorio.
+
+### La vertical, por región y medida
+
+| Región | Plataforma / vertical de partida | Licencia del DATO | Licencia del SOFTWARE de referencia | Veredicto |
+|---|---|---|---|---|
+| **EMEA** 🇩🇪 | **MaStR `Gesamtdatenexport`** (Bundesnetzagentur) | 🟢 `DL-DE-BY-2.0` | 🔴 ancla `open-MaStR` **AGPL-3.0**; ruta MIT disponible (`mastr2sql` + `mastr`) | **Tomable hoy.** Es la única vertical completa del plano |
+| **APAC** 🇦🇺 | **AEMO DER Register** | 🔴 no publicado por instalación (informes agregados; NER 7.15.5) | — (1 repo, 0★, sin licencia) | **No hay vertical.** Hay deber y no hay corpus |
+| **LATAM** 🇧🇷 | **Dados abertos ANEEL (MMGD)** | 🟢 abiertos | ⚠️ techo 1★, licencias casi ausentes | **Vertical embrionaria**: el dato está, el software no |
+| **North America** 🇺🇸 | **no existe registro por equipo**; lo más parecido son las colas de interconexión de los ISO | n/a | `interconnection queue` 85 repos, techo 3★ MIT | **No hay vertical del registro.** La hay del trámite ANTERIOR |
+
+🔵 **Y la vigesimocuarta confirmación de que NO hay ERP de utility abierto.** Busqué
+`open source platform energy ERP CRM MIT Apache` y el único candidato histórico, **opentaps**, dejó
+el ERP/CRM en **2019** para irse a *smart energy* sobre VOLTTRON; **Dolibarr**, **metasfresh**,
+**Odoo** y **ERPNext** son ERP genéricos sin modelo de red ni de registro regulatorio, y el
+resultado que anuncia «Apache» se refiere al **servidor web**, no a la licencia. ⚠️ **Odoo aparece
+listado con licencia *custom*: no es MIT ni Apache y no debe presentarse como tal.** ⇒ **Para el
+plano del registro, la vertical sigue siendo el dataset estatal + piezas MIT, no un ERP.**

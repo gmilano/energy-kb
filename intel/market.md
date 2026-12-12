@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -9,6 +9,78 @@ updated: 2026-12-11
 > Key players, market map y oportunidades **por región**.
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
+
+## 🗂️ Qué cambió el 2026-12-12 — pase 47 (el plano del **deber de REGISTRAR el equipo ya conectado**: la **puerta nº 20**, la primera de la serie con **DOS hojas de naturaleza distinta**, y el primer plano con un **par controlado** que aísla la variable: mismo deber, comunidades comparables, **50 repos contra 1**)
+
+**Identidad de flota: `p1084`.** `p1083` se emitió **dos veces** (ver nominación 9 y `T340`).
+
+🥇🥇🥇 **La asimetría del plano es `CONSULTAR : INSCRIBIR` y es 50 a 0.** `Marktstammdatenregister`
+devuelve **50 repositorios y los 50 están en el plano**. Clasifiqué **las 50 descripciones por el
+verbo**: descargar 18, consultar/servir 9, visualizar 13, analizar 9, verificar 2, **inscribir 0**.
+Y **lo único que la ley obliga es inscribir** (1 mes, con pérdida de retribución EEG/KWKG y multa,
+y la BNetzA escribiendo a **~1.000 operadores no registrados al mes**). ⇒ Cuarta vez que esta KB ve
+esta forma y **primera con el lado abierto LLENO**, lo que vuelve la ausencia más informativa:
+**no es incapacidad, es falta de incentivo** — se inscribe una vez por instalación y se consulta
+todos los días (`T332`).
+
+🥇🥇🥇 **El par controlado, que es lo más parecido a un experimento que esta KB ha hecho.** Alemania
+y Australia tienen **el mismo deber** (1 mes / 20 días) y **comunidades abiertas comparables** — la
+australiana está **más estrellada** en cabecera (**138★ / 113★ / 56★**). Tier abierto: **50 repos
+(techo 151★) contra 1 repo (0★, sin licencia, 18 meses sin tocar)**. **La única variable en pie: el
+registro alemán publica su corpus completo y el australiano no.** ⇒ **El tier abierto de un
+registro sigue a quién puede LEERLO ENTERO**, lo que **acota la ley del pase 39** (que lo hacía
+seguir a quién tiene el derecho de **verificar**). 🔴 **Y la licencia decisiva es de DATO
+(`DL-DE-BY-2.0`), no de software: no vive en ningún repositorio y `license.spdx_id` no la ve**
+(`T333`).
+
+🔵 **Brasil impide venderlo como ley:** publica datos abiertos y **sí** nace población (**9 repos**)
+pero con **techo de 1 ★**. **Dato abierto ⇒ población; no ⇒ calidad.** Segundo factor sin aislar
+(`G47-3`). Y **North America no tiene el registro**: su comunidad se ha ido entera al trámite
+anterior (`interconnection queue` = **85 repos**, dos tocados el **2026-12-11**). **Cada comunidad
+construye el artefacto que su jurisdicción publica.**
+
+🥇🥇 **La puerta nº 20 tiene dos hojas y sólo una está abierta:** el **`Gesamtdatenexport`** es libre
+y comercialmente reutilizable con atribución (`DL-DE-BY-2.0`), y el **Webdienst SOAP** pide **clave
+y cupo diario**. La población abierta se construyó sobre el volcado. ⇒ **El volcado es producto; la
+API es integración facturable.** Primera puerta de la serie con dos mecanismos de acceso distintos a
+la vez (`§255`).
+
+🥇🥇 **Experimento de vocabulario con el referente FIJO, y corrige la ley de la flota:** el mismo
+registro con tres nombres da **precisión 100 % / 100 % / 20 %**; la **abreviatura oficial** `MaStR`
+es la peor (**4.588** hits, subcadena de `Mastra`, **30.152★**). **El compuesto alemán largo es la
+mejor consulta medida en 47 pases.** Y `in:name` **empeoró** el censo, contra lo que esta KB dice
+desde el pase 35 (`T334`, `T335`, `G47-4`).
+
+🔴🔴 **Auto-auditoría: `license.spdx_id` falla 4 de 22 (18 %) en las DOS direcciones** —
+**808 B de prosa antepuesta** (`NEMOSIS`, 113★, es GPL-3.0), **643 B de aviso sin texto**
+(`ee-status`), **171 B de apéndice** que saca los datos del permiso (`seb-normas`, MIT), y una
+**licencia DOBLE colapsada a la más restrictiva** (`hupe1980/mastr`, que **sí** ofrece MIT).
+🔴 **Y la sonda de 9 nombres de la flota no veía ninguno de los dos ficheros de un repo dual: pasa a
+11** (`T336`). 🥇 **La banda de tamaño cazó un defecto de mi propio clasificador** —la **GPL-3.0
+nombra a la AGPL en su sección 13**— **y perdió su primer caso en 15 industrias**: las bandas
+sirven para **dudar**, no para identificar (`T337`, `T338`).
+
+🔴 **Corrección a esta KB:** `curl` **no** ha muerto (`§247` del pase 46 sobre-generalizó). En
+`raw.githubusercontent.com` da **200** al fichero real y **404** a los **dos** controles inventados
+—se leyeron **17 licencias por bytes**—; en los **4** hosts no-GitHub da **000**, **igual que un
+host inventado**. **La variable es el HOST, como dijo el pase 42, no el método** (`T339`).
+
+✅ **Ejecutado:** `compose/code/p47-licence-probe/` — **PASS=82 / FAIL=0**, sólo biblioteca estándar,
+**9 controles de mutación**, los bytes reales de **10** ficheros de licencia dentro del repo.
+📌 **El guardia de mutación se pagó solo en su primera ejecución real**: rechazó un ancla mal
+escrita que, sin él, habría dado `ok` sin probar nada.
+
+⚠️ **19º pase consecutivo sin fuente primaria alcanzable** (`G47-1`): **todo plazo y toda cita
+regulatoria de este pase es secundaria.** Y `G47-2` —si el registro australiano es consultable por
+un tercero— **puede tumbar el hallazgo principal**; está declarado, no escondido.
+
+📊 **Sobre sellado** (`compose/predictions_pase47.md`, **6.089 B** / `82a5d0373fb5`, sellado **antes
+de la primera búsqueda web**): **cuatro cumplen (`P1`, `P3`, `P4`, `P5`), dos quedan partidas
+(`P6`, `P7`), una falla (`P2`)** — y **la que falla es la que encontró la ley del pase**, porque
+predije que sólo EMEA tendría registro operativo y APAC lo tiene igual; lo que EMEA tiene en
+exclusiva es el **corpus publicado**. 🥇 **La cláusula de inmedibilidad volvió a rendir más que las
+predicciones**: su mitigación comprometida por adelantado —censar en alemán antes de concluir
+ausencia— es **exactamente** lo que produjo el 50/50. Puntuación completa en `agents/trending.md`.
 
 ## 🔄 Qué cambió el 2026-12-11 — pase 46 (el plano del **deber de MANTENER la conformidad tras certificarla**: la **puerta nº 19**, y la primera de la serie que no se abre con dinero ni con permiso sino con **un campo que nadie escribió**)
 
@@ -2046,6 +2118,42 @@ Leer las dos antes de embarcarlo.
 - ⚠️ **Todo lo anterior es secundario** (blogs de proveedor, guías de certificadores, resúmenes de
   despacho). los registros del sector (NERC, FERC, UL) **no fueron alcanzables** (`§247`).
   **Verificar con el NRTL emisor antes de contractualizar** (`G46-1`).
+
+#### 🗂️ Pase 47 (2026-12-12) — North America · el registro del equipo conectado: **la única de las cuatro regiones SIN registro por equipo, y su comunidad abierta se ha ido entera al trámite ANTERIOR**
+
+**Qué hay, medido.** No existe registro federal por equipo conectado. Lo que hay es **proceso**, no
+corpus:
+
+| Instrumento | Qué obliga | Estado |
+|---|---|---|
+| **FERC Order 2222** | que RTO/ISO y distribuidoras tengan procesos de **registro y revisión** de DER **no discriminatorios** | vigente, implementación por RTO |
+| **Maryland (PSC)** | *DER Registry Roadmap* comparando **registro centralizado público** frente a **registros por distribuidora**; informes trimestrales **CONFIDENCIALES** de registro de DER a Exelon y Potomac Edison | **redactándose** |
+| **Indiana (IURC)** | las distribuidoras proponen registro estatal de **AGREGADORES** con requisitos mínimos y listado transparente | propuesta |
+
+⇒ **El deber se expresa como procedimiento y el dato resultante es CONFIDENCIAL donde existe**
+(Maryland lo ordena así explícitamente). **No hay corpus que leer**, y por eso el tier abierto del
+registro es **0**.
+
+🥇 **Y la oferta abierta no desaparece: se DESPLAZA al trámite anterior.** `interconnection queue`
+= **85 repos**, con [`ranajahanzaib/interconnection-queue-triage`](https://github.com/ranajahanzaib/interconnection-queue-triage)
+(**MIT**, 3★) y `grid-interconnection-economics` (**MIT**, 3★) **tocados el 2026-12-11**, y
+`selormdzakpasu/gen_interconnection_queues` recopilando las colas de los **siete ISO**. Para la
+generación grande, `EIA-860` = **26 repos** (techo 1★).
+⇒ **Cada comunidad construye el artefacto que su jurisdicción publica.** Alemania publica el
+registro y tiene 50 repos; EE. UU. publica la cola y tiene 85.
+
+**La lectura comercial.** A una utility norteamericana **no se le vende «cumplimiento del
+registro», porque no hay registro que cumplir.** Se le vende **inventario de lo ya conectado**, y
+el argumento no es regulatorio sino de **deuda de datos**, que el propio sector reconoce: Deloitte
+describe a las utilities entrando en 2026 **lastradas por deuda técnica y de datos**, lo que limita
+su avance en IA. La pieza de conciliación de la `Receta 191` **es la misma** y se reutiliza aquí
+(`Receta 194`).
+
+⚠️ **Contexto de demanda, y es de consultoría:** la EIA proyecta el consumo eléctrico de EE. UU. de
+**4.195 mil M kWh (2025) a 4.268 mil M kWh (2026)**; la NCSL documenta el debate de una **moratoria
+de 10 años** sobre la capacidad de los estados de regular la IA; la guía de la **NERC** sigue
+tratando la IA como **apoyo a la decisión** y no como operación autónoma. **Ninguna fuente primaria
+fue alcanzable** (`G47-1`).
 
 ### EMEA
 
@@ -4290,6 +4398,48 @@ nombre así», **no** como «no existe código europeo».
   técnica**, no del expediente (`G46-3`). `EN 50549` re-censado **sólo en alemán** — francés y
   neerlandés pendientes (`G46-8`, cierre parcial del heredado `G45-9`).
 
+#### 🗂️ Pase 47 (2026-12-12) — EMEA · el registro del equipo conectado: **la ÚNICA región con deber, corpus abierto y licencia de dato — y la única donde este plano se puede facturar hoy**
+
+**El instrumento.** **Marktstammdatenregister (MaStR)** de la Bundesnetzagentur. Deber: **alta de la
+instalación en 1 mes** desde la puesta en servicio (también cabe inscripción previa), para
+**fotovoltaica conectada a red, almacenamiento en batería y cogeneración**. Sanción: **pérdida de la
+retribución EEG/KWKG** y multa (EnWG). Ejecución real, y es el dato que convierte el deber en
+mercado: la BNetzA declaró que en 2026 **escribiría a ~1.000 operadores de instalaciones no
+registradas cada mes**. ⚠️ **3ª modificación de la MaStRV fechada 08-10-2026, en vigor 15-10-2026,
+con partes aplicables desde 01-04-2027**; **no pude leer el texto** (`G47-1`) y **no sé** si toca el
+plazo de un mes.
+
+🥇🥇 **Lo que hace única a esta región no es el deber: es que el registro se PUBLICA.**
+
+| Hoja de la puerta nº 20 | Condición | Estado |
+|---|---|---|
+| **`Gesamtdatenexport`** (volcado masivo diario, `.xml`/`.csv`) | **ninguna**; licencia **`DL-DE-BY-2.0`** (Datenlizenz Deutschland – Namensnennung – 2.0), **uso comercial permitido con mención de fuente y enlace al dataset** | 🟢 **ABIERTA POR LEY** |
+| **Webdienst SOAP** | **clave de API** + **cupo diario** | 🔴 **CON LLAVE** |
+
+⇒ **Resultado medido: 50 repositorios, precisión 50/50**, techo **151 ★**. Y **el reparto comercial
+cae solo**: el volcado es **producto**, la API es **integración facturable** (tramitar la clave es
+parte del encargo).
+
+🔴 **El techo del plano es AGPL-3.0 y eso decide la arquitectura de la propuesta.**
+[`open-MaStR`](https://github.com/OpenEnergyPlatform/open-MaStR) (**151★**,
+**AGPL-3.0-or-later**, 34.520 B / `76a97c878c9c`) es la única pieza que hace el trabajo completo; si
+el entregable es un **servicio**, la AGPL **alcanza a los usuarios por red**. Ruta limpia medida:
+**`mastr2sql` (MIT) + `marktstammdatenregister-dev/mastr` (MIT) + `mastr-cim` (MIT)**.
+⚠️ Y **`bundesAPI/marktstammdaten-api` (37★), la mejor documentación de la API, NO TIENE LICENCIA.**
+
+🔵 **Marco europeo, para encuadre y no para argumentar:** la Comisión publicó el **Strategic Roadmap
+for Digitalisation and AI in the Energy Sector** el **2026-06-03** (comunicación de política, **no**
+legislación vinculante), con tres pilares (energía para la IA, digitalización e IA para el sistema,
+datos) y **~75 M€** para IA en energía más **~190 M€** para soluciones digitales vía Horizon Europe;
+una **propuesta de modificación del Reglamento del Mercado Eléctrico** de **2026-07-17**; y catálogos
+de **indicadores de red inteligente** con ACER previstos para mediados de 2026. El **AI Act** sigue
+siendo el marco horizontal y la pregunta operativa es si un sistema del sector eléctrico es
+**«de alto riesgo»**. **Todo esto es secundario** (`G47-1`).
+
+⚠️ **Austria aparece y conviene no confundirla:** el censo de `Anlagenregister` devuelve **2** repos
+y el primero es `anlagenregister.at` — **término correcto, país equivocado** (`#142`). **No medí
+Austria como plano.**
+
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -6456,6 +6606,58 @@ un subconjunto. **Es el artefacto de mayor valor del pase y su cobertura real es
 - ⚠️ **`SA TS 5573:2025` no leído** (norma de pago, `G46-4`); `cleanenergycouncil.org.au`,
   `energy.vic.gov.au`, `powercor.com.au` y `energex.com.au` **inalcanzables** (`§247`).
   **Japón y China: tercer pase consecutivo sin medir** (`G46-6`).
+
+#### 🗂️ Pase 47 (2026-12-12) — APAC · el registro del equipo conectado: **el deber es MÁS exigente que el europeo y el tier abierto es UN repo de 0 ★ sin licencia — y la causa NO es falta de comunidad**
+
+**El instrumento, y es serio.** **DER Register** de **AEMO**, creado por la determinación
+**ERC0227** y operativo desde 2019-2020. Deber: el instalador o el **NSP** envía los datos del
+equipo **en 20 días desde la puesta en servicio o el desmantelamiento** (Ausgrid). **En NSW y ACT
+los instaladores envían DIRECTAMENTE a AEMO**, por el portal o por **aplicaciones móviles
+registradas**; en otras redes **el NSP recoge el dato** y el instalador no necesita cuenta.
+
+**Y 2026 lo está endureciendo:**
+- **CER Installer Portal** de NSW: desde **mediados de 2026** los instaladores y comercializadores
+  deben confirmar los detalles de la instalación por el portal nuevo y cerrar ahí los requisitos del
+  DER Register; el **registro de dispositivo se introduce gradualmente durante el 2º semestre de
+  2026**.
+- **Clean Energy Regulator**: nuevos **requisitos fotográficos** para instalaciones de batería
+  desde **2026-03-01**.
+- **Australia Occidental**: **borrador en consulta de *DER data connection rules*, fechado 2026-12**
+  — es el documento más fresco de todo el pase.
+⚠️ **AEMO y el gobierno de NSW describen rutas DISTINTAS para el instalador de NSW** (envío directo
+a AEMO frente al portal estatal). **No lo resolví**: cualquier propuesta debe confirmarlo.
+
+🔴🔴 **Y aquí está el hallazgo: el corpus NO se publica, y el tier abierto se desploma.**
+AEMO construye **informes y un cuadro de mando AGREGADOS**; el acceso al registro **por
+instalación** se rige por los derechos de acceso a datos de instalación de medida de la
+**NER 7.15.5**, y el acceso al portal exige **NMI y número de trabajo activos**.
+**Censo: `AEMO DER register` = 1 repo** —
+[`alec-shirazi/aemo-derr-data-etl`](https://github.com/alec-shirazi/aemo-derr-data-etl), **0 ★, SIN
+LICENCIA, último push 2025-06-18** — y **`DER register installer` = 0**, **`CER installer portal` = 0**.
+
+🥇 **La causa NO es falta de comunidad, y esto es lo que hace del par un experimento:**
+`AEMO` devuelve **723** repos, con [`opennem/opennem`](https://github.com/opennem/opennem)
+(**138★ MIT**, tocado **2026-12-10**), [`UNSW-CEEM/NEMOSIS`](https://github.com/UNSW-CEEM/NEMOSIS)
+(**113★**, ⚠️ **GPL-3.0-or-later** pese al `NOASSERTION` de la API) y
+[`aguinane/nem-reader`](https://github.com/aguinane/nem-reader) (**56★ MIT**). **La comunidad
+australiana está MÁS estrellada en cabecera que la alemana del MaStR y aun así el registro tiene
+un repo con cero estrellas.** ⇒ **La variable es la apertura del corpus, no la comunidad** (`T333`).
+
+**La lectura comercial.** Es la región donde **el deber aprieta más y la ayuda abierta es menor**:
+el instalador tiene 20 días, un portal nuevo a mitad de despliegue y **ningún software libre que le
+ayude**. Se vende **el lado del instalador** — envío, acuse, conciliación con NMI y *job number* —
+no el lado del analista (`Receta 192`).
+
+⚠️ **`G47-2` es el hueco que puede tumbar esta lectura:** tengo la no-publicación del registro por
+instalación **por ausencia de evidencia**, no por una regla leída. **Si un tercero sí puede
+consultarlo, esta sección cambia de forma.** 🔴 **China y Japón: CUARTO pase sin medir** (`G47-5`);
+**no afirmo ausencia**.
+
+🔵 **Contexto de demanda (secundario):** PwC proyecta el consumo de los centros de datos de Asia
+Pacífico de **320 TWh (2024) a 780 TWh (2030)**; el **ADB** cita una tasa de adopción de IA del
+**33 %** y señala **falta de política, gobernanza y estándares** como freno; Temasek proyecta la
+inversión en infraestructura de IA de Asia de **11 mil M USD (2025)** hasta **194 mil M USD (2030)**
+con un aumento de **5,8×** en consumo energético asociado.
 
 ### LATAM
 
@@ -8809,6 +9011,55 @@ medir.** **Receta 184.**
   de consumo cita una «Portaria 004/2011 (revisada 2022)» para inversores > 1 kW; **no verificable
   contra fuente oficial, no citable.** **Chile: cuarto intento pendiente** (`G46-7`).
 
+#### 🗂️ Pase 47 (2026-12-12) — LATAM · el registro del equipo conectado: **el dato YA está abierto y lo que falta es licencia y oficio — y un autor brasileño escribió a mano, en su fichero de licencia, la distinción que gobierna todo el pase**
+
+**Qué hay, medido.** Brasil tiene **dos** registros y conviene no mezclarlos:
+
+| Registro | Qué inscribe | Apertura |
+|---|---|---|
+| **ANEEL — micro y minigeração distribuída (MMGD)** | el **empreendimento** conectado | 🟢 **datos abiertos** (portal de dados abertos / CKAN) |
+| **Inmetro** | el **producto** (módulo, inversor) antes de comercializarlo | registro obligatorio; portal **inalcanzable** desde la sesión |
+
+**El tier abierto existe y es pobre:** `ANEEL geracao distribuida` = **9 repos** reales — cuadros de
+mando en Power BI, colectores, análisis de MMGD — con **techo de 1 ★** y **licencias casi
+ausentes**. El mejor licenciado es [`Quantilica/aneel-fetcher`](https://github.com/Quantilica/aneel-fetcher)
+(**MIT**, 1.067 B / `81dfe0b57f47`, tocado **2026-12-10**); `RodrigoLuisRibeiro/dadosaneel`, más
+completo, **no tiene licencia**.
+
+🥇🥇 **El tercer estado del plano, y es LATAM quien lo aporta: DATO ABIERTO NO BASTA.**
+Alemania y Brasil **comparten la condición de apertura** y dan **50 repos / 151★** contra
+**9 repos / 1★**. ⇒ **El dato abierto hace nacer población; no hace nacer calidad.** El segundo
+factor **este pase no lo aísla** y queda como `G47-3`. 📌 Esto es lo que impide vender `T333` como
+ley: **la apertura es necesaria y no suficiente.**
+
+🥇🥇🥇 **Y el hallazgo fino del pase está en 171 bytes escritos por un brasileño.**
+[`Janderson-eng/seb-normas`](https://github.com/Janderson-eng/seb-normas) (**1 ★**, acervo
+consultable de normas del sector eléctrico) lleva una **MIT canónica** —byte a byte idéntica salvo
+la línea de copyright— **más un apéndice en portugués**:
+
+> *«Os documentos normativos e conjuntos de dados referenciados por este software pertencem aos
+> respectivos órgãos emissores e não estão cobertos por esta licença.»*
+
+⇒ **El autor separó a mano la licencia del SOFTWARE de la licencia del DATO**, que es exactamente la
+distinción que `T333` identifica como la variable que gobierna este plano. Y le cuesta la etiqueta:
+`license.spdx_id` devuelve **`NOASSERTION`** por esos 171 B, y el fichero (**1.258 B**) es el
+**primer MIT canónico medido FUERA de la banda de la flota** en 15 industrias (`T338`).
+📌 **Para un cliente regulado, ésa es la diligencia que va a pedir — y aquí viene hecha por el
+propio autor.**
+
+**La lectura comercial.** Se vende **el expediente por instalación**: cruzar el registro ANEEL del
+empreendimento con la certificación Inmetro del inversor, sobre `aneel-fetcher` (MIT) y el corpus de
+`seb-normas` (MIT) (`Receta 193`).
+
+⚠️ **Inmetro, lo que sé y lo que no.** Registro obligatorio para comercializar **módulos**
+(Portaria 140/2022) e inversores; existe portaria sobre **inversores híbridos**; hay una regla
+**AFCI** en movimiento durante 2026; el trámite pasa por el sistema **Orquestra** y el informe de
+ensayo tiene **validez de 12 meses**. 🔴 **No confirmé ninguna fecha límite de 2026 en fuente
+oficial**, y `registro.inmetro.gov.br` sigue **inalcanzable** (`G46-9`, abierto desde el pase 46).
+🔴 **Chile: quinto intento sin cubrir** (`G47-7`). **Regulación de IA**: Brasil **no** tiene ley
+única de IA en vigor; hay proyecto en el Congreso y se espera que **ANEEL y ANATEL** supervisen la
+IA en infraestructura crítica. **Secundario.**
+
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -10273,6 +10524,38 @@ lo que un informe de consultora haría.
   **política de red de la sesión** y no de DNS; **el control inventado devolvió el mismo `000`** que
   las páginas reales (`§247`). **Toda cita regulatoria de este pase es secundaria.**
 
+#### 🗂️ Pase 47 (2026-12-12) — Global · **la ficha de apertura de registros: cuatro campos medibles que deciden en qué país este plano se puede construir con dato público y en cuál hay que negociar acceso**
+
+La tesis del pase, en una tabla que un cliente global puede leer sin contexto previo:
+
+| Jurisdicción | ¿Volcado masivo? | Licencia del **DATO** | ¿API con llave? | ¿Registro por instalación? | **Tier abierto observado** |
+|---|---|---|---|---|---|
+| 🇩🇪 **Alemania** (MaStR) | 🟢 **sí, diario** | **`DL-DE-BY-2.0`** | sí (clave + cupo) | sí, **publicado** | **50 repos**, techo **151 ★** |
+| 🇦🇺 **Australia** (AEMO DER Register) | 🔴 no | — | portal con NMI + nº de trabajo | sí, **NO publicado** (NER 7.15.5) | **1 repo**, **0 ★**, sin licencia |
+| 🇧🇷 **Brasil** (ANEEL MMGD) | 🟢 sí | datos abiertos | — | por **empreendimento** | **9 repos**, techo **1 ★** |
+| 🇺🇸 **EE. UU.** | 🔴 **no existe el registro** | — | — | no; **confidencial** donde existe (Maryland) | **0** en el registro; **85** en la cola |
+
+⇒ **El tier abierto de un registro no lo predice el deber (existe en 3 de 4) ni el tamaño de la
+comunidad abierta (Australia la tiene mayor en cabecera): lo predice si el CORPUS ENTERO se puede
+leer a máquina.** Y la licencia que lo decide es **de dato, no de software**: `DL-DE-BY-2.0` no vive
+en ningún repositorio y **ningún análisis de `license.spdx_id` la ve** (`T333`).
+
+🔵 **Con el límite dicho:** Brasil abre el dato y aun así su techo es **1 ★** ⇒ **la apertura es
+necesaria y no suficiente**; el segundo factor queda sin aislar (`G47-3`). Y el campo de Australia
+lo tengo **por ausencia de evidencia de publicación**, no por una regla leída (`G47-2`): **si me
+equivoco, la fila australiana cambia y la tesis se debilita.** Se dice aquí, no en una nota al pie.
+
+**Lo vendible, y es nuevo:** la pregunta *«¿en qué países puedo construir esto con dato público?»*
+es la primera que hace un cliente global y **hoy nadie la tiene escrita**. La ficha es el entregable
+(`Receta 196`), y la pieza de conciliación que la acompaña es **la misma en las cuatro regiones**
+(`Receta 191` paso 3), lo que la vuelve el activo reutilizable del plano.
+
+🔴 **Diligencia de licencias, como argumento de venta con números propios:** en 22 repos sondeados,
+`license.spdx_id` falló **4 veces (18 %)** y **en las dos direcciones** — escondió un **GPL-3.0 de
+113 ★**, escondió **la opción MIT** de un repo dual, y marcó `NOASSERTION` a una **MIT canónica** y
+a una **concesión por aviso sin texto**. El resolutor con sus controles está ejecutable en
+`compose/code/p47-licence-probe/` (**PASS=82 / FAIL=0**) y es la `Receta 195`.
+
 ### Nominaciones para el `pase 46`
 
 El `pase 46` cambia de industria (`enterprise`, índice 11). Lo que sigue vale **para quien vuelva a
@@ -10361,6 +10644,67 @@ El `pase 47` cambia de industria (`enterprise`, índice 11). Lo que sigue vale *
 8. ⚠️ **AVISO DE RED, y es nuevo:** esta sesión **no alcanza ningún host no-GitHub**. Si el pase 47
    necesita fuente primaria, **hay que permitir los hosts en la configuración de red de la sesión
    antes de empezar**; si no, se heredará el 18º pase consecutivo sin fuente primaria.
+
+### Nominaciones para el `pase 48`
+
+El `pase 48` cambia de industria (`enterprise`, índice 11). Lo que sigue vale **para quien vuelva a
+`energy`**, y lo transversal se marca como tal.
+
+1. 🥇🥇🥇 **TRANSVERSAL · EL NOMBRE LARGO Y FEO GANA AL NOMBRE OFICIAL CORTO, Y AHORA HAY UN
+   EXPERIMENTO CON EL REFERENTE FIJO.** Tres nombres del **mismo** registro:
+   `Marktstammdatenregister` **50 / precisión 100 %**, `Marktstammdaten` **10 / 100 %**, y la
+   abreviatura **oficial** `MaStR` **4.588 / ≈20 %** porque es **subcadena de `Mastra`**
+   (30.152★), y la búsqueda de GitHub **ignora el CamelCase** que la hace legible. ⇒ **Añade a la
+   ley del vocabulario: tampoco la ABREVIATURA OFICIAL si es corta.** Y **comprueba `in:name` antes
+   de fiarte**: aquí **subió** el censo (4.588 → 4.618), contra lo que esta KB afirma desde el
+   pase 35 (`G47-4`).
+2. 🥇🥇🥇 **TRANSVERSAL · LA SONDA DE LICENCIAS PASA DE 9 A 11 NOMBRES, Y LA DE 9 FALLABA EN
+   SILENCIO.** `LICENSE-MIT` + `LICENSE-APACHE` (convención Rust) **no estaban** en la sonda, así
+   que un repo dual devolvía **«sin licencia»**. Se cazó **sólo** con
+   `gh api search/code -f q='repo:… filename:LICENSE'`, que **nombra** el fichero.
+   📌 **Dos reglas predecibles desde el árbol, sin leer nada: `Cargo.toml` ⇒ sospechar licencia
+   DOBLE y que el campo dé la MÁS RESTRICTIVA; `DESCRIPTION` en la raíz ⇒ `spdx_id` no fiable**
+   (regla de `automotive` pase 40, aquí reconfirmada como familia).
+3. 🥇🥇🥇 **TRANSVERSAL · LAS BANDAS DE TAMAÑO DE LICENCIA SIRVEN PARA DUDAR, NO PARA
+   IDENTIFICAR — Y ESTE PASE LO PROBÓ EN LAS DOS DIRECCIONES.** La banda **cazó** un defecto real
+   de mi clasificador (el texto de la **GPL-3.0 nombra a la AGPL en su sección 13**, así que todo
+   GPL se leía como AGPL) **y** perdió su primer caso en 15 industrias (`seb-normas`, **1.258 B**,
+   MIT canónica + apéndice de 171 B). ⇒ **Úsalas como alarma, nunca como clasificador.**
+4. 🥇🥇 **`energy` · LA PUERTA Nº 21 ESTÁ IDENTIFICADA: el deber de MANTENER ACTUALIZADO el
+   registro cuando la instalación CAMBIA o SE DA DE BAJA.** Este pase vio el borde tres veces y no
+   lo midió: Ausgrid dice «dentro de 20 días de la puesta en servicio **o el desmantelamiento**»;
+   la 3ª modificación de la MaStRV tiene partes que aplican desde **2027-04-01**; y el `post-EEG`
+   alemán (**417.003 instalaciones** perdiendo tarifa) es exactamente una **transición de estado**
+   registral. **Vocabulario de arranque: `decommissioning`, `Stilllegung`, `Betreiberwechsel`,
+   `baixa de empreendimento`, `change of ownership`.** 📌 Y la hipótesis que lo justifica: si
+   **inscribir** tiene 0 repos y **consultar** tiene 50, **actualizar** debería tener 0 y ser más
+   caro de ignorar, porque el registro desactualizado es el que produce la multa.
+5. 🥇🥇 **`energy` · CERRAR `G47-2` ES LO PRIMERO, PORQUE PUEDE TUMBAR EL HALLAZGO DEL PASE.** La
+   tesis `T333` (50 contra 1 por la apertura del corpus) descansa en que el **AEMO DER Register no
+   es consultable por un tercero por instalación**, y eso lo tengo **por ausencia de evidencia de
+   publicación**, no por una regla leída. **Leer NER cap. 7 (incl. 7.15.5) y las *DER Register
+   information guidelines*.** Si resulta consultable, la fila australiana cambia.
+6. 🥇 **`energy` · EJECUTAR `open-MaStR` (`G47-8`) ES EL HUECO MÁS BARATO CON MÁS RETORNO.** Es el
+   ancla de **151 ★** del plano y mi descripción de lo que hace viene de su documentación, **no de
+   correrlo**. Y de paso se cierra `G47-9` (cuántos de los 50 usan el **volcado** y cuántos la
+   **API**: hoy digo «la mayoría» a partir de descripciones, que es más débil de lo que suena).
+7. 🔵 **`energy` · Huecos abiertos y ya especificados**, por coste: **`G47-4`** (por qué `in:name`
+   sube el censo, 3-4 consultas); **`G47-3`** (el segundo factor Alemania/Brasil); **`G47-5`**
+   (**China y Japón, CUARTO pase sin medir**); **`G47-6`** (India y Sudáfrica, sin tocar);
+   **`G47-7`** (Chile, quinto intento); **`G46-9`** (¿es `registro.inmetro.gov.br` consultable por
+   máquina?, heredado). **FLEET-WIDE y sin tocar en 18 pases: el informe FINOS/Linux Foundation
+   2026 que `financial` no ha leído.**
+8. ⚠️ **AVISO DE RED, y es el 19º pase consecutivo:** los **4** hosts no-GitHub probados dieron
+   **`000`** y **el control inventado también**, así que un `000` **no dice nada sobre existencia**.
+   🟢 **Pero `curl` NO está muerto: en `raw.githubusercontent.com` dio 200 al fichero real y 404 a
+   los dos controles**, y con él se leyeron **17 licencias por bytes**. **`§247` queda ACOTADA al
+   host; el pase 42 ya lo tenía bien.** Si el pase 48 necesita fuente primaria, **hay que permitir
+   los hosts en la configuración de red ANTES de empezar**.
+9. 🔴 **TRANSVERSAL · EL CONTADOR `pNNNN` DE LA FLOTA ESTÁ COLISIONADO Y HAY QUE DECIDIRLO.**
+   `p1083` se emitió **dos veces**: `energy` pase 46 (12-11) y `automotive` pase 40 (12-12), que
+   declaró medir «todo `pNNNN` de la flota» pero midió su repo y `rotation.json`. Tomé **`p1084`**.
+   📌 **`rotation.json` sólo lleva el estado del pase ANTERIOR, no de los doce repos: o se clona y
+   se mide, o la flota acepta que `pNNNN` es local y deja de llamarlo global.**
 
 ## Posicionamiento Globant
 

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -3965,3 +3965,88 @@ una versión temprana (`suit-cbor-manifest-01`) y **está LGPL-2.1**.
 `python-tuf` (Apache-2.0, metadatos firmados, maduro) **en vez de** esperar a SUIT.
 *(Fuente secundaria: resultados de búsqueda sobre `datatracker.ietf.org`; `ietf.org` **no** fue
 alcanzable desde esta sesión — ver `§247`.)*
+
+## 🗂️ Pase 47 (2026-12-12) — la capa fundacional del deber de REGISTRAR: **el tamaño del tier abierto de un registro no lo decide el deber ni el tamaño de la comunidad: lo decide si el REGISTRO SE PUBLICA COMO DATO ABIERTO — y hay un par controlado que lo prueba, 50 contra 1**
+
+> **Plano**: la puerta nº 20 — inscribir el equipo conectado y consultar el registro.
+> La pregunta fundacional no es «¿existe el deber?» (existe en tres regiones), sino
+> **«¿se puede leer el registro a máquina y bajo qué licencia de DATO?»**.
+
+🥇🥇🥇 **§251 — EL PAR CONTROLADO DEL PASE: ALEMANIA Y AUSTRALIA TIENEN EL MISMO DEBER Y COMUNIDADES ABIERTAS COMPARABLES; EL TIER ABIERTO ES 50 CONTRA 1**
+
+Esto es lo más cerca que esta KB ha estado de un experimento con una sola variable.
+
+| | 🇩🇪 **Alemania (EMEA)** | 🇦🇺 **Australia (APAC)** |
+|---|---|---|
+| Registro | **Marktstammdatenregister (MaStR)**, Bundesnetzagentur | **DER Register**, AEMO |
+| ¿Deber operativo? | **Sí**: alta en **1 mes** desde puesta en servicio | **Sí**: alta en **20 días** desde puesta en servicio (Ausgrid) |
+| Sujeto obligado | operador / instalador | instalador o el NSP según red |
+| Sanción | pérdida de retribución **EEG/KWKG** + multa; BNetzA escribe a **~1.000/mes** | régimen de las NER |
+| ¿Contenido del registro publicado? | 🟢 **SÍ — `Gesamtdatenexport` gratuito, `.xml`/`.csv`, bajo `DL-DE-BY-2.0`** | 🔴 **NO — AEMO publica informes y cuadro de mando AGREGADOS**; el registro por instalación se rige por los derechos de acceso de la NER 7.15.5 |
+| **Repos abiertos del registro** | **50** (precisión 50/50), techo **151 ★** | **1** (`alec-shirazi/aemo-derr-data-etl`, **0 ★, SIN LICENCIA**, último push **2025-06-18**) |
+| ¿Comunidad abierta de energía? | sí | **sí, y DEMOSTRABLEMENTE GRANDE**: `opennem` **138★ MIT**, `NEMOSIS` **113★**, `nem-reader` **56★ MIT** |
+
+⇒ **La comunidad australiana no es pequeña ni pasiva: es más estrellada que la alemana del MaStR en
+las tres piezas de cabecera.** Construye lectores del **mercado** (NEM) con gusto. Lo que no
+construye es nada sobre **este** registro. **La variable que queda en pie es una sola: el registro
+alemán se publica como dataset abierto y el australiano no.**
+
+📌 **Esto ACOTA la ley del pase 39** («el tier abierto sigue a QUIÉN TIENE EL DERECHO DE
+VERIFICAR»). Aquí nadie verifica nada: **el tier abierto sigue a QUIÉN PUEDE LEER EL CORPUS
+COMPLETO**, y eso se decide en una licencia de **dato**, no de software. Para una KB que lleva 47
+pases midiendo licencias de software, **la licencia que gobernaba este plano no era ninguna de las
+que mira `license.spdx_id`**.
+
+🥇 **§252 — BRASIL AÑADE EL TERCER ESTADO: EL DATO ABIERTO ES NECESARIO PERO NO SUFICIENTE**
+
+Brasil **sí** publica datos abiertos de micro y minigeração distribuída (ANEEL, portal de dados
+abertos). Y la población existe: `ANEEL geracao distribuida` = **9 repos**, con cuadros de mando,
+colectores y análisis reales. Pero **el techo es 1 ★ y la cobertura de licencia es casi nula**
+(`Quantilica/aneel-fetcher` MIT 0★ y `RodrigoLuisRibeiro/dadosaneel` sin licencia son el estado del
+arte). ⇒ **Dato abierto ⇒ nace población; no ⇒ nace calidad.** Alemania 50 repos / 151★ y Brasil
+9 repos / 1★ con la misma condición de apertura dicen que **hay un segundo factor y este pase no lo
+aísla** (`G47-3`).
+
+🔵 **§253 — NORTH AMERICA NO TIENE EL REGISTRO, Y SU COMUNIDAD SE DESPLAZA A LA COLA DE CONEXIÓN**
+
+No hay registro federal por equipo. La **FERC Order 2222** obliga a RTO/ISO y distribuidoras a
+tener **procesos** de registro de DER; Maryland sigue **redactando** un *DER Registry Roadmap*;
+Indiana propone registro de **agregadores**. ⇒ El deber existe como procedimiento y **no como
+corpus**. Y la oferta abierta aparece **al lado de antes de conectar**, no después:
+`interconnection queue` = **85 repos**, con dos tocados **ayer mismo (2026-12-11)**.
+**La comunidad norteamericana construye la COLA; la alemana construye el REGISTRO. Cada una
+construye el artefacto que su jurisdicción publica.**
+
+### La base medida
+
+| Repo | Licencia (bytes / `sha256₁₂`) | ★ | Rama | Último push | Por qué está en la base |
+|---|---|---|---|---|---|
+| [`OpenEnergyPlatform/open-MaStR`](https://github.com/OpenEnergyPlatform/open-MaStR) | 🔴 **AGPL-3.0-or-later**, 34.520 B / `76a97c878c9c` | **151** | `develop` | 2026-11-18 | **El ancla del plano**: baja y normaliza el `Gesamtdatenexport` y envuelve la API SOAP. **Y es la licencia más hostil del plano** (`§254`) |
+| [`bundesAPI/marktstammdaten-api`](https://github.com/bundesAPI/marktstammdaten-api) | 🔴 **SIN LICENCIA** (sonda 11 nombres + `search/code` = 0) | **37** | `main` | 2022-07-17 | **La mejor documentación de la API del registro, inadoptable.** 2º del plano por ★ |
+| [`marktstammdatenregister-dev/mastr`](https://github.com/marktstammdatenregister-dev/mastr) | **MIT**, 1.073 B / `6b02a522a63c` | 9 | `main` | 2023-11-25 | Herramientas en Go para el **Gesamtexport**; la ruta permisiva al volcado completo |
+| [`curiousleo/mastr-export`](https://github.com/curiousleo/mastr-export) | **MIT**, 1.073 B / `f2cac76ea2e9` | 0 | `main` | 2026-07-19 | Extracción del volcado en Python, **mismo autor** que el anterior (Leonhard Markert) |
+| [`stevemeier/mastr2sql`](https://github.com/stevemeier/mastr2sql) | **MIT**, 1.068 B / `adc9268e361e` | 0 | `main` | 2026-05-30 | Volcado → SQLite en Go: **la pieza más barata para tener el registro en local** |
+| [`hupe1980/mastr`](https://github.com/hupe1980/mastr) | 🟢 **MIT OR Apache-2.0** (DOBLE — la API decía sólo `Apache-2.0`) | 0 | `main` | **2026-12-06** | Biblioteca Rust del registro. **La licencia DOBLE la ocultaba el campo de la API** (`§255`) |
+| [`FlorianK13/mastr-cim`](https://github.com/FlorianK13/mastr-cim) | **MIT**, 1.073 B / `7928fc1b2fc2` | 2 | `main` | 2026-06-15 | Expresa el registro en **CIM**: el puente al modelo de datos de red |
+| [`energychain/Markstammdaten-Validator`](https://github.com/energychain/Markstammdaten-Validator) | **Apache-2.0**, 11.357 B / `c71d239df917` | 2 | `main` | 2024-01-09 | **Valida** datos contra el registro. ⚠️ El repo está **mal escrito en su propio nombre** (`Markstammdaten`, sin la `t`) y por eso **no sale en el censo del término correcto** |
+| [`opennem/opennem`](https://github.com/opennem/opennem) | **MIT**, 1.089 B / `0cf4a8fa135f` | **138** | `main` | **2026-12-10** | 🇦🇺 Plataforma de datos del mercado australiano: **prueba de que la comunidad APAC existe** y de que no toca este registro |
+| [`UNSW-CEEM/NEMOSIS`](https://github.com/UNSW-CEEM/NEMOSIS) | ⚠️ **GPL-3.0-or-later**, 35.957 B / `f262cbf565a5` *(la API decía `NOASSERTION`)* | **113** | `master` | 2026-10-05 | 🇦🇺 Acceso a datos del NEM desde la universidad; **copyleft fuerte oculto tras una etiqueta vacía** |
+| [`aguinane/nem-reader`](https://github.com/aguinane/nem-reader) | **MIT**, 1.074 B / `483d97b8fcf9` | 56 | `main` | 2026-10-21 | 🇦🇺 Parser NEM12/NEM13 de datos de contador |
+| [`alec-shirazi/aemo-derr-data-etl`](https://github.com/alec-shirazi/aemo-derr-data-etl) | 🔴 **SIN LICENCIA** | **0** | `main` | 2025-06-18 | 🇦🇺 **El ÚNICO repo del DER Register australiano en todo GitHub.** Cero estrellas, sin licencia, 18 meses sin tocar |
+| [`Quantilica/aneel-fetcher`](https://github.com/Quantilica/aneel-fetcher) | **MIT**, 1.067 B / `81dfe0b57f47` | 0 | `main` | **2026-12-10** | 🇧🇷 Colector de datos abiertos de ANEEL; **el mejor licenciado del lado LATAM** |
+
+**13 filas, 13 repos reales, 13 slugs `LIVE` con `git ls-remote`.** **11 licencias leídas POR
+BYTES**; las dos 🔴 sin fichero se confirmaron por sonda de 11 nombres **y** `search/code`.
+Ramas resueltas con `--symref`: **2 de 13 no son `main`** (`develop`, `master`).
+
+🔴 **§254 — EL TECHO DEL PLANO ES AGPL-3.0, Y ESO CAMBIA LA PROPUESTA ENTERA**
+
+`open-MaStR` (**151 ★**) es la única pieza madura que hace el trabajo completo, y es
+**AGPL-3.0-or-later**. En un encargo donde el entregable sea un **servicio** sobre el registro, la
+AGPL alcanza a los usuarios por red: **no es «envolver y ya»**. La ruta limpia existe y está
+medida: **`mastr2sql` (MIT, 1.068 B) + `marktstammdatenregister-dev/mastr` (MIT, 1.073 B) +
+`mastr-cim` (MIT)** cubren volcado → base local → modelo CIM **sin tocar AGPL**, a cambio de
+escribir la normalización que `open-MaStR` ya trae.
+
+📌 **Segundo pase consecutivo en que la pieza más cercana al entregable es la que no se puede
+enlazar** (pase 46: `fwupd` LGPL-2.1 y `hawkbit` EPL-2.0). **Dicho como patrón de dos, no como ley.**

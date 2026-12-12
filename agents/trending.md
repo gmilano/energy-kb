@@ -1,13 +1,94 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-12 — pase 47 (**el plano del registro del equipo conectado: la capa agéntica son DOS servidores MCP con las MISMAS 6 ★, y uno de los dos no tiene licencia — más la abreviatura oficial del registro, que devuelve 4.588 resultados con un 20 % de precisión**)
+
+> **Qué es nuevo esta semana en la capa agéntica de este plano: poco, y está muy concentrado.**
+> Hay agentes sobre el registro alemán y **sólo** sobre el registro alemán. En APAC, LATAM y
+> North America la capa agéntica del registro es **cero**, y la causa no es falta de comunidad
+> (`T333`).
+
+### Lo que se midió y se tabuló
+
+| Repo | Licencia (bytes / `sha256₁₂`) | ★ | Push | Novedad para este plano |
+|---|---|---|---|---|
+| [`UliRCS/mastr-mcp-server`](https://github.com/UliRCS/mastr-mcp-server) | **MIT**, 1.073 B / `052ae1fa5108` | 6 | 2026-04-15 | **Servidor MCP sobre el MaStR.** Ya estaba en esta KB; lo que es nuevo es que **es el único usable del plano** |
+| [`jamct/mastr-mcp`](https://github.com/jamct/mastr-mcp) | 🔴 **SIN LICENCIA** (0 de 11 nombres + `search/code` = 0) | 6 | 2025-07-24 | Segundo MCP del registro, **mismas 6 ★ y licencia opuesta**: inadoptable |
+| [`energychain/willi-mastr`](https://github.com/energychain/willi-mastr) | ⚠️ **GPL-3.0-or-later**, 35.149 B / `3972dc9744f6` | 0 | 2025-09-23 | Recuperación del dato del registro **con LLM**; copyleft fuerte |
+| [`maschinenlesbar-org/marktstammdatenregister-cli`](https://github.com/maschinenlesbar-org/marktstammdatenregister-cli) | ⚠️ **AGPL-3.0-or-later**, 34.523 B / `0d96a4ff68ad` | 0 | **2026-11-25** | Cliente de API + CLI en TypeScript; **lo más fresco de la capa de acceso** |
+| [`alexanderblinn/MaStR`](https://github.com/alexanderblinn/MaStR) | **MIT**, 1.072 B / `d585dc50ac71` | 2 | 2025-01-02 | Acceso a la API SOAP: el canal que un agente necesita para **escribir** |
+| [`norman27/mastr-energy-cli`](https://github.com/norman27/mastr-energy-cli) | **MIT**, 1.071 B / `746f7ac9ee60` | 1 | 2026-06-18 | CLI en Rust, la herramienta invocable |
+| [`kiezpower/Grid-Lookup-Service`](https://github.com/kiezpower/Grid-Lookup-Service) | 🔴 **SIN LICENCIA** (0 de 11 nombres) | 0 | 2026-06-17 | Resuelve **qué distribuidora** corresponde: la herramienta de contexto |
+
+**7 filas, 7 repos reales, `git ls-remote` `rc=0` ×7**, contra **dos controles inventados DEAD**.
+**5 licencias leídas POR BYTES** desde `raw.githubusercontent.com` (HTTP **200** comparado
+literalmente, nunca inferido de `wc -c`); las dos 🔴 confirmadas sin fichero por **dos** vías.
+
+### 🔴 El dato incómodo de la semana: la capa agéntica de este plano es UNA persona
+
+Los **dos** servidores MCP del registro tienen **6 ★ cada uno** y licencias opuestas: **MIT** uno,
+**ninguna** el otro. ⇒ **En la práctica el plano tiene UN servidor MCP adoptable, de 6 ★.** Para una
+propuesta de estudio eso **no es un stack**: es un punto único de fallo y hay que escribirlo en la
+primera página, no en el anexo.
+
+### Lo que **no** se tomó, y por qué
+
+- [`OpenEnergyPlatform/open-MaStR`](https://github.com/OpenEnergyPlatform/open-MaStR) (**151★**) —
+  es **el** ancla del plano y es **AGPL-3.0-or-later** (34.520 B / `76a97c878c9c`). Va a
+  `repos/foundations.md` con su aviso: si el entregable es un servicio, **la AGPL alcanza por red**.
+- [`bundesAPI/marktstammdaten-api`](https://github.com/bundesAPI/marktstammdaten-api) (**37★**) —
+  **la mejor documentación de la API del registro y sin fichero de licencia.** Se lee, no se copia.
+- `opennem` / `NEMOSIS` / `nem-reader` (🇦🇺) — **no son de este plano** y por eso están en
+  `foundations`: son la **prueba** de que la comunidad APAC existe y aun así el registro australiano
+  tiene **1 repo con 0 ★** (`T333`).
+
+### 🥇 Advertencia de método que esta semana cambió un resultado
+
+**No censes este plano con `MaStR`.** La abreviatura **oficial** del propio registro devuelve
+**4.588** repos con **1 de 5** en el plano, porque es **subcadena de `Mastra`**
+(`mastra-ai/mastra`, **30.152 ★**). El compuesto entero, `Marktstammdatenregister`, devuelve **50**
+con **50 en el plano**. **Mismo referente, dos nombres, 100 % contra 20 % de precisión** (`T334`).
+
+### 📊 Puntuación del sobre sellado del `pase 47`
+
+Sobre: `compose/predictions_pase47.md` (**6.089 B** / `82a5d0373fb5`), **sellado antes de la primera
+búsqueda web** — el censo de virginidad sobre las 42.342 líneas del corpus ya estaba hecho y se
+declaró conocido dentro del propio sobre.
+
+| id | Lo que predije | Resultado |
+|---|---|---|
+| `P1` | Asimetría **`CONSULTAR : INSCRIBIR`**: lectura ≥1 repo, **inscripción 0** | ✅ **CUMPLE CON FUERZA**: **50 lectores, 0 inscriptores**, leídas las 50 descripciones una por una y clasificadas por verbo |
+| `P2` | **EMEA será la ÚNICA región** con registro operativo, nombrado y con canal de máquina | ❌ **FALLA, y es la falla que encontró la ley del pase**: el **AEMO DER Register** australiano es operativo, nombrado, nacional y con portal + apps móviles registradas. **La variable no era el deber, era la apertura del corpus** (`T333`) |
+| `P3` | **≥1 repo con ≥50 ★** que baje el volcado alemán, candidato nombrado por adelantado (órbita OEP / `open-MaStR`) | ✅ **CUMPLE, y el candidato nombrado era el correcto**: `OpenEnergyPlatform/open-MaStR`, **151 ★**. ⚠️ **Pero incompleta donde más importa comercialmente: no predije que fuera AGPL-3.0** |
+| `P4` | `asset register` y `device registration` **>100** cada uno con **0/5** on-plane, comidos por ITAM/IAM | ✅ **CUMPLE**: **1.073** y **1.174**, los dos **0/5**. Media acertada en el sector: ITAM/ISO 27001 sí; `device registration` lo come **automatización de cuentas** (TikTok, Google GSF), no IAM |
+| `P5` | **≥1** de ~10 licencias leídas por bytes discrepará de `license.spdx_id` | ✅ **CUMPLE CON FUERZA**: **4 de 22 = 18 %**, y **en las dos direcciones opuestas** (`T336`). ⚠️ Contraste con el pase 46, donde esta misma predicción **falló 13/13** |
+| `P6` | La puerta nº 20 estará **abierta por ley** (volcado gratuito y reutilizable); si pide clave de API, cae | ⚠️ **PARTIDA, y la parte partida es el hallazgo**: la puerta tiene **DOS hojas** — volcado **abierto por ley** (`DL-DE-BY-2.0`) y Webdienst **con clave y cupo**. Ni abierta ni cerrada: **doble** (`§255`) |
+| `P7` | `curl` seguirá sin distinguir vivo de muerto · `gh api repos/…` **403** · **19º pase sin fuente primaria** | ⚠️ **PARTIDA**: `gh api` **403** ✅ (**20ª** confirmación) y **19º pase sin fuente primaria** ✅; pero **`curl` NO está muerto** ❌ — da 200/404/404 en `raw.githubusercontent.com` y con él leí 17 licencias. **Corregí `§247` acotándola al host** (`T339`) |
+
+**4 cumplen (`P1`, `P3`, `P4`, `P5`) · 2 partidas (`P6`, `P7`) · 1 falla (`P2`)** — dicho así, nunca
+«la mayoría».
+
+🥇 **La cláusula de inmedibilidad acertó en su mitigación, y es lo más útil del sobre.** Sellé tres
+riesgos; el segundo era **«que el canal esté en alemán y mi censo en inglés devuelva 0»**, con la
+mitigación **comprometida por adelantado** de censar `Marktstammdatenregister` y `Anlagenregister`
+**en alemán antes de concluir ausencia**. **Eso es exactamente lo que produjo el hallazgo del pase**
+(50/50 frente al 1/5 de la abreviatura). ⇒ **Segunda aplicación consecutiva en que la cláusula de
+inmedibilidad rinde más que las predicciones; `automotive` tenía razón al pedir que se sellara
+aparte.**
+
+🔴 **Y la falla de `P2` repite la del pase 46 en el MISMO eje, lo que ya es un patrón de dos:** el
+pase 46 falló su `P3` por predecir APAC y «perderse el REGISTRO»; **yo he fallado por predecir que
+el registro sólo estaría en EMEA.** ⇒ 📌 **Para el pase que vuelva: deja de sellar "qué región
+tiene el deber" — el deber tiende a estar en varias. Sella "qué región PUBLICA el corpus", que es
+lo que discrimina.**
 
 ## 2026-12-11 — pase 46 (**el plano de MANTENER la conformidad: el banco del certificador acreditado cuenta la identidad del equipo 922 veces y su versión de software CERO — y la nominación que lo pedía había contaminado su propio censo de virginidad**)
 
