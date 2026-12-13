@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -4089,3 +4089,55 @@ directorio acata su propia función.
 **Reparto de licencias de las 9 filas: MIT 4 · AGPL-3.0 2 · CC0-1.0 1 · LGPL-2.1 1 · `null`→MIT 1.**
 ⇒ **El tier permisivo existe pero el ancla no está en él**, que es el patrón inverso al de la capa
 agéntica (toda MIT, 6 ★).
+
+## El sustrato de la rectificación y la conservación registral (añadido en el pase 49, 2026-12-13)
+
+La **puerta nº 22** se compone de dos capas que **no se solapan en ningún
+repo**: la del *dominio* (quien sabe qué es el Marktstammdatenregister) y la del
+*mecanismo* (quien sabe mantener un histórico bitemporal). **Las dos están
+abiertas y permisivas; el puente no existe.** Todas las líneas verificadas por
+bytes (`raw.githubusercontent.com`) y vivas (`git ls-remote`) el 2026-12-13.
+
+### Capa de dominio — el registro alemán
+
+| Repo | ★ | Campo | Bytes de licencia | Veredicto | Qué aporta al plano |
+|---|---|---|---|---|---|
+| `github.com/OpenEnergyPlatform/open-MaStR` | 151 | `AGPL-3.0` | `LICENSE.md` **34.519 B** | 🔴 **AGPL-3.0-or-later: herramienta interna, NO entregable** | el mapa de 390 campos; **el único que lee `DatumLetzteAktualisierung`** |
+| `github.com/wattbewerb/wattbewerb-mastr-db` | 2 | `NULL` | 🔴 **ninguno en 10 nombres** | 🔴 **sin licencia de verdad** (no es ceguera REUSE: se comprobó) | `04_upsert_mastr_delta.py` — **la única capa de DELTA del plano, y es inlicenciable** |
+| `github.com/rl-institut/apipe` | 1 | `AGPL-3.0` | `LICENSE` **34.522 B** | 🔴 AGPL | 🥇 **`bnetza_mastr_correction_region/` — un dataset de CORRECCIÓN con nombre propio** |
+| `github.com/rl-institut/digipipe` | 1 | `AGPL-3.0` | `LICENSE` **34.522 B** | 🔴 AGPL | el mismo dataset de corrección, segunda aparición |
+| `github.com/marktstammdatenregister-dev/mastr` | 9 | `MIT` | `LICENSE` **1.072 B** | 🟢 **MIT** | esquema y volcado; **permisivo y sin histórico** |
+| `github.com/PyPSA/powerplantmatching` | 238 | `NULL` | `LICENSES/MIT.txt` **1.077 B** | 🟢 **MIT** (ceguera REUSE del `pase 48`, reconfirmada) | conciliación de identidades entre registros |
+
+🥇🥇 **El hallazgo de la capa de dominio es un nombre de directorio.**
+`rl-institut` mantiene, en dos pipelines distintos,
+`bnetza_mastr_correction_region/dataset.md`. ⇒ 📌 **La corrección del registro
+alemán existe, está publicada, y vive FUERA del registro: es un dataset de
+parche en un pipeline de investigación.** Nadie corrige el asiento; todos
+corrigen su copia. **Y los dos pipelines son AGPL**, así que la práctica
+establecida del sector **no es vendorizable**.
+
+### Capa de mecanismo — histórico bitemporal, todo permisivo y nada energético
+
+| Repo | ★ | Campo | Bytes | Veredicto |
+|---|---|---|---|---|
+| `github.com/xtdb/xtdb` | 3.114 | `MPL-2.0` | `LICENSE` **16.724 B** | ⚠️ **MPL-2.0**: copyleft débil por FICHERO. Usable sin contaminar el entregable, **pero no es MIT/Apache/BSD** |
+| `github.com/pyeventsourcing/eventsourcing` | 1.693 | `BSD-3-Clause` | `LICENSE` **1.511 B** | 🟢 **BSD-3-Clause** |
+| `github.com/jazzband/django-auditlog` | — | `MIT` | `LICENSE` **1.087 B** | 🟢 **MIT** |
+| `github.com/imsweb/django-history-triggers` | 5 | `BSD-2-Clause` | `LICENSE` **1.315 B** | 🟢 **BSD-2-Clause**: histórico por TRIGGER de base de datos, no por ORM |
+| `github.com/waymondo/hoardable` | 59 | `MIT` | `LICENSE.txt` **1.080 B** | 🟢 **MIT** |
+
+⇒ 📌 **El único repo del censo que hace bitemporalidad de verdad —`xtdb`, 3.114
+★— es también el único cuya licencia NO es de la familia que esta KB
+recomienda.** No es un impedimento (MPL-2.0 aísla por fichero), **pero hay que
+decirlo en la ficha y no descubrirlo en la due diligence del cliente.**
+
+### La banda MIT de la flota, reconfirmada con nueve lecturas
+
+`1.068` · `1.071` · `1.072` · `1.072` · `1.074` · `1.077` · `1.080` · `1.087` ·
+`1.087` **B**. **Nueve ficheros MIT, nueve tamaños en la banda 1.068-1.087 B.**
+⚠️ **Y una advertencia de medición propia: el MISMO fichero midió 11.342 B y
+11.343 B** según si se pasaba por `printf '%s' | wc -c` (que **se come el salto
+de línea final**) o se escribía a disco. **Decide por hash, nunca por longitud**
+(`T351`) — y si publicas una longitud, **declara el método**, porque `automotive`
+ya publicó su ancla Apache con un error uniforme de +3 B por esta misma causa.

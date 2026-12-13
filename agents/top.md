@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🎯 Agentes AI — energy
@@ -3290,3 +3290,48 @@ La `Receta 197` (auditor de retraso del `Betreiberwechsel`, la única casilla au
 a un repo **MIT de 6 ★** — la intervención más pequeña de valor más alto que este plano ofrece.
 ⚠️ **No se ha abierto ni *issue* ni PR:** una acción hacia fuera necesita aprobación de la persona
 (regla vigente desde `education` `p1082`). Queda **especificada**, no ejecutada.
+
+## Pase 49 (2026-12-13) — rectificar un asiento erróneo: **la capa agéntica del plano es UNA plataforma de doble licencia, y la sonda de licencias de esta KB no la veía**
+
+El plano de la **puerta nº 22** (conservar el histórico registral y rectificar
+el asiento erróneo) tiene **una** pieza agéntica real, y encontrarla obligó a
+arreglar el instrumento con el que esta KB mide licencias.
+
+| Artefacto | Repo | ★ | Campo `spdx_id` | Licencia **leída por bytes** | En plano |
+|---|---|---|---|---|---|
+| `mako` — plataforma «AI-first» del mercado energético alemán, con servidor MCP y traza de auditoría en `services/einsd/` | `github.com/hupe1980/mako` | 10 | `Apache-2.0` | 🟢 **DOBLE: `LICENSE-APACHE` 11.343 B + `LICENSE-MIT`** | 🟢 sí |
+| `open-utility-stack` — «sistema operativo verificable» multi-utility del mismo autor | `github.com/hupe1980/open-utility-stack` | 0 | `Apache-2.0` | 🟢 **DOBLE, y el `LICENSE-APACHE` es BYTE-IDÉNTICO** (`cmp` exit 0, `sha256₁₂ 17639e28e922`) | 🟢 sí |
+| `mastr-mcp-server` — MCP de consulta del registro | `github.com/UliRCS/mastr-mcp-server` | 6 | `MIT` | 🟢 `LICENSE` **1.072 B** | ⚠️ consulta, no rectificación |
+| `mastr-mcp` — el otro MCP de las mismas 6 ★ | `github.com/jamct/mastr-mcp` | 6 | `NULL` | 🔴 **SIN fichero de licencia en 10 nombres** | ⚠️ consulta |
+| `ede-legal-plugin` — plugin jurídico con RAG sobre `chunks_REN1000/` | `github.com/lmgentil/ede-legal-plugin` | 1 | `NOASSERTION` | ⚠️ `LICENSE` **3.986 B**, familia no reconocida por la sonda | 🟢 **sí, y es LATAM** |
+
+**Las cinco filas son repos reales, vivos** (`git ls-remote` OK) **y medidos
+hoy.** No hay seis: el plano no da para seis, y rellenar la tabla sería la
+única forma de perder la información de que son cinco.
+
+### 🥇🥇🥇 El hallazgo no es `mako`: es que la sonda de 12 nombres de esta KB lo declaraba sin licencia
+
+El `pase 48` subió la sonda de 11 a 12 nombres al descubrir que
+`license.spdx_id` es **ciego a REUSE** (`T350`). **La sonda de 12 falla con
+`mako`, y esta vez el campo de la API tiene razón y el instrumento de la casa
+no.** Causa: el fichero se llama **`LICENSE-APACHE`**, con `LICENSE-MIT` al
+lado — la convención de **doble licencia** del ecosistema Rust.
+
+⇒ 📌 **La sonda pasa de 12 a 14 nombres: `LICENSE-APACHE` y `LICENSE-MIT`.**
+⚠️ **Y el campo no está «mal»: está INCOMPLETO.** `spdx_id = Apache-2.0` nombra
+**una de dos concesiones**; el estudio puede tomar la rama **MIT**, que es más
+permisiva de lo que el campo declara. **Un campo que nombra una familia no
+puede expresar una disyunción** — y la dirección del error es *pesimista*, que
+es la que hace **descartar** código utilizable.
+🔴 **El predictor gratis del `pase 47` (`Cargo.toml` ⇒ doble licencia) habría
+cazado `mako` y NO `open-utility-stack`** (`Cargo.toml` → **HTTP 404**, y es
+doble igual). **El predictor es necesario e insuficiente: lo fiable es sondear
+los NOMBRES.**
+
+### Lo que este plano NO tiene, dicho antes de que parezca cobertura
+
+**Cero agentes que RECTIFIQUEN.** Ninguno de los cinco escribe una corrección
+contra un registro oficial; los dos MCP **consultan**. La asimetría de la serie
+gana su quinta columna y sigue siendo la misma historia:
+
+**CONSULTAR 50 : INSCRIBIR 0 : ACTUALIZAR 0 : AUDITAR 1 de 2 : RECTIFICAR 0.**

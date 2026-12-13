@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -2687,3 +2687,53 @@ sincronización registral; es el `G48-7` colindante y **cambia el discurso por c
 embarcable)** cubre leer y conciliar; **la capa de veredicto de plazo no existe en ningún sitio y
 es la que este pase dejó escrita y ejecutable** (`compose/code/p48-registry-lateness/`, 67
 aserciones verdes).
+
+## El vertical de la rectificación: **no hay plataforma registral, y las que se customizan traen el histórico de serie** (añadido en el pase 49, 2026-12-13)
+
+Buscado el vertical propio del plano —un producto que mantenga asientos
+registrales energéticos con histórico y corrección— y **no existe**, ni abierto
+ni comercial encontrado. ⚠️ **Y no está establecido cuál de las dos cosas es:
+nadie ha buscado proveedor comercial** (`G48-7`, heredado y sigue sin cerrar).
+
+### Lo que sí existe: plataformas generalistas con traza, verificadas por bytes
+
+| Plataforma | Repo | ★ | Campo | Licencia **por bytes** | Qué aporta al plano |
+|---|---|---|---|---|---|
+| **Odoo** (ERP) | `github.com/odoo/odoo` | 56.465 | 🔴 `NOASSERTION` | **LGPL**, `LICENSE` **43.529 B** (rama por defecto `20.0`) | `mail.tracking` da histórico de campo de serie; el módulo se extiende |
+| **ERPNext** | `github.com/frappe/erpnext` | 42.122 | `GPL-3.0` | **GPL-3**, `license.txt` **35.149 B** (minúsculas) | *Version* y *Document Follow* nativos |
+| **Frappe Framework** | `github.com/frappe/frappe` | — | `MIT` | 🟢 **MIT**, `LICENSE` **1.117 B** | 🥇 **la base del anterior ES MIT**: el framework se puede embarcar aunque la app no |
+| **VOLTTRON** | `github.com/VOLTTRON/volttron` | 504 | 🔴 `NOASSERTION` | 🟢 **Apache-2.0**, aviso corto de **905 B** | plataforma de agentes de PNNL/DOE para campo |
+| **Dolibarr** | `github.com/Dolibarr/dolibarr` | — | — | **GPL**, `COPYING` **35.150 B** | ERP/CRM con `llx_*_extrafields` versionables |
+
+🥇🥇🥇 **El dato vendible de esta tabla es `frappe/frappe`.** ERPNext es
+**GPL-3** y no se embarca en un entregable de cliente, **pero su framework es
+MIT con 1.117 B leídos**. ⇒ 📌 **El vertical de registro se construye sobre
+Frappe (MIT), no sobre ERPNext (GPL).** Es la misma distinción que el `pase 48`
+hizo con `open-MaStR`: herramienta interna frente a resultado entregable, pero
+aquí **la frontera pasa por dentro del mismo proyecto.**
+
+### 🔴 Dos plataformas enormes que un escáner de licencias declara desconocidas
+
+**Odoo (56.465 ★) y VOLTTRON (504 ★) salen las dos `NOASSERTION`.** Y las
+causas son **opuestas en tamaño**:
+
+- **VOLTTRON**: el `LICENSE` es un **aviso de 905 B** («Licensed under the
+  Apache License, Version 2.0…», *Copyright 2023, Battelle Memorial
+  Institute*), no el texto canónico de 11.343 B.
+- **Odoo**: el `LICENSE` son **43.529 B** — el texto LGPL **completo pero
+  prefijado** por una frase propia («Odoo is published under the GNU LESSER…»).
+
+⇒ 📌 **La ley de `automotive` («el campo es pesimista donde el fichero es
+corto») se CONFIRMA y hay que generalizarla: no es la LONGITUD, es la
+NO-LITERALIDAD. Cualquier `LICENSE` que no sea el texto canónico byte a byte
+—aviso corto O texto completo con preámbulo— derrota al clasificador.**
+🔴 **Las dos son utilizables y las dos se leerían como «licencia desconocida, no
+usar».** En un vertical energético, **una de ellas es la plataforma de agentes
+del Departamento de Energía de EE. UU.**
+
+### Lo que ningún vertical del sector cubre, y es la mitad del plano
+
+**Nadie ofrece el asiento.** Odoo, ERPNext y Dolibarr versionan **su propio**
+documento; ninguno sabe qué es un `Marktstammdatenregister`, un `SEE-Nummer` ni
+un `DER Register`. **El puente dominio↔mecanismo no existe en ningún repo
+medido** — y ésa es la plaza del estudio, no un hueco del mercado abierto.

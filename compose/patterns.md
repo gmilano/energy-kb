@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -7446,3 +7446,160 @@ convenciones** (acuerdo **7 de 8** en este pase).
    residuo** (`T355`).
 8. ⚠️ **No generalizar `T344` a «los registros europeos»**: está medido **sólo** en el MaStR
    (`G48-9`).
+
+## 🧩 Las recetas de la puerta nº 22 — conservar el histórico y rectificar el asiento (añadido en el pase 49, 2026-12-13)
+
+**Regla de arquitectura del plano, y sale de `T361`:** el registro oficial sabe
+**que una fila cambió** y **nunca que estaba mal**. Por tanto **la traza de
+corrección se construye del lado del estudio, nunca se espera del registro** —
+y como no hay API de escritura en ninguna de las cinco jurisdicciones
+(`T362`), **el entregable es siempre un expediente, no una integración.**
+
+### Receta 205 — Auditor de calidad registral con dimensionamiento publicado (APAC, Australia primero)
+
+**Por qué aquí primero:** es la única jurisdicción donde **el regulador publicó
+la tasa de error de su propio registro** (`T364`), así que la propuesta se
+dimensiona con el número del cliente y no con una estimación nuestra.
+
+1. **Ingesta del padrón.** `github.com/alec-shirazi/aemo-derr-data-etl` da la
+   forma del ETL del DER Register. 🔴 **Sin licencia (comprobado en 10 nombres):
+   se LEE como referencia, no se embarca.** El ETL propio es trabajo del estudio.
+2. **Modelo bitemporal.** `compose/code/p49-rectification-trail/` — clases
+   `BitemporalRegistry` + `duty_class()`. AU sale `STANDING`, 20 días, **con
+   SLA firmable** (`sellable_sla()` → `True`).
+3. **Persistencia del histórico.** `github.com/imsweb/django-history-triggers`
+   (**BSD-2-Clause**, `LICENSE` 1.315 B): el histórico lo escribe un **trigger
+   de base de datos**, no el ORM, así que una escritura que se salte la
+   aplicación **también queda registrada**. Es la propiedad que un auditor pide.
+4. **Dimensionamiento.** `addressable_errors(n, 0.75, 0.85)` ⇒ **150-250 malos
+   por 1.000**. Con el padrón del cliente, eso es la cifra de la propuesta.
+5. **El reparto, que es el argumento comercial.** NER 3.7E pone el deber en el
+   **NSP** y el dato lo produce el **instalador** (`T364`): **quien responde no
+   controla la fuente.** El entregable es el puente de conciliación entre ambos.
+
+**Por qué se vende:** empieza con un número del regulador y acaba en un SLA que
+la clase del deber permite firmar.
+
+### Receta 206 — Expediente de rectificación para Alemania, vendido como lo que es: una guardia, no un SLA
+
+🔴 **La trampa de este plano, y hay que decirla en la primera reunión:** el
+§ 10 MaStRV deja la responsabilidad en el actor de mercado y faculta a la
+**BNetzA** a **ordenar** la comprobación; el § 13 da **un mes** a los operadores
+de red **tras el requerimiento**. ⇒ `duty_class(...needs_regulator_order=True)`
+→ **`ORDER_ACTIVATED`**, y `sellable_sla()` → **`False`**.
+
+1. **Padrón y campos.** `github.com/OpenEnergyPlatform/open-MaStR` — el mapa de
+   390 campos y el **único** lector de `DatumLetzteAktualisierung`.
+   🔴 **AGPL-3.0-or-later, 34.519 B leídos: herramienta INTERNA. El resultado se
+   entrega; el código no.**
+2. **El parche, que ya es práctica del sector.**
+   `github.com/rl-institut/apipe` y `.../digipipe` publican
+   `bnetza_mastr_correction_region/` — **un dataset de corrección con nombre
+   propio** (`repos/foundations.md`). 🔴 **Los dos AGPL**: confirman el método y
+   no se vendorizan. **La corrección vive fuera del registro: todos corrigen su
+   copia.**
+3. **Delta.** `github.com/wattbewerb/wattbewerb-mastr-db` →
+   `04_upsert_mastr_delta.py`, la única capa de delta del plano.
+   🔴 **Sin licencia: patrón a reimplementar.**
+4. **Traza propia.** El arnés `p49` + `github.com/jazzband/django-auditlog`
+   (**MIT**, 1.087 B) o `github.com/pyeventsourcing/eventsourcing`
+   (**BSD-3**, 1.511 B).
+5. **Lo que se promete.** Una **guardia de conformidad**: detectar la divergencia
+   y tener el expediente listo **el día en que llegue el requerimiento**, con el
+   mes del § 13 ya cubierto. ⚠️ **No prometer «mantenemos tu registro al día»:
+   la capa de escritura sigue siendo 0** (`pase 48`, `T345`).
+
+### Receta 207 — Rectificación como servicio en Brasil, el único plazo firmable de las cinco
+
+**Por qué Brasil y no EMEA:** la **REN ANEEL 1.000/2021** da `STANDING` con
+**5 días hábiles** (10 con visita técnica) y, para MMGD, **envío de los cambios
+del mes anterior hasta el día 10** (`T362`). **Es el plazo más nítido del plano
+en las cinco jurisdicciones.**
+
+1. **Norma como contexto recuperable.** `github.com/lmgentil/ede-legal-plugin`
+   ya tiene `rag/chunks_REN1000/` — **el único artefacto LATAM sobre la norma
+   exacta de este plano**. ⚠️ **`NOASSERTION` con `LICENSE` de 3.986 B sin
+   familia reconocida (`G49-6`): usar como fuente de estructura, pedir permiso
+   antes de embarcar.**
+2. **Padrón y capacidad.** `github.com/vitorsarilio/geracao-solar-brasil`
+   (**MIT**, 1.074 B) y `github.com/CaioNepomuceno2/gd-hosting-capacity`
+   (**MIT**, 1.087 B) — **las dos piezas LATAM permisivas verificadas por
+   bytes.**
+3. **Reloj de plazos.** `p49` con `unit='business_day'` ⚠️ **y el cuarto eje de
+   `T369`: `día 10 del mes siguiente` es ABSOLUTO, no «N días después».** Un
+   parser relativo lo calcula mal **todos los meses**.
+4. **Traza.** `github.com/frappe/frappe` (**MIT**, 1.117 B) como base del
+   expediente. 🔴 **No ERPNext: es GPL-3** (`verticals/solutions.md`).
+
+**Por qué se vende:** es el único sitio donde el entregable puede llevar
+**penalización por incumplimiento de plazo**, porque el plazo existe y es un
+numeral.
+
+### Receta 208 — Buzón de corrección para EE. UU.: automatizar un correo y una fotografía
+
+🥇 **El hallazgo que define esta receta:** el deber federal del **Form EIA-860**
+existe, tiene multa diaria asociada y su canal de cumplimiento es
+**`EIA-860@eia.gov`**; la corrección de datos de placa de años anteriores exige
+**enviar una imagen de la placa de características** (`T362`).
+
+1. **Detección.** Reconciliación del padrón propio contra el volcado EIA; el
+   arnés `p49` marca `as_soon_as_practical` ⚠️ **como `SIN NUMERAL`, que debe
+   PROPAGARSE y no normalizarse a 0** (`T369`), o el panel dirá «vencido hoy».
+2. **Expediente por hallazgo.** Un paquete con el valor anterior, el corregido,
+   la fecha de transacción y **la fotografía de la placa**. `BitemporalRegistry`
+   conserva el valor erróneo: es lo que hace defendible la corrección.
+3. **Cola de salida humana.** 🔴 **Se detiene aquí a propósito.** El envío lo
+   hace una persona del cliente: el canal es correo electrónico a un regulador y
+   **nada en este plano autoriza a automatizar la salida.**
+4. ⚠️ **No citar el umbral del 5 %** como disparador del 860: confirmado para
+   **EIA-800/814** y **no** para el 860 (`G49-3`). **Ni la multa exacta sin
+   reverificarla** (`G49-4`).
+
+### Receta 209 — Puente dominio↔mecanismo sobre la única base de doble licencia del plano
+
+**El hueco medido:** ningún repo une el dominio registral con la bitemporalidad
+(`repos/foundations.md`). **La única base permisiva del plano que ya tiene las
+dos mitades empezadas es `github.com/hupe1980/mako`** (10 ★, servidor MCP +
+traza de auditoría en `services/einsd/`, **empujada hoy**).
+
+1. **Base.** `mako` — 🟢 **doble licencia `Apache-2.0` **O** `MIT`**, leída por
+   bytes (`LICENSE-APACHE` 11.343 B + `LICENSE-MIT`). ⚠️ **El campo de la API
+   dice sólo `Apache-2.0`: está INCOMPLETO, no mal** (`T366`). **Tomar la rama
+   MIT y declararla en la ficha**, que es más permisiva de lo que el campo deja
+   ver.
+2. **Motor temporal.** `github.com/xtdb/xtdb` (3.114 ★) si se quiere
+   bitemporalidad nativa. ⚠️ **`MPL-2.0`, 16.724 B: copyleft débil POR FICHERO.
+   Aísla, pero NO es MIT/Apache/BSD y hay que decirlo en la ficha**, no
+   descubrirlo en la due diligence.
+3. **Alternativa permisiva pura.** `pyeventsourcing/eventsourcing` (**BSD-3**)
+   o `imsweb/django-history-triggers` (**BSD-2**) si el cliente rechaza MPL.
+4. **Conciliación de identidades.** `github.com/PyPSA/powerplantmatching`
+   (**MIT** por `LICENSES/MIT.txt`, 1.077 B) — y ⚠️ **su campo `spdx_id` es
+   `NULL` por ceguera REUSE** (`T350`): **no es un repo sin licencia.**
+5. **Verificación obligatoria antes de embarcar cualquiera de los cinco:**
+   sonda de **14 nombres**, **insensible a mayúsculas**, con la **rama por
+   defecto resuelta por `git ls-remote --symref`** (`T366`).
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 49)
+
+1. 🔴 **No firmar un SLA de rectificación en Alemania.** El deber es
+   `ORDER_ACTIVATED`: duerme hasta la orden de la BNetzA (`T362`, `G49-5`).
+2. 🔴 **No prometer continuidad histórica en Países Bajos.** Un cambio de titular
+   obliga a **dar de baja e inscribir de nuevo**: el registro **rompe la
+   identidad a propósito** (`T363`).
+3. 🔴 **No citar `T344` como «el patrón de los registros europeos».** Está
+   medido **sólo** en el MaStR y Países Bajos es el contraejemplo (`T363`).
+4. 🔴 **No derivar la tasa de error de un registro desde su propio volcado.** No
+   hay campo que distinga corrección de actualización (`T361`). Sólo Australia
+   la publica (`T364`).
+5. 🔴 **No tratar «as soon as practical» como un plazo de 0 días** ni «día 10»
+   como un plazo relativo (`T369`).
+6. 🔴 **No embarcar `open-MaStR`, `apipe` ni `digipipe`: AGPL los tres**, leídos
+   por bytes (34.519 / 34.522 / 34.522 B).
+7. 🔴 **No embarcar `wattbewerb-mastr-db`, `bundesAPI/marktstammdaten-api`,
+   `jamct/mastr-mcp` ni `aemo-derr-data-etl`: SIN LICENCIA de verdad**,
+   comprobado en 10 nombres y re-medido tras un falso positivo propio (`T367`).
+8. 🔴 **No citar `license.spdx_id` como diligencia hecha**, ni la sonda de 12
+   nombres: falla por doble nombre, por minúsculas y por rama (`T366`).
+9. ⚠️ **No automatizar la salida hacia un regulador.** En EE. UU. el canal es un
+   correo a una persona (`Receta 208`).

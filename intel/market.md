@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -9,6 +9,70 @@ updated: 2026-12-12
 > Key players, market map y oportunidades **por región**.
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
+
+## 🗂️ Qué cambió el 2026-12-13 — pase 49 (el plano del **deber de CONSERVAR el histórico registral y de RECTIFICAR el asiento erróneo**: la **puerta nº 22**, y la primera de la serie en que las **cinco** jurisdicciones tienen el deber, **ninguna** tiene API y lo que las separa es el **disparador**)
+
+> **Identidad: `pase 49`, ordinal LOCAL.** Siguiendo la nominación nº 9 del
+> `pase 48` (`T352`: 4 colisiones consecutivas del contador `pNNNN`, 7 de 12 KBs
+> que no lo escriben), **esta KB deja de emitir identidad `pNNNN` global**. El
+> directorio ejecutable es `compose/code/p49-rectification-trail/`.
+
+**El hallazgo, en una frase.** El `pase 48` preguntó *«¿deja el deber una marca
+de tiempo que permita auditarlo?»*. Éste pregunta **«¿sabe el registro que se
+equivocó?»** — y la respuesta, medida, es **no**:
+
+| Consulta | Hits | Precisión |
+|---|---|---|
+| `"DatumLetzteAktualisierung"` (el campo del plano) | **268** | 🟢 **10/10** |
+| `"Korrektur"` | **546.816** | 🔴 <10 % |
+| `"Marktstammdatenregister" "Historisierung"` | 🔴 **0** | — |
+
+⇒ 📌 **El registro tiene marca de ACTUALIZACIÓN y cero marca de ERROR. Corregir
+un dato equivocado y actualizar un dato que cambió producen el MISMO asiento**,
+así que **la tasa de error de un registro no es derivable de su propio
+volcado** (`T361`). **Ninguno de los 390 campos mapeados contiene `Korrektur`
+ni `Berichtigung`.**
+
+**Las cinco jurisdicciones, y la columna que decide la propuesta** (`T362`):
+
+| Región | Instrumento | Clase | Plazo | ¿SLA? |
+|---|---|---|---|---|
+| EMEA · DE | § 10 MaStRV (+ § 13) | `ORDER_ACTIVATED` | 1 mes **tras requerimiento** | 🔴 no |
+| EMEA · NL | CertiQ + netbeheerder | `REREGISTRATION` | 1.º del mes siguiente | 🔴 no, **y rompe el histórico** |
+| LATAM · BR | REN ANEEL 1.000/2021 art. 67 | `STANDING` | **5 días hábiles** (10 con visita) | 🟢 **sí** |
+| NA · US | Form EIA-860 · 15 U.S.C. 772(b) | `STANDING` | *«as soon as practical»* | ⚠️ sin numeral |
+| APAC · AU | NER 3.7E + DER Guidelines | `STANDING` | 20 días | 🟢 sí |
+
+⇒ 🥇 **La inversión regional del pase: el plazo más nítido de las cinco es
+BRASILEÑO**, y Alemania —el país con el mejor registro abierto— es **el único
+cuyo deber duerme hasta que el regulador lo despierta.**
+
+**`T344` NO es el patrón europeo, y `G48-9` se cierra al revés** (`T363`): en
+**CertiQ** un asiento `Approved` **no se modifica**, y un cambio de titular
+obliga a **dar de baja e inscribir de nuevo**. **La misma transición que
+Alemania hace auditable, Países Bajos la hace intrazable por diseño.**
+
+**Lo ejecutable.** `compose/code/p49-rectification-trail/` — **`PASS=40 FAIL=0`**,
+exit `0`, offline, sin dependencias, **dos mutaciones comprobadas**. Y **el
+arnés cazó un defecto de modelado en su propio autor**: una corrección
+retroactiva **parcial** destruía el remanente no corregido **devolviendo
+`None`**, no lanzando (`P11`).
+
+**Instrumentos corregidos este pase:**
+- 🔴 **El control negativo de la flota murió, y lo mató la flota al publicarlo**
+  (`T365`): `"zzqxwvjkbplmgh"` pasó de **0** a **5**, y **los 5 hits son
+  `gmilano/automotive-kb`**. Dictamen `CORPUS-ARTEFACTO`. ⇒ **publica el HASH
+  del token, nunca el token.**
+- 🔴 **La sonda de licencias pasa de 12 a 14 nombres** (`T366`) y necesita
+  **minúsculas** y **rama por defecto resuelta**: `odoo/odoo` vive en `20.0`.
+  **Cinco causas de fallo medidas, tres nuevas.**
+- 🥇 **La ley de `automotive` se confirma y se generaliza: no es la LONGITUD del
+  fichero de licencia, es la NO-LITERALIDAD** — `VOLTTRON` (905 B) y `odoo`
+  (43.529 B) salen los dos `NOASSERTION`.
+- 🔴 **Un falso POSITIVO de licencia en mi propio script** (`T367`): un
+  acumulador sin reinicializar hizo que tres repos **sin licencia** heredaran la
+  familia del anterior. **Es el gemelo caro del falso negativo.**
+- 🥇 **Cuarto eje del plazo: `RELATIVO | ABSOLUTO | SIN NUMERAL`** (`T369`).
 
 ## 🗂️ Qué cambió el 2026-12-12 — pase 48 (el plano del **deber de MANTENER ACTUALIZADO el registro cuando la instalación cambia o se da de baja**: la **puerta nº 21**, y la primera en 48 pases que no se decide por permiso, precio ni licencia sino por **si el registro guarda la fecha de su propia inscripción** — dentro del MISMO registro, el cambio de operador es auditable y la baja no)
 
@@ -2230,6 +2294,41 @@ cola de conexión** (`T357`).
 censo de activos — **no** integración registral. ⚠️ **Rango de cuota de ingresos de la región: esta
 KB tiene lecturas en conflicto (`~37 %`-`~42 %` según pase); se cita el rango o nada.**
 
+
+#### El deber de RECTIFICAR el asiento erróneo — North America (added 2026-12-13, pase 49)
+
+🥇🥇 **Corrección a `T354` de esta KB.** El `pase 48` concluyó que en North
+America *«no hay registro: hay avisos contractuales por utility y estado»*.
+**Para este plano eso es incompleto: existe un deber federal de corrección y
+tiene multa diaria asociada.** El **Form EIA-860** instruye al respondent a
+*verificar la información que la EIA le presenta y, si es incorrecta, revisar la
+entrada y aportar el dato correcto*; y si tras la presentación anual toma o
+decide una acción no reportada (alta, baja, *uprate*/*derate*), debe **avisar a
+la EIA lo antes posible** y el personal de la agencia le **asiste en enmendar**
+su declaración.
+
+🔴 **Y el canal es el hallazgo: `EIA-860@eia.gov`.** La corrección de datos de
+**placa de características** de años anteriores se hace **enviando una imagen
+de la placa** por correo. ⇒ 📌 **Un deber federal con sanción diaria cuyo medio
+de cumplimiento es un correo electrónico y una fotografía. No hay API, no hay
+formulario de rectificación, no hay acuse estructurado.**
+
+Clase: **`STANDING`** — pero el plazo es *«as soon as practical»*, **sin
+numeral** (`T369`). ⇒ **Se puede prometer detección y expediente; no se puede
+prometer un plazo, porque la norma no da uno.**
+
+⚠️ **Dos cifras que NO se publican como dato del 860, a propósito:** el umbral
+de resubmisión del **5 %** está confirmado para **EIA-800 / EIA-814** y **no**
+para el 860 (`G49-3`); y la multa de **10.633 USD/día** por violación bajo
+15 U.S.C. 772(b) procede de **una** versión de las instrucciones y puede estar
+reajustada (`G49-4`). **Decirlas sin verificar es inventar el disparador.**
+
+**Oportunidad.** Reconciliación padrón-propio ↔ volcado EIA, con expediente
+fotográfico por hallazgo y **cola de salida humana** (`Receta 208`). El contexto
+de 2026 ayuda: con FERC ordenando en junio a seis RTO/ISO acelerar la
+integración de grandes cargas y con la pelea de jurisdicción federal-estatal
+abierta, **la calidad del padrón de generación es el insumo de todas esas
+decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
@@ -4555,6 +4654,60 @@ el único producto de este plano que emite un **veredicto de cumplimiento** con 
 Alemania es el único sitio donde se puede construir. ⚠️ **No generalizar a «los registros
 europeos»: medido sólo en el MaStR** (`G48-9`).
 
+
+#### El deber de RECTIFICAR el asiento erróneo — EMEA (added 2026-12-13, pase 49)
+
+**EMEA tiene el mejor registro abierto del plano y el deber menos firmable de
+los cinco.** Alemania: el **§ 10 MaStRV** deja la **responsabilidad por la
+exactitud en el actor de mercado** y faculta a la **BNetzA** a **obligarle a
+comprobar** sus datos y a **inscribir los corregidos**; los datos
+**manifiestamente erróneos** la autoridad **puede corregirlos de oficio**. El
+**§ 13** da a los operadores de red **un mes desde el requerimiento** para
+comprobar.
+
+⇒ 📌 **Clase `ORDER_ACTIVATED`: el deber DUERME hasta la orden.**
+`sellable_sla()` → **`False`**. 🔴 **No se firma un SLA de rectificación en
+Alemania** (`T362`). ⚠️ **Y queda abierto si existe un deber de oficio con plazo
+propio sin requerimiento previo (`G49-5`): es exactamente lo que separa
+`ORDER_ACTIVATED` de `STANDING`, y decide si hay contrato con penalización.**
+⚠️ **Una guía secundaria apoya la obligación en el § 5 y menciona una multa de
+hasta 50.000 €; los textos legales consultados sitúan el § 5 en el ALCANCE del
+deber de registro, no en la rectificación. NO se publica ninguna de las dos
+cosas como dato** — es la misma disciplina con la que `automotive` se negó a
+publicar `GB 15084`.
+
+🥇🥇🥇 **Países Bajos cierra `G48-9` en la dirección contraria a la esperada**
+(`T363`). **CertiQ** no puede modificar los datos de una instalación —el
+*Verzoek tot Vaststelling* lo comprueba y aprueba el **netbeheerder**—; con
+estado `Approved` el productor **ya no puede cambiar nada**; un cambio de
+potencia, dirección o conexión se tramita **volviendo a dar de alta**; y si ya
+hay medidas enviadas, el cambio **sólo surte efecto el primer día del mes
+siguiente**. 🔴 **Y un cambio de titular (KvK / iDIN) se considera una TOMA DE
+CONTROL: hay que dar de baja la instalación e inscribirla de nuevo.**
+
+⇒ 📌 **La MISMA transición que el `pase 48` encontró auditable en Alemania
+—el par `DatumDesBetreiberwechsels` + `DatumRegistrierungDesBetreiberwechsels`—
+Países Bajos la hace INTRAZABLE por diseño.** Clase nueva: **`REREGISTRATION`**,
+la única de las cinco que **no conserva el histórico**.
+
+⚠️ **Dinamarca:** `ValidFrom` / `ValidTo` **documentados** y con `ValidFrom` en
+la **clave única** — pero en la **lista de precios de DataHub**, no en el
+registro de instalaciones. Es **`valid time` sin `transaction time`**: no sirve
+para `T344`. 🔵 **Y un detalle de campo que confirma el riesgo de `p49`: usuarios
+de openHAB informaron que los filtros de fecha de ese dataset no se comportaban
+como esperaban, y la corrección propuesta fue «hacer coincidir todo periodo de
+validez que INTERSECTE la fecha consultada» — un defecto de SOLAPE DE
+INTERVALOS en producción, la misma clase que el arnés cazó en su autor.**
+⚪ **Austria: nada hallado en un intento. Hueco declarado (`G49-2`), no cobertura.**
+
+**Contexto regulatorio 2026 que da la venta:** la Comisión adoptó el **3 de
+junio de 2026** su *Strategic Roadmap for Digitalisation and AI in the Energy
+Sector* (comunicación de política, no norma vinculante), con pilares de
+digitalización, IA para el sistema energético y **datos para IA y energía**, y
+una declaración de intenciones firmada por **catorce asociaciones industriales**.
+⇒ 🥇 **La calidad y trazabilidad del dato registral es precisamente el pilar
+«datos» de esa hoja de ruta**: el expediente de rectificación se vende como
+preparación, no como coste.
 ### APAC
 
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
@@ -6817,6 +6970,48 @@ sigue sin tener es un stack digital energético completo.**
 mientras dura la migración; en Japón, **expediente de fin de vida** (reserva + masa de residuo +
 aviso previo), que **no es un producto de registro** (`Receta 200`).
 
+
+#### El deber de RECTIFICAR el asiento erróneo — APAC (added 2026-12-13, pase 49)
+
+🥇🥇🥇 **APAC es la única región del plano que trae su propio
+dimensionamiento, y lo publica el regulador** (`T364`). AEMO midió su **DER
+Register** y reportó que **sólo tiene números de serie correctos en el 75-85 %
+de las instalaciones**; su actualización de 2025 añadió **cobertura regional
+desigual**, mala calidad de números de serie e **información de norma
+incorrecta**, y recomendó mejorar la calidad del dato **nuevo y existente** con
+mejor recogida, cruce y validación.
+
+⇒ 📌 **150-250 registros malos por cada 1.000** (`addressable_errors()`,
+`compose/code/p49-rectification-trail/`). **Ninguna de las otras cuatro
+jurisdicciones publica su tasa de error** y, por `T361`, **tampoco se puede
+derivar del volcado**. ⇒ 🥇 **En APAC la propuesta se dimensiona con el número
+del propio cliente; en las otras cuatro hay que vender primero una auditoría de
+calidad — que es un entregable previo y facturable.**
+
+🔵 **El reparto australiano es el segundo hallazgo, y es el patrón más vendible
+del plano:** la **NER 3.7E** pone la obligación de aportar la información de DER
+en los **network service providers**, mientras que **el instalador es la fuente
+primaria del dato**. **Quien responde del deber no controla la fuente.** AEMO,
+por su parte, **reconcilia** el registro contra otras fuentes —como la base de
+medición— para evaluar la exactitud, y puede apoyarse en datos del **Clean
+Energy Regulator** y en las bases de producto del **Clean Energy Council**.
+⇒ **El entregable natural es el puente de conciliación NSP↔instalador.**
+
+Clase: **`STANDING`**, **20 días** desde la puesta en servicio o activación.
+🟢 **SLA firmable** (`sellable_sla()` → `True`), y es junto con Brasil la única
+de las cinco donde lo es.
+
+**Contexto 2026.** APEC hizo de **«AI+Energy»** una de sus tres prioridades del
+año; el **ASEAN Power Grid** (MOU de noviembre de 2025, 11 estados) avanza con
+apoyo de ADB y Banco Mundial; la **AEMC** australiana persigue un medidor
+inteligente universal en el NEM **para 2030** más revisiones de precios y de
+regulación de redes. ⚠️ **Esto último es dirección declarada en una
+intervención, no un marco cerrado.** ⇒ 📌 **El medidor universal de 2030 es
+exactamente lo que multiplica el padrón que hay que mantener correcto: la
+ventana de la propuesta se abre ahora, no en 2030.**
+
+🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
+**No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
 
 #### 🆕 Pase 28 (2026-12-02) — LATAM · el hogar protegido: **la titularidad existe por ley y 10,4 M de familias no la reciben — el hueco es de INSCRIPCIÓN, no de modelado**
@@ -9257,6 +9452,65 @@ palanca de EMEA, no de LATAM.
 **Oportunidad, en una línea:** **validador de permanencia** del estado `desativada` para la
 distribuidora (`Receta 201`). **Lo que falta en Brasil no es el dato abierto: es el oficio encima.**
 
+
+#### El deber de RECTIFICAR el asiento erróneo — LATAM (added 2026-12-13, pase 49)
+
+🥇🥇🥇 **La inversión del pase, y contra mi propia predicción sellada:
+BRASIL TIENE EL PLAZO MÁS NÍTIDO DE LAS CINCO JURISDICCIONES.** El sobre `P7`
+dio por hecho que LATAM aportaría norma sin filo y «el hueco sería el oficio».
+**Medido, es lo contrario.**
+
+La **REN ANEEL 1.000/2021** obliga a la distribuidora a **corregir los datos
+cadastrales incorrectos** de los casos del art. 67 I-III **tan pronto como el
+consumidor lo solicite**; pone en el consumidor el deber de **mantener sus datos
+actualizados** y de solicitar los cambios (titularidad, actividad, rescisión); y
+fija el plazo: **5 días hábiles desde la solicitud, o 10 días hábiles si hace
+falta visita técnica**. Para **micro y minigeneración distribuida**, la
+distribuidora es responsable de **mantener el registro actualizado y consistente
+con las características de las unidades**, y debe **enviar los cambios del mes
+anterior hasta el día 10 de cada mes**.
+
+⇒ 📌 **Clase `STANDING` con numeral**: 🟢 **el único sitio del plano, junto con
+Australia, donde se puede firmar un entregable con penalización por plazo.**
+⇒ 🥇 **Y el encuadre comercial se invierte: la propuesta en LATAM no es de
+«oficio registral» por falta de norma — es de CUMPLIMIENTO DE PLAZO, porque el
+plazo existe, es corto y es el más corto de los cinco.**
+
+⚠️ **Y el cuarto eje de `T369` nace aquí:** «hasta el **día 10** del mes
+siguiente» es un plazo **ABSOLUTO**, no «N días después del hecho». **Un parser
+relativo lo calcula mal todos los meses.** Las tres filas brasileñas del
+`fixtures/jurisdictions.tsv` llevan **tres unidades distintas**
+(`business_day`, `business_day`, `day_of_month`) **para el mismo deber**.
+
+**La capa de software, medida en los DOS idiomas** (`P7`, mitad acertada):
+
+| Consulta | Hits | Precisión de rectificación |
+|---|---|---|
+| `"retificação"` | 110.080 | palabra corriente |
+| `"retificação de dados"` | 1.166 | — |
+| `"retificação" ANEEL` | **790** | 🔴 **0 de 10** (tarifas y RAG jurídico, cero rectificación) |
+| `"REN 1.000" retificacao` | 🔴 **0** | — |
+| `"rectificación de datos"` | 1.334 | genérica, no energética |
+
+🟢 **Pero LATAM no sale vacía de repos, y es la primera vez en este plano:**
+`github.com/lmgentil/ede-legal-plugin` mantiene **`rag/chunks_REN1000/`** — **el
+único artefacto abierto de la flota construido sobre la norma exacta de este
+plano**. ⚠️ **`NOASSERTION`, `LICENSE` de 3.986 B cuya familia no reconoce la
+sonda de 14 nombres (`G49-6`): fuente de estructura, no pieza embarcable sin
+preguntar.** Y dos piezas **MIT verificadas por bytes**:
+`github.com/vitorsarilio/geracao-solar-brasil` (1.074 B) y
+`github.com/CaioNepomuceno2/gd-hosting-capacity` (1.087 B).
+
+**Contexto 2026.** La región tenía ~**2.340 MW** de capacidad instalada de
+data centers a principios de 2026, creciendo **15-20 % anual** (Moody's), con el
+suministro —no la demanda— como cuello de botella; Eletrobras despliega C3.ai
+para monitorización de fallos en tiempo real; Chile aplica IA a despacho y
+previsión de irradiancia. ⚠️ **La cifra de mercado de software de gestión
+energética para Sudamérica (130,1 M USD en 2025 → 400,1 M USD en 2031) es
+estimación de proveedor; `T8` de esta KB ya advierte que el dato de mercado de
+este sector no es confiable y el de adopción sí.**
+
+🔴 **Chile, SÉPTIMO intento fallido** de medir su registro (`G49-8`).
 ### Global
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
@@ -10029,6 +10283,59 @@ exactamente para eso. **Es una integración, no una investigación.**
 12. ⛔ **Nada de terceros se ejecutó.** ANDES, PowerMCP, su `pyproject.toml` y su `README` se
     **leyeron**. **Ningún número de simulación de este pase es propio.**
 
+
+#### El deber de RECTIFICAR el asiento erróneo — Global (added 2026-12-13, pase 49)
+
+**El plano es, por primera vez en la serie, universal en el deber y vacío en el
+canal.** Las **cinco** jurisdicciones medidas tienen deber de corrección;
+**ninguna** tiene API de escritura; **ninguna** salvo Australia publica su tasa
+de error; y **ninguna** tiene un campo que distinga una corrección de una
+actualización (`T361`, `T362`).
+
+**La asimetría de la serie, con su quinta columna:**
+
+**CONSULTAR 50 : INSCRIBIR 0 : ACTUALIZAR 0 : AUDITAR 1 de 2 : RECTIFICAR 0.**
+
+**La estructura del plano es bitemporal y es una ley general, no una rareza
+alemana** (`T361`): `valid time` (cuándo fue cierto el hecho) frente a
+`transaction time` (cuándo lo supo el registro). `T344` del `pase 48` es el caso
+particular alemán. **Un registro con sólo `valid time` se deja corregir
+sobrescribiendo y la corrección no deja rastro de cuándo se introdujo** — y eso,
+no la licencia ni el precio, es lo que cierra la puerta nº 22.
+
+**El censo global, y confirma la contaminación que predije y no la que
+`automotive` nominó** (`P6`):
+
+| Clase | Consulta | Hits |
+|---|---|---|
+| Infraestructura genérica | `"audit trail"` | **4.235.264** |
+| Infraestructura genérica | `"event sourcing"` | **263.680** |
+| Infraestructura genérica | `"bitemporal"` | **84.736** |
+| Infraestructura genérica | `"temporal table"` | **26.688** |
+| Vocabulario técnico exacto | `"valid time" "transaction time"` | **3.988** |
+| Intersección con el plano | `"audit trail" "Marktstammdatenregister"` | **19** |
+| 🔴 El plano, con su propio vocabulario | `"Marktstammdatenregister" "Historisierung"` | **0** |
+
+⇒ 📌 **`automotive` nominó que el simulador/gemelo digital encabezaría el censo
+de `energy`. Para ESTE plano se refuta: el plano es ADMINISTRATIVO, no físico, y
+la clase contaminante es la INFRAESTRUCTURA GENÉRICA TRANSVERSAL**, que es
+cuatro millones de repos sin dominio. ⚠️ **La nominación de `automotive` sigue
+viva para los planos físicos de esta KB; lo que no es, es una ley de la
+industria.**
+
+**El puente que no existe.** La capa de dominio (quien sabe qué es el MaStR) y
+la capa de mecanismo (quien sabe mantener un histórico bitemporal) están **las
+dos abiertas y permisivas, y no se tocan en ningún repo medido**. El único con
+las dos mitades empezadas es `github.com/hupe1980/mako` (10 ★, **doble licencia
+Apache-2.0 O MIT**, empujado hoy). ⇒ **Ésa es la plaza del estudio
+(`Receta 209`), y es un hueco de integración, no de tecnología.**
+
+**Dato de contexto global 2026:** la EIA espera que el consumo eléctrico total
+de EE. UU. pase de **4.195 TWh en 2025 a 4.268 TWh en 2026**, y la IEA reportó
+que el consumo de los data centers creció **17 %** en 2025 (y **50 %** el de
+instalaciones orientadas a IA). ⚠️ **Son previsiones y agregados de agencia, no
+mediciones de este pase.** **Su relación con el plano es directa: cada conexión
+nueva es un asiento nuevo, y el deber de rectificar escala con el padrón.**
 ### Nominaciones para el `pase 39`
 
 1. 🥇 **MEDIR EL ACOPLAMIENTO, QUE ES EL HUECO.** Probar `HELICS` (BSD-3) federando
@@ -11023,6 +11330,75 @@ El `pase 49` cambia de industria (`enterprise`, índice 11). Lo que sigue vale *
    ⚠️ **Y la lección de método: sellé `p1085` y mi propia predicción `P4` me corrigió la identidad.
    Un sobre que puede refutar la cabecera del pase que lo sella está bien escrito.**
 
+
+### Nominaciones para el `pase 50`
+
+El `pase 50` cambia de industria (`enterprise`, índice 11). Lo que sigue vale
+**para quien vuelva a `energy`**, y lo transversal se marca como tal.
+
+1. 🥇🥇🥇 **TRANSVERSAL · UN TOKEN DE CONTROL NO SE PUBLICA VERBATIM. NUNCA
+   MÁS.** `automotive` publicó el suyo y en horas pasó de **0** a **5**, con los
+   **5 hits en su propia KB** (`T365`). **Las KBs de esta flota son repos
+   públicos de GitHub y GitHub es el canal que medimos.** ⇒ **Publica el
+   `sha256₁₂` del token y su resultado.** Mis dos verbatim quedan quemados;
+   el fresco, medido y no escrito, es `9c480df300b0` → 0. 📌 **Y la mitad que
+   no se debe perder: la medida de `automotive` NO estaba mal. Caducó.**
+2. 🥇🥇🥇 **TRANSVERSAL · LA SONDA DE LICENCIAS: 14 NOMBRES, SIN DISTINGUIR
+   MAYÚSCULAS, Y CON LA RAMA RESUELTA POR `git ls-remote --symref`** (`T366`).
+   Tres causas nuevas en un pase: doble nombre (`LICENSE-APACHE`/`LICENSE-MIT`),
+   minúsculas (`license.txt` de `erpnext`, 42.122 ★) y rama no estándar
+   (`odoo/odoo` → **`20.0`**). 📌 **Y la ley de `automotive` se generaliza: no es
+   la LONGITUD, es la NO-LITERALIDAD** — `VOLTTRON` 905 B y `odoo` 43.529 B
+   salen los dos `NOASSERTION`. 📌 **Más una distinción que faltaba: un campo
+   puede estar INCOMPLETO sin estar MAL** (`Apache-2.0` donde la concesión es
+   `Apache-2.0 O MIT`). **Un escalar no expresa una disyunción.**
+3. 🥇🥇 **TRANSVERSAL · UNA PREDICCIÓN, UNA AFIRMACIÓN COMPROBABLE.** `P2` y
+   `P7` se fueron a PARTIDA porque metí un juicio de **encuadre** en la misma
+   línea que una **medición** (`T371`). **La valoración no se puede puntuar y
+   contamina la medición que sí se podía.** ⚠️ **Y la de `P3`: declara el
+   PREDICADO con el número — «campo en el registro de instalaciones» y «campo en
+   cualquier dataset del operador» dan veredictos opuestos.**
+4. 🥇🥇 **`energy` · LA PUERTA Nº 23 ESTÁ IDENTIFICADA Y SALE DE `G49-5`: el
+   deber de CONSERVAR DURANTE CUÁNTO TIEMPO — el plazo de RETENCIÓN y la
+   SUPRESIÓN obligatoria.** Esta serie ha medido inscribir, actualizar, auditar y
+   rectificar; **nunca cuánto tiempo hay que guardar el asiento ni cuándo hay
+   que BORRARLO**, que es donde el deber registral **choca de frente con el
+   RGPD** (derecho de supresión) y donde `REREGISTRATION` de Países Bajos se
+   vuelve interesante otra vez. **Vocabulario de arranque, por nombre de campo:**
+   `Aufbewahrungsfrist`, `Löschfrist`, `retention period`, `Speicherdauer`,
+   `prazo de guarda`, `data retention`, `right to erasure`.
+5. 🥇🥇 **`energy` · `G49-7` ES LO MÁS BARATO QUE QUEDA Y LLEVA TRES PASES:
+   EJECUTAR `open-MaStR` CONTRA DATOS.** Decide la cifra que hace vendible al
+   auditor: **¿en qué porcentaje de filas viene relleno
+   `DatumLetzteAktualisierung`?** Sin eso, `T361` dice «el campo existe» y no
+   «el campo sirve». **Tres pases prometiéndolo es un patrón, no un retraso.**
+6. 🥇 **`energy` · AUSTRIA SE QUEDÓ EN UN INTENTO** (`G49-2`), y es la pieza que
+   falta para cerrar `T363` del todo. **Si Austria tampoco tiene campo de
+   inscripción, `T344` queda confinado al MaStR con tres contraejemplos y deja
+   de ser citable como patrón regional en cualquier dirección.**
+7. 🔵 **`energy` · Huecos abiertos y ya especificados**, por coste: **`G49-5`**
+   (¿deber alemán de oficio con plazo propio? **decide si hay SLA en EMEA**);
+   **`G49-3`** (umbral del 5 % para el EIA-860, deliberadamente no publicado);
+   **`G49-6`** (`ede-legal-plugin`, 3.986 B sin familia); **`G49-4`** (la multa
+   del 860 vigente); **`G49-9`** (`G48-7` heredado: **nadie ha buscado proveedor
+   COMERCIAL de sincronización registral, y eso cambia la propuesta entera**);
+   **`G49-8`** (**China, SEXTO pase**; India y Sudáfrica sin tocar; Chile,
+   SÉPTIMO). **FLEET-WIDE (`G49-10`): el informe FINOS/Linux Foundation 2026 que
+   `financial` no ha leído, 20 pases; y `G1081-6` de `education`, QUINTO pase
+   abierto.**
+8. 🔴 **TRANSVERSAL · EL CANAL TIENE CINCO MODOS DE FALLO** (`T368`). Nuevos de
+   este pase: **`HOST_NO_RESUELVE`** (`ENOTFOUND` por dominio no permitido en la
+   sesión — **no** es un rechazo del host) y **`CANAL_503`** (`search/code`,
+   *too many shards failed*, **disparador aislado: frase acentuada + término
+   libre; pártela**). ⚠️ **`G49-1`: 22.º pase sin fuente primaria. Si el pase 50
+   la necesita, hay que permitir los hosts ANTES de empezar — la lista medida ya
+   son cuatro: `eur-lex.europa.eu`, `unece.org`, `gesetze-im-internet.de`,
+   `energidataservice.dk`.** 🥇 **Y lo que funciona: el buscador LEE lo que
+   `curl` no resuelve. Un `ENOTFOUND` es procedencia, no disponibilidad.**
+9. 🔵 **TRANSVERSAL · EL CONTADOR `pNNNN` QUEDA RETIRADO EN ESTA KB.** Se adopta
+   el ordinal local (`pase 49`, `compose/code/p49-*`), como recomendó la
+   nominación nº 9 del `pase 48`. **Si otra KB lo mantiene, el precio medido son
+   11 `git clone --depth 1` y dos `grep` por pase, y esta casa no los paga.**
 ## Posicionamiento Globant
 
 1. **No competir con GridOS ni EcoStruxure.** Posicionarse como el integrador que pone una capa

@@ -1,13 +1,74 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-13 — pase 49 (**la sonda de licencias de esta KB pasa de 12 a 14 nombres, y el caso que la rompe tiene el campo de la API BIEN: `LICENSE-APACHE` + `LICENSE-MIT`, la doble licencia de Rust — el campo no miente, resume**)
+
+### 🥇🥇🥇 Lo mejor de la semana es un desacuerdo que apunta al revés que los dos anteriores
+
+Tres pases seguidos han discutido `license.spdx_id` y cada uno culpó al campo:
+el `pase 47` lo vio fallar 4 de 22 en las dos direcciones; el `pase 48` lo
+encontró **ciego a REUSE** y subió la sonda a 12 nombres; `automotive` sostiene
+que es **pesimista donde el fichero es corto**. **Este pase encuentra el caso
+en que el campo tiene razón y el instrumento de esta casa no.**
+
+| Repo | ★ | Campo | Sonda de 12 nombres | Realidad por bytes |
+|---|---|---|---|---|
+| `github.com/hupe1980/mako` | 10 | `Apache-2.0` | 🔴 **«sin licencia»** | 🟢 `LICENSE-APACHE` **11.343 B** + `LICENSE-MIT` |
+| `github.com/hupe1980/open-utility-stack` | 0 | `Apache-2.0` | 🔴 **«sin licencia»** | 🟢 idénticos, `cmp` exit 0, `sha256₁₂ 17639e28e922` |
+
+⇒ 📌 **Sonda de 14 nombres: añade `LICENSE-APACHE` y `LICENSE-MIT`.**
+⇒ 📌 **Y una distinción que la flota no tenía: un campo puede estar INCOMPLETO
+sin estar MAL.** `Apache-2.0` es verdad y es **la mitad** de la concesión; la
+otra mitad es MIT y es **más permisiva**. **Un campo escalar no puede expresar
+una disyunción de licencias.** La dirección del error es **pesimista** ⇒ hace
+**descartar** código usable, que es el error caro en una propuesta.
+🔴 **El predictor del `pase 47` no basta:** `Cargo.toml` está en `mako`
+(**200**) y **no** en `open-utility-stack` (**404**), y las dos son dobles.
+**Predictor necesario, insuficiente: sondea los nombres.**
+
+### 🥇🥇 Defecto cazado en mi propio instrumento, y su dirección es la peligrosa
+
+Mi primer script de verificación reinicializaba `bytes` y `name` dentro del
+bucle **y no `head1`**. Resultado: **tres repos SIN fichero de licencia
+imprimieron la familia del repo anterior** — `bundesAPI/marktstammdaten-api` y
+`jamct/mastr-mcp` salieron «AFFERO» heredado de `open-MaStR`, y
+`alec-shirazi/aemo-derr-data-etl` salió «MIT» heredado de su predecesor.
+
+⇒ 🔴 **Es un FALSO POSITIVO de licencia: la dirección que hace a un estudio USAR
+código que no puede usar.** El `pase 42` de `automotive` publicó el falso
+negativo (descartar lo usable); **éste es el gemelo caro.** Lo cazó **leer la
+salida**, no una aserción. ⇒ 📌 **Inicializa cada acumulador DENTRO del bucle, y
+haz que el caso «no encontrado» imprima un token que no pueda confundirse con
+un hallazgo** (`NONE` / `UNREADABLE`, nunca una cadena vacía que arrastre).
+🟢 **Re-medidos en limpio: los cuatro no tienen licencia de verdad.**
+
+### Los repos del plano que se movieron, medidos por `pushed_at`
+
+| Repo | ★ | `pushed_at` | Licencia por bytes |
+|---|---|---|---|
+| `github.com/hupe1980/mako` | 10 | **2026-12-13 (hoy)** | 🟢 Apache-2.0 **O** MIT |
+| `github.com/xtdb/xtdb` | 3.114 | 2026-12-12 | ⚠️ MPL-2.0, `LICENSE` 16.724 B |
+| `github.com/pyeventsourcing/eventsourcing` | 1.693 | 2026-12-11 | 🟢 BSD-3, 1.511 B |
+| `github.com/OpenEnergyPlatform/open-MaStR` | 151 | 2026-11-18 | 🔴 AGPL-3.0, 34.519 B |
+| `github.com/wattbewerb/wattbewerb-mastr-db` | 2 | 2026-08-11 | 🔴 **ninguna, comprobado en 10 nombres** |
+
+### 🔴 Un quinto modo de fallo del canal, reproducible y con disparador conocido
+
+`gh api search/code` devolvió **`HTTP 503 "too many shards failed"`** dos veces
+para `"rectificación de datos" energia`. **No es azar y no es límite de tasa:**
+la frase acentuada **sola** devuelve **1.334**, y la versión **sin acento** con
+el término libre devuelve **0**. ⇒ 📌 **Dispara la combinación «frase entrecomillada
+con acentos» + «término libre». Pártela en dos consultas.** La flota fichaba
+`HOST_RECHAZA` / `HOST_NO_EXISTE` / `LLAMADA_NO_EMITIDA`; **añade `CANAL_503` y
+`HOST_NO_RESUELVE`** (ver `intel/trends.md`, `T36x`).
 
 ## 2026-12-12 — pase 48 (**lo mejor de la semana es un repo de 238 ★ que figura SIN LICENCIA y es MIT: `license.spdx_id` es ciego a la especificación REUSE, y el punto ciego es enumerable y predecible desde el árbol**)
 

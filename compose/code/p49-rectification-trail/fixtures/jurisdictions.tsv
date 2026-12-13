@@ -1,0 +1,8 @@
+jurisdiction	region	instrument	trigger	deadline	unit	direction	generating_fact	corrector	provenance
+DE	EMEA	§ 10 MaStRV (+ § 13)	ORDER_ACTIVATED	1	month	after	requerimiento de la BNetzA (§ 13, red)	actor de mercado; BNetzA de oficio si el error es manifiesto	secundaria
+NL	EMEA	CertiQ + netbeheerder	REREGISTRATION	1	month-boundary	after	primer dia del mes siguiente si ya hay medidas enviadas	netbeheerder (limitado); CertiQ no puede	secundaria
+BR	LATAM	REN ANEEL 1.000/2021 art. 67	STANDING	5	business_day	after	solicitud del consumidor	distribuidora	secundaria
+BR	LATAM	REN ANEEL 1.000/2021 art. 67	STANDING	10	business_day	after	solicitud que exige visita tecnica	distribuidora	secundaria
+BR	LATAM	REN ANEEL 1.000/2021 (MMGD)	STANDING	10	day_of_month	absolute	cambios del mes anterior, hasta el dia 10	distribuidora	secundaria
+US	North America	Form EIA-860 instructions; 15 U.S.C. 772(b)	STANDING	0	as_soon_as_practical	after	accion o decision no reportada previamente	respondent, por correo a EIA-860@eia.gov	secundaria
+AU	APAC	NER 3.7E + DER Register Information Guidelines	STANDING	20	day	after	puesta en servicio / activacion	NSP (no el instalador)	secundaria
