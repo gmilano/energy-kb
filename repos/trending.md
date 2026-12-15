@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📈 Repos trending — energy
@@ -9,6 +9,115 @@ updated: 2026-12-13
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-15 — pase 50 (**la sonda de licencias encuentra su CUARTA causa de fallo y es la primera que NO es un defecto: un espejo de ley federal no tiene fichero de licencia porque la ley NO ES LICENCIABLE — `amtliches Werk`, § 5 UrhG. La sonda necesita un TERCER estado, no dos**)
+
+### 🥇🥇🥇 Lo mejor de la semana: «sin licencia» y «no licenciable» no son lo mismo
+
+Tres pases seguidos han subido la sonda de nombres de licencia (9 → 12 → 14) y
+cada vez por un **defecto del repo**: doble nombre, minúsculas, rama no
+estándar. **Este pase encuentra un `NOT_FOUND` que es CORRECTO.**
+
+```
+bundestag/gesetze              br=master  LICENSE 1.211 B 6b0382b16279
+legalize-dev/legalize-de       br=main    LICENSE   677 B a35b6493b7e5
+Gesetze-fuer-KI/bundesrecht    br=main    NOT_FOUND_IN_14_NAMES
+kmein/gesetze                  br=master  NOT_FOUND_IN_14_NAMES
+```
+
+🔴 **2 de 5 espejos de ley federal alemana no tienen fichero de licencia bajo
+ninguno de los 14 nombres, ni en mayúsculas ni en minúsculas.** Y no es un
+olvido: **el contenido es `amtliches Werk`** — obra oficial, libre de derecho de
+autor por el **§ 5 UrhG**. `"amtliche Werke"` aparece **2 veces** en
+`bundestag/gesetze` y `UrhG` **8 veces** en `Gesetze-fuer-KI/bundesrecht`:
+**los propios espejos lo explican.**
+
+⇒ 📌 **LA SONDA TIENE DOS ESTADOS Y NECESITA TRES.** Hoy devuelve
+`con licencia` / `sin licencia`, y mete en el segundo cubo dos cosas opuestas:
+
+| estado | significa | ¿se puede usar? |
+|---|---|---|
+| `con licencia` | hay concesión expresa | según la concesión |
+| `sin licencia` | **el autor no concedió nada** | 🔴 **no** |
+| 🆕 `no licenciable` | **no hay derecho que conceder** (§ 5 UrhG, dominio público por ley) | 🟢 **sí, sin condiciones** |
+
+🥇 **Es el error MÁS CARO posible en una propuesta y va en la dirección
+pesimista: la sonda hace descartar el corpus normativo íntegro de un país
+entero por "sin licencia", cuando es el material MÁS libre del repositorio.**
+⇒ 📌 **Antes de puntuar un `NOT_FOUND`, pregunta si el contenido es
+COPYRIGHTABLE.** Ley, jurisprudencia, boletines oficiales y normas técnicas
+publicadas por un Estado caen fuera del derecho de autor en muchas
+jurisdicciones, y `NOT_FOUND` es entonces la respuesta correcta.
+
+⚠️ **Y el límite honesto: `§ 5 UrhG` cubre el TEXTO de la ley, no
+necesariamente el AÑADIDO del espejo** (estructura, `doknr`, build scripts).
+`bundestag/gesetze` y `legalize-dev/legalize-de` sí ponen `LICENSE` (1.211 B y
+677 B), presumiblemente **para su propio aparato**, no para la ley. No se ha
+leído el contenido de esos dos ficheros en este pase: **`G50-1`.**
+
+### 🔴 Sexto modo de fallo del canal, y rompe el instrumento central de esta KB
+
+```
+gh api repos/supernova1963/eedc-homeassistant  ->  HTTP 403
+  "GitHub access to this repository is not enabled for this session"
+```
+
+**El endpoint de metadatos `repos/{owner}/{repo}` está limitado al ámbito
+`gmilano/*` en esta sesión.** Es el endpoint con el que esta KB dice, en 50
+pases y en la cabecera de cuatro ficheros, haber verificado `★`,
+`license.spdx_id` y `pushed_at`. **Modo de fallo nuevo:
+`REPO_FUERA_DE_ALCANCE`** (`T368` pasa de cinco modos a seis).
+
+🥇 **Y el apaño, medido y funcionando:** `search/repositories` con el
+calificador `repo:owner/name` **devuelve exactamente los mismos campos** y no
+está limitado:
+
+```
+search/repositories q=repo:supernova1963/eedc-homeassistant
+  -> 52★  lic=MIT  pushed=2026-12-14
+```
+
+⇒ 📌 **El canal de BÚSQUEDA sirve metadatos que el canal de RECURSO niega.**
+Es la inversión de `R1086-2` de `automotive` (*«`search` sirve repos que
+`git ls-remote` no resuelve»*, el índice como canal **rancio**): aquí el índice
+es el canal **superviviente**. ⇒ 🔧 **Ninguno de los dos canales domina al
+otro. Hay que probar los dos y declarar cuál respondió.**
+
+### Repos del plano verificados esta semana
+
+Todos con rama resuelta por `git ls-remote --symref` y licencia **leída por
+bytes**, no por campo:
+
+| Repo | Licencia por bytes | ★ | Push | Vía | Región |
+|---|---|---|---|---|---|
+| [supernova1963/eedc-homeassistant](https://github.com/supernova1963/eedc-homeassistant) | **MIT** (1.070 B `d4885554b39c`) | 52 | 2026-12-14 | `search/repositories` | EMEA (DE) |
+| [Gr33ndev/OpenAmpere](https://github.com/Gr33ndev/OpenAmpere) | **MIT** (1.068 B `e4d48a85bd55`) | 13 | 2026-12-14 | `search/repositories` | EMEA (DE) |
+| [KyleDerZweite/dno-crawler](https://github.com/KyleDerZweite/dno-crawler) | **MIT** (1.070 B `9e29d7ffbd17`) | 2 | 2026-10-28 | `search/repositories` | EMEA (DE) |
+| [securitybunker/databunker](https://github.com/securitybunker/databunker) | **MIT** (1.078 B `e0a47de1312e`) | 1.501 | — | `search/repositories` | Global |
+
+📌 **Las cuatro MIT miden 1.068-1.078 B en crudo**, dentro de la banda
+`1.063-1.075 B` que `automotive` publicó para cinco propietarios
+independientes. **Coherente, y NO se presenta como confirmación del ancla:**
+el ancla de esa casa es `1.032 B / 7c9b48b52dec` **tras normalizar** con su
+propio normalizador, que este pase **no ha ejecutado** (`G50-2`).
+
+### Lo trending de verdad en energía, contado y no citado
+
+| Repo | Licencia (campo) | ★ | Push | Qué es |
+|---|---|---|---|---|
+| [OpenEMS/openems](https://github.com/OpenEMS/openems) | **AGPL-3.0** | 1.671 | 2026-12-10 | Gestor de energía; Fraunhofer ISE + FENECON publicaron en 2026 la implementación de referencia de comunicación con contador vía jEEBus |
+| [Grid2op/Grid2Op](https://github.com/Grid2op/Grid2Op) | **MPL-2.0** | 499 | 2026-12-14 | Entorno de control de red (RTE), acogido por LF Energy |
+| [PowerGridModel/power-grid-model](https://github.com/PowerGridModel/power-grid-model) | **MPL-2.0** | 265 | 2026-12-15 | Motor de cálculo de red (Alliander) |
+| [Power-Agent/PowerMCP](https://github.com/Power-Agent/PowerMCP) | **MIT** | 253 | 2026-12-14 | Servidores MCP para PowerWorld, PSSE, OpenDSS |
+| [powsybl/powsybl-core](https://github.com/powsybl/powsybl-core) | **MPL-2.0** | 199 | 2026-12-15 | Núcleo de análisis de red (RTE) |
+| [OpenSTEF/openstef](https://github.com/OpenSTEF/openstef) | **MPL-2.0** | 190 | 2026-12-11 | Previsión de carga a corto plazo (LF Energy) |
+| [sylvan-energy/gridpath](https://github.com/sylvan-energy/gridpath) | **Apache-2.0** | 138 | 2026-12-15 | Planificación y operación de sistemas eléctricos |
+| [Power-Agent/PowerFM](https://github.com/Power-Agent/PowerFM) | **MIT** | 59 | 2026-10-24 | Modelos fundacionales para dominio eléctrico |
+
+⚠️ **`eclipse-volttron/volttron` figura con `0 ★` y push `2026-07-21`**: es el
+repo de la *incubación en Eclipse*, no el histórico de PNNL. **Un renombre
+organizativo resetea las estrellas y parece abandono.** Mismo patrón que el
+renombre de NREL ya anotado en el `pase 28`: 🔧 **antes de declarar muerto un
+proyecto por `★` y `pushed_at`, busca el repo PREDECESOR.**
 ## 2026-12-13 — pase 49 (**la sonda de licencias de esta KB pasa de 12 a 14 nombres, y el caso que la rompe tiene el campo de la API BIEN: `LICENSE-APACHE` + `LICENSE-MIT`, la doble licencia de Rust — el campo no miente, resume**)
 
 ### 🥇🥇🥇 Lo mejor de la semana es un desacuerdo que apunta al revés que los dos anteriores

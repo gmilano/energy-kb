@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🎯 Agentes AI — energy
@@ -3335,3 +3335,97 @@ contra un registro oficial; los dos MCP **consultan**. La asimetría de la serie
 gana su quinta columna y sigue siendo la misma historia:
 
 **CONSULTAR 50 : INSCRIBIR 0 : ACTUALIZAR 0 : AUDITAR 1 de 2 : RECTIFICAR 0.**
+
+## Pase 50 (2026-12-15) — la puerta nº 23: **el deber de conservar tiene TRES relojes, un limbo SIN reloj, y ninguno de ellos destruye el dato**
+
+> **Plano**: el deber de **CONSERVAR DURANTE CUÁNTO TIEMPO** el asiento registral
+> y la **SUPRESIÓN obligatoria** — donde el deber de registro choca con el RGPD.
+> Nominado por el `pase 49` (nominación nº 4) como salida de `G49-5`.
+> **Censo de ancla ANTES de buscar**, sobre las 23.434+ líneas de esta KB:
+> `Aufbewahrungsfrist` 0 · `Löschfrist` 0 · `Speicherdauer` 0 · `retention` 0 en
+> el mapa de 390 campos. **Plano virgen** (`P2` confirmada con un solo `grep`).
+
+**El hallazgo, en una frase.** La serie preguntó *inscribir* (p47), *actualizar*
+(p48) y *rectificar* (p49). Ésta pregunta **«¿cuánto hay que guardarlo y cuándo
+hay que borrarlo?»** — y la respuesta, leída en el **texto primario** por
+primera vez en 23 puertas, es que **la pregunta está mal planteada: del registro
+alemán el dato no se BORRA, CAMBIA DE CUSTODIO.**
+
+### § 9 MaStRV, leído por bytes en cuatro espejos convergentes
+
+| Limbo | Plazo | Disparador | § |
+|---|---|---|---|
+| Baja de oficio | **3 meses** | registro de la `Stilllegung` definitiva | § 9(2) f. 1 |
+| Baja tras **oposición** | **24 meses** | `Widerspruch` del `Marktakteur` | § 9(2) f. 3 |
+| Datos de protocolo (accesos) | **6 meses** | cada consulta de autoridad | § 17(4) f. últ. |
+| Vigilancia y estadística | 🔴 **ninguno** | «mientras sea necesario» | § 9(3) |
+
+⇒ 🔴 **Basta UN limbo ligado a finalidad para que el registro NO TENGA SLA, por
+muchos plazos numéricos que publique.** `slo_months()` del arnés devuelve
+`None`. **Tres números y una cláusula abierta suman: sin plazo.**
+
+### 🥇🥇🥇 § 9(5): la supresión es una ENTREGA, no una destrucción
+
+> *«Vor der Löschung von Daten hat die Bundesnetzagentur dem **Bundesarchiv**
+> eine Kopie des vollständigen Datenbestandes zur Übernahme anzubieten.»*
+> — § 9(5) MaStRV, procedimiento según **§ 5 Abs. 3 S. 5 BArchG**
+
+**Antes de borrar nada, la BNetzA tiene que OFRECER al Archivo Federal una copia
+ÍNTEGRA del fondo de datos.** `Bundesarchiv` aparece **4 veces** en el texto, en
+los cinco espejos. ⇒ 📌 **Modelar la supresión registral como destrucción es
+modelarla mal.** La pregunta correcta de una propuesta no es *«¿cuándo se
+borra?»* sino **«¿a quién pasa, y bajo qué ley?»**.
+
+### 🥇🥇 La inversión del § 9(2): oponerse al borrado te mantiene inscrito 8 veces más
+
+La única palanca del titular del dato es un `Widerspruch`. Su efecto: la baja
+pasa de **3 meses a 24**. 🔴 **Oponerse a la supresión ALARGA la permanencia en
+el registro.** Es lo contrario de lo que un equipo de producto asume cuando
+implementa «derecho de oposición».
+
+### 🥇🥇 Y el dato que cierra el plano: el RGPD *no* resuelve esto, porque *no se le invoca*
+
+Artículos del RGPD citados en el MaStRV, contados en los **cinco** espejos:
+
+| Artículo RGPD | Veces citado | Qué es |
+|---|---|---|
+| **Artikel 17** (derecho de **supresión**) | 🔴 **0** | — |
+| Artikeln 24, 25, 32 | 1 | medidas técnicas y organizativas |
+| **Artikels 89** | **1** | **excepción de archivo, investigación y estadística** |
+| `Bundesarchivgesetz` | **2** | ley de archivos federal |
+
+⇒ 🥇🥇🥇 **`P4` REFUTADA, Y POR ALGO MEJOR QUE EL CHOQUE.** Sellé que el conflicto
+retención/supresión se resolvería por el **art. 17.3(b)** (excepción por
+obligación legal). **No: el MaStRV regula la supresión de forma exhaustiva —tres
+relojes, una entrega al archivo, una derogación— y NO MENCIONA NI UNA VEZ el
+artículo del derecho de supresión.** La vía no es la excepción al derecho del
+titular: es el **art. 89 + derecho de archivos**, que opera en otro plano.
+**No hay choque porque no hay encuentro.**
+
+### Agentes y tooling del plano
+
+**`P1(a)` REFUTADA: la capa de retención energética NO es cero.** Licencia leída
+por bytes con la sonda de 14 nombres y rama resuelta por `git ls-remote --symref`:
+
+| Agente / repo | Licencia **por bytes** | ★ | Push | Qué aporta al plano | Región |
+|---|---|---|---|---|---|
+| [supernova1963/eedc-homeassistant](https://github.com/supernova1963/eedc-homeassistant) | **MIT** (1.070 B `d4885554b39c`) | 52 | 2026-12-14 | Panel energético doméstico alemán; **7 hits de `Löschfrist`** en docs y UI de ajustes. Lo más cercano a un plazo de guarda implementado | EMEA (DE) |
+| [Gr33ndev/OpenAmpere](https://github.com/Gr33ndev/OpenAmpere) | **MIT** (1.068 B `e4d48a85bd55`) | 13 | 2026-12-14 | **17 hits de `retention`**, uno en `src/openampere/config.py`: retención como parámetro de configuración | EMEA (DE) |
+| [KyleDerZweite/dno-crawler](https://github.com/KyleDerZweite/dno-crawler) | **MIT** (1.070 B `9e29d7ffbd17`) | 2 | 2026-10-28 | Crawler de operadores de red alemanes; retención en `BACKLOG.md` (intención, no implementación) | EMEA (DE) |
+| [securitybunker/databunker](https://github.com/securitybunker/databunker) | **MIT** (1.078 B `e0a47de1312e`) | 1.501 | — | Almacén de datos personales con borrado y consentimiento. **0 hits de `"smart meter"`** | Global |
+| [Power-Agent/PowerMCP](https://github.com/Power-Agent/PowerMCP) | **MIT** (campo API) | 253 | 2026-12-14 | Servidores MCP de PowerWorld / PSSE / OpenDSS: la capa por la que un agente tocaría el sistema, sin nada de retención | Global |
+| [intuitem/ciso-assistant-community](https://github.com/intuitem/ciso-assistant-community) | `NOASSERTION` (campo API) ⚠️ sin leer por bytes | 4.763 | — | Gestión de cumplimiento con marcos RGPD. **0 hits de `"Marktstammdatenregister"`** | EMEA (FR) |
+
+⚠️ **Las tres primeras filas tratan la retención como AJUSTE DE PRODUCTO —cuánto
+guarda *mi* panel— y ninguna como DEBER REGISTRAL.** Lo que se refuta es que la
+palabra no existiera; **la capa del deber sigue vacía**, y por eso la asimetría
+de la serie se mantiene con una columna más:
+
+> CONSULTAR **50** : INSCRIBIR **0** : ACTUALIZAR **0** : AUDITAR **1 de 2** :
+> RECTIFICAR **0** : **SUPRIMIR ≫0 pero NO-ENERGÉTICO**
+
+🥇 **Es la primera puerta de la serie en que la oferta abierta es ABUNDANTE y
+está del LADO EQUIVOCADO.** `databunker` (1.501 ★, MIT) hace exactamente lo que
+el § 9 pide —guardar, caducar, borrar datos personales con trazas— y **cero de
+su código sabe qué es un contador.** La intervención no es escribir la capa: es
+**apuntarla al registro**.

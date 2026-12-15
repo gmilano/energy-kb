@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -2737,3 +2737,70 @@ del Departamento de Energía de EE. UU.**
 documento; ninguno sabe qué es un `Marktstammdatenregister`, un `SEE-Nummer` ni
 un `DER Register`. **El puente dominio↔mecanismo no existe en ningún repo
 medido** — y ésa es la plaza del estudio, no un hueco del mercado abierto.
+
+## El vertical de la puerta nº 23: **el producto que implementa la retención no sabe que existe un registro** (añadido en el pase 50, 2026-12-15)
+
+> Medido por búsqueda de código dentro de cada repo, no inferido de la
+> descripción.
+
+**Candidato incumbente del plano:**
+[`supernova1963/eedc-homeassistant`](https://github.com/supernova1963/eedc-homeassistant)
+— **MIT** (`LICENSE` 1.070 B `d4885554b39c`), **52 ★**, push **2026-12-14**.
+Panel de datos energéticos domésticos sobre Home Assistant, en alemán. Es **la
+pieza más viva y más permisiva** que menciona plazos de guarda en energía.
+
+**Qué conceptos del deber contiene, contados en ficheros:**
+
+| Concepto | Hits | Qué es realmente |
+|---|---|---|
+| `Löschfrist` | **7** | **Plazo de borrado configurable del propio panel**: cuánto guarda *tu* instalación (`docs/ARCHITEKTUR.md`, `docs/HANDBUCH_EINSTELLUNGEN.md`, `eedc/frontend/public/help/einstellungen.md`) |
+| `Aufbewahrungsfrist` | 1 | Mención en documentación de arquitectura |
+| `Marktstammdatenregister` | presente | **Como FUENTE DE CONSULTA**, nunca como sujeto de retención |
+| `Bundesarchiv` | **0** | — |
+| `§ 9` / `MaStRV` art. | **0** | — |
+
+⇒ 🔴 **El producto implementa la retención como AJUSTE y el deber como NADA.**
+Sabe leer el registro y sabe caducar sus propios datos; **no sabe que el
+registro tiene su propio régimen de caducidad, ni que el borrado registral pasa
+por el Archivo Federal.** Son dos relojes que nadie ha conectado.
+
+**Segundo candidato:** [`Gr33ndev/OpenAmpere`](https://github.com/Gr33ndev/OpenAmpere)
+— **MIT** (1.068 B `e4d48a85bd55`), **13 ★**, push 2026-12-14. **17 hits de
+`retention`**, uno en `src/openampere/config.py`: retención como **parámetro**.
+Mismo diagnóstico, menos maduro.
+
+### El incumbente del OTRO lado de la puerta, que es el que tiene las estrellas
+
+[`securitybunker/databunker`](https://github.com/securitybunker/databunker) —
+**MIT** (`LICENSE` 1.078 B `e0a47de1312e`), **1.501 ★**. Almacén de datos
+personales con **caducidad, consentimiento, trazas de acceso y borrado
+auditable**: es, funcionalmente, **el § 9 MaStRV implementado**.
+
+| Concepto | Hits |
+|---|---|
+| `"smart meter"` | 🔴 **0** |
+
+⇒ 🥇🥇 **La pieza que hace exactamente lo que el deber pide tiene 1.501 ★, es MIT,
+y CERO de su código sabe qué es un contador.** Y la recíproca:
+`intuitem/ciso-assistant-community` (**4.763 ★**, gestión de cumplimiento con
+marcos RGPD) da **0 hits de `"Marktstammdatenregister"`**.
+
+**Ése es el vertical de esta puerta: no hay que construir la capa, hay que
+APUNTARLA.** Es una integración de semanas, no un producto de meses — y es
+exactamente el tipo de intervención que el `pase 49` describió como *«la más
+pequeña de valor más alto»*.
+
+### Dónde encaja cada plataforma del catálogo en este plano
+
+| Plataforma | Licencia | ¿Modela retención? | ¿Modela el DEBER registral? |
+|---|---|---|---|
+| [OpenEMS/openems](https://github.com/OpenEMS/openems) | AGPL-3.0 | parcial (series temporales) | 🔴 no |
+| [`navariltd/utility-billing`](https://github.com/navariltd/utility-billing) (ERPNext/Frappe) | AGPL-3.0 | por política de ERP | 🔴 no |
+| [securitybunker/databunker](https://github.com/securitybunker/databunker) | **MIT** | 🟢 **sí, y bien** | 🔴 no sabe de energía |
+| [Power-Agent/PowerMCP](https://github.com/Power-Agent/PowerMCP) | **MIT** | 🔴 no | 🔴 no |
+| Espejos de ley (`Gesetze-fuer-KI/bundesrecht`) | 🆕 no licenciable | — | 🟢 **contienen el deber, en texto** |
+
+🥇 **La fila que no existía hasta este pase es la última: el DEBER ya está
+disponible como DATO, versionado, en markdown y gratis.** Es la materia prima de
+un vertical de cumplimiento registral, y nadie la ha conectado a las otras
+cuatro filas.

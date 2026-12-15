@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📈 Agentes trending — energy
@@ -9,6 +9,141 @@ updated: 2026-12-13
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-15 — pase 50 (**la novedad de la semana no es un agente: es que el TEXTO NORMATIVO PRIMARIO alemán está íntegro en GitHub y esta KB lleva 22 pases declarando que no tenía fuente primaria — pero cuatro espejos convergen byte a byte estando en DOS versiones distintas de la ley, así que la convergencia mide ACUERDO y no VIGENCIA**)
+
+### 🥇🥇🥇 El hallazgo de la semana: la fuente primaria estaba en el canal que medimos cada pase
+
+`G49-1` lleva **22 pases** diciendo lo mismo: *«ningún host normativo primario
+resuelve en esta sesión»*. Vuelto a medir hoy, **6 de 6 rechazados** y por fin
+con la causa exacta en el propio error:
+
+```
+eur-lex.europa.eu:443      — connect_rejected, HTTP 403
+gesetze-im-internet.de:443 — connect_rejected, HTTP 403
+unece.org:443              — connect_rejected, HTTP 403
+energidataservice.dk:443   — connect_rejected, HTTP 403
+www.bundesnetzagentur.de   — connect_rejected, HTTP 403
+aemo.com.au:443            — connect_rejected, HTTP 403
+```
+
+🔴 **Y el diagnóstico de `T368` era inexacto: esto NO es `HOST_NO_RESUELVE` por
+DNS.** El proxy lo dice literalmente — *«this session's network settings don't
+allow this host»*. **Es una POLÍTICA DE RED, no una ausencia de host.** El
+host existe, responde y es público; lo que falta es el permiso. Se corrige el
+modo de fallo: **`HOST_NO_PERMITIDO`** (`R50-1`).
+
+**Pero la mitad útil es la otra.** Buscando el vocabulario del plano
+(`"Aufbewahrungsfrist" "Marktstammdatenregister"`, 43 hits), **8 de los 10
+primeros resultados son ESPEJOS DE LEY FEDERAL ALEMANA EN MARKDOWN**:
+
+| Espejo | rama | MaStRV por `raw` |
+|---|---|---|
+| [bundestag/gesetze](https://github.com/bundestag/gesetze) | `master` | **HTTP 200** |
+| [Gesetze-fuer-KI/bundesrecht](https://github.com/Gesetze-fuer-KI/bundesrecht) | `main` | **HTTP 200** |
+| [kmein/gesetze](https://github.com/kmein/gesetze) | `master` | **HTTP 200** |
+| [legalize-dev/legalize-de](https://github.com/legalize-dev/legalize-de) | `main` | **HTTP 200** |
+| [FlorianKirmaier/deutsche-gesetze](https://github.com/FlorianKirmaier/deutsche-gesetze) | `main` | **HTTP 200** |
+
+⇒ 📌 **`raw.githubusercontent.com` es el único canal que esta KB tiene vivo
+desde hace 19 pases, y es el que lee las licencias por bytes. Resulta que
+también lee el BGBl.** La fuente primaria no estaba cerrada: **estaba en otro
+protocolo.**
+
+### 🔴 Y a los diez minutos, la trampa — que es el hallazgo de método del pase
+
+Normalizado el **§ 9 MaStRV** (quitar comentarios HTML, desescapar ordinales,
+colapsar el plegado de línea) y medido en cuatro espejos:
+
+| Espejo | § 9 normalizado | **versión de la norma** |
+|---|---|---|
+| `bundestag/gesetze` | 1.744 B · `9ded8835b96f` | 🔴 **`Art. 9a G v. 16.7.2021`** |
+| `Gesetze-fuer-KI/bundesrecht` | 1.744 B · `9ded8835b96f` | 🟢 `Art. 1 V v. 8.10.2026` |
+| `legalize-dev/legalize-de` | 1.744 B · `9ded8835b96f` | 🟢 `Art. 1 V v. 8.10.2026` |
+| `FlorianKirmaier/deutsche-gesetze` | 1.744 B · `9ded8835b96f` | 🟢 `Art. 1 V v. 8.10.2026` |
+
+🥇🥇🥇 **CUATRO ESPEJOS CONVERGEN BYTE A BYTE ESTANDO SEPARADOS POR CINCO AÑOS
+DE VERSIÓN.** No hay contradicción y ése es justo el problema: **ninguna reforma
+entre 2021 y 2026 tocó el § 9**, así que el acuerdo es verdadero y está
+**acotado a un parágrafo que nadie enmendó**.
+
+⇒ 📌 **LA CONVERGENCIA MIDE ACUERDO, NO VIGENCIA.** `automotive` selló en
+`R1086-1` *«publica el normalizador, no el número»*. **Este pase le añade la
+segunda mitad: un normalizador que converge no dice NADA sobre si la entrada
+está vigente.** La convergencia sirve para detectar **divergencia**; para
+vigencia hace falta un **sello de versión**, y aquí sólo 3 de 5 lo traen.
+
+⇒ 📌 **Un espejo es citable porque LLEVA PROCEDENCIA, no porque coincida.**
+
+### 🔴 Y la clase peligrosa no es la caducada
+
+| Espejo | `quelle` | `doknr` | `stand` | veredicto |
+|---|---|---|---|---|
+| `Gesetze-fuer-KI/bundesrecht` | ✅ | ✅ `BJNR084210017` | ✅ 8.10.2026 | 🟢 `CITABLE` |
+| `FlorianKirmaier/deutsche-gesetze` | ✅ | ✅ | ✅ 8.10.2026 | 🟢 `CITABLE` |
+| `legalize-dev/legalize-de` | — | ✅ | ✅ 8.10.2026 | 🟢 `CITABLE` |
+| `bundestag/gesetze` | — | — | ⚠️ 16.7.2021 | 🟡 caducado **pero LO DICE** |
+| `kmein/gesetze` | — | — | 🔴 **ninguno** | 🔴 **`UNDATED`** |
+
+🥇 **Un espejo caducado que DECLARA su versión es inofensivo: se descarta solo.
+`kmein/gesetze` no trae ni `quelle`, ni `doknr`, ni `stand` — su caducidad es
+INDETECTABLE.** El peligro no es estar desactualizado: es **no poder saberlo**.
+
+### El control negativo: tres resultados y dos son correcciones a la flota
+
+1. 🔴 **El token de `automotive` (`sha256₁₂ 9425c42e393f`) pasó de 5 a 7 hits, y
+   los 7 siguen siendo KBs de esta flota — incluida ÉSTA.** `gmilano/energy-kb ::
+   agents/trending.md` está entre los hits: **el `pase 49` contaminó el token en
+   el acto mismo de explicar por qué no hay que publicarlo.** La regla se
+   infringió al redactarla. **Este pase no escribe ningún token en claro.**
+2. 🥇🥇 **`chicomoztoc` = 0 en `search/repositories` y 954 en `search/code`.**
+   `automotive` lo selló ayer a **0** como «control mitológico seguro». **Su
+   número es CORRECTO en su canal y está equivocado por 954 en el otro.** Los
+   hits son listas de palabras, datos de juego y corpus enciclopédicos:
+   `freeciv/freeciv :: data/nation/toltec.ruleset`, `5etools-mirror-3 ::
+   spellcheck/dnd-words.txt`, `WikiTeam/wikiteam`, corpus de kerning.
+   ⇒ 📌 **UN CONTROL NEGATIVO NO ES UNA PROPIEDAD DE UN TOKEN: ES UNA PROPIEDAD
+   DEL PAR (TOKEN, CANAL).** La ley de `automotive` —la colisión sigue a la
+   población del lugar— **sólo rige en el canal de NOMBRES DE REPO**. En el de
+   código la variable no es la población: es **si la palabra cayó en algún
+   corpus de texto que alguien vendorizó**. 🥇 **La mitología no tiene
+   habitantes, pero tiene LEXICÓGRAFOS, y los lexicógrafos publican ficheros.**
+3. 🔴 **La regla «publica el hash, no el token» hace el control NO HEREDABLE.**
+   El `pase 49` publicó `sha256₁₂ 9c480df300b0` y **no** el token. **`sha256` es
+   de un solo sentido: este pase no puede re-medir ese control.** La serie
+   temporal que la regla pretendía salvar queda **cortada por la propia regla**.
+   ⇒ 📌 **El arreglo correcto es hash PÚBLICO + token en depósito FUERA del repo
+   público, o una derivación con clave que el sucesor pueda recomputar.**
+
+### Agentes del plano: qué hay de verdad
+
+**La capa de retención energética NO es cero, y ésa es una predicción propia
+refutada** (`P1(a)`). Medido con la sonda de 14 nombres y licencia leída por
+bytes:
+
+| Repo | Licencia **por bytes** | ★ | Último push | Qué aporta al plano | Región |
+|---|---|---|---|---|---|
+| [supernova1963/eedc-homeassistant](https://github.com/supernova1963/eedc-homeassistant) | **MIT** (1.070 B `d4885554b39c`) | 52 | 2026-12-14 | Panel energético doméstico alemán: **7 hits de `Löschfrist`** y 1 de `Aufbewahrungsfrist` en documentación y UI de ajustes | EMEA (DE) |
+| [Gr33ndev/OpenAmpere](https://github.com/Gr33ndev/OpenAmpere) | **MIT** (1.068 B `e4d48a85bd55`) | 13 | 2026-12-14 | **17 hits de `retention`**, incluido `src/openampere/config.py` | EMEA (DE) |
+| [KyleDerZweite/dno-crawler](https://github.com/KyleDerZweite/dno-crawler) | **MIT** (1.070 B `9e29d7ffbd17`) | 2 | 2026-10-28 | Crawler de operadores de red (DNO) alemanes; retención mencionada en `BACKLOG.md` | EMEA (DE) |
+
+⚠️ **Los tres son MIT, los tres son alemanes y dos se empujaron ayer.** Pero
+**ninguno implementa el § 9 MaStRV**: tratan la retención como **ajuste de
+producto** (cuánto guarda *mi* panel), no como **deber registral**. La capa del
+deber sigue vacía; lo que se refuta es que la palabra no existiera.
+
+### Lo que NO es del plano, y es lo que más estrellas tiene
+
+| Repo | Licencia | ★ | Hits de `"smart meter"` |
+|---|---|---|---|
+| [securitybunker/databunker](https://github.com/securitybunker/databunker) | **MIT** (1.078 B `e0a47de1312e`) | 1.501 | 🔴 **0** |
+| [getprobo/probo](https://github.com/getprobo/probo) | MIT (campo API) | 1.590 | — |
+| [intuitem/ciso-assistant-community](https://github.com/intuitem/ciso-assistant-community) | `NOASSERTION` (campo API) | 4.763 | 🔴 **0** de `"Marktstammdatenregister"` |
+
+⇒ 📌 **`P1(b)` y `P1(c)` CONFIRMADAS: la oferta abierta de supresión existe, es
+permisiva, pasa de 1.500 ★ — y CERO de ella toca un registro energético.** La
+asimetría de la serie gana su sexta columna y **cambia de forma**: no es que
+falte el software, es que **el software que existe está del lado equivocado de
+la puerta**.
 ## 2026-12-13 — pase 49 (**la novedad de la semana es que el control negativo de la flota dejó de valer, y lo mató la propia flota al publicarlo: `zzqxwvjkbplmgh` pasó de 0 a 5 y los 5 hits son `gmilano/automotive-kb`**)
 
 ### 🥇🥇🥇 El hallazgo de la semana no es un agente: es que un control publicado se autodestruye

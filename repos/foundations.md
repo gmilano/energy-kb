@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🏗️ Repos fundacionales — energy
@@ -4141,3 +4141,74 @@ decirlo en la ficha y no descubrirlo en la due diligence del cliente.**
 de línea final**) o se escribía a disco. **Decide por hash, nunca por longitud**
 (`T351`) — y si publicas una longitud, **declara el método**, porque `automotive`
 ya publicó su ancla Apache con un error uniforme de +3 B por esta misma causa.
+
+## El corpus normativo como repositorio: la base que esta KB tenía delante y no había mirado (añadido en el pase 50, 2026-12-15)
+
+> **El hallazgo de licencias de este pase, y sólo se ve preguntando quién es el
+> AUTOR.** Durante 22 pases esta KB ha escrito que no tiene fuente normativa
+> primaria porque los hosts oficiales no resuelven. **El texto íntegro del
+> derecho federal alemán está en GitHub, en cinco espejos independientes, y se
+> lee por `raw.githubusercontent.com` — el mismo canal con el que esta casa lee
+> bytes de licencia desde el pase 28.**
+
+| Repo | Licencia **leída por bytes** | Qué aporta | Rama | `MaStRV` | Región |
+|---|---|---|---|---|---|
+| [Gesetze-fuer-KI/bundesrecht](https://github.com/Gesetze-fuer-KI/bundesrecht) | 🆕 **no licenciable** — `amtliches Werk`, § 5 UrhG (`NOT_FOUND` en los 14 nombres; `UrhG` ×8 en el repo) | **El único espejo con las TRES marcas de procedencia**: `quelle`, `doknr: BJNR084210017`, `stand: Art. 1 V v. 8.10.2026`, más `builddate` | `main` | ✅ | EMEA (DE) |
+| [FlorianKirmaier/deutsche-gesetze](https://github.com/FlorianKirmaier/deutsche-gesetze) | (no leída por bytes · `G50-1`) | `quelle` + `doknr` + `Stand` 8.10.2026. **Vigente y citable** | `main` | ✅ | EMEA (DE) |
+| [legalize-dev/legalize-de](https://github.com/legalize-dev/legalize-de) | **LICENSE 677 B** `a35b6493b7e5` (contenido no leído · `G50-1`) | `doknr` + `stand` 8.10.2026, sin `quelle`. **Vigente y citable** | `main` | ✅ | EMEA (DE) |
+| [bundestag/gesetze](https://github.com/bundestag/gesetze) | **LICENSE 1.211 B** `6b0382b16279` (contenido no leído · `G50-1`) | ⚠️ **Caducado — `Art. 9a G v. 16.7.2021`, cinco años.** Pero **lo declara**, así que es descartable | `master` | ✅ | EMEA (DE) |
+| [kmein/gesetze](https://github.com/kmein/gesetze) | 🆕 **no licenciable** (`NOT_FOUND` en los 14 nombres) | 🔴 **Sin `quelle`, sin `doknr`, sin `stand`: CADUCIDAD INDETECTABLE.** El más peligroso de los cinco | `master` | ✅ | EMEA (DE) |
+
+### Por qué `NOT_FOUND` aquí no significa «no se puede usar»
+
+La sonda de 14 nombres de esta casa tiene **dos** estados y necesita **tres**.
+`amtliche Werke` (§ 5 UrhG) están **fuera del derecho de autor**: no hay nada
+que licenciar, así que la ausencia de `LICENSE` es **la respuesta correcta**.
+🥇 **El error va en dirección pesimista y es el caro: la sonda hace descartar el
+corpus normativo de un país entero por "sin licencia", cuando es el material más
+libre del repositorio.** ⇒ 🔧 **Pregunta si el contenido es COPYRIGHTABLE antes
+de puntuar un `NOT_FOUND`.**
+
+### Y la trampa que hace a estos cinco repos peligrosos como base
+
+| | § 9 normalizado | versión de la norma |
+|---|---|---|
+| `bundestag/gesetze` | 1.744 B · `9ded8835b96f` | 🔴 16.7.2021 |
+| `Gesetze-fuer-KI/bundesrecht` | 1.744 B · `9ded8835b96f` | 🟢 8.10.2026 |
+| `legalize-dev/legalize-de` | 1.744 B · `9ded8835b96f` | 🟢 8.10.2026 |
+| `FlorianKirmaier/deutsche-gesetze` | 1.744 B · `9ded8835b96f` | 🟢 8.10.2026 |
+
+🔴 **Convergencia perfecta entre versiones separadas por cinco años**, porque
+ninguna reforma tocó el § 9. ⇒ 📌 **LA CONVERGENCIA MIDE ACUERDO, NO VIGENCIA.
+Un espejo es citable porque lleva PROCEDENCIA, no porque coincida con otros.**
+Gate ejecutable en `compose/code/p50-provenance-gate/` (48 aserciones, exit 0),
+con el § 9 real de los cuatro espejos como `fixtures/`.
+
+⚠️ **Lo que este pase NO puede hacer: comprobar que `quelle` apunta a donde
+dice.** `gesetze-im-internet.de` está **rechazado por la política de red de la
+sesión** (`HTTP 403 connect_rejected`). **La procedencia se trata aquí como una
+ASEVERACIÓN COMPROBABLE POR OTRO, no como verificada** (`G50-3`, que es `G49-1`
+con la causa por fin nombrada).
+
+### Sustrato fundacional del plano, verificado este pase
+
+Metadatos obtenidos por `search/repositories q=repo:owner/name`, **porque el
+endpoint `repos/{owner}/{repo}` devuelve HTTP 403 en esta sesión** (ámbito
+limitado a `gmilano/*`; sexto modo de fallo del canal).
+
+| Repo | Licencia | ★ | Último push | Qué aporta al plano | Región |
+|---|---|---|---|---|---|
+| [securitybunker/databunker](https://github.com/securitybunker/databunker) | **MIT** (1.078 B `e0a47de1312e`, por bytes) | 1.501 | — | **El sustrato de supresión más maduro y permisivo que existe**: almacén de datos personales con caducidad, consentimiento y trazas. **0 hits de `"smart meter"`** | Global |
+| [OpenEMS/openems](https://github.com/OpenEMS/openems) | **AGPL-3.0** | 1.671 | 2026-12-10 | Gestor de energía de referencia; en 2026 Fraunhofer ISE y FENECON publicaron sobre él la implementación abierta de comunicación con contador (jEEBus) | EMEA (DE) |
+| [Grid2op/Grid2Op](https://github.com/Grid2op/Grid2Op) | **MPL-2.0** | 499 | 2026-12-14 | Entorno de control de red de RTE, acogido por LF Energy. Copyleft **por fichero**: enlazable sin contaminar | EMEA (FR) |
+| [PowerGridModel/power-grid-model](https://github.com/PowerGridModel/power-grid-model) | **MPL-2.0** | 265 | 2026-12-15 | Motor de cálculo de red de Alliander | EMEA (NL) |
+| [Power-Agent/PowerMCP](https://github.com/Power-Agent/PowerMCP) | **MIT** | 253 | 2026-12-14 | Servidores MCP sobre PowerWorld, PSSE y OpenDSS: la vía permisiva para que un agente toque herramienta real | North America |
+| [powsybl/powsybl-core](https://github.com/powsybl/powsybl-core) | **MPL-2.0** | 199 | 2026-12-15 | Núcleo de análisis de red de RTE | EMEA (FR) |
+| [OpenSTEF/openstef](https://github.com/OpenSTEF/openstef) | **MPL-2.0** | 190 | 2026-12-11 | Previsión de carga a corto plazo (LF Energy) | EMEA (NL) |
+| [sylvan-energy/gridpath](https://github.com/sylvan-energy/gridpath) | **Apache-2.0** | 138 | 2026-12-15 | Planificación y operación de sistemas eléctricos | North America |
+| [Power-Agent/PowerFM](https://github.com/Power-Agent/PowerFM) | **MIT** | 59 | 2026-10-24 | Modelos fundacionales de dominio eléctrico (previsión, detección de fallo, control) | North America |
+
+⚠️ **`eclipse-volttron/volttron` da `0 ★` y push `2026-07-21`:** es el repo de la
+incubación en Eclipse, **no** el histórico de PNNL. 🔧 **Un renombre
+organizativo resetea las estrellas y simula abandono; busca el predecesor antes
+de descartar.**

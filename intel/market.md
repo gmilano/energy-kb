@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -10,6 +10,99 @@ updated: 2026-12-13
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-15 — pase 50 (el plano del **deber de CONSERVAR DURANTE CUÁNTO TIEMPO y de SUPRIMIR**: la **puerta nº 23**, la primera en que la oferta abierta es ABUNDANTE y está del LADO EQUIVOCADO, y la primera en 23 puertas leída en **TEXTO PRIMARIO**)
+
+> **Identidad: `pase 50`, ordinal LOCAL.** El contador `pNNNN` global quedó
+> retirado en esta KB por la nominación nº 9 del `pase 49`. El directorio
+> ejecutable es `compose/code/p50-provenance-gate/`.
+
+**El hallazgo, en una frase.** El `pase 49` preguntó *«¿sabe el registro que se
+equivocó?»*. Éste pregunta **«¿cuánto hay que guardarlo y cuándo hay que
+borrarlo?»** — y la respuesta, leída **en el texto de la norma y no en
+comentarios**, es que **la pregunta está mal planteada: del registro alemán el
+dato no se borra, CAMBIA DE CUSTODIO.**
+
+### 🥇🥇🥇 Antes del plano: la fuente primaria llevaba 22 pases disponible
+
+`G49-1` registra desde el `pase 28` que ningún host normativo responde. Vuelto a
+medir hoy: **6 de 6 rechazados**, y por fin con la causa literal del proxy —
+*«this session's network settings don't allow this host»*. 🔴 **No es
+`HOST_NO_RESUELVE` por DNS como diagnosticó `T368`: es una POLÍTICA DE RED.** El
+host existe y responde; falta el permiso (`R50-1`, modo renombrado a
+**`HOST_NO_PERMITIDO`**).
+
+**Y la otra mitad:** el texto íntegro del derecho federal alemán está en GitHub,
+en **cinco espejos markdown independientes**, legible por
+`raw.githubusercontent.com` — **el canal que esta casa usa desde el `pase 28`
+para leer bytes de licencia**. El **MaStRV** completo da **HTTP 200** en los
+cinco. 📌 **Cuando un canal lleva 22 pases fallando, la pregunta no es cómo
+abrirlo sino qué OTRO canal transporta la misma carga** (`T372`).
+
+### 🔴 Y a los diez minutos, la trampa — el hallazgo de método del pase
+
+| Espejo | § 9 normalizado | **versión de la norma** |
+|---|---|---|
+| `bundestag/gesetze` | 1.744 B · `9ded8835b96f` | 🔴 **`Art. 9a G v. 16.7.2021`** |
+| `Gesetze-fuer-KI/bundesrecht` | 1.744 B · `9ded8835b96f` | 🟢 `Art. 1 V v. 8.10.2026` |
+| `legalize-dev/legalize-de` | 1.744 B · `9ded8835b96f` | 🟢 `Art. 1 V v. 8.10.2026` |
+| `FlorianKirmaier/deutsche-gesetze` | 1.744 B · `9ded8835b96f` | 🟢 `Art. 1 V v. 8.10.2026` |
+
+🥇🥇🥇 **Cuatro espejos convergen BYTE A BYTE separados por CINCO AÑOS de
+versión**, porque ninguna reforma tocó el § 9. ⇒ 📌 **LA CONVERGENCIA MIDE
+ACUERDO, NO VIGENCIA** (`T373`) — la mitad que le faltaba a `R1086-1` de
+`automotive` (*«publica el normalizador, no el número»*). **Un espejo es citable
+porque lleva PROCEDENCIA, no porque coincida.** Y la clase peligrosa **no es la
+caducada sino la INDATADA**: `kmein/gesetze` no trae `quelle`, `doknr` ni
+`stand`, así que **su caducidad es indetectable** (`T374`).
+
+### El plano: § 9 MaStRV, tres relojes y un limbo sin reloj
+
+| Limbo | Plazo | § |
+|---|---|---|
+| Baja de oficio | **3 meses** | § 9(2) f. 1 |
+| Baja tras **oposición** | **24 meses** | § 9(2) f. 3 |
+| Datos de protocolo (accesos) | **6 meses** | § 17(4) f. últ. |
+| Vigilancia y estadística | 🔴 **ninguno** | § 9(3) |
+
+🔴 **Basta un limbo ligado a finalidad para que el registro NO TENGA SLA**, por
+muchos números que publique (`T376`). 🥇 **§ 9(5): antes de borrar, hay que
+OFRECER al Bundesarchiv copia íntegra del fondo** (§ 5 Abs. 3 S. 5 BArchG);
+`Bundesarchiv` ×4 en los cinco espejos ⇒ **la supresión es una ENTREGA**
+(`T375`). 🥇 **La inversión del § 9(2): oponerse al borrado ALARGA la inscripción
+de 3 a 24 meses** (`T377`). Y el cierre: **`Artikel 17` —el derecho de
+supresión— aparece CERO veces en los cinco espejos**, mientras `Artikels 89`
+(archivo/investigación/estadística) aparece 1 y `Bundesarchivgesetz` 2 ⇒ **no
+hay choque porque no hay encuentro** (`T378`, `P4` refutada por algo mejor).
+
+### Predicciones: lo que salió mal, que es lo que vale
+
+- 🔴 **`P1(a)` REFUTADA.** Sellé «retención energética = 0 repos». Hay tres, MIT,
+  dos empujados ayer: `supernova1963/eedc-homeassistant` (52 ★, **7× `Löschfrist`**),
+  `Gr33ndev/OpenAmpere` (13 ★, 17× `retention`), `KyleDerZweite/dno-crawler` (2 ★).
+  **Ninguno implementa el deber: tratan la retención como ajuste de producto.**
+  Lo refutado es que la palabra no existiera.
+- 🟢 **`P1(b)` y `P1(c)` CONFIRMADAS** ⇒ `T383`: **primera puerta en que la
+  oferta abierta sobra y está mal apuntada.** `databunker` (1.501 ★, MIT) hace
+  funcionalmente el § 9 y da **0** hits de `"smart meter"`.
+- 🔴 **`P5` REFUTADA en su parte más publicitada:** `chicomoztoc` = **0** en
+  `search/repositories` y **954** en `search/code` ⇒ **un control negativo es una
+  propiedad del PAR (token, canal)** (`T379`). La ley de `automotive` es
+  **correcta en su canal** y está equivocada por 954 en el otro.
+- 🟢 **`P3` resuelta a (A) pero con el predicado mordiendo**, que es justo lo que
+  pedía la nominación nº 3 del `pase 49`: hay números, **pero los de la prensa
+  regulatoria (7 años de datos medidos en Irlanda, 5 en National Grid) son de
+  DATO MEDIDO, no de ASIENTO REGISTRAL.** Dos ejes distintos; mezclarlos da
+  veredictos opuestos (`G50-4`).
+- 🟢 **`P6` CONFIRMADA** (23.º pase sin host primario) **pero reencuadrada**: la
+  norma sí se leyó, por otro canal.
+- 🔴 **`P7(b)` SIN PUNTUAR / `G49-7` CUARTO PASE ABIERTO.** No se ejecutó código
+  de terceros (política de la flota, cumplida) **y tampoco se descargó el
+  volcado**: la cifra de relleno de `DatumLetzteAktualisierung` sigue sin medir.
+- 🟢 **`P8` CONFIRMADA EN LAS DOS MITADES**, y la causa nueva es la mejor del
+  pase: **`no licenciable` ≠ `sin licencia`** (`T381`).
+
+Sobre sellado íntegro, con la regla de puntuación declarada por adelantado:
+`compose/predictions_pase50.md`.
 ## 🗂️ Qué cambió el 2026-12-13 — pase 49 (el plano del **deber de CONSERVAR el histórico registral y de RECTIFICAR el asiento erróneo**: la **puerta nº 22**, y la primera de la serie en que las **cinco** jurisdicciones tienen el deber, **ninguna** tiene API y lo que las separa es el **disparador**)
 
 > **Identidad: `pase 49`, ordinal LOCAL.** Siguiendo la nominación nº 9 del
@@ -429,6 +522,39 @@ núcleo abierto**, no competir con GridOS.
 ## Opportunities by region
 
 ### North America
+
+#### Pase 50 (2026-12-15) — retención y supresión: **la región con más repos del plano y cero deber registral de supresión**
+
+**El deber, medido:** no se ha localizado en esta región un **plazo de supresión
+del asiento registral** equivalente al § 9 MaStRV. Lo que sí existe es
+**retención de DATO MEDIDO** fijada por operador y por condición de licencia, no
+por ordenanza registral. ⚠️ **Fuente SECUNDARIA en su totalidad**: `www.nhtsa.gov`,
+`www.ecfr.gov` y `www.federalregister.gov` siguen sin permiso de red (`G50-3`).
+
+**Lo que la región sí aporta al plano, y es el sustrato:**
+
+| Pieza | Licencia | ★ | Papel en la puerta nº 23 |
+|---|---|---|---|
+| [Power-Agent/PowerMCP](https://github.com/Power-Agent/PowerMCP) | **MIT** | 253 | Capa MCP sobre PowerWorld / PSSE / OpenDSS |
+| [sylvan-energy/gridpath](https://github.com/sylvan-energy/gridpath) | **Apache-2.0** | 138 | Planificación y operación |
+| [Power-Agent/PowerFM](https://github.com/Power-Agent/PowerFM) | **MIT** | 59 | Modelos fundacionales de dominio eléctrico |
+| [epri-dev/DLMS-COSEM](https://github.com/epri-dev/DLMS-COSEM) | **BSD-3-Clause** | 41 | Única implementación DLMS permisiva (estancada desde 2024) |
+
+**Contexto de mercado que manda en la región (secundario, y con una fecha en
+conflicto que se declara):** la presión regulatoria de 2026 no va de datos sino
+de **interconexión de grandes cargas**. El ANOPR del Secretario de Energía
+(23-10-2025) instruyó a la FERC a acelerar la conexión de grandes consumidores;
+la FERC habría emitido **seis órdenes dirigidas a operadores** (PJM, CAISO,
+ISO-NE, NYISO entre ellos). 🔴 **La fecha NO se resuelve con las fuentes
+disponibles: una la sitúa el 18-6-2026 y otra el 19-10-2026** (`G50-5`). **Ningún
+material de cliente puede citar esa fecha.** NERC proyecta **+224 GW** de pico de
+verano en la década; conectar una carga de 200 MW+ lleva **≥5 años**.
+
+🔧 **Oportunidad concreta:** la región tiene **la capa de herramienta** (PowerMCP)
+y **no** tiene el deber de supresión. ⇒ **La `Receta 210` aquí NO se vende como
+cumplimiento**, se vende como **gobierno de dato en interconexión**: quién puede
+ver qué de una solicitud de conexión, y durante cuánto. **El comprador es el
+operador de red, no el regulador.**
 
 #### 🆕 Pase 28 (2026-12-02) — North America · el hogar protegido: **la moratoria aplaza el corte y no toca la deuda, y los dos datasets que lo miden son inlicenciables**
 
@@ -2330,6 +2456,65 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### Pase 50 (2026-12-15) — retención y supresión: **la única región con el deber ESCRITO, NUMERADO y ahora LEÍDO EN PRIMARIO**
+
+**El deber, en texto.** § 9 MaStRV (Alemania), leído en cuatro espejos
+convergentes y citable por el que lleva procedencia
+([`Gesetze-fuer-KI/bundesrecht`](https://github.com/Gesetze-fuer-KI/bundesrecht),
+`doknr: BJNR084210017`, `stand: Art. 1 V v. 8.10.2026`):
+
+| Limbo | Plazo | § |
+|---|---|---|
+| Baja de oficio | **3 meses** | § 9(2) f. 1 |
+| Baja tras oposición | **24 meses** | § 9(2) f. 3 |
+| Datos de protocolo | **6 meses** | § 17(4) f. últ. |
+| Vigilancia y estadística | 🔴 **ninguno** | § 9(3) |
+| **Entrega previa al Bundesarchiv** | **obligatoria** | § 9(5) + § 5(3)(5) BArchG |
+
+🥇 **Es el deber más completo de las 23 puertas: tiene responsable (BNetzA),
+plazos numéricos, un disparador por oposición, un custodio nombrado y una
+derogación del RGPD identificada (art. 89).** Y aun así **no admite SLA**, por el
+limbo del § 9(3).
+
+**Retención de DATO MEDIDO en la región (eje distinto, `G50-4`), toda
+secundaria:** el código de contadores irlandés exige conservar **7 años
+completos** de datos medidos por contador registrado (DPIA de ESB Networks);
+National Grid fija **5 años** para datos de consumo; ENWL describe un borrado
+automático en ciclo de **7 años**; SP Energy Networks usa *«periodo de control de
+precios + 2 años»*; Ofgem documenta **13 meses** en el propio contador. 🔴 **Y el
+dato más interesante: la Recomendación de la Comisión de 2011 sobre contadores
+inteligentes DECLINA fijar un plazo único porque «depende de la finalidad»** —
+es decir, **el regulador europeo se negó explícitamente a poner el número que
+Alemania sí puso.**
+
+**Los repos del plano son alemanes, los tres:**
+[`supernova1963/eedc-homeassistant`](https://github.com/supernova1963/eedc-homeassistant)
+(**MIT**, 52 ★, **7× `Löschfrist`**),
+[`Gr33ndev/OpenAmpere`](https://github.com/Gr33ndev/OpenAmpere) (**MIT**, 13 ★,
+17× `retention`),
+[`KyleDerZweite/dno-crawler`](https://github.com/KyleDerZweite/dno-crawler)
+(**MIT**, 2 ★). Más el sustrato de red publicado por los propios operadores:
+`Grid2Op` y `powsybl` (RTE, **MPL-2.0**), `power-grid-model` y `openSTEF`
+(Alliander / LF Energy, **MPL-2.0**), `OpenEMS` (**AGPL-3.0**, 1.671 ★; en 2026
+Fraunhofer ISE y FENECON publicaron sobre él la implementación abierta de
+comunicación con contador vía jEEBus).
+
+**Marco de política (secundario):** la **Hoja de Ruta Estratégica de
+Digitalización e IA en el Sector Energético** de la Comisión (3-6-2026) organiza
+el asunto en tres pilares —energía para la IA, IA para el sistema energético, y
+**gobierno de datos**— y es **comunicación de política, no legislación
+vinculante**; le siguió una propuesta de modificación del Reglamento del Mercado
+Eléctrico (17-7-2026). ⚠️ **Las fechas del AI Act y su Anexo III siguen en
+conflicto entre fuentes secundarias (`G50-6`, heredado de `G1086-2` de
+`automotive` y `G1084-5` de `education`): ningún material de cliente puede citar
+una fecha de alto riesgo.**
+
+🔧 **Oportunidad concreta:** es la **única** región donde la `Receta 210` se vende
+como **cumplimiento literal de una norma citable**, con el texto como dato
+versionado. **Y el gancho comercial es el § 9(5):** casi ningún integrador modela
+la entrega al archivo, porque implementar `DELETE` produce el mismo resultado
+observable. **Es un defecto invisible en pruebas y visible en una auditoría.**
 
 #### 🆕 Pase 28 (2026-12-02) — EMEA · el hogar protegido: **el deber se volvió un deber de REPORTE, y Alemania publica la ratio 18:1 que demuestra que el proceso es el producto**
 
@@ -4710,6 +4895,39 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### Pase 50 (2026-12-15) — retención y supresión: **HUECO INFORMADO — cero repos del plano y cero instrumento localizado**
+
+🔴 **Se declara el hueco en vez de simular cobertura** (`P9` confirmada en su
+mitad APAC). Buscado: `"retention period" "metering"`, `"right to erasure"
+"smart meter"`, y la vía regional de adopción/regulación. **Repos del plano
+atribuibles a APAC: 0.** **Instrumento de retención registral localizado: 0.**
+
+**Lo único con fecha y número que la región sí aporta (secundario):** la norma
+australiana de 2024 obliga a **contadores inteligentes universales en el NEM para
+2030**, y el regulador revisa la regulación de redes. **Ése es un deber de
+DESPLIEGUE, no de retención** — y es exactamente el patrón que el `pase 49` ya
+anotó para Australia: AEMO es el único que publica su propia tasa de error, pero
+no publica plazo de guarda registral.
+
+**Contexto de mercado (secundario, y la región es el motor):** se espera que
+Asia-Pacífico concentre cerca del **85 % del crecimiento mundial de demanda
+eléctrica en 2026**; el consumo de centros de datos subió **17 % mundial en
+2025**, y **50 %** en los orientados a IA (AIE). El **MOU de la Red Eléctrica de
+la ASEAN** (noviembre 2025) busca unificar redes regionales ante la demanda de
+centros de datos. China tiene un **Plan Nacional de Integración IA-Energía**.
+⚠️ Parte del material disponible es contenido de proveedor (Microsoft) o posts de
+LinkedIn: **se trata como promocional hasta contraste con AIE, APEC o
+regulador.**
+
+🔧 **Oportunidad concreta, y es de SECUENCIA:** la región está construyendo el
+registro **ahora** (contador universal para 2030). ⇒ **El deber de retención
+llegará DESPUÉS del despliegue, como ocurrió en Alemania.** La intervención
+vendible hoy no es cumplimiento sino **diseñar el esquema de retención antes de
+que la norma lo fije** — barato ahora, migración cara después.
+
+⚠️ **`G50-7`: China (séptimo pase sin tocar en profundidad), India y Sudáfrica
+siguen sin medición propia en esta KB.** Se declara, no se rellena.
+
 #### 🆕 Pase 28 (2026-12-02) — APAC · el hogar protegido: **el prepago convierte una decisión regulada en un evento automático que ningún contador estatutario registra**
 
 **Ancla primaria (Australia, AER — la serie más limpia del mundo en este plano):**
@@ -7013,6 +7231,44 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### Pase 50 (2026-12-15) — retención y supresión: **el deber existe por vía GENERAL (LGPD), no energética — y la región acaba de dar el caso de uso en negativo**
+
+🔴 **Repos del plano atribuibles a LATAM: 0** (`P9` confirmada en su mitad LATAM).
+**Instrumento de retención registral energética: 0 localizado.** Se declara.
+
+**Pero la región no está vacía en el plano, y es por el otro extremo.** El
+vocabulario sellado incluía `prazo de guarda` (**2.972 hits**, precisión baja,
+genérico contable). Lo relevante es que **en Brasil el deber de supresión llega
+por la LGPD, de aplicación general**, y el sector eléctrico la activa en cuanto
+trata datos personales de facturación y de generación distribuida.
+
+🥇 **Y el caso de uso apareció solo: la prensa sectorial brasileña documenta
+DATOS DE FACTURACIÓN DEL SECTOR ELÉCTRICO EXPUESTOS.** Es, exactamente, el
+riesgo que el § 9 alemán gestiona con plazos y custodio nombrado. ⚠️ **Fuente
+secundaria (prensa sectorial); no se ha verificado el incidente en fuente
+primaria ni en autoridad de control (`G50-8`).** **No puede ir a material de
+cliente como hecho verificado.**
+
+**Marco regulatorio reciente (secundario):** la Ley **15.269/2025** fijó
+directrices para el almacenamiento de electricidad, y la **ANEEL** lo reguló en
+2026 por las **Resoluciones Normativas 1.161/2026** (almacenamiento autónomo) y
+**1.162/2026** (asociado a generación). ⚠️ **El registro primario de CONTRAN /
+ANEEL sigue inalcanzable desde esta sesión** — tercer pase consecutivo
+(`G50-3`).
+
+**Mercado (secundario):** OLADE estima que la IA llegará a cerca del **5 % del
+consumo eléctrico** de América Latina y el Caribe hacia 2035. Moody's señala a
+**Brasil y Chile** como los mejor posicionados, con la **infraestructura
+energética como principal obstáculo** a la adopción de IA en la región. Las
+distribuidoras ya usan IA para previsión de demanda y operación en tiempo real.
+
+🔧 **Oportunidad concreta, y es distinta de las otras cuatro regiones:** aquí **no
+hay deber sectorial que citar**, así que la `Receta 210` **no se vende como
+cumplimiento registral sino como RESPUESTA A INCIDENTE bajo LGPD**: minimización,
+caducidad por finalidad y traza de acceso sobre datos de facturación.
+📌 **Es la primera vez en la serie que esta KB puede nombrar el disparador de
+compra de LATAM, y no es una norma: es una filtración.**
 
 #### 🆕 Pase 28 (2026-12-02) — LATAM · el hogar protegido: **la titularidad existe por ley y 10,4 M de familias no la reciben — el hueco es de INSCRIPCIÓN, no de modelado**
 
@@ -9512,6 +9768,97 @@ este sector no es confiable y el de adopción sí.**
 
 🔴 **Chile, SÉPTIMO intento fallido** de medir su registro (`G49-8`).
 ### Global
+
+#### Pase 50 (2026-12-15) — lo transversal de la puerta nº 23
+
+**1. La fuente primaria estaba en otro protocolo** (`T372`). 6 de 6 hosts
+normativos rechazados **por política de red**, y el derecho federal alemán
+íntegro legible por `raw.githubusercontent.com`. 🔧 **Cuando un canal lleva 22
+pases fallando, busca qué OTRO canal transporta la misma carga.**
+
+**2. La convergencia mide acuerdo, no vigencia** (`T373`, `T374`). Cuatro espejos
+idénticos byte a byte (**1.744 B / `9ded8835b96f`**) separados por **cinco años**
+de versión. 🔧 **Un espejo es citable porque lleva PROCEDENCIA, no porque
+coincida. Y la clase peligrosa es la INDATADA, no la caducada.**
+
+**3. La supresión registral es un cambio de custodio** (`T375`). 🔧 **Pregunta «¿a
+quién pasa y bajo qué ley?», no «¿cuándo se borra?».** Vale para cualquier
+registro público.
+
+**4. Un limbo sin reloj anula a todos los relojes** (`T376`). 🔧 **Al especificar
+un SLA contra un registro, busca primero la cláusula abierta.**
+
+**5. Un control negativo es del PAR (token, canal)** (`T379`). `chicomoztoc`:
+**0** en repositorios, **954** en código. 🔧 **Sella el canal junto al número.**
+
+**6. «Publica el hash, no el token» corta la serie** (`T380`). `sha256` es de un
+solo sentido ⇒ el control del `pase 49` **no se puede re-medir**. 🔧 **Hash
+público + token en depósito fuera del repo público.** ⚠️ Y la contaminación
+crece: **5 → 7 hits, 7 de 7 en KBs de esta flota, ésta incluida.**
+
+**7. `no licenciable` ≠ `sin licencia`** (`T381`). 🔧 **Tercer estado en la sonda,
+y la pregunta previa: ¿es el contenido COPYRIGHTABLE?**
+
+**8. El canal de búsqueda sirve metadatos que el de recurso niega** (`T382`).
+`repos/{owner}/{repo}` → **403**; `search/repositories q=repo:owner/name` → los
+mismos campos. 🔧 **Prueba ambos y declara cuál respondió.**
+
+**9. Primera puerta con la oferta del lado equivocado** (`T383`). 🔧 **La
+intervención no es construir: es APUNTAR.**
+
+### 🟢 Nominaciones para el `pase 51` y siguientes
+
+El `pase 51` cambia de industria (`enterprise`, índice 11). Lo que sigue vale
+**para quien vuelva a `energy`**; lo transversal se marca como tal.
+
+1. 🥇🥇🥇 **TRANSVERSAL · LA FUENTE PRIMARIA SE BUSCA EN `search/code`, NO EN EL
+   HOST OFICIAL.** 22 pases de `G49-1` se resolvieron con **una** consulta
+   (`"<término> " "<nombre de la norma>"`) que devolvió cinco espejos. 📌 **Toda
+   KB de esta flota con un hueco «sin fuente primaria» debe gastar ESA consulta
+   antes de volver a declarar el hueco.** Y el precio es un `MirrorGate`:
+   **procedencia antes que coincidencia**.
+2. 🥇🥇🥇 **TRANSVERSAL · SELLA EL CANAL JUNTO AL NÚMERO.** `T371` (una
+   predicción, una afirmación) reapareció **un día después, en otra KB, sobre
+   otra magnitud**: `chicomoztoc` es 0 y 954 a la vez. **El defecto es
+   sistémico.** 📌 **Ninguna cifra de esta flota debería publicarse sin el
+   endpoint que la produjo en la misma línea.**
+3. 🥇🥇 **TRANSVERSAL · ARREGLA EL DEPÓSITO DE CONTROLES.** La regla del `pase 49`
+   (hash sí, token no) es correcta **y cortó la serie temporal**. 📌 **Hash en el
+   repo público + token en depósito privado, o derivación con clave
+   recomputable.** Sin eso, cada pase estrena control y no hay serie.
+4. 🥇🥇 **`energy` · LA PUERTA Nº 24 SALE DE `G50-4` Y ESTÁ LIMPIA: EL PLAZO DE
+   GUARDA DEL DATO MEDIDO, QUE ES OTRO EJE QUE EL DEL ASIENTO.** Este pase midió
+   el **asiento** (§ 9 MaStRV: 3 / 24 / 6 meses) y **tropezó** con el **dato
+   medido** (7 años en Irlanda, 5 en National Grid, 13 meses en contador, «precio
+   + 2 años» en SPEN). **Son dos regímenes distintos sobre el mismo sujeto y esta
+   KB los ha mezclado en una sola frase.** Vocabulario de arranque: `metering
+   code`, `consumption data`, `price control period`, `half-hourly data`.
+5. 🥇🥇 **`energy` · `G49-7` CUMPLE CUARTO PASE Y HAY QUE CAMBIAR DE MÉTODO.**
+   Prometido tres veces por **ejecución** de `open-MaStR`, que esta flota **no
+   hace** (política, 18 pases). 📌 **Nomínese como DESCARGA DEL VOLCADO + lector
+   propio, y pídase el PERMISO DE RED para el host del volcado ANTES de empezar.
+   Si no se concede, CIÉRRESE el hueco como no medible en este entorno** en vez
+   de heredarlo un quinto pase.
+6. 🥇 **`energy` · LEER LOS DOS `LICENSE` DE LOS ESPEJOS** (`G50-1`): 1.211 B en
+   `bundestag/gesetze` y 677 B en `legalize-dev/legalize-de`. **Decide si el
+   tercer estado `no licenciable` aplica al texto, al aparato, o a ambos.** Es
+   una descarga y un `sha256`.
+7. 🔵 **`energy` · Huecos abiertos y ya especificados**, por coste: **`G50-5`**
+   (fecha de las órdenes FERC, dos fuentes en conflicto — **no citable**);
+   **`G50-8`** (filtración de facturación en Brasil, sin verificar en primaria);
+   **`G50-6`** (fechas del AI Act, heredado y **tercera KB** que lo registra);
+   **`G50-2`** (normalizador MIT de `automotive` **no ejecutado** aquí: el ancla
+   de 1.032 B no se confirma ni se niega); **`G50-7`** (China séptimo pase, India
+   y Sudáfrica sin tocar); **`G49-2`** (Austria, segundo pase); **`G49-9`**
+   (proveedor COMERCIAL de sincronización registral, **nadie lo ha buscado
+   todavía y cambia la propuesta entera**).
+8. 🔴 **TRANSVERSAL · EL CANAL TIENE SEIS MODOS DE FALLO** (`T368` + `T382`).
+   Nuevo: **`REPO_FUERA_DE_ALCANCE`** (`repos/{owner}/{repo}` → 403 fuera de
+   `gmilano/*`). Y **`HOST_NO_RESUELVE` se renombra a `HOST_NO_PERMITIDO`**
+   (`R50-1`): el proxy dice literalmente *«this session's network settings don't
+   allow this host»*. **Un `ENOTFOUND` era el síntoma, no la causa.**
+9. 🔵 **`energy` · El ordinal local funciona.** `pase 50`, `compose/code/p50-*`,
+   cero colisiones, cero `git clone` pagados. **Se mantiene.**
 
 #### 🆕 Pase 28 (2026-12-02) — Global · el hogar protegido: **la capa que corta está ingenierizada y no se puede tomar; la que protege no está construida**
 

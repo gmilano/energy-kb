@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -7603,3 +7603,154 @@ traza de auditoría en `services/einsd/`, **empujada hoy**).
    nombres: falla por doble nombre, por minúsculas y por rama (`T366`).
 9. ⚠️ **No automatizar la salida hacia un regulador.** En EE. UU. el canal es un
    correo a una persona (`Receta 208`).
+
+---
+
+## Recetas del pase 50 (2026-12-15) — la puerta nº 23: retención, supresión y custodia
+
+### Regla de arquitectura nueva que este plano impone a todas las recetas
+
+**La supresión registral no destruye: entrega.** (§ 9(5) MaStRV → Bundesarchiv,
+§ 5 Abs. 3 S. 5 BArchG.) Por tanto **ninguna receta de este plano puede modelar
+el borrado como un `DELETE`**:
+
+```
+[Asiento registral vivo]
+        │  vence el plazo (3 / 24 / 6 meses, o NUNCA si § 9(3) aplica)
+        ▼
+[OFERTA DE ENTREGA al archivo]  ←── obligatoria, PREVIA, y es un ACTO
+        │
+        ├─ aceptada → [custodia del Bundesarchiv, permanente por ley]
+        └─ rechazada → [supresión efectiva]
+```
+
+🔴 **Una receta que implemente `DELETE` directo es incorrecta en derecho alemán,
+y el error es invisible en pruebas** porque el resultado observable (el dato ya
+no está en el registro) es idéntico.
+
+---
+
+### Receta 210 — Apuntar `databunker` al registro: la intervención mínima de la puerta nº 23
+
+**El problema, medido:** la capa de supresión existe, es MIT, tiene 1.501 ★ y
+**cero de su código sabe qué es un contador**
+(`repo:securitybunker/databunker "smart meter"` → **0**).
+
+**Componentes, todos verificados en este pase:**
+
+| Pieza | Repo | Licencia | Papel |
+|---|---|---|---|
+| Almacén con caducidad | [securitybunker/databunker](https://github.com/securitybunker/databunker) | **MIT** (1.078 B `e0a47de1312e`) | Guarda el sujeto, caduca, borra con traza |
+| Texto del deber | [Gesetze-fuer-KI/bundesrecht](https://github.com/Gesetze-fuer-KI/bundesrecht) | 🆕 **no licenciable** (§ 5 UrhG) | **El § 9 MaStRV como DATO versionado** |
+| Gate de procedencia | `compose/code/p50-provenance-gate/` | propio | Decide si el texto citado es CITABLE |
+| Consulta al registro | [supernova1963/eedc-homeassistant](https://github.com/supernova1963/eedc-homeassistant) | **MIT** (1.070 B `d4885554b39c`) | Ya sabe leer el MaStR |
+
+**Cableado:**
+
+```
+raw.githubusercontent.com/Gesetze-fuer-KI/bundesrecht/main/ma/mastrv.md
+        │  (una descarga, versionada, SIN red en runtime)
+        ▼
+  p50-provenance-gate.MirrorGate        ← ¿quelle? ¿doknr? ¿stand == vigente?
+        │  CITABLE
+        ▼
+  p50-provenance-gate.RetentionRegime   ← 3 relojes + 1 limbo abierto
+        │  slo_months() == None  ⇒  NO prometer SLA
+        ▼
+  databunker  (retención por sujeto)    ← plazo POR LIMBO, no global
+        │
+        ▼
+  hook de ENTREGA al archivo            ← obligatorio ANTES del borrado
+```
+
+🔧 **Lo que hay que escribir de verdad son dos cosas pequeñas:** el mapeo
+`limbo → plazo` (cuatro filas) y el **hook de entrega**. Todo lo demás existe.
+📌 **Semanas, no meses** — y es la intervención «más pequeña de valor más alto»
+que el `pase 49` describió, ahora con las piezas nombradas.
+
+⚠️ **Lo que esta receta NO puede prometer: un SLA.** `§ 9(3)` liga la
+conservación a la *necesidad* de vigilancia y estadística, sin plazo. **Toda
+propuesta que ponga un número de meses en el contrato para ese limbo está
+inventando.**
+
+---
+
+### Receta 211 — Gate de citabilidad para cualquier material normativo
+
+**Para quien reutilice esto fuera de energía.** El patrón vale para todo texto
+oficial espejado en GitHub, no sólo el alemán.
+
+```
+1. localiza espejos        gh api -X GET search/code -f q='"<término de la norma>" "<nombre de la norma>"'
+2. resuelve la rama        git ls-remote --symref https://github.com/<owner>/<repo> HEAD
+3. trae el precepto        curl -s https://raw.githubusercontent.com/<owner>/<repo>/<rama>/<ruta>
+4. NORMALIZA               quitar <!-- -->, desescapar \. , colapsar espacio
+5. compara digests         ¿convergen?  -> detecta DIVERGENCIA, nada más
+6. LEE EL SELLO            quelle / doknr / stand   -> esto es lo que decide
+7. veredicto               CITABLE | STALE | UNDATED | NO_PROVENANCE
+```
+
+🔴 **El paso 5 NO autoriza a citar. El paso 6 sí.** Saltarse el 6 porque el 5
+salió limpio es el error exacto que este pase estuvo a un párrafo de publicar:
+cuatro espejos idénticos, uno de ellos **cinco años caducado**.
+
+⇒ 📌 **Y la regla de reporte: un espejo `UNDATED` se reporta APARTE de los
+caducados.** `bundestag/gesetze` está obsoleto y lo dice; `kmein/gesetze` no
+tiene con qué decirlo. Mezclarlos en un cubo «dudosos» pierde justo la
+distinción que importa.
+
+Implementado y probado: `compose/code/p50-provenance-gate/` — **48 aserciones,
+`exit 0`, sin red**, con el § 9 real de cuatro espejos como `fixtures/`.
+
+---
+
+### Receta 212 — Sonda de licencias de 14 nombres con TERCER estado
+
+**Corrección obligatoria a las recetas de los pases 47-49.** La sonda devolvía
+`con licencia` / `sin licencia` y metía en el segundo cubo dos cosas opuestas:
+
+```python
+def licence_state(repo, branch):
+    hit = probe_14_names(repo, branch)          # case-insensitive
+    if hit:
+        return "con licencia", read_bytes(hit)
+    if is_official_work(repo):                  # <-- EL PASO NUEVO
+        return "no licenciable", "§ 5 UrhG / dominio público por ley"
+    return "sin licencia", None
+```
+
+**`is_official_work` se decide por CONTENIDO, no por nombre de repo:** ley,
+jurisprudencia, boletín oficial o norma publicada por un Estado. Señal barata y
+medida en este pase: `"amtliche Werke"` ×2 en `bundestag/gesetze`, `UrhG` ×8 en
+`Gesetze-fuer-KI/bundesrecht` — **los propios espejos lo explican**.
+
+🥇 **Por qué importa en una propuesta: el error va en dirección PESIMISTA.** Sin
+el tercer estado, la sonda hace descartar el corpus normativo íntegro de un país
+como «sin licencia», cuando es **el material más libre del repositorio**.
+
+⚠️ **Límite declarado:** `§ 5 UrhG` cubre el **texto de la ley**, no
+necesariamente el **aparato del espejo** (estructura, `doknr`, scripts de build).
+Dos de los cinco espejos sí traen `LICENSE` (1.211 B y 677 B), presumiblemente
+para su propio aparato. **Contenido no leído: `G50-1`.**
+
+---
+
+### Receta 213 — Obtener metadatos de repo cuando `repos/{owner}/{repo}` da 403
+
+**Modo de fallo nuevo de este pase** (`REPO_FUERA_DE_ALCANCE`, `T382`): el
+endpoint de recurso está limitado al ámbito `gmilano/*`.
+
+```bash
+# ROTO en esta sesión para repos de terceros:
+gh api repos/OWNER/NAME                       # -> HTTP 403
+
+# FUNCIONA y devuelve los mismos campos:
+gh api -X GET search/repositories -f q="repo:OWNER/NAME" -f per_page=1 \
+  --jq '.items[] | "\(.stargazers_count)★ \(.license.spdx_id // "none") \(.pushed_at[0:10])"'
+```
+
+📌 **Esta KB declara en la cabecera de cuatro ficheros haber verificado `★`,
+`license.spdx_id` y `pushed_at` «contra la GitHub REST API». Durante este pase
+ese endpoint concreto estuvo cerrado y la verificación se hizo por el canal de
+búsqueda.** Queda dicho para que nadie lea esas cabeceras como si el canal
+fuese el mismo. 🔧 **Prueba los dos canales y declara cuál respondió.**

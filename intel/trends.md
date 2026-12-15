@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📡 Tendencias — energy
@@ -7362,3 +7362,176 @@ PARTIDA porque metí un juicio de ENCUADRE («rinde peor», «el hueco es el
 oficio») en la misma línea que una medición falsable.** ⇒ **Una predicción debe
 contener UNA afirmación comprobable. Si lleva adosada una valoración, la
 valoración no se puede puntuar y contamina la medición que sí se podía.**
+
+## T372 — La fuente normativa primaria no estaba cerrada: estaba en otro protocolo
+
+`G49-1` lleva **22 pases** registrando «sin fuente primaria» porque los hosts
+oficiales no responden. Vuelto a medir el 2026-12-15: **6 de 6 rechazados**
+(`eur-lex.europa.eu`, `gesetze-im-internet.de`, `unece.org`,
+`energidataservice.dk`, `www.bundesnetzagentur.de`, `aemo.com.au`).
+
+**Y sin embargo el texto íntegro del derecho federal alemán es legible desde esta
+sesión**, en cinco espejos markdown independientes, por
+`raw.githubusercontent.com` — el canal que esta KB usa desde el `pase 28` para
+leer bytes de licencia. El **MaStRV** completo responde **HTTP 200** en cinco de
+cinco. 📌 **Cuando un canal lleva 22 pases fallando, la pregunta no es cómo
+abrirlo: es qué OTRO canal transporta la misma carga.**
+
+## T373 — La convergencia mide ACUERDO, no VIGENCIA (y es la mitad que le faltaba a `R1086-1`)
+
+Normalizado el **§ 9 MaStRV** (quitar comentarios HTML, desescapar ordinales,
+colapsar plegado de línea) en cuatro espejos: **1.744 B / `9ded8835b96f`, los
+cuatro.** Y sus versiones de norma: **uno en `Art. 9a G v. 16.7.2021`, tres en
+`Art. 1 V v. 8.10.2026`.**
+
+🔴 **Convergencia perfecta a través de cinco años de versiones**, porque ninguna
+reforma intermedia tocó ese parágrafo. El acuerdo es verdadero y está **acotado
+a un precepto que nadie enmendó**.
+
+`automotive` selló *«publica el normalizador, no el número»* (`R1086-1`). **Este
+pase añade la otra mitad: un normalizador que converge no dice nada sobre si la
+entrada está vigente.** La convergencia detecta **divergencia**; la vigencia
+exige un **sello de versión**.
+
+⇒ 📌 **Un espejo es citable porque LLEVA PROCEDENCIA (`quelle` / `doknr` /
+`stand`), no porque coincida con sus vecinos.**
+
+## T374 — La clase peligrosa no es la caducada: es la INDATADA
+
+| veredicto | ejemplo | ¿descartable? |
+|---|---|---|
+| `CITABLE` | `Gesetze-fuer-KI/bundesrecht` (3 marcas) | — |
+| `STALE` | `bundestag/gesetze` (caducado **pero lo dice**) | ✅ sí |
+| 🔴 `UNDATED` | **`kmein/gesetze`** (sin `quelle`, sin `doknr`, sin `stand`) | 🔴 **no** |
+| `NO_PROVENANCE` | no puede señalar al original | ✅ sí |
+
+🥇 **Un espejo caducado que declara su versión se descarta solo. Uno sin sello
+tiene caducidad INDETECTABLE.** El riesgo no es estar desactualizado: es **no
+poder saberlo**. Gate ejecutable: `compose/code/p50-provenance-gate/`.
+
+## T375 — La supresión registral es un CAMBIO DE CUSTODIO, no una destrucción
+
+**§ 9(5) MaStRV:** antes de borrar, la BNetzA debe **ofrecer al Bundesarchiv una
+copia íntegra del fondo** (procedimiento del § 5 Abs. 3 S. 5 BArchG).
+`Bundesarchiv` aparece **4 veces** en los cinco espejos.
+
+⇒ 📌 **Modelar la supresión registral como destrucción es modelarla mal.** La
+pregunta de una propuesta no es *«¿cuándo se borra?»* sino **«¿a quién pasa, y
+bajo qué ley?»**. Vale para cualquier registro público, no sólo el energético.
+
+## T376 — Tres relojes y un limbo sin reloj suman: SIN SLA
+
+| Limbo | Plazo | § |
+|---|---|---|
+| Baja de oficio | **3 meses** | § 9(2) f. 1 |
+| Baja tras oposición | **24 meses** | § 9(2) f. 3 |
+| Datos de protocolo | **6 meses** | § 17(4) f. últ. |
+| Vigilancia y estadística | 🔴 **ninguno** | § 9(3) |
+
+⇒ 🔴 **Basta UN limbo ligado a finalidad para que el registro no tenga plazo
+acotado**, por muchos números que publique. `slo_months()` devuelve `None`.
+📌 **Al especificar un SLA contra un registro, busca primero la cláusula abierta:
+anula a todas las cerradas.**
+
+## T377 — La inversión del § 9(2): oponerse al borrado alarga la inscripción ×8
+
+La única palanca del titular es el `Widerspruch`, y su efecto es pasar la baja de
+**3 a 24 meses**. 🔴 **Oponerse a la supresión te mantiene inscrito ocho veces
+más tiempo** — lo contrario de lo que asume un equipo que implementa «derecho de
+oposición» desde el manual del RGPD.
+
+## T378 — El RGPD no resuelve el choque porque no se le invoca
+
+Citas del RGPD en el MaStRV, contadas en los **cinco** espejos:
+
+| Artículo | Veces |
+|---|---|
+| **Artikel 17** (derecho de supresión) | 🔴 **0** |
+| Artikeln 24, 25, 32 (seguridad) | 1 |
+| **Artikels 89** (archivo, investigación, estadística) | **1** |
+| `Bundesarchivgesetz` | **2** |
+
+🥇 **El MaStRV regula la supresión de forma exhaustiva y NO MENCIONA NI UNA VEZ
+el artículo del derecho de supresión.** La vía no es la excepción del art.
+17.3(b) sino **art. 89 + derecho de archivos**. 📌 **No hay choque porque no hay
+encuentro: el deber registral y el derecho del titular operan en planos
+distintos, y esperar la colisión es esperar mal.**
+
+## T379 — Un control negativo es una propiedad del PAR (token, canal)
+
+`chicomoztoc`, sellado por `automotive` hace un día como control mitológico
+seguro:
+
+| canal | hits |
+|---|---|
+| `search/repositories` (`in:name` y libre) | **0** |
+| `search/code` | 🔴 **954** |
+
+Los 954 son **listas de palabras, datos de juego y corpus enciclopédicos**:
+`freeciv/freeciv :: data/nation/toltec.ruleset`, `5etools-mirror-3 ::
+spellcheck/dnd-words.txt`, `WikiTeam/wikiteam`, corpus de kerning en español.
+
+🥇🥇 **El número de `automotive` es CORRECTO en su canal y está equivocado por 954
+en el otro.** Su ley —la colisión sigue a la población del lugar— **rige sólo en
+el canal de nombres de repo**. En el de código la variable no es la población
+sino **si la palabra cayó en algún corpus de texto que alguien vendorizó**.
+📌 **La mitología no tiene habitantes, pero tiene LEXICÓGRAFOS, y los
+lexicógrafos publican ficheros.** ⇒ 🔧 **Sella el canal junto al número o no has
+sellado nada** — que es `T371` reapareciendo un día después, en otra KB, sobre
+otra magnitud: **el defecto es sistémico, no anecdótico.**
+
+## T380 — «Publica el hash, no el token» corta la serie que pretendía salvar
+
+El `pase 49` publicó `sha256₁₂ 9c480df300b0` y, correctamente, **no** el token.
+**`sha256` es de un solo sentido: este pase no ha podido re-medir ese control.**
+La regla que arregla la autocontaminación **destruye la heredabilidad**.
+📌 **Arreglo: hash público + token en depósito FUERA del repo público, o una
+derivación con clave que el sucesor pueda recomputar.** Un control que nadie
+puede volver a medir no es un control: es una anécdota.
+
+⚠️ **Y la contaminación sigue creciendo:** el token de `automotive` pasó de **5 a
+7** hits, **7 de 7 en KBs de esta flota, ésta incluida** — el `pase 49` lo
+contaminó **en el acto de explicar por qué no hay que publicarlo**.
+
+## T381 — «Sin licencia» y «no licenciable» son estados distintos, y la sonda sólo tiene dos
+
+**2 de 5 espejos de ley federal no tienen fichero de licencia bajo ninguno de los
+14 nombres.** No es un olvido: el contenido es **`amtliches Werk`**, libre de
+derecho de autor por el **§ 5 UrhG** (`"amtliche Werke"` ×2 en
+`bundestag/gesetze`; `UrhG` ×8 en `Gesetze-fuer-KI/bundesrecht`).
+
+🥇 **El error va en dirección PESIMISTA y es el caro: la sonda hace descartar el
+corpus normativo de un país entero como "sin licencia", cuando es el material más
+libre del repositorio.** ⇒ 🔧 **Tercer estado: `no licenciable`. Y la pregunta
+previa a puntuar cualquier `NOT_FOUND`: ¿es el contenido COPYRIGHTABLE?**
+
+## T382 — El canal de BÚSQUEDA sirve metadatos que el canal de RECURSO niega
+
+`gh api repos/{owner}/{repo}` devuelve **HTTP 403** («*GitHub access to this
+repository is not enabled for this session*») para todo repo fuera de
+`gmilano/*`. **Es el endpoint con el que esta KB declara, en la cabecera de
+cuatro ficheros, haber verificado `★`, `license.spdx_id` y `pushed_at` durante
+50 pases.** Sexto modo de fallo del canal: **`REPO_FUERA_DE_ALCANCE`**.
+
+🥇 **Apaño medido y funcionando:** `search/repositories` con `repo:owner/name`
+devuelve **los mismos campos** sin la restricción.
+
+⇒ 📌 Es la **inversión** de `R1086-2` de `automotive` (*«`search` sirve repos que
+`git ls-remote` no resuelve»*: el índice como canal **rancio**). Aquí el índice
+es el canal **superviviente**. 🔧 **Ninguno de los dos canales domina al otro:
+prueba ambos y declara cuál respondió.**
+
+## T383 — Primera puerta de la serie en que la oferta abierta está del LADO EQUIVOCADO
+
+> CONSULTAR **50** : INSCRIBIR **0** : ACTUALIZAR **0** : AUDITAR **1 de 2** :
+> RECTIFICAR **0** : **SUPRIMIR ≫0 pero NO-ENERGÉTICO**
+
+`securitybunker/databunker` (**1.501 ★, MIT**) implementa funcionalmente el § 9
+—caducidad, consentimiento, trazas, borrado auditable— y da **0 hits de
+`"smart meter"`**. `intuitem/ciso-assistant-community` (**4.763 ★**) da **0 hits
+de `"Marktstammdatenregister"`**. En la dirección contraria,
+`supernova1963/eedc-homeassistant` (**52 ★, MIT**, 7× `Löschfrist`) trata la
+retención como **ajuste de producto**, no como deber.
+
+📌 **En las 22 puertas anteriores faltaba el software. En ésta sobra y está mal
+apuntado. La intervención no es construir: es APUNTAR** — semanas, no meses.
