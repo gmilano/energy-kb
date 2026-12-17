@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -9,6 +9,48 @@ updated: 2026-12-15
 > Plataformas verticales reales y funcionales, customizables con una capa agéntica arriba.
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
+
+## El vertical de la prueba de medida: **no existe, y lo que más se le parece no es del sector** (añadido en el pase 51, 2026-12-17)
+
+**Plano:** la **puerta nº 24**. Buscado el vertical completo —un sistema que un
+operador de punto de recarga o una comercializadora pueda desplegar para
+producir, firmar, verificar y archivar lecturas legalmente válidas— **no existe
+como producto abierto**. Lo que hay son **dos mitades que no se tocan**.
+
+### Lo que SÍ existe, verificado por bytes
+
+| Plataforma | Repo | Licencia (byte-read) | ★ | Rama | Qué cubre del deber | Qué NO cubre |
+|---|---|---|---|---|---|---|
+| **SteVe** | [`steve-community/steve`](https://github.com/steve-community/steve) | **GPL-3.0** | 1.160 | `master` | Backend OCPP 1.6/2.x; desde el PR #2166 (mergeado **2026-11-10**) **verifica firmas OCMF y emite el XML de S.A.F.E.** | **La validación completa**: lo dice él mismo — *«we do only partial checks»* |
+| **Chargy** | [`OpenChargingCloud/ChargyDesktopApp`](https://github.com/OpenChargingCloud/ChargyDesktopApp) | **AGPL-3.0** | 11 | `master` | Verificación de extremo para el **consumidor**: escritorio, móvil y web; OCMF v1.1-v1.4 | Es cliente, no plataforma: no gestiona el parque ni factura |
+| **evcc** | [`evcc-io/evcc`](https://github.com/evcc-io/evcc) | **MIT** (1.090 B `c2c931924d5e`) | 7.743 | `master` | Gestión y carga inteligente; **el repo más estrellado del plano** | No es un sistema de medida legal ni pretende serlo |
+| **Apache OFBiz** | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** (11.906 B) | 1.186 | 🔴 `trunk` | ERP/CRM: contabilidad, catálogo, CRM, facturación | **Nada específico de utility**: no conoce kWh, tarifa ni contador |
+| **OpenMeter** | [`openmeterio/openmeter`](https://github.com/openmeterio/openmeter) | **Apache-2.0** (11.358 B) | 2.499 | `main` | Medición de uso → facturación por consumo | Está pensado para SaaS/API, **no para metrología legal** |
+
+### 🔴 El hueco, dicho con precisión
+
+Buscado el equivalente energético de lo que **Odoo** es a ERP u **OpenMRS** a
+salud —una plataforma de **utility billing** abierta y permisiva—, el resultado
+es: **no hay ningún sistema MIT/Apache que cubra ERP + CRM + facturación de
+utility a la vez.** Lo más cercano son piezas sueltas, y las verticales de ERP
+que sí existen son **copyleft**: Dolibarr (GPLv3), Axelor (AGPLv3), Odoo
+Community (LGPL). **BillRun** se presenta como BSS abierto de telecom, con
+licencia no declarada en las fuentes consultadas.
+
+📌 **La zona de aterrizaje honesta**, y es la misma forma que el `pase 26`
+encontró para el OMS: **OFBiz (Apache-2.0) como sustrato de cliente/contrato +
+OpenMeter (Apache-2.0) como motor de consumo + una capa propia de medida legal
+encima.** Las dos bases son permisivas, las dos se empujaron **hoy**, y **ninguna
+de las dos sabe nada del deber** — que es precisamente lo facturable.
+
+### 🥇 Y la mitad que ningún vertical del sector cubre
+
+**Ninguna** de las cinco plataformas gestiona el **ciclo de vida de la
+Eichfrist**: qué aparato vence cuándo, qué lote se somete a muestreo estadístico
+del **§ 35 MessEV**, qué registros de intervención hay que conservar y durante
+cuánto (**§ 31(2) Nr. 4 MessEG**). ⇒ **Es un vertical ausente con deber
+exigible, calendario legal y aritmética propia** — exactamente el perfil que esta
+KB viene llamando «encargo pequeño, honesto y defendible». `Receta 214`.
 
 ## El vertical del hogar protegido: **la facturación modela el dinero y el ticket, nunca a la persona protegida** (añadido en el pase 28, 2026-12-02)
 

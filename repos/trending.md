@@ -1,13 +1,107 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-17 — pase 51 (**la sonda de licencias gana sus causas nº 5 y nº 6 en el mismo plano y la misma organización, y apuntan en direcciones opuestas: una CITA la concesión y la otra la ESCONDE DENTRO del artefacto. El `pase 50` dijo que la sonda necesita un TERCER estado; hacen falta DOS más, y uno no es estado del repo sino del ENTREGABLE**)
+
+### 🥇🥇🥇 Causa nº 5 — `GRANT_BY_REFERENCE`: el `LICENSE` no contiene la licencia, la cita
+
+`SAFE-eV/transparenzsoftware`, campo de la API **`NOASSERTION`**, fichero
+`LICENSE` de **673 B** (`sha256₁₂ f28621746ab3`): la **cabecera** de Apache-2.0
+—la que va al principio de un fichero de código— más la **URL** del texto. La
+concesión es **Apache-2.0** y se lee en palabras llanas.
+
+🔴 **Por qué rompe el instrumento central de esta KB.** Desde el `pase 28`,
+`NOASSERTION` se resuelve **comparando bytes contra el canónico**. El `pase 45`
+de `automotive` (causa nº 10 de su serie) vio el canónico **íntegro con 324 B de
+título delante**: normalizar espacios lo rescataba. **Aquí no hay nada que
+rescatar.** Los 673 B **no son un texto truncado: son una cita.** El arnés de
+`compose/code/p51-metrology-gate/` lo fija:
+
+```
+check("la cita NO es el canónico", normalise(cita) == normalise(canon), False)
+check("y ni normalizada se acerca", len(normalise(cita))*4 < len(normalise(canon)), True)
+```
+
+⚠️ **Polaridad: CONSERVADORA.** Infra-declara una concesión **real** ⇒ cuesta
+**OPORTUNIDAD, no riesgo**. Misma dirección que la causa nº 4 del `pase 50`.
+
+### 🥇🥇🥇 Causa nº 6 — `NO_DERIVATIVES`: la concesión vive DENTRO del artefacto, y prohíbe
+
+`SAFE-eV/OCMF-Open-Charge-Metering-Format`: **10 rutas de licencia probadas,
+10 × HTTP 404**; `README.md` de **674 B leído entero, sin una palabra de
+licencia ni copyright**. `search/code` da **un** acierto de `license` en todo el
+repo, y está en `OCMF-en.md`, bajo un encabezado `### License`:
+
+> *«This document is licensed under the Creative Commons
+> Attribution-NoDerivatives 4.0 International Public License»*
+
+⇒ **Hay concesión, es válida, y prohíbe exactamente la obra derivada.**
+
+🔴 **Y aquí la sonda no es conservadora: es CIEGA A UNA DIMENSIÓN.** «Sin
+licencia» y «licencia que permite usar pero no adaptar» **no son el mismo
+veredicto**, y la salida de dos estados no puede expresar ninguno de los dos.
+El `pase 50` concluyó que hacía falta un **tercer** estado (`NOT_LICENSABLE`,
+*amtliches Werk*). Este pase añade el **cuarto**:
+**concedido-pero-no-adaptable**.
+
+📌 **La tesis, fijada en un solo aserto del arnés:**
+
+```
+check("un byte, dos veredictos", (g.may_use(), g.may_adapt_and_redistribute()), (True, False))
+```
+
+**Un veredicto de licencia no es propiedad del repo: es propiedad del PAR
+*(repo, uso pretendido)*.** Es la misma forma que `T379` del `pase 50` —*un
+control negativo es propiedad del par (token, canal)*— aplicada a otra cosa.
+**Dos pases seguidos descubriendo que un veredicto que esta casa trataba como
+escalar es en realidad una función de dos argumentos.**
+
+### ⚠️ Un tercer desacuerdo, medido y NO explicado
+
+`ChargePi/ocmf-go`: la API devuelve **`license: null`** y `LICENSE.md` contiene
+**MIT íntegro** (1.056 B `75486ea0af93`). Lo único llamativo del fichero es que
+la línea de copyright es `Copyright (c) 2024` **sin titular nombrado**.
+🔴 **No lo declaro como causa nº 7: no puedo ejecutar el clasificador de GitHub
+para probar el mecanismo.** Se publica **el hecho medido** (campo nulo, fichero
+MIT) y **la hipótesis sin confirmar**, separados. `G51-3`.
+
+### Repos del plano verificados esta semana
+
+| Repo | Campo API | **Leído por bytes** | ¿Coinciden? |
+|---|---|---|---|
+| `SAFE-eV/transparenzsoftware` | `NOASSERTION` | **Apache-2.0** (673 B, por referencia) | 🔴 **no** |
+| `SAFE-eV/OCMF-…-Format` | *(sin licencia)* | **CC BY-ND 4.0** (dentro de `OCMF-en.md`) | 🔴 **no** |
+| `ChargePi/ocmf-go` | `null` | **MIT** (1.056 B) | 🔴 **no** |
+| `UtilitechAS/amsreader-firmware` | `NOASSERTION` | **Fair Source v0.9** (1.905 B) — **no es open source** | 🟡 el campo acierta en «no es estándar» |
+| `hupe1980/emob` | `Apache-2.0` | **MIT + Apache-2.0** (doble, convención Rust) | 🟡 **resume, no miente** (causa del `pase 49`) |
+| `BSVKey/ocmf-kit` | `Apache-2.0` | **Apache-2.0** (11.360 B) | 🟢 sí |
+| `road-labs/ocmf-js` | `MIT` | **MIT** (1.073 B) | 🟢 sí |
+| `apache/ofbiz-framework` | `Apache-2.0` | **Apache-2.0** (11.906 B) | 🟢 sí |
+| `openmeterio/openmeter` | `Apache-2.0` | **Apache-2.0** (11.358 B) | 🟢 sí |
+| `EquipoAnaliticaXM/API_XM` | `MIT` | **MIT** (1.071 B, *XM S.A. E.S.P.*) | 🟢 sí |
+
+> **Tres desacuerdos de diez, y los tres en la dirección que cuesta oportunidad.**
+> 🔴 **Y los dos peores están en la MISMA organización, el mismo plano y el mismo
+> día**: `SAFE-eV` publica el verificador y el formato, y **la sonda se equivoca
+> con los dos, en sentidos contrarios.**
+
+### 🔴 Séptimo modo de fallo del canal, y amplía el del `pase 50`
+
+El `pase 50` registró `REPO_FUERA_DE_ALCANCE`: `repos/{owner}/{repo}` devuelve
+**403** fuera de `gmilano/*`. Medido hoy: **el 403 alcanza también a las
+subrutas** — `repos/{owner}/{repo}/contents` falla igual. ⇒ **No hay manera de
+ENUMERAR el árbol de un repo de tercero por la API.** La enumeración se hace con
+`search/code` + `repo:` y con sondeo de rutas en `raw.githubusercontent.com`,
+que es exactamente lo que hizo la causa nº 6. **El 404 × 10 no fue pereza: es el
+único censo de árbol disponible.**
 
 ## 2026-12-15 — pase 50 (**la sonda de licencias encuentra su CUARTA causa de fallo y es la primera que NO es un defecto: un espejo de ley federal no tiene fichero de licencia porque la ley NO ES LICENCIABLE — `amtliches Werk`, § 5 UrhG. La sonda necesita un TERCER estado, no dos**)
 

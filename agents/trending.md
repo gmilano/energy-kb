@@ -1,13 +1,107 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-17 — pase 51 (**la novedad de la semana no es un agente: es que el verificador que la ley alemana reconoce SÍ concede Apache-2.0 y el catálogo dice `NOASSERTION`, mientras la ESPECIFICACIÓN que todos implementan concede CC BY-ND — la capa permisiva es el PARSER y la restringida es el JUICIO**)
+
+### 🥇🥇🥇 El hallazgo de la semana: la concesión estaba, y estaba citada en vez de escrita
+
+`SAFE-eV/transparenzsoftware` (35 ★, push 2025-10-28) es el verificador de
+referencia del **Eichrecht** alemán. El campo `license.spdx_id` de la API dice
+**`NOASSERTION`**. Su `LICENSE` son **673 B** (`sha256₁₂ f28621746ab3`) y dicen,
+en palabras llanas:
+
+> `Copyright 2023 S.A.F.E. e.V. … Licensed under the Apache License, Version 2.0`
+> `… You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0`
+
+⇒ **La concesión es Apache-2.0 y el fichero no la CONTIENE: la CITA.** Es la
+**causa nº 5** de desacuerdo de la sonda de esta KB (ver `repos/trending.md`).
+
+🔴 **Y rompe el instrumento central de esta casa de una forma nueva.** Desde el
+`pase 28` resolvemos `NOASSERTION` **comparando bytes** contra el canónico. El
+`pase 45` de `automotive` vio un canónico **con un título de 324 B delante** —
+recuperable normalizando espacios. **Aquí no hay canónico que recuperar:** los
+673 B no son un texto truncado, son **una cita**. El arnés de
+`compose/code/p51-metrology-gate/` lo fija en dos asertos:
+`normalise(cita) != normalise(canónico)`, y la cita es **más de 4× más corta**.
+
+### 🥇🥇🥇 Y la otra mitad, que es la puerta: hay concesión y PROHÍBE adaptar
+
+La especificación **OCMF** —el formato de toda lectura firmada legalmente válida
+en Alemania, el que implementan los seis parsers de abajo— vive en
+`SAFE-eV/OCMF-Open-Charge-Metering-Format` (33 ★, push 2026-10-15, rama
+`master`). **Sin fichero de licencia: 10 rutas probadas, 10 × HTTP 404.** El
+`README` (674 B, leído entero) **no menciona licencia ni copyright.**
+
+**Pero la concesión existe.** Está en el encabezado `### License` de
+`OCMF-en.md` (75.752 B), y dice literalmente:
+
+> *«This document is licensed under the Creative Commons
+> Attribution-NoDerivatives 4.0 International Public License»*
+
+⇒ 🥇 **`CC BY-ND 4.0`: NoDerivatives.** La **causa nº 6**: la licencia vive
+**dentro del artefacto que el repo existe para publicar**, así que los tres
+canales de esta casa la leen como ausencia.
+
+⚖️ **Dicho con precisión, sin exagerarlo.** ND restringe **publicar una versión
+modificada del DOCUMENTO**. **No impide implementar el formato** — por eso
+`ocmf-js`, `ocmf-kit`, `ocmf-go` y `OpenChargeMeteringFormat` existen
+legítimamente con licencia permisiva. Lo que muerde es **adaptar, traducir o
+embeber la especificación** en documentación derivada de un entregable.
+🔴 **Publicado como punto de REVISIÓN LEGAL (`G51-1`), explícitamente NO como
+acusación de infracción a nadie.**
+
+### 📌 La forma de la puerta nº 24, y es nueva en 24 puertas
+
+| Capa de la cadena de prueba | Artefacto | Licencia **leída** | ¿Construible? |
+|---|---|---|---|
+| El **formato** (el criterio) | `SAFE-eV/OCMF-…-Format` | **CC BY-ND 4.0**, dentro del documento | Implementar **sí** · publicar variante **no** |
+| El **verificador de referencia** | `SAFE-eV/transparenzsoftware` | **Apache-2.0 por referencia** (673 B) | **Sí** — pero un filtro automático lo descarta |
+| El **verificador desplegado** | `OpenChargingCloud/Chargy*` (6 repos) | **AGPL-3.0** | Sólo como servicio separado |
+| El **backend CPO** | `steve-community/steve` | **GPL-3.0** | Copyleft, y **devuelve la pregunta legal aguas arriba** |
+| Los **parsers** | `ocmf-js`, `ocmf-kit`, `ocmf-go`, `OpenChargeMeteringFormat`, `emob` | **MIT / Apache-2.0** | **Sí** |
+
+🥇🥇 **La capa permisiva es el PARSER y la restringida es el JUICIO.** Se puede
+leer la lectura firmada con total libertad; **no se puede construir con libertad
+la cosa que DICTAMINA sobre ella.** Las 23 puertas anteriores se abrían con
+dinero, permiso, un recurso o un campo que nadie escribió; **ésta se cierra
+sobre quién puede ADAPTAR EL CRITERIO.**
+
+### 🔴 Y el remate lo pone el propio stack abierto, deliberadamente
+
+El PR **#2166** de `steve-community/steve` (**mergeado el 2026-11-10**) añade
+verificación de OCMF firmado en servidor: parsea OCMF plano, base64 y envuelto
+en JSON de OCPP 2.x, localiza la clave pública, verifica las firmas de inicio y
+fin y **genera un XML de S.A.F.E.** descargable. Y declara: *«We do only partial
+checks/validation»*, dejando la validación completa a **la Transparency Software
+de S.A.F.E.**
+
+⇒ 📌 **La dependencia no es accidental, es ARQUITECTÓNICA: el stack abierto le
+devuelve la pregunta legal al único artefacto cuya especificación es ND.**
+
+### Movimiento real de la semana, medido por `pushed_at`
+
+Los seis repos de **Chargy** se empujaron el **2026-12-16** y `ChargyCore.TS`
+**hoy mismo, 2026-12-17**. `hupe1980/emob` el **2026-12-12**, `evcc-io/evcc`,
+`steve` y `apache/ofbiz-framework` **hoy**. **El plano está vivo**, al contrario
+que el `JRC-FSM` de `automotive` (último push 2021).
+
+### El cero agéntico de ESTE plano, y dónde estaba el que no era cero
+
+`eichrecht agent LLM` → **0**. `MetrologyAgent` → **0**. La capa agéntica de la
+metrología **eléctrica** no existe. La del **término** sí existe y pertenece al
+deber indio de envasados: seis repos, cinco inlicenciables, tabla completa en
+`agents/top.md`. ⚠️ **Un encargo buscado desde un escritorio norteamericano o
+APAC con las palabras `legal metrology` encuentra etiquetado de envases; con
+`eichrecht` encuentra verificación de punto de recarga. Ninguna consulta alcanza
+a la otra.**
 
 ## 2026-12-15 — pase 50 (**la novedad de la semana no es un agente: es que el TEXTO NORMATIVO PRIMARIO alemán está íntegro en GitHub y esta KB lleva 22 pases declarando que no tenía fuente primaria — pero cuatro espejos convergen byte a byte estando en DOS versiones distintas de la ley, así que la convergencia mide ACUERDO y no VIGENCIA**)
 

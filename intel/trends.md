@@ -1,12 +1,135 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📡 Tendencias — energy
 
 > Estado del sector al **2026-11-20**.
+
+## T384 — La frase entrecomillada y la AND-de-palabras no son una jerarquía: son preguntas distintas
+
+`automotive` pase 45 (`N404`) encontró que `repo:esmini/esmini "minimum risk"` daba
+**0** y `repo:esmini/esmini minimum risk` daba **6**, y concluyó: *«el regulador
+escribe PROSA y el programador escribe SÍMBOLOS, así que la frase entrecomillada
+es la forma débil»*.
+
+**Este pase lo midió al revés y en otro plano.** El `pase 26` declaró **cero
+agéntico** en continuidad de suministro con **cinco consultas AND-de-palabras**.
+Re-medido:
+
+| Eje | Consulta | `total_count` | Agénticos del plano |
+|---|---|---|---|
+| **frase entrecomillada** | `"outage management" agent` | **3** | 🥇 **3** |
+| AND-de-palabras | `grid operator copilot LLM` | 0 | 0 |
+| AND-de-palabras | `utility outage chatbot agent` | 0 | 0 |
+| fragmento de símbolo | `OutageManagementSystem` | 1 | 0 (no es agéntico) |
+| fragmento de símbolo | `SAIDI` | **1.154** | 0 (`SaiDict` 1.219 ★, `saidit`, `Saidia`) |
+| fragmento de símbolo | `outage_management` | 283 | 0 nuevos (re-encuentra el ya conocido) |
+
+📌 **Aquí la frase es la forma FUERTE.** ⇒ **`N404` se lee como una jerarquía y
+es una INDEPENDENCIA**: cada forma indexa algo distinto —la frase exige
+adyacencia, la AND exige co-ocurrencia en cualquier campo, el símbolo exige una
+subcadena— y **ninguna domina a las otras.** La regla operativa no es *«usa
+símbolos»*: es **«corre las tres y declara cuál ganó»**.
+
+🔴 **Y la razón por la que esto importa más que un detalle de método:** esta KB
+ha cerrado planos enteros como «cero suministro abierto» midiéndolos con **una
+sola forma**. Cada uno de esos ceros es ahora **sospechoso**, y el `pase 26` es
+el primero que cayó.
+
+## T385 — Un mismo término legal inglés nombra dos deberes sin relación en dos regiones, y cada corpus es invisible al vocabulario del otro
+
+*«Legal metrology»* en la India nombra las **Packaged Commodities Rules**
+(etiquetado de envases y fichas de e-commerce); en Alemania nombra la
+**calibración del contador**. Medido: `"legal metrology"` → **6 repos agénticos,
+los 6 de la lectura india**; `eichrecht` → **14 repos, 10/10 del plano
+eléctrico**, y **cero solapamiento**.
+
+📌 La KB ya tenía `T10` (*«los gaps eran gaps de vocabulario»*), pero aquello era
+**dentro de un idioma** (sinónimos de dominio). Esto es otra cosa: **dos sistemas
+jurídicos usando el MISMO término inglés para deberes distintos.** ⇒ Una consulta
+en el idioma «correcto» no sólo deja fuera un corpus: **devuelve un corpus lleno,
+plausible y equivocado**, que es mucho peor que devolver cero.
+
+## T386 — El riesgo de colisión de un token va con su popularidad como CONCEPTO DE SOFTWARE, no con su longitud
+
+Sellé en el sobre que `pv` sería el token más sucio del censo *porque dos letras
+colisionan por construcción*. **Medido: `pv` 1/10; `grid`, `power` y `red`
+0/10 — las tres, palabras inglesas enteras.**
+
+| Token | Largo | Precisión | Por qué |
+|---|---|---|---|
+| `grid` | 4 | **0/10** | Primitiva de UI de primera clase (`ag-grid`, `handsontable`, `react-grid-layout`) |
+| `power` | 5 | **0/10** | Adjetivo (*powerful*, *powered by*) |
+| `red` | 3 | **0/10** | Prefijo de producto (`redis`, `redux`, `redash`) |
+| `pv` | **2** | **1/10** | Homónimos **nicho**: Proxmox, *page views*, *persistent volume*, 「PV」 japonés |
+| `smart meter` | 11 | 🥇 **9/10** | Dos palabras ⇒ exige adyacencia |
+| `eichrecht` | 9 | 🥇 **10/10** | Término jurídico de un solo sistema |
+
+⇒ **«Corto ⇒ sucio» queda refutado; «palabra común del software ⇒ sucio»
+sobrevive.** Y el corolario operativo: **añadir una palabra al token vale más que
+buscar un token raro** (`smart meter` 9/10 contra `grid` 0/10).
+
+🥇 **Esto afina `T383` y la clase `brand` del `pase 49` de `automotive`**, que ya
+había descubierto que la acuñación de marca no predice nada y que lo que predecía
+era **la rareza de la cadena**. **La rareza no es la longitud: es la ausencia de
+un homónimo POPULAR.**
+
+## T387 — Un veredicto de licencia no es un escalar: es una función de (repo, uso pretendido)
+
+La especificación OCMF está bajo **CC BY-ND 4.0**. Para la pregunta *«¿puedo
+implementar el formato?»* el veredicto es **verde**; para *«¿puedo publicar una
+variante de la especificación?»* es **rojo**. **El mismo byte, dos respuestas.**
+
+⇒ La sonda de dos estados de esta KB (*hay concesión / no hay concesión*) **no
+puede expresar ninguna de las dos**. El `pase 50` ya había añadido un tercer
+estado (`NOT_LICENSABLE`); éste añade el cuarto (`NO_DERIVATIVES`) **y un eje
+nuevo que no es el veredicto sino el CÓMO**: `AS_FULL_TEXT`, `BY_REFERENCE`
+(el fichero cita la licencia), `IN_ARTEFACT` (vive dentro del documento),
+`ABSENT`.
+
+📌 **Es la misma forma que `T379`** (*un control negativo es propiedad del par
+(token, canal)*): **dos pases seguidos descubriendo que algo que esta casa
+trataba como propiedad de un objeto es en realidad una relación entre dos.**
+Implementado y probado: `compose/code/p51-metrology-gate/`, `PASS=32 FAIL=0`.
+
+## T388 — Donde la ley exige un registro verificable nace software abierto; donde exige un certificado, no
+
+Contraste medido en el mismo plano y el mismo día:
+
+| Región | Cómo se prueba la medida | Software abierto del deber |
+|---|---|---|
+| **EMEA** (DE) | **Registro firmado que el cliente verifica** (MessEG/MessEV + OCMF) | **11 repos**: verificador de referencia, 6 de Chargy, 5 parsers |
+| **North America** | **Certificado de laboratorio** (NIST HB 44 § 3.40 + NTEP/CTEP) | **Ninguno del deber.** `C12.19` tenía 2 repos (`pase 39`) |
+
+📌 **Generaliza `T375`/`pase 40`** (*«donde el deber es una etiqueta, no nace
+software abierto, porque no hay infraestructura que operar»*). La forma general:
+**el software abierto de cumplimiento nace cuando el deber obliga a PRODUCIR UN
+ARTEFACTO COMPROBABLE POR UN TERCERO.** Un certificado lo emite un laboratorio
+acreditado y no hay nada que verificar en casa; un registro firmado hay que
+poder comprobarlo, y eso **requiere un verificador que alguien tiene que
+escribir**.
+
+⇒ **Consecuencia de dimensionado, y es la que evita el error más caro del plano:**
+el mismo deber nominal pide **producto de software** en EMEA y **producto de
+servicios con expediente** en North America. **Trasladar la propuesta europea a
+una cuenta norteamericana es sobredimensionamiento**, igual que concluyó el
+`pase 40` con el sustrato Tractus-X.
+
+## T389 — Hay un deber en este plano que el texto plantea como un cálculo estadístico, y es el único en 24 puertas
+
+**§ 35 MessEV**: la autoridad prolonga la Eichfrist de un **lote** de contadores
+*«nach anerkannten statistischen Grundsätzen»*, determinando **tamaño y
+selección aleatoria de la muestra**. Un operador con cientos de miles de
+contadores de 8 años de Eichfrist (Anlage 7 Nr. 6.3 y 6.7) **no los sustituye:
+muestrea**.
+
+📌 **Las 23 puertas anteriores pedían operar un registro, conectar, ensayar,
+reportar o conservar. Ésta pide RESOLVER UN PROBLEMA**, y el entregable —lote,
+dimensionado, muestreo, decisión, expediente defendible— es exactamente lo que un
+estudio sabe construir y un operador no quiere construir. **`Receta 215`.**
 
 ## T1 — La red es el cuello de botella de la IA, no su beneficiaria
 

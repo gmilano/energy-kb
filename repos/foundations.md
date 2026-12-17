@@ -1,13 +1,63 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🏗️ Repos fundacionales — energy
 
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
+
+## La cadena de prueba de la medida legal: diez bases, y la restringida es la que dictamina (añadido en el pase 51, 2026-12-17)
+
+**Plano:** la **puerta nº 24** — el deber de probar que la medida es legalmente
+válida. Todas las licencias de abajo están **leídas por bytes** en
+`raw.githubusercontent.com`, no tomadas del campo de la API, y **la rama por
+defecto se pidió a `search/repositories` ANTES de leer** (deuda 7).
+
+| Nombre | Repo | Licencia (byte-read) | ★ | Rama | push | Región | Para qué sirve |
+|---|---|---|---|---|---|---|---|
+| Transparenzsoftware (S.A.F.E.) | [`SAFE-eV/transparenzsoftware`](https://github.com/SAFE-eV/transparenzsoftware) | **Apache-2.0 POR REFERENCIA** (673 B `f28621746ab3`) | 35 | `main` | 2025-10-28 | EMEA | **El verificador que el Eichrecht reconoce.** La API dice `NOASSERTION`; la concesión es real. |
+| ocmf-kit | [`BSVKey/ocmf-kit`](https://github.com/BSVKey/ocmf-kit) | **Apache-2.0** (11.360 B `6fdf778e3f17`) | 1 | `main` | 2026-10-29 | Global | Genera **y** comprueba lecturas OCMF firmadas; contador de firma simulado y mapeos OCPP 1.6/2.x. **El único que SIMULA el aparato.** |
+| ocmf-js | [`road-labs/ocmf-js`](https://github.com/road-labs/ocmf-js) | **MIT** (1.073 B `7fada97747bc`, Road B.V.) | 3 | `main` | 2026-11-13 | EMEA | Implementación TypeScript/JavaScript de OCMF. |
+| ocmf-go | [`ChargePi/ocmf-go`](https://github.com/ChargePi/ocmf-go) | **MIT** (`LICENSE.md`, 1.056 B `75486ea0af93`) | 3 | `main` | 2026-07-20 | Global | SDK Go de OCMF. ⚠️ **La API dice `NONE` y el fichero dice MIT.** |
+| OpenChargeMeteringFormat | [`Namoshek/OpenChargeMeteringFormat`](https://github.com/Namoshek/OpenChargeMeteringFormat) | **MIT** (1.090 B `ee5329fd01ea`) | 5 | `master` | 2025-01-20 | EMEA | Implementación .NET de OCMF. |
+| emob | [`hupe1980/emob`](https://github.com/hupe1980/emob) | **MIT + Apache-2.0** (doble, `LICENSE-MIT` 1.069 B `4c4675e2e656`) | 2 | `main` | 2026-12-12 | EMEA | Stack e-movilidad en Rust con *crate* `emob_eichrecht`: separa verificar la firma de comprobar la **sesión completa**. |
+| Chargy (6 repos) | [`OpenChargingCloud/ChargyDesktopApp`](https://github.com/OpenChargingCloud/ChargyDesktopApp) | **AGPL-3.0** (34.465 B `810ab14bcfa8`) | 11 | `master` | **2026-12-16** | EMEA | El verificador **desplegado** (escritorio/móvil/web). Adaptadores por fabricante, OCMF v1.1-v1.4. |
+| SteVe | [`steve-community/steve`](https://github.com/steve-community/steve) | **GPL-3.0** | 1.160 | `master` | **2026-12-17** | EMEA | Backend OCPP. Desde el PR #2166 (**mergeado 2026-11-10**) verifica OCMF firmado y **genera el XML de S.A.F.E.** |
+| Apache OFBiz | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** (11.906 B `cbac9a0fde05`) | 1.186 | 🔴 **`trunk`** | **2026-12-17** | Global | El sustrato ERP/CRM sobre el que colgar facturación de energía. |
+| OpenMeter | [`openmeterio/openmeter`](https://github.com/openmeterio/openmeter) | **Apache-2.0** (11.358 B `cfc7749b96f6`) | 2.499 | `main` | **2026-12-17** | Global | Medición de uso y facturación por consumo. No es del sector, **y es el que mejor modela «kWh facturable»**. |
+
+> **Diez filas, ocho permisivas o permisivo-compatibles = 80 %.** Es el perfil
+> **inverso** al de la capa AR de `automotive` (37,5 % permisiva): allí sembraban
+> institutos y OEM europeos con defaults institucionales; **aquí siembran
+> fabricantes y una asociación de industria, y el utillaje sale permisivo.**
+> 📌 **El mecanismo sigue siendo el EDITOR, no la clase de artefacto** — y esta
+> vez el editor empuja en la otra dirección.
+
+### 🔴 La base que NO está en la tabla, y es la que manda
+
+`SAFE-eV/OCMF-Open-Charge-Metering-Format` (33 ★, `master`, push 2026-10-15) —
+**la especificación misma** — queda fuera de la tabla de bases porque **no es
+construible como base**: su concesión es **CC BY-ND 4.0** y vive **dentro de
+`OCMF-en.md`**, no en un fichero de licencia (10 rutas probadas, 10 × 404; el
+`README` de 674 B no menciona licencia). Se puede **implementar**; no se puede
+**publicar adaptada**. Ver `repos/trending.md` de este pase, causa nº 6.
+
+### 🔴 Dos avisos de entregabilidad que no se pueden omitir
+
+1. **`apache/ofbiz-framework` tiene la rama por defecto en `trunk`.** Un `main`
+   fijo habría dado **404** y **parecido ausencia de licencia**. Es el **segundo
+   pase consecutivo** en que la deuda 7 evita una ausencia falsa (en
+   `automotive` fue `brifsttar/OpenDRIVE` con `5.7`). 📌 **Pedir
+   `default_branch` no es higiene: es la diferencia entre un hallazgo y un cero
+   inventado.**
+2. **`UtilitechAS/amsreader-firmware` (475 ★, `main`, push 2026-12-16) NO es
+   open source.** La API dice `NOASSERTION`; leído por bytes son **1.905 B** de
+   **Fair Source License v0.9** con **«Use Limitation»**. Esta KB ya lo tenía
+   registrado desde el `pase 28`; se re-verifica aquí y **se mantiene fuera de
+   toda receta**.
 
 ## La capa de actuación del corte y el sustrato permisivo de inscripción (añadido en el pase 28, 2026-12-02)
 

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🧩 Patrones de composición — Energy
@@ -7754,3 +7754,105 @@ gh api -X GET search/repositories -f q="repo:OWNER/NAME" -f per_page=1 \
 ese endpoint concreto estuvo cerrado y la verificación se hizo por el canal de
 búsqueda.** Queda dicho para que nadie lea esas cabeceras como si el canal
 fuese el mismo. 🔧 **Prueba los dos canales y declara cuál respondió.**
+
+### Receta 214 — Gestor del ciclo de vida de la Eichfrist (EMEA primero, Alemania)
+
+**El hueco que llena.** Ninguna de las cinco plataformas verificadas en
+`verticals/solutions.md` gestiona *qué aparato vence cuándo*. SteVe factura,
+Chargy verifica una sesión, evcc carga, OFBiz lleva el cliente — **nadie lleva el
+calendario legal del parque.**
+
+**Cableado, todo permisivo salvo donde se dice:**
+
+1. **Inventario y contratos** → `apache/ofbiz-framework` (**Apache-2.0**, rama
+   🔴 `trunk`). Entidades: punto de medida, aparato, lote, operador.
+2. **Reloj legal** → tabla propia sembrada con **Anlage 7 MessEV** leída del
+   espejo (`Gesetze-fuer-KI/bundesrecht@main`, `me/messev.md`): Nr. 6.1 = 16 a,
+   6.2 = 12 a, 6.3 = 8 a, 6.4 = 4 a, 6.5 = 8 a, **6.7 (punto de recarga) = 8 a**,
+   6.6 = *nicht befristet*.
+3. **Reloj de registros** → `retention_binds_before_expiry()` de
+   `compose/code/p51-metrology-gate/licence_gate.py`, que cruza el tope de
+   **5 años** del **§ 31(2) Nr. 4 MessEG** con la Eichfrist del aparato y marca
+   los casos en que **el tope vence antes que el plazo que documenta**
+   (8 a ⇒ 3 años de ventana; 16 a ⇒ 11).
+4. **Procedencia de la norma** → `MirrorGate` de
+   `compose/code/p50-provenance-gate/`: **sólo se cita un espejo con `stand`,
+   `quelle` y `doknr`**. El de este pase los trae; `kmein/gesetze` no.
+5. **Alertas y expediente** → capa propia.
+
+**Por qué el agente no decide.** El agente calcula vencimientos, arma el lote y
+redacta el expediente; **la solicitud a la autoridad la firma el responsable del
+operador.** Frontera idéntica a la del `pase 26`.
+
+⚠️ **`G51-2`: la aritmética del punto 3 es lectura literal del texto, no dictamen
+jurídico. Se entrega como punto de revisión con el abogado del cliente.**
+
+---
+
+### Receta 215 — Muestreo estadístico del § 35 MessEV para prolongar la Eichfrist de un lote (EMEA)
+
+**El deber que es un cálculo.** El **§ 35 MessEV** permite **prolongar la
+Eichfrist de un lote** de contadores *«nach anerkannten statistischen
+Grundsätzen»*, con **tamaño y selección aleatoria de muestra**. Para un operador
+con un parque grande y Eichfrist de 8 años, **la alternativa es sustituir el
+parque**: el incentivo económico es inmediato y cuantificable.
+
+**Cableado:**
+
+1. **Formación del lote** → `apache/ofbiz-framework` (**Apache-2.0**) como
+   maestro de aparatos; criterio de homogeneidad del lote por tipo de Anlage 7.
+2. **Dimensionado y selección** → `scipy`/`numpy` (**BSD-3**) con semilla
+   **registrada y publicada en el expediente**: la aleatoriedad tiene que ser
+   auditable, no sólo real.
+3. **Captura del resultado de ensayo** → `BSVKey/ocmf-kit` (**Apache-2.0**), que
+   es el único del plano con **contador de firma simulado**, para probar el
+   circuito completo antes de tocar un aparato real.
+4. **Verificación de las lecturas firmadas** → `road-labs/ocmf-js` (**MIT**) o
+   `ChargePi/ocmf-go` (**MIT leído por bytes**, el campo de la API dice `NONE`).
+5. **Dictamen final de conformidad** → 🔴 **llamada a proceso separado** contra
+   `SAFE-eV/transparenzsoftware` (**Apache-2.0 por referencia**). **No se
+   embebe ni se forkea el criterio.**
+6. **Expediente** → plantilla propia. 🔴 **Sin citar literalmente la
+   especificación OCMF: es CC BY-ND 4.0** (`G51-1`).
+
+🥇 **El valor defendible no es el modelo: es el EXPEDIENTE.** Un muestreo que la
+autoridad acepta requiere trazabilidad de lote, semilla, criterio y decisión.
+**Eso es lo que el cliente no quiere construir.**
+
+---
+
+### Receta 216 — Lectura del RTM brasileño y portabilidad del paquete europeo (LATAM, Brasil)
+
+**Por qué ahora.** El **INMETRO** tiene abierta la **Consulta Pública nº 19**
+(*Diário Oficial* del **2026-10-22**, ventana de 60 días) sobre el **RTM de
+sistemas de recarga de VE que venden energía**. ⚠️ **Cierre citado el
+2026-12-21 por fuente secundaria y NO confirmado en primaria** (`www.gov.br`
+fuera de la política de red, `G51-5`): **lo primero del encargo es confirmar el
+plazo en el portal del INMETRO.**
+
+**Fase 1 — mientras la consulta sigue abierta (semanas, no meses):**
+
+1. Lectura del RTM propuesto contra el parque instalado del cliente.
+2. Cuantificación del impacto: cuántos equipos quedan fuera, con qué coste.
+3. **Contribución formal a la consulta.** Es la única de las cuatro regiones
+   donde el texto del deber **todavía se puede influir**.
+
+**Fase 2 — cuando haya texto final:** el sustrato europeo **sí aplica**, porque
+el RTM regula la misma magnitud (kWh vendido en punto de recarga) que la
+**Anlage 7 Nr. 6.7** alemana:
+
+- parsers **MIT/Apache** (`ocmf-js`, `ocmf-kit`, `ocmf-go`) para el registro;
+- `apache/ofbiz-framework` (**Apache-2.0**) para parque y contrato;
+- `openmeterio/openmeter` (**Apache-2.0**) para consumo facturable;
+- y **la capa de medida legal, propia**, porque ninguna base la trae.
+
+🔴 **Lo que NO se puede portar: el supuesto de que existe un verificador
+público.** Brasil no ha decidido todavía si la prueba será un registro
+verificable (modelo EMEA) o un certificado de laboratorio (modelo North America).
+**La arquitectura del entregable depende de esa decisión y la decisión aún no
+está tomada** — razón de más para estar en la consulta.
+
+🥇 **Ancla abierta de la región, re-verificada hoy:**
+`EquipoAnaliticaXM/API_XM` — **MIT** (1.071 B `b91dc1e718a0`, *XM S.A. E.S.P.*),
+78 ★. **En LATAM el sustrato abierto lo publica la institución**, no la
+comunidad: úsese como prueba de que el canal institucional existe y responde.

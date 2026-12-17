@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -9,6 +9,115 @@ updated: 2026-12-15
 > Key players, market map y oportunidades **por región**.
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
+
+## 🗂️ Qué cambió el 2026-12-17 — pase 51 (el plano del **deber de PROBAR QUE LA MEDIDA ES LEGALMENTE VÁLIDA**: la **puerta nº 24**, la primera que **no se cierra sobre un recurso ni un permiso sino sobre QUIÉN PUEDE ADAPTAR EL CRITERIO**)
+
+> **Identidad: `pase 51`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `17f3731`, `pase 50`, 2026-12-15). Directorio ejecutable:
+> `compose/code/p51-metrology-gate/` — `PASS=32 FAIL=0`.
+
+**El hallazgo, en una frase.** El `pase 50` preguntó *«¿cuánto hay que guardarlo
+y cuándo hay que borrarlo?»*. Éste pregunta lo ANTERIOR en la cadena —**«¿era
+buena la medida, y quién puede comprobarlo?»**— y la respuesta es que
+**la capa permisiva es el PARSER y la restringida es el JUICIO: se puede leer la
+lectura firmada con total libertad y NO se puede construir con libertad la cosa
+que dictamina sobre ella.**
+
+🔴 **Deslinde obligatorio con el `pase 39`, para que la KB no cuente dos veces.**
+El `pase 39` midió la **norma de exactitud** norteamericana (`ANSI C12.1`,
+`C12.46`, OIML R 46): *¿mide bien el aparato?*. Esta puerta mide la pregunta
+siguiente: *¿puede la contraparte comprobarlo por su cuenta?*. **Planos
+distintos, y el `pase 39` se cita y se extiende, no se repite.**
+
+### 🥇🥇🥇 La puerta: hay concesión, es válida, y prohíbe la obra derivada
+
+La especificación **OCMF** —el formato de toda lectura firmada legalmente válida
+en Alemania— está bajo **CC BY-ND 4.0**, y la licencia **vive dentro de
+`OCMF-en.md`**, no en un fichero de licencia (10 rutas probadas, 10 × 404;
+`README` de 674 B sin una palabra de licencia). Mientras tanto el **verificador**
+que la ley reconoce, `SAFE-eV/transparenzsoftware`, **sí concede Apache-2.0** —
+en 673 B que **citan** la licencia en vez de contenerla, y por eso la API dice
+`NOASSERTION`.
+
+⇒ **La misma asociación publica el formato y el verificador, y la sonda de esta
+casa se equivoca con los dos, en sentidos contrarios, el mismo día.**
+(`P2` refutada: predije partes distintas.)
+
+⚖️ **Sin exagerarlo:** ND restringe **publicar una versión modificada del
+documento**; **no impide implementar el formato**, y por eso existen seis parsers
+permisivos legítimos. 🔴 **Punto de REVISIÓN LEGAL (`G51-1`), NO acusación de
+infracción.**
+
+### 🥇🥇 El deber, leído en TEXTO PRIMARIO, y aparece un cuarto reloj
+
+**MessEG** (122.080 B) y **MessEV** (227.025 B) leídos íntegros por los espejos
+markdown que abrió el `pase 50` — y **con procedencia**: `stand`, `quelle`,
+`doknr`, `ausfertigung` presentes (el espejo pasa su propio test de «indatada»).
+
+| Pieza | Valor | Fuente |
+|---|---|---|
+| Eichfrist, contador de **punto de recarga** | **8 años** | Anlage 7 MessEV, Nr. **6.7** |
+| Eichfrist, contador electrónico | **8 años** | Anlage 7, Nr. 6.3 |
+| Eichfrist, contador de inducción | **16 años** | Anlage 7, Nr. 6.1 |
+| Eichfrist, transformador de medida | 🔴 **nicht befristet** (sin plazo) | Anlage 7, Nr. 6.6 |
+| Eichfrist por defecto | 2 años | § 34(1) MessEV |
+| Registros de intervención | **3 meses tras expirar la Eichfrist, längstens 5 años** | § 31(2) Nr. 4 MessEG |
+
+🥇 **El cuarto reloj no es absoluto: es RELATIVO A UN EVENTO.** Los tres del
+`pase 50` eran plazos fijos (3, 24, 6 meses). Éste vence *«tres meses después de
+que expire la Eichfrist»*, y **la Eichfrist la fija una tabla de OTRO
+instrumento**.
+
+🔴 **Y del cruce sale la aritmética del plano:** el tope de **5 años** del MessEG
+contra una Eichfrist de **8 años** (Nr. 6.7) ⇒ **el tope vence 3 años ANTES que
+el plazo que documenta**; con la de 16 años (Nr. 6.1), **11 años antes**.
+`retention_binds_before_expiry()` lo fija en el arnés, **y fija también el caso
+en que NO muerde** (Nr. 6.4, 4 años) para que el modelo no sea un «sí» constante.
+⚠️ **Lectura literal del texto leído, no dictamen: `G51-2`.**
+
+### 🥇🥇 El deber que es, literalmente, un problema de estadística
+
+**§ 35 MessEV**: la autoridad **prolonga la Eichfrist de un LOTE** de contadores
+de electricidad, gas, agua o calor *«nach anerkannten statistischen
+Grundsätzen»*, determinando **tamaño de muestra y selección aleatoria**.
+📌 **Es el primer deber de 24 puertas que el propio texto plantea como un
+cálculo que el obligado tiene que resolver** — formación del lote,
+dimensionado, muestreo, decisión y expediente. **`Receta 215`.**
+
+### Predicciones: lo que salió mal, que es lo que vale
+
+Sobre sellado **antes de la primera búsqueda**, 6.472 B,
+`sha256 84e052aff58a6211208b2bb39a5fdbd8e0707b45f546a10e64670718fe62d474`:
+`compose/predictions_pase51.md`. **Marcador: 3 confirmadas / 2 divididas /
+2 refutadas / 1 confirmada-con-mecanismo-refutado.**
+
+- 🔴 **`P2` REFUTADA.** Predije que el formato y el verificador los publicaban
+  partes distintas. **Los publica `SAFE-eV` los dos.** Los **autores** del
+  formato son los fabricantes (ABL, KEBA, has.to.be, Allego, chargebyte, LEM,
+  DZG); la asociación es el editor de ambos.
+- 🔴 **`P3` CONFIRMADA EN EL SUJETO Y REFUTADA EN EL TOKEN.** Sellé «capa
+  agéntica de metrología legal = 0». La **eléctrica** es cero verdadero
+  (`eichrecht agent LLM` → 0, `MetrologyAgent` → 0). Pero `"legal metrology"`
+  devuelve **6 repos**, y son del **deber indio de productos envasados**.
+  ⇒ `T385`.
+- 🔴 **`P4` CONFIRMADA EN LA LETRA, REFUTADA EN EL MECANISMO — y es el mejor
+  resultado del sobre.** Aposté a que el **fragmento de símbolo** rompería el
+  cero del `pase 26`. Lo rompió **la frase entrecomillada**: `"outage
+  management" agent` → **3 repos agénticos** que las cinco consultas de aquel
+  pase no alcanzaron; el eje de símbolo devolvió ruido (`SAIDI` → 1.154) y un
+  repo no agéntico. ⇒ **`T384`: `N404` de `automotive` se lee como una
+  jerarquía y es una INDEPENDENCIA.**
+- 🟡 **`P5` DIVIDIDA, exactamente donde el sobre dijo que se rompería.**
+  Cleanest: **`eichrecht` 10/10** 🟢. Dirtiest: predije `pv` y **fue `grid`,
+  `power` y `red`, los tres 0/10**, con `pv` en 1/10 🔴. ⇒ `T386`.
+- 🟢 **`P1` CONFIRMADA contra el campo de la API** (Apache-2.0, por referencia).
+- 🟢 **`P6` CONFIRMADA EN LAS DOS MITADES** (24.º pase sin host primario; norma
+  leída por el otro canal).
+- 🟢 **`P7` CONFIRMADA y con margen:** no una causa nueva, **dos** (nº 5 y nº 6).
+- 🟡 **`P8` DIVIDIDA:** el deber existe en las cuatro regiones ✅, pero «sólo
+  EMEA obliga a verificador público» es **más fuerte de lo que puedo sostener**:
+  lo medido es que **sólo EMEA pone la prueba en manos del consumidor**. Ver los
+  bloques regionales.
 
 ## 🗂️ Qué cambió el 2026-12-15 — pase 50 (el plano del **deber de CONSERVAR DURANTE CUÁNTO TIEMPO y de SUPRIMIR**: la **puerta nº 23**, la primera en que la oferta abierta es ABUNDANTE y está del LADO EQUIVOCADO, y la primera en 23 puertas leída en **TEXTO PRIMARIO**)
 
@@ -522,6 +631,44 @@ núcleo abierto**, no competir con GridOS.
 ## Opportunities by region
 
 ### North America
+
+#### 🧭 Pase 51 (2026-12-17) — North America · la puerta nº 24: **la prueba no es software, es un CERTIFICADO, y por eso aquí no hay verificador abierto que reutilizar**
+
+**El deber.** **NIST Handbook 44 § 3.40** (*Electric Vehicle Fueling Systems
+Code*) rige los contadores de recarga de VE; el código es **permanente desde el
+2023-01-01**. Exige un elemento indicador que acumule de forma continua y
+**muestre cantidad y precio total durante un mínimo de 15 segundos** al activar
+y al inicio y fin de la transacción. Cuando la sesión cobra por tiempo
+(aparcamiento) entran además **§ 1.10** y **§ 5.55**.
+
+🔴 **Y la diferencia estructural con EMEA, que es el hallazgo regional del pase.**
+**HB 44 no es un mandato federal**: lo adoptan y lo hacen cumplir **los estados**,
+unos por ley y otros por vía reglamentaria, y la conformidad se acredita por
+**NTEP/CTEP** — un laboratorio. ⇒ **La prueba de que la medida vale es un
+CERTIFICADO DE LABORATORIO, no un registro firmado que el cliente pueda
+verificar.** 📌 **Por eso no existe aquí un «Transparenzsoftware»: la
+arquitectura legal no lo pide.** El equipo de ensayo, eso sí, necesita
+**calibración vigente con incertidumbre declarada y cadena de trazabilidad
+documentada**.
+
+**Consecuencia de encargo, y es la inversa de la europea.** En EMEA el
+entregable es **software** (produce y verifica el registro firmado). Aquí el
+entregable es **expediente y trazabilidad**: gestión del parque de instrumentos,
+vencimientos de calibración del equipo de ensayo, cadena de trazabilidad y
+presentación ante el programa estatal de pesas y medidas. **Es un producto de
+servicios con soporte de software, no un producto de software.** `Receta 216`.
+
+🔗 **Se enlaza con el `pase 39`, no se repite:** aquel midió la norma de
+**exactitud** (`ANSI C12.1` → `C12.46`, publicación coordinada a finales de
+**2027**, calendario **ya deslizado** una vez) y encontró que `C12.19` tiene
+**2 repos en todo GitHub** frente a 1.248 de `DLMS`. Este pase añade la capa de
+**prueba frente a la contraparte** y confirma la lectura de aquél: **la región de
+mayor presupuesto es la más desatendida en software abierto del plano, y aquí la
+causa es que su deber se satisface con un papel.**
+
+⚠️ **Fuentes secundarias (guías de fabricante y de laboratorio: Fluke, ABB,
+TESCO) más publicaciones del NIST citadas por ellas. `nist.gov` no se leyó
+directamente en este pase.**
 
 #### Pase 50 (2026-12-15) — retención y supresión: **la región con más repos del plano y cero deber registral de supresión**
 
@@ -2456,6 +2603,58 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🧭 Pase 51 (2026-12-17) — EMEA · la puerta nº 24: **la única región que pone la prueba EN MANOS DEL CONSUMIDOR, y el precio es que el criterio no se puede adaptar**
+
+**El deber, leído en texto primario.** **MessEG** (*Mess- und Eichgesetz*,
+122.080 B, `stand: Art. 38 G v. 23.10.2024`) y **MessEV** (227.025 B, `stand:
+Art. 13 V v. 11.12.2024`), ambos leídos íntegros desde el espejo
+`Gesetze-fuer-KI/bundesrecht` (push **hoy**), más la **directiva MID
+2014/32/EU** (Anhang V para el `EU-Elektrizitätszähler`, Anlage 3 Nr. 3 MessEV).
+
+**Lo que hace única a la región:** el obligado no sólo mide bien, sino que
+**entrega al cliente un registro firmado que el cliente puede verificar con
+software independiente**. De ahí que exista un **verificador de referencia**
+publicado (`SAFE-eV/transparenzsoftware`, **Apache-2.0 por referencia**) y una
+familia de verificadores desplegados (**Chargy**, AGPL-3.0, 6 repos, empujados
+el 2026-12-16 y el 2026-12-17).
+
+🔴 **Y el precio: el criterio es CC BY-ND 4.0.** La especificación OCMF se puede
+**implementar** pero no **publicar adaptada**. ⇒ **Un estudio puede construir
+todo el ingest, el parser, el expediente y el panel; no puede publicar una
+variante del criterio ni embeber el texto de la especificación en documentación
+derivada.** `G51-1`, punto de revisión legal.
+
+**Los plazos que mandan el calendario de un encargo** (Anlage 7 MessEV): punto de
+recarga **8 años** (Nr. 6.7), electrónico **8** (6.3), inducción **16** (6.1),
+continua **4** (6.4), transformador de medida **sin plazo** (6.6). Registros de
+intervención: **3 meses tras expirar la Eichfrist, máximo 5 años**
+(§ 31(2) Nr. 4 MessEG) — con la aritmética cruzada de `G51-2`.
+
+🥇 **El encargo con mejor forma de la región, y sale del propio texto:**
+**§ 35 MessEV**, prolongación de la Eichfrist **por muestreo estadístico de un
+lote**, *«nach anerkannten statistischen Grundsätzen»*. Un operador con
+cientos de miles de contadores **no los sustituye cada 8 años: muestrea**. Eso es
+formación de lote, dimensionado, selección aleatoria, decisión y expediente
+defendible ante la autoridad. **`Receta 215`.**
+
+**Contexto regulatorio de IA de la región que toca a este plano** (secundarias):
+el acuerdo político del **Digital Omnibus on AI** del **2026-05-07** movería la
+fecha de conformidad del **Anexo III** del AI Act de agosto de 2026 a
+**2027-12-02** — ⚠️ **no es derecho hasta su adopción y publicación en el DOUE;
+hasta entonces rigen los plazos originales**. La **Hoja de Ruta Estratégica de
+Digitalización e IA en Energía** de la Comisión (**2026-06-03**) incluye esquema
+de calificación de centros de datos, marco de intercambio transfronterizo de
+datos y ~**265 M€** de I+i. **Ofgem** publicó guía ética de IA en mayo de 2025 y
+**segunda edición en mayo de 2026**, con un *sandbox* de 12 meses anunciado para
+finales de otoño de 2026 **que aún no había abierto**.
+
+🔴 **`www.ptb.de` RECHAZADO por política de red**, junto a
+`gesetze-im-internet.de`, `eur-lex.europa.eu` y `bundesnetzagentur.de` — 4 de 4,
+con la causa literal del proxy (*connect_rejected, HTTP 403*). **Es el 24.º pase
+sin host normativo primario, y es AJUSTE DE ENTORNO, no carencia de
+investigación**: la norma se leyó íntegra por el canal de espejos.
+⚠️ **El PTB es el instituto que certifica este mismísimo plano.**
 
 #### Pase 50 (2026-12-15) — retención y supresión: **la única región con el deber ESCRITO, NUMERADO y ahora LEÍDO EN PRIMARIO**
 
@@ -4895,6 +5094,47 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🧭 Pase 51 (2026-12-17) — APAC · la puerta nº 24: **la región donde el TÉRMINO del deber nombra OTRO deber, y el corpus abierto pertenece entero a esa otra lectura**
+
+🥇🥇🥇 **El hallazgo regional del pase, y es de vocabulario con consecuencia
+operativa.** En la India, *«Legal Metrology»* nombra las **Legal Metrology
+(Packaged Commodities) Rules**: **etiquetado de productos envasados y fichas de
+comercio electrónico**. En Alemania la misma expresión nombra la **calibración
+del contador**. Medido: `"legal metrology"` devuelve **6 repos agénticos y los
+seis son de la lectura india** (uno de ellos, `lmpc-compliance-engine`, lleva la
+sigla **LMPC** en el nombre). La lectura alemana **no tiene ni un repo bajo ese
+nombre inglés**: vive bajo `eichrecht`, 14 repos, **10/10 de precisión**.
+
+⇒ 📌 **Dos deberes sin relación comparten término, y cada corpus regional es
+INVISIBLE al vocabulario del otro.** Un encargo buscado desde un escritorio de
+APAC con las palabras correctas en inglés encuentra etiquetado de envases.
+**`T385`.**
+
+**El deber de medida eléctrica en la región, por fuentes secundarias:**
+
+| País | Instrumento | Qué exige |
+|---|---|---|
+| **Corea del Sur** | *Criteria for Type Approval on EV Charging*, en ley desde **enero de 2020** (citado como primicia mundial por KRISS/KATS) | Aprobación de modelo para recarga de VE; **ámbito obligatorio ampliado en 2026** |
+| **Japón** | *Measurement Act* | Aprobación de modelo por **NMIJ/AIST** y verificación periódica por **JEMIC** para todo contador usado en transacción comercial. ⚠️ **Las fuentes NO concuerdan** sobre si la estación de recarga en sí entra en el ámbito |
+| **China** | **JJG 1148-2022** (punto de recarga CA) y **JJG 1149-2018** (cargador externo), bajo la *Metrology Law* | Calibración obligatoria para instrumentos de liquidación comercial. La certificación **CQC es voluntaria**: las estaciones **no** están en la lista CCC obligatoria |
+| **India** | *Legal Metrology (Packaged Commodities) Rules* | **Otro deber** (etiquetado), y es el que ocupa el corpus de GitHub |
+
+🔴 **Laguna declarada, no silenciada (`G51-4`).** No se leyó **ningún texto
+primario** de esta región: las cuatro filas salen de guías de certificación,
+portales de metrología y notas de fabricante. **Corea es la que tiene el anclaje
+legal más claro; Japón es el más contradictorio entre fuentes; de China sólo se
+tienen los números de las JJG citados por un proveedor.** Un documento del
+**APLMF** (Asia-Pacific Legal Metrology Forum) describe los tres sistemas pero
+**está desfasado** (cita NRLM y MITI, ya reorganizados) y **no se arrastra como
+vigente**.
+
+**Consecuencia de encargo.** Es la región con **más fragmentación de régimen y
+menos sustrato abierto verificado** del plano: tres instrumentos nacionales
+distintos, ninguna implementación de referencia pública hallada, y un corpus de
+software que responde a otro deber. ⇒ **Un paquete de conformidad EMEA NO se
+reutiliza aquí** — misma conclusión que `P1088-6` de `automotive` alcanzó por
+otra vía, y por segunda vez en dos industrias.
+
 #### Pase 50 (2026-12-15) — retención y supresión: **HUECO INFORMADO — cero repos del plano y cero instrumento localizado**
 
 🔴 **Se declara el hueco en vez de simular cobertura** (`P9` confirmada en su
@@ -7231,6 +7471,51 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🧭 Pase 51 (2026-12-17) — LATAM · la puerta nº 24: **el deber se está ESCRIBIENDO AHORA MISMO, y la consulta pública cierra en cuatro días**
+
+🥇🥇🥇 **El hallazgo más accionable del pase, y es de calendario.** El **INMETRO**
+publicó en el *Diário Oficial* del **2026-10-22** la **Consulta Pública nº 19**
+con una propuesta de **Regulamento Técnico Metrológico (RTM)** para **sistemas
+de recarga de vehículos eléctricos que venden energía** (corriente alterna), con
+una ventana de **60 días** desde la publicación. Según el análisis consultado, el
+plazo cierra el **2026-12-21** — **cuatro días después de este pase**.
+
+**La trayectoria, para no venderlo como hecho consumado:** la *Comissão Técnica
+de Metrologia Legal* empezó el trabajo formal sobre sistemas de recarga entre
+**marzo y abril de 2026**, revisó el borrador inicial del RTM y recogió aportes
+de industria, laboratorios acreditados e importadores. En paralelo, un grupo de
+trabajo corre **Análises de Impacto Regulatório** sobre baterías y sistemas de
+recarga, con estudios a concluir en **diciembre de 2026** — esa vía es de
+**seguridad de producto, no de medida**. Y el **MME** cerró el **2026-11-30**
+una consulta distinta (**nº 237/2026**) sobre diagnóstico de la infraestructura
+de recarga y su conexión a la red.
+
+🔴 **Estado real: BORRADOR. No hay texto final de ninguna norma.** ⚠️ **Y la
+fecha de cierre NO está confirmada en fuente primaria:** las fuentes
+secundarias muestran metadatos de publicación incoherentes entre sí, y
+**`www.gov.br` está FUERA de la política de red de esta sesión** (`ENOTFOUND`),
+igual que los cuatro hosts normativos europeos. `G51-5`.
+📌 **Dato de método: la lista de hosts rechazados de esta KB llevaba 24 pases
+siendo íntegramente europea y norteamericana; éste es el PRIMER host primario
+LATAM que falla por la misma causa.** La laguna de fuente primaria es
+**simétrica entre regiones**, no un sesgo contra LATAM.
+
+**La consecuencia de encargo, y es temporal antes que técnica.** Brasil es la
+única de las cuatro regiones donde el deber **todavía se puede influir**: hay una
+consulta abierta sobre el texto. Para un cliente operador o fabricante, el
+entregable inmediato **no es software**: es **lectura del RTM propuesto,
+cuantificación del impacto sobre el parque instalado y contribución formal**.
+El software viene después, y entonces **el sustrato europeo sí aplica**, porque
+el RTM brasileño regula la misma magnitud (kWh vendido en punto de recarga) que
+la Anlage 7 Nr. 6.7 alemana. **`Receta 216`.**
+
+🥇 **Y la pieza abierta de la región que esta KB ya tenía, re-verificada hoy:**
+`EquipoAnaliticaXM/API_XM` — **MIT leído por bytes** (1.071 B `b91dc1e718a0`,
+*Copyright (c) 2020 **XM S.A. E.S.P.***), 78 ★, rama `master`, push 2026-11-25.
+Es **el operador del mercado colombiano publicando su propia API analítica bajo
+MIT**: no es del plano de metrología, pero **es la confirmación de que en LATAM
+el sustrato abierto lo publica la institución**, no la comunidad.
 
 #### Pase 50 (2026-12-15) — retención y supresión: **el deber existe por vía GENERAL (LGPD), no energética — y la región acaba de dar el caso de uso en negativo**
 
@@ -9768,6 +10053,118 @@ este sector no es confiable y el de adopción sí.**
 
 🔴 **Chile, SÉPTIMO intento fallido** de medir su registro (`G49-8`).
 ### Global
+
+#### 🧭 Pase 51 (2026-12-17) — Global · registro de método, censo de ruido y nominaciones
+
+##### 🎯 Marcador del sobre (6.472 B, `sha256 84e052af`, sellado ANTES de la primera búsqueda)
+
+**3 confirmadas / 2 divididas / 2 refutadas / 1 confirmada-con-mecanismo-refutado.**
+`require_referent()` se corrió sobre **las ocho**, no sólo sobre la sospechosa
+(deuda 10 de `automotive` pase 45): **ninguna quedó VOID**, porque los referentes
+de `P4`, `P6` y `P7` se citaron **con número de línea del fichero** antes de
+sellar, y los de `P1`, `P2`, `P3`, `P5` y `P8` se atestaron en el primer paso de
+medición. **Cero predicciones falsamente «refutadas» por referente ausente.**
+
+🥇🥇 **El resultado de método del pase: DOS predicciones acertaron el QUÉ y
+fallaron el PORQUÉ** (`P3` y `P4`). No es coincidencia: **en ambas sellé un
+mecanismo concreto junto a una conclusión amplia, y la conclusión sobrevivió
+mientras el mecanismo caía.** 📌 Confirma y afina el TITULAR 5 de `automotive`
+pase 45 (*«el riesgo va con la especificidad, no con ser un número»*): **el
+riesgo va con la parte MÁS ESPECÍFICA de la predicción, y conviene sellar
+mecanismo y conclusión POR SEPARADO para que se puedan puntuar por separado.**
+
+##### 🔢 Censo de ruido **#326-#335** — tokens ARMADOS por `automotive` pase 45
+
+Punto libre calculado con **las dos fuentes** (deuda 8): `max(campo_compartido
+326, max_local 143 + 1) = 326`. Gastados **#326-#335**; el siguiente libre es
+**#336**. **Toda fila no nula fue LEÍDA antes de publicar su recuento**
+(deuda 6).
+
+| # | Token | `total_count` | Precisión | Mecanismo de colisión |
+|---|---|---|---|---|
+| #326 | `grid` | **441.350** | **0/10** | 🔴 **Primitiva de UI**: `SheetJS`, `TanStack/table`, `react-grid-layout`, `handsontable`, `ag-grid`, `masonry`, `muuri`. **Peor que `auto`, como predijo `automotive`** |
+| #327 | `eichrecht` | **14** | 🥇 **10/10** | **Ninguno.** El token más limpio medido en esta KB |
+| #328 | `pv` | **87.916** | **1/10** | **Cuatro sentidos ajenos**: Proxmox VE, *page views*, *persistent volume*, y 「PV」 = vídeo promocional en japonés |
+| #329 | `power` | **2.595.839** | **0/10** | 🔴 **Adjetivo inglés**: *powerful*, *powered by*. `PowerToys`, `PowerShell`, `powerlevel10k` |
+| #330 | `solar` | **175.480** | **3/10** | **Un esquema de color**: la familia `solarized` ocupa 5 de 10 filas; más `solara` (framework) y `solargraph` (LSP de Ruby) |
+| #331 | `red` | **1.203.209** | **0/10** | **Prefijo de producto**: `redis`, `redux`, `redash`, `redoc`, `redisson`. ⚠️ Y `node-red`, cuyo nombre en español **significa literalmente «red»** |
+| #332 | `energia` | **15.912** | **4/10** | 🥇 **Clase nueva: un producto anglosajón NOMBRADO EN ESPAÑOL.** `Energia` es el IDE tipo Arduino de **Texas Instruments** (`Enrf24`, `TI_Platform_Cores_For_Arduino`) |
+| #333 | `watt` | **12.810** | **2/10** | **Marca y apellido**: `Watt Toolkit` (Steam, 28.408 ★), `dtolnay/watt` (macros wasm), `WattpadDownloader`. Lo del plano: `IoTaWatt` (740 ★) y `kepler` (1.626 ★) |
+| #334 | `smart meter` | **7.442** | 🥇 **9/10** | **Casi limpio.** Único intruso: `SmartSpin2k` (bicicleta estática). La frase de dos palabras **aísla** donde la palabra suelta no |
+| #335 | `qwzflarnek` (control) | **0** | **cero verdadero** | Inventado para este pase |
+
+🥇🥇 **`P5` dividida, y la lección derriba la hipótesis que yo mismo sellé.**
+Predije `pv` como el más sucio *porque dos letras colisionan por construcción*.
+**Falso: `pv` saca 1/10 y `grid`, `power` y `red` sacan 0/10 siendo palabras
+enteras.** ⇒ **`T386`: el riesgo de colisión va con la POPULARIDAD DEL TOKEN COMO
+CONCEPTO DE SOFTWARE, no con su longitud.** `pv` es corto pero sus homónimos son
+**nicho** (Proxmox, *page views*), así que la cabeza sigue alcanzable; `grid`
+nombra una **primitiva de interfaz de primera clase** y la cabeza está ocupada al
+100 %. Y `smart meter` (9/10) contra `grid` (0/10) da el corolario: **añadir una
+palabra al token vale más que elegir un token raro.**
+
+🔴 **El control queda QUEMADO al publicar este fichero, y se declara.** El
+`pase 49` midió que un control publicado se autodestruye (`zzqxwvjkbplmgh`: 0 → 5
+hits, los cinco en KBs de esta flota). `qwzflarnek` se publica **con el valor
+medido hoy en LOS DOS CANALES** —`search/repositories` **0** y `search/code`
+**0**— porque sin el token el número no es reproducible, **y se da por gastado**.
+
+🥇🥇 **Y aquí hay que corregir una idea que empecé a escribir en este mismo pase
+y que NO se sostiene.** Iba a pre-comprometer el control del `pase 52`
+publicando sólo su `sha256`, para que el siguiente pase revelara el token y
+cualquiera comprobase que yo ya lo tenía hoy. **Lo generé, lo verifiqué 0/0 y
+entonces vi el fallo: no hay dónde guardarlo.** Este KB es público entero y la
+sesión es efímera; **un compromiso criptográfico sin canal privado donde custodiar
+el secreto no prueba nada**, porque el token tendría que viajar al `pase 52`
+dentro del propio repositorio público. **Se descartó, y el token generado se
+borró sin commitear.**
+
+📌 **La salida no es criptográfica sino procedimental, y resuelve el dilema que
+el `pase 50` dejó abierto** (*«publica el hash, no el token» corta la serie
+temporal*): **lo que se conserva entre pases no es el TOKEN, es la REGLA DE
+ACUÑACIÓN.** Doce letras minúsculas aleatorias, **verificadas 0 en los dos
+canales antes de usarlas**, publicadas con su medición y **descartadas después**.
+Cada pase quema un control y eso es correcto: **la serie es comparable porque el
+PROCEDIMIENTO es constante, no porque el token sobreviva.** Un control no es un
+secreto que haya que proteger — es **un instrumento de un solo uso**, y tratarlo
+como secreto fue el error de encuadre.
+
+📌 **Y el control de este pase mide algo que ninguno anterior midió: salió 0 en
+`search/repositories` Y 0 en `search/code` a la vez.** `T379` del `pase 50` dijo
+que un control negativo es propiedad del par *(token, canal)* porque
+`chicomoztoc` daba 0 y 954. **Éste es el primer control de la KB verificado como
+cero verdadero en los dos canales simultáneamente**, así que es el primero que
+sostiene una afirmación de ausencia **sin tener que nombrar el canal**.
+
+##### 📋 Registro de lagunas de este pase
+
+| Id | Laguna | Estado |
+|---|---|---|
+| `G51-1` | CC BY-ND 4.0 de la especificación OCMF: alcance exacto de «obra derivada» sobre documentación de entregable | **Punto de revisión legal.** NO es acusación de infracción |
+| `G51-2` | Tope de 5 años (§ 31(2) Nr. 4 MessEG) contra Eichfrist de 8/16 años (Anlage 7 MessEV) | **Lectura literal, no dictamen.** Fijada en el arnés |
+| `G51-3` | `ChargePi/ocmf-go`: campo nulo con MIT presente; mecanismo **no probado** | Hecho medido e hipótesis, **separados** |
+| `G51-4` | APAC: **cero texto primario leído**; Japón contradictorio entre fuentes | Declarada |
+| `G51-5` | LATAM: cierre de la CP 19 del INMETRO **sin confirmar en primaria** (`www.gov.br` fuera de política de red) | Declarada |
+| `G51-6` | `G49-7`, **quinto pase abierto**: sigue sin medirse el relleno de `DatumLetzteAktualisierung` (requiere descargar el volcado) | **SIN PUNTUAR, no escondida** |
+
+##### 🏅 Nominaciones para el próximo pase de `energy`
+
+1. 🥇 **Correr el barrido de tres ejes sobre los ceros que esta KB declaró con
+   AND-de-palabras.** `T384` demuestra que la frase entrecomillada alcanza lo que
+   la AND no alcanza; el `pase 26` ya cayó por eso. **Candidatos: el cero
+   agéntico del `pase 22` (5 artefactos, 0 licencias) y el del `pase 24`.**
+2. **Separar mecanismo y conclusión en el sobre**, para que se puntúen por
+   separado: `P3` y `P4` lo pidieron a gritos.
+3. **Dar a la sonda de licencias sus cuatro estados de verdad** —
+   `PERMISSIVE` / `COPYLEFT` / `NOT_LICENSABLE` / `NO_DERIVATIVES` — y un campo
+   `how` (`AS_FULL_TEXT` / `BY_REFERENCE` / `IN_ARTEFACT` / `ABSENT`). Ya está
+   implementado y probado en `compose/code/p51-metrology-gate/`; **falta
+   retro-aplicarlo a las tablas antiguas de la KB.**
+4. 🔴 **Nominación nº 4 heredada y NO ejecutada:** `automotive` dejó registrado
+   (`N402`) que **los doce espejos de `globant-kb` están congelados en
+   `2026-07-14`** — `globant-kb/energy/` sirve datos de julio mientras este KB
+   tiene 6,3 MB vivos. **Es tarea de `globant-kb`, no de una industria**, y sigue
+   abierta.
 
 #### Pase 50 (2026-12-15) — lo transversal de la puerta nº 23
 
