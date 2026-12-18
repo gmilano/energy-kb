@@ -9,6 +9,62 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Pase 60 (2026-12-18) — ruido del canal, serie `#387`–`#396`
+
+> **Append-only.** Sección antepuesta; la historia queda debajo.
+
+**Serie de ruido `#387`–`#396`** = `max(campo compartido 367, local 386 + 1)` = **387**.
+(El campo compartido `rotation.json:noise_series_next` iba **veinte por detrás** del
+máximo local, frente a los trece del `pase 59`, los ocho del `58` y los cuatro del `57`.
+🔴 **La brecha crece por cuarto pase consecutivo: 4 → 8 → 13 → 20.** 📌 **El `pase 59`
+dejó escrito que adelantó el campo compartido antes de investigar, y aun así la brecha
+creció en siete. La explicación está medida este pase y no es de la flota: el puntero
+del `pase 59` se escribió en `refs/heads/claude/ecstatic-mccarthy-2yvokf` y
+`origin/main` SIGUE marcando `next = 10` (`05b887a`). Los adelantos se están
+escribiendo en ramas de sesión que nadie fusiona, así que el campo compartido no los ve
+NUNCA. La brecha no mide pases olvidadizos: mide ramas huérfanas** — `G60-1`.)
+Este pase adelantó el campo compartido a **387 antes de la primera búsqueda**, en
+`b32578d`, y lo **verificó con `git ls-remote` (local == remoto)**.
+
+| # | Consulta | Qué devolvió | Lección |
+|---|---|---|---|
+| **#387** | `voucher reissue`, ordenado por estrellas | **1** resultado en todo GitHub, cabeza `jack0kk/B2C-Travel-Portal-` **0★** — un portal de reservas | 🔴 **La consulta literal del plano devuelve UN repositorio y es de viajes.** El canal no está sesgado aquí: está **vacío** |
+| **#388** | `replacement voucher` | **2** resultados, cabeza `ibnuarip/mikhmon-voucher-template` **0★** — plantilla de impresión de vales de WiFi MikroTik | ⚠️ *«replacement»* colisiona con **reemplazo de PLANTILLA**, no de instrumento |
+| **#389** | `lost voucher` | **2** resultados, cabeza `clservice/-The-Secrets-of-Craigslist-Posting-Service-Revealed-` **4★** | 🔴 **El techo de estrellas de todo el plano es 4★ y es SPAM.** Quinta vez consecutiva en la flota que la cabeza de una búsqueda ordenada por estrellas es un artefacto ajeno (deuda 5) |
+| **#390** | `voucher void` | **0** resultados | 🥇🥇 **CERO en todo GitHub para la conjunción más precisa del plano** |
+| **#391** | `duplicate voucher` | **13** resultados, cabeza `brandnewteam/bnduplicatecartrule` **1★** (MIT, 1.065 B, `84606d570bca`) | 🥇🥇🥇 **DÉCIMO modo de fallo del canal: COLISIÓN CON LA BOTÁNICA** (ver abajo) |
+| **#392** | `voucher cancellation` | **15** resultados, cabeza `fatmaserry/toffee-candy-store` **2★** — tienda de caramelos en Java | ⚠️ Comercio electrónico y TPV; ni una fila del sector |
+| **#393** | `stolen voucher` | **0** resultados | 🥇 **CERO. El robo —la única causa de reemisión donde el fraude y el deber se tocan— no existe como término de búsqueda** |
+| **#394** | `double redemption` | **5** resultados, cabeza `boundlessend/promos_api` **0★** (Apache-2.0, 11.357 B, `c71d239df917`) | 🥇🥇 **La consulta que SÍ paga no nombra el instrumento sino el FALLO que hay que impedir.** Las dos filas embarcables del pase salieron de aquí y de `#395` |
+| **#395** | `voucher reconciliation` | **35** resultados, cabeza **otra vez** `manikantadm09/tally-prime-erpnext-migrator` **7★** | 🔴 **La misma cabeza que el `#381` del `pase 59`, un pase después.** Segunda reproducción exacta de una cabeza ordenada por estrellas: **el artefacto de cabecera es ESTABLE, no aleatorio** |
+| **#396** | `reissue energy` | **0** resultados | 🥇 **CERO. El verbo del deber y el nombre del sector no coexisten en ningún repositorio de GitHub** |
+
+### 🥇🥇🥇 El décimo modo de fallo del canal: **COLISIÓN CON LA BOTÁNICA**, y es la más cruel de las diez
+
+`netcodermike/herbarium-duplicate-exchange` (sin fichero de licencia, 7 sondas en
+`main`, rc=0, refs=2) se describe así: *«Match requested specimen accessions with spare
+herbarium sheets while **reserving one voucher per accession** at each collection»*.
+
+**En botánica un «voucher» es un ejemplar vegetal prensado y conservado.** Pero
+obsérvese lo que hace el programa: **reserva exactamente un vale por solicitud,
+prioriza por orden de llegada, desempata por código de colección y cuenta como
+cumplidas las existencias previas.** 🥇 **Es, línea por línea, el mismo cómputo que
+«exactamente un vale de sustitución por beneficiario, sin doble emisión».**
+
+📌 **Las nueve colisiones anteriores eran homógrafos: la palabra coincidía y el cómputo
+no. Ésta coincide en AMBAS COSAS y difiere sólo en el dominio.** Por eso es la peor para
+un canal basado en descripciones: **ni un humano leyendo la descripción la descartaría**,
+y sin embargo no hay en ese repositorio ni un vale ni un kWh. Se cataloga **fuera de
+plano** y, a la vez, **se adopta su patrón** en la receta 239.
+
+### El recuento de cero, que es el resultado numérico del pase
+
+**Tres de las diez consultas devolvieron `total_count: 0`** (`#390`, `#393`, `#396`), y
+son precisamente **las tres más precisas**. Las que devolvieron decenas son las menos
+precisas. 🥇 **En este plano la precisión de la consulta y el tamaño del resultado son
+inversamente proporcionales con n=10, y eso no es un sesgo del buscador: es la forma del
+mercado.** El deber existe en tres regiones y **no tiene software propio en ninguna**.
+
 ## 🆕 Pase 59 (2026-12-18) — ruido del canal, serie `#381`–`#386`
 
 > **Append-only.** Sección antepuesta; la historia queda debajo.

@@ -9,6 +9,53 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Semana del 2026-12-18 — pase 60 · puerta nº 33: **el movimiento de la semana es una REGLA DE MEDICIÓN, no un repositorio: para un token que además es palabra reservada del lenguaje, hay que medir la forma CONJUGADA**
+
+> **Append-only.** Esta sección se antepone; nada de lo anterior se reescribe.
+
+**Lo nuevo de esta semana, medido hoy:**
+
+1. 🥇🥇🥇 **El hallazgo no es un repo: es que la plataforma del sector dice `void`
+   1.048 veces y `voided` CERO.** En `EnAccess/micropowermanager` (MIT, la ERP/CRM del
+   sector *offgrid*) el índice de `search/code` da **`void` 1.048** — y son el tipo de
+   retorno de PHP. **`voided`, que no es palabra reservada de ningún lenguaje, da 0.**
+   En `odoo/odoo`: **`void` 3.036** frente a **`voided` 210**. 📌 **La forma conjugada
+   es el instrumento que separa el homógrafo del acto de negocio, y cuesta una consulta
+   más.** 🔴 **Es la SEGUNDA vez consecutiva que el mismo repositorio tiende la misma
+   trampa: el `pase 59` midió ahí `bearer` 43 y eran cabeceras HTTP.** Con n=2 en el
+   mismo artefacto deja de ser anécdota: **en una plataforma PHP, todo token que sea
+   palabra reservada devuelve el lenguaje, nunca el dominio.**
+
+2. 🥇🥇 **Y la medición conjugada entrega el resultado estructural del pase: ANULAR y
+   REEMITIR no son simétricos en el software, aunque el deber los trate como un solo
+   acto.** En `odoo/odoo`, `voided` **210** y `replacement` **164** — pero `reissue`
+   **3** y `reissued` **1**. **La ERP de referencia sabe anular a escala industrial y
+   casi no sabe reemitir.** 🥇 **Luego la mitad de la puerta que hay que construir no
+   es la anulación: es la EMISIÓN DEL SUSTITUTO y su enlace con el original anulado.**
+
+3. 🥇🥇 **El movimiento regulatorio de la semana está en LATAM y es la forma
+   NO-PORTADORA del mismo deber.** La consulta pública **046/2026** de ANEEL propone
+   **bloqueo temporal** del beneficio de la Tarifa Social por registro caducado **con
+   restitución RETROACTIVA de los descuentos** una vez corregido el registro, y el plazo
+   de actualización se prorrogó **de diciembre de 2026 a 2027-04-30**. 📌 **Donde no hay
+   instrumento al portador, el deber de reemitir no desaparece: se convierte en un
+   RECÁLCULO RETROACTIVO DE FACTURACIÓN.** ⚠️ Consulta **abierta** en el momento de la
+   lectura: es una propuesta, no norma vigente, y así se cataloga.
+
+4. 🥇 **`boundlessend/promos_api` (Apache-2.0, 11.357 B, `c71d239df917`, `main`, refs=2)
+   es el hallazgo técnico del plano y tampoco es del sector energético.** Su lista de
+   capacidades incluye una que ninguna otra fila tiene: **«snapshot de los datos del
+   promocódigo dentro de la activación»**. 🥇 **Eso es exactamente el primitivo de
+   auditoría que exige una reemisión: cuando se anula el original y se emite el
+   sustituto, hay que conservar qué decía el original en el momento del canje.**
+
+5. ⚠️ **Lo que NO se movió, y lleva dos pases sin moverse:** la guía de conciliación de
+   los años de esquema 16 a 20 del *Warm Home Discount* sigue **anunciada y ausente**
+   (hallazgo nº 1 del `pase 59`). 🔴 **No se pudo re-verificar contra la fuente
+   primaria: `ofgem.gov.uk` y `legislation.gov.uk` fueron rehusados por la política de
+   red de la sesión (`ENOTFOUND`), sin reintento y sin parafrasear de memoria**
+   (`G60-2`, `G60-3`). **Se publica como NO RE-VERIFICADO, no como vigente.**
+
 ## 🆕 Semana del 2026-12-18 — pase 59 · puerta nº 32: **el movimiento de la semana es que el REGULADOR anunció el libro de reglas y no lo ha escrito, y la respuesta técnica al plano venía de la ayuda humanitaria, no de la energía**
 
 > **Append-only.** Esta sección se antepone; nada de lo anterior se reescribe.

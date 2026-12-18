@@ -8,6 +8,96 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T430 — **A QUIÉN OBLIGA**: el mismo deber de reemitir se cuelga de cuatro sujetos distintos, y sólo en UNA región el obligado es la empresa energética
+
+**Puerta nº 33, pase 60.** El `T424` midió el *gradiente de portadoridad* del
+instrumento. Esta puerta baja un escalón y mide **el SUJETO del deber**, que resulta ser
+la variable que decide si hay software que vender y a quién.
+
+| Región | ¿Existe deber de reemitir? | **A QUIÉN OBLIGA** | Qué objeto se reemite | Deliverable de software |
+|---|---|---|---|---|
+| **EMEA** (Reino Unido) | 🟢 **Sí** — el vale perdido o caducado se sustituye, con tope en el fin del año de esquema (**2027-03-31**) | 🥇 **AL PROVEEDOR DE ENERGÍA** — es la única región donde el obligado es el obligado del `pase 59` | 🔴 **EL INSTRUMENTO**: un papel nuevo | **Libro mayor de vales con anti-doble-canje** |
+| **North America** (EE. UU.) | 🟢 **Sí, y por partida doble dentro del mismo país** | 🔴 **A LA AGENCIA ESTATAL** (DHS / HEAP Bureau), nunca al proveedor | ⚠️ **EL BENEFICIO**, no el instrumento: el dinero vuelve del proveedor y se reencamina | **Motor de reencaminamiento de prestación entre proveedores** |
+| **APAC** (Corea del Sur) | 🟢 **Sí** — baja y reemisión de la 국민행복카드 | 🥇🥇 **AL EMISOR DE LA TARJETA** (BC, KB, Samsung, Lotte); el organismo energético sólo atiende un teléfono (**1600-3190**) | **EL SOPORTE FÍSICO**: una tarjeta nueva | 🔴 **Ninguno para el sector**: la obligación es de una red de pagos |
+| **LATAM** (Brasil) | 🔴 **No existe, porque no hay instrumento** | ⚠️ **A LA DISTRIBUIDORA**, pero por un deber distinto | 🥇 **EL CÁLCULO**: bloqueo temporal y **restitución RETROACTIVA** de los descuentos (consulta pública ANEEL **046/2026**, abierta) | **Recálculo retroactivo de facturación** |
+
+### 🥇🥇🥇 El hallazgo: de cuatro regiones con el mismo fin social, **sólo UNA pone el deber sobre la empresa energética**
+
+Y es la que tiene el instrumento más débil. 📌 **La deuda nº 1 heredada de `automotive`
+decía «pregunta a QUIÉN obliga antes de preguntar cuán fuerte es». Aquí esa pregunta no
+ordena las regiones por dificultad: las separa por MERCADO.** El Reino Unido compra
+software de energía; Corea compra servicios bancarios; Estados Unidos compra software de
+administración pública; Brasil compra motor de tarificación. **Un único producto
+«gestión de vales de energía» no tiene comprador en tres de las cuatro.**
+
+### 🥇🥇🥇 El mismo verbo, dos objetos distintos — y cualquier modelo de datos con un solo evento `reissue` está mal en una de las dos regiones
+
+- **Reino Unido:** *reissue* = **reimprimir el instrumento**. El proveedor comprueba si
+  el vale fue canjeado; si no lo fue, **lo cancela y emite uno nuevo**.
+- **Pensilvania (EE. UU.):** *reissue* = **reencaminar la prestación**. El proveedor
+  devuelve el remanente a la unidad de proveedores del DHS, y la reemisión la procesa la
+  sede central **hacia OTRO proveedor**, condicionada a que el hogar siga localizable, en
+  el estado y con responsabilidad de calefacción.
+
+🔴 **Y el matiz que lo vuelve incompatible, no sólo distinto:** las guías de proveedores
+de Pensilvania dicen que los fondos **NUNCA** deben entregarse ni devolverse al cliente,
+a otro proveedor ni a la oficina local. 📌 **En el Reino Unido el beneficiario es el
+destinatario de la corrección; en Pensilvania está EXPRESAMENTE EXCLUIDO de serlo.**
+🥇 **Un `ReissueEvent` con campo `payee` es correcto en una región e ilegal en la otra.**
+Esto enlaza con el `pase 57`, donde Texas devolvía el saldo a la AGENCIA y no al cliente:
+**es la segunda puerta consecutiva en que el acreedor de la corrección no es el hogar.**
+
+### 🥇🥇 La portadoridad opera DENTRO de una región, no sólo entre regiones
+
+Bajo el mismo bloque federal LIHEAP conviven **dos instrumentos con dos regímenes**:
+
+- El **cheque** al beneficiario (manual HEAP de Nueva York, ⚠️ edición 2020-2021, **5
+  años de antigüedad, se marca STALE y no se da por vigente**): tiene procedimiento de
+  pérdida o robo, formulario de *missing-check inquiry* al HEAP Bureau y un **código de
+  pago de reemisión** propio.
+- El **vendor voucher** ligado a cuenta (Pensilvania): **no tiene** procedimiento de
+  pérdida, porque no se puede perder lo que nunca estuvo en la mano del hogar. Tiene
+  reembolso y reencaminamiento.
+
+📌 **Corrección al `T424`: el gradiente de portadoridad no es una propiedad de la REGIÓN
+sino del INSTRUMENTO, y una región puede alojar varios grados a la vez.** El `T424`
+asignó un instrumento por región porque midió un programa por región; con dos programas
+en el mismo país el eje se revela interno. **La predicción `P2` del sobre acierta en su
+dirección y se queda corta en su alcance.**
+
+### 🥇 Y el corolario de ingeniería, que es la razón por la que esta puerta importa
+
+Donde el instrumento es al portador, el deber exige **anulación sin titular**: hay que
+invalidar un papel cuyo tenedor es desconocido por definición. **No hay cuenta que
+desactivar.** Esa primitiva no existe en ninguna plataforma vertical medida en 33 puertas
+(`verticals/solutions.md`: `voided` 0 en la plataforma del sector) y sí existe, completa,
+en un protocolo criptográfico de encuestas anónimas
+([`jaykrishna316/PAAP`](https://github.com/jaykrishna316/PAAP), MIT, 1.057 B,
+`75054b6a08e1`): *nullifiers* con ámbito, que marcan el gasto sin identificar al gastador.
+
+### 🔴 Nota de numeración, escrita porque este pase ESTUVO A PUNTO de reproducir el defecto que iba a medir
+
+Esta sección iba a numerarse `T425`. **La regla de recuento, aplicada ANTES de
+escribir, lo impidió:**
+
+```sh
+grep -oE '^## T[0-9]+' intel/trends.md | grep -oE '[0-9]+' | sort -n | uniq   # 407 distintos, max 429
+grep -oE '^## T[0-9]+' intel/trends.md | sort | uniq -d                        # los repetidos
+```
+
+**407 identificadores distintos y máximo `T429`** — no `T424`, que es donde la lectura
+de la sección superior lo situaba. 🔴 **Y hay COLISIONES ya en `HEAD` (`9df7636`), antes
+de tocar nada: `## T424` aparece 2 veces y `## T425` aparece 2 veces**, porque el
+`pase 59` asignó `T424`–`T429` sobre identificadores que un pase anterior ya había
+usado (líneas 330 y 349). Esta sección se numera **`T430`**, por encima del máximo real.
+
+📌 **La serie de recetas de `compose/patterns.md`, medida con la regla equivalente, da
+170 distintas, máximo 240 y CERO duplicados.** 🥇 **Luego el defecto no es de la casa:
+es de UNA serie. Un asignador monótono funciona en `patterns.md` y está roto en
+`trends.md`, y la diferencia es que las recetas se leen de la línea superior del fichero
+y las tendencias se venían leyendo de la sección más reciente, que no es lo mismo que el
+máximo.** Se registra como `G60-9`.
+
 ## T424 — El GRADIENTE DE PORTADORIDAD: el mismo objetivo social se implementa con cuatro grados distintos de «vale», y el grado decide si existe problema de conciliación
 
 **Puerta nº 32, pase 59.** Las cuatro regiones persiguen el mismo fin —que un hogar

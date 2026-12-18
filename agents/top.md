@@ -11,6 +11,60 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 60 (2026-12-18) — puerta nº 33: **el plano no tiene agentes, y los dos artefactos que sí lo resuelven no son agentes sino PROTOCOLOS — uno de ellos es criptográfico y ninguno de los dos es del sector energético**
+
+**Plano:** la **puerta nº 33** — *el DEBER DE REEMITIR* el vale al portador perdido,
+robado o caducado. Nominación nº 3 del `pase 59`, heredada literalmente.
+**Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase60.md`,
+**8.073 B**, `sha256₁₂ bcb2a1efd1e0` — **recomputado al cierre**.
+
+**Toda fila de abajo:** liveness por **`git ls-remote` según código de salida**
+(deuda 7, nunca `curl -sI`) — **12 de 12 vivas (rc=0)**, más **2 controles negativos
+rc=128** en el mismo barrido. `default_branch` medido con **`--symref` ANTES del
+primer byte** (deuda 8). Licencia **leída en bytes** en `raw.githubusercontent.com`,
+con **bytes y `sha256₁₂`** (deuda 4).
+
+### 🔴 Por tercera puerta consecutiva, la sección de agentes publica una AUSENCIA
+
+**No hay agentes en este plano.** De 12 direcciones vivas verificadas, **ninguna es
+un agente ni tooling agéntico de la reemisión**. Lo que sí hay son **dos protocolos**,
+y la distinción importa porque cambia la forma de la receta: un agente se orquesta,
+un protocolo se *implementa*.
+
+| Artefacto | Qué es | `code_licence` (bytes, `sha256₁₂`) | Rama / refs | ¿Código ejecutable? | Región |
+|---|---|---|---|---|---|
+| [`jaykrishna316/PAAP`](https://github.com/jaykrishna316/PAAP) | Protocolo de autorización anónima para acciones **de un solo uso**: emisión ciega + *nullifiers* con ámbito | **MIT**, `LICENSE`, 1.057 B, `75054b6a08e1` | `main` · rc=0 · refs=2 | 🟢 **sí**, `node examples/paapv2-separated-demo/run.js` levanta dos servidores | ⚠️ **ATRIBUCIÓN REHUSADA** (ver abajo) |
+| [`boundlessend/promos_api`](https://github.com/boundlessend/promos_api) | API de códigos promocionales: **límites de activación, ventanas de validez, historial de cambios y SNAPSHOT del código dentro de la activación** | **Apache-2.0**, `LICENSE`, 11.357 B, `c71d239df917` | `main` · rc=0 · refs=2 | 🟢 **sí**: `app/`, `alembic/`, `tests/`, `Makefile`, `Dockerfile`, pytest | **EMEA** (evidencia en el artefacto, ver abajo) |
+
+### 🥇🥇 Por qué `PAAP` es la pieza correcta y por qué ningún buscador del sector la encontraría
+
+El deber de reemitir tiene una exigencia que la conciliación del `pase 59` no tenía:
+**hay que ANULAR un instrumento cuyo portador es, por definición, desconocido.** No se
+puede «desactivar la cuenta» porque no hay cuenta. `PAAP` resuelve exactamente eso con
+*nullifiers* con ámbito: **el gasto se marca sin identificar a quien gastó**, y la
+emisión no queda ligada al canje. 🥇 **Es la primitiva de la anulación sin titular, y
+está en un repositorio cuyo caso de uso declarado son encuestas anónimas.**
+
+🔴 **Y no es del sector energético, ni pretende serlo.** Es la cuarta puerta
+consecutiva en que el artefacto técnicamente correcto viene de fuera de la energía
+(`pase 59`: ayuda humanitaria; `pase 58`: banca; `pase 57`: SLA genéricos).
+
+### ⚠️ Atribución de región REHUSADA en `PAAP`, y dicha con su motivo (deuda 18)
+
+El `README`, el `LICENSE` (1.057 B, `75054b6a08e1`) y los ejemplos **no contienen
+institución, dominio de ejemplo, idioma distinto del inglés ni huso horario**. El
+nombre del autor sugiere una región y **esta casa tiene prohibido leer el nombre**
+(deuda 18, T104). **Se rehúsa la atribución y se dice por qué**, en vez de rellenarla.
+
+### 🥇 En cambio `promos_api` SÍ se atribuye, y por evidencia que está en el código
+
+`EMEA`, y la evidencia no es el autor: el `README` entero está **en ruso**, y
+`.env.example` declara una variable de entorno llamada **`MOSCOW_TIMEZONE=Europe/Moscow`**.
+📌 **Un huso horario en una variable de entorno es evidencia del artefacto; un apellido
+no lo es.** Ésta es la primera vez en esta KB que una atribución se apoya en una
+variable de entorno, y se propone como la forma preferente: **está en el código, no en
+la persona.**
+
 ## Pase 59 (2026-12-18) — puerta nº 32: **el plano no tiene agentes, y el único sistema multiagente que aparece es el MISMO inembarcable del pase anterior**
 
 **Plano:** la **puerta nº 32** — *la RECONCILIACIÓN DEL VALE AL PORTADOR*. Nominación

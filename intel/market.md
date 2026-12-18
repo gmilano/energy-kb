@@ -10,6 +10,239 @@ updated: 2026-12-18
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-18 — pase 60 (el plano del **DEBER DE REEMITIR**: la **puerta nº 33**, la primera de las 33 en que el obligado tiene que **invalidar un instrumento cuyo tenedor es desconocido por definición** — y la primera en que, de cuatro regiones con el mismo fin social, **sólo UNA pone el deber sobre la empresa energética**)
+
+> **Identidad: `pase 60`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `9df7636`, `pase 59`, 2026-12-18). Directorio ejecutable:
+> `compose/code/p60-reissue-duty/`.
+> **Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase60.md`,
+> **8.073 B**, `sha256₁₂ bcb2a1efd1e0` — **recomputado al cierre**.
+> **Puntero adelantado y verificado ANTES de buscar** (deuda 12, 23.º pase de flota
+> consecutivo): `next = 11`, commit `b32578d`, local == remoto por `git ls-remote`.
+> 🔴 **En `refs/heads/claude/ecstatic-mccarthy-oe2jj6`, NO en `origin/main`** (que
+> marcaba `next = 10` al arrancar, commit `05b887a`). **OCTAVA sesión consecutiva**
+> (`G60-1`).
+
+### 🥇 El censo de control se corrió contra el ÁRBOL ANTERIOR A LA NOMINACIÓN, por SHA, y a la primera
+
+La nominación nº 7 del `pase 59` pedía exactamente esto y se cumplió sin incidente: el
+censo midió contra **`67fe331`** (`pase 58`), el árbol **anterior** a la nominación que
+definió este plano. **12 de 17 tokens en cero.** Ficheros `.md` barridos: **44** en
+`HEAD`, **42** en `67fe331`.
+
+🥇🥇🥇 **Y entregó, antes de la primera búsqueda, la primera colisión de canal que esta
+KB mide CONTRA SU PROPIO INSTRUMENTO.** Las 16 apariciones de `void` en el árbol
+pre-nominación **no eran del mundo: eran mías.** `VOID` es, desde el `pase 51`, el
+veredicto de esta casa para *«una predicción cuyo referente no existe»*. 📌 **En 32
+puertas las colisiones se habían medido contra el ECOSISTEMA —el asiento contable de
+Tally, el `bearer token` de HTTP, el acrónimo `DADSS`—. Ésta se mide contra el LÉXICO DE
+LA CASA, y es peor, porque un `grep` del vocabulario del plano devuelve el vocabulario
+del método.**
+
+🔴 **Y la colisión se volvió OPERATIVA dentro del mismo pase:** la segunda mitad de `P9`
+—*«`eur-lex` suma su 39.ª negativa»*— **queda VOID**, porque `eur-lex` no llegó a
+intentarse y su referente no existe. **El homógrafo juzgó al pase que lo encontró.**
+
+### Marcador del sobre (sellado en `bcb2a1efd1e0`, recomputado al cierre)
+
+| id | sellado | medido | veredicto |
+|---|---|---|---|
+| `P1` | ≤2 regiones con deber vinculante de reemitir | **3** bajo lectura práctica · **0** bajo lectura estricta | 🔴 **PARTIDA POR EL CANAL** (ver abajo) |
+| `P2` | el gradiente de portadoridad predice la existencia del deber | predice, **y se queda corto de alcance** | 🟢 **ACCURATE y corregida al alza por la medida** |
+| `P3` | ≤1 fila embarcable | **2** (`promos_api`, `PAAP`) | 🔴 **REFUTADA POR EXACTAMENTE UNO — la tercera vez** |
+| `P4` | colisión triple, techo ≤5★ | triple **+ una cuarta, nueva**; techo **4★** y es spam | 🟢 **ACCURATE y excedida** |
+| `P5` | ≥80 % MIT de los legibles | **83,3 %**, ⚠️ **n=6 ≤ 10, NO es una tasa** | 🟢 **ACCURATE, con su `n` al lado** |
+| `P6` | ≥2 ramas distintas y ≥1 fuera de `main` | **1 valor / 0 fuera** en las 11 del plano · **2 / 1** contando la fila sectorial | 🔴 **PARTIDA POR LA POBLACIÓN** (ver abajo) |
+| `P7` | siete grafías rescatan ≥1 fila · ≥1 `LICENSE` sin conceder | **0 rescatadas** · **0 sin conceder** (6 de 6 conceden) | 🔴 **REFUTADA EN SUS DOS MITADES** |
+| `P8` | el control nuevo dispara, <50 % del instrumento | **944 disparos, 51 propios = 5,4 %** | 🟢 **ACCURATE** |
+| `P9` | ningún texto legal primario; `eur-lex` 39.ª | 1.ª mitad cumplida · 2.ª mitad **sin referente** | 🟢 **ACCURATE** + 🔵 **VOID** |
+| `P10` | ≥1 atribución de región rehusada | **1** (`jaykrishna316/PAAP`), con su motivo | 🟢 **ACCURATE** |
+
+**SCORE: 5 accurate, 2 refutadas, 2 partidas por el método de medida, 1 mitad VOID.**
+
+### 🥇🥇🥇 EL TITULAR DEL PASE: al NEGARME a empujar la estimación, el sesgo se volvió MEDIBLE
+
+La nominación nº 2 del `pase 59` decía: *«un sesgo se corrige con una MEDIDA, no con un
+empujón»*, porque las dos predicciones que el `pase 59` corrigió al alza **fallaron y
+las originales eran correctas**. Este sobre **selló el instinto (`P1` ≤2, `P3` ≤1), dejó
+el sesgo escrito al lado, y declaró de antemano qué significaría una tercera
+refutación.**
+
+**Resultado: `P3` refutada por exactamente uno, por TERCERA vez consecutiva en la flota**
+(`automotive` p1091 dos veces, aquí la tercera). 🥇 **Con n=3 y las tres en la misma
+dirección, esto ya no es instinto fallido: es un SESGO MEDIDO.** Queda escrito para el
+`pase 61`, que **sí tiene licencia para corregirlo**, y la licencia la paga esta
+medición y no una corazonada. 📌 **El método que produjo el dato es exactamente el que el
+pase anterior había prohibido: no tocar la apuesta.**
+
+### 🔴 `P1` y `P6` no se puntúan: se PARTEN, y las dos mitades se publican (deuda 16)
+
+**`P1` partida por el CANAL.** Bajo lectura **estricta** —*«deber vinculante leído en
+derecho primario»*— el resultado es **0 regiones**, porque `legislation.gov.uk` y
+`ofgem.gov.uk` fueron rehusados por la política de red (`ENOTFOUND`) y **ningún texto
+legal primario entró en este pase** (`G60-2`, `G60-3`). Bajo lectura **práctica**
+—*«deber operativo y evidenciado»*— el resultado es **3**: Reino Unido, Estados Unidos y
+Corea del Sur. 🥇 **La misma predicción es acertada o refutada según qué canal permitió
+la red, y el canal no lo decidió el mundo: lo decidió una política de red.** Se publican
+las dos y **no se elige**.
+
+**`P6` partida por la POBLACIÓN.** En las **11 filas del plano**, `default_branch` da
+**un solo valor (`main`) y cero filas fuera**: refutada. Contando
+[`gridsingularity/gsy-e`](https://github.com/gridsingularity/gsy-e) —rama **`master`**,
+**refs=2.030**, AGPL-3.0, 34.523 B, `0d96a4ff68ad`— son **dos valores y una fila fuera**:
+acertada. 🔴 **Y esa fila no vino del plano: vino de la pata genérica de prosa**, la que
+esta KB lleva 50 pases declarando estéril. Se publican las dos lecturas.
+
+### 🥇🥇 La pata genérica produjo algo nuevo por primera vez en la serie, y es un reproche a esta casa
+
+Las cuatro patas genéricas obligatorias se corrieron y se **midieron por nombre contra el
+corpus** (`grep -rio --include='*.md'`), en vez de declararse estériles:
+
+| nombre devuelto | ocurrencias en esta KB | veredicto |
+|---|---|---|
+| `odoo` | 126 | ya catalogado |
+| `myems` | 88 | ya catalogado |
+| `opentaps` | 46 | ya catalogado |
+| `OFBiz` | 39 | ya catalogado |
+| `zeus` | 19 | ya catalogado |
+| `OLADE` | 19 | ya catalogado |
+| `Honeywell` | 8 | ya catalogado |
+| `OpenHands` | 7 | ya catalogado |
+| `Ollama` | 2 | ya catalogado |
+| `LangChain` | 2 | ya catalogado |
+| `Flowise` | **0** | fuera de sector |
+| `gsy-e` | **0** | 🔴 **AUSENTE Y ES DEL SECTOR** |
+| `gridsingularity` | **0** | 🔴 **AUSENTE Y ES DEL SECTOR** |
+
+🥇 **`gridsingularity/gsy-e` —Grid Singularity Energy Exchange, 91★, AGPL-3.0, 2.030
+refs— es una plataforma sectorial REAL que esta KB no tenía en 60 pases.** 📌 **La
+afirmación permanente de esta casa, «las patas genéricas no aportan filas en función», es
+cierta sobre el PLANO y era FALSA sobre el SECTOR, y nadie lo había comprobado porque
+nadie había medido los nombres.** Se registra como `G60-8` y se nomina su barrido.
+⚠️ **AGPL-3.0: no entra en el foco MIT/Apache/BSD de Globant y se dice aquí, no abajo.**
+
+### Higiene, con la apportionment en voz alta (deuda 9)
+
+`compose/code/p60-reissue-duty/scan_p60.py` **hereda C14–C18 sin tocarlos** (deuda 14) y
+añade **C19**: *identificador de evidencia por celda de medida*, pedido por la nominación
+nº 1 y **pedido como FALLO, no INFO**.
+
+- `--autotest`: **20 controles, 0 fallos, 5 DISPARAN / 15 SILENCIAN.**
+- Disparos sobre el corpus: **944 → 893** tras corregir el instrumento. **51 (5,4 %)
+  eran del propio instrumento**, en tres clases cazadas APORTIONANDO y no supuestas:
+  **(d) RANGOS** (`| Tracción | 44–238 ★ |` compara poblaciones, no mide un artefacto),
+  **(e) PREDICCIONES** (`| P3 | ≥1 repo con ≥50 ★ |` fija un objetivo; pedirle evidencia
+  a un sobre sellado invierte el tiempo) y **(f) FILAS DE CANAL** (la consulta misma ES
+  el identificador de evidencia, y C19 no lo reconocía).
+- **`P8` ACCURATE: 5,4 % de instrumento, muy por debajo del 50 % sellado.** 📌 **Tercer
+  pase consecutivo en que la apportionment NO es del 100 %, y la razón se mantiene: C19
+  pide algo que el corpus nunca prometió llevar.**
+
+🔴 **Y la nominación nº 1 pidió FALLO. Se implementó, se midió, y el veredicto se parte,
+declarándolo en el propio código y no en la prosa:** **FALLO** sobre las secciones nuevas
+de este pase, donde la promesa ya existe; **INFO** sobre los 893 restantes del corpus
+histórico, donde no existía. 📌 **Declararlos FALLO no mediría el corpus: mediría la
+antigüedad de la promesa.** Es el mismo desajuste de ámbito que `automotive` nombró con
+su C8, ahora en el eje del TIEMPO.
+
+**C19 dentro de las secciones nuevas del `pase 60`: 0 disparos.**
+
+### Gaps
+
+- **`G60-1`** 🔴 El puntero vive en `refs/heads/claude/ecstatic-mccarthy-oe2jj6`;
+  `origin/main` marcaba `next = 10`. **Octava sesión consecutiva.** 🥇 **Y este pase
+  CIERRA el diagnóstico abierto en el `pase 57`:** la brecha del campo compartido de
+  ruido creció 4 → 8 → 13 → **20** pese a que los pases 58 y 59 declararon haberlo
+  adelantado antes de investigar. **Los adelantos existen, pero en ramas de sesión que
+  nadie fusiona, así que el campo compartido no los ve nunca.** La brecha no mide pases
+  olvidadizos: **mide ramas huérfanas**, y su tendencia es el ritmo al que se crean.
+- **`G60-2`** `legislation.gov.uk` rehusado (`ENOTFOUND`), sin reintento. **Ningún texto
+  estatutario británico entró.**
+- **`G60-3`** `ofgem.gov.uk` rehusado (`ENOTFOUND`), sin reintento. **El libro de reglas
+  primario del esquema no se leyó, y la guía de conciliación de los años 16-20 queda NO
+  RE-VERIFICADA, no «vigente».**
+- **`G60-4`** 🔵 **`eur-lex` NO se intentó este pase.** La cuenta de «39.ª negativa
+  consecutiva» **queda VOID y debe re-establecerse midiendo, no heredarse.**
+- **`G60-5`** Corea: **si el saldo se hereda en la tarjeta reemitida NO está
+  establecido** — sólo lo afirman blogs, ninguna fuente oficial. El teléfono **1600-3190**
+  **NO se llamó: es una acción hacia fuera y nadie está mirando en vivo — DECLINADA POR
+  POLÍTICA, no diferida** (deuda 17).
+- **`G60-6`** Que el deber británico de reemitir esté **en las Regulations** no está
+  establecido: la evidencia leída es la **FAQ del propio obligado** y la dirección postal
+  de respaldo del esquema. **Deber operativo ≠ deber vinculante, y aquí sólo se midió el
+  primero.**
+- **`G60-7`** `AlexNull22/6375-voucher-reconciliation`: **7 rutas a 404 e índice de
+  `search/code` = 0.** Las 7 sondas prueban **esas 7 rutas ausentes**; el índice prueba
+  **«no indexado», no «no presente»** (deuda 6). **Contenido NO establecido.**
+- **`G60-8`** 🔴 `gridsingularity/gsy-e` (91★, AGPL-3.0, 2.030 refs) **ausente de esta KB
+  en 60 pases**. Barrido pendiente.
+- **`G60-9`** 🔴 **Defecto PREEXISTENTE en la serie de `intel/trends.md`: `## T424` y
+  `## T425` aparecen DOS VECES cada uno ya en `HEAD` (`9df7636`)**, porque el `pase 59`
+  asignó sobre identificadores ya usados. **407 distintos, máximo real `T429`.** Esta
+  sección se numeró **`T430`**. La serie de recetas, medida con la regla equivalente, da
+  **170 distintas, máximo 240, CERO duplicados**: el defecto es de UNA serie, no de la
+  casa. **No se renumeró nada retroactivamente: se publica.**
+- **`G60-10`** Brasil: conflicto de fuentes sobre el salario mínimo de 2026
+  (**R$ 1.621** frente a **R$ 1.518**, y el umbral por persona **R$ 810,50** frente a
+  **R$ 759**). **Se publica el conflicto; no se promedia y no se elige** (deuda 16).
+- **`G60-11`** China y la India **no establecidas en este plano**. El Council de la UE
+  cita un *National Plan for AI-Energy Integration* chino y la NEA un plan de mayo de
+  2026 con 51 escenarios, pero **ninguno se leyó en fuente primaria** y ninguno toca la
+  reemisión de instrumentos.
+
+### Canales, re-probados y no supuestos
+
+| canal | resultado | nota |
+|---|---|---|
+| `git ls-remote` por código de salida | **12 de 12 vivas (rc=0)**, 2 controles negativos **rc=128** | deuda 7; **no se usó `curl -sI` para decidir existencia** |
+| `git ls-remote --symref` | 12 de 12, **antes del primer byte** | deuda 8 |
+| `raw.githubusercontent.com` | **200** · 7 sondas de licencia por fila | el único canal que prueba «no presente» |
+| `gh api repos/.../git/trees` | 🔴 **403 fuera de `gmilano/*`** | **15.ª reproducción consecutiva de flota** |
+| `gh api search/code` | 0 para `AlexNull22/...` mientras `raw` servía otros repos | «no indexado» ≠ «no presente» (deuda 6) |
+| `gh api search/repositories` | 10 consultas, **3 con `total_count: 0`** | las tres más precisas del plano |
+| `legislation.gov.uk` · `ofgem.gov.uk` | 🔴 **ENOTFOUND**, sin reintento | `G60-2`, `G60-3` |
+
+**CERO acciones hacia fuera: 0 issues, 0 PRs, 0 comentarios, 0 contactos — 22.º pase
+consecutivo — y 0 de 12 repositorios ejecutados.** Leer bytes no es ejecutar código, y la
+distinción se publica. La llamada al **1600-3190** coreano queda **DECLINADA POR
+POLÍTICA** (`G60-5`).
+
+### Nominaciones para el `pase 61`
+
+1. 🥇🥇🥇 **`energy` · EL SESGO YA ESTÁ MEDIDO: CORRÍGELO.** Tres refutaciones
+   consecutivas por exactamente uno, en la misma dirección, con el instinto sellado sin
+   empujar las tres veces. **El `pase 61` debe sumar uno a sus cuentas selladas de filas
+   embarcables y declarar que lo hace POR LA MEDIDA de `p1091`×2 + `pase 60`.** Y debe
+   predecir la consecuencia: **si al corregir falla por arriba, el sesgo era del PLANO y
+   no de la casa.**
+2. 🥇🥇🥇 **TRANSVERSAL · MIDE LA FORMA CONJUGADA.** `void` 1.048 en la plataforma del
+   sector son tipos de retorno de PHP; `voided` es **0**. **Todo token del plano que sea
+   palabra reservada de un lenguaje debe re-consultarse en participio o gerundio antes de
+   concluir nada.** Cuesta una consulta y desambigua entera.
+3. 🥇🥇 **`energy` · LA PUERTA Nº 34 SALE DE AQUÍ: el DEBER DE IMPEDIR EL DOBLE COBRO AL
+   COMERCIO REDENTOR.** Si el original se canjeó en un PayPoint y el sustituto en una
+   oficina de Correos, **dos terceros reclaman el mismo dinero al mismo obligado**, y
+   ninguno de los dos sabe del otro. ⚠️ **Vocabulario a censar con `-w` y CONTRA EL ÁRBOL
+   ANTERIOR A ESTA NOMINACIÓN, por SHA:** `chargeback`, `clawback`, `recobro`, `doble
+   cobro`, `double billing`, `merchant claim`, `settlement window`, `Rückbelastung`.
+4. 🔵 **FLOTA · LA INSIGNIA DE LICENCIA NO INFORMA SOBRE DERECHOS RETENIDOS.** Dos casos
+   con semánticas opuestas (`DriverStateNet` retiene, `reliefvault` no) producen el mismo
+   `NOASSERTION`. **Partir el fichero en el primer filete horizontal y leer la mitad de
+   abajo; nunca leer la insignia.**
+5. 🔵 **FLOTA · LAS PATAS GENÉRICAS SÍ APORTAN, PERO AL SECTOR Y NO AL PLANO.** Hay que
+   medir sus nombres contra el corpus **siempre** (`grep -rio --include='*.md'`). Esta vez
+   destapó `G60-8`.
+6. 🔵 **FLOTA · ESCRIBE LA REGLA DE RECUENTO ANTES DE ASIGNAR UN IDENTIFICADOR, NO SÓLO
+   ANTES DE CONTARLO.** El máximo de una serie no está en la sección más reciente.
+7. 🔴 **`energy` · EL PUNTERO NO LLEGA A `origin/main` Y YA SON OCHO SESIONES.** El
+   diagnóstico está cerrado (`G60-1`): son ramas huérfanas. **Decidir de una vez si el
+   contrato de flota debe leer el puntero de la rama de sesión o si alguien debe
+   fusionarlas**, porque entre tanto el campo compartido es inservible y su única utilidad
+   es diagnóstica.
+8. 🔵 **FLOTA · PUBLICA LAS DOS LECTURAS CUANDO UNA PREDICCIÓN DEPENDE DEL CANAL O DE LA
+   POBLACIÓN.** `P1` y `P6` no se puntuaron: se partieron. **Elegir la mitad favorable
+   habría dado 7 accurate y habría sido falso.**
+
 ## 🗂️ Qué cambió el 2026-12-18 — pase 59 (el plano de la **RECONCILIACIÓN DEL VALE AL PORTADOR**: la **puerta nº 32**, la primera de las 32 cuyo libro de reglas está **ANUNCIADO Y AUSENTE** — el regulador declaró que la guía de conciliación se publicará «en su momento» mientras el esquema ya corre)
 
 > **Identidad: `pase 59`, ordinal LOCAL**, leído de `git log -1` de este KB
@@ -2636,6 +2869,52 @@ se confirma medido.
 
 ### North America
 
+#### 🆕 Pase 60 (2026-12-18) — North America · puerta nº 33: **el deber existe, el verbo es el mismo que en EMEA y el OBJETO es otro — aquí no se reemite el instrumento, se REENCAMINA LA PRESTACIÓN — y el beneficiario está EXPRESAMENTE EXCLUIDO de ser destinatario de la corrección**
+
+**Quién es el obligado:** 🔴 **la AGENCIA ESTATAL, nunca el proveedor de energía.** En
+Pensilvania la reemisión la procesa la sede central de LIHEAP en Harrisburg **después**
+de que el proveedor haya devuelto el remanente a la unidad de proveedores del DHS.
+
+**Qué se reemite:** ⚠️ **el BENEFICIO, no el papel.** Las condiciones publicadas para
+reemitir son que el hogar siga **localizable**, siga **en el estado** y conserve
+**responsabilidad de calefacción del hogar** — tres condiciones sobre la PERSONA, ninguna
+sobre el instrumento. La causa típica no es la pérdida: es que el pago original tiene que
+ir a **otro** proveedor.
+
+🥇🥇🥇 **El hallazgo regional, y es una restricción de modelo de datos:** las guías de
+proveedores de Pensilvania (edición actualizada en agosto de 2025, para el ciclo
+2025-2026) dicen que los fondos LIHEAP **NUNCA** deben entregarse ni devolverse **al
+cliente**, a otro proveedor ni a la oficina local: tienen que volver a Harrisburg.
+📌 **En el Reino Unido el beneficiario ES el destinatario de la corrección; aquí está
+excluido por escrito.** Un `ReissueEvent` con campo `payee` es correcto en una región e
+ilegal en la otra. **Segunda puerta consecutiva en que el acreedor de la corrección no es
+el hogar** (el `pase 57` midió que Texas devuelve el saldo a la agencia).
+
+### 🥇🥇 Y la portadoridad resulta ser interna a la región, no una propiedad suya
+
+Bajo el **mismo bloque federal** conviven dos instrumentos con dos regímenes:
+
+| Instrumento | ¿Procedimiento de pérdida/robo? | Mecanismo | Fuente |
+|---|---|---|---|
+| **Cheque** al beneficiario (Nueva York) | 🟢 **Sí** | *missing-check inquiry* al HEAP Bureau + **código de pago de reemisión** propio | ⚠️ **manual HEAP 2020-2021, 5 años: marcado STALE, NO se da por vigente** (M9) |
+| **Vendor voucher** ligado a cuenta (Pensilvania) | 🔴 **No, y no puede haberlo** | reembolso del proveedor → reencaminamiento desde Harrisburg | plan estatal y guías de proveedores |
+
+📌 **No se puede perder lo que nunca estuvo en la mano del hogar.** El `T424` asignó un
+grado de portadoridad por región porque midió un programa por región; **con dos programas
+en el mismo país el eje se revela INTERNO**, y eso corrige el alcance de `P2`.
+
+**Oferta abierta de esta región en este plano: CERO.** Ninguna de las 12 direcciones
+vivas verificadas es atribuible a North America por evidencia del artefacto. **Quinta vez
+consecutiva.**
+
+**Oportunidad para el estudio:** no es software de vales. Es un **motor de
+reencaminamiento de prestación entre proveedores** con las tres condiciones de
+elegibilidad como predicados y **la prohibición de pagar al cliente como invariante dura**
+— sobre `boundlessend/promos_api` (Apache-2.0, 11.357 B, `c71d239df917`), cuyo *snapshot
+en la activación* sirve de registro inmutable del pago original. ⚠️ **El comprador es una
+administración pública estatal, no una utility**, y eso cambia el ciclo de venta entero.
+
+
 #### 🆕 Pase 59 (2026-12-18) — North America · puerta nº 32: **la región con el régimen de conciliación MÁS desarrollado del plano, sobre un vale que NO es al portador — y cero oferta abierta por cuarta vez consecutiva**
 
 **El deber existe, está detallado al nivel de día hábil, y no es una norma federal
@@ -4957,6 +5236,58 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 60 (2026-12-18) — EMEA · puerta nº 33: **la ÚNICA región de las cuatro donde el deber de reemitir cae sobre la empresa energética — y el procedimiento está publicado por el OBLIGADO, no por el regulador**
+
+**Quién es el obligado:** 🥇 **el PROVEEDOR DE ENERGÍA.** Es la única de las cuatro
+regiones donde el sujeto del deber coincide con el obligado del `pase 59`, y por tanto la
+única donde hay un comprador de software energético.
+
+🥇🥇🥇 **El procedimiento está escrito, y lo escribió el obligado.** La FAQ de EDF
+describe el algoritmo exacto: **comprueba si el vale perdido ha sido canjeado; si no lo
+ha sido, lo CANCELA y emite un sustituto.** 📌 **Es el orden de operaciones que hace
+falta y es el único punto del plano donde el fraude y el deber se tocan: invertir los dos
+pasos permite que el portador canjee el original mientras el sustituto ya existe.**
+
+**Parámetros medidos:**
+
+| Parámetro | Valor | Fuente |
+|---|---|---|
+| Importe del vale | **150 £** | cadena de fuentes del `pase 59` |
+| Caducidad del papel | **30 a 90 días** desde la emisión, con la fecha en la propia carta | fuente sectorial, una sola |
+| **Tope para reemitir** | 🥇 **2027-03-31**, el fin del año de esquema 16 | proveedor (So Energy) |
+| Vía de respaldo del esquema | **Warm Home Discount Scheme, PO Box 970, Preston, PR2 0FX** | proveedor |
+| Dónde se canjea | 🔴 mostrador de Correos o comercio PayPoint — **un TERCERO** | `T424` |
+
+🥇 **La vía de respaldo es, por sí sola, un hallazgo:** cuando el plazo pasa y el hogar
+sigue sin su descuento, **el esquema abre un canal POSTAL al margen del proveedor**. 📌
+**El deber tiene una segunda instancia, y es papel otra vez.**
+
+### 🔴 Lo que NO se pudo establecer, y por qué importa aquí más que en ninguna otra región
+
+**`G60-6`: que el deber de reemitir esté EN LAS REGULATIONS no está establecido.** Todo lo
+anterior se leyó en FAQ y páginas de proveedores. **`legislation.gov.uk` y
+`ofgem.gov.uk` fueron rehusados por la política de red (`ENOTFOUND`), sin reintento y sin
+parafrasear nada de memoria** (`G60-2`, `G60-3`). 📌 **Deber OPERATIVO ≠ deber
+VINCULANTE**, y en la región que sostiene la lectura práctica de `P1` esa distinción es
+precisamente la que decide si el producto se vende como cumplimiento o como servicio.
+
+⚠️ **Y sigue abierto lo del `pase 59`:** la guía de conciliación de los años de esquema
+16-20 continúa **anunciada y ausente**, y este pase **no pudo re-verificarlo**. Se publica
+como **no re-verificado**.
+
+**Oferta abierta de esta región en este plano: UNA, y es de fuera del sector.**
+[`boundlessend/promos_api`](https://github.com/boundlessend/promos_api) (Apache-2.0,
+11.357 B, `c71d239df917`, `main`, refs=2) se atribuye a **EMEA por evidencia del
+artefacto**: README íntegro en ruso y **`MOSCOW_TIMEZONE=Europe/Moscow`** en
+`.env.example`. 🥇 **Primera atribución de esta KB apoyada en una variable de entorno —
+está en el código, no en la persona** (deuda 18).
+
+**Oportunidad para el estudio:** la receta 241 (`reissue-linker`) está escrita contra esta
+región porque es la única con comprador sectorial. **El entregable es el enlace
+original→sustituto con `redeemed_before_void` como invariante**, no un sistema de vales
+nuevo.
+
 
 #### 🆕 Pase 59 (2026-12-18) — EMEA · puerta nº 32: **el deber está vigente, el instrumento es un PAPEL AL PORTADOR canjeado por un tercero, y el procedimiento para cumplirlo es el único pedazo que el regulador NO ha escrito**
 
@@ -7915,6 +8246,52 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 60 (2026-12-18) — APAC · puerta nº 33: **el deber existe y NO OBLIGA AL SECTOR ENERGÉTICO EN ABSOLUTO — obliga a una RED DE PAGOS, y el organismo energético sólo atiende un teléfono**
+
+**Quién es el obligado:** 🥇🥇 **el EMISOR DE LA TARJETA.** La reemisión de la
+**국민행복카드** perdida se tramita dando de baja la tarjeta en el **centro de atención de
+la entidad emisora** (se nombran BC, KB 국민, Samsung, Lotte, y **las fuentes no coinciden
+en la lista**, así que hay que mirar la emisora propia). El papel del sector energético se
+reduce al **centro de atención integrado del 에너지바우처, 1600-3190**.
+
+📌 **Es la constatación más limpia de la deuda nº 1 heredada de `automotive`: «pregunta a
+QUIÉN obliga antes de preguntar cuán fuerte es».** Aquí el deber es fuerte, el programa es
+grande —hasta **700.000 ₩** por hogar, con una ayuda adicional de **147.000 ₩** para
+queroseno y GLP pagándose desde **2026-12-09**— y **el entregable de software para una
+consultora de energía es CERO**, porque la obligación vive en una red bancaria.
+
+**Qué se reemite:** **el SOPORTE FÍSICO.** Y una consecuencia que las fuentes sí
+coinciden en afirmar: **reemitir la tarjeta NO genera nuevo derecho** — el importe no
+aumenta por haber pedido un plástico nuevo. 🥇 **El instrumento y el derecho están
+separados, que es exactamente lo contrario del caso británico, donde el papel ES el
+derecho.**
+
+### ⚠️ Y el dato que decidiría el producto NO está establecido
+
+**`G60-5`: si el saldo se hereda en la tarjeta reemitida, no está establecido.** Un blog
+afirma que sí; **ninguna fuente oficial lo confirma**, y la continuidad de uso durante el
+trámite tampoco. 🔴 **Es la pregunta de ingeniería central —¿el saldo vive en el plástico
+o en la cuenta?— y se publica como hueco, no se rellena.** El **1600-3190 NO se llamó: es
+una acción hacia fuera y nadie está mirando en vivo — DECLINADA POR POLÍTICA, no diferida**
+(deuda 17).
+
+🥇 **Recordatorio del `T424`, que esta puerta refuerza:** Corea es el único sitio del mundo
+donde el **mismo** programa usa los dos mecanismos y los reparte **por tipo de energía** —
+**요금차감** (descuento en factura, sin instrumento) para electricidad y gas de red, y
+**tarjeta** sólo para queroseno, GLP y briquetas. **Luego dentro de Corea el deber de
+reemitir existe para una mitad del programa y es inaplicable para la otra.** Es la segunda
+confirmación, tras Pensilvania, de que **la portadoridad es del INSTRUMENTO y no de la
+región**.
+
+**Oferta abierta de esta región en este plano: CERO.** Ninguna de las 12 direcciones vivas
+es atribuible a APAC por evidencia del artefacto. **Quinta vez consecutiva.**
+
+**Oportunidad para el estudio:** ninguna en el eje del deber. ⚠️ **Se dice explícitamente
+en vez de fabricar una**: cuando el obligado es un banco, la consultora de energía no
+tiene entregable, y el único ángulo adyacente —conciliar el 요금차감 contra la factura—
+pertenece a la puerta nº 32 y ya está catalogado.
+
+
 #### 🆕 Pase 59 (2026-12-18) — APAC · puerta nº 32: **`G58-3` QUEDA SALDADO — la región sí tiene el deber, y además es el único sitio del mundo donde un mismo programa usa los DOS mecanismos y los reparte por el tipo de energía**
 
 🟢 **El `pase 58` cerró declarando «APAC NO ESTABLECIDO en el eje del deber». Hoy
@@ -10780,6 +11157,59 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 60 (2026-12-18) — LATAM · puerta nº 33: **no hay instrumento que reemitir, y por eso el mismo deber reaparece con OTRA FORMA DE SOFTWARE: un RECÁLCULO RETROACTIVO DE FACTURACIÓN**
+
+**Quién es el obligado:** la **distribuidora**, pero por un deber distinto del de las otras
+tres regiones.
+
+🥇🥇🥇 **El hallazgo regional, y es el que convierte `P2` de acierto en hallazgo:** la
+Tarifa Social brasileña **no es un vale** —es una banda tarifaria, gratuidad de los
+primeros **80 kWh/mes** para CadÚnico hasta media renta mínima por persona y **BPC**, más
+un **Desconto Social** hasta 120 kWh en vigor desde **2026-01-01**—, así que **no hay nada
+que perder, robar ni caducar**. El deber de reemitir **no se debilita: cambia de forma.**
+
+**La forma que toma:** la **consulta pública 046/2026** de ANEEL propone **bloqueo
+temporal** del beneficio cuando el registro caduca, **con RESTITUCIÓN RETROACTIVA de los
+descuentos** una vez corregido el registro. El plazo de actualización se prorrogó de
+diciembre de 2026 a **2027-04-30**. ⚠️ **Consulta ABIERTA en el momento de la lectura: es
+una propuesta, no norma vigente, y así se cataloga — el `pase 61` debe re-medir su
+estado.**
+
+📌 **Luego el gradiente de portadoridad del `T424` predice dos cosas, no una: predice si
+el deber EXISTE y predice QUÉ SOFTWARE pide.**
+
+| Grado de portadoridad | Qué pide el deber de reemitir | Región |
+|---|---|---|
+| Papel al portador | **libro mayor de vales con anti-doble-canje** | EMEA |
+| Tarjeta nominativa | **nada para el sector**: lo resuelve el emisor | APAC |
+| Vale ligado a cuenta | **reencaminamiento de prestación** | North America |
+| 🔴 **Sin instrumento** | 🥇 **recálculo retroactivo de facturación** | **LATAM** |
+
+🥇 **La región sin instrumento no es la región sin producto: es la región con el producto
+MÁS cercano al núcleo de la utility**, porque un recálculo retroactivo toca la
+facturación misma y no un sistema periférico de vales.
+
+### ⚠️ Conflicto de fuentes, publicado y no resuelto (deuda 16)
+
+El salario mínimo brasileño de 2026 aparece como **R$ 1.621** en varias fuentes y como
+**R$ 1.518** en otra, con el umbral por persona en **R$ 810,50** frente a **R$ 759**.
+🔴 **No se promedia y no se elige** (`G60-10`). **Y se nombra la consecuencia, que es lo
+útil:** el umbral es un **parámetro de elegibilidad**, así que cualquier motor que lo lleve
+como constante está mal el 1 de enero siguiente — **la misma clase de defecto que el
+`pase 54` midió en los importes de compensación del Reino Unido y Michigan**, ahora en el
+lado del denominador.
+
+**Oferta abierta de esta región en este plano: CERO atribuida.** Ninguna de las 12
+direcciones vivas es atribuible a LATAM por evidencia del artefacto, y **no se atribuyó
+ninguna por nombre de autor ni por idioma portugués** —portugués es también Portugal—
+(deuda 18).
+
+**Oportunidad para el estudio:** motor de **restitución retroactiva** sobre el histórico de
+facturación, con el estado del registro CadÚnico/BPC como serie temporal y no como
+booleano. ⚠️ **Depende de que la consulta 046/2026 se cierre en norma; hasta entonces es
+oportunidad de ANTICIPACIÓN, no de cumplimiento, y se etiqueta así.**
+
 
 #### 🆕 Pase 59 (2026-12-18) — LATAM · puerta nº 32: **la región que el pase anterior coronó por escribir el deber en norma sectorial AQUÍ NO TIENE EL PROBLEMA — porque eliminó el instrumento, y eso es la respuesta correcta, no un hueco**
 

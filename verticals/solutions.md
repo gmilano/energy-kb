@@ -10,6 +10,51 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 60 (2026-12-18) — puerta nº 33: **la plataforma del sector repite la trampa del pase anterior con otra palabra, y la forma CONJUGADA la desarma: `void` 1.048 son tipos de retorno de PHP y `voided` es CERO**
+
+**Plataformas reales, re-interrogadas hoy con la pregunta de esta puerta: ¿saben
+ANULAR un vale ya emitido y EMITIR UN SUSTITUTO enlazado al original?** Recuentos del
+índice de `search/code` (deuda 6: *«no indexado» ≠ «no presente»*; aquí ambas están
+indexadas y por eso los recuentos son comparables entre sí).
+
+| Plataforma | Licencia leída por bytes | Rama | `void` | **`voided`** | `reissue` | `reissued` | `replacement` | `stolen` | ¿Sabe REEMITIR? |
+|---|---|---|---|---|---|---|---|---|---|
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | **MIT**, `LICENSE`, 1.076 B, `220c78efbfee` | `main` | 🔴 **1.048** | **0** | 1 | 1 | 6 | **0** | 🔴🔴 **No, y vuelve a engañar igual que el pase anterior** |
+| [`odoo/odoo`](https://github.com/odoo/odoo) | **MIT**, `LICENSE`, 43.529 B, `abc09dad5f84` | 🔴 **`20.0`** | 3.036 | 🟢 **210** | ⚠️ **3** | ⚠️ 1 | 🟢 **164** | 🟢 69 | ⚠️ **Sabe ANULAR, casi no sabe REEMITIR** |
+
+### 🥇🥇🥇 La trampa, por segunda vez en el mismo repositorio y con otra palabra
+
+El `pase 59` midió aquí **`bearer` 43** y resultaron ser cabeceras HTTP. Hoy mide
+**`void` 1.048** y resultan ser **tipos de retorno de PHP**. 📌 **Dos pases, dos tokens
+del plano, el mismo artefacto, el mismo modo de fallo. Con n=2 esto se asciende de
+anécdota a regla de la casa: en una plataforma escrita en un lenguaje tipado, todo token
+del plano que sea PALABRA RESERVADA devolverá el lenguaje y nunca el dominio.**
+
+🥇 **Y la regla trae su propio remedio, que es barato: medir la forma CONJUGADA.**
+`voided` no es palabra reservada de ningún lenguaje. **`voided` = 0** en la plataforma
+del sector y **210** en Odoo. Una consulta más, y la ambigüedad desaparece entera.
+
+### 🥇🥇 El resultado que de verdad decide el producto: la asimetría anular/reemitir
+
+Odoo —que el `pase 59` coronó por conocer el ciclo de canje completo (`voucher` 124,
+`redeem` 78, `expiry` 663, `reconcil` 544)— dice **`voided` 210** y **`reissue` 3**.
+
+🔴 **La ERP generalista de referencia tiene la anulación industrializada y la reemisión
+prácticamente vacía.** Y la plataforma del sector no tiene ninguna de las dos
+(`voided` 0, `reissue` 1). 📌 **Luego la costura de esta puerta no está donde la
+intuición la pone.** La intuición dice *«hay que construir la anulación, que es lo
+difícil»*; la medida dice que **la anulación se adopta de Odoo y lo que falta es el
+ENLACE ORIGINAL→SUSTITUTO**, es decir: la trazabilidad de que este vale nuevo existe
+*porque* aquel viejo se anuló, y de que exactamente uno de los dos puede canjearse.
+
+### ⚠️ Lo que estas dos filas NO pueden contestar, y se declara
+
+Ninguna de las dos plataformas modela un **instrumento AL PORTADOR** (`pase 59`,
+`T424`). Odoo sabe anular *su* vale, que está ligado a un partner de su propia base.
+🔴 **La anulación sin titular —el caso real de la puerta nº 33— no está en ninguna
+plataforma vertical medida en 33 puertas; está en `jaykrishna316/PAAP` (MIT, 1.057 B,
+`75054b6a08e1`), que es un protocolo de encuestas anónimas.**
+
 ## Pase 59 (2026-12-18) — puerta nº 32: **la plataforma del sector dice `bearer` 43 veces y `voucher` NINGUNA — y sus 43 son la cabecera HTTP, exactamente la colisión que el censo de control había medido antes de buscar**
 
 **Plataformas reales, re-verificadas hoy por rama y por bytes** (no son agentes: son

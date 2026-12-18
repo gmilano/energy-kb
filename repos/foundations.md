@@ -9,6 +9,85 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 60 (2026-12-18) — puerta nº 33: **la nominación nº 4 del `pase 59` queda REFUTADA por medición, y la causa del `NOASSERTION` queda AISLADA: no es la grafía del fichero ni la ausencia de concesión, es la PRESENCIA DE CUALQUIER COSA detrás del texto canónico**
+
+**Las tres columnas obligatorias de las nominaciones 5 y 6 se estrenan aquí**:
+`code_licence` (leída en bytes), `data_terms`, y **¿código ejecutable?**.
+
+### La regla de recuento, escrita antes de contar (deuda 10)
+
+```sh
+# Sonda de licencia de SIETE nombres, por fila, sobre la rama MEDIDA con --symref:
+for n in LICENSE LICENSE.md LICENCE LICENCE.md license license.md COPYING; do
+  curl -s -o f -w '%{http_code}' "https://raw.githubusercontent.com/$REPO/$BRANCH/$n"
+done   # primer 200 gana; se publican bytes y sha256_12 de ese fichero
+```
+
+**Ficheros `.md` barridos en el censo de control: 44 en `HEAD` / 42 en `67fe331`.**
+**Direcciones sondeadas: 12.** Liveness **12 de 12 (rc=0)**, **2 controles negativos
+rc=128** en el mismo barrido.
+
+### Las 12 filas, con los TRES veredictos y la evidencia por fila
+
+| Repo | `code_licence` (bytes, `sha256₁₂`) | `data_terms` | ¿Código ejecutable? | Rama · refs | En función (§2 del sobre) |
+|---|---|---|---|---|---|
+| [`boundlessend/promos_api`](https://github.com/boundlessend/promos_api) | **Apache-2.0**, 11.357 B, `c71d239df917` | n/a — no publica datos | 🟢 **sí**: `app/ alembic/ tests/`, pytest, Dockerfile | `main` · rc=0 · refs=2 | 🟢 **SÍ** — límites de activación, ventanas de validez, **snapshot del código en la activación** |
+| [`jaykrishna316/PAAP`](https://github.com/jaykrishna316/PAAP) | **MIT**, 1.057 B, `75054b6a08e1` | n/a — no publica datos | 🟢 **sí**: `examples/paapv2-separated-demo/run.js` | `main` · rc=0 · refs=2 | 🟢 **SÍ** — *nullifiers* con ámbito = **anulación sin titular** |
+| [`Sammy949/reliefvault`](https://github.com/Sammy949/reliefvault) | **MIT**, 1.427 B, `790bb5ebb399` — 🔴 la API dice `NOASSERTION` | n/a | 🟢 sí (fila del `pase 59`) | `main` · rc=0 · refs=2 | ⚠️ adyacente: resuelve el CANJE, no la reemisión |
+| [`dayzero-hub/dabade-rajat-build-cred-s-rewards-red-bde2e96e`](https://github.com/dayzero-hub/dabade-rajat-build-cred-s-rewards-red-bde2e96e) | **sin fichero** (7 sondas en `main`) | n/a | ⚠️ no establecido | `main` · rc=0 · refs=2 | ⚠️ adyacente: API de *claims* idempotente, guarda contra doble reclamación |
+| [`Homebound-Remit/homebound-remit`](https://github.com/Homebound-Remit/homebound-remit) | **MIT**, 1.072 B, `cb4811fb9ba2` | n/a | ⚠️ no establecido | `main` · rc=0 · refs=4 | ⚠️ adyacente: paga la factura de servicios desde remesa |
+| [`s1166921-png/voucher-preflight`](https://github.com/s1166921-png/voucher-preflight) | **MIT**, 1.060 B, `be7d51bd6ae2` | n/a | ⚠️ no establecido | `main` · rc=0 · refs=2 | 🔴 **NO** — `凭证` = asiento contable chino |
+| [`brandnewteam/bnduplicatecartrule`](https://github.com/brandnewteam/bnduplicatecartrule) | **MIT**, 1.065 B, `84606d570bca` | n/a | ⚠️ no establecido | `main` · rc=0 · refs=2 | 🔴 **NO** — duplicar un cupón de PrestaShop |
+| [`netcodermike/herbarium-duplicate-exchange`](https://github.com/netcodermike/herbarium-duplicate-exchange) | **sin fichero** (7 sondas en `main`) | n/a | 🟢 **sí**: `python app.py sample.json`, `check.py` | `main` · rc=0 · refs=2 | 🔴 **NO** — y es el hallazgo de canal del pase (ver `repos/trending.md`) |
+| [`AlexNull22/6375-voucher-reconciliation`](https://github.com/AlexNull22/6375-voucher-reconciliation) | **sin fichero** (7 sondas en `main`) | n/a | 🔴 **no establecido** — 7 rutas a 404 e índice de `search/code` = 0 | `main` · rc=0 · refs=2 | ⚠️ clase «repositorio como *backlink*» (`pase 54`) |
+| [`nitinarya09/Voucher-Reconciliation`](https://github.com/nitinarya09/Voucher-Reconciliation) | **sin fichero** (7 sondas en `main`) | n/a | ⚠️ no establecido | `main` · rc=0 · refs=2 | ⚠️ adyacente al `pase 59`, no a éste |
+| [`1192128256/voucher-reconciliation-tool`](https://github.com/1192128256/voucher-reconciliation-tool) | **sin fichero** (7 sondas en `main`) | n/a | ⚠️ no establecido | `main` · rc=0 · refs=2 | ⚠️ adyacente al `pase 59`, no a éste |
+| [`gridsingularity/gsy-e`](https://github.com/gridsingularity/gsy-e) | **AGPL-3.0**, 34.523 B, `0d96a4ff68ad` | n/a | 🟢 sí (91★ medidos con `search/repositories`) | 🔴 **`master`** · rc=0 · refs=**2.030** | 🔴 **NO** — fuera de plano, pero ver `G60-8` |
+
+### 🥇🥇🥇 La nominación nº 4 pedía siete nombres de licencia. Se usaron los siete y rescataron CERO filas
+
+**Las 6 filas con licencia legible respondieron las 6 al PRIMER nombre, `LICENSE`.**
+Ni `LICENCE`, ni `license.md`, ni `COPYING` aportaron una sola fila. 🔴 **`P7`
+REFUTADA en su primera mitad, y la refutación es útil**: el `pase 59` dedujo «cinco
+nombres pierden filas» de **un** caso británico (`Ofgem` es el regulador más citado de
+esta KB, así que la grafía `LICENCE` parecía estructural). **Hoy, con n=12, la sonda
+ancha no pagó.** 📌 **No se retira la sonda —cuesta seis `curl` y el caso británico fue
+real— pero se retira la EXPECTATIVA: la grafía no es un modo de fallo frecuente, es un
+modo de fallo CARO cuando ocurre.**
+
+### 🥇🥇🥇 Y la segunda mitad de `P7` también cae — lo que descubre la causa REAL
+
+`P7` predijo **≥1 fila con `LICENSE` presente que NO concede derechos** (nominación 5).
+**Medido: 0 de 6.** Las seis conceden. **Lo que falla no es el fichero: es la INSIGNIA.**
+
+`Sammy949/reliefvault` sirve **1.427 B** (`790bb5ebb399`, byte a byte lo mismo que leyó
+el `pase 59`) y la API de GitHub lo marca **`NOASSERTION`**. Leído entero, el fichero es
+**MIT canónica en sus tres partes** más un apéndice `THIRD-PARTY NOTICES` que dice que
+el CSS del tema viene de Microsoft PowerToys, **también MIT**.
+
+🥇 **Aquí se AÍSLA la causa, porque hay dos casos y dicen lo contrario:**
+
+| caso | qué hay detrás del texto canónico | ¿retiene derechos? | insignia de la API |
+|---|---|---|---|
+| `farzadnadiri/DriverStateNet` (`automotive` p1091) · 1.402 B, `cd2ae37d4180`, `main` | un *carve-out* que excluye un dataset | 🔴 **SÍ, retiene** | `NOASSERTION` |
+| `Sammy949/reliefvault` (aquí, 1.427 B, `790bb5ebb399`) | un aviso de terceros que **no retiene nada** | 🟢 **NO, no retiene** | `NOASSERTION` |
+
+🔧 **La fila de `automotive` NO se citó de memoria: se re-leyó hoy en bytes** (`raw.githubusercontent.com`, 200, rama `main` medida con `--symref`) y da **1.402 B exactos, `cd2ae37d4180`** — byte a byte lo que aquel pase publicó. 🥇 **Primera verificación cruzada entre dos KB de la flota, y la cita sobrevive.** 📌 **La pidió el gate, no yo: `C19` disparó sobre mi propia tabla porque la cita llevaba bytes y no llevaba digest. Se midió en vez de bajar el control.**
+
+📌 **Dos semánticas opuestas, la misma insignia. Luego `NOASSERTION` no informa sobre
+si hay derechos retenidos: informa sobre si el fichero termina donde termina la
+plantilla.** 🔴 **Una decisión de aprovisionamiento que lea la insignia como «dudoso»
+rechaza un MIT limpio y acepta lo que no debe. La corrección es barata y obligatoria:
+partir el fichero en el primer filete horizontal y leer la mitad de ABAJO** (deuda 3 de
+`automotive`, que aquí se confirma con el segundo caso y por fin con el contraste).
+
+### Tasa de licencia, con su `n` en la misma línea (deuda 11)
+
+**5 MIT + 1 Apache-2.0 de 6 ficheros legibles = 83,3 % MIT.** `P5` sellada en ≥80 %:
+**ACCURATE**. ⚠️ **`n = 6 ≤ 10`, luego esto NO es una tasa** y se dice aquí, no en una
+nota al pie. **5 de 12 filas no tienen fichero de licencia en ninguna de las siete
+grafías**, lo que es la cifra que de verdad decide si hay algo que embarcar.
+
 ## Pase 59 (2026-12-18) — puerta nº 32: **la etiqueta «sin licencia» es falsa MUCHO MENOS a menudo de lo que esta KB venía diciendo, y la causa es que dos pases midieron PRESENCIA DE FICHERO y lo llamaron CONCESIÓN**
 
 **Cuota heredada `G58-6` cumplida: 12 direcciones históricas re-auditadas.**

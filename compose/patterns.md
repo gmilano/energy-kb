@@ -9,6 +9,98 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 60 (2026-12-18) — la puerta nº 33: **adoptar la ANULACIÓN de una ERP generalista, la ANULACIÓN SIN TITULAR de un protocolo de encuestas anónimas, y construir sólo el ENLACE entre el vale muerto y el vale nuevo**
+
+**Regla del plano, antes de las recetas.** Las formas vistas en 32 puertas: *construir*
+(1-24), *adoptar y energizar* (25), *adoptar el continente y construir el criterio* (26),
+*negociar o reimplementar* (27), *adoptar las dos puntas y construir la costura* (28),
+*adoptar la pila entera y construir la tabla* (29), *adoptar un libro mayor de fuera del
+sector y construir la procedencia* (30), *adoptar dos piezas de dos sectores ajenos y
+construir sólo el vocabulario* (31), *adoptar un patrón —no un repositorio— y construir
+contra una especificación que aún no existe* (32). 🥇 **Aquí aparece la décima: ADOPTAR
+LA MITAD QUE YA ESTÁ INDUSTRIALIZADA Y CONSTRUIR LA MITAD QUE SU PROPIO AUTOR DEJÓ
+VACÍA** — porque la medición dice que Odoo tiene `voided` **210** y `reissue` **3**, así
+que la anulación se adopta y la reemisión se escribe.
+
+## Receta 241 — El **enlazador de reemisión** (`reissue-linker`), la mitad vacía de la puerta nº 33
+
+**El problema, medido, no supuesto** (`verticals/solutions.md`, índice de `search/code`):
+
+| Pieza | `voided` | `reissue` | Qué aporta | Qué NO aporta |
+|---|---|---|---|---|
+| [`odoo/odoo`](https://github.com/odoo/odoo) · MIT, 43.529 B, `abc09dad5f84`, rama `20.0` | **210** | **3** | Anulación industrializada, `replacement` 164, `expiry` 663 | 🔴 El enlace original→sustituto, y el portador anónimo |
+| [`jaykrishna316/PAAP`](https://github.com/jaykrishna316/PAAP) · MIT, 1.057 B, `75054b6a08e1`, `main` | n/a | n/a | 🥇 ***Nullifiers* con ámbito = anulación SIN TITULAR**; emisión ciega | Nada del dominio energético: habla de encuestas |
+| [`boundlessend/promos_api`](https://github.com/boundlessend/promos_api) · Apache-2.0, 11.357 B, `c71d239df917`, `main` | n/a | n/a | 🥇 **Snapshot del código dentro de la activación** + ventanas de validez + historial | El vale al portador; el kWh |
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) · MIT, 1.076 B, `220c78efbfee`, `main` | **0** | 1 | El kWh, el cliente *offgrid*, el token STS | 🔴🔴 **Todo el ciclo de reemisión** |
+
+**El cableado, explícito.**
+
+1. **`micropowermanager`** sigue siendo el sistema de registro del cliente y del kWh.
+   No se toca. Expone `customer_id` y el histórico de recargas.
+2. **`promos_api`** (Apache-2.0) se adopta **como emisor**, no como motor de promociones:
+   su `activation` con **snapshot** es exactamente el registro inmutable que exige una
+   reemisión —*«qué decía el vale original en el momento en que se anuló»*—, y sus
+   **ventanas de validez** ya modelan la caducidad de 30 a 90 días que el esquema
+   británico impone sobre el papel.
+3. **`PAAP`** (MIT) aporta la única primitiva que nadie más tiene: el ***nullifier***.
+   Al emitir el vale se deriva un nullifier con ámbito; **anular el original es publicar
+   su nullifier**, y el comercio redentor comprueba la lista de gastados **sin saber
+   quién tiene el papel**. 🥇 **Es la solución correcta al problema de que el deber
+   obliga a invalidar un instrumento cuyo tenedor es desconocido por definición.**
+4. **Lo que se CONSTRUYE —y es pequeño— es una sola tabla y una sola invariante:**
+
+```sql
+-- La mitad vacía de la puerta nº 33. Todo lo demás se adopta.
+CREATE TABLE reissue_link (
+  original_voucher_id  TEXT NOT NULL,          -- el vale muerto
+  replacement_id       TEXT NOT NULL,          -- el vale nuevo
+  cause                TEXT NOT NULL CHECK (cause IN ('lost','stolen','expired')),
+  original_nullifier   TEXT NOT NULL,          -- PAAP: publicado = anulado
+  redeemed_before_void BOOLEAN NOT NULL,       -- la comprobación del proveedor britanico
+  original_snapshot    JSONB  NOT NULL,        -- promos_api: que decia el original
+  scheme_year_end      DATE   NOT NULL,        -- 2027-03-31 en el ano de esquema 16
+  UNIQUE (original_voucher_id),                -- un solo sustituto por original
+  CHECK  (replacement_id <> original_voucher_id)
+);
+-- INVARIANTE DEL DEBER: exactamente UNO de los dos puede canjearse, nunca ambos,
+-- nunca ninguno mientras scheme_year_end no haya pasado.
+```
+
+🔴 **`redeemed_before_void` no es un detalle: es el orden de las operaciones que el
+obligado publica.** Primero se comprueba si el original fue canjeado; **sólo si no lo
+fue** se cancela y se emite el sustituto. Invertir los dos pasos permite que el portador
+canjee el original mientras el sustituto ya existe, que es el fraude exacto que la puerta
+nº 33 abre.
+
+**Lo que esta receta NO puede prometer, y se declara:** el libro de reglas de
+conciliación de los años 16-20 del esquema **sigue anunciado y ausente** (`pase 59`), y
+este pase **no pudo re-verificarlo contra fuente primaria** (`G60-2`, `G60-3`). La tabla
+se diseña para que la regla que falte entre como **predicado sobre `reissue_link`**, no
+como cambio de esquema.
+
+## Receta 242 — El **asignador de sustituto único**, adoptado de un HERBARIO
+
+🥇🥇 **La pieza se adopta de `netcodermike/herbarium-duplicate-exchange`** (sin fichero
+de licencia, 7 sondas en `main` — **luego NO se embarca el código, se embarca el
+patrón**), cuyo cómputo es isomorfo al que hace falta: *«reservar exactamente un vale por
+solicitud, prioridad por orden de llegada, desempate por código de colección, y las
+existencias previas cuentan como cumplidas»*.
+
+**Traducción término a término, que es toda la receta:**
+
+| Herbario | Puerta nº 33 |
+|---|---|
+| *accession* solicitada | beneficiario que declara pérdida o robo |
+| *spare herbarium sheet* | presupuesto de vales de sustitución del año de esquema |
+| *«one voucher per accession»* | **un solo sustituto por original** (`UNIQUE` de la receta 241) |
+| prioridad por orden de llegada | orden de la declaración de pérdida |
+| existencias previas = cumplidas | 🥇 **vale ya canjeado = NO procede sustituto** |
+
+🔴 **Advertencia de licencia, en la misma línea:** ese repositorio **no tiene fichero de
+licencia en ninguna de las siete grafías**, así que **no se copia una línea**. Lo que se
+adopta es el **patrón de asignación**, que no es objeto de copyright; el código se
+reimplementa sobre `promos_api` (Apache-2.0), que sí concede.
+
 ## Recetas del pase 59 (2026-12-18) — la puerta nº 32: **adoptar el libro mayor de la AYUDA HUMANITARIA y aislar la regla que el regulador todavía no ha escrito**
 
 **Regla del plano, antes de las recetas.** Las formas vistas en 31 puertas:
