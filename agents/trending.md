@@ -9,6 +9,92 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 54 (**la novedad no es un agente: es que el único sistema del mundo que calcula la compensación automática del lado del OBLIGADO existe, está terminado, y no tiene fichero de licencia — y que dos de las seis filas del plano son repositorios con cero bytes de código**)
+
+### 🥇🥇🥇 El hallazgo de la semana: `leco-performance-standards`, el obligado que nadie puede usar
+
+`madhuragamage/leco-performance-standards` (**0 ★**, rama `main`, empujado
+**2026-11-23**) es la **primera fila del lado del OBLIGADO en 27 puertas** de esta
+serie. Lo que implementa, leído del `README.md` (**19.092 B**, `03e142b78751`), no
+es una demo:
+
+| Pieza | Qué hace |
+|---|---|
+| 9 servicios · **13 relojes SLA** | `server/src/domain/catalog.ts`, **40.913 B** `9385d5223e6c` |
+| **Doble umbral** | objetivo interno LECO (11/12) **y** objetivo regulatorio PUCSL (21/22), por reloj, naturaleza del suministro, cambios requeridos y clase de alimentador |
+| **Compensación** | *«When a regulatory target is breached, the compensation owed to the customer is calculated automatically»* — por reloj y naturaleza del suministro, **con tope** y **regla por cliente afectado** en interrupciones |
+| Exclusiones | el tiempo entre una no-conformidad o aviso de *wayleave* y su cierre **sale del reloj** («amended target») |
+| Salida regulatoria | **formatos LISS R1–R7**, CSV mensual listo para el PUCSL |
+| Motor SLA | `server/src/domain/sla.ts`, **12.540 B** `29e2684514c8`, con tests de días hábiles, exclusiones, selección de umbral y compensación |
+
+🔴 **Y la licencia: AUSENTE en cinco rutas canónicas** (`LICENSE`, `LICENSE.md`,
+`LICENSE.txt`, `COPYING`, `docs/LICENSE`), cuerpo de ausencia **14 B**
+`d5558cd419c8`, campo de la API `NONE`. **`NO_GRANT`.**
+
+🥇 **La distinción que vale más que el hallazgo: en el `pase 53` la oferta del
+obligado estaba AUSENTE; aquí EXISTE, está terminada y está SIN CONCEDER.** Para un
+estudio no son el mismo problema: **lo ausente se construye, lo no concedido se
+negocia o se reimplementa**, y sólo el segundo caso tiene un titular identificable.
+📌 **El autor declara además que la compensación por SAIDI/SAIFI/EENS individual es
+«fase 2» — o sea que el propio obligado sabe dónde está el hueco.**
+
+### 🥇🥇 La fila que cita la norma DENTRO del código
+
+`GoldRay19/Civic-Help-Setu` (**MIT**, `LICENSE` **1.065 B** `6ae2d2a788c8`, **1 ★**,
+rama `main`, empujado **2026-12-18 — el mismo día de este pase**) implementa la
+compensación estatutaria india y hace algo que no había hecho ninguna fila de 27
+puertas: **lleva la cita normativa como CAMPO DE DATOS junto al importe.**
+
+```
+statutoryRate: '₹10/hour (min ₹100/day)',
+legalRule: 'Rule 11(2) Electricity (Rights of Consumers) Rules 2020',
+```
+
+🥇 **Son DOS de las tres patas del triple que pidió la nominación nº 1 del
+`pase 53` (norma, artículo, fecha de consulta). Falta justo la tercera — la
+FECHA — y es la peligrosa**, porque `₹10`, `₹100`, `₹150` y `₹500` están como
+constantes y el importe de esta puerta **se revaloriza por calendario** (`T403`).
+📌 **Primera vez que esta KB puede señalar la pata que falta en un artefacto
+concreto en vez de en abstracto.**
+
+🔧 **Y una corrección del instrumento, antes que del corpus:** primero clasifiqué
+este repo **fuera de plano** porque su `README.md` (31.160 B, `f2df3f929bc6`) no
+menciona `compensation`, `outage` ni `CGRF` ni una vez. **Falso.** El PR #896 se
+fusionó el **2026-11-17** y los ficheros están en `main`. 🥇 **Un `grep` del README
+es una prueba sobre el README, no sobre el repositorio.**
+
+### 🔴 La clase nueva, y no es de software: el REPOSITORIO COMO BACKLINK
+
+`outageaustralia/au-nz-utility-outage-observatory` y
+`ukoutage/uk-outage-status-widget`, los dos empujados el **2026-12-01**, los dos
+`NO_GRANT`, los dos con descripción perfectamente en plano:
+
+| Sonda | `outageaustralia/...` | `ukoutage/...` |
+|---|---|---|
+| `index.html` · `package.json` · `widget.js` · `src/index.js` · `llms.txt` · `.gitignore` | **404 × 6** | **404 × 6** |
+| `README.md` | 2.173 B `8ec8830b25fe` | 1.516 B `64d63b9624c2` |
+
+**Cero bytes de código en los dos.** Prometen *«embeddable widget suite»* y lo que
+sirven es un README con enlaces a un sitio web y un `llms.txt` anunciado para que
+lo lea una máquina. 🥇 **Licencia, estrellas, fecha de empuje y descripción dan
+verde los cuatro campos; la única sonda que los distingue es pedir un fichero
+ejecutable cualquiera.** En este plano **2 de 6 filas (33 %)** no sobreviven.
+
+🔴 **Agravante medido, no insinuado:** la misma operadora publica
+`outageaustralia.com`, **cuya guía de importes GSL este mismo pase descartó por
+contradecir al regulador** ($140–$365 y umbral de 20 h, frente a las 18 h
+reportadas sobre la red de Powercor). **La fila de oferta y la fuente
+desacreditada son el mismo operador, encontrados por dos canales distintos.**
+
+### Marcador del sobre: 5 🟢 · 4 🔴 — y la refutación que estaba sellada como condición de caída
+
+`P3` («la oferta del obligado es CERO») **salió baja por uno: es UNA.** El sobre
+había escrito que si una cuenta **con criterio de individuación** salía baja por
+uno, **la tesis del `pase 52` caía y el sesgo era de la flota.** 📌 **Cae. El
+criterio protege contra la ambigüedad, no contra el sesgo — y es la tercera
+aparición del mismo sesgo en tres KB distintos.**
+
+
 ## 2026-12-18 — pase 53 (**la novedad no es un agente: es que alguien midió, con licencia Apache y tres días de antigüedad, que el número que cuatro reguladores obligan a publicar admite un rango defendible de 14,32x en un solo año — y que un regulador lo admite por escrito en otra región el mismo mes**)
 
 ### 🥇🥇🥇 El hallazgo de la semana: `blinkrate`, el auditor de la regla de recuento

@@ -10,6 +10,77 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## El vertical de la puerta nº 27: **el vertical EXISTE, está terminado, lo escribió el propio obligado — y no tiene licencia. Por primera vez en 27 puertas el problema no es construir, es NEGOCIAR** (añadido en el pase 54, 2026-12-18)
+
+**Plano:** la **puerta nº 27**, el deber de compensar automáticamente. Buscado el
+vertical completo —un sistema que una distribuidora o comercializadora pueda
+desplegar para **detectar el incumplimiento, calcular el importe debido, abonarlo
+en factura y rendir cuentas al regulador**— la respuesta de este pase es distinta
+de las 26 anteriores y conviene decirla sin adorno.
+
+### El vertical existe. Se llama `leco-performance-standards` y está sin conceder
+
+| Plataforma | ★ | Rama | Campo API | **`code_licence` · RUTA · bytes · `sha256₁₂`** | Qué es |
+|---|---|---|---|---|---|
+| [`madhuragamage/leco-performance-standards`](https://github.com/madhuragamage/leco-performance-standards) | 0 | `main` | `NONE` | 🔴 **`NO_GRANT`** · ausente en `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `docs/LICENSE` · cuerpo de ausencia **14 B** `d5558cd419c8` | Vertical completo del obligado: 9 servicios, 13 relojes SLA, doble umbral interno/regulatorio, compensación automática con tope y regla por cliente afectado, exclusiones por no-conformidad y *wayleave*, portal de solicitud con API REST de intake, control de roles, pantalla de pendientes, KPIs, y **salida mensual en formatos LISS R1–R7 para el PUCSL**. Node 22 + Postgres en Docker. |
+
+🥇🥇🥇 **Esto no había pasado en 26 puertas.** El patrón de la serie era: *no hay
+sustrato → constrúyase* (puertas 1-24), o *el sustrato existe maduro y es de otro
+sector → adóptese* (puerta 25), o *el continente existe y falta el criterio*
+(puerta 26). **Aquí el sustrato existe, es del sector exacto, lo escribió un
+obligado real contra un regulador real, está terminado hasta el informe mensual —
+y carece de concesión.** 📌 **La cuarta forma de las 27: ADOPTAR ES IMPOSIBLE,
+CONSTRUIR ES REDUNDANTE. Queda NEGOCIAR o REIMPLEMENTAR.**
+
+**Qué significa en la práctica para un estudio:**
+
+1. **Como especificación, es gratis y es legítima.** El README (**19.092 B**
+   `03e142b78751`) y `server/src/domain/catalog.ts` (**40.913 B** `9385d5223e6c`)
+   **describen** el esquema LISS R1–R7 y el doble umbral. Leer una descripción y
+   reimplementar el **esquema regulatorio** —que es del PUCSL, no del autor— es
+   otra cosa que copiar su código.
+2. **Como dependencia, es inutilizable.** Sin concesión no entra en un entregable.
+3. **Como conversación, es la mejor oportunidad del plano.** Hay un titular
+   identificable y un proyecto con fase 2 declarada pendiente por él mismo.
+4. 🔴 **Y como advertencia:** el `setup:demo` levanta **Postgres en Docker** y
+   **no se ejecutó en este pase**. Leer bytes no es correr código.
+
+### Las plataformas horizontales donde este deber se cumple de verdad: el CIS/billing
+
+🔴 **La clase nº 1 del sobre —«el apunte en factura»— queda CONFIRMADA como la
+arquitectura real del deber.** Victoria lo dice con todas las letras: la
+distribuidora **envía el pago a la comercializadora y ésta lo acredita en la
+factura**; United Energy lo hace **trimestralmente**. Michigan: *«aparece
+automáticamente en la factura del cliente elegible»*. Brasil: *«lançada como
+crédito na fatura»*.
+
+🥇 **Luego el entregable natural de esta puerta vive dentro del CIS/billing, que es
+el rincón del sector eléctrico con MENOS open source de todos, y por eso el plano
+tiene oferta casi cero: es cero por ARQUITECTURA, no por desinterés.** Esa era la
+predicción de la clase nº 1 y se sostiene en las cuatro regiones.
+
+**Lo que esto implica sobre el mapa de verticales de esta KB:** no hay un «Odoo del
+CIS eléctrico» que proponer. Lo que hay son dos puntos de enganche reales:
+
+| Punto de enganche | Qué es | Estado |
+|---|---|---|
+| **El lado lectura de la factura** | `grupo-8-residencia/Fatura-Aberta` (MIT, **1.082 B** `a12b7abf2308`): OCR + RAG + reglas sobre la factura residencial brasileña | ✅ vivo, empujado 2026-12-16 |
+| **El motor de cifrado estatutario** | `GoldRay19/Civic-Help-Setu` (MIT, **1.065 B** `6ae2d2a788c8`): `SOP_COMPENSATION_BENCHMARKS` + `calculateSopCompensation` | ✅ vivo, empujado 2026-12-18 |
+
+🔴 **Y el que no existe:** el **registro versionado de importes con fecha de
+vigencia** (`T403`). Ni un repo del mundo lo publica, y es la pieza sin la cual los
+otros dos pagan de menos a los doce meses.
+
+### ⚠️ Qué NO se pudo verificar en este pase
+
+- **CKAN y los catálogos de datos abiertos** (el vertical de la puerta nº 26)
+  **no se re-midieron**: siguen valiendo las lecturas del `pase 53`, con la
+  advertencia M9 de `AGENTS.md` sobre antigüedad.
+- **Ningún CIS/billing abierto se buscó por nombre** en este pase — se infirió su
+  relevancia del texto regulatorio de cuatro jurisdicciones, no de una consulta de
+  repositorios. **Se declara como inferencia, no como censo** (`G54-8`).
+
+
 ## El vertical de la puerta nº 26: **el que publica el dato es un CATÁLOGO DE DATOS, existe, tiene 5.174 ★ y es AGPL — pero el vertical que falta no es el catálogo, es el LIBRO DE REGLAS DE RECUENTO** (añadido en el pase 53, 2026-12-18)
 
 **Plano:** la **puerta nº 26**, el deber de publicar la estadística del propio

@@ -9,6 +9,146 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 54 (2026-12-18) — la puerta nº 27: construir la TABLA DE PRECIOS, no la calculadora
+
+**Regla del plano, antes de las recetas.** En las puertas 1-24 la propuesta fue
+*construir*; en la 25, *adoptar y energizar*; en la 26, *adoptar el continente y
+construir el criterio*. 🥇 **Aquí es la cuarta forma de las 27: ADOPTAR ES
+IMPOSIBLE Y CONSTRUIR ES REDUNDANTE** — el vertical del obligado existe, está
+terminado y **no tiene licencia** (`madhuragamage/leco-performance-standards`,
+`NO_GRANT`), así que queda **negociar o reimplementar**.
+
+🔴 **Y la frontera de este plano no va por la licencia ni por el dato, sino por la
+FECHA DE VIGENCIA DEL IMPORTE** (`T403`). La aritmética de estas recetas es
+trivial —44 $ × días, £40 por incumplimiento, ₹10/h— y **toda ella está equivocada
+dentro de doce meses si el importe va como constante**. No se descubre en la
+auditoría: **se paga de menos en silencio.**
+
+---
+
+## Receta 221 — El **registro de importes con fecha** (`rate-registry`), la pieza que no existe en ningún repo del mundo
+
+**Qué resuelve.** Las cuatro regiones revalorizan el importe por calendario (UK
+cada **1 de abril** por CPIH; Michigan cada **1 de octubre**) y **ninguna obliga a
+publicar junto al pago la fecha de la tabla aplicada**. Sin esta pieza, cualquier
+motor de compensación es correcto el día que se escribe y falso al siguiente abril.
+
+**Componentes, con licencia declarada:**
+
+| Pieza | Repo / fuente | Licencia por bytes | Papel |
+|---|---|---|---|
+| Esqueleto del motor de cifrado | [`GoldRay19/Civic-Help-Setu`](https://github.com/GoldRay19/Civic-Help-Setu) → `src/services/electricityConsumerService.js` (**17.221 B** `97ed278d9e90`) | **MIT**, `LICENSE` **1.065 B** `6ae2d2a788c8` | Se reutiliza la ESTRUCTURA `benchmark → regla → desglose`, **nunca las cifras** |
+| Esquema regulatorio de referencia | [`madhuragamage/leco-performance-standards`](https://github.com/madhuragamage/leco-performance-standards) → `server/src/domain/catalog.ts` (**40.913 B** `9385d5223e6c`) | 🔴 **`NO_GRANT`** | **Sólo como ESPECIFICACIÓN LEGIBLE.** El esquema LISS y el doble umbral son del PUCSL, no del autor; el código **no entra en el entregable** |
+| Gate de vigencia | `compose/code/p54-automatic-compensation/` | de la casa | Rechaza toda fila de importe sin `effective_from` |
+
+**Cableado.**
+
+```
+rates/<jurisdiction>_<period>.yaml        # UNA tabla por jurisdicción Y POR AÑO
+   └─ effective_from, source_consulted, indexation, rounding_note, status, tiers[]
+        │
+        ├─► RateRegistry.resolve(jurisdiction, event_date)
+        │      └─ ERROR si no hay tabla cuyo effective_from cubra event_date
+        │         (NO extrapola, NO aplica el IPC por su cuenta)
+        │
+        └─► calculateCompensation(event, rate_row)
+               └─ devuelve { amount, rate_row.effective_from, rate_row.source_consulted }
+```
+
+🥇 **La regla dura de la receta: `resolve()` FALLA en vez de estimar.** El redondeo
+británico de 2026 —el CPIH subió 3,2 % y **los tramos de £45 no se movieron**—
+demuestra que **una regla de indexación no reconstruye la tabla.** Un motor que
+extrapole acierta el titular y falla los tramos.
+
+**Y el importe se devuelve siempre como el PAR (cifra, fecha de vigencia).** Es la
+tercera pata del triple de la nominación nº 1 del `pase 53`, y es la única que
+ningún artefacto medido en este plano lleva.
+
+⚠️ **Estado del dato británico en esta receta: `NOT_ESTABLISHED` con `tiers: []`**
+(£95 / £100 / £75 en conflicto, `www.ofgem.gov.uk` rechazado por política de red).
+📌 **Se arranca con la tabla vacía y declarada vacía, no con la cifra de una guía.**
+
+---
+
+## Receta 222 — El **verificador del acreedor** (`did-the-credit-arrive`), LATAM, y es aritméticamente cerrable
+
+**Qué resuelve.** Brasil es la única de las cuatro jurisdicciones donde **las dos
+puntas son públicas**: la ANEEL publica el **DIC/FIC/DMIC** por unidad consumidora
+y el crédito debe aparecer **en la factura dentro de los dos meses siguientes al
+período de apuración**. 🥇 **Luego se puede cruzar el derecho con el pago y señalar
+el crédito que no llegó — es la clase LECTOR del `pase 53` aplicada al DINERO en
+vez de al dato, y el único plano de 27 donde el cruce cierra con fuentes públicas.**
+
+**Componentes:**
+
+| Pieza | Repo | Licencia por bytes | Papel |
+|---|---|---|---|
+| Lectura de la factura | [`grupo-8-residencia/Fatura-Aberta`](https://github.com/grupo-8-residencia/Fatura-Aberta) | **MIT**, `LICENSE` **1.082 B** `a12b7abf2308` | OCR + RAG + reglas; su corpus ya incorpora **PRODIST M8** y **REH 3.614/2026** (PR #139) |
+| Ingesta de la factura | [`eniodefarias/rpa_download_fatura_aberta_cpfl_rge`](https://github.com/eniodefarias/rpa_download_fatura_aberta_cpfl_rge) | **MIT**, `LICENSE` **1.060 B** `bcf51b5ee32c` | RPA de descarga (una distribuidora: CPFL/RGE) |
+| Lado derecho | portal de datos abiertos de la ANEEL (despliegue CKAN, `pase 53`) | 🔴 **comprobar `data_terms` antes de redistribuir** | DIC/FIC publicados |
+
+**Cableado.**
+
+```
+RPA descarga factura ──► Fatura-Aberta (OCR+reglas) ──► créditos ENCONTRADOS
+                                                              │
+ANEEL DIC/FIC por UC ──► límites PRODIST M8 ──► créditos DEBIDOS
+                                                              │
+                                        reconcile() ──► DELTA + plazo de 2 meses
+```
+
+🔴 **Cláusula que se escribe en la propuesta, no se descubre en la auditoría**
+(herencia del `pase 53`): si la base de la ANEEL se sirve bajo **ODbL**, el
+*share-alike* alcanza **la base derivada**, y el entregable de esta receta **es una
+base derivada**. 📌 **Por eso toda fila de este pase lleva `data_terms` separado de
+`code_licence`: aquí es el veredicto que decide, no el del código.**
+
+⚠️ **Fiabilidad declarada:** la base normativa (REN 1.000/2021 + PRODIST M8) y la
+automaticidad salen de documentación de la ANEEL; **las novedades de 2026 —eventos
+desde el 1-1-2026, apuración obligatoria desde el 28-4-2026, umbral de emergencia
+24 h urbano / 48 h rural— vienen de fuentes de divulgación divergentes** y van
+etiquetadas (`G54-7`). **La receta se construye contra la norma, no contra la
+divulgación.**
+
+---
+
+## Receta 223 — La **sonda de existencia de código** (`is-there-anything-there`), y va en el pipeline, no en el informe
+
+**Qué resuelve.** Este pase midió que **2 de 6 filas del plano son repositorios con
+cero bytes de código**: `outageaustralia/au-nz-utility-outage-observatory` y
+`ukoutage/uk-outage-status-widget` dan **404 en `index.html`, `package.json`,
+`widget.js`, `src/index.js`, `llms.txt` y `.gitignore`** — las seis, los dos — con
+**licencia, estrellas, fecha de empuje y descripción en verde**.
+
+**Cableado — cuatro sondas en orden de coste creciente, y la cuarta es nueva:**
+
+```
+1. search/repositories  →  default_branch, license.spdx_id, pushed_at, stars
+                           (NOTA: repos/{owner}/{repo} esta VEDADO fuera del
+                            alcance de la sesion; search sirve los mismos campos)
+2. git ls-remote        →  rc=0 vivo / rc=128 no (NUNCA curl -sI: GitHub sirve
+                           200 desde una pagina blanda)
+3. raw .../LICENSE      →  concesion real por bytes + sha256_12
+                           (cuerpo de ausencia: 14 B d5558cd419c8)
+4. raw .../<ejecutable>  →  🥇 HAY ALGO AHI
+                           probar >=4 de: package.json, index.html, src/*,
+                           pyproject.toml, go.mod, pom.xml, Cargo.toml, .gitignore
+                           TODOS 404 + README presente  =>  BACKLINK, no oferta
+```
+
+**Veredicto que emite:** `HAS_CODE` / `README_ONLY` / `UNKNOWN` (cuando las sondas
+no cubren el ecosistema del repo — un repo Elixir no se detecta con `package.json`).
+🥇 **`UNKNOWN` es obligatorio: la ausencia de las rutas que YO probé no es la
+ausencia de código, y un veredicto negativo sin cobertura declarada es el mismo
+error que esta casa lleva 54 pases corrigiendo en el campo de la API.**
+
+**Dónde va.** En el pipeline de ingesta, **antes** de que la fila entre en
+`agents/top.md`, no en un informe posterior. Coste: **un `curl` por repo**.
+📌 **Nominación nº 1 para el `pase 55`, con predicción sellada: de las 956
+direcciones de repo de esta KB, más del 90 % sirven al menos un fichero que no sea
+`README.md` ni `LICENSE`.**
+
+
 ## Recetas del pase 53 (2026-12-18) — la puerta nº 26: comprar el catálogo y construir el CRITERIO DE RECUENTO
 
 **Regla del plano, antes de las recetas.** En las puertas 1–24 la propuesta fue

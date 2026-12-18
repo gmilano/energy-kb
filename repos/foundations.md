@@ -9,6 +9,88 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Las bases de la puerta nº 27: TRES filas son embarcables y sólo DOS son base — y la base que de verdad hace falta no está en ningún repo del mundo: una TABLA DE PRECIOS CON FECHA DE VIGENCIA (añadido en el pase 54, 2026-12-18)
+
+**Plano:** la **puerta nº 27** — el deber de compensar automáticamente al cliente
+cuando el indicador se incumple. Todas las licencias **leídas por bytes** en
+`raw.githubusercontent.com`, **en la rama por defecto pedida ANTES de leer**
+(deuda 8), **ninguna** tomada del campo de la API, y cada fila con **RUTA, bytes y
+`sha256₁₂`** más el segundo veredicto `data_terms` (nominación nº 2 del `pase 53`).
+
+🔴 **El resultado que manda, dicho primero:** de las 6 filas del plano, **3 son
+EMBARCABLES** (licencia permisiva **y** código presente: `Civic-Help-Setu`,
+`Fatura-Aberta` y `rpa_download_fatura_aberta_cpfl_rge`, las tres MIT), pero **sólo
+2 son BASE** —las dos primeras—, y **ninguna de las dos calcula lo que el obligado
+debe pagar**. La única que sí lo calcula (`leco-performance-standards`) **no tiene
+licencia**.
+
+🔧 **Corrección del instrumento contra el corpus, y en este pase va en la dirección
+contraria a la habitual: la escribió mal la PROSA y la cazó el GATE.** La primera
+redacción de esta sección decía *«sólo 2 son embarcables»*, confundiendo dos
+predicados distintos: **`is_embarkable` es licencia + código, y da 3; «ser base» es
+un juicio de alcance, y da 2.** El `--autotest` de
+`compose/code/p54-automatic-compensation/` falló contra esta frase y la frase cedió.
+🥇 **Primer pase en varios en que el gate dispara sobre la prosa NUEVA del propio
+pase y no sobre la notación del corpus viejo.**
+
+### Las 2 bases embarcables
+
+| Base | `code_licence` · RUTA · bytes · `sha256₁₂` | `data_terms` | Región | Para qué sirve de verdad |
+|---|---|---|---|---|
+| [`GoldRay19/Civic-Help-Setu`](https://github.com/GoldRay19/Civic-Help-Setu) | **MIT** · `LICENSE` · **1.065 B** · `6ae2d2a788c8` | sin cláusula de datos | APAC (India) | El **motor de cifrado estatutario** ya escrito: `src/services/electricityConsumerService.js` (**17.221 B** `97ed278d9e90`) con `SOP_COMPENSATION_BENCHMARKS` y `calculateSopCompensation(...)`. Se reutiliza la ESTRUCTURA (benchmark → regla → desglose), no las cifras. |
+| [`grupo-8-residencia/Fatura-Aberta`](https://github.com/grupo-8-residencia/Fatura-Aberta) | **MIT** · `LICENSE` · **1.082 B** · `a12b7abf2308` | sin cláusula de datos | LATAM (Brasil) | El **lado lectura de la factura**: OCR + RAG + motor de reglas sobre la factura residencial, con corpus de normas que ya incorpora **PRODIST Módulo 8** y **REH ANEEL 3.614/2026** (PR #139). Es donde se engancha la verificación de «¿llegó el crédito?». |
+
+### Las 4 que NO son base, y por qué
+
+| Repo | Motivo de exclusión |
+|---|---|
+| [`madhuragamage/leco-performance-standards`](https://github.com/madhuragamage/leco-performance-standards) | 🔴 **`NO_GRANT`** — ausente en 5 rutas canónicas (14 B `d5558cd419c8`). **Es el mejor artefacto del plano y no se puede usar.** Sirve como **especificación legible**, no como dependencia. |
+| [`eniodefarias/rpa_download_fatura_aberta_cpfl_rge`](https://github.com/eniodefarias/rpa_download_fatura_aberta_cpfl_rge) | MIT (**1.060 B** `bcf51b5ee32c`) pero el alcance es **descargar un PDF de una sola distribuidora**. Utilidad, no base. |
+| [`outageaustralia/au-nz-utility-outage-observatory`](https://github.com/outageaustralia/au-nz-utility-outage-observatory) | 🔴 **cero bytes de código** (404 en 6 rutas) + `NO_GRANT`. |
+| [`ukoutage/uk-outage-status-widget`](https://github.com/ukoutage/uk-outage-status-widget) | 🔴 **cero bytes de código** (404 en 6 rutas) + `NO_GRANT`. |
+
+### 🥇🥇🥇 La base que no existe en ningún repo del mundo: la TABLA DE IMPORTES CON FECHA DE VIGENCIA
+
+Es el hallazgo central de la puerta (`T403`). El importe de esta puerta **no es un
+parámetro de contrato: es un precio regulado que se revaloriza por calendario**.
+
+| Jurisdicción | Importe conocido | Cuándo se mueve |
+|---|---|---|
+| UK · supplier GSOP | **£40** por incumplimiento | marco en revisión; Ofgem estudia ligarlo a inflación y añadir **pagos repetidos**; revisión comprometida para **principios de 2027** |
+| UK · supplier GSOP (contador inteligente) | **£40** × 3 estándares nuevos | **en vigor desde el 23-02-2026**; el 4.º estándar (caso «dumb meter» 90 días) **aplazado** |
+| UK · DNO (doméstico, corte >12 h) | 🔴 **NO ESTABLECIDO** — £95 / £100 / £75 en tres fuentes | **cada 1 de abril, indexado a CPIH** (3,2 %, aplicación obligatoria 01-04-2026); **el redondeo dejó los tramos de £45 sin cambiar** |
+| Michigan | **44 $/día** (desde 42 $) | **cada 1 de octubre**; subió el **01-10-2026** |
+| India · Rule 11 Rules 2020 | **₹10/h (mín. ₹100/día)**, **₹150/día**, **₹500/semana** | sin fecha de vigencia publicada junto a la cifra |
+| Victoria (AU) · GSL | importes fijos del código de distribución | fijados en el código del ESC; vigentes para cortes **desde el 01-07-2021** |
+| Brasil | fórmula (indicador, límite, exceso) | crédito **hasta 2 meses tras el período de apuración** |
+
+🔴 **No se puede «revalorizar todo por el IPC»: hay que llevar la TABLA PUBLICADA,
+por año y por tramo.** Una regla de indexación **no sustituye a un dato**, y el
+redondeo británico de 2026 lo demuestra dentro de una sola jurisdicción.
+
+**Forma mínima de esa base, y es pequeña:**
+
+```yaml
+# compensation_rates/uk_dno_2026_27.yaml
+jurisdiction: UK
+obligor_class: DNO
+norm: "Electricity (Standards of Performance) Regulations"
+article: "GSOP — supply interruption"
+effective_from: 2026-04-01          # la pata que falta en TODO artefacto medido
+source_consulted: 2026-12-18        # el triple de la nominación nº 1 del pase 53
+indexation: CPIH
+indexation_applied: 3.2
+rounding_note: "tramos de £45 sin cambio por redondeo"
+status: NOT_ESTABLISHED             # £95 / £100 / £75 en conflicto; ofgem.gov.uk rechazado
+tiers: []                           # vacío ANTES que inventado
+```
+
+🥇 **El campo `status: NOT_ESTABLISHED` con `tiers: []` es el entregable honesto de
+este pase: una tabla que declara su propio vacío vale más que una tabla con la
+cifra de alguna guía.** Es la misma disciplina que `source_completeness` de
+`AGENTS.md` M8, bajada al nivel de una fila de precio.
+
+
 ## Las bases del lado LECTOR: siete pipelines reales, y la licencia del plano no es de código sino de BASE DE DATOS (añadido en el pase 53, 2026-12-18)
 
 **Plano:** la **puerta nº 26** — el deber de publicar la estadística del propio

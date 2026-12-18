@@ -8,6 +8,97 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T403 — El deber de compensar se cumple pagando un número que SUBE CADA AÑO POR CALENDARIO, y ningún obligado publica la fecha de la tabla que aplicó
+
+**Signal strength: ★★★★★ · Timeline: ahora · Regiones: EMEA (CPIH, 1 de abril) + North America (Michigan, 1 de octubre)**
+
+La puerta nº 27 es automática en las cuatro regiones, así que el deber no
+discrimina. Lo que discrimina es el **importe**, y el importe es un **precio
+regulado con fecha de vigencia**:
+
+| Jurisdicción | Reloj del disparo | Reloj del **importe** |
+|---|---|---|
+| UK (DNO) | evento, 12 h | **1 de abril, indexado a CPIH** (3,2 % en 2026, aplicación obligatoria 1-4-2026) |
+| UK (supplier GSOP) | evento | £40, con revisión de marco comprometida para principios de 2027 |
+| Michigan | evento, 48 h / 96 h | **1 de octubre: 42 $ → 44 $/día en 2026** |
+| Brasil | derivado del período de apuración | fórmula sobre indicador y límite |
+
+🔴 **Y la indexación no es uniforme dentro de la propia tabla:** por redondeo, los
+tramos de £45 **no cambiaron** en el ajuste de 2026.
+
+🥇 **El mecanismo, nombrable: un deber de PAGAR cuyo importe se revaloriza por
+calendario, sin un deber paralelo de PUBLICAR LA FECHA DE LA TABLA APLICADA,
+produce pagos que no son auditables ni comparables entre años.** Es el `T396` del
+`pase 53` —publicar sin la regla de recuento— **una vuelta más abajo: pagar sin la
+fecha de vigencia.**
+
+**Consecuencia de ingeniería, sin rodeos:** todo motor de compensación que lleve el
+importe como constante **está equivocado dentro de doce meses, y falla en
+silencio: paga de menos**. El caso vivo está medido —
+`ukoutage/uk-outage-status-widget` anuncia una *«Ofgem £95 Power Cut Compensation
+Calculator»* mientras tres fuentes alcanzables dan £95, £100 y £75 para 2026/27.
+
+
+## T404 — El repositorio como BACKLINK: cuatro campos de metadata en verde y cero bytes de código
+
+**Signal strength: ★★★★☆ · Timeline: ahora · Regiones: APAC (AU/NZ) + EMEA (UK)**
+
+`outageaustralia/au-nz-utility-outage-observatory` y
+`ukoutage/uk-outage-status-widget`: vivos (`ls-remote` rc=0), empujados el
+**2026-12-01**, descripción exactamente en plano, README que promete *«embeddable
+widget suite»*. **Medido: `index.html`, `package.json`, `widget.js`,
+`src/index.js`, `llms.txt` y `.gitignore` → 404 los seis, en los dos repos.**
+El artefacto es un **soporte de enlaces** a un sitio web, con `llms.txt`
+anunciado en el README para que lo lea una máquina.
+
+🥇 **La ley es contable, no estética: UNA CUENTA DE FILAS NO ES UNA CUENTA DE
+OFERTA.** Licencia, estrellas, fecha de empuje y descripción **dan verde los
+cuatro**; la única sonda que lo detecta es pedir **un fichero ejecutable
+cualquiera**. En este plano **2 de 6 filas (33 %)** no sobreviven a esa pregunta.
+
+🔴 **Agravante medido:** la misma operadora publica `outageaustralia.com`, cuya
+guía de importes GSL este pase **descartó por contradecir al regulador**
+($140–$365 y umbral de 20 h frente a las 18 h reportadas sobre la red de
+Powercor). **La fila de oferta y la fuente desacreditada son el mismo operador, y
+llegaron por dos canales distintos.**
+
+📌 **El descenso de granularidad de los pases 51-53 (repo → directorio → fichero →
+fragmento) se detiene aquí y gira: el eje nuevo no es QUÉ PARTE está concedida,
+es SI HAY ALGO.**
+
+
+## T405 — Publicar una medición contamina lo medido: el censo de virginidad se auto-invalida
+
+**Signal strength: ★★★★☆ · Timeline: estructural · Regiones: Global (defecto de método, no de mercado)**
+
+Dos reproducciones en un solo pase, sobre dos objetos distintos:
+
+1. El `pase 53` nominó la puerta nº 27 declarando su vocabulario *«ya censado como
+   virgen: `Guaranteed Standards` 0, `Standards of Performance` 0, `DMIC` 0»*.
+   Medido hoy con `grep -ow`: **4 · 3 · 5**, y **las doce ocurrencias son esa misma
+   declaración** (`agents/top.md:35-37,132`,
+   `compose/predictions_pase53.md:44,52-53`, `intel/market.md:907,910-911`).
+   Ninguna es un hallazgo.
+2. La predicción `P8` de este pase —cuántos `LICENSE` de la flota contienen
+   `portions`/`parts of`/`contains`— **mide sobre todo su propio enunciado: 5 de 6
+   hits son esta casa discutiendo la regla**, y sólo `ckan/ckan` es un fichero de
+   licencia real. Refutada por defecto: **1, no ≥3**.
+
+🥇 **Corolario operativo: UN CENSO SÓLO ES INTERPRETABLE CONTRA EL ÁRBOL ANTERIOR A
+SU PROPIA DECLARACIÓN.** Decir «X = 0» deja X en ≥1 para todo pase posterior, así
+que todo pase que cite el censo de un pase anterior **está citando en parte el eco
+de ese censo**.
+
+⚠️ **Y la medición correcta no se pudo hacer en este pase: el clon es `--depth 1` y
+no hay árbol padre** (`G54-1`). El `pase 55` clona con `--depth 50` o declara que
+no puede.
+
+📌 **Relación con `T401`** (probar el compuesto antes de declarar un cero): aquélla
+decía que un cero medido sobre un acrónimo no es un cero; **ésta dice que un cero
+PUBLICADO deja de ser cero.** La primera es un defecto de consulta; la segunda, de
+reflexividad.
+
+
 ## T396 — El deber de publicar se cumple publicando un número cuya regla de recuento es discrecional del obligado, y ya hay código que mide cuánto vale esa discreción
 
 **Signal strength: ★★★★★ · Timeline: ahora · Regiones: NA (medido en código) + APAC (admitido por el regulador)**

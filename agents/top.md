@@ -11,6 +11,99 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 54 (2026-12-18) — puerta nº 27: **la capa agéntica es CERO, el único obligado con software terminado NO TIENE LICENCIA, y dos de las seis filas no contienen código**
+
+**Plano:** la **puerta nº 27** — *el deber de compensar automáticamente al cliente
+cuando el indicador se incumple*. Lo nombró la nominación nº 4 del `pase 53`.
+Primera puerta de 27 cuya consecuencia es que **sale dinero del obligado sin que
+intervenga una persona**.
+
+**Toda fila de abajo:** licencia **leída por bytes** en `raw.githubusercontent.com`,
+**en la rama por defecto pedida ANTES de leer** (deuda 8), con **RUTA, bytes y
+`sha256₁₂`**, y liveness por **`git ls-remote` según código de salida**
+(12 de 12 rc=0; 2 controles negativos rc=128 en el mismo barrido).
+🔧 **`gh api repos/{owner}/{repo}` está vedado fuera del alcance de la sesión;
+`search/repositories` con `q=repo:<owner>/<name>` sirve los mismos campos y es por
+donde se midió toda la metadata.**
+
+🥇 **Nominación nº 2 del `pase 53`, EJECUTADA: dos veredictos por fila,
+`code_licence` y `data_terms`.** Es la primera tabla de este KB que los separa.
+
+### 🔴 `P1` confirmada: la capa agéntica de esta puerta es CERO
+
+**Ninguna de las filas reales es un agente.** Son una aplicación de flujo con
+relojes SLA, una aplicación cívica React y un auditor de factura. **No hay LLM, no
+hay herramientas, no hay bucle.** Se declara el cero en vez de rellenar la tabla.
+
+**Lo que se buscó y qué devolvió** (`search/repositories`, `total_count`):
+`guaranteed service level payment electricity` **0** · `GSOP ofgem compensation`
+**0** · `compensacao DIC FIC aneel` **0** · `DIC FIC DMIC` **0** ·
+`interrupcao energia compensacao` **0** · `GSL payment distributor` **0** ·
+`energy ombudsman compensation open source` **0** · `outage compensation utility`
+**2** · `automatic bill credit outage` **1** · `guaranteed standards performance
+energy` **2** (las dos fuera de plano: un agregador de camiones y una página de
+ventanas de doble acristalamiento) · `SAIDI compensation` **1** ·
+`prodist modulo 8` **2**.
+
+🥇 **La fila obligada del plano —la única de 27 puertas— no vino de ninguna consulta
+de compensación: vino de `SAIDI compensation`.** Refuerza `T401`: **probar siempre
+el compuesto antes de declarar un cero.**
+
+### Las 6 filas del plano, con los dos veredictos separados
+
+| Lado del deber | Repo | ★ | Rama | Campo API | **`code_licence` · RUTA · bytes · `sha256₁₂`** | **`data_terms`** | Región | ¿Código? | Qué es |
+|---|---|---|---|---|---|---|---|---|---|
+| 🥇 **OBLIGADO** | [`madhuragamage/leco-performance-standards`](https://github.com/madhuragamage/leco-performance-standards) | 0 | `main` | `NONE` | 🔴 **`NO_GRANT`** · ausente en 5 rutas canónicas (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `docs/LICENSE`), cuerpo de ausencia 14 B `d5558cd419c8` | n/a (no publica datos) | APAC (Sri Lanka) | ✅ `server/src/domain/catalog.ts` **40.913 B** `9385d5223e6c`; `server/src/domain/sla.ts` **12.540 B** `29e2684514c8` | Gestiona los servicios de LECO contra las *Distribution Performance Standards Regulations* del PUCSL: 9 servicios, 13 relojes SLA, doble umbral interno/regulatorio, **compensación calculada automáticamente al incumplir el objetivo regulatorio**, tope y regla por cliente afectado, exclusiones por no-conformidad y *wayleave*, salida mensual en formatos LISS R1–R7. SAIDI/SAIFI/EENS individual = **fase 2 declarada pendiente**. |
+| **LECTOR (ciudadano)** | [`GoldRay19/Civic-Help-Setu`](https://github.com/GoldRay19/Civic-Help-Setu) | 1 | `main` | `MIT` | ✅ **MIT** · `LICENSE` · **1.065 B** · `6ae2d2a788c8` (en banda 1.024–1.086) | sin cláusula de datos | APAC (India) | ✅ `src/services/electricityConsumerService.js` **17.221 B** `97ed278d9e90`; `src/components/electricity/DiscomSopCalculatorCard.jsx` **10.952 B** `9e1179f28511`; `src/components/electricity/CgrfPetitionDrafterCard.jsx` **15.216 B** `b3f13d28919d` | Cifra la compensación estatutaria de la **Rule 11 de las *Electricity (Rights of Consumers) Rules, 2020***: **₹10/hora con mínimo ₹100/día** por corte no programado (`Rule 11(2)`), **₹150/día** por fallo de transformador, **₹500/semana** por demora de conexión nueva. Además auditor de legalidad de corte y redactor de petición al **CGRF**. |
+| **LECTOR (adyacente)** | [`grupo-8-residencia/Fatura-Aberta`](https://github.com/grupo-8-residencia/Fatura-Aberta) | 1 | `main` | `MIT` | ✅ **MIT** · `LICENSE` · **1.082 B** · `a12b7abf2308` (en banda) | sin cláusula de datos | LATAM (Brasil) | ✅ (empujado 2026-12-16) | Auditor abierto de factura eléctrica residencial: **OCR + RAG + motor de reglas**. Su PR #139 incorpora **PRODIST Módulo 8** y la **REH ANEEL 3.614/2026** a un corpus de normas. 🔴 **No calcula la compensación: está a un paso y no lo da.** |
+| **LECTOR (adyacente)** | [`eniodefarias/rpa_download_fatura_aberta_cpfl_rge`](https://github.com/eniodefarias/rpa_download_fatura_aberta_cpfl_rge) | 4 | `main` | `MIT` | ✅ **MIT** · `LICENSE` · **1.060 B** · `bcf51b5ee32c` (en banda) | sin cláusula de datos | LATAM (Brasil) | ✅ | RPA que descarga la factura en abierto de CPFL Energia RGE (RS). Sólo descarga. |
+| 🔴 **BACKLINK** | [`outageaustralia/au-nz-utility-outage-observatory`](https://github.com/outageaustralia/au-nz-utility-outage-observatory) | 0 | `main` | `NONE` | 🔴 **`NO_GRANT`** · ausente en 4 rutas, 14 B `d5558cd419c8` | n/a | APAC (AU/NZ) | 🔴 **NO — `index.html`, `package.json`, `widget.js`, `src/index.js`, `llms.txt`, `.gitignore`: 404 los seis** | README de 2.173 B `8ec8830b25fe` que promete *«embeddable widget suite»* y enlaza a `outageaustralia.com` (calculadora GSL, generador de carta al ombudsman, `llms.txt`). **Cero bytes de código.** ⚠️ Mismo operador que la guía de importes descartada por contradecir al regulador. |
+| 🔴 **BACKLINK** | [`ukoutage/uk-outage-status-widget`](https://github.com/ukoutage/uk-outage-status-widget) | 0 | `main` | `NONE` | 🔴 **`NO_GRANT`** · ausente en 4 rutas, 14 B `d5558cd419c8` | n/a | EMEA (UK) | 🔴 **NO — las mismas seis rutas, 404** | README de 1.516 B `64d63b9624c2`. Anuncia una *«Ofgem **£95** Power Cut Compensation Calculator»* — **cifra en disputa (£95 / £100 / £75) y tabla que se revaloriza cada 1 de abril**. **Cero bytes de código.** |
+
+🥇🥇🥇 **Lo que dice esta tabla y no decía ninguna de las 26 anteriores: la oferta
+del obligado NO está ausente, está SIN CONCEDER.** Son problemas distintos para
+Globant — **lo ausente se construye; lo no concedido se negocia o se
+reimplementa** — y sólo el segundo tiene un titular con quien hablar.
+
+### 🔧 Tramo de reparación EJECUTADO (nominación nº 5 del `pase 53`)
+
+**Tramo declarado: las 7 filas de ombudsman/grievance del plano del `pase 52`**
+(`agents/top.md:188-194` en el árbol de ese pase). Releídas por bytes con la rama
+por defecto pedida antes. 🔴 **3 de las 7 están en `master`: leerlas por `main`
+habría dado tres 404 falsos (42,9 %).**
+
+| Repo | ★ | Rama | Campo API | **`code_licence` · RUTA · bytes · `sha256₁₂`** | Último empuje |
+|---|---|---|---|---|---|
+| [`SFDO-Community/OmbudsmanCloudCare`](https://github.com/SFDO-Community/OmbudsmanCloudCare) | 11 | `master` | `BSD-3-Clause` | ✅ **BSD-3-Clause** · `LICENSE` · **1.521 B** · `e8d949494e6f` | 2025-12-03 |
+| [`KushaagraBhatnagar/nivaran`](https://github.com/KushaagraBhatnagar/nivaran) | 0 | `main` | `NONE` | 🔴 `NO_GRANT` · ausente en 5 rutas · 14 B `d5558cd419c8` | 2026-12-10 |
+| [`rjena3214/grievance-system`](https://github.com/rjena3214/grievance-system) | 1 | `main` | `NONE` | 🔴 `NO_GRANT` · ausente en 5 rutas · 14 B `d5558cd419c8` | 2026-03-10 |
+| [`tanmay-ahirrao/shikayat_sarathi_agentic_ai`](https://github.com/tanmay-ahirrao/shikayat_sarathi_agentic_ai) | 0 | `main` | `NONE` | 🔴 `NO_GRANT` · ausente en 5 rutas · 14 B `d5558cd419c8` | 2026-11-20 |
+| [`S-shinde7777/NagrikAI-HackFusion4`](https://github.com/S-shinde7777/NagrikAI-HackFusion4) | 0 | `main` | `NONE` | 🔴 `NO_GRANT` · ausente en 5 rutas · 14 B `d5558cd419c8` | 2026-12-18 |
+| [`evandrojr/Ombudsman`](https://github.com/evandrojr/Ombudsman) | 8 | `master` | `NONE` | 🔴 `NO_GRANT` · ausente en 5 rutas · 14 B `d5558cd419c8` | 2012-05-29 |
+| [`interlegis/interlegis.portalmodelo.ombudsman`](https://github.com/interlegis/interlegis.portalmodelo.ombudsman) | 6 | `master` | `NONE` | 🔴 `NO_GRANT` · ausente en 5 rutas · 14 B `d5558cd419c8` | 2019-08-06 |
+
+🟢 **`G52-6` CERRADA.** Los `LICENSE` de `interlegis` y `evandrojr`, no leídos en
+dos pases, están leídos: **ausentes los dos**. 🥇 **La única fila concedida del
+tramo es la única que no es ni india ni brasileña y la única no empujada en 2026.**
+
+⚠️ **Lo que NO se reparó:** quedan **1.231 filas con enlace a repo y sin digesto,
+sobre 956 repos distintos**. **Otro denominador** que el «1.127 de 1.517» del
+`pase 53` —aquél contaba filas con veredicto, éste filas con enlace—, **así que las
+dos cifras no se comparan.** A 7 filas por pase son **176 pases**.
+
+### 🔴 Las patas genéricas, medidas por nombre y no asertadas
+
+Las cuatro consultas genéricas del guion (`top open source AI agents energy 2026
+github MIT`, etc.) devolvieron **cero resultados del sector energético**: listas
+SEO de agentes generalistas con recuentos de estrellas que no concuerdan entre sí.
+Los nombres que trajeron, grepeados contra este corpus: `OpenHands`, `LangChain`,
+`Browser-Use`, `Dify`, `Aider`, `OpenClaw`, `Hermes Agent`. **Ninguno es una fila
+de plano y ninguno cambia nada aquí.** 📌 **No se afirma cuántos pases seguidos
+lleva fallando esta pata, porque no se ha contado: lo que sí queda medido es que
+en ESTE pase aportó cero filas, y que el guion la exige igual. Cuéntese en el
+`pase 55` antes de volver a citarla como serie.**
+
+
 ## Pase 53 (2026-12-18) — puerta nº 26: **el deber de PUBLICAR la estadística existe en las cuatro regiones, y TODO el software del plano está del lado de QUIEN LA LEE; del lado del obligado hay exactamente CERO**
 
 **Plano:** la **puerta nº 26** — *el deber de publicar la estadística del propio

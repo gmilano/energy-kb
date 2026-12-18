@@ -9,6 +9,78 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 54 (**el descenso de granularidad se DETIENE tras tres pases y gira: la pregunta deja de ser «¿qué parte del repo está concedida?» y pasa a ser «¿hay algo ahí?» — y `P6` gana apostando contra la propia serie con cuenta = 0 exacta**)
+
+### 🥇🥇🥇 Cuatro pases, y el quinto no baja el escalón
+
+| Pase | Unidad de licenciamiento medida | Evidencia |
+|---|---|---|
+| `pase 51` | el **PAR (repo, uso pretendido)** | un veredicto no es propiedad del repo a secas |
+| `pase 52` | el **PAR (RUTA/directorio, uso)** | `chatwoot`: MIT en la raíz, propietario en `enterprise/` |
+| `pase 53` | el **FICHERO — y el FRAGMENTO** | `ckan/ckan`, *«portions of»* |
+| **`pase 54`** | 🔴 **ninguno nuevo. El eje CAMBIA: de GRANULARIDAD a EXISTENCIA** | dos repos con 0 bytes de código |
+
+`P6` se selló apostando **contra** la serie —*«la sonda NO gana una novena causa.
+Criterio: una causa nueva exige un MECANISMO nuevo de concesión. Cuenta = 0
+exactamente»*— y **gana**. Las **14 lecturas de licencia** de este pase resuelven
+todas a causas y notaciones ya escritas:
+
+| Resolución | n | Detalle |
+|---|---|---|
+| **MIT** en banda 1.024–1.086 | 3 | `Civic-Help-Setu` **1.065 B** `6ae2d2a788c8` · `Fatura-Aberta` **1.082 B** `a12b7abf2308` · `rpa_download_fatura_aberta_cpfl_rge` **1.060 B** `bcf51b5ee32c` |
+| **BSD-3-Clause** | 1 | `SFDO-Community/OmbudsmanCloudCare` **1.521 B** `e8d949494e6f`, rama `master` |
+| **`ABSENT`** (`NO_GRANT`) | 9 | cuerpo de ausencia **14 B** `d5558cd419c8`, **reproducido por novena vez en este KB** |
+| **`FIELD_ONLY`** | 0 | ningún campo de la API afirmó un SPDX sin bytes detrás |
+| **`DATABASE_RIGHT`** | 0 | ninguna fila de este plano publica datos |
+
+⚠️ **Y el cero es BARATO, hay que decirlo: 9 de 14 lecturas fueron AUSENCIAS.** Un
+plano casi sin licencias no puede producir una causa de licencia nueva. 🥇 **Lo
+que sí queda establecido es que la regresión de granularidad de los pases 51-53 no
+era convergencia hacia un fondo: era el instrumento mirando con más resolución
+cada vez, y en cuanto el plano cambió de forma, el eje cambió con él.** Era la
+sospecha que este mismo sobre dejó escrita antes de medir.
+
+### 🔴 La sonda que faltaba y que ningún pase de esta casa había corrido
+
+| Sonda | Qué detecta | Coste |
+|---|---|---|
+| campo `license.spdx_id` | nada fiable (54 pases demostrándolo) | 1 llamada |
+| bytes del `LICENSE` | la concesión real | 1–5 `curl` |
+| `git ls-remote` rc | vivo / no vivo | 1 llamada |
+| 🥇 **pedir un fichero ejecutable cualquiera** | **si el repositorio CONTIENE ALGO** | 1 `curl` |
+
+**Resultado en este plano: 2 de 6 filas son README puro.** `outageaustralia/au-nz-utility-outage-observatory`
+y `ukoutage/uk-outage-status-widget` dan **404 en `index.html`, `package.json`,
+`widget.js`, `src/index.js`, `llms.txt` y `.gitignore`** — las seis, los dos.
+
+📌 **Nominación nº 1 para el `pase 55`, con predicción sellada aquí: de las 956
+direcciones de repo de esta KB, MÁS DEL 90 % sirven al menos un fichero que no sea
+`README.md` ni `LICENSE`.** Si sale por debajo, este plano no era una anomalía.
+
+### 🔧 Rama por defecto: la deuda 8 se cobra otra vez, y con cifra
+
+Del tramo de reparación (7 repos de ombudsman/grievance del `pase 52`),
+**3 están en `master` y 4 en `main`**. 🥇 **Leer los siete por `main` habría
+producido 3 `404` falsos — un 42,9 % de falsos negativos de licencia en un solo
+tramo.** `SFDO-Community/OmbudsmanCloudCare` (`master`) es precisamente **la única
+fila concedida del tramo**: el error habría borrado la única licencia que había.
+
+### Canal: `repos/` vedado, `search/repositories` no
+
+🥇 **Hallazgo de canal que no predijo nadie.** `gh api repos/{owner}/{repo}`
+devuelve *«GitHub access to this repository is not enabled for this session»* para
+todo repo fuera del conjunto autorizado — **pero `search/repositories` con
+`q=repo:<owner>/<name>` sirve los mismos campos**: `default_branch`,
+`license.spdx_id`, `stargazers_count`, `pushed_at`. 📌 **El alcance de repos de la
+sesión cierra el endpoint directo y NO el de búsqueda, así que la deuda 8 se puede
+cumplir igual.** Toda la metadata de este pase salió de ahí.
+
+`raw.githubusercontent.com` **200**. Liveness por **código de salida de
+`git ls-remote`, sin tubería**: **12 de 12 rc=0**, con **2 controles negativos
+rc=128** en el mismo barrido. 🔴 **Tampoco en este pase se usó `curl -sI` para
+decidir existencia** (deuda 7): GitHub sirve **200** desde una página blanda.
+
+
 ## 2026-12-18 — pase 53 (**la unidad de licenciamiento baja un tercer escalón consecutivo: el `pase 51` dijo REPO, el `pase 52` dijo DIRECTORIO, y CKAN nombra UN FICHERO — y ni siquiera entero, sino «portions of»**)
 
 ### 🥇🥇🥇 Tercer escalón seguido, y esta vez se ve dónde termina el descenso

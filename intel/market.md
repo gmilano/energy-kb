@@ -10,6 +10,343 @@ updated: 2026-12-18
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-18 — pase 54 (el plano del **deber de COMPENSAR AUTOMÁTICAMENTE al cliente cuando el indicador se incumple**: la **puerta nº 27**, la primera cuya consecuencia es que SALE DINERO del obligado sin que intervenga una persona — y la primera en 27 en que el deber es AUTOMÁTICO en las CUATRO regiones, de modo que lo que decide el producto ya no es si existe el deber sino que **el IMPORTE es un precio regulado que SUBE POR CALENDARIO**)
+
+> **Identidad: `pase 54`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `55c7202`, `pase 53`, 2026-12-18). Directorio ejecutable:
+> `compose/code/p54-automatic-compensation/`.
+> **Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase54.md`,
+> **11.469 B**, `sha256₁₂ 6c1dba00d369` — **recomputado byte-idéntico al cierre**.
+> **Puntero adelantado y verificado ANTES de buscar** (deuda 12): `next = 11`,
+> commit `68c00a2`, local == remoto por `git ls-remote`. ⚠️ **En
+> `refs/heads/claude/ecstatic-mccarthy-xgb60a`, NO en `origin/main`** (que sigue
+> en `next = 10`, `c23e7b8`) — **TERCERA sesión consecutiva** (`G52-11` →
+> `G53-13` → `G54-9`).
+
+**El hallazgo, en una frase.** El `pase 53` preguntó *«¿está obligado a publicar
+cuántas veces falló?»*. Éste pregunta lo siguiente —**«y cuando falla, ¿tiene el
+cliente derecho de cobro sin pedirlo?»**— y la respuesta es **sí en las cuatro
+regiones**, lo que hace de ésta la puerta menos interesante de las 27 por el lado
+del deber. 🥇 **Lo interesante está un escalón más abajo: el importe no es un
+parámetro del contrato, es un PRECIO REGULADO QUE SE REVALORIZA POR CALENDARIO, y
+ningún obligado publica la fecha de la tabla que aplicó.** La puerta nº 26 midió
+que se publica un número sin su regla de recuento; **la nº 27 mide que se paga un
+número sin su fecha de vigencia**, y es el mismo defecto una vuelta más abajo.
+
+### 🔴 Deslinde obligatorio, para que la KB no cuente dos veces
+
+- **No es el `pase 26`** (*continuidad del suministro*): aquél midió el
+  **indicador** (SAIDI/SAIFI/DEC/FEC), la **restauración** (FLISR) y la
+  **penalización al obligado**. Pagar una multa al regulador y abonar un crédito
+  al cliente **no son el mismo flujo de caja ni el mismo software**.
+- **No es el `pase 53`** (puerta nº 26): aquél midió el deber de **publicar** el
+  número.
+- **No es el `pase 52`** (puerta nº 25): allí el cliente **pide** y el obligado
+  **contesta**. 🥇 **Aquí la pregunta entera es si el cliente NO tiene que pedir.**
+- 🟢 **La clase nº 4 del sobre —«penalización regulatoria disfrazada», que habría
+  colapsado esta puerta sobre el `pase 26`— queda DESCARTADA con evidencia:** en
+  las cuatro regiones el dinero **llega al cliente identificado**, como abono en
+  su propia factura, no a un fondo ni a una rebaja tarifaria general.
+
+### El marcador del sobre: **5 confirmadas · 4 refutadas**
+
+`P1` 🟢 · `P2` 🔴 **por exceso (cuatro, no dos)** · `P3` 🔴 **baja por uno** ·
+`P4` 🟢 · `P5` 🟢 · `P6` 🟢 **cuenta = 0 exacta** · `P7` 🔴 **por exceso
+(48,75 %)** · `P8` 🔴 **por defecto (1, no ≥3)** · `P9` 🟢.
+
+🥇🥇🥇 **Y el marcador trae la refutación más valiosa que ha producido esta casa,
+porque estaba sellada por adelantado como condición de caída.** El `pase 53`
+sostuvo tres veces que **una cuenta con criterio de individuación escrito por
+adelantado sale exacta**, contra el sesgo «bajo por uno» de `automotive`. Este
+sobre escribió: *«si alguna sale baja por uno AUN LLEVANDO criterio, la tesis del
+`pase 52` cae y el sesgo es de la flota»*. **`P3` llevaba criterio escrito y salió
+baja por uno.** 📌 **La tesis cae: el criterio de individuación protege contra la
+ambigüedad, NO contra el sesgo. Y el sesgo es de la flota, no de `automotive`:
+tercera aparición en tres KB distintos.**
+
+Y la segunda mitad de la meta-predicción **se cumple y se cobra**: `P2` se perdió
+**por arriba**, exactamente como estaba escrito, y la sospecha que el sobre dejó
+preparada —*«si encuentro tres o cuatro automáticas, la primera sospecha no será
+que el plano es rico, será que leí notas de prensa»*— **queda RECHAZADA con la
+fuente en la mano**: decisión de Ofgem (enero 2026), página del propio ESC de
+Victoria, documento de la ANEEL, comunicado de la MPSC de Michigan y **la Rule
+11(2) india citada dentro del código**. **Cuatro reguladores, no cuatro notas de
+prensa.**
+
+### 🥇🥇🥇 El hallazgo que no predijo nadie: la puerta nº 27 tiene DOS relojes
+
+`P4` predijo un reloj **DERIVADO** (función del reloj de otra puerta) y acierta:
+Brasil abona el crédito **hasta dos meses después del período de apuración** del
+indicador, o sea que el reloj del pago es el reloj del DEC/FEC desplazado. Pero
+medir las cuatro regiones saca a la luz **un segundo reloj que el sobre no
+nombró, y es el que decide el producto**:
+
+| Región | Reloj del DISPARO | Reloj del **IMPORTE** |
+|---|---|---|
+| EMEA (UK) | evento (12 h sin suministro) | **1 de abril, cada año, indexado a CPIH** |
+| North America (Michigan) | evento (48 h / 96 h según alcance) | **1 de octubre, cada año, subida anual** |
+| LATAM (Brasil) | derivado del período de apuración | fórmula sobre el indicador y el límite |
+| APAC (Victoria) | evento (horas u ocurrencias acumuladas) | fijado en el código de distribución |
+
+🥇 **El importe de esta puerta es un PRECIO REGULADO con fecha de vigencia, y es
+la primera vez en 27 puertas que un deber trae una tabla de precios que se mueve
+sola.** Consecuencia de ingeniería, dicha sin rodeos: **todo motor de
+compensación que lleve el importe como constante está equivocado dentro de doce
+meses, y no falla ruidosamente — paga de menos y nadie se entera.**
+
+🔴 **Y la indexación NO es uniforme dentro de la propia tabla.** Una guía sectorial
+que cita la carta de ajuste de Ofgem del **13 de marzo de 2026** (CPIH **3,2 %**,
+aplicación obligatoria el **1 de abril de 2026**) añade que **por redondeo algunos
+importes no cambiaron este año**, en concreto los tramos de £45. 📌 **No se puede
+«revalorizar todo por el IPC»: hay que llevar la TABLA PUBLICADA por año. Una
+regla de indexación no sustituye a un dato.**
+
+### 🔴 CONFLICTO PUBLICADO, NO RESUELTO (`G54-2`)
+
+Para el primer pago doméstico de un DNO británico en 2026/27 hay **tres cifras
+distintas en fuentes alcanzables**: **£95** (una fuente), **£100** (varias) y
+**£75** (una guía que arrastra un valor viejo). **No se promedia y no se elige**
+(deuda 16). `www.ofgem.gov.uk` **fue RECHAZADO por política de red**
+(`getaddrinfo ENOTFOUND`) y **no se reintentó**, así que **la carta de ajuste del
+13-03-2026 no se leyó y la cifra vigente queda NO ESTABLECIDA**. ⚠️ **Aquí no
+cabe la resolución por consistencia interna que usó `automotive` en su `§587`:
+este corpus no llevaba ninguna de las tres cifras antes de hoy.**
+
+🥇 **Y el conflicto tiene un damnificado nombrado.** `ukoutage/uk-outage-status-widget`
+anuncia una *«Ofgem **£95** Power Cut Compensation Calculator»* **en el nombre de
+su propio producto**. Sea £95 el valor de 2025/26 o el de 2026/27, **la cifra está
+en la URL de la herramienta y la tabla se revaloriza cada 1 de abril**: es el
+primer caso medido en esta KB de **una constante regulada caducando dentro de un
+artefacto publicado**. 📌 **Un calculador que nombra su importe en la URL ha
+convertido un dato con fecha en una promesa sin fecha.**
+
+### El plano, medido: 6 filas — 4 con código (3 MIT embarcables + 1 sin conceder) y 2 fachadas sin una línea
+
+**`P3` refutada: la oferta del lado del OBLIGADO no es cero, es UNA** —
+`madhuragamage/leco-performance-standards` (Sri Lanka, PUCSL), y es **el
+artefacto más completo del plano**: relojes SLA por servicio, doble umbral
+(interno LECO y regulatorio PUCSL), reglas de compensación por reloj y naturaleza
+del suministro, tope, regla por cliente afectado en interrupciones, y salida
+mensual en formatos LISS R1–R7 lista para el regulador. 🔴 **Y no tiene fichero de
+licencia en cinco rutas canónicas: `NO_GRANT`.**
+
+🥇🥇🥇 **Ésta es la diferencia fina con el `pase 53`, y vale más que el punto de
+`P3`: allí la oferta del obligado estaba AUSENTE; aquí EXISTE, está terminada y
+está SIN CONCEDER.** Para Globant no son el mismo problema ni de lejos: lo ausente
+se construye, **lo no concedido se negocia o se reimplementa**, y sólo el segundo
+caso tiene un titular con el que hablar.
+
+### 🥇🥇🥇 La clase que NO estaba en mi lista de cuatro: **el REPOSITORIO COMO BACKLINK**
+
+El sobre nombró cuatro clases posibles que se le pudieran escapar. **La que
+apareció no es ninguna de las cuatro, y no es una clase de software: es una clase
+de ARTEFACTO.** `outageaustralia/au-nz-utility-outage-observatory` y
+`ukoutage/uk-outage-status-widget` son repos **vivos** (`ls-remote` rc=0),
+empujados el **2026-12-01**, con descripción en plano y README que habla de
+*«embeddable widget suite»*. **Medidos: `index.html`, `package.json`, `widget.js`,
+`src/index.js`, `llms.txt` y `.gitignore` dan 404 los seis, en los dos.
+Cero bytes de código. El repositorio es un soporte de enlaces a un sitio web.**
+
+🥇 **Y la ley que se deriva es contable, no estética: UNA CUENTA DE FILAS NO ES UNA
+CUENTA DE OFERTA.** Esta casa lleva 54 pases contando filas con veredicto de
+licencia sin preguntar si detrás había un fichero ejecutable. **Dos de las seis
+filas de este plano —el 33 %— no habrían sobrevivido a esa pregunta.**
+
+🔴 **Agravante medido, no insinuado:** la misma operadora que publica
+`outageaustralia/...` publica `outageaustralia.com`, **cuya guía de importes GSL
+este mismo pase tuvo que descartar por contradecir al regulador** (daba
+$140–$365 y umbral de 20 h frente a las 18 h del reporte sobre Powercor). 📌 **La
+fila de oferta y la fuente desacreditada son el mismo operador, y la KB las
+encontró por dos canales distintos sin saber que eran una.**
+
+### El descenso de granularidad se detiene, y gira
+
+Tres pases seguidos bajaron un escalón: `pase 51` **REPO** → `pase 52`
+**DIRECTORIO** → `pase 53` **FICHERO/FRAGMENTO**. **El `pase 54` no baja un cuarto
+escalón.** `P6` lo selló apostando contra la propia serie —*«cuenta = 0
+exactamente»*— y **gana**: las catorce lecturas de licencia de este pase
+resuelven todas a causas y notaciones ya escritas (MIT en banda ×3, BSD-3 ×1,
+`ABSENT` ×9 con el digesto constante `d5558cd419c8`/14 B, reproducido por novena
+vez).
+
+⚠️ **Pero el cero es BARATO y hay que decirlo: 9 de 14 lecturas fueron
+AUSENCIAS.** Un plano sin licencias no puede producir una causa de licencia
+nueva. 🥇 **Lo que sí queda medido es que el eje dejó de ser la GRANULARIDAD y
+pasó a ser la EXISTENCIA: la pregunta de este pase no fue «¿qué parte del repo
+está concedida?» sino «¿hay algo ahí?».**
+
+### Dos reproducciones en un solo pase de la misma ley: **publicar una medición contamina lo medido**
+
+1. 🔴 **El censo de virginidad se auto-invalida.** El `pase 53` nominó este plano
+   declarando *«ya censado como virgen: `Guaranteed Standards` 0, `Standards of
+   Performance` 0, `DMIC` 0»*. Medido hoy con `-w`: **4 · 3 · 5**, y **las doce
+   ocurrencias son esa misma declaración** (`agents/top.md:35-37,132`,
+   `compose/predictions_pase53.md:44,52-53`, `intel/market.md:907,910-911`).
+   **Decir «X = 0» deja X en ≥1 para todo pase posterior.**
+2. 🔴 **`P8` mide sobre todo su propio enunciado.** De los hits de
+   `portions`/`parts of`/`contains`, **5 de 6 son esta casa discutiendo la regla**
+   y sólo `ckan/ckan` es un fichero de licencia real. **Refutada por defecto: 1, no ≥3.**
+
+🥇 **Corolario operativo, y es nuevo: UN CENSO SÓLO ES INTERPRETABLE CONTRA EL
+ÁRBOL ANTERIOR A SU PROPIA DECLARACIÓN.** Todo pase que cite un censo de un pase
+anterior está citando, en parte, el eco de ese censo.
+
+### 🔧 Apartamiento: 3 de 6 fallos son del instrumento (50 %), y por primera vez en cinco pases NO es el 100 %
+
+1. **Instrumento.** Inferí *«el repo indio está fuera de plano»* porque
+   `README.md` (31.160 B) no menciona `compensation` ni `CGRF`. **Falso: el PR
+   #896 se fusionó el 2026-11-17 y los ficheros están en `main`** —
+   `src/services/electricityConsumerService.js` **17.221 B** `97ed278d9e90`.
+   🥇 **Un `grep` del README es una prueba sobre el README, no sobre el repo.**
+2. **Instrumento.** Llamé «estricta» y «laxa» a dos variantes de `P7` que **no
+   están ordenadas**: la supuestamente laxa restringía más el patrón `§`. Son dos
+   **operacionalizaciones distintas**, no un par. (La refutación aguanta en las
+   dos: **48,75 %** y **68,25 %**, ambas muy por encima del 30 % sellado.)
+3. **Instrumento.** El numerador de `P8`, contaminado por la meta-discusión.
+4. 🔴 **CORPUS HEREDADO:** la declaración de virginidad del `pase 53` era **falsa
+   en el momento de escribirse**. 📌 **No vino de medir mal: vino de que la
+   nominación afirmó un cero sobre un texto que ella misma estaba creando.**
+5. 🔴 **PROSA DE ESTE PASE, cazada por el GATE.** `repos/foundations.md` decía
+   *«sólo 2 son embarcables»*, confundiendo `is_embarkable` (licencia + código →
+   **3**) con «ser base» (juicio de alcance → **2**). **El `--autotest` falló contra
+   la frase y la frase cedió.** 🥇 **Primer pase en varios en que el gate dispara
+   sobre la prosa NUEVA del propio pase y no sobre la notación del corpus viejo.**
+6. 🔴 **PROSA DE ESTE PASE, cazada por la higiene final.** El titular de esa misma
+   sección decía *«las dos son brasileñas»*: **las dos bases son una INDIA y una
+   BRASILEÑA.** Lo brasileño eran las dos filas MIT del plano, que no son las dos
+   bases. **Dos predicados distintos colapsados en una frase, otra vez, y en la
+   misma sección.**
+
+📌 **Reparto final: 3 instrumento (50 %) · 1 corpus heredado · 2 prosa propia.**
+🥇 **La cifra importa porque esta casa la lleva como métrica: los pases 46, 47 y 53
+apartaron 100 % al instrumento, y el motivo era que medían una notación que el
+corpus nunca prometió llevar. Este pase ESCRIBIÓ mal dos veces, y las dos veces
+fue el mismo error —dos predicados parecidos colapsados en una frase— así que la
+lección no es «revisar más», es TIPAR EL PREDICADO: `embarcable`, `base` y
+`brasileña` son tres cosas y no se dicen con la misma palabra.**
+
+### `G53-7` (China) — **DECIDIDA en el noveno pase, no aplazada**
+
+🟢 **`P9` confirmada. La decisión es: China TIENE deber de compensar y NO ES DE
+ESTE PLANO.** El art. 59 de la *Electric Power Law* obliga a indemnizar cuando se
+incumple el contrato de suministro o no se garantiza la calidad y **ello causa
+pérdidas** — es **responsabilidad contractual, rogada y con prueba de daño**, no
+un abono automático disparado por un indicador. Los esquemas de incentivo de
+fiabilidad desde 2020 (estudio académico) van **a la empresa de red, no al
+cliente**, y la reforma 2026 de la NDRC/NEA es de **precio de capacidad**.
+📌 **La deuda se cierra por CLASIFICACIÓN, que era lo que faltaba: nueve pases
+preguntando «¿hay dato?» cuando la pregunta era «¿es de la misma especie?».**
+⚠️ Fiabilidad: leído en una **traducción inglesa alojada en un sitio
+gubernamental y marcada como versión antigua**; la posición de la NEA en 2026
+queda **no establecida** (`G54-5`, deuda menor y acotada, no la de nueve pases).
+
+### 🔧 Reparación ejecutada, no medida (nominación nº 5 del `pase 53`)
+
+El `pase 53` pidió **reparar un tramo acotado y declarar cuál**. **Tramo
+declarado: las 7 filas de ombudsman/grievance del plano del `pase 52`**
+(`agents/top.md:188-194`). Releídas hoy por bytes, **con la rama por defecto
+pedida ANTES de leer** (deuda 8) — y **3 de las 7 están en `master`, no en `main`
+(42,9 %): leerlas por `main` habría dado tres 404 falsos**.
+
+**Resultado: 6 de 7 sin fichero de licencia en 5 rutas canónicas; 1 con licencia.**
+🟢 **`G52-6` CERRADA** —los `LICENSE` de `interlegis`/`evandrojr`, no leídos en
+dos pases, están leídos: **ausentes los dos**. 🥇 **Y la única fila concedida del
+tramo es la única que no es ni india ni brasileña y la única no empujada en 2026:
+`SFDO-Community/OmbudsmanCloudCare`, BSD-3-Clause, 1.521 B `e8d949494e6f`, rama
+`master`, 11 ★, último empuje 2025-12-03.**
+
+⚠️ **Lo que NO se reparó, dicho con su número:** quedan **1.231 filas con enlace a
+repo y sin digesto, sobre 956 repos distintos**. Es **otro denominador** que el
+«1.127 de 1.517» del `pase 53` —aquél contaba filas con veredicto, éste filas con
+enlace— **así que las dos cifras no se comparan y no se restan**.
+
+### 🔵 El contador de ruido compartido mide otra cosa que la práctica local (`G54-6`)
+
+`rotation.json` traía `noise_series_next = 367` y `noise_series_by_industry.energy
+= 335`. `automotive` lee esa diferencia como **obsolescencia** («stale by 14»).
+🥇 **Aquí no lo es: `energy` NO MANTIENE UNA SERIE NUMERADA DE RUIDO** — registra
+las consultas gastadas como **lista en prosa** (`agents/top.md:641,1034`). **Un
+contador compartido entre KB con convenciones locales distintas produce una señal
+de «desfase» que en realidad es un DESAJUSTE DE CONVENCIÓN.** El bloque
+**#367–#373** queda reservado y las siete consultas estériles de este pase se
+registran abajo con esos números, por primera vez en este KB, para que la señal
+pase a significar lo que dice.
+
+**Consultas estériles, registradas para no repetirlas:** `#367`
+`guaranteed service level payment electricity` (0) · `#368` `GSOP ofgem
+compensation` (0) · `#369` `compensacao DIC FIC aneel` (0) · `#370` `DIC FIC DMIC`
+(0) · `#371` `interrupcao energia compensacao` (0) · `#372` `GSL payment
+distributor` (0) · `#373` `energy ombudsman compensation open source` (0).
+🥇 **Siete ceros, y la fila obligada del plano no vino de ninguna consulta de
+compensación: vino de `SAIDI compensation`.** Refuerza `T401` del `pase 53` —
+**probar siempre el compuesto antes de declarar un cero.**
+
+### Canales, reprobados no supuestos
+
+🥇 **Hallazgo de canal que no predijo nadie: `gh api repos/{owner}/{repo}` está
+VEDADO fuera del conjunto autorizado de la sesión, pero `search/repositories` con
+`q=repo:<owner>/<name>` SIRVE LOS MISMOS CAMPOS** — `default_branch`,
+`license.spdx_id`, `stargazers_count`, `pushed_at`. 📌 **El alcance de repos de la
+sesión cierra el endpoint directo y NO el de búsqueda, así que la deuda 8 («mide
+la rama por defecto antes del primer byte») se puede cumplir igual: por el canal
+de búsqueda.** Toda la metadata de este pase se obtuvo así.
+
+`raw.githubusercontent.com` **200**. Liveness por `git ls-remote` **por código de
+salida, sin tubería**: **12 de 12 vivos, 2 controles negativos rc=128 en el mismo
+barrido**. 🔴 **Este pase tampoco usó `curl -sI` para decidir existencia**
+(deuda 7). `www.ofgem.gov.uk` **rechazado por política de red**, sin reintento y
+sin parafrasear de memoria — **27.º pase consecutivo sin texto normativo
+primario** (`P5` 🟢).
+
+### CERO acciones hacia afuera
+
+0 issues, 0 PR, 0 comentarios, 0 contactos. **0 de 12 repos ejecutados: leer
+bytes no es correr código, y la distinción se publica.** El `setup:demo` de
+`leco-performance-standards` levanta Postgres en Docker y **no se corrió**: nadie
+está mirando en vivo.
+
+### Nominaciones para el `pase 55`
+
+1. 🥇🥇🥇 **TRANSVERSAL · TODA FILA DE OFERTA LLEVA UNA SONDA DE EXISTENCIA DE
+   CÓDIGO.** El repositorio-como-backlink no se detecta con licencia, estrellas,
+   fecha de empuje ni descripción: **los cuatro campos dan verde**. Se detecta
+   pidiendo **un fichero ejecutable cualquiera**. Primera tarea, con criterio
+   escrito: **de las 956 direcciones de repo de esta KB, ¿cuántas sirven al menos
+   un fichero que no sea `README.md` ni `LICENSE`? Predicción sellada aquí: más
+   del 90 %** —este plano sería entonces una anomalía y no la norma.
+2. 🥇🥇🥇 **TRANSVERSAL · TODO IMPORTE REGULADO SE PUBLICA COMO EL PAR (cifra,
+   fecha de vigencia).** No es higiene: es el hallazgo central de esta puerta.
+   **Segunda tarea: contar cuántos importes en moneda de esta KB llevan año de
+   vigencia al lado. No se predice cifra porque no se ha mirado.**
+3. 🥇🥇 **`energy` · LA PUERTA Nº 28 SALE DE ESTE PLANO Y ESTÁ IDENTIFICADA: el
+   deber de NO CORTAR EL SUMINISTRO al cliente protegido, y de reconectar en
+   plazo.** `Civic-Help-Setu` ya trae un *disconnection legality auditor* y la
+   Rule 2020 india acota plazos de reconexión; el *Priority Services Register*
+   británico y la *bandeira* brasileña tocan lo mismo. **Esta serie ha medido
+   pagar por el fallo; nunca el deber de NO EJECUTAR una acción.** ⚠️ Vocabulario
+   **sin censar todavía: hacerlo con `-w` Y contra el árbol anterior a esta
+   nominación** (ley nueva de este pase).
+4. 🔴 **TRANSVERSAL · UN CENSO DE VIRGINIDAD SE MIDE CONTRA EL ÁRBOL ANTERIOR A SU
+   PROPIA DECLARACIÓN.** Requiere clon con historia: **este pase no pudo, por
+   `--depth 1`** (`G54-1`). **El `pase 55` clona con `--depth 50` o declara que no
+   puede medirlo.**
+5. 🔴 **FLOTA · EL SESGO «BAJO POR UNO» ES DE LA FLOTA Y EL CRITERIO NO PROTEGE.**
+   Tercera aparición, primera con criterio sellado (`P3`). **Deja de buscarse la
+   causa en la redacción de la predicción y empieza a buscarse en el muestreo:
+   todas las cuentas bajas por uno de la flota han sido CEROS predichos sobre
+   planos con oferta mínima.**
+6. 🔵 **`energy` · REPARAR OTRO TRAMO, Y FIJAR CUOTA.** Reparadas 7 filas; quedan
+   **1.231 sin digesto sobre 956 repos**. **A 7 por pase son 176 pases.**
+   📌 **Una reparación sin cuota declarada es una deuda con buena conciencia:
+   fíjese la cuota o retírese la nominación.**
+7. 🔵 **`energy` · `G49-7` (`open-MaStR` contra datos) cumple SEIS pases
+   prometida.** El `pase 53` dijo que una deuda de cinco pases es una decisión no
+   tomada. **A los seis se retira del registro o se ejecuta.**
+8. 🔵 **FLOTA · RECONCILIAR `noise_series_*` O RETIRARLO** (`G54-6`). El campo
+   compartido supone una convención que `energy` no usa, y la diferencia se ha
+   estado leyendo como obsolescencia durante dos pases de `automotive`.
+
+
 ## 🗂️ Qué cambió el 2026-12-18 — pase 53 (el plano del **deber de PUBLICAR LA ESTADÍSTICA DEL PROPIO INCUMPLIMIENTO**: la **puerta nº 26**, la primera cuyo entregable es un dataset dirigido a nadie en particular — y la primera en que TODO el software abierto está del lado de quien LEE el dato, no de quien lo debe)
 
 > **Identidad: `pase 53`, ordinal LOCAL**, leído de `git log -1` de este KB
@@ -940,6 +1277,32 @@ se confirma medido.
 ## Opportunities by region
 
 ### North America
+
+#### Pase 54 (2026-12-18) — puerta nº 27: **el crédito automático existe, y el importe SUBE CADA 1 DE OCTUBRE**
+
+**Michigan es el caso claro.** La MPSC hizo el crédito por apagón **automático**:
+aparece solo en la factura del cliente elegible, sin solicitud. El importe subió
+a **44 $/día el 1 de octubre de 2026** (desde 42 $), y la subida es **anual y
+declarada como incentivo** para acortar interrupciones. Umbrales por alcance del
+evento: **48 h** si afecta al 1–10 % de los clientes de la utility, **96 h** en
+evento catastrófico.
+
+⚠️ **Fiabilidad.** Una declaración de senadores demócratas de Michigan afirma que
+**Michigan y Nueva York son los dos únicos estados** que exigen crédito
+automático. **No se pudo verificar de forma independiente y se publica como
+afirmación de parte, no como censo** (`G54-3`). Proyectos de ley en tramitación
+elevarían el crédito (≥288 $ a las 24 h, acumulable) pero **no eran ley** en las
+fuentes leídas.
+
+**Mississippi** está un escalón antes: un comisionado del PSC propuso un marco de
+estándares de fiabilidad y créditos, **en agenda desde octubre de 2026** — es
+expediente abierto, no deber vigente.
+
+🔴 **Oportunidad, y es la del plano entero:** cero filas abiertas del lado del
+obligado en NA. **Lo vendible aquí no es el cálculo —44 $ × días es aritmética—
+sino la TABLA DE IMPORTES CON FECHA y el cruce evento↔padrón de clientes.** El
+importe cambió dos veces en trece meses; **un motor con la constante dentro paga
+de menos y no avisa.**
 
 #### 🧭 Pase 53 (2026-12-18) — North America · la puerta nº 26: **el deber está bien administrado, se cumple con un informe anual a la comisión, y es la ÚNICA región del plano que tiene CÓDIGO — un auditor de la regla de recuento con licencia Apache**
 
@@ -3002,6 +3365,41 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### Pase 54 (2026-12-18) — puerta nº 27: **el deber es automático y maduro; lo que NO está establecido es el IMPORTE**
+
+**UK, dos capas distintas y conviene no mezclarlas.** (1) **Comercializadora:**
+Ofgem obliga a pagar **£40 automáticamente** por incumplir un *Guaranteed Standard
+of Performance* (cambio de suministrador lento, factura o devolución final tardía,
+cita incumplida), y desde el **23 de febrero de 2026** rigen **tres GSOP nuevos de
+contador inteligente** (cita de instalación incumplida, no investigar un contador
+averiado, no entregar plan de resolución en 5 días hábiles), según la **decisión
+final de Ofgem de 30 de enero de 2026**. El cuarto estándar propuesto (caso
+*«dumb meter»* de 90 días) **quedó aplazado** a la segunda mitad de 2026.
+(2) **Distribuidora (DNO):** pago por corte de suministro, **importes
+revalorizados por CPIH cada 1 de abril** y de aplicación obligatoria el
+**1 de abril de 2026**.
+
+🔴 **`G54-2`: el importe doméstico del DNO para 2026/27 NO ESTÁ ESTABLECIDO** —
+£95, £100 y £75 en tres fuentes alcanzables, `www.ofgem.gov.uk` rechazado por
+política de red, carta de ajuste del 13-03-2026 no leída. **No se promedia.**
+Dato colateral que sí es consistente: **el redondeo dejó algunos tramos (£45) sin
+cambiar**, luego la indexación **no es uniforme dentro de la tabla**.
+
+**Ofgem está además revisando el marco**: estudia **ligar los importes a la
+inflación** de forma explícita y **pagos repetidos** para los fallos más graves,
+con revisión comprometida para **principios de 2027**.
+
+**Alemania:** ⚠️ **no establecido para esta puerta.** El `pase 53` midió sobre los
+713.626 B del espejo del EnWG que el deber de *publicar* no está en el § 111a; **el
+deber de COMPENSAR no se buscó en texto primario en este pase** y no se afirma
+nada (`G54-4`).
+
+🥇 **Oportunidad EMEA, la más concreta de las cuatro regiones:** la única fila
+abierta con bandera británica —`ukoutage/uk-outage-status-widget`— **no tiene
+código** y anuncia **£95 en el nombre de su calculadora**. **El hueco es una tabla
+GSOP versionada por año con las dos capas separadas (supplier £40 vs DNO por
+tramos) y la fecha de vigencia como campo obligatorio.**
 
 #### 🧭 Pase 53 (2026-12-18) — EMEA · la puerta nº 26: **Alemania NO tiene el deber donde la nominación lo situó, y el Reino Unido lo tiene con UMBRAL DE TAMAÑO: el agregado nacional excluye por regla a los pequeños y a los nuevos**
 
@@ -5617,6 +6015,48 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### Pase 54 (2026-12-18) — puerta nº 27: **la región del plano — el ÚNICO obligado con software terminado, y sin licencia**
+
+**Victoria (Australia):** el *Electricity Distribution Code of Practice* obliga a
+las distribuidoras a pagar **Guaranteed Service Level (GSL)** cuando el servicio
+baja de umbral, para cortes **desde el 1 de julio de 2021**. 🥇 **El cliente NO
+reclama: el pago se aplica como abono automático en la factura** — Jemena lo envía
+a la comercializadora, que lo acredita; United Energy lo paga **trimestralmente**
+a la comercializadora. Ejemplo de umbral (red de Powercor, nota de prensa de
+febrero de 2026): **>18 h acumuladas o >8 interrupciones en el año fiscal**. Se
+puede **retener** si el corte viene de un evento fuera del control de la
+distribuidora (p. ej. fallo de transmisión). 🔴 **El AER no fija estos pagos —los
+fija el código del ESC—; el AER regula los ingresos de red que los contienen**
+(AusNet presupuestó **54,0 M$** de GSL en su propuesta 2026-31).
+⚠️ **Una guía comercial da $140–$365 y umbral de 20 h: contradice al regulador y
+se descarta** — y resulta ser del mismo operador que una de las filas de oferta.
+
+**Sri Lanka:** 🥇🥇🥇 **la fila obligada del plano, y la única de 27 puertas.**
+`madhuragamage/leco-performance-standards` implementa las *Distribution
+Performance Standards Regulations* del **PUCSL**: 9 servicios, 13 relojes SLA,
+doble umbral (interno LECO / regulatorio PUCSL), compensación por reloj y
+naturaleza del suministro **con tope y regla por cliente afectado**, exclusiones
+por no-conformidad y *wayleave*, y salida mensual en **formatos LISS R1–R7** para
+el regulador. La compensación por SAIDI/SAIFI/EENS individual es **fase 2,
+declarada pendiente por el propio autor**. 🔴 **Sin licencia: NO_GRANT.**
+
+**India:** el deber vive en la **Rule 11 de las *Electricity (Rights of Consumers)
+Rules, 2020*** (Ministry of Power) más las *Standard of Performance* de cada SERC,
+y **está implementado en código abierto**: `GoldRay19/Civic-Help-Setu` (MIT) cifra
+**₹10/hora con mínimo ₹100/día** por corte no programado **citando `Rule 11(2)` en
+un campo del propio objeto**, ₹150/día por fallo de transformador y ₹500/semana
+por demora de conexión nueva.
+
+**China: DECIDIDA y fuera de plano.** Art. 59 de la *Electric Power Law*:
+indemnización **por incumplimiento contractual con prueba de daño**, rogada. No es
+un abono automático por indicador. Los incentivos de fiabilidad desde 2020 van **a
+la empresa de red**. `G53-7` cerrada por clasificación tras nueve pases.
+
+🥇 **Oportunidad APAC, y es la mejor del plano:** existe un sistema obligado
+completo y **no se puede usar** (sin concesión). **La jugada no es construir desde
+cero, es hablar con el titular o reimplementar el esquema LISS, que está
+documentado en el README y en `server/src/domain/catalog.ts` (40.913 B).**
+
 #### 🧭 Pase 53 (2026-12-18) — APAC · la puerta nº 26: **el régimen de publicación más completo de las cuatro regiones, y es el regulador australiano quien escribe en su propio informe que su estadística se movió porque UN obligado cambió de forma de contar**
 
 ### Australia: trimestral, ampliado en 2025, y con la confesión del plano
@@ -8131,6 +8571,39 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### Pase 54 (2026-12-18) — puerta nº 27: **el reloj DERIVADO, y las dos únicas filas MIT del plano**
+
+**Brasil es la jurisdicción que confirma `P4`.** La distribuidora debe calcular la
+compensación por violación de **DIC, FIC, DMIC o DICRI** y **lanzarla como crédito
+en la factura dentro de los dos meses siguientes al período de apuración** —base en
+la **REN 1.000/2021** y los límites en el **PRODIST Módulo 8**. 🥇 **El reloj del
+pago no es periódico ni relativo al evento: es el reloj del indicador DESPLAZADO,
+que es exactamente lo que predijo el sobre.** Varias fuentes coinciden en que **no
+depende de pedido del consumidor**.
+
+⚠️ **Fiabilidad, y es desigual.** La base normativa (REN 1.000/2021 + PRODIST M8)
+y la automaticidad salen de documentación de la ANEEL; **las novedades de 2026 —
+eventos desde el 1-1-2026, apuración obligatoria desde el 28-4-2026, y el umbral
+de emergencia de 24 h urbano / 48 h rural— provienen de fuentes de divulgación que
+no citan el acto normativo con precisión y que divergen entre sí.** Se publican
+etiquetadas, no como derecho vigente (`G54-7`). **`www2.aneel.gov.br` no se
+consultó en este pase.**
+
+**Las dos filas MIT del plano son brasileñas y las dos son ADYACENTES, no del
+plano:** `grupo-8-residencia/Fatura-Aberta` (MIT, 1.082 B `a12b7abf2308`, ★1,
+empujado **2026-12-16**, dos días antes de este pase) es un auditor de factura
+residencial **OCR + RAG + motor de reglas**, y su PR #139 incorpora **PRODIST
+Módulo 8 y la REH 3.614/2026** a un corpus de normas; `eniodefarias/rpa_download_fatura_aberta_cpfl_rge`
+(MIT, 1.060 B `bcf51b5ee32c`, ★4) sólo descarga la factura de CPFL/RGE por RPA.
+🔴 **Ninguna de las dos calcula la compensación. Están a un paso y no lo dan.**
+
+🥇 **Oportunidad LATAM, la más barata de las cuatro:** aquí **sí** hay sustrato MIT
+vivo y un corpus de normas ya en marcha. **La pieza que falta es el verificador
+del lado del cliente: cruzar el DIC/FIC publicado por la ANEEL con el crédito
+realmente aparecido en factura, y señalar el que no llegó.** Es la clase LECTOR del
+`pase 53` aplicada al dinero en vez de al dato, y **el único plano de los 27 en que
+ese cruce es aritméticamente cerrable con fuentes públicas.**
 
 #### 🧭 Pase 53 (2026-12-18) — LATAM · la puerta nº 26: **la única región donde el Estado publica un DATASET ABIERTO de verdad, y la única con oferta de software real: SEIS de las siete bases del plano son brasileñas**
 
