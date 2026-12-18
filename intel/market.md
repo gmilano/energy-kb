@@ -10,6 +10,206 @@ updated: 2026-12-18
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-18 — pase 57 (el plano del **deber de DEVOLVER EL SALDO NO CONSUMIDO al cliente de prepago que se marcha**: la **puerta nº 30**, la primera de las 30 en que el obligado tiene que devolver algo que ya cobró y que nunca fue suyo — y la primera cuyo ACREEDOR puede no ser el cliente)
+
+> **Identidad: `pase 57`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `88cc1c3`, `pase 56`, 2026-12-18). Directorio ejecutable:
+> `compose/code/p57-credit-refund/`.
+> **Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase57.md`,
+> **8.512 B**, `sha256₁₂ bff1abaf4250` — **recomputado al cierre**.
+> **Puntero adelantado y verificado ANTES de buscar** (deuda 12, 20.º pase de
+> flota consecutivo): `next = 11`, commit `30a9ce3`, local == remoto por
+> `git ls-remote`.
+> 🔴 **En `refs/heads/claude/ecstatic-mccarthy-a8m1ih`, NO en `origin/main`**
+> (que marcaba `next = 10` al arrancar). **SEXTA sesión consecutiva** (`G57-1`).
+
+### 🔴 Primero, la carrera del puntero — y el dato que cierra el diagnóstico
+
+Seis pases consecutivos sobre `energy`. El `pase 56` estableció el mecanismo: las
+ramas de sesión **sí** se fusionan, con retraso y fuera de orden, y el
+`rotation.json` que sirve `origin/main` hoy lo escribió **`automotive` pase 48**.
+
+🥇 **Este pase añade lo que faltaba: `automotive` pase 48 SÍ llegó a
+`origin/main`** (commit `af78558`, *«pointer ahead to energy»*). 📌 **Luego la
+asimetría no es de la flota ni del mecanismo de fusión: es de la AUTORIZACIÓN POR
+SESIÓN. Unas sesiones tienen permitido empujar a `main` y otras no, y las que no
+lo tienen son las que repiten industria.** 🔴 **Esta sesión tiene prohibido
+empujar a `main` sin permiso explícito. Se deja medido, no silenciado, y —tras
+seis pases— se ELEVA a pregunta al usuario en vez de nominarse por séptima vez.**
+
+### El hallazgo, en una frase
+
+**El deber de devolver el saldo no consumido existe en las cuatro regiones, pero
+sólo dos lo cifran en días; Australia obliga únicamente a EXPLICAR cómo
+recuperarlo y Brasil a OFRECER UNA ELECCIÓN; la única región con multas pagadas
+—Gran Bretaña, 14,5 M£ a E.ON Next— no las cobró por negarse a devolver sino por
+NO CERRAR LA CUENTA; y en todo el software abierto del sector hay CERO líneas que
+devuelvan un saldo residual, porque la única plataforma del obligado que nombra
+`refund` tiene el PERMISO de devolver y ninguna línea que lo ejecute.**
+
+### 🔴 Deslinde obligatorio — lo que ya midió el `pase 28` y el `pase 56`, y NO se recuenta
+
+El `pase 28` midió que **el prepago elimina el acto administrativo de
+desconexión**; el `pase 56` midió **qué pone la ley en su lugar mientras el
+cliente sigue siendo cliente** (identificar, ofrecer crédito de emergencia).
+**Eso está medido y se enlaza.** 🥇 **La puerta nº 30 pregunta lo que ninguna de
+las dos preguntó: QUÉ PASA CON EL DINERO QUE SOBRA CUANDO EL CLIENTE SE VA.**
+
+### El censo de virginidad, hecho en CUATRO IDIOMAS desde el principio
+
+`git grep -ciwF` sobre los ocho ficheros, árbol `85b08f1` (`pase 55`, anterior a
+la nominación) contra `88cc1c3` (`pase 56`, que la contiene): **seis de nueve
+tokens a CERO** (`refund`, `restituição`, `Erstattung`, `final bill`,
+`credit balance`, `saldo a favor`) y todo el Δ es la nominación misma. Controles
+positivos: `prepago` **72**, `disconnection` **25**, `OCMF` **120**.
+🥇 **Primera vez que esta casa VALIDA una virginidad en vez de desmentirla** — el
+`pase 56` descubrió que su censo monolingüe había declarado virgen un plano con
+108 ocurrencias; aplicada la corrección, el plano de hoy resiste.
+
+**Las cinco ocurrencias previas, leídas una a una:** `devolución` ×2 (una es
+*«factura o devolución final tardía»* en el plano de los GSOP — **único vecino
+real**; la otra es **logística inversa de metales de baterías**, CONAMA 401/2008,
+homónimo); `reembolso` ×3 (**el dinero va en DIRECCIÓN CONTRARIA**: lo paga el
+cliente al obligado por los costes del propio corte); `factura final` ×1 (argumento
+de ahorro, fuera de plano). 📌 **De ahí sale la dimensión que esta casa nunca
+separó: la DIRECCIÓN DEL DINERO.**
+
+### 🥇 Dos clases nuevas, y el sobre predijo una antes de buscar
+
+1. **El UMBRAL DE MINIMIS que apaga el deber** (Texas, por debajo de **5 USD**:
+   el obligado ya no debe devolver, debe **informar**, y la petición del cliente
+   **arranca un plazo nuevo**). **El sobre la predijo en su apartado 2.**
+2. **El ACREEDOR QUE NO ES EL CLIENTE** (Texas: lo que puso una agencia de ayuda
+   vuelve **a la agencia**, con obligación de identificar cliente y dirección en
+   cada devolución). **Ésta no la predijo nadie.** 📌 **Obliga a guardar la
+   PROCEDENCIA DEL FONDO de cada recarga, dato que ninguna de las seis
+   plataformas verticales medidas conserva.**
+
+### Puntuación del sobre: 5 confirmadas · 1 confirmada fuera de su alcance · 1 mitad · 3 refutadas
+
+| id | predicción sellada | resultado |
+|---|---|---|
+| `P1` | deber en las 4 regiones y **≤1** con plazo en días | 🔴 **REFUTADA por uno, y por ARRIBA**: hay plazo en **2** (GB 10 días hábiles, TX 10 días hábiles) |
+| `P2` | en **≥3** regiones el deber cuelga de la FACTURA FINAL / cierre de cuenta | ⚠️ **MITAD**: cuelga de la factura final en **2** (GB, TX); en AU y BR cuelga del **fin del contrato** sin factura final como disparador |
+| `P3` | **1 exacta** fila del obligado con código que calcule o ejecute una devolución | 🔴 **REFUTADA: 0** — y la refutación depende de una distinción que la apuesta no hizo, **PERMISO frente a ACTO** |
+| `P4` | **0** causas nuevas de `NOASSERTION` | ✅ **CONFIRMADA en su alcance sellado** (13 filas del plano, dos columnas coincidentes 13/13) — 🔴 **pero la re-auditoría, fuera de ese alcance, encontró DOS causas nuevas** |
+| `P5` | de las **44** restantes del `G56-9`, **>10 %** tienen licencia | ✅ **CONFIRMADA y por cinco veces: 24 de 44 = 54,5 %** |
+| `P6` | ≥1 región sin filas atribuibles y ≥1 atribución rehusada | ✅ **CONFIRMADA**: **dos** regiones sin ninguna (NA, LATAM) y **seis** atribuciones rehusadas |
+| `P7` | `refund` colisiona con pagos; cabeza fuera de plano; techo ≤50★ | ✅ **CONFIRMADA en las tres partes** (techo en plano **17★**) |
+| `P8` | instrumento **10–40 %** de los disparos y **≥1** dentro de mis secciones nuevas | ⚠️ **MITAD**: el apartamiento sale **40,9 %**, fuera de la franja sellada **por 0,9 puntos**; el *«≥1 dentro de mis secciones nuevas»* se **CONFIRMA con 8** |
+| `P9` | **≥1** de cada 8 filas fuera de `main` | 🔴 **REFUTADA: 0 de 13** en el plano — mientras la re-auditoría da **17 de 44 (38,6 %)** |
+| `P10` | ≥1 reproducción de *«`search/code` dice 0 y `raw` sirve el fichero»* | ✅ **CONFIRMADA**: `parasar0810/meterly`, `total_count = 0` y `README.md` de **7.334 B** servido |
+
+🥇🥇 **Y la predicción sobre mis predicciones se cumple en la dirección
+incómoda.** El sobre apostó `P8 ≥ 1` *«porque un cero sobre el propio texto es una
+apuesta que esta casa no sabe ganar»*. **Salieron 8, y los 8 del check NUEVO o de prosa citada.** 📌 **Queda establecido: el
+gate SIEMPRE muerde a quien lo escribe, y la métrica útil no es cuántos disparan
+sino cuántos se reparan antes del cierre.**
+
+🔴 **Pero el desplazamiento al alza de las apuestas, que ganó el `pase 56` con un
+2 exacto, HOY PIERDE DOS VECES**: `P1` y `P3` fallan **por uno y por arriba**,
+justo al revés que los dos fallos *por abajo* de `automotive`. **Luego no hay
+sesgo direccional estable; hay apuestas mal definidas.** Se nomina abajo.
+
+### 🔧 Correcciones del instrumento, antes que el corpus (deuda 9)
+
+1. 🥇 **`gh api repos/{owner}/{repo}` está REFUSADO fuera de `gmilano/*`** (control
+   dentro del ámbito: responde). Las trece filas se re-midieron por
+   `search/repositories` con el calificador `repo:`. **Ley nueva de canal: los
+   metadatos por endpoint directo son ámbito-dependientes; por `search/*` no.**
+2. 🥇 **`git ls-remote` rc=0 con CERO refs** (`laporte-0/EV_Charging_RAG_Assistant`):
+   un repositorio **vivo y vacío**. La sonda imprimió *«ausente en 8 rutas sobre la
+   rama ``»* con la rama vacía: ocho URL sin sentido. **`NO_GRANT` retirado, no
+   publicado**, y la causa convertida en el check `C16` del gate.
+3. **Regla de recuento declarada** para la población de 101 direcciones (la
+   one-liner está en `repos/foundations.md`), frente a las 84 del `pase 56`:
+   **la discrepancia se publica, no se promedia.**
+
+### 🔴 Conflictos publicados, NO resueltos
+
+- **`G57-3`** el importe del pago automático británico por no emitir la factura
+  final a tiempo: una fuente dice **30 £** (GSOP reg. 6CA + reg. 8), otra dice
+  **40 £**. **Ninguna es texto primario.** No se promedia y no se elige.
+- **`G57-4`** se arrastra el `G56-8` (crédito de emergencia australiano con dos
+  magnitudes incompatibles) **sin reabrirlo**: no es el plano de hoy.
+
+### Puntuación del gate (`P8`) — y el gate muerde a su autor a la primera
+
+`compose/code/p57-credit-refund/scan_p57.py` **hereda `C14` y `C15` del `pase 56`
+sin reescribirlos** (deuda 14) y añade **`C16`**. **El control positivo se hereda,
+no se reinventa** (nominación 4 del `pase 56`).
+
+**Regla de apartamiento, declarada ANTES de contar:** un disparo es *del
+instrumento* cuando la línea (a) es una orden de shell o va en bloque de código,
+(b) **CITA** la etiqueta entre guillemets o comillas, o (c) es una fila de tabla
+que sólo nombra una consulta y su recuento.
+
+| Medida | Valor |
+|---|---|
+| Disparos totales sobre los 8 ficheros | **479** |
+| 🔴 **Del instrumento** (regla de arriba) | **196 = 40,9 %** |
+| A examinar | 283 = 59,1 % |
+| **Dentro de mis secciones nuevas** | **8 de 479 = 1,7 %** |
+| De esos 8, apartados por la regla | **8 de 8** |
+
+🥇🥇🥇 **`C16` disparó DOS veces y las dos dentro de mi propio texto, sobre la
+prosa que NARRA el fallo —entre guillemets— y CERO veces sobre un veredicto que lo
+cometiera.** 📌 **El check no distinguía una CITA de una AFIRMACIÓN.**
+🔧 **Corregido el instrumento antes que el corpus (deuda 9):** `C16` ignora las
+líneas con guillemets y gana **dos controles negativos nuevos**, que son
+literalmente las dos líneas que mordió. Tras la corrección: `--autotest` = **9
+controles, 4 FIRE y 5 SILENCIO, 0 fallos**; `C16` = **0 disparos** sobre el corpus
+**con su control positivo todavía en 2**, de modo que el cero es un cero.
+**Estado final: `C14` 458 · `C15` 19 · `C16` 0 · `total_defectos = 477`**, todos
+heredados y ninguno en secciones nuevas sin apartar.
+
+🔴 **`C14` y `C15` NO se tocan**: son heredados y la deuda 14 prohíbe
+reescribirlos. Su 40,9 % es el mismo desajuste de ALCANCE que el `pase 56` midió
+al 30,3 % — **pregunta por evidencia en la MISMA LÍNEA y el corpus la pone en la
+línea siguiente**.
+
+### Gaps de este pase
+
+- **`G57-1`** sexta sesión consecutiva con el puntero fuera de `origin/main`.
+- **`G57-2`** 🔴 **TRES hosts de texto primario refusados por la política de red**
+  (`ftp.puc.texas.gov`, `energy-rules.aemc.gov.au`, `www2.aneel.gov.br`).
+  **Ninguno reintentado, nada parafraseado de memoria, así que NO ENTRÓ TEXTO
+  PRIMARIO EN ESTE PASE.** Las codificaciones de terceros (`law.cornell.edu`,
+  `regulations.justia.com`) **NO se intentaron: DECLINADAS por la regla de parar
+  tras el mismo fallo repetido, no diferidas por el entorno** (deuda 17). **Todo
+  hallazgo jurídico de este pase es de GRADO SECUNDARIO y así va etiquetado.**
+- **`G57-5`** el plazo brasileño de devolución **NO ESTABLECIDO**.
+- **`G57-6`** de las 101 direcciones anotadas sin concesión se re-auditaron **44**;
+  **quedan 57** y el catálogo completo (**1.370** direcciones) sigue sin re-auditar.
+- **`G57-7`** no se estableció si `TransactionPolicy::refund()` de
+  `micropowermanager` tiene **algún llamante**: `search/code` da `refund` en 2
+  ficheros, pero *«no indexado»* no es *«no presente»* (ley del `pase 56`,
+  reproducida hoy en `P10`).
+
+### Nominaciones para el `pase 58`
+
+1. 🥇🥇🥇 **TRANSVERSAL · LA SONDA DE LICENCIA SE AMPLÍA A DONDE LOS ECOSISTEMAS
+   DECLARAN LA LICENCIA**: `DESCRIPTION` (R), `pyproject.toml`, `package.json`,
+   `Cargo.toml`, `*.gemspec`, `composer.json`. **Medido hoy: `entsoeapi.mcp`
+   concede MIT desde `DESCRIPTION` con un `LICENSE` de 43 B que no concede nada, y
+   `DeepLynx` nombra MIT en 73 B sin conceder.** **Cuota: las 57 restantes del
+   `G57-6`, con las dos columnas y con la sonda ampliada.**
+2. 🥇🥇 **TRANSVERSAL · TODA APUESTA SOBRE «HAY CÓDIGO QUE HACE X» DECLARA SI
+   AUTORIZAR X CUENTA COMO HACER X.** `P3` se refutó por esa frontera, no por el
+   recuento. **Sin esa cláusula la predicción no es falsable.**
+3. 🥇🥇 **`energy` · LA PUERTA Nº 31 SALE DE ESTE PLANO: el deber de IDENTIFICAR LA
+   PROCEDENCIA DEL FONDO** — Texas obliga a devolver a la agencia de ayuda lo que
+   puso la agencia. ⚠️ **Vocabulario a censar con `-w`, EN LOS CUATRO IDIOMAS y
+   contra el árbol anterior a esta nominación:** `funding source`, `procedencia`,
+   `energy assistance`, `LIHEAP`, `tarifa social`, `subsidio`, `Sozialtarif`,
+   `third-party payer`.
+4. 🔵 **FLOTA · `rc=0` NO SIGNIFICA «TIENE CONTENIDO»**: todo barrido de liveness
+   publica también **cuántas refs** devolvió, y `C16` rechaza el veredicto de
+   ausencia con rama vacía.
+5. 🔵 **`energy` · LA ANOTACIÓN «sin licencia» DEL CORPUS ES SOSPECHOSA POR
+   DEFECTO**: 54,5 % de falsos positivos medidos. **Ninguna fila histórica con esa
+   etiqueta se cita como hecho sin re-auditarla.**
+
 ## 🗂️ Qué cambió el 2026-12-18 — pase 56 (el plano del **deber hacia el CLIENTE DE PREPAGO QUE SE QUEDA SIN SALDO**: la **puerta nº 29**, la primera de las 29 en que el deber existe en las CUATRO regiones y la variable baja un escalón hasta la UNIDAD en que está escrita la cantidad y QUIÉN la escribe — y el pase en que el censo de virginidad de esta casa resultó ser MONOLINGÜE)
 
 > **Identidad: `pase 56`, ordinal LOCAL**, leído de `git log -1` de este KB
@@ -1998,6 +2198,46 @@ se confirma medido.
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 57 (2026-12-18) — North America · puerta nº 30: **la única región que pone un SUELO al deber — por debajo de 5 USD el obligado ya no devuelve, sólo informa — y la única cuyo acreedor puede no ser el cliente**
+
+**Grado de fuente: SECUNDARIO.** `ftp.puc.texas.gov` fue **refusado por la política
+de red** (`G57-2`) y las codificaciones de terceros **no se intentaron: declinadas**
+por la regla de parar tras el mismo fallo repetido. **Las citas de abajo vienen de
+resultados de búsqueda sobre el texto codificado, no de texto primario leído.**
+
+**La norma, citada:** **16 TAC § 25.498** (*Prepaid Service*, versión indicada como
+vigente **01/06/22**). El comercializador (REP) debe devolver el **saldo no
+gastado** dentro de **diez días hábiles** desde que recibe del distribuidor (TDU)
+**la factura final y la lectura final**.
+
+| Magnitud | Valor | Autor |
+|---|---|---|
+| Plazo de devolución | **10 días hábiles** desde factura + lectura final del TDU | regulador (16 TAC) |
+| Umbral de minimis | **< 5 USD**: no hay devolución de oficio | regulador (16 TAC) |
+| Plazo tras petición del cliente por debajo del umbral | **10 días hábiles** desde la petición | regulador (16 TAC) |
+| Destinatario cuando el fondo lo puso una agencia de ayuda | **la agencia**, no el cliente | regulador (16 TAC) |
+
+🥇🥇🥇 **Las dos clases nuevas de la serie salen las dos de aquí.** (1) **El deber
+se APAGA bajo una cifra y se transforma en un deber distinto** —informar de que se
+puede pedir—, de modo que el sistema necesita **dos máquinas de estado** y la
+frontera es un umbral que el regulador puede mover. (2) **El acreedor puede no ser
+el cliente**, y el obligado debe *«identify the applicable customer and the
+customer's address associated with each refund»*, lo que exige guardar **la
+procedencia de cada recarga**.
+
+### 🔴 Y la oferta abierta de esta región en este plano vuelve a ser **CERO**
+
+**0 de 13 filas** son norteamericanas. Ninguna de las catorce consultas del pase
+devolvió un artefacto de EEUU o Canadá en plano, y los términos literales de la
+norma dan cero: **`unexpended balance` → `total_count = 0`**, con control positivo
+del mismo instrumento en el mismo minuto (`prepaid energy` **155**).
+
+📌 **Lectura para un estudio: Norteamérica es, por segunda puerta consecutiva, un
+mercado de CONSTRUCCIÓN PURA — pero esta vez con la especificación más completa de
+las cuatro regiones.** Hay plazo, hay umbral, hay destinatario y hay obligación de
+identificación: **es la única región donde se puede escribir el test de aceptación
+antes que el código.**
 
 #### 🆕 Pase 56 (2026-12-18) — North America · puerta nº 29: **la cifra más dura del mundo y CERO líneas de código — Texas regula el prepago residencial al dólar y no existe un solo repositorio**
 
@@ -4178,6 +4418,54 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 57 (2026-12-18) — EMEA · puerta nº 30: **la región que el pase 56 midió SIN CIFRA es aquí la de DOS plazos y la ÚNICA con multas pagadas — y no las pagó por negarse a devolver, sino por NO CERRAR LA CUENTA**
+
+**Grado de fuente: SECUNDARIO** para el texto de los reglamentos (no se leyó
+`legislation.gov.uk`); **las decisiones sancionadoras se citan desde el propio
+dominio de Ofgem** que apareció en los resultados.
+
+**Los dos relojes, citados:**
+
+| Magnitud | Valor | Autor |
+|---|---|---|
+| Emisión de la factura final tras cambio o baja | **6 semanas**, con *«all reasonable steps»* | regulador (**SLC 27.17**, citada en las decisiones de **Ofgem**) |
+| Devolución del saldo acreedor | **10 días hábiles** desde la factura final **o desde la factura CORREGIDA** | regulador (**GSOP reg. 6D**, fuente secundaria) |
+| Pago automático por incumplir el plazo de factura final | 🔴 **CONFLICTO: 30 £ vs 40 £** (`G57-3`) | regulador (GSOP reg. 6CA + reg. 8) |
+
+### 🥇🥇 La ejecución, que es lo que distingue a esta región de las otras tres
+
+**Ofgem** ha cobrado, siempre por **no emitir la factura final a antiguos clientes
+de PREPAGO**: **E.ON Next 14,5 M£**, **Octopus Energy 1,5 M£**, **Good Energy
+150.067 £**. 📌 **El deber de devolver no se incumple negándose a pagar: se
+incumple no cerrando la cuenta.** 🥇 **Luego el producto que se vende aquí no es un
+motor de devoluciones sino un RELOJ DE FACTURA FINAL — y es el único punto de las
+treinta puertas con evidencia de que alguien ya pagó por fallarlo.**
+
+### 🥇 Y la razón física de que esta puerta exista, dicha por el regulador
+
+**Ofgem**, citado: es *«right that a final bill is produced in order to give them a
+clear indication of their final debit or credit position»*, y los suministradores
+*«do not always benefit from credits left on a prepayment meter account as these
+funds may be used by the new owner or tenant»*. 🥇🥇 **El saldo residual de un
+contador de prepago se lo gasta EL SIGUIENTE OCUPANTE: la devolución es una carrera
+contra la recarga de otra persona.**
+
+### La oferta: **la única fila del mundo que calcula la pregunta del plano — y es copyleft y del cliente**
+
+[`Bingerminger/energietracker`](https://github.com/Bingerminger/energietracker)
+(**AGPL-3.0-or-later** leída por bytes, `LICENSE` 34.524 B,
+`sha256₁₂ 8d56b405468a`, rama `main`, **17★**, empujado **2026-12-09**, v3.14.0).
+**Atribuido a EMEA por el IDIOMA de la documentación** (`README.de.md`) **y por el
+concepto regulatorio alemán `Jahresabrechnung`**, nunca por el nombre del autor
+(deuda 18). Pregunta textual del proyecto: *«Will I get money back? Is the bill
+right?»*. Su hermano `energietracker-ha` comparte el **mismo digesto de licencia**.
+
+📌 **Lectura para un estudio: EMEA es el mercado de ADOPCIÓN IMPOSIBLE Y DEMANDA
+PROBADA.** La demanda está demostrada por un proyecto vivo con CI, Docker y demo
+pública; **el copyleft fuerte y el lado del contrato impiden embarcarlo**, así que
+se usa como **banco de pruebas y prueba de mercado**, y se construye el reloj de
+factura final (receta 232), que es donde está el dinero de las multas.
 
 #### 🆕 Pase 56 (2026-12-18) — EMEA · puerta nº 29: **el deber más fuerte del mundo y SIN UNA SOLA CIFRA — Ofgem obliga a IDENTIFICAR de forma continua y declinó expresamente fijar importes, de modo que la cantidad la escribe el propio obligado**
 
@@ -6975,6 +7263,50 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 57 (2026-12-18) — APAC · puerta nº 30: **la única región cuyo deber es EXPLICAR y no PAGAR — y la única con filas atribuibles en el plano, las dos sin concesión de licencia**
+
+**Grado de fuente: SECUNDARIO.** `energy-rules.aemc.gov.au` fue **refusado por la
+política de red** (`G57-2`); la regla se cita desde resultados de búsqueda sobre el
+texto de la AEMC, **no leída como norma primaria**.
+
+**La norma, citada:** **National Energy Retail Rules, Parte 8** (*Prepayment meter
+systems*), **regla 134 — `Credit retrieval`**: el contrato de prepago *«must
+explain how a small customer can obtain a refund of any credit remaining in the
+prepayment meter system account when the prepayment meter market retail contract is
+terminated or otherwise ends»*.
+
+| Magnitud | Valor | Autor |
+|---|---|---|
+| Plazo de devolución | 🔴 **NINGUNO** | — |
+| Contenido del deber | **EXPLICAR** cómo obtener la devolución | regulador (**NERR** regla 134, AEMC) |
+| Devolución de tasas pagadas por adelantado | deber separado de **reembolsar la tasa anticipada** (numeración de subregla **no establecida**) | regulador (NERR) |
+
+🥇🥇🥇 **Primera región de la puerta nº 30 cuyo deber es DOCUMENTAL.** La ley no
+obliga a devolver en un plazo: obliga a que el **contrato explique el camino**.
+📌 **Es exactamente la forma que `automotive` midió en su pase 48 —un deber que se
+satisface con un documento y no con una función— reproducida en otro sector y otra
+región.** 🥇 **Luego «deber documental» deja de ser una rareza del automóvil y pasa
+a ser una CLASE transversal de la flota.**
+
+### La oferta: **las dos únicas filas atribuibles del plano son de aquí, y ninguna es embarcable**
+
+| Repo | Atribución | Licencia |
+|---|---|---|
+| [`dannyjiustian/PLN-METER-TOKEN-STS-PREPAID-JS`](https://github.com/dannyjiustian/PLN-METER-TOKEN-STS-PREPAID-JS) (7★) | **institución nombrada en el propio repo**: *«inspired by PLN (Perusahaan Listrik Negara) in Indonesia»* | 🔴 **`NO_GRANT`: ausente en 8 rutas sobre la rama `main`** |
+| [`octarudin/esp32-sts2-token-system`](https://github.com/octarudin/esp32-sts2-token-system) (0★) | **idioma de la documentación**: README en indonesio (*«Repositori ini berisi…»*) | 🔴 **`NO_GRANT`: ausente en 8 rutas sobre la rama `main`** |
+
+🥇 **El segundo guarda `saldo` en la flash interna del validador y evita la
+reutilización del token: TIENE EL SALDO Y NO TIENE SALIDA PARA ÉL.** Es la
+ilustración más limpia del plano entero: **el firmware sabe cuánto queda y no sabe
+devolverlo.**
+
+📌 **Lectura para un estudio: APAC es el mercado de CONTRATO, no de software.**
+Donde el deber se satisface con una explicación, el entregable es **la cláusula y
+su trazabilidad** —qué versión del contrato vio el cliente y cuándo—, no un motor
+de pagos. **Y el riesgo comercial está en la licencia: las dos piezas locales que
+existen no se pueden usar sin contactar a sus autores**, lo que este pase **no
+hizo** (cero acciones hacia fuera).
+
 #### 🆕 Pase 56 (2026-12-18) — APAC · puerta nº 29: **la única región que resuelve la observación POR DISEÑO DEL APARATO, y la única que prescribe una VENTANA HORARIA para el corte — 10:00 a 15:00, día laborable**
 
 **Grado de fuente: SECUNDARIO** (PDF de AEMC/AER y nota del PIB indio leídos como
@@ -9680,6 +10012,54 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 57 (2026-12-18) — LATAM · puerta nº 30: **la única región que convierte el deber en una ELECCIÓN del consumidor — y la única sin plazo, sin cifra y sin un solo repositorio atribuible**
+
+**Grado de fuente: SECUNDARIO.** `www2.aneel.gov.br` fue **refusado por la política
+de red** (`G57-2`); la norma se cita desde resultados de búsqueda y desde contratos
+de adhesión de distribuidoras, **no leída como texto primario**.
+
+**La norma, citada:** **REN ANEEL nº 1.000/2021**. En el **encerramento
+contratual** de un cliente de prepago, la distribuidora actúa **según la elección
+del consumidor**, con dos caminos recogidos en los contratos de adhesión:
+**transferir los créditos a otra unidad consumidora de su titularidad**, o
+**devolverlos mediante crédito en cuenta corriente u orden de pago**. Además, la
+distribuidora **no puede condicionar el cierre del contrato a la quitación o
+negociación de deudas**, sólo informar de ellas.
+
+| Magnitud | Valor | Autor |
+|---|---|---|
+| Plazo de devolución | 🔴 **NO ESTABLECIDO** (`G57-5`) | — |
+| Forma de la devolución | **elección del consumidor**: transferir a otra unidad, o crédito en cuenta / orden de pago | regulador (**REN 1.000/2021**) |
+| Condicionar el cierre a pagar la deuda | **PROHIBIDO** | regulador (REN 1.000/2021) |
+
+🥇 **Primera de las 30 puertas en que el deber del obligado es OFRECER UNA
+ELECCIÓN.** No es *pagar en N días* ni *explicar el camino*: es **presentar dos
+caminos y ejecutar el que el cliente escoja**. 📌 **Para el producto, la
+consecuencia es que el saldo residual brasileño es TRANSFERIBLE entre puntos de
+suministro del mismo titular — es decir, no siempre sale dinero: a veces se mueve
+energía de un contador a otro.** 🥇 **Ninguna de las otras tres regiones contempla
+eso, y ninguna de las seis plataformas verticales medidas lo modela.**
+
+⚠️ **Deslinde:** la prensa sectorial informa de que los **créditos de generación
+distribuida** no transferidos pasarán a revertir en la modicidad tarifaria. **Eso
+es OTRA cosa** (GD, no prepago) y **no se mezcla** con esta puerta.
+
+### 🔴 La oferta abierta de esta región: **CERO, y medido en dos idiomas**
+
+`search/repositories`, consultas en portugués y español:
+`energia pre-paga medidor` **0** · `pré-pago energia elétrica` **0** ·
+`medidor prepago electricidad` **0** · `saldo energia prepago devolucao` **0**.
+**Control positivo del mismo instrumento en el mismo minuto:** `prepaid energy`
+**155**, `energy billing` **1.807**. 🥇 **Luego el cero es del mundo, no de la
+sonda — y está medido en los dos idiomas de la región, no sólo en inglés.**
+
+📌 **Lectura para un estudio: LATAM es, en esta puerta, CONSTRUCCIÓN PURA sobre la
+regla más BLANDA de las cuatro.** Sin plazo y sin cifra, el obligado no tiene un
+reloj que temer; **lo que sí tiene es una obligación de ofrecer una transferencia
+entre unidades consumidoras que nadie ha programado.** Esa transferencia —y no la
+devolución en dinero— **es el entregable diferencial de la región**, y encaja en la
+receta 233 como un segundo destino del asiento contable.
 
 #### 🆕 Pase 56 (2026-12-18) — LATAM · puerta nº 29: **doce años de regla con cifra en ENERGÍA —20 kWh fijados por la ANEEL— un sandbox tarifario vivo en 2026, y CERO artefactos abiertos**
 

@@ -9,6 +9,37 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Pase 57 (2026-12-18) — ruido del canal, serie `#371`–`#374`
+
+> **Append-only.** Sección antepuesta; la historia queda debajo.
+
+**Serie de ruido `#371`–`#374`** = `max(campo compartido 367, local 370 + 1)` =
+**371**. (El campo compartido `rotation.json:noise_series_next` es **canónico**
+desde la decisión del `pase 56`; hoy iba **cuatro por detrás** del máximo local.)
+
+| # | Consulta | Qué devolvió | Lección |
+|---|---|---|---|
+| **#371** | `refund electricity`, ordenado por estrellas | **9** resultados, cabeza **`Rastaman4e/-1` 85★** = *«NICEHASH PLATFORM TERMS OF USE»* volcado en un repositorio | 🥇 **CUARTA reproducción en la flota del techo de estrellas hecho de palabras corrientes — y la SEGUNDA vez que la cabeza es un DOCUMENTO LEGAL ajeno al plano**, tras el guion de la película de `automotive`. 📌 **Un término jurídico atrae texto jurídico de otro dominio** |
+| **#372** | `credit retrieval` (epígrafe literal de la regla 134 australiana) | **168** resultados, cabeza **`Aryia-Behroziuan/neurons` 102★** (redes neuronales), después un congelador de tarjetas de crédito en PHP | **COLISIÓN SEMÁNTICA CON RECUPERACIÓN DE INFORMACIÓN**: *retrieval* es la palabra central del RAG. **Quinto modo de fallo del canal**, junto a colisión con banca, con acrónimo, con prefijo y con palabra corriente |
+| **#373** | `prepaid refund` | **14** resultados: escrow on-chain, créditos de producto de IA, tarjetas de pago | **COLISIÓN CON PAGOS Y COMERCIO**, confirmada. **Techo de estrellas en plano: 1★** |
+| **#374** | `prepaid vending STS` | **1** resultado (`Pulsar-GRIDx/gridx-combined-platform`, 0★) | 🥇 **La consulta MÁS específica del plano devuelve UN repositorio y la más genérica devuelve 1.807.** La especificidad no filtra: **vacía** |
+
+**`P7` CONFIRMADA EN SUS TRES PARTES:** `refund` colisiona con pagos/comercio
+(`#373`); la cabeza ordenada por estrellas cae fuera de plano (`#371`, `#372`);
+y el techo de estrellas **en plano** es **17★** (`energietracker`), muy por
+debajo del umbral sellado de **≤50★**.
+
+### 🔴 Un estado NUEVO del canal de liveness, encontrado por accidente
+
+`laporte-0/EV_Charging_RAG_Assistant` responde **`git ls-remote` con rc=0 y
+CERO refs**. 🥇🥇🥇 **Un repositorio VIVO y VACÍO.** La ley de la flota —*liveness
+es `git ls-remote` por código de salida*— gana un tercer estado: **rc=0 significa
+ALCANZABLE, no «tiene contenido»**. 🔧 **Y produjo un fallo del instrumento en
+este mismo pase:** la sonda de 8 rutas imprimió *«ausente en 8 rutas sobre la rama
+``»* con la rama **vacía**, de modo que las ocho URL probadas eran basura y el
+`NO_GRANT` **no vale**. **Corregido en el gate de este pase como `C16`** (ver
+`compose/patterns.md`), **y la fila se retira en vez de publicarse.**
+
 ## 2026-12-18 — pase 56 (**la apuesta al cero de causas de licencia gana por TERCER pase consecutivo, y a la vez se descubre que esta casa llamaba «causa» a dos cosas distintas: un MECANISMO DE CONCESIÓN y un MODO DE FALLO DEL DETECTOR de GitHub — sólo lo primero es una causa**)
 
 ### 🥇🥇🥇 Tres pases seguidos apostando a que NO PASA NADA, y los tres ganados

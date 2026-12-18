@@ -9,6 +9,94 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 57 (2026-12-18) — puerta nº 30: **la anotación «sin licencia» de esta propia KB es FALSA más veces que verdadera — 24 de 44 direcciones re-auditadas SÍ sirven una concesión**
+
+**Cuota heredada `G56-9` cumplida: 44 direcciones re-auditadas** (las 44 que
+quedaban de las 84 anotadas sin licencia).
+
+### 🔴 La regla de recuento, escrita antes de contar (deuda 10)
+
+La población se extrajo con **una sola línea reproducible** sobre los ocho
+ficheros de contenido:
+
+```sh
+grep -rhoE '\| *\[?`?[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+`?\]?\(https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\)[^|]*\|[^|]*(NO_GRANT|sin licencia|NOASSERTION)' \
+  --include=*.md . | grep -oE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' | sed 's|github.com/||' | sort -u
+```
+
+Devuelve **101** direcciones, no las 84 que anotó el `pase 56`. 📌 **La
+discrepancia NO se promedia ni se corrige en silencio: el `pase 56` contó con otro
+criterio y no lo dejó escrito, que es exactamente el defecto que la deuda 10 vino a
+cerrar.** La cuota de hoy son **las 44 últimas en orden alfabético C de esas 101**,
+criterio declarado para que el próximo pase sepa cuáles faltan.
+
+### El resultado, y es el peor dato que esta casa se ha medido a sí misma
+
+| Medida | Valor |
+|---|---|
+| Direcciones re-auditadas | **44** |
+| Vivas (`git ls-remote` rc=0) | **44 de 44** |
+| 🔴 **Que SÍ sirven una concesión en `raw`** | **24 de 44 = 54,5 %** |
+| Sin concesión en 8 rutas | 20 de 44 |
+| **Fuera de `main`** | **17 de 44 = 38,6 %** |
+
+🥇🥇🥇 **`P5` CONFIRMADA y por cinco veces el umbral: se selló *«>10 %»* y salió
+54,5 %.** 📌 **La lectura no es que la predicción acertara, sino que la etiqueta
+«sin licencia / `NOASSERTION`» de este KB es ERRÓNEA MÁS VECES QUE ACERTADA.**
+Entre las 24 recuperadas hay piezas de primera línea del sector:
+`odoo/odoo` (**MIT**, 43.529 B, rama **`20.0`**), `thingsboard/thingsboard`
+(**MIT**, 6.844 B, rama `master`), `e2nIEE/pandapower` (**BSD**, 1.702 B, rama
+`develop`), `switch-model/switch` (**Apache**, 11.529 B), `u9n/dlms-cosem`
+(**MIT**, 5.274 B), `openmc-dev/openmc` (**MIT**, 1.133 B, rama `develop`),
+`idempiere/idempiere` (**GPL**, 15.057 B), `odow/SDDP.jl` y `psrenergy/IARA.jl`
+(**MPL**), `global-electrification-platform/gep-onsset` (**MIT**, 1.164 B).
+
+### 🥇🥇 Dos CAUSAS NUEVAS de concesión ilegible, y las dos invierten el veredicto
+
+**Causa nº 4 — LA CONCESIÓN TRUNCADA.**
+[`idaholab/DeepLynx`](https://github.com/idaholab/DeepLynx) sirve un `LICENSE` de
+**73 B** (`sha256₁₂ f9ab43fc52ca`) cuyo contenido completo es:
+
+```
+MIT License
+
+Copyright (c) 2000 Battelle Energy Alliance, LLC
+SOFTWARE.
+```
+
+🔴 **El fichero NOMBRA MIT y no CONCEDE NADA**: falta la frase operativa
+*«Permission is hereby granted, free of charge…»* y queda sólo la última palabra
+del descargo de garantía. Probado además que no hay concesión en otro sitio:
+`LICENSE.md`, `NOTICE` y `COPYRIGHT` dan **404** y el `README.md` (13.549 B) no
+contiene la frase. 📌 **Una fila que leyera sólo el TÍTULO habría embarcado esto
+como MIT.** (El año, `2000`, tampoco cuadra con el repositorio.)
+
+**Causa nº 5 — LA CONCESIÓN POR REFERENCIA, REPARTIDA EN DOS FICHEROS.**
+[`sbudai/entsoeapi.mcp`](https://github.com/sbudai/entsoeapi.mcp) sirve un
+`LICENSE` de **43 B** (`sha256₁₂ 22fd1bdd0be1`) que dice **sólo**
+`YEAR: 2025` y `COPYRIGHT HOLDER: …`. La concesión está en **otro fichero**:
+su `DESCRIPTION` declara `License: MIT + file LICENSE`. 🥇 **Convención de
+paquete R: la licencia COMPLETA son dos ficheros, y ninguno de los dos basta.**
+
+🔧 **Consecuencia doble, y las dos corrigen a esta casa:** *«hay fichero de
+licencia»* **no** implica *«hay concesión»* (`DeepLynx`), y *«no hay fichero de
+licencia en 8 rutas»* **no** implica *«no hay concesión»* (`entsoeapi.mcp`
+tendría concesión aun sin `LICENSE`). 📌 **La sonda de 8 rutas debe ampliarse con
+`DESCRIPTION`, `pyproject.toml`, `package.json` y `Cargo.toml`, que es donde los
+ecosistemas declaran la licencia. Nominado para el `pase 58`.**
+
+### 🔴 Y una refutación de este pase sobre la rama
+
+**`P9` REFUTADA: las trece filas NUEVAS del plano están TODAS en `main`** (0 de
+13 fuera), mientras la re-auditoría del corpus antiguo da **17 de 44 = 38,6 %**
+fuera de `main`, con ramas que ninguna convención anticipa:
+`entsoe/ReliCapGrid` → **`cgmes-3.0_ncp-2.5_tc-2.1`**, `ocpi/ocpi` →
+**`2.3.0/release/core`**, `odoo/odoo` → **`20.0`**, `kW-Labs/dirtyRepo` →
+**`vi-assets`**. 🥇 **La diversidad de rama no es una propiedad del CORPUS sino de
+la EDAD del repositorio: lo que se publica hoy nace en `main`.** 📌 **Luego la
+deuda 8 (medir la rama antes del primer byte) es BARATA en un plano nuevo y
+CARA en una re-auditoría — y es justo en la re-auditoría donde nadie la aplica.**
+
 ## Las bases de la puerta nº 29: **la ejecución del prepago está madura y abierta (STS/IEC 62055-41, PAYGO), el DEBER otra vez no existe — y lo nuevo es que el FORMATO DE HILO cuantiza la cantidad que el deber manda entregar** (añadido en el pase 56, 2026-12-18)
 
 **Plano:** la **puerta nº 29** — el deber hacia el cliente de prepago que se queda

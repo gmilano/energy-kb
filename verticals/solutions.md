@@ -10,6 +10,35 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 57 (2026-12-18) — puerta nº 30: **las plataformas verticales reales del sector saben COBRAR por adelantado y ninguna sabe DEVOLVER**
+
+**Plataformas reales, verificadas hoy por bytes y por rama** (no son agentes: son
+sistemas que se personalizan y sobre los que se pone IA encima):
+
+| Plataforma | Qué es | Licencia leída por bytes | Rama | ¿Devuelve saldo? |
+|---|---|---|---|---|
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | Gestión de clientes, ingresos y activos de minirred — **la ERP/CRM del sector offgrid** | **MIT**, `LICENSE`, 1.076 B, `sha256₁₂ 220c78efbfee` | `main` | 🔴 **No.** Tiene `TransactionPolicy::refund()` (permiso) y delega el acto en la pasarela |
+| [`odoo/odoo`](https://github.com/odoo/odoo) | ERP generalista; el patrón de referencia de esta serie | **MIT**, `LICENSE`, **43.529 B**, `sha256₁₂ abc09dad5f84` | 🔴 **`20.0`** | Sí, como **nota de crédito contable** — pero no conoce ni kWh ni token STS |
+| [`thingsboard/thingsboard`](https://github.com/thingsboard/thingsboard) | Plataforma IoT para telemetría de contadores | **MIT**, `LICENSE`, 6.844 B, `sha256₁₂ 9baf8f3e02ba` | `master` | No aplica: transporta la medida, no el dinero |
+| [`idempiere/idempiere`](https://github.com/idempiere/idempiere) | ERP/CRM Java con módulo de facturación | **GPL**, `LICENSE.md`, 15.057 B, `sha256₁₂ ff71df08df5d` | `master` | Sí, contablemente. **Copyleft** |
+| [`u9n/dlms-cosem`](https://github.com/u9n/dlms-cosem) | Cliente DLMS/COSEM — el protocolo con el que se habla al contador | **MIT**, `LICENSE`, 5.274 B, `sha256₁₂ 5fdee3ba1e8a` | `master` | No: lee registros, no mueve dinero |
+| [`nxtgrid/nxt-sts`](https://github.com/nxtgrid/nxt-sts) | Microservicio Spring Boot de tokens STS | **AGPL-3.0**, `LICENSE`, 35.533 B, `sha256₁₂ 606b624f93b8` | `main` | 🔴 **No** (`refund`: 0 en `search/code`) |
+
+### 🥇 La forma de la oportunidad, en una frase
+
+**Toda la pila vertical abierta del prepago está construida para que el dinero
+entre: vender crédito, cifrar un token de 20 dígitos, abonarlo en el contador,
+llevar la cuenta del saldo.** La puerta nº 30 pregunta por el camino de vuelta —
+**y en las seis plataformas de arriba el camino de vuelta o no existe o es una
+nota contable que no sabe qué es un kWh.**
+
+📌 **Para un estudio: esto NO es un hueco de producto, es un hueco de
+CONTABILIDAD REGULADA.** El saldo residual de un cliente de prepago es un pasivo
+del obligado denominado en **energía** (Brasil lo fija en kWh) y pagadero en
+**dinero** (Texas y Gran Bretaña), con **destinatario que puede no ser el cliente**
+(Texas: la agencia de ayuda). **Ninguna de las seis plataformas modela esas tres
+cosas a la vez, y las tres juntas son el producto.**
+
 ## El vertical de la puerta nº 29: **por primera vez en 29 puertas el vertical EXISTE, está vivo y es MIT — `micropowermanager` — y lo que le falta no es software sino la CIFRA, porque la cantidad que satisface el deber la escribe cada jurisdicción en una unidad distinta** (añadido en el pase 56, 2026-12-18)
 
 **Plano:** la **puerta nº 29**, el deber hacia el cliente de prepago sin saldo.

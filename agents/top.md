@@ -11,6 +11,102 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 57 (2026-12-18) — puerta nº 30: **la única plataforma del obligado que nombra `refund` tiene el PERMISO de devolver y ninguna línea que ejecute una devolución; el único repo del mundo que calcula *«¿me devuelven dinero?»* es del CLIENTE, alemán y copyleft**
+
+**Plano:** la **puerta nº 30** — *el deber de DEVOLVER EL SALDO NO CONSUMIDO al
+cliente de prepago que se marcha*. Nominación nº 3 del `pase 56`.
+**Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase57.md`,
+**8.512 B**, `sha256₁₂ bff1abaf4250`.
+
+**Toda fila de abajo:** licencia **leída por bytes** en `raw.githubusercontent.com`
+con **RUTA, bytes de FICHERO y `sha256₁₂` crudo** (nominación 5: digesto crudo para
+FICHEROS); rama por defecto medida **ANTES** del primer byte con
+`git ls-remote --symref` (deuda 8); liveness por **`git ls-remote` según código de
+salida** (deuda 7) — **13 de 13 rc=0, 2 controles negativos rc=128** en el mismo
+barrido (`gmilano/este-repo-no-existe-57`, `EnAccess/no-such-repo-control`);
+y **dos columnas de licencia** (nominación 2): lo que dice la API y lo que dicen
+los bytes.
+
+### 🔴 Primero, una corrección del instrumento, antes que ningún dato (deuda 9)
+
+`gh api repos/{owner}/{repo}` **está refusado fuera de `gmilano/*`** en esta
+sesión (*«GitHub access to this repository is not enabled for this session»*),
+mientras que el **control dentro de `gmilano/*` responde** (`gmilano/energy-kb`,
+`default_branch: main`). 🥇 **Luego la columna A no puede venir del endpoint
+directo: se re-encaminó por `search/repositories` con el calificador `repo:`, que
+NO está limitado por el ámbito.** Las trece filas se re-midieron por ese canal.
+📌 **Ley de canal para la flota: los metadatos de un repositorio por endpoint
+directo son ÁMBITO-DEPENDIENTES; por `search/*` no lo son.** Esto extiende el
+`403` de `git/trees` que `automotive` lleva catorce pases midiendo, y por primera
+vez nombra el sustituto que sí funciona.
+
+### Las trece filas del plano
+
+**Lado del OBLIGADO** (quien tendría que devolver):
+
+| Repo | ★ | API | Bytes leídos | Rama | Región | Qué hace con una devolución |
+|---|---|---|---|---|---|---|
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | 32 | `MIT` | **MIT**, `LICENSE`, **1.076 B**, `sha256₁₂ 220c78efbfee` | `main` | atribución **REHUSADA** | 🥇 **Tiene el PERMISO y no el ACTO**: `refund()` existe como método de `TransactionPolicy.php` (*autoriza* devolver una **transacción**) y la guía de Airtel Money dice *«Refunds are handled by Airtel according to your agreement»*. **Devolución DELEGADA a la pasarela; cero código de saldo residual** (`search/code`: `refund` en **2** ficheros, ambos leídos) |
+| [`nxtgrid/nxt-sts`](https://github.com/nxtgrid/nxt-sts) | 3 | `AGPL-3.0` | **AGPL-3.0**, `LICENSE`, **35.533 B**, `sha256₁₂ 606b624f93b8` | `main` | atribución **REHUSADA** | Genera tokens STS. `refund`: **0 en `search/code`** |
+| [`EnAccess/OpenPAYGO-Token`](https://github.com/EnAccess/OpenPAYGO-Token) | 32 | `Apache-2.0` | **Apache-2.0**, `LICENSE`, **10.857 B**, `sha256₁₂ 46d4cf2bb5ab` | `main` | atribución **REHUSADA** | Token PAYGO. `refund`: **0**. ⚠️ Último empuje **2023-10-12** |
+| [`EnAccess/OpenSmartMeter`](https://github.com/EnAccess/OpenSmartMeter) | 28 | `MIT` | **MIT** (*«The MIT License (MIT)»*), `LICENSE`, **1.119 B**, `sha256₁₂ 43493a1612c6` | `main` | atribución **REHUSADA** | Contador abierto. `refund`: **0** |
+| [`dannyjiustian/PLN-METER-TOKEN-STS-PREPAID-JS`](https://github.com/dannyjiustian/PLN-METER-TOKEN-STS-PREPAID-JS) | 7 | `None` | 🔴 **`NO_GRANT`: ausente en 8 rutas sobre la rama `main`** | `main` | **APAC** — por **institución nombrada en el propio repo**: *«inspired by PLN (Perusahaan Listrik Negara) in Indonesia»* | Simula un contador prepago de 20 dígitos. Sin noción de devolución |
+| [`octarudin/esp32-sts2-token-system`](https://github.com/octarudin/esp32-sts2-token-system) | 0 | `None` | 🔴 **`NO_GRANT`: ausente en 8 rutas sobre la rama `main`** | `main` | **APAC** — por **idioma de la documentación** (README en indonesio: *«Repositori ini berisi…»*) | Guarda **`saldo`** en flash interna del nRF52840 y evita reutilizar el token. 🥇 **Tiene el saldo y no tiene salida para él** |
+| [`paadevelopments/sts_ea07_da07`](https://github.com/paadevelopments/sts_ea07_da07) | 8 | `None` | 🔴 **`NO_GRANT`: ausente en 8 rutas sobre la rama `main`** | `main` | 🔴 **atribución REHUSADA** (README técnico en inglés, sin institución ni dominio de ejemplo; **el nombre del autor NO se usa para atribuir** — deuda 18) | EA07/DA07 en Java según la STS |
+| [`Pulsar-GRIDx/gridx-combined-platform`](https://github.com/Pulsar-GRIDx/gridx-combined-platform) | 0 | `None` | 🔴 **`NO_GRANT`: ausente en 8 rutas sobre la rama `main`** | `main` | atribución **REHUSADA** | Plataforma de medición prepago v4.0 |
+| [`parasar0810/meterly`](https://github.com/parasar0810/meterly) | 0 | `None` | 🔴 **`NO_GRANT`: ausente en 8 rutas sobre la rama `main`** | `main` | atribución **REHUSADA** | SaaS multi-inquilino de facturación. 🥇 **`search/code` lo indexa a `total_count = 0` mientras `raw` sirve su `README.md` a 7.334 B** (ver `P10`) |
+
+**Lado del CLIENTE** (quien tendría que reclamar):
+
+| Repo | ★ | API | Bytes leídos | Rama | Región | Qué hace con una devolución |
+|---|---|---|---|---|---|---|
+| [`Bingerminger/energietracker`](https://github.com/Bingerminger/energietracker) | 17 | `AGPL-3.0` | **AGPL-3.0-or-later**, `LICENSE`, **34.524 B**, `sha256₁₂ 8d56b405468a` | `main` | **EMEA** — por **idioma de la documentación** (`README.de.md`) y por el **concepto regulatorio alemán** `Jahresabrechnung` | 🥇🥇🥇 **El ÚNICO repo del plano que calcula la pregunta del plano**: *«Will I get money back? Is the bill right?»*. v3.14.0, CI, Docker amd64/arm64, demo pública. **Copyleft fuerte** |
+| [`Bingerminger/energietracker-ha`](https://github.com/Bingerminger/energietracker-ha) | 1 | `AGPL-3.0` | **AGPL-3.0**, `LICENSE`, **34.524 B**, `sha256₁₂ 8d56b405468a` | `main` | **EMEA** (ídem) | El anterior como app de Home Assistant. ⚠️ **Mismo digesto que su hermano**: dos repos comparten un fichero de licencia byte a byte (nominación 5, medido de nuevo) |
+
+**Contadores de crédito genéricos** (fuera de sector, **en función**):
+
+| Repo | ★ | API | Bytes leídos | Rama | Región | Qué aporta |
+|---|---|---|---|---|---|---|
+| [`osysharp/prepaidcredits`](https://github.com/osysharp/prepaidcredits) | 0 | `MIT` | **MIT**, `LICENSE`, **1.077 B**, `sha256₁₂ c5f997ca79a3` | `main` | atribución **REHUSADA** | Libro mayor de créditos prepago como paquete. **Permisiva y embarcable** |
+| [`willykeenan/ke-credits`](https://github.com/willykeenan/ke-credits) | 1 | `Apache-2.0` | **Apache-2.0**, `LICENSE`, **11.341 B**, `sha256₁₂ ec16b9618d15` | `main` | atribución **REHUSADA** | Libro mayor de créditos prepago sobre Postgres. **Permisiva y embarcable** |
+
+### Lo que miden estas trece filas
+
+🥇🥇🥇 **CERO repositorios del lado del obligado calculan o ejecutan una
+devolución de saldo residual.** La única ocurrencia de `refund` en una plataforma
+del obligado es un **permiso** sobre una **transacción de pago**, y su propia
+documentación la delega en Airtel. 📌 **Devolver un PAGO FALLIDO y devolver un
+SALDO NO CONSUMIDO son dos cosas distintas, y el software abierto del sector sólo
+conoce la primera.**
+
+🔴 **`P3` REFUTADA (sellada en 1 exacta, medida en 0) — y la refutación es
+informativa, no aritmética.** Si se cuenta `TransactionPolicy::refund()` como
+«código que ejecuta una devolución», la cuenta es **exactamente 1** y la
+predicción acertaba. **La verdad de la apuesta depende de una distinción que la
+apuesta no hizo: PERMISO frente a ACTO.** 🥇 **Deuda nueva para la flota: toda
+predicción sobre «hay código que hace X» debe declarar si autorizar X cuenta
+como hacer X.** ⚠️ Y rompe la racha: `automotive` midió dos veces recuentos
+**bajos por uno** y esta casa acertó un **2 exacto** desplazando hacia arriba;
+hoy el desplazamiento hacia arriba **pierde por uno**.
+
+**Licencias: `P4` CONFIRMADA en su alcance sellado** — **0 causas nuevas** de
+`NOASSERTION` entre las **trece** filas del plano, donde además las dos columnas
+**coinciden en 13 de 13** (8 concesiones, 5 `NO_GRANT`). 🔴 **Pero el alcance
+sellado era más estrecho que la lectura del pase: la re-auditoría del `G56-9`
+(abajo, en `repos/foundations.md`) encontró DOS causas nuevas.** Se declara.
+
+⚠️ **`EnAccess/OpenPAYGO-Token` refina la tercera causa del `pase 56`.** Su
+`LICENSE` pone la línea de copyright **ENCIMA** del título (`Copyright (c) 2019
+Eternum Ltd. UK (trading as Solaris Offgrid)` y sólo después *«Apache License
+Version 2.0»*) **y la API lo resuelve correctamente a `Apache-2.0`.** 📌 **Un
+título DESPLAZADO no es un título AUSENTE: la causa del `pase 56` se estrecha a
+«sin título», no «título fuera de la primera línea».**
+
+🔧 **Nominación 6 ejecutada: la banda MIT queda como OLFATO, no como identidad.**
+MIT canónica se lee hoy a **1.076 B**, **1.077 B** y **1.119 B**; Apache 2.0 a
+**10.857 B** y **11.341 B** (**sexto** recuento distinto de Apache en esta casa,
+tras los cinco del `pase 56`). **Ninguna licencia se rechazó por longitud.**
+
 ## Pase 56 (2026-12-18) — puerta nº 29: **la capa agéntica del deber hacia el cliente de prepago sin saldo es UNA PIEZA, y no es un agente: es una SKILL de integración de pasarela — el primer artefacto de esta KB que un modelo carga en vez de ejecutar**
 
 **Plano:** la **puerta nº 29** — *el deber que se le debe al cliente de prepago

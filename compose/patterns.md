@@ -9,6 +9,110 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 57 (2026-12-18) — la puerta nº 30: **adoptar el libro mayor y construir la PROCEDENCIA; el reloj de factura final es el único punto del plano con multas ya pagadas**
+
+**Regla del plano, antes de las recetas.** Las formas vistas en 29 puertas:
+*construir* (1-24), *adoptar y energizar* (25), *adoptar el continente y construir
+el criterio* (26), *negociar o reimplementar* (27), *adoptar las dos puntas y
+construir la costura* (28), *adoptar la pila entera y construir la tabla* (29).
+🥇 **Aquí aparece la séptima: ADOPTAR UN LIBRO MAYOR DE FUERA DEL SECTOR Y
+CONSTRUIR LA PROCEDENCIA DEL FONDO.** Porque lo que falta no es contabilidad
+—`osysharp/prepaidcredits` (MIT) y `willykeenan/ke-credits` (Apache-2.0) ya la
+hacen— sino **saber de QUIÉN era cada euro que entró**, que es lo que Texas exige
+para saber a quién devolverlo.
+
+## Receta 232 — El **reloj de factura final** (`final-bill-clock`), la única pieza del plano con multas ya pagadas detrás
+
+**Qué resuelve.** `SLC 27.17` obliga a *«take all reasonable steps»* para emitir
+la factura final en **6 semanas**; el GSOP **6D** obliga a devolver el saldo
+acreedor en **10 días hábiles** desde esa factura **o desde la factura
+CORREGIDA**. **Ofgem** ya cobró **14,5 M£** (E.ON Next), **1,5 M£** (Octopus) y
+**150.067 £** (Good Energy) por fallar exactamente esto con antiguos clientes de
+prepago.
+
+**Cableado concreto.**
+
+1. **Fuente de eventos de cierre:** `EnAccess/micropowermanager` (**MIT**, 1.076 B)
+   como sistema de cliente/activo; el evento de baja sale de su modelo de cliente.
+   En un despliegue DLMS, `u9n/dlms-cosem` (**MIT**, 5.274 B, rama `master`) da la
+   lectura final del registro.
+2. **Reloj de dos tramos, no uno.** `t0` = baja o cambio de suministrador →
+   `t0 + 6 semanas` = emisión de factura final; `t1` = emisión → `t1 + 10 días
+   hábiles` = devolución. 🔴 **El segundo reloj se REARRANCA con una factura
+   corregida**: modelar `t1` como campo mutable con historial, nunca como
+   constante.
+3. **Calendario laboral como dato, no como código.** «Días hábiles» difiere entre
+   Texas y Gran Bretaña; va en tabla, con la jurisdicción como clave.
+4. **Salida:** un expediente por cuenta cerrada con los dos plazos, su estado y la
+   prueba de *«all reasonable steps»* — que es lo que se le enseña al regulador.
+
+**Lo que NO hay que construir:** el motor contable. Ver receta 233.
+
+## Receta 233 — El **libro mayor de saldo residual con PROCEDENCIA** (`residual-balance-ledger`)
+
+**Qué resuelve.** Que el saldo residual es, a la vez, (a) una **energía** —Brasil
+lo fija en kWh—, (b) un **dinero** —Texas y Gran Bretaña—, y (c) una deuda con un
+**acreedor que puede no ser el cliente** —Texas devuelve a la agencia de ayuda el
+dinero que puso la agencia—.
+
+**Cableado concreto.**
+
+1. **Adoptar el libro mayor, no escribirlo:** `osysharp/prepaidcredits` (**MIT**,
+   `LICENSE` 1.077 B, `sha256₁₂ c5f997ca79a3`, empujado 2026-12-13) o
+   `willykeenan/ke-credits` (**Apache-2.0**, 11.341 B, `sha256₁₂ ec16b9618d15`,
+   Postgres). **Ambos permisivos y embarcables; ninguno sabe de energía.**
+2. **Construir la columna que ninguno trae: `funding_source` por asiento.** Cada
+   recarga guarda quién la pagó (cliente · agencia de ayuda · empleador · subsidio)
+   y con qué instrumento. **Sin esto no se puede cumplir Texas**, que obliga a
+   *«identify the applicable customer and the customer's address associated with
+   each refund»*.
+3. **Dos unidades por asiento, no una conversión:** guardar kWh **y** dinero con
+   la tarifa aplicada en el momento de la recarga. 🔴 **Convertir al final es un
+   error de clase**: en Brasil el deber está escrito en energía y la tarifa cambia.
+4. **Regla de minimis como configuración, no como `if`:** por debajo del umbral
+   (**5 USD** en Texas) el deber cambia de NATURALEZA, de devolver a informar, y
+   la petición del cliente **arranca un plazo nuevo**. Dos estados, con su
+   transición disparada por un mensaje al cliente.
+5. **Token STS:** si el saldo vive en el contador y no en los libros,
+   `nxtgrid/nxt-sts` (**AGPL-3.0**) genera tokens — ⚠️ **copyleft fuerte: se
+   integra por proceso separado o se reimplementa la STS a partir de
+   `paadevelopments/sts_ea07_da07`, que es `NO_GRANT` (ausente en 8 rutas sobre
+   `main`) y por tanto NO embarcable tal cual.**
+
+## Receta 234 — El **detector de saldo huérfano** sobre lo que el obligado ya tiene
+
+**Qué resuelve.** **Ofgem** dice por escrito que los fondos dejados en un contador
+de prepago *«may be used by the new owner or tenant»*. 🥇 **La devolución es una
+carrera contra la siguiente recarga de otra persona.** Un saldo huérfano es un
+riesgo de multa que ya está en los datos del obligado.
+
+**Cableado concreto.** Telemetría con `thingsboard/thingsboard` (**MIT**, 6.844 B,
+rama `master`) o lectura directa con `u9n/dlms-cosem`; la señal es *«cuenta dada de
+baja Y saldo > 0 Y el contador sigue consumiendo»*. **Esa conjunción, y no el saldo
+a secas, es la alarma.** Salida al expediente de la receta 232.
+
+### 🔴 Por qué `Bingerminger/energietracker` NO entra en ninguna receta
+
+Es **el único repositorio del mundo que calcula la pregunta de esta puerta**
+(*«Will I get money back?»*, v3.14.0, empujado 2026-12-09) **y está
+`AGPL-3.0-or-later`**. 📌 **Está además del lado del CLIENTE: su usuario es quien
+reclama, no quien debe.** Se cita como **prueba de demanda y como banco de
+pruebas**, nunca como componente de un producto del obligado.
+
+### El gate de este pase: `compose/code/p57-credit-refund/`
+
+**Hereda sin reescribir** (deuda 14) `C14` y `C15` del `pase 56` y añade **`C16`**:
+*un veredicto de ausencia cuyo campo de rama está VACÍO no vale*. Nació de un
+fallo real medido hoy — `laporte-0/EV_Charging_RAG_Assistant` responde
+`git ls-remote` con **rc=0 y cero refs** (repositorio **vivo y vacío**), y la sonda
+imprimió *«ausente en 8 rutas sobre la rama ``»*, ocho URL sin sentido.
+**El control positivo se HEREDA, no se reinventa** (nominación 4), y `C16` trae el
+suyo propio. 🥇 **Y mordió a su autor a la primera: sus dos únicos disparos cayeron
+sobre la prosa que NARRA el fallo, no sobre un veredicto que lo cometiera, así que
+el check se corrigió para ignorar las CITAS y se quedó en 0 disparos con el control
+positivo todavía en 2.** `--autotest` final: **9 controles, 4 FIRE, 5 SILENCIO,
+0 fallos**.
+
 ## Recetas del pase 56 (2026-12-18) — la puerta nº 29: construir **el resolvedor de cantidad con unidad y autor**, no el contador de saldo
 
 **Regla del plano, antes de las recetas.** En las puertas 1-24 la propuesta fue

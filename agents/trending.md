@@ -9,6 +9,59 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Semana del 2026-12-18 — pase 57 · puerta nº 30: **el vocabulario del regulador no existe en GitHub, y el único artefacto vivo del plano se publicó del lado equivocado del contrato**
+
+> **Append-only.** Esta sección se antepone; nada de lo anterior se reescribe.
+
+**Lo nuevo de esta semana, medido hoy:**
+
+1. 🥇 **`Bingerminger/energietracker` es el movimiento real del plano.** Empujado
+   **2026-12-09** (y su hermano de Home Assistant **2026-12-08**), versión
+   **3.14.0**, con CI y Docker `amd64|arm64`. Responde literalmente la pregunta de
+   la puerta nº 30 —*«Will I get money back?»*— y está **AGPL-3.0-or-later**, es
+   decir **del lado del CLIENTE y con copyleft fuerte**. 📌 **Para un estudio es
+   la mejor noticia y la peor a la vez: demuestra demanda y no se puede embarcar
+   en un producto del obligado sin liberar el producto.**
+2. **`EnAccess/micropowermanager` sigue vivísimo** (empuje **2026-12-17**, un día
+   antes de este pase) y **sigue sin devolver saldos**.
+3. **`osysharp/prepaidcredits`** apareció con empuje **2026-12-13** y licencia
+   **MIT leída por bytes**: un libro mayor de crédito prepago **genérico**,
+   publicado este mismo mes. **Es el candidato de adopción más joven del plano.**
+4. ⚠️ **Dos piezas del plano llevan más de dos años quietas**:
+   `EnAccess/OpenPAYGO-Token` (**2023-10-12**) y
+   `dannyjiustian/PLN-METER-TOKEN-STS-PREPAID-JS` (**2024-11-01**).
+   **La capa de token está madura y detenida; la capa de dinero está viva.**
+
+### 🔴 Lo que NO apareció, con el instrumento demostrado disparando
+
+`search/repositories`, consultas literales del deber:
+
+| Consulta | `total_count` |
+|---|---|
+| `prepaid energy refund balance` | **0** |
+| `prepayment meter refund` | **0** |
+| `energy credit balance refund` | **0** |
+| `final bill energy supplier` | **0** |
+| `utility prepaid credit refund` | **0** |
+| `unexpended balance` (término literal de Texas) | **0** |
+| `GSOP ofgem` | **0** |
+| `switching supplier compensation` | **0** |
+| `smart meter credit transfer` | **0** |
+| `saldo prepago energia` | **0** |
+
+**Control positivo del MISMO instrumento, en el mismo minuto** (nominación 4 del
+`pase 56`: *todo cero se publica con un disparo demostrado*): `micropowermanager`
+**21**, `openpaygo` **24**, `prepaid energy` **155**, `energy billing` **1.807**.
+🥇 **Luego los diez ceros son del mundo, no de la sonda.**
+
+📌 **El hallazgo de canal de esta semana: NUEVE de los diez ceros son términos
+JURÍDICOS de la propia norma.** `unexpended balance` es la expresión literal de
+16 TAC § 25.498; `credit retrieval` es el epígrafe de la regla 134 australiana;
+`GSOP` es el nombre del instrumento británico. **El vocabulario con el que está
+escrito el deber tiene CERO presencia en GitHub** — y cuando tiene presencia es
+peor: `credit retrieval` devuelve **168** repos encabezados por una red neuronal
+de **102★**.
+
 ## 2026-12-18 — pase 56 (**la novedad de la semana no es un repo: es que el CENSO DE VIRGINIDAD de esta casa resultó ser MONOLINGÜE — la nominación que definió este plano censó cinco términos en inglés y declaró virgen un plano del que esta KB ya tenía 108 ocurrencias en castellano**)
 
 ### 🥇🥇🥇 El hallazgo de la semana: `prepago` 25 · `saldo` 24 · `recarga` 59, contra `prepayment` 1

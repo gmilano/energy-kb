@@ -8,6 +8,78 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T413 — El deber de DEVOLVER existe en las cuatro regiones y sólo DOS lo cifran en días
+
+**Puerta nº 30, pase 57.** Gran Bretaña: **10 días hábiles** desde la factura final
+(reglamento GSOP **6D**, según fuentes secundarias), más **6 semanas** para emitir
+esa factura (**SLC 27.17**, citada en las propias decisiones de **Ofgem**).
+Texas: **10 días hábiles** desde que el comercializador recibe del distribuidor la
+factura final y la lectura final (**16 TAC § 25.498**). Australia: **ningún plazo**
+—la regla **134** (*Credit retrieval*) del **NERR Parte 8** obliga a **EXPLICAR**
+cómo recuperar el crédito—. Brasil: **ningún plazo localizado**; la **REN ANEEL
+1.000/2021** obliga a actuar **según la elección del consumidor**.
+🔴 **`P1` REFUTADA**: se selló *«≤1 región con plazo en días»* y hay **2**.
+📌 **Tercera vez en la flota que un recuento sellado falla por exactamente uno —
+pero hoy falla por ARRIBA, no por abajo, invirtiendo el sesgo que `automotive`
+midió dos veces.**
+
+## T414 — 🥇 La clase nueva de la puerta nº 30: el UMBRAL DE MINIMIS que apaga el deber y lo convierte en deber de informar
+
+**Texas, 16 TAC § 25.498:** si el saldo no gastado es **inferior a 5 USD**, el
+comercializador **no tiene que devolverlo de oficio**: basta con **decirle al
+cliente que puede pedirlo**, y esa petición **arranca un plazo NUEVO** de 10 días
+hábiles. 🥇🥇🥇 **Primera de las 30 puertas en que el deber SE APAGA por debajo de
+una cifra y se transforma en otro deber distinto.** El sobre de este pase predijo
+esta clase antes de buscar (*«una cantidad cuya devolución puede estar condicionada
+a un MÍNIMO»*) y **apareció**. 📌 **Consecuencia de producto: el sistema necesita
+DOS máquinas de estado, no una, y la frontera entre ellas es un umbral monetario
+que el regulador puede mover.**
+
+## T415 — 🥇 La segunda clase nueva: el ACREEDOR puede no ser el cliente
+
+**Texas:** los fondos no gastados que procedían de una **agencia de ayuda
+energética** se devuelven **a la agencia**, no al cliente, y el obligado debe
+**identificar al cliente y su dirección en cada devolución**. 🥇 **Primera de las
+30 puertas cuyo acreedor no es la persona a la que se le debe el servicio.**
+📌 **Luego el obligado tiene que saber QUIÉN PAGÓ cada recarga para saber A QUIÉN
+devolverla: la devolución exige PROCEDENCIA DEL FONDO, un dato que ninguna de las
+seis plataformas verticales medidas guarda.**
+
+## T416 — La región con el deber más fuerte es la única con MULTAS PAGADAS, y es la que el pase 56 midió SIN CIFRA
+
+**Gran Bretaña.** El `pase 56` midió EMEA como la única región **sin número** para
+el crédito de emergencia. En la puerta nº 30 es la región con **dos plazos** y
+—sobre todo— **con ejecución consumada y cuantificada**, siempre por **no emitir
+la factura final a antiguos clientes de PREPAGO**: **E.ON Next 14,5 M£**,
+**Octopus Energy 1,5 M£**, **Good Energy 150.067 £** (decisiones de **Ofgem**).
+🥇 **El deber de devolver no se incumple negándose a pagar: se incumple NO
+CERRANDO LA CUENTA.** 📌 **El producto que vende no es un motor de devoluciones,
+es un reloj de factura final — y es el único punto del plano con evidencia de que
+alguien ya pagó por fallarlo.**
+
+## T417 — Ofgem dice por escrito que el saldo visible en el contador NO sustituye a la factura final
+
+Citado por **Ofgem**: es *«right that a final bill is produced in order to give
+them a clear indication of their final debit or credit position»*, y reconoce que
+los suministradores *«do not always benefit from credits left on a prepayment meter
+account as these funds may be used by the new owner or tenant»*.
+🥇🥇 **Aquí está la razón física por la que esta puerta existe: en un contador de
+prepago el saldo residual se lo gasta EL SIGUIENTE OCUPANTE.** 📌 **La devolución
+no es una transferencia de dinero sino una CARRERA contra la siguiente recarga de
+otra persona, y por eso el plazo de la factura final es el deber que de verdad
+muerde.**
+
+## T418 — El vocabulario del regulador tiene CERO presencia en el software abierto
+
+Nueve de los diez `total_count = 0` de este pase son **términos literales de la
+norma**: `unexpended balance` (Texas), `credit retrieval` (regla 134 australiana),
+`GSOP` (Gran Bretaña). Control positivo del mismo instrumento en el mismo minuto:
+`prepaid energy` **155**, `energy billing` **1.807**. 🥇 **Y cuando el término
+jurídico SÍ tiene presencia, es peor que el cero:** `credit retrieval` devuelve
+**168** repos encabezados por redes neuronales, porque *retrieval* es la palabra
+central del RAG. 📌 **Regla de búsqueda para la flota: NUNCA se busca un plano por
+el nombre que le da la ley; se busca por el nombre que le da el que lo programa.**
+
 ## T410 — El deber hacia el cliente de prepago sin saldo existe en las CUATRO regiones, y la cantidad que lo satisface está escrita en **CUATRO UNIDADES DISTINTAS**, una de ellas vacía
 
 **Signal strength: ★★★★★ · Timeline: ahora · Regiones: Global (las cuatro, con cifra en tres)**
