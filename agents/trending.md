@@ -9,6 +9,103 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Semana del 2026-12-18 — pase 58 · puerta nº 31: **el movimiento de la semana es un agente que no se puede embarcar, y el repo más fresco del plano se publicó ayer**
+
+> **Append-only.** Esta sección se antepone; nada de lo anterior se reescribe.
+
+**Lo nuevo de esta semana, medido hoy:**
+
+1. 🥇 **`Kealu-Labs/kealu-benefits-navigator`, empujado AYER (`2026-12-17`), es el
+   movimiento real del plano — y es inembarcable.** Es el único sistema
+   **multiagente** de las 16 filas, con 36 refs, y su licencia a medida de
+   **18.847 B** sólo concede uso **no comercial** y avisa de **patente pendiente**.
+   📌 **Para un estudio es la peor combinación posible: demuestra que alguien ya
+   está construyendo exactamente esto, con dinero detrás, y cierra la puerta a
+   construirlo encima.** Es el espejo del `pase 57`, donde el mejor artefacto era
+   AGPL del lado del cliente: **dos pases seguidos en que el artefacto que
+   responde la pregunta del plano no se puede usar, por dos razones distintas.**
+2. **`Bototo52/covenant_runtime` (MIT, `2026-12-13`) es el candidato de adopción
+   más joven y más raro del plano**: contabilidad con procedencia por asiento,
+   70 pruebas unitarias, verificador reproducible con `SHA256SUMS.txt`. **No es
+   energía y por eso nadie del sector lo ha mirado.**
+3. **`Mitul-Dial/Bill-Wakeel` (MIT, `2026-12-04`)** y
+   **`NYCOpportunity/ACCESS-NYC-Rules` (`2026-12-03`)** completan un diciembre
+   insólitamente activo: **cuatro de las 16 filas se han tocado en las tres
+   semanas anteriores a este pase.**
+4. ⚠️ **Y dos filas están fosilizadas**: `evandroUfpb/tarifa_social`
+   (**2022-02-28**, casi cinco años) y
+   `aliustunyer/Anonymized-Utility-Bill-Support-Platform` (**2023-10-20**).
+   🥇 **Invierte el patrón del `pase 57`**, donde lo parado era la capa de
+   protocolo madura y lo vivo era el dinero. **Aquí lo parado es LATAM y lo vivo
+   es APAC y el sector público de NA.**
+
+### 🔴 Lo que NO apareció, con el instrumento demostrado disparando
+
+`search/repositories`, consultas literales del deber:
+
+| Consulta | `total_count` | Cabeza ordenada por estrellas |
+|---|---|---|
+| `third-party payer utility` | **0** | — |
+| `restricted funds ledger` | **0** | — |
+| `Sozialtarif Strom` | **0** | — |
+| `Buergergeld Strom` | **0** | — |
+| `bill payment assistance nonprofit` | **0** | — |
+| `fund provenance accounting` | **2** | `covenant_runtime` (0★) |
+| `energy assistance agency` | **3** | el repo sólo-README |
+| `Warm Home Discount` | **5** | 🔴 `Sfedfcv/redesigned-pancake` **289★** |
+| `tarifa social energia` | **8** | 0★ |
+| `utility bill assistance` | **9** | 2★ |
+| `LIHEAP` | **32** | 1★ |
+
+🥇 **El deber central de esta puerta —que el obligado sepa de quién era el
+dinero— devuelve CERO en los cinco idiomas y formulaciones en que se buscó.**
+📌 **No es que el software sea malo: es que la categoría no existe como
+categoría.**
+
+### 🥇 El sexto y el séptimo modo de fallo del canal
+
+`P7` apostó *«colisión con filantropía/ONG: `donor`, `grant` y `voucher` devuelven
+gestión de donaciones y cupones»*. **Medido:**
+
+- `donor management` → **5.547** resultados, cabeza
+  **`varunsardana004/Blood-Bank-And-Donation-Management-System` 309★**, seguida de
+  `OrganEase` (113★, trasplantes). 🥇 **NO es filantropía: es DONACIÓN DE SANGRE Y
+  ÓRGANOS.** **Sexto modo de fallo: HOMÓGRAFO ENTRE DOMINIOS EN QUE LA PALABRA
+  DESIGNA A UNA PERSONA Y NO A UN DINERO.**
+- `grant management` → **1.189**, cabeza `VikasSukhija/Downloads` **431★** (scripts
+  de Active Directory), porque *grant* es el verbo de los permisos. **Séptimo
+  modo: COLISIÓN CON CONTROL DE ACCESO.**
+- `voucher redemption` → **135**, promociones y comercio. **Colisión con comercio:
+  confirmada, ya catalogada.**
+
+**`P7` HALF ACERTADA y se declara así:** la colisión existe y la cabeza cae fuera
+de plano, **pero el dominio que colisiona NO es el predicho**. 🔴 **La parte
+refutada es la más informativa: predije el dominio por asociación semántica
+(«donante → ONG») y el mundo contestó con anatomía. Las predicciones de canal
+deben apostar la FORMA del fallo, nunca el dominio concreto.**
+
+### 🥇🥇 El artefacto de techo de estrellas, reproducido DOS VECES EN EL MISMO PASE
+
+**`Sfedfcv/redesigned-pancake` (289★)** —una página de documentación de GitHub
+volcada en un repositorio— es **la cabeza de `Warm Home Discount`** y
+**la segunda posición de `grant management`**, dos consultas sin relación alguna
+entre sí. 🥇🥇🥇 **Quinta y sexta reproducción en la flota del techo de estrellas
+hecho de palabras corrientes, y la TERCERA vez consecutiva que la cabeza es un
+DOCUMENTO AJENO VOLCADO**: el guion de la película de *Bee Movie* en `automotive`,
+los *«NICEHASH PLATFORM TERMS OF USE»* en el `pase 57`, y ahora la propia
+documentación de GitHub.
+
+📌 **El patrón ya no es una curiosidad: los repositorios-vertedero de texto en
+inglés son el ruido estructural del canal ordenado por estrellas, y su estrellato
+no viene del contenido.** 🔧 **Regla operativa: leer SIEMPRE la fila de cabeza
+(deuda 5) y descartarla sin leerla entera en cuanto la descripción empiece por
+`Skip to content` o por el título de un documento legal.**
+
+**Techo de estrellas EN PLANO: `3★`** (`ACCESS-NYC-Rules`). Las tres cabezas
+fuera de plano valen **289★**, **431★** y **309★**, es decir **unas 100 veces
+más**.
+
+
 ## 🆕 Semana del 2026-12-18 — pase 57 · puerta nº 30: **el vocabulario del regulador no existe en GitHub, y el único artefacto vivo del plano se publicó del lado equivocado del contrato**
 
 > **Append-only.** Esta sección se antepone; nada de lo anterior se reescribe.

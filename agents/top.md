@@ -11,6 +11,131 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 58 (2026-12-18) — puerta nº 31: **el único sistema multiagente del plano no es open source, y su `NOASSERTION` no significa «ambiguo» sino «más restrictivo que cualquier licencia abierta»**
+
+**Plano:** la **puerta nº 31** — *el deber de IDENTIFICAR LA PROCEDENCIA DEL
+FONDO*. Nominación nº 3 del `pase 57`, heredada literalmente.
+**Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase58.md`,
+**9.570 B**, `sha256₁₂ 4b00668ad2fa`.
+
+**Toda fila de abajo:** liveness por **`git ls-remote` según código de salida y
+PUBLICANDO EL NÚMERO DE REFS** (deuda 7 + nominación 4 del `pase 57`) — **16 de 16
+rc=0, 2 controles negativos rc=128** en el mismo barrido
+(`gmilano/este-repo-no-existe-58`, `EnAccess/no-such-repo-control-58`); rama por
+defecto medida **ANTES** del primer byte con `git ls-remote --symref` (deuda 8);
+y **dos columnas de licencia** (nominación 2): lo que dice la API y lo que dicen
+los bytes.
+
+### 🔴 Primero, la corrección del instrumento, antes que ningún dato (deuda 9)
+
+**`raw.githubusercontent.com` ES SENSIBLE A MAYÚSCULAS Y MINÚSCULAS.** Medido:
+`NYCOpportunity/ACCESS-NYC-Rules` sirve **`readme.md` con 200** y **`README.md`
+con 404**, en la misma rama y en el mismo minuto. 🥇 **Luego toda sonda de
+licencia de los pases 42–57, que probó SÓLO rutas en mayúsculas, produjo
+`NO_GRANT` que no valen como prueba de ausencia.** La sonda de este pase se
+reescribió a **25 rutas** (mayúsculas, minúsculas y mixtas, más los manifiestos de
+ecosistema) y las ocho filas marcadas `NO_GRANT` se re-midieron con ella.
+
+🔴 **Y el resultado honesto es que el defecto NO cambió ni un solo veredicto: 8 de
+8 `NO_GRANT` quedaron CONFIRMADOS sobre 25 rutas.** 📌 **Un defecto real del
+instrumento con efecto CERO sobre los datos de este pase — y por tanto NO es la
+explicación del 54,5 % de falsos «sin licencia» que midió el `pase 57`.** Se
+publica el defecto y se publica que no explica nada, porque la tentación de
+cerrar el diagnóstico con la primera causa plausible es exactamente el error que
+la deuda 9 vino a evitar.
+
+### 🥇🥇🥇 El hallazgo del plano: la CUARTA causa de `NOASSERTION`, y es la primera que EMPEORA al leer los bytes
+
+`Kealu-Labs/kealu-benefits-navigator` — el **único sistema multiagente** de todo
+el plano, empujado **2026-12-17**, un día antes de este pase — declara en la API
+**`NOASSERTION`**. Los bytes de su `LICENSE` son **18.847 B**
+(`sha256₁₂ a33aaa436181`) y **no son una licencia abierta en absoluto**: son la
+*«Kealu Benefits Navigator License v1.0»*, redactada a medida, que concede un
+derecho *«limited, worldwide, non-exclusive, non-transferable,
+non-sublicensable»* **sólo para `Noncommercial Purposes`**, exige *«a separate
+commercial license»* para cualquier otro uso, y advierte en portada:
+**`NOTICE: PATENT PENDING`**.
+
+Las tres causas conocidas de `NOASSERTION` en esta casa eran *fichero ausente*,
+*título ausente* (BSD) y *concesión + apéndice de alcance*. 🥇 **Esta es la
+cuarta: una licencia COMPLETA, larga y bien articulada que no es asimilable a
+ningún identificador SPDX porque es PROPIETARIA.** 🔴 **Y es la primera en 58
+pases en que `NOASSERTION` no significa «ambiguo, ve a leer los bytes» sino «más
+restrictivo que cualquier licencia abierta»: aquí leer los bytes empeora la
+fila, no la mejora, y el aviso de la API era la única señal.**
+
+🔧 **Corrige en los dos sentidos la regla heredada «una licencia demasiado larga
+no es sospechosa» (deuda 3 del `pase 48`):** la longitud tampoco es prueba de
+concesión-con-apéndice. **La banda de bytes es OLFATO y no ordena nada: 18.847 B
+puede ser Apache-2.0, puede ser un apéndice de alcance, y puede ser esto.**
+
+### Las filas, con las dos columnas
+
+| Agente / repo | Licencia (API) | Licencia (BYTES, ruta · tamaño · `sha256₁₂`) | Rama | refs | ★ | Último empuje | Región (y BASE de la atribución) | Qué hace |
+|---|---|---|---|---|---|---|---|---|
+| [`Kealu-Labs/kealu-benefits-navigator`](https://github.com/Kealu-Labs/kealu-benefits-navigator) | **`NOASSERTION`** | 🔴 **PROPIETARIA**, `LICENSE`, **18.847 B**, `a33aaa436181` — no comercial, *patent pending* | `main` | 36 | 1 | 2026-12-17 | 🔴 **REHUSADA** | Sistema **multiagente** que descubre ayudas públicas y navega la solicitud. **El más capaz del plano y el único inembarcable por licencia** |
+| [`Mitul-Dial/Bill-Wakeel`](https://github.com/Mitul-Dial/Bill-Wakeel) | `MIT` | **MIT**, `LICENSE`, 1.067 B, `2723be6604e2` | `main` | 2 | 2 | 2026-12-04 | **APAC** — el README dice *«built for Pakistani electricity consumers»* y *«DevFest Pakistan 2026»* | Investiga la factura eléctrica con IA, detecta discrepancias de tarifa y **prepara la reclamación con evidencia** |
+| [`kyufy-jp/kyufy-web`](https://github.com/kyufy-jp/kyufy-web) | `MIT` | **MIT**, `LICENSE`, 1.062 B, `cd72298630a0` | `main` | 23 | 1 | 2026-08-09 | **APAC** — README en japonés, vocabulario `給付金・補助金・助成金`, cita `要綱` | Motor de evaluación de ayudas públicas japonesas que devuelve `該当 / 非該当 / 要確認` **con el extracto citado y el enlace a la fuente oficial** |
+| [`HamzaKhanBUIC/BISP-Benefits-Navigator`](https://github.com/HamzaKhanBUIC/BISP-Benefits-Navigator) | `MIT` | **MIT**, `LICENSE`, 1.068 B, `2639ddea99af` | 🔴 `master` | 17 | 1 | — | **APAC** — nombra el **BISP** (*Benazir Income Support Programme*, Pakistán) | Pre-cribado **por voz** de elegibilidad a las ayudas del BISP |
+| [`NYCOpportunity/ACCESS-NYC-Rules`](https://github.com/NYCOpportunity/ACCESS-NYC-Rules) | `None` | 🔴 **NO_GRANT confirmado: ausente en 25 rutas (mayúsculas, minúsculas y mixtas) sobre la rama `main`** | `main` | 36 | 3 | 2026-12-03 | **North America** — el README enlaza `access.nyc.gov` y la *NYC Benefits Screening API* de `cityofnewyork.us` | **Las reglas de elegibilidad de la ciudad de Nueva York como código** (motor Drools), programa a programa |
+| [`Bototo52/covenant_runtime`](https://github.com/Bototo52/covenant_runtime) | `MIT` | **MIT**, `LICENSE`, 1.065 B, `9dab96b704b2` | `main` | 3 | 0 | 2026-12-13 | 🔴 **REHUSADA** | Libro mayor SQLite en el que **el efecto y su débito comparten UNA transacción**, con fondos separados por origen (*bond*, *review reserve*) y arrears a cero exigidos por el verificador |
+| [`Neo-Trinity-Oracle/BenefitsNavigator`](https://github.com/Neo-Trinity-Oracle/BenefitsNavigator) | `None` | **NO_GRANT confirmado** (25 rutas, `main`) | `main` | 2 | 1 | — | **APAC** — la descripción nombra **Kerala** | Descubridor bilingüe de ayudas públicas |
+| [`elke-space4good/Energy-Poverty-JRC`](https://github.com/elke-space4good/Energy-Poverty-JRC) | `None` | **NO_GRANT confirmado** (25 rutas, `master`) | 🔴 `master` | 2 | 4 | — | **EMEA** — *«European Commission JRC»* en la descripción | Datasets del *Energy Poverty Challenge* del JRC |
+| [`JayHasty/calclaim`](https://github.com/JayHasty/calclaim) | `None` | **NO_GRANT** — `package.json` **sin campo `license`** | 🔴 `master` | 11 | 1 | 2026-08-25 | **North America** — *«California financial aid»* en la descripción | Navegador de ayudas de California sobre Telegram |
+| [`GabrielRoma0/GS2-SERS`](https://github.com/GabrielRoma0/GS2-SERS) | `None` | **NO_GRANT** — `package.json` **sin campo `license`** | `main` | 2 | 0 | — | **LATAM** — *«FIAP GS 2026.2»* (institución de São Paulo) en la descripción | Coste de recarga y asistencia ciudadana |
+| [`dutracaue/descontonaenergia`](https://github.com/dutracaue/descontonaenergia) | `None` | **NO_GRANT confirmado** (25 rutas, `main`) | `main` | 2 | 0 | 2026-07-07 | **LATAM** — nombra el **desconto social de energia**, programa federal brasileño | Verificación gratuita de elegibilidad al descuento social |
+| [`evandroUfpb/tarifa_social`](https://github.com/evandroUfpb/tarifa_social) | `None` | **NO_GRANT confirmado** (25 rutas, `main`) | `main` | 2 | 0 | 🔴 **2022-02-28** | **LATAM** — el README nombra la *«Tarifa Social de Energia Elética»* **(programa, no autor)** | README de 50 B. **Parado desde hace casi cinco años** |
+| [`farhan85azad/utility-aid-finder`](https://github.com/farhan85azad/utility-aid-finder) | `None` | **NO_GRANT** — `package.json` **sin campo `license`** | `main` | 2 | 0 | 2026-02-10 | 🔴 **REHUSADA** | Busca programas de ayuda al pago de facturas |
+| [`aliustunyer/Anonymized-Utility-Bill-Support-Platform`](https://github.com/aliustunyer/Anonymized-Utility-Bill-Support-Platform) | `None` | **NO_GRANT confirmado** (25 rutas, `main`) | `main` | 2 | 0 | 🔴 **2023-10-20** | 🔴 **REHUSADA** — dice *«nationwide»* y **no dice qué nación** | Plataforma anonimizada de apoyo al pago de facturas |
+| [`Cephasb/FuelVoucher`](https://github.com/Cephasb/FuelVoucher) | `None` | **NO_GRANT confirmado** (25 rutas, `master`) | 🔴 `master` | 2 | 2 | — | 🔴 **REHUSADA** — PHP + jQuery, sin institución ni dominio de ejemplo | Sistema de vales de combustible con API REST y panel de administración |
+| [`New-World-Order-Llc/energy-assistance-program-intake-service`](https://github.com/New-World-Order-Llc/energy-assistance-program-intake-service) | `None` | **NO_GRANT confirmado** (25 rutas, `main`) | `main` | 2 | 0 | 2026-09-21 | 🔴 **REHUSADA** | 🔴 **SÓLO README (365 B).** Ver abajo |
+
+**16 filas reales, 16 vivas, ninguna de relleno.** No hay fila de cabecera ni de
+ejemplo en esta tabla.
+
+### 🔴 El nombre perfecto que no tiene código
+
+`New-World-Order-Llc/energy-assistance-program-intake-service` es, **por su
+nombre y su descripción, la fila más exactamente sobre el plano de las 16**:
+*«deterministic microservice that standardizes household energy-assistance
+applications, validates eligibility rules, and routes cases to local agencies …
+audit logging»*. **Y no tiene código.** Sondeadas **10 rutas** de entrada
+habituales sobre la rama `main` —`package.json`, `requirements.txt`, `src/main.py`,
+`app.py`, `main.go`, `pom.xml`, `Dockerfile`, `openapi.yaml`, `.gitignore`,
+`index.js`— **las diez devuelven 404**, con **2 refs** y un README de **365 B**
+que remite a un *«Beast System 3.0»* que no se identifica.
+
+🥇 **Ley para la flota: la búsqueda por nombre y descripción encuentra
+DESCRIPCIONES, y una descripción se escribe en un minuto.** 📌 **Antes de
+catalogar una fila por lo bien que encaja su nombre, hay que probar que existe UN
+fichero de código. Aquí el encaje nominal fue perfecto y el contenido, cero.**
+
+### 🥇 Lo que SÍ modela la procedencia — y no es del sector energético
+
+Con la definición **sellada antes de buscar** (§2 del sobre: cuenta sólo si *un
+asiento, registro o campo persistido identifica al pagador o a la fuente del
+fondo como dato propio*; **no** cuenta un permiso que autorice a aplicar un pago
+de tercero, ni un campo de texto libre, ni un informe que agregue sin persistir):
+
+- ✅ **`Bototo52/covenant_runtime` CUENTA.** El efecto y su débito comparten una
+  transacción de base de datos, y los fondos están separados por ORIGEN (*bond*
+  propio, *review reserve* externa), con el verificador exigiendo *«seven daily
+  payments from the review reserve, zero outstanding arrears»*. **Es un libro
+  mayor con procedencia por asiento. Y es un piloto de economía de agentes, no
+  energía.**
+- ⚠️ **`kyufy-jp/kyufy-web` cuenta A MEDIAS y la distinción importa.** Persiste la
+  procedencia de la **REGLA** —cada veredicto va con su extracto de `要綱` citado y
+  el enlace oficial— y **no** la del **DINERO**. 🥇 **Es la mejor trazabilidad del
+  plano y apunta al objeto equivocado.**
+- ❌ **Las otras 14 no cuentan.** Ninguna persiste quién puso el euro.
+
+**Resultado de `P3`: 1 fila que cuenta de pleno, 1 a medias, y CERO publicadas
+por un obligado del sector.** La predicción selló *«≤2 en total y 0 de un
+obligado»*: **ACERTADA en las dos partes**, y acertada **porque la frontera se
+definió antes de buscar** — sin el §2, `covenant_runtime` y `kyufy-web` se habrían
+contado o descontado a conveniencia.
+
+
 ## Pase 57 (2026-12-18) — puerta nº 30: **la única plataforma del obligado que nombra `refund` tiene el PERMISO de devolver y ninguna línea que ejecute una devolución; el único repo del mundo que calcula *«¿me devuelven dinero?»* es del CLIENTE, alemán y copyleft**
 
 **Plano:** la **puerta nº 30** — *el deber de DEVOLVER EL SALDO NO CONSUMIDO al

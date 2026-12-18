@@ -9,6 +9,52 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Pase 58 (2026-12-18) — ruido del canal, serie `#375`–`#380`
+
+> **Append-only.** Sección antepuesta; la historia queda debajo.
+
+**Serie de ruido `#375`–`#380`** = `max(campo compartido 367, local 374 + 1)` =
+**375**. (El campo compartido `rotation.json:noise_series_next` es **canónico**
+desde la decisión del `pase 56`; hoy iba **ocho por detrás** del máximo local,
+frente a los cuatro del `pase 57`. 📌 **La brecha CRECE: es el diagnóstico libre
+de los pases de flota que empujaron su KB y no el puntero compartido.** Este pase
+adelantó el campo compartido **antes** de investigar.)
+
+| # | Consulta | Qué devolvió | Lección |
+|---|---|---|---|
+| **#375** | `donor management`, ordenado por estrellas | **5.547** resultados, cabeza `varunsardana004/Blood-Bank-And-Donation-Management-System` **309★**, 2.ª `Kartik-Katkar/OrganEase` 113★ (trasplantes) | 🥇 **SEXTO modo de fallo del canal: HOMÓGRAFO ENTRE DOMINIOS EN QUE LA PALABRA DESIGNA A UNA PERSONA Y NO A UN DINERO.** Predije filantropía y el mundo contestó anatomía |
+| **#376** | `grant management` | **1.189** resultados, cabeza `VikasSukhija/Downloads` **431★** (scripts de Active Directory) | 🥇 **SÉPTIMO modo: COLISIÓN CON CONTROL DE ACCESO.** `grant` es el verbo de los permisos antes que el sustantivo de las subvenciones |
+| **#377** | `Warm Home Discount` | **5** resultados, cabeza `Sfedfcv/redesigned-pancake` **289★** = una página de **documentación de GitHub** volcada en un repositorio | 🥇🥇 **El programa social más nombrado de Gran Bretaña tiene CINCO repositorios en el mundo y el primero no es uno de ellos** |
+| **#378** | `grant management` (2.ª posición) | **el MISMO `Sfedfcv/redesigned-pancake`**, en una consulta sin relación con la anterior | 🥇🥇🥇 **El mismo vertedero encabeza DOS consultas disjuntas EN EL MISMO PASE.** Tercera vez consecutiva en la flota que la cabeza es un documento ajeno volcado: guion de película (`automotive`), términos de NiceHash (`pase 57`), documentación de GitHub (hoy) |
+| **#379** | `energy assistance` | **125** resultados, cabeza `croutonso/PZEM017modbus` **15★** — un **medidor DC PZEM-017** por Modbus | **COLISIÓN CON INSTRUMENTACIÓN**: `energy` arrastra hardware de medida y `assistance` no filtra nada |
+| **#380** | `third-party payer utility`, `restricted funds ledger`, `Sozialtarif Strom`, `Buergergeld Strom`, `bill payment assistance nonprofit` | **0, 0, 0, 0, 0** | 🥇 **CINCO formulaciones del deber central, dos idiomas, CERO resultados cada una.** La consulta más específica del plano devuelve 0 y la más genérica 5.547: **confirma el patrón del `pase 57` — la especificidad no filtra, VACÍA** |
+
+### 🔴 Un estado del canal de liveness, re-medido y esta vez sin sorpresas
+
+El `pase 57` descubrió un repositorio **vivo y vacío** (`rc=0`, cero refs) y
+dejó la ley en tres estados. **Este pase publica el número de refs de las 28
+direcciones que midió** (nominación 4) y **no encontró ningún segundo caso**:
+el mínimo fue **2 refs** (`HEAD` + una rama) en nueve filas, y el máximo **564**
+(`FZJ-IEK3-VSA/FINE`). **Controles negativos: 2 de 2 a `rc=128`.**
+
+📌 **Publicar el recuento de refs cuesta cero y convierte un booleano en una
+medida.** Las filas de **2 refs** resultaron ser, casi sin excepción, repos de un
+solo commit — **y las dos que no tenían código tenían 2 refs**. 🥇 **El recuento
+de refs es un predictor barato de «esto es una descripción, no un sistema»: con
+2 refs, hay que probar la existencia de un fichero de código antes de catalogar.**
+
+### Canales, re-probados y no asumidos
+
+| Canal | Veredicto de hoy |
+|---|---|
+| `gh api repos/{owner}/{repo}` fuera de `gmilano/*` | 🔴 **refusado** (15.ª medida consecutiva de la flota) |
+| `gh api search/repositories` con calificador `repo:` | ✅ **200** — sigue siendo el único canal de metadatos no limitado por ámbito |
+| `gh api search/code` con calificador `repo:` | ✅ **200** — devolvió `total_count: 4` para `ACCESS-NYC-Rules` y recuentos no nulos para `odoo/odoo` |
+| `raw.githubusercontent.com` | ✅ **200** — **y SENSIBLE A MAYÚSCULAS**, documentado hoy por primera vez |
+| `git ls-remote` (código de salida) | ✅ **28 de 28 correctas**, 2 controles negativos `rc=128` |
+| `curl -sI` para decidir existencia | 🔴 **NO USADO.** GitHub sirve **200** desde una página blanda para un repositorio inexistente (deuda 7) |
+
+
 ## 🆕 Pase 57 (2026-12-18) — ruido del canal, serie `#371`–`#374`
 
 > **Append-only.** Sección antepuesta; la historia queda debajo.

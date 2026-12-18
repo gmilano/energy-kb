@@ -9,6 +9,97 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 58 (2026-12-18) — puerta nº 31: **la causa raíz del «sin licencia» falso NO es la caja de la ruta: es la RAMA y la EXTENSIÓN, y hay una tercera rama por defecto que ninguna sonda anterior previó**
+
+**Cuota heredada `G57-6` cumplida: 12 direcciones históricas re-auditadas.**
+
+### La regla de recuento, escrita antes de contar (deuda 10)
+
+Población extraída con la línea reproducible heredada del `pase 57`, sin
+modificarla:
+
+```sh
+grep -rhoE '\| *\[?`?[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+`?\]?\(https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\)[^|]*\|[^|]*(NO_GRANT|sin licencia|SIN LICENCIA|NOASSERTION)' \
+  --include=*.md . | grep -oE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' | sed 's|github.com/||' | sort -u
+```
+
+Devuelve **116** direcciones (el `pase 57` midió 101 con la misma línea; el Δ=15
+son las filas que el propio `pase 57` añadió). **Cuota de hoy: las 12 primeras en
+orden alfabético**, criterio declarado antes de medir para que el próximo pase
+sepa cuáles faltan: quedan **104**.
+
+### El resultado: `P10` ACERTADA y el `pase 57` REPRODUCIDO
+
+| Medida | Valor |
+|---|---|
+| Direcciones re-auditadas | **12** |
+| Vivas (`git ls-remote` rc=0) | **12 de 12** |
+| 🔴 **Que SÍ sirven una concesión** | **7 de 12 = 58,3 %** |
+| `NO_GRANT` confirmado sobre 15 rutas | 5 de 12 |
+
+**`P10` selló *«>50 % siguen vivas Y sirven concesión»* y salió 58,3 %, contra el
+54,5 % del `pase 57`.** 🥇 **Dos pases independientes, dos cuotas disjuntas, dos
+mayorías: la anotación «sin licencia» de este corpus es FALSA MÁS VECES QUE
+VERDADERA, y ya no es un hallazgo de un pase sino una propiedad medida de la
+casa.**
+
+### 🥇🥇🥇 Y esta vez sí hay causa raíz, porque se descartó la plausible primero
+
+Este pase empezó encontrando que **`raw.githubusercontent.com` distingue
+mayúsculas de minúsculas** (`readme.md` → 200, `README.md` → 404 en
+`NYCOpportunity/ACCESS-NYC-Rules`). Era la explicación evidente del 54,5 %.
+🔴 **Y es FALSA: re-probadas 8 filas con 25 variantes de caja, se rescataron
+CERO.** La causa real está en las otras dos dimensiones de la ruta:
+
+| Causa del falso `NO_GRANT` | Evidencia de hoy |
+|---|---|
+| 🔴 **RAMA POR DEFECTO distinta de `main`** | **`FZJ-IEK3-VSA/FINE` sirve en `develop`** — ni `main` ni `master`. **564 refs, MIT de 1.975 B en `LICENSE.txt`.** Cualquier sonda que asuma `main` recibe 404 en todas las rutas |
+| 🔴 **EXTENSIÓN del fichero** | `ChargePi/ocmf-go` → **`LICENSE.md`**; `DTUWindEnergy/WindEnergyToolbox` y `FZJ-IEK3-VSA/FINE` → **`LICENSE.txt`**; `Energinet-SimTools/IMTB` → **`LICENSE.md`**. **Cuatro de los siete rescates estaban en una extensión, no en `LICENSE` a secas** |
+| ⚪ Caja de la ruta | **Defecto REAL, efecto CERO en esta cuota** |
+
+🥇 **`develop` es una TERCERA rama por defecto y ninguna sonda de los pases 42–57
+la contempló.** 🔧 **Deuda nueva para la flota: la rama se MIDE con
+`--symref` y nunca se asume, ni siquiera entre `main` y `master`.** Esto cierra de
+verdad el diagnóstico que el `pase 55` abrió con *«lista de rutas incompleta»* y
+que el `pase 57` dejó abierto.
+
+### Los siete repos fundacionales rescatados — licencia real, leída por bytes
+
+Todos vivos, todos con concesión, todos mal anotados hasta hoy por este corpus.
+
+| Repo | Licencia (BYTES, ruta · tamaño) | Rama | refs | Qué es |
+|---|---|---|---|---|
+| [`CURENT/andes`](https://github.com/CURENT/andes) | **GPL**, `LICENSE`, 35.915 B | 🔴 `master` | **426** | Simulación de estabilidad de sistemas de potencia en Python; el simulador académico de referencia. **Copyleft: no embarcable sin liberar** |
+| [`FZJ-IEK3-VSA/FINE`](https://github.com/FZJ-IEK3-VSA/FINE) | **MIT**, `LICENSE.txt`, 1.975 B | 🔴🔴 **`develop`** | **564** | Framework de optimización de sistemas energéticos del Forschungszentrum Jülich. **MIT y con 564 refs: el mejor rescate de la cuota** |
+| [`DTUWindEnergy/WindEnergyToolbox`](https://github.com/DTUWindEnergy/WindEnergyToolbox) | **GPL**, `LICENSE.txt`, 620 B | 🔴 `master` | 195 | Utilidades de energía eólica de la DTU. **Copyleft** |
+| [`GRIDAPPSD/CIMHub`](https://github.com/GRIDAPPSD/CIMHub) | 🔴 **NO_GRANT confirmado** (15 rutas, `master`) | 🔴 `master` | 100 | Conversión de modelos CIM de red. **100 refs y ninguna concesión: el riesgo más grande de la cuota** |
+| [`Energinet-SimTools/MTB`](https://github.com/Energinet-SimTools/MTB) | 🔴 **NO_GRANT confirmado** (15 rutas, `main`) | `main` | **304** | Banco de ensayo de modelos del TSO danés **Energinet**. **304 refs sin concesión** |
+| [`Energinet-SimTools/IMTB`](https://github.com/Energinet-SimTools/IMTB) | **Mozilla Public**, `LICENSE.md`, 14.907 B | `main` | 10 | El hermano **interactivo** del anterior — **y SÍ concede, MPL** |
+| [`AlexanderHoogsteyn/ClariGrid`](https://github.com/AlexanderHoogsteyn/ClariGrid) | **Apache License**, `LICENSE`, 10.322 B | `main` | 41 | Herramienta de análisis de red. **Apache-2.0: embarcable** |
+| [`ChargePi/ocmf-go`](https://github.com/ChargePi/ocmf-go) | **MIT**, `LICENSE.md`, 1.056 B | `main` | 21 | Implementación Go del formato **OCMF** de medida de carga. **MIT: embarcable, y el `pase 51` lo necesitaba** |
+| [`FlexPwr/bess-optimizer`](https://github.com/FlexPwr/bess-optimizer) | **GPL**, `LICENSE`, 35.850 B | `main` | 9 | Optimizador de baterías en red. **Copyleft** |
+| [`DatariusAI/AI-in-Energy`](https://github.com/DatariusAI/AI-in-Energy) | 🔴 **NO_GRANT confirmado** (15 rutas, `main`) | `main` | 2 | Colección «IA en energía». 2 refs |
+| [`EL-BID/analise-cadunico`](https://github.com/EL-BID/analise-cadunico) | 🔴 **NO_GRANT confirmado** (15 rutas, `main`) | `main` | 14 | 🥇 **Análisis del CadÚnico brasileño — el registro del que SALE la elegibilidad a la Tarifa Social — publicado por el BID.** **Exactamente sobre la puerta nº 31 y sin concesión** |
+| [`EquipoAnaliticaXM/datasets`](https://github.com/EquipoAnaliticaXM/datasets) | 🔴 **NO_GRANT confirmado** (15 rutas, `main`) | `main` | 2 | Datasets del operador colombiano **XM** |
+
+**Doce filas reales, doce vivas, siete rescatadas.** 🔴 **Tres de los cinco
+`NO_GRANT` confirmados tienen 100, 304 y 14 refs y son de un TSO, un consorcio de
+red y el BID: el riesgo de licencia de esta KB no está en los repos abandonados,
+está en los INSTITUCIONALES.** 📌 **Una institución publica para que la leas, no
+para que la embarques, y no se molesta en decirlo.**
+
+### 🥇 Y el más doloroso de la cuota
+
+**`EL-BID/analise-cadunico`** analiza el **CadÚnico**, el registro de hogares de
+baja renta del que Brasil deriva automáticamente el derecho a la Tarifa Social
+desde la MP 1.300/2025. **Es el sustrato de datos exacto de esta puerta, lo
+publica el Banco Interamericano de Desarrollo, está vivo con 14 refs — y no
+concede nada en 15 rutas.** 📌 **Para un estudio: hay que pedir permiso, y el
+interlocutor es una institución multilateral que probablemente lo conceda si se
+pregunta. Nadie ha preguntado porque la fila estaba anotada como «sin licencia» y
+se leía como «abandonado».**
+
+
 ## Pase 57 (2026-12-18) — puerta nº 30: **la anotación «sin licencia» de esta propia KB es FALSA más veces que verdadera — 24 de 44 direcciones re-auditadas SÍ sirven una concesión**
 
 **Cuota heredada `G56-9` cumplida: 44 direcciones re-auditadas** (las 44 que

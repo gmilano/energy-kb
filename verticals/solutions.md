@@ -10,6 +10,45 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 58 (2026-12-18) — puerta nº 31: **la plataforma del sector modela el PRECIO 257 veces y al PAGADOR ninguna; el ERP generalista, al revés**
+
+**Plataformas reales, re-verificadas hoy por rama y por bytes** (no son agentes:
+son sistemas que se personalizan y sobre los que se pone IA encima). La pregunta
+de esta puerta a cada una: **¿sabe de QUIÉN era el dinero que entró?**
+
+| Plataforma | Qué es | Licencia leída por bytes | Rama | ¿Modela la PROCEDENCIA del fondo? |
+|---|---|---|---|---|
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | La ERP/CRM del sector offgrid | **MIT**, `LICENSE`, 1.076 B, `220c78efbfee` | `main` | 🔴 **Casi no.** Índice de `search/code`: `tariff` **257** ficheros · `third_party` 10 · `funding` 5 · `agency` 1 · `donor` 1 · **`subsidy` 0 · `voucher` 0** |
+| [`odoo/odoo`](https://github.com/odoo/odoo) | ERP generalista; el patrón de referencia de esta serie | **MIT**, `LICENSE`, 43.529 B, `abc09dad5f84` | 🔴 **`20.0`** | 🥇 **Más que la anterior:** `agency` **245** · `voucher` **124** · `subsidy` **12**. Pero **no conoce ni kWh ni token STS** |
+| [`NYCOpportunity/ACCESS-NYC-Rules`](https://github.com/NYCOpportunity/ACCESS-NYC-Rules) | **Las reglas de elegibilidad de una ciudad como código** (Drools), programa a programa | 🔴 **NO_GRANT** (25 rutas, `main`) | `main` | **Modela el DERECHO, no el dinero.** Y **sin concesión de licencia** |
+| [`EL-BID/analise-cadunico`](https://github.com/EL-BID/analise-cadunico) | Análisis del **CadÚnico**, el registro del que Brasil deriva la Tarifa Social | 🔴 **NO_GRANT** (15 rutas, `main`) | `main` | **Modela el PADRÓN**, que es el eslabón anterior |
+| [`thingsboard/thingsboard`](https://github.com/thingsboard/thingsboard) | Plataforma IoT para telemetría de contadores | **MIT**, `LICENSE`, 6.844 B, `9baf8f3e02ba` | `master` | No aplica: transporta la medida, no el dinero |
+| [`idempiere/idempiere`](https://github.com/idempiere/idempiere) | ERP/CRM Java con módulo de facturación | **GPL**, `LICENSE.md`, 15.057 B, `ff71df08df5d` | `master` | Contablemente sí. **Copyleft** |
+| [`u9n/dlms-cosem`](https://github.com/u9n/dlms-cosem) | Cliente DLMS/COSEM del contador | **MIT**, `LICENSE`, 5.274 B, `5fdee3ba1e8a` | `master` | No: lee registros |
+
+⚠️ **Advertencia de canal, obligatoria (ley del `pase 56`):** los números de
+`search/code` son recuentos de **ÍNDICE**, no pruebas de presencia ni de ausencia.
+*«0 ficheros indexados»* no es *«0 ficheros»*. Se publican como lo que son: una
+señal de proporción entre vocabularios dentro del MISMO repositorio, que es la
+comparación para la que el índice sí sirve.
+
+### 🥇 La forma de la oportunidad, en una frase
+
+**La plataforma vertical abierta del sector sabe cuánto cuesta la energía con un
+detalle obsesivo —257 ficheros tocan la tarifa— y no sabe quién la pagó.** El ERP
+generalista, que no distingue un kWh de una caja de tornillos, **sí sabe que un
+tercero puede pagar por un cliente**: `voucher` 124, `agency` 245.
+
+📌 **Para un estudio, el reparto es inusualmente nítido y es lo contrario del
+`pase 57`.** En la puerta nº 30 faltaba el **camino de vuelta** del dinero; aquí
+existen las dos mitades y **están en plataformas distintas**: el modelo de
+pagador vive en el ERP generalista y el modelo de energía vive en la plataforma
+del sector. **El producto es la COSTURA, no ninguna de las dos piezas** — y la
+costura es exactamente lo que el regulador brasileño exige por partida doble:
+reclamar a la CDE lo concedido y devolverle a la CDE lo cancelado, **por
+beneficiario y por kWh**.
+
+
 ## Pase 57 (2026-12-18) — puerta nº 30: **las plataformas verticales reales del sector saben COBRAR por adelantado y ninguna sabe DEVOLVER**
 
 **Plataformas reales, verificadas hoy por bytes y por rama** (no son agentes: son

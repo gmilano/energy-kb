@@ -9,6 +9,130 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 58 (2026-12-18) — la puerta nº 31: **adoptar la MÁQUINA DE REGLAS de un gobierno y el LIBRO MAYOR de otro sector; el único comprador obligado por norma está en Brasil**
+
+**Regla del plano, antes de las recetas.** Las formas vistas en 30 puertas:
+*construir* (1-24), *adoptar y energizar* (25), *adoptar el continente y construir
+el criterio* (26), *negociar o reimplementar* (27), *adoptar las dos puntas y
+construir la costura* (28), *adoptar la pila entera y construir la tabla* (29),
+*adoptar un libro mayor de fuera del sector y construir la procedencia del fondo*
+(30). 🥇 **Aquí aparece la octava: ADOPTAR DOS PIEZAS DE DOS SECTORES AJENOS —una
+máquina de reglas pública y un libro mayor con procedencia por asiento— Y
+CONSTRUIR SÓLO EL VOCABULARIO ENERGÉTICO ENTRE ELLAS.** Porque las dos mitades
+difíciles ya existen y ninguna es del sector energético.
+
+## Receta 235 — El **conciliador de pagos de tercero** (`third-party-payer-reconciler`), la única pieza del plano con un comprador obligado por norma
+
+**Qué resuelve.** La **REN ANEEL 1.000/2021** y el **PRORET Submódulo 5.2** obligan
+a la distribuidora brasileña a **reclamar a la CDE** lo concedido en Tarifa Social
+*«na exata medida do benefício concedido»* (información de beneficiarios a la
+ANEEL hasta el **30 de marzo**) **y a devolver a la CDE** los importes de los casos
+cancelados (hasta el **31 de enero**). Son **R$ 850,8 M en un solo mes** repartidos
+entre **94 distribuidoras** y **17,1 M de familias**. **Es el único punto de las 31
+puertas con comprador obligado, formato de entrega y fecha.**
+
+**Cableado concreto.**
+
+1. **Padrón de elegibilidad:** [`EL-BID/analise-cadunico`](https://github.com/EL-BID/analise-cadunico)
+   (🔴 **NO_GRANT confirmado en 15 rutas, rama `main`, 14 refs — HAY QUE PEDIR
+   PERMISO AL BID ANTES DE EMBARCAR**) da la estructura del **CadÚnico**, que es de
+   donde sale el derecho desde la **MP 1.300/2025**.
+2. **Libro mayor con procedencia por asiento:** [`Bototo52/covenant_runtime`](https://github.com/Bototo52/covenant_runtime)
+   (**MIT**, `LICENSE` 1.065 B `9dab96b704b2`, rama `main`, 3 refs). **Se adopta su
+   INVARIANTE, no su dominio**: el efecto y su débito en **una sola transacción**,
+   y fondos separados por origen. Aquí los orígenes son `CDE`, `cliente` y
+   `agencia`.
+3. **Modelo de energía y tarifa:** [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager)
+   (**MIT**, 1.076 B) aporta cliente, activo y tarifa — **257 ficheros indexados
+   tocan `tariff`**.
+4. **Lo que hay que construir, y es sólo esto:** la tabla que une las tres. Un
+   asiento por **(beneficiario, mes, kWh bonificados, importe, origen del fondo,
+   estado de reclamación a CDE, estado de devolución a CDE)**. 🔴 **Los 80 kWh
+   gratuitos obligan a que la unidad sea el kWh y el importe sea derivado, nunca al
+   revés** — es la lección del `pase 56` sobre la unidad en que está escrita la
+   cantidad.
+5. **Dos relojes anuales, no uno:** `31-ene` (devolución) y `30-mar`
+   (reclamación). **Se heredan del patrón de reloj de dos tramos de la Receta 232.**
+
+**Por qué este orden.** Se empieza por el padrón porque la procedencia se decide
+en la admisión, no en la facturación: **si el asiento no nace con su origen, no se
+le puede poner después.**
+
+## Receta 236 — El **motor de reglas de cincuenta contratos** (`vendor-agreement-rules`), para el mercado norteamericano
+
+**Qué resuelve.** En EE. UU. el deber **no está en una norma sino en los *vendor
+agreements* del LIHEAP**, uno por Estado, con exigencias que **se contradicen entre
+sí**: Iowa prohíbe cancelar contablemente el saldo restante; Misisipi obliga a
+devolverlo **en 60 días** y prohíbe aplicarlo a saldos ya cancelados; Misuri
+prohíbe mover parte del pago de un cliente a otro; Pensilvania fija **cuatro años**
+de conservación de registros. **No hay «el requisito»: hay cincuenta.**
+
+**Cableado concreto.**
+
+1. **La máquina de reglas, adoptada tal cual en su FORMA:**
+   [`NYCOpportunity/ACCESS-NYC-Rules`](https://github.com/NYCOpportunity/ACCESS-NYC-Rules)
+   (rama `main`, 36 refs) demuestra el patrón —**reglas de elegibilidad
+   declarativas en un motor Drools, un fichero por programa, servidas por una API
+   pública**— aplicado por un gobierno municipal a escala real.
+   🔴 **AVISO DE LICENCIA, MEDIDO: `NO_GRANT` CONFIRMADO SOBRE 25 RUTAS (incluidas
+   minúsculas) EN LA RAMA `main`.** **Se adopta el PATRÓN, se reimplementa el
+   código, o se le pregunta a NYC Opportunity. No se copia.**
+2. **Las reglas, una por jurisdicción,** con los cuatro predicados que los
+   contratos ya nombran: `may_write_off(false)`, `refund_deadline_days(60)`,
+   `cross_customer_transfer(false)`, `record_retention_years(4)`.
+3. **El asiento con procedencia** de la Receta 235, sin cambios.
+4. **La prueba de cumplimiento se entrega a una CONTRAPARTE, no a un regulador**:
+   el entregable es un informe por acuerdo, no un expediente regulatorio.
+
+🔴 **Lo que NO se debe construir:** un agente conversacional de descubrimiento de
+ayudas. Ya existe —`Kealu-Labs/kealu-benefits-navigator`, el único multiagente del
+plano, empujado el **2026-12-17**— y su licencia a medida de **18.847 B** es **no
+comercial con patente pendiente**. 📌 **Competir ahí es competir contra una
+patente pendiente en el único nicho del plano donde ya hay dinero privado.**
+
+## Receta 237 — El **parser del concepto bancario** (`verwendungszweck-matcher`), la pieza menos glamurosa y la más segura de EMEA
+
+**Qué resuelve.** En Alemania, el casamiento del pago de un tercero con la cuenta
+del cliente depende de que *«muss immer zuerst die Kundennummer im Verwendungszweck
+angegeben werden»* — **el número de cliente va el primero en el concepto de la
+transferencia** (Fachliche Weisung 03/2024, Jobcenter Region Hannover, bajo
+**§ 22 Abs. 7 SGB II**). **No hay API, no hay esquema, no hay identificador de
+pagador.**
+
+**Cableado concreto.**
+
+1. **Entrada:** extractos **camt.053 / MT940** del suministrador. **No hay que
+   negociar acceso con nadie: el suministrador ya los recibe de su propio banco**
+   — es la ventaja decisiva de esta receta frente a las otras dos.
+2. **Extracción:** reglas sobre el campo de concepto que recuperen el
+   `Kundennummer` **en primera posición**, con tolerancia a las variantes de cada
+   Jobcenter, **porque la directriz es municipal y hay cientos**.
+3. **Clasificación del origen** (`Jobcenter` · `Sozialamt` · `Inkasso` ·
+   `cliente`) **persistida como campo del asiento**, no como texto.
+4. **Lo que el parser NO puede resolver, y hay que decirlo al cliente:** el pago
+   directo es **discrecional** (*«gibt es kein „soll"»*, decisión por **Ermessen**),
+   y la distinción legal entre deuda anterior (**§ 22 Abs. 8**) y deuda del periodo
+   (**§ 24 Abs. 1**) **cambia quién paga**. El parser concilia; no predice si habrá
+   algo que conciliar.
+
+**Por qué es la más segura.** 🥇 **Es la única de las tres recetas cuyo sustrato de
+entrada no requiere ni licencia de tercero ni permiso institucional: son los
+extractos bancarios del propio obligado.** 📌 **En un plano donde la mejor pieza es
+propietaria, la segunda mejor no tiene licencia y la tercera es de un banco
+multilateral, la receta que sólo necesita los datos del propio cliente es la que
+se puede empezar el lunes.**
+
+### 🔴 Lo que ninguna receta de este plano puede hacer todavía
+
+**Gran Bretaña queda fuera de las tres**, y no por falta de deber sino por su
+forma: el *Warm Home Discount* convierte al obligado en **la fuente** del fondo y
+entrega a los clientes de prepago un **vale al portador** canjeable en **el
+mostrador de una oficina de Correos o un PayPoint**. **El objeto a conciliar es un
+instrumento físico y su canal de canje es un comercio minorista.** 📌 **Eso no es
+un problema de contabilidad de procedencia: es un problema de reconciliación de
+vales, y merece su propio plano. Queda NOMINADO, no resuelto.**
+
+
 ## Recetas del pase 57 (2026-12-18) — la puerta nº 30: **adoptar el libro mayor y construir la PROCEDENCIA; el reloj de factura final es el único punto del plano con multas ya pagadas**
 
 **Regla del plano, antes de las recetas.** Las formas vistas en 29 puertas:

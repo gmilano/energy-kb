@@ -8,6 +8,173 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T419 — El deber de identificar la procedencia existe en TRES regiones y en ninguna lo escribe el regulador de energía salvo en una
+
+**Puerta nº 31, pase 58.** El deber de que el obligado sepa **de quién era cada
+unidad monetaria** que entró en la cuenta de un cliente aparece en tres de las
+cuatro regiones, **y el instrumento que lo escribe es distinto en cada una**:
+
+| Región | Instrumento que escribe el deber | Naturaleza |
+|---|---|---|
+| **North America** | **Acuerdos de proveedor (*vendor agreements*) del LIHEAP**, firmados Estado a Estado | 🔴 **Un CONTRATO BILATERAL**, no una norma del sector |
+| **EMEA** (Alemania) | **§ 22 Abs. 7 SGB II** y las *Fachliche Weisungen* internas de cada Jobcenter | 🔴 Una **instrucción administrativa municipal** |
+| **LATAM** (Brasil) | **REN ANEEL 1.000/2021** + **PRORET Submódulo 5.2** | ✅ **La norma sectorial propiamente dicha — la única** |
+| **APAC** | 🔴 **NO ESTABLECIDO** (ver `G58-5`) | — |
+
+🥇 **Primera de las 31 puertas en que el deber está escrito mayoritariamente
+FUERA del derecho sectorial.** 📌 **Consecuencia directa para un estudio: el
+mapa normativo del sector energético NO contiene este deber, y buscarlo donde se
+buscaron las treinta puertas anteriores da cero.**
+
+🔴 **`P1` REFUTADA.** Se selló *«≤2 regiones lo tienen escrito de forma
+vinculante»* y son **3**. Y la refutación es por ARRIBA, como la del `pase 57`.
+📌 **Segundo pase consecutivo en que esta casa subestima la extensión de un
+deber. El sesgo retirado en el sobre de hoy debería haberse retirado hacia
+ARRIBA, no a cero.**
+
+## T420 — 🥇🥇🥇 La clase nueva de la puerta nº 31: el deber que vive en un CONTRATO y por tanto tiene cincuenta versiones
+
+**Estados Unidos no regula esto: lo CONTRATA.** Cada Estado firma con cada
+suministrador un *LIHEAP vendor agreement*, y es ahí —y sólo ahí— donde aparece
+el deber de tratar el dinero de la agencia como dinero de la agencia:
+
+- **Iowa (FY26/FY27):** la ayuda *«shall remain as credit on the customer's
+  account until the benefit amount is expended or the account is terminated»*, y
+  🔴 **el saldo restante *«cannot be written-off by the Vendor»***. El proveedor
+  **no puede rechazar** el pago ni ponerle condiciones. Un pago hecho a un
+  proveedor **sin acuerdo documentado es un *«disallowed cost»***.
+- **Misisipi:** los pagos van **ÚNICAMENTE** a las cuentas de electricidad o gas
+  **de las personas listadas**, nunca a cuentas de empresa ni a saldos ya
+  cancelados contablemente, y **el sobrante se devuelve en 60 días**.
+- **Misuri:** el suministrador debe abonar *«the full pledged amount»* por su
+  facturación normal, y 🔴 **tiene prohibido mover parte del pago de un cliente a
+  la cuenta de OTRO cliente**.
+- **Pensilvania:** la ayuda va a la cuenta del cliente designado *«in the
+  following manner only»*, y los registros LIHEAP se conservan **cuatro años**.
+
+🥇🥇 **Primera de las 31 puertas cuyo cumplimiento no se demuestra ante un
+regulador sino ante una CONTRAPARTE CONTRACTUAL, y cuyo texto cambia de
+jurisdicción en jurisdicción sin armonización ninguna.** 📌 **Consecuencia de
+producto: no hay «el requisito», hay cincuenta requisitos parecidos, y el
+producto que los cubre necesita ser una MÁQUINA DE REGLAS CONFIGURABLE y no una
+implementación. Es, literalmente, la forma de `ACCESS-NYC-Rules`.**
+
+## T421 — 🥇 La segunda clase nueva: en EMEA la trazabilidad del dinero de un tercero es un CAMPO DE TEXTO DE UNA TRANSFERENCIA BANCARIA
+
+**Alemania.** Cuando el Jobcenter paga directamente al suministrador bajo
+**§ 22 Abs. 7 SGB II**, la *Fachliche Weisung* 03/2024 del **Jobcenter Region
+Hannover** instruye que *«muss immer zuerst die Kundennummer im Verwendungszweck
+angegeben werden»* — **el número de cliente debe ir SIEMPRE EL PRIMERO en el
+concepto de la transferencia.** Sin eso, el pago puede no casarse con la cuenta
+correcta.
+
+🥇🥇🥇 **Todo el mecanismo de atribución de dinero de tercero en la mayor economía
+de EMEA es una convención sobre dónde colocar un número dentro del campo de
+concepto de una transferencia SEPA, publicada en la directriz interna de UNA
+ciudad.** 📌 **No hay API, no hay esquema, no hay identificador de pagador: hay
+una cadena de texto libre y una costumbre. Un estudio que quiera construir
+conciliación aquí está construyendo un PARSER, no una integración.**
+
+⚠️ **Y la toma de la decisión es discrecional:** en electricidad *«gibt es kein
+„soll"»* — el Jobcenter decide por **Ermessen**, caso a caso, normalmente sólo
+cuando el corte es inminente. **El deber de trazar nace sólo si antes se ejerce
+una discrecionalidad.**
+
+## T422 — 🥇 Brasil es la única región donde la procedencia se debe en AMBOS SENTIDOS, y está cifrada
+
+**La Tarifa Social no la paga el distribuidor: la paga la CDE** (*Conta de
+Desenvolvimento Energético*) y la distribuidora es resarcida *«na exata medida do
+benefício concedido»*, vía la **Diferença Mensal de Receita (DMR)** que la **CCEE**
+repasa mensualmente. Las dos direcciones del deber:
+
+1. **Hacia arriba (reclamar):** las distribuidoras deben remitir a la ANEEL la
+   información de los beneficiarios **hasta el 30 de marzo** de cada año (hasta
+   que entre en vigor la nueva sistemática del **Submódulo 5.2 del PRORET**).
+2. 🔴 **Hacia abajo (devolver):** la distribuidora *«deverá informar à ANEEL, até
+   31 de janeiro de cada ano, os casos de cancelamento e os valores a serem
+   ressarcidos à CDE»*.
+
+**Escala medida:** **R$ 850,8 millones** correspondientes a los descuentos de
+**septiembre de 2026**, con repase previsto a **94 distribuidoras**; **17,1
+millones de familias**; **100 % de descuento sobre los primeros 80 kWh/mes** desde
+la **MP 1.300/2025**, **sin que el cliente tenga que solicitarlo**; presupuesto
+CDE **2027 aprobado en R$ 56,4 mil millones**.
+
+🥇 **Única de las cuatro regiones con las dos direcciones, con plazo cifrado en
+ambas, y con el dinero denominado en kWh y liquidado en reales.** 📌 **Es el
+único sitio del mundo donde este producto tiene un comprador obligado por norma,
+un formato de entrega y una fecha.**
+
+## T423 — 🥇 La inversión que ninguna de las 30 puertas anteriores había mostrado: en Gran Bretaña el PAGADOR TERCERO ES EL PROPIO OBLIGADO
+
+**El *Warm Home Discount* no es una ayuda del Estado: es una OBLIGACIÓN SOBRE EL
+SUMINISTRADOR**, financiada por una exacción sobre los suministradores grandes
+bajo reglamentos administrados por **DESNZ** y **Ofgem**, *«not from general
+taxation»*. El suministrador obligado debe *«achieve its WHD obligations for each
+scheme year»*.
+
+Y para el cliente de prepago, **el dinero sale como VALE**: la página de
+elegibilidad de Ofgem dice que los clientes con contador de prepago *«may receive
+their discount via a voucher or cheque»*, canjeable **en una oficina de Correos o
+en un comercio PayPoint**.
+
+🥇🥇 **Aquí la procedencia del fondo no hay que rastrearla hacia una agencia
+externa: el obligado ES la fuente.** 📌 **La consecuencia es que el objeto a
+trazar cambia de naturaleza — no es «de quién vino este euro» sino «este vale de
+150 £ que emití, ¿se canjeó, dónde y por quién?». Es un problema de
+RECONCILIACIÓN DE INSTRUMENTOS AL PORTADOR, y el canal de canje es físico: el
+mostrador de una tienda.**
+
+## T424 — El vocabulario del regulador no existe en GitHub, y esta vez en cinco formulaciones
+
+`third-party payer utility` **0** · `restricted funds ledger` **0** ·
+`Sozialtarif Strom` **0** · `Buergergeld Strom` **0** ·
+`bill payment assistance nonprofit` **0**. Frente a los controles del canal:
+`donor management` **5.547**, `grant management` **1.189**.
+
+🥇 **El deber central de la puerta nº 31 devuelve cero en todas las
+formulaciones en que se buscó, en inglés y en alemán.** Y la oferta que sí existe
+está en el eje equivocado: **16 filas localizadas, de las cuales 14 resuelven
+ELEGIBILIDAD** (¿tengo derecho?) **y sólo 1 y media modelan PROCEDENCIA** (¿de
+quién era el dinero?).
+
+📌 **Esta es la distinción que el censo de virginidad del sobre anticipó y por la
+que este pase NO declaró «plano virgen»: el eje de elegibilidad lleva medido
+desde el `pase 55` (`LIHEAP` 12, `tarifa social` 8 en el árbol anterior) y el eje
+de procedencia estaba a CERO en doce tokens. Las dos mitades de la misma frase
+tienen ofertas de software separadas por dos órdenes de magnitud.**
+
+## T425 — 🥇 Primera vez en la serie `energy` en que LAS CUATRO REGIONES tienen al menos una fila atribuible
+
+**Atribuciones de hoy, todas leídas de CONTENIDO** —idioma del código,
+documentación, institución o programa nombrado— **y nunca del nombre del autor**
+(deuda 18):
+
+- **North America:** `NYCOpportunity/ACCESS-NYC-Rules` (enlaza `access.nyc.gov`),
+  `JayHasty/calclaim` (*«California financial aid»*).
+- **EMEA:** `elke-space4good/Energy-Poverty-JRC` (*«European Commission JRC»*).
+- **APAC:** `Mitul-Dial/Bill-Wakeel` (*«Pakistani electricity consumers»*),
+  `kyufy-jp/kyufy-web` (japonés, `要綱`), `HamzaKhanBUIC/BISP-Benefits-Navigator`
+  (BISP de Pakistán), `Neo-Trinity-Oracle/BenefitsNavigator` (Kerala).
+- **LATAM:** `evandroUfpb/tarifa_social` y `dutracaue/descontonaenergia`
+  (nombran el programa federal brasileño), `GabrielRoma0/GS2-SERS` (FIAP).
+
+🔴 **`P6` HALF REFUTADA, y en su mitad buena.** Se selló *«≥1 región sin filas
+atribuibles»* y **las cuatro tienen al menos una** — la primera vez en los siete
+pases de `energy`. **La otra mitad, *«≥1 atribución REHUSADA»*, se cumple con
+holgura: CINCO rehusadas** (`Kealu-Labs`, `covenant_runtime`, `FuelVoucher`,
+`utility-aid-finder`, `Anonymized-Utility-Bill-Support-Platform`, esta última por
+decir *«nationwide»* **sin decir qué nación**).
+
+🥇 **Y la explicación es estructural, no accidental: este es un plano de
+PRESTACIONES SOCIALES, y la tecnología cívica existe en todas partes, a diferencia
+de los planos de metrología, registro y conformidad, donde la oferta se concentra
+en dos o tres países ricos.** 📌 **Cuando un plano toca al ciudadano, la cobertura
+regional de la oferta abierta sube; cuando toca al equipo, baja. Es la primera
+regla de cobertura regional que esta casa puede enunciar con un contraste
+medido.**
+
+
 ## T413 — El deber de DEVOLVER existe en las cuatro regiones y sólo DOS lo cifran en días
 
 **Puerta nº 30, pase 57.** Gran Bretaña: **10 días hábiles** desde la factura final
