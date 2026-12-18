@@ -1,13 +1,182 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🧩 Patrones de composición — Energy
 
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
+
+## Recetas del pase 52 (2026-12-18) — la puerta nº 25: comprar el expediente y construir el RELOJ
+
+**Regla del plano, antes de las recetas.** En 24 puertas la propuesta fue
+*construir*, porque no había sustrato. 🥇 **Ésta es la primera en que el sustrato
+existe, es maduro y tiene 41.627 ★ — y es de otro sector.** Así que la
+arquitectura cambia de forma: **no se construye el expediente, se compra; lo que
+se construye es el RELOJ ESTATUTARIO, que es lo único que ningún helpdesk
+abierto del mundo modela.**
+
+🔴 **Y la frontera de licencia va por RUTA, no por repo** (`pase 52`,
+`repos/foundations.md`): desplegar `chatwoot` **sin tocar `enterprise/`** es MIT
+Expat; tocar `enterprise/` es un contrato propietario por asientos. **Esa
+frontera se escribe en el contrato de la propuesta, no se descubre en la
+auditoría.**
+
+---
+
+## Receta 205 — Reloj estatutario de reclamación, con DESTINATARIO (el núcleo de las tres siguientes)
+
+**Para quién:** cualquier comercializadora, distribuidora u operador de punto de
+medida con obligación de atender reclamaciones en DE, UK, IN o BR.
+
+**Componentes, todos verificados en este pase:**
+
+| Pieza | Repo | Licencia **por bytes** | Papel |
+|---|---|---|---|
+| Expediente | [chatwoot/chatwoot](https://github.com/chatwoot/chatwoot) · rama 🔴 `develop` | 🟡 MIT Expat **en la raíz** (1.581 B, `602d38a80831`) · 🔴 propietaria en `enterprise/` (2.207 B, `4c7b8e19559f`) | recepción multicanal, hilo, asignación, API y webhooks |
+| Reloj | **propio, MIT, 200–400 líneas** | 🟢 MIT | lo que falta |
+| Referencia del modelo | `compose/code/p52-complaint-clock/` (`PASS=51 FAIL=0`) | — | `Clock`, `CLOCKS`, `addressee_decides_deliverable()` |
+
+**Cableado:**
+
+```
+[chatwoot · contenedor aislado · `enterprise/` NO desplegado]
+      │  webhook: conversation_created / conversation_status_changed
+      ▼
+[reloj estatutario — servicio MIT propio]
+      ├─ destinatario:  CONSUMER | REGULATOR      ← decide el ENTREGABLE
+      ├─ unidad:        naturales | hábiles + festivos de la jurisdicción
+      ├─ arranque:      ¿el protocolo del cliente, o el traslado del regulador?
+      ├─ validador de negativa motivada (4 elementos del § 111a)
+      └─ al vencer: ¿abre instancia siguiente, o sólo pinta de rojo?
+      ▼
+[salida A: acuse + notificación a la persona]   ← DE · UK · IN · BR
+[salida B: informe + export al regulador]       ← NA
+```
+
+🔴 **El parámetro que no se puede dejar por defecto:** `destinatario`. En las
+cuatro jurisdicciones norteamericanas medidas el plazo corre **hacia la
+comisión** y arranca **cuando ésta traslada el expediente**, no cuando el cliente
+se queja. **Una instalación con el valor equivocado cumple el plazo equivocado.**
+
+**Qué NO prometer:** que el reloj produzca efecto jurídico por sí mismo. Produce
+**trazabilidad y aviso**; la consecuencia la fija la norma.
+
+---
+
+## Receta 206 — Validador de respuesta negativa para el § 111a EnWG (EMEA)
+
+**Para quién:** suministradores, **operadores de punto de medida** y prestadores
+de servicios de medición en Alemania — los tres están nombrados en el texto.
+
+**El entregable es una FUNCIÓN DE VALIDACIÓN, no una pantalla.** El § 111a hace
+que una respuesta negativa sea **incompleta** si le falta cualquiera de estos
+cuatro elementos, y **ningún helpdesk abierto lo modela**:
+
+| # | Elemento exigido | Comprobación automatizable |
+|---|---|---|
+| 1 | motivos **in Textform** | ¿hay cuerpo motivado, no una plantilla vacía? |
+| 2 | referencia al procedimiento del **§ 111b** | ¿cita el procedimiento? |
+| 3 | **dirección y página web** del órgano de conciliación | ¿ambas presentes y resolubles? |
+| 4 | declaración de que **está obligada a participar** | ¿frase presente? |
+
+**Más dos deberes de canal que no van en la respuesta:** publicarlo **en la
+propia web de la empresa**, e **informar a las otras empresas de la cadena** que
+puedan subsanar la reclamación — 🥇 **este último convierte el validador en un
+problema de INTEGRACIÓN ENTRE OPERADORES, no de interfaz**, y es lo que lo
+conecta con la puerta nº 24: el operador de punto de medida está dentro del
+§ 111a y es quien tiene la lectura.
+
+**Cableado:** `chatwoot` (o `zammad`, 🔴 AGPL, **aislado por proceso**) emite el
+borrador de respuesta → el validador MIT lo rechaza con una lista de elementos
+faltantes → sólo entonces se permite marcar la conversación como resuelta.
+
+⚠️ **Advertencia de vigencia obligatoria en la propuesta:** el § 111a se leyó por
+espejo markdown de clase **INDATADA** (`G52-1`): **el contenido está corroborado,
+la versión no.** Antes de facturar, **verificar el texto contra fuente oficial** —
+que en esta sesión está rechazada por política de red, 25.º pase consecutivo.
+
+---
+
+## Receta 207 — Portal + app + seguimiento de CGRF para una *discom* india (APAC)
+
+**Para quién:** distribuidoras indias, ante el borrador de enmienda a las
+*Electricity (Rights of Consumers) Rules* que **exige por su nombre** portales
+web, aplicaciones móviles, vistas virtuales y seguimiento del expediente.
+
+🥇 **Es la única receta de las 25 puertas cuyo artefacto lo nombra el
+regulador.** Y el sustrato existe: **25 repos agénticos sobre este deber**.
+🔴 **Y no sirve ninguno: techo de 1 ★, 22 de 25 sin licencia, 0 de energía.**
+
+**Qué se toma y qué no:**
+
+| Pieza | De dónde | Licencia | Veredicto |
+|---|---|---|---|
+| Expediente y canal | `chatwoot` (raíz) | 🟢 MIT Expat | **se toma** |
+| Reloj 30/45 días + escalado a los 90 | `Receta 205` | 🟢 MIT propio | **se construye** |
+| Multilingüe (marathi/hindi/inglés) | 🔴 **ninguno embarcable** | — | **se construye**; los dos repos de Nanded son referencia de REQUISITOS, no de código |
+| Puerta de política | [KushaagraBhatnagar/nivaran](https://github.com/KushaagraBhatnagar/nivaran) | 🔴 **sin licencia** | **sólo como referencia de diseño**: es el único del plano que declara *policy-gated*, que es justo lo que un deber con plazo necesita |
+| Arquitectura de 3 agentes | [rjena3214/grievance-system](https://github.com/rjena3214/grievance-system) | 🔴 **sin licencia** | **ídem, sólo lectura** |
+
+⚠️ **Dos fechas de efecto en conflicto (`G52-5`): 2026-10-01 según el primer
+borrador y 2027-04-01 según el revisado. La ventana de comentarios cierra el
+2026-12-23.** **No prometer una fecha; prometer una arquitectura que tolere las
+dos.**
+
+---
+
+## Receta 208 — Línea base de reclamaciones con el DENOMINADOR declarado (transversal, y es una receta de METODOLOGÍA)
+
+**Para quién:** cualquier propuesta que use estadísticas públicas de
+reclamaciones como línea base de mejora — que es, en la práctica, **todas**.
+
+🔴 **El defecto que esta receta existe para evitar.** Un informe de octubre de
+2026 mide que **EWON (NSW) no tiene jurisdicción sobre proveedores no miembros**,
+de modo que sus cifras sobre solar y baterías **salen sesgadas por la frontera
+de pertenencia al esquema**. ⇒ 📌 **La cifra pública no mide el problema: mide la
+intersección del problema con el padrón del esquema.**
+
+**El procedimiento, cuatro pasos y ninguno es software:**
+
+1. **Nombrar el padrón.** ¿Quién está obligado a pertenecer, y quién no? En AU
+   la pertenencia es la condición; en DE la obligación de participar es
+   universal para la empresa; en BR el escalado pasa por agencia estatal **o**
+   ANEEL según el estado, lo que **parte la serie por jurisdicción**.
+2. **Medir la fracción fuera del padrón**, o declarar que no se puede medir.
+3. **Publicar el denominador en la misma tabla que el numerador.** Nunca una tasa
+   sin su `n` — y **con `n ≤ 10`, decir en la misma línea que no es una tasa**
+   (deuda 11 de `automotive`).
+4. **Separar «no reclamado» de «reclamado fuera del esquema».** Son el mismo cero
+   en los datos y dos realidades opuestas en el negocio.
+
+**Entregable:** una nota de método de una página que acompaña a la línea base.
+🥇 **Vale más que un dashboard, porque un dashboard construido sobre el
+denominador equivocado es exactamente igual de convincente que uno correcto.**
+
+---
+
+## Actualización del pase 52 a «qué **no** proponer»
+
+- ❌ **No proponer `zammad`, `freescout` ni `osTicket` como base de PRODUCTO.**
+  AGPL-3.0 (34.523 B / 34.520 B leídos por bytes) y GPL-2.0. Sirven **aislados
+  por proceso**, nunca integrados en un entregable propietario.
+- ❌ **No proponer `Peppermint-Lab/peppermint` en absoluto.** Su recorte, leído
+  literalmente, declara **comercial el repositorio entero** delegando a un
+  fichero que concede AGPLv3. **Hasta que el autor lo aclare, es ambiguo, y lo
+  ambiguo no se embarca.**
+- ❌ **No tocar `chatwoot/enterprise/`** sin contrato de asientos. **Y no asumir
+  que la rama es `main`:** es `develop` en 4 de los 5 helpdesks mayores.
+- ❌ **No reutilizar ninguno de los 25 repos agénticos del eje indio.** 22 de 25
+  **no tienen fichero de licencia**, y el techo del plano entero es **1 ★**.
+  Son **referencia de requisitos**, nunca dependencias.
+- ❌ **No citar plazos brasileños como vigentes al pie de la letra** hasta cerrar
+  `G52-9`: la **REN 1.174 de 2026-10-27** modificó pasajes de la REN 1.000, y
+  esta KB la cita 8 veces sin esa advertencia.
+- ❌ **No vender «gestión de reclamaciones» en Norteamérica con el producto
+  europeo.** Allí la respuesta se le debe **a la comisión** y arranca con **su**
+  traslado: es un informe de cumplimiento, no un expediente con acuse.
 
 ## Regla de arquitectura que atraviesa todas las recetas
 

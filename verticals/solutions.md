@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -9,6 +9,80 @@ updated: 2026-12-17
 > Plataformas verticales reales y funcionales, customizables con una capa agéntica arriba.
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
+
+## El vertical de la reclamación: **existe, es maduro, tiene 41.627 ★ — y no es del sector; el energético es cero** (añadido en el pase 52, 2026-12-18)
+
+**Plano:** la **puerta nº 25**. Buscado el vertical completo —un sistema que una
+comercializadora o distribuidora pueda desplegar para **recibir, clasificar,
+responder dentro de plazo, motivar la negativa, derivar al órgano extrajudicial
+y archivar** una reclamación de consumidor— **no existe como producto abierto
+del sector energético**. Pero esta vez **sí existe el genérico, y está mucho más
+maduro que en cualquier puerta anterior de la serie.**
+
+🥇 **Es el primer plano de 25 en que la respuesta no es «no hay nada», sino «hay
+de sobra y es de otro sector».** Y eso cambia la recomendación de raíz: en las
+24 puertas anteriores la propuesta era *construir*; aquí es *adoptar y
+energizar*.
+
+### Lo que sí se puede desplegar mañana (equivalente a lo que Odoo es a ERP)
+
+| Plataforma | ★ | Licencia **por bytes** | Rama | Qué cubre del deber | Qué le falta para energía |
+|---|---|---|---|---|---|
+| [chatwoot/chatwoot](https://github.com/chatwoot/chatwoot) | 41.627 | 🟡 **MIT en la raíz, PROPIETARIA en `enterprise/`** | 🔴 `develop` | Recepción multicanal, expediente, asignación, SLA, API | Sin nociones de punto de suministro, lectura, ni plazo legal. **El SLA es comercial, no estatutario** |
+| [zammad/zammad](https://github.com/zammad/zammad) | 6.215 | 🔴 AGPL-3.0 (34.523 B) | 🔴 `develop` | Expediente, escalado por tiempo, plantillas, auditoría | Igual, **y AGPL contamina el producto** |
+| [freescout-help-desk/freescout](https://github.com/freescout-help-desk/freescout) | 4.732 | 🔴 AGPL-3.0 (34.520 B) | 🔴 **`dist`** | Buzón compartido, hilos, notas internas | Sin motor de plazos estatutarios |
+| [osTicket/osTicket](https://github.com/osTicket/osTicket) | 4.031 | 🔴 GPL-2.0 | 🔴 `develop` | Colas, SLA, formularios configurables | El más veterano y el más rígido |
+| [SFDO-Community/OmbudsmanCloudCare](https://github.com/SFDO-Community/OmbudsmanCloudCare) | 11 | BSD-3-Clause (campo API) | — | 🥇 **El único que modela el rol OMBUDSMAN como tal** | Es para la Marina estadounidense y **vive sobre Salesforce**, no es autónomo |
+| [interlegis/interlegis.portalmodelo.ombudsman](https://github.com/interlegis/interlegis.portalmodelo.ombudsman) | 6 | 🔴 sin fichero | — | **Ouvidoria pública brasileña** publicada por el programa del Senado | Plone; sin licencia declarada ⇒ **no embarcable** |
+
+### 🔴 Las tres piezas que NINGUNA de las seis trae, y que son justo el deber
+
+1. **El reloj estatutario con su DESTINATARIO.** Todos traen «SLA». Ninguno
+   distingue *responder al cliente en 4 semanas* (§ 111a EnWG) de *informar a la
+   comisión en 15 días* (Texas). **Son dos productos distintos** y el genérico
+   modela sólo el primero, por accidente.
+2. **La negativa MOTIVADA con derivación obligatoria.** El § 111a exige que, si
+   no se estima la reclamación, la empresa **exponga los motivos en Textform** y
+   **cite nombre, dirección y web** del órgano de conciliación, y **declare que
+   está obligada a participar**. Ningún helpdesk abierto modela *«una respuesta
+   negativa es inválida si no contiene estos cuatro elementos»*.
+3. **El vencimiento como LLAVE.** En DE, UK, IN y BR el plazo que vence **abre la
+   instancia siguiente**. En los seis productos, un SLA vencido **pinta el ticket
+   de rojo**. 🥇 **La diferencia entre un indicador y una consecuencia jurídica es
+   el vertical entero que falta.**
+
+### 🔴 El único vertical del plano que el REGULADOR exige por nombre, y aún no existe
+
+El borrador indio de enmienda a las *Electricity (Rights of Consumers) Rules*
+—revisado el **2026-11-23**, comentarios hasta el **2026-12-23**— exige a las
+distribuidoras **portales web y aplicaciones móviles** para presentación en
+línea, **vistas virtuales** y **seguimiento** de los expedientes del CGRF.
+
+⇒ 🥇🥇 **Es la única jurisdicción de las cuatro regiones cuyo regulador NOMBRA EL
+ARTEFACTO DE SOFTWARE en el texto del deber** — y es también la única con oferta
+abierta sobre el deber: **25 repos, todos trabajos de curso, techo de 1 ★, 22 sin
+licencia.** 📌 **El regulador que pide software por su nombre es el que tiene el
+mercado más claro y la oferta menos utilizable de todo el plano.**
+
+### La recomendación, que cambia respecto de 24 puertas
+
+**No construir el expediente. Comprar el expediente y construir el RELOJ.**
+
+```
+[chatwoot — MIT en la raíz, contenedor aislado, `enterprise/` SIN TOCAR]
+        ↑ webhook de alta y de cambio de estado
+[capa de plazo estatutario — MIT, propia: 200–400 líneas]
+   · destinatario (consumidor | regulador)
+   · unidad (días naturales | hábiles) y festivos de la jurisdicción
+   · validador de negativa motivada (4 elementos del § 111a)
+   · disparador de instancia siguiente al vencer
+```
+
+🔴 **La frontera de licencia va por RUTA, no por repo** (ver
+`repos/foundations.md` de este pase): desplegar `chatwoot` sin tocar
+`enterprise/` es MIT; tocar `enterprise/` es un contrato por asientos. **Esa
+frontera hay que escribirla en el contrato de la propuesta, no descubrirla en la
+auditoría.**
 
 ## El vertical de la prueba de medida: **no existe, y lo que más se le parece no es del sector** (añadido en el pase 51, 2026-12-17)
 

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🎯 Agentes AI — energy
@@ -10,6 +10,118 @@ updated: 2026-12-17
 > Toda fila verificada contra la GitHub REST API (`search/repositories`, campos `license.spdx_id`,
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
+
+## Pase 52 (2026-12-18) — reclamaciones: **la capa agéntica del DEBER existe, son 25 repos, y ni uno es de energía; el techo de estrellas del plano entero es 1 ★**
+
+**Plano:** la **puerta nº 25** — el deber de *atender la reclamación del cliente
+y de ofrecerle una vía extrajudicial, con reloj propio*. En 24 puertas el
+obligado tuvo que conectar, ensayar, certificar, inscribir, actualizar,
+rectificar, conservar, borrar y probar. **Ésta es la primera en que tiene que
+contestarle a una persona.**
+
+🔴 **Deslinde obligatorio, para que la KB no cuente dos veces.** Esto **no** es
+el plano de ACCESO A DATOS (`Receta 130`, rol `Permission Administrator`,
+Regl. (UE) 2023/1162): aquel pregunta *quién puede OBTENER la lectura*. Éste
+pregunta *qué pasa cuando el cliente dice que la lectura está MAL*. Virginidad
+medida antes de sellar: `complaint` **0**, `dispute` **0**, `ombudsman` **0**,
+`Beschwerde` **0**, `CGRF` **0**, `grievance` **0**, `redressal` **0**,
+`ouvidoria` **0**, contra los controles positivos `OCMF` **128**, `MaStR`
+**199**, `Green Button` **25**, `2023/1162` **8**.
+
+### 🥇🥇🥇 El hallazgo: hay 25 agentes para este deber y la clase no estaba en mi lista
+
+El sobre sellado nombró tres clases que esperaba no tener en la lista —
+CRM/helpdesk genérico, estadística pública, formulario. **La clase real era una
+cuarta que no nombré: el TRABAJO DE CURSO.** `"grievance redressal" agent`
+devuelve **25 repos**, y las 25 son agénticas, las 25 están sobre el deber, y:
+
+| Medida | Valor |
+|---|---|
+| Filas del eje de frase entrecomillada | **25** |
+| De ellas, del sector **energía** | 🔴 **0** |
+| Techo de estrellas de las 25 | 🔴 **1 ★** (22 de 25 tienen **0 ★**) |
+| Sin fichero de licencia | 🔴 **22 de 25** |
+| Hackathon / proyecto de fin de carrera por el propio nombre | **≥ 8** (`HackFusion`, `codeverse`, `Build for Billions`, `Final-year-project-PGRTS`, `OIST-ACM-AOC`) |
+
+**La tabla, verificada fila a fila contra `search/repositories` el 2026-12-18.
+Liveness por `git ls-remote` con código de salida y sin tubería; `default_branch`
+pedido ANTES del primer byte (deuda 8); licencias LEÍDAS POR BYTES en
+`raw.githubusercontent.com`, nunca tomadas del campo de la API (deuda 3).**
+
+| Agente | ★ | Licencia (campo API) | Licencia **por bytes** | Rama | Región | Qué es |
+|---|---|---|---|---|---|---|
+| [fuseai-fellowship/Sambodhan-AI-Powered-Grievance-Redressal-System-for-Local-Governance](https://github.com/fuseai-fellowship/Sambodhan-AI-Powered-Grievance-Redressal-System-for-Local-Governance) | 5 | MIT | 🟢 **MIT, 1.083 B, `491fb631e19c`** (título *«The MIT License (MIT)»*) | `main` | APAC | Reclamación ciudadana a gobierno local; *fellowship* nepalí. **El único del plano con licencia leída, autor institucional y ★ > 1** |
+| [upperwal/OpenComplaintNetwork](https://github.com/upperwal/OpenComplaintNetwork) | 19 | MIT | 🟢 **MIT, 1.074 B, `59a578736b59`** | 🔴 **`master`** | APAC | *«public redressal system and open police complaint filing»*. **No es energía y lleva sin empujar desde 2023-01-24** |
+| [Krushna-pimple/HackFusion-Agentic-Grievance](https://github.com/Krushna-pimple/HackFusion-Agentic-Grievance) | 0 | MIT | 🟢 **MIT, 1.071 B, `443a7d8e3ff3`** | `main` | APAC | Ecosistema agéntico multilingüe de reclamaciones. Hackathon |
+| [Suyash2527/codeverse-grievance-desk](https://github.com/Suyash2527/codeverse-grievance-desk) | 0 | MIT | 🟢 **MIT, 1.073 B, `bd4e580dbce3`** — **el MIT canónico exacto de esta casa** | `main` | APAC | Reclamaciones agénticas *«for district administrations»*. Hackathon |
+| [KushaagraBhatnagar/nivaran](https://github.com/KushaagraBhatnagar/nivaran) | 0 | 🔴 ninguna | 🔴 **sin fichero** | `main` | APAC | *«Agentic, voice-first, policy-gated grievance redressal for Nanded»*. 🥇 **El único del plano que declara una PUERTA DE POLÍTICA, que es justo lo que un deber con plazo necesita** |
+| [rjena3214/grievance-system](https://github.com/rjena3214/grievance-system) | 1 | 🔴 ninguna | 🔴 **sin fichero** | `main` | APAC | *«3-agent AI pipeline automating employee grievance redressal»*. **Arquitectura explícita de 3 agentes: la única del plano** |
+| [tanmay-ahirrao/shikayat_sarathi_agentic_ai](https://github.com/tanmay-ahirrao/shikayat_sarathi_agentic_ai) | 0 | 🔴 ninguna | 🔴 **sin fichero** | `main` | APAC | Marathi/hindi/inglés, distrito de Nanded. **Segundo repo independiente para el MISMO distrito** |
+| [S-shinde7777/NagrikAI-HackFusion4](https://github.com/S-shinde7777/NagrikAI-HackFusion4) | 0 | 🔴 ninguna | 🔴 **sin fichero** | `main` | APAC | **Empujado el 2026-12-18, el día de este pase.** Lo más nuevo del plano |
+| [SFDO-Community/OmbudsmanCloudCare](https://github.com/SFDO-Community/OmbudsmanCloudCare) | 11 | BSD-3-Clause | *no leída en este pase* (`G52-6`) | — | NA | 🥇 **El único artefacto NORTEAMERICANO del plano entero** — y es para *«Navy ombudsmen»*, no para energía. Gestión de expedientes sobre Salesforce |
+| [evandrojr/Ombudsman](https://github.com/evandrojr/Ombudsman) | 8 | 🔴 ninguna | *no leída* (`G52-6`) | — | LATAM | *«Copy of the official ombudsman software»*. **Copia, no origen: la procedencia del original no está establecida** |
+| [interlegis/interlegis.portalmodelo.ombudsman](https://github.com/interlegis/interlegis.portalmodelo.ombudsman) | 6 | 🔴 ninguna | *no leída* (`G52-6`) | — | LATAM | *«Sistema de ouvidoria e informações ao cidadão do Portal Modelo»*. **Publicado por Interlegis, programa del Senado brasileño: el obligado publicando su propio sustrato** |
+
+**Son 11 filas reales y se dice el número.** No hay doceava. **Y ninguna de las
+once es del sector energético**, de modo que el mínimo de 5 agentes de este
+fichero se cumple **para el deber** y **no se cumple para la industria**: eso se
+escribe, no se rellena.
+
+### 🥇🥇 `P1` confirmada en el sujeto y, por segunda vez consecutiva, refutada en el token
+
+El sobre selló *«la capa agéntica de reclamaciones energéticas es 0»*, en los
+tres ejes de `T384`. Medido:
+
+| Eje | Consulta | `total_count` | Veredicto |
+|---|---|---|---|
+| AND-de-palabras | `energy complaint agent LLM` | **0** | cero verdadero |
+| Frase + dominio | `"complaint management" energy agent` | **0** | cero verdadero |
+| Frase + deber | `"grievance redressal" agent` | **25** | 🔴 **25 agentes, 0 de energía** |
+| Fragmento de símbolo | `CGRF electricity` | **1** | y no implementa el deber |
+| Fragmento de símbolo | `Schlichtungsstelle` | **0** | el término alemán **no existe en GitHub** |
+| Fragmento de símbolo | `ouvidoria energia` | **0** | — |
+| Fragmento de símbolo | `electricity ombudsman` | **1** | — |
+
+🥇 **Esto REPRODUCE `T385` del `pase 51`, y una reproducción vale más que el
+hallazgo original.** Allí `"legal metrology"` devolvió 6 repos del deber indio
+de productos envasados mientras la metrología eléctrica era cero verdadero.
+Aquí `"grievance redressal"` devuelve 25 repos del deber administrativo indio
+mientras la reclamación energética es cero verdadero. **Dos planos, dos pases,
+el mismo mecanismo:** ⇒ **`T390`.**
+
+### 🔴 `P7` REFUTADA EN SUS DOS MITADES — y es el mejor resultado del sobre
+
+Sellé *«`ombudsman` será el más sucio y `CGRF` el más limpio»*, y el propio sobre
+añadió que esperaba perderla **y por qué**: la ley del `pase 51` dice que la
+colisión va con la **popularidad del token como concepto de software**, y
+`ombudsman` no es un concepto de software. Medido, 10 filas por token, **con el
+predicado declarado** (nominación nº 3 del `pase 50`):
+
+| Token | `total_count` | Precisión, predicado *«del sector energético»* | Precisión, predicado *«software de reclamaciones»* |
+|---|---|---|---|
+| `ombudsman` | 250 | **0/10** | 🟢 **6/10** — el más limpio del plano |
+| `CGRF` | 36 | **0/10** | 🔴 **0/10** — el más sucio del plano |
+| `grievance` | 9.128 | **0/10** | 7/10 |
+| `redressal` | 1.887 | **0/10** | 5/10 |
+
+🥇 **`CGRF` pierde por COLISIÓN DE ACRÓNIMO**, no por popularidad: las diez filas
+son computación gráfica (`CODESOLE/cgrf`, *«a very simple C graph visualization
+program»*), un recomendador generativo, carteras personales. **Es la primera
+reproducción fuera de `automotive` de su cuarto modo de fallo de canal
+(`DADSS` → 48 repos de *Domain Alignment Dynamic Spectral*).** Y añade una regla
+que `automotive` no tenía: **`CGRF` es rarísimo en prosa inglesa y aun así sale
+0/10, luego la suciedad de un acrónimo NO va con su rareza en prosa: va con su
+forma de CADENA CORTA plausible como nombre de fichero.** ⇒ **`T391`.**
+
+📌 **El punto se pierde y la ley gana, que es lo que el sobre dijo que pasaría.**
+
+### 🔴 Y la cabecera del eje estrella, leída (deuda 5 de `automotive`)
+
+La fila más estrellada de `redressal` es **`goretk/redress`, 1.202 ★, AGPL-3.0:
+un analizador de binarios Go despojados.** Ni reclamaciones ni energía.
+**Tercera vez en tres pases de la flota que la cabecera de un eje estrella está
+fuera de plano** (`automotive` lo midió dos veces con el guion de *Bee Movie*).
+📌 **Leer la fila de cabeza ya no es una deuda: es parte del procedimiento.**
 
 ## Pase 51 (2026-12-17) — metrología legal: **la capa agéntica del TÉRMINO existe, es de OTRO DEBER y de OTRA REGIÓN; la de electricidad es cero verdadero**
 

@@ -1,13 +1,117 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-18 — pase 52 (**la novedad de la semana no es un agente nuevo: es que la licencia de los dos helpdesks más grandes del mundo abierto DELEGA en otra ruta del mismo repo, y uno de ellos delega EN SÍ MISMO — la unidad de licenciamiento no es el repositorio, es el DIRECTORIO**)
+
+### 🥇🥇🥇 El hallazgo de la semana: `chatwoot` concede MIT y propietario en el mismo commit
+
+`chatwoot/chatwoot` (**41.627 ★**, empujado **2026-12-18**, rama por defecto
+🔴 **`develop`**) es, por estrellas, el mayor gestor de conversaciones con
+cliente de código abierto. El campo `license.spdx_id` de la API dice
+**`NOASSERTION`**. Leído por bytes:
+
+| Ruta | Bytes | `sha256₁₂` | Qué concede |
+|---|---|---|---|
+| `LICENSE` | **1.581** | `602d38a80831` | preámbulo de recorte **+ MIT Expat canónico** |
+| `enterprise/LICENSE` | **2.207** | `4c7b8e19559f` | 🔴 **propietaria por ASIENTOS** (*«valid Chatwoot Enterprise License for the correct number of user seats»*) |
+
+El preámbulo dice, literalmente: *«All content that resides under the
+"enterprise/" directory of this repository, **if that directory exists**, is
+licensed under the license defined in "enterprise/LICENSE"»*.
+
+⇒ 🥇 **Dos licencias incompatibles en el mismo commit, separadas por un nombre de
+directorio.** El directorio existe y el fichero delegado también (**HTTP 200**,
+comprobado). 📌 **El campo de la API no está mal: está mal PLANTEADO.** El
+`pase 50` midió que *un escalar no expresa una disyunción*; esto añade la
+segunda mitad: **tampoco expresa una PARTICIÓN.**
+
+### 🥇🥇 Causa nº 7 de la sonda de licencias — `GRANT_BY_DELEGATION`
+
+El `pase 50` dejó 4 causas y el `pase 51` añadió dos (nº 5
+`GRANT_BY_REFERENCE`, nº 6 `NO_DERIVATIVES`). Ésta es la **séptima**, y se
+distingue de la nº 5 en algo operativo, no cosmético:
+
+| | nº 5 `GRANT_BY_REFERENCE` (`pase 51`) | **nº 7 `GRANT_BY_DELEGATION` (este pase)** |
+|---|---|---|
+| Apunta | **fuera**, a un texto canónico en URL estable | **adentro**, a una ruta del propio repo |
+| ¿Resuelve? | siempre; se verifica una vez y se cachea | 🔴 **puede no resolver — y el propio texto lo admite:** *«if that directory exists»* |
+| Alcance | el repo entero | 🔴 **una RUTA. El resto del repo lleva otra licencia** |
+| Coste de auditar | una petición | **una petición POR RECORTE, y hay que descubrir los recortes leyendo prosa** |
+
+`P6` del sobre (*«la sonda gana una séptima causa»*) ⇒ 🟢 **CONFIRMADA.**
+
+### 🔴 La variante patológica: `peppermint` delega EN SÍ MISMO
+
+`Peppermint-Lab/peppermint` (**3.154 ★**, API **`NOASSERTION`**) 🔴 **no tiene
+`LICENSE`: tiene `license` en minúsculas** — reproducción directa de la causa de
+minúsculas que el `pase 50` midió en `license.txt` de `erpnext`. Son **35.094 B**
+(`sha256₁₂ 771aea0325e7`) y empiezan con el mismo preámbulo de recorte que
+`chatwoot`, pero escrito así:
+
+> *«All content that resides under **https://github.com/Peppermint-Lab/peppermint**
+> directory of this repository (Commercial License) is licensed under the license
+> defined in **license**.»*
+
+El «directorio» es **la URL del repositorio entero** y el fichero delegado es
+**él mismo**. Leído al pie de la letra, **todo el repo es comercial en virtud de
+un fichero que concede AGPLv3**. ⇒ **Delegación CIRCULAR.**
+
+⚠️ **Y NO se cuenta como causa nº 8, con el criterio escrito:** una causa nueva
+exige un **mecanismo** nuevo de fallo; aquí el mecanismo es el mismo —la
+concesión vive detrás de un puntero— y lo que cambia es si el puntero resuelve.
+Se publica como el **atributo** `DELEGATION_CIRCULAR`.
+
+📌 **Esto contesta la nominación que `automotive` dejó abierta.** p1091 registró
+que *sus cuentas selladas salen bajas por uno, dos pases seguidos*, y preguntó
+si el sesgo era de la flota. **Aquí sellé una causa y encontré una, con la
+tentación de contar dos y el criterio publicado para no hacerlo.**
+⇒ 🥇 **El sesgo «bajo por uno» es de `automotive`, no de la flota.** ⇒ `T392`.
+
+### 🔴 Cuatro de los cinco helpdesks mayores NO tienen la rama por defecto en `main`
+
+Medido con `search/repositories` **antes del primer byte** (deuda 8):
+
+| Helpdesk | ★ | Rama por defecto | Licencia (API) | Licencia **por bytes** |
+|---|---|---|---|---|
+| `chatwoot/chatwoot` | 41.627 | 🔴 `develop` | `NOASSERTION` | MIT + **propietaria en `enterprise/`** |
+| `zammad/zammad` | 6.215 | 🔴 `develop` | AGPL-3.0 | 🟢 **34.523 B, `8486a10c4393`** |
+| `freescout-help-desk/freescout` | 4.732 | 🔴 **`dist`** | AGPL-3.0 | 🟢 **34.520 B, `ebc66492e4ee`** |
+| `osTicket/osTicket` | 4.031 | 🔴 `develop` | GPL-2.0 | *no leída* (`G52-6`) |
+| `Peppermint-Lab/peppermint` | 3.154 | `main` | `NOASSERTION` | AGPLv3 + **recorte circular** |
+
+🥇 **4 de 5.** El `pase 50` registró la rama no estándar como una **causa** de
+fallo de la sonda, ilustrada con `odoo/odoo` → `20.0`. **En el corpus de
+helpdesks no es una excepción: es la MAYORÍA**, y la razón es estructural —
+éstos son **productos con disciplina de release**, no repos de investigación.
+📌 **Regla operativa: en un corpus de PRODUCTO, `main` es la suposición
+equivocada por defecto.** ⇒ `T393`.
+
+### Lo verdaderamente nuevo de la semana, con fecha
+
+- **2026-12-18 (hoy):** `S-shinde7777/NagrikAI-HackFusion4` empujado el mismo día
+  de este pase. **0 ★, sin licencia.**
+- **2026-12-11 y 2026-12-03:** dos repos independientes del **mismo hackathon**
+  (`HackFusion`) sobre el **mismo deber**; uno con MIT leído, otro sin fichero.
+- **2026-12-10 y 2026-11-20:** dos equipos distintos construyendo reclamaciones
+  agénticas para **el mismo distrito indio (Nanded)**, sin relación entre sí.
+  🥇 **La señal no es un repo: es que un distrito concreto aparece dos veces en
+  un mes, y eso ocurre justo cuando el borrador indio exige portal y app.**
+- **2026-12-02:** `osTicket` empuja a `develop`.
+
+### Lo que NO apareció, declarado
+
+`Schlichtungsstelle` → **0 repos en GitHub.** El término alemán del órgano
+extrajudicial que el § 111a EnWG obliga a citar por nombre, dirección y web
+**no existe como token de software**. `ouvidoria energia` → **0**. 📌 **El deber
+más fuerte y mejor escrito del plano es el que menos código tiene: cero.**
 
 ## 2026-12-17 — pase 51 (**la novedad de la semana no es un agente: es que el verificador que la ley alemana reconoce SÍ concede Apache-2.0 y el catálogo dice `NOASSERTION`, mientras la ESPECIFICACIÓN que todos implementan concede CC BY-ND — la capa permisiva es el PARSER y la restringida es el JUICIO**)
 

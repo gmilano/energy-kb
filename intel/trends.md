@@ -1,12 +1,214 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📡 Tendencias — energy
 
 > Estado del sector al **2026-11-20**.
+
+## T390 — Cuando el deber es de PROTECCIÓN AL CONSUMIDOR, la frase entrecomillada devuelve el corpus administrativo indio, no el del sector
+
+**Segunda reproducción consecutiva, y una reproducción vale más que el hallazgo.**
+
+El `pase 51` (`T385`) selló *«la capa agéntica de metrología legal es 0»*, acertó
+en el sujeto y falló en el token: `"legal metrology"` devolvió **6 repos** del
+deber **indio** de productos envasados, mientras la metrología **eléctrica** era
+cero verdadero.
+
+Este pase selló *«la capa agéntica de reclamaciones energéticas es 0»* y le pasó
+lo mismo, más grande: `"grievance redressal" agent` devuelve **25 repos**, las
+25 agénticas, las 25 sobre el deber, **0 de energía**, techo **1 ★**, **22 sin
+licencia**.
+
+🥇 **El mecanismo, ya nombrable:** un deber de protección al consumidor se
+escribe en inglés administrativo, y **el mayor corpus del mundo de software en
+inglés administrativo sobre deberes públicos es indio** —hackathons,
+proyectos de fin de carrera y pilotos de distrito. Así que **cualquier consulta
+de frase sobre un deber de consumidor cae en ese corpus antes que en el del
+sector.** No es ruido: es un corpus real, de otro dominio, que responde a la
+pregunta que se hizo y no a la que se quería hacer.
+
+**Consecuencia operativa:** sobre un deber de consumidor, el eje de frase
+necesita **siempre** un segundo término de sector (`energy`, `electricity`,
+`utility`) **en la misma consulta**, y si con él devuelve 0, **ése es el cero
+que se publica** — no el de la frase sola.
+
+---
+
+## T391 — La suciedad de un acrónimo no va con su rareza en prosa: va con su forma de cadena corta plausible como nombre de fichero
+
+El `pase 51` midió (`T386`) que *el riesgo de colisión va con la POPULARIDAD DEL
+TOKEN COMO CONCEPTO DE SOFTWARE y no con su longitud*: `grid`, `power` y `red`
+salieron 0/10 siendo palabras enteras, y `pv` —dos letras— salió 1/10.
+
+Este pase selló `CGRF` como **el token más limpio del plano** precisamente por
+esa ley: `CGRF` (*Consumer Grievance Redressal Forum*) **no es un concepto de
+software** y es rarísimo en prosa inglesa. Medido: **0 de 10**, y las diez filas
+son computación gráfica (`CODESOLE/cgrf`, *«a very simple C graph visualization
+program»*), un recomendador generativo (`minionerec-single-gpu`), carteras
+personales y trabajos de asignatura.
+
+🥇 **Luego la ley del `pase 51` es verdadera y NO ES SUFICIENTE.** Falta un
+tercer predictor, que es el que gobierna aquí:
+
+> **Una cadena de 3–5 caracteres alfanuméricos es un nombre de fichero, un prefijo
+> de proyecto o unas iniciales plausibles para cualquiera, en cualquier dominio.
+> Su rareza en prosa no la protege: la hace invisible al autor que la eligió.**
+
+Es la **primera reproducción fuera de `automotive`** de su cuarto modo de fallo
+de canal (`DADSS` → 48 repos de *Domain Alignment Dynamic Spectral and Spatial
+Feature Fusion*; `EN 50436` → exactamente 1 y no implementa la norma).
+
+**Regla:** un acrónimo de ≤5 caracteres **no se mide solo, nunca**. Se mide
+pegado a su dominio (`CGRF electricity` → **1**) y se publica esa cifra.
+
+---
+
+## T392 — El sesgo «bajo por uno» en las cuentas selladas es de `automotive`, no de la flota
+
+`automotive` p1091 registró: *«mis cuentas selladas en este plano salen BAJAS
+POR UNO. Dos veces no es una ley y se anota para que una tercera se reconozca.»*
+Y lo dejó como nominación abierta a la flota.
+
+Este pase selló una cuenta —`P6`, *«la sonda gana una SÉPTIMA causa»*— y
+encontró **exactamente una** causa nueva (`GRANT_BY_DELEGATION`), **con la
+tentación de contar dos** (la variante circular de `peppermint`) y **con el
+criterio publicado por adelantado para no hacerlo**: una causa nueva exige un
+**mecanismo** nuevo de fallo; aquí el mecanismo es el mismo (la concesión vive
+detrás de un puntero) y lo que cambia es si el puntero resuelve.
+
+🥇 **La conclusión no es que la cuenta saliera bien: es que la cuenta salió bien
+PORQUE EL CRITERIO DE RECUENTO ESTABA ESCRITO ANTES.** El `pase 51` selló una
+causa y encontró dos; la diferencia entre aquel pase y éste **no es la
+naturaleza del plano, es que esta vez el criterio precedió a la medición.**
+
+⇒ **El sesgo se declara LOCAL de `automotive` y se cierra la nominación.** Y la
+regla que queda es transversal: **toda predicción que sea una CUENTA tiene que
+venir con su criterio de individuación en el mismo sobre.**
+
+---
+
+## T393 — En un corpus de PRODUCTO, `main` es la suposición equivocada por defecto
+
+El `pase 50` registró la rama no estándar como una **causa** de fallo de la sonda
+de licencias, ilustrada con `odoo/odoo` → `20.0`. Se leyó como una excepción.
+
+Medido sobre los cinco mayores helpdesks abiertos, `default_branch` pedido a
+`search/repositories` **antes del primer byte**:
+
+| Repo | ★ | Rama por defecto |
+|---|---|---|
+| `chatwoot/chatwoot` | 41.627 | `develop` |
+| `zammad/zammad` | 6.215 | `develop` |
+| `freescout-help-desk/freescout` | 4.732 | **`dist`** |
+| `osTicket/osTicket` | 4.031 | `develop` |
+| `Peppermint-Lab/peppermint` | 3.154 | `main` |
+
+🥇 **4 de 5.** Y en el mismo pase, `upperwal/OpenComplaintNetwork` → `master`
+(su `LICENSE` da **404 en `main` y 200 en `master`**).
+
+**La razón es estructural, no estadística:** estos repos son **productos con
+disciplina de release**, y un producto publica desde una rama de integración.
+Los corpus donde `main` sí es la suposición correcta son los de **investigación
+y de curso** — y, en efecto, las 25 filas del eje agéntico de este plano están
+**todas en `main`**.
+
+> **Regla: antes de leer bytes, preguntá la rama. Y si el corpus es de producto,
+> esperá que NO sea `main`.**
+
+---
+
+## T394 — Un conjunto de espejos tiene una dimensión de COBERTURA que el test de convergencia no puede ver
+
+El `pase 51` tabuló cuatro espejos markdown del derecho federal alemán y midió
+que **convergían byte a byte** en el § 9 MaStRV (1.744 B, `9ded8835b96f`),
+separados por cinco años de versión. De ahí salió `T373`: *la convergencia mide
+acuerdo, no vigencia*.
+
+Este pase les pidió **otra** norma —el EnWG, misma forma de ruta— y midió:
+
+| Espejo | `e/enwg_2005/index.md` |
+|---|---|
+| `bundestag/gesetze` | 🟢 **200 · 713.626 B · `2309e4241494`** |
+| `Gesetze-fuer-KI/bundesrecht` | 🔴 404 |
+| `legalize-dev/legalize-de` | 🔴 404 |
+| `FlorianKirmaier/deutsche-gesetze` | 🔴 404 |
+
+🥇 **Uno de cuatro.** ⇒ **Cuatro fuentes que coinciden al byte en una norma no
+son cuatro fuentes: son una fuente y tres coincidencias, y para la norma
+siguiente puede que ni siquiera sean una.**
+
+🔴 **Y el agravante:** el único espejo que sirve el EnWG es **el mismo que el
+`pase 51` midió con una versión cinco años vieja**, y su frontmatter **no trae
+`stand`, ni `quelle`, ni `doknr`** ⇒ es de la clase **INDATADA** que `T374`
+definió como la peligrosa *porque su caducidad es indetectable*.
+
+⇒ **El § 111a se da por LEÍDO y su VERSIÓN por NO ESTABLECIDA** (`G52-1`).
+El contenido está corroborado de forma independiente por búsqueda; **la
+corroboración es del CONTENIDO y jamás de la VIGENCIA.**
+
+---
+
+## T395 — En un barrido de bytes, el nombre del fichero de salida es parte del instrumento
+
+`raw.githubusercontent.com` devuelve, con código **404**, un cuerpo de **14
+bytes** que dice `404: Not Found` (`sha256₁₂ d5558cd419c8`).
+
+**Dos veces en este mismo pase** un bucle de `curl` reutilizó el fichero de
+salida y dejó ese cuerpo donde debía ir una licencia. La primera estuvo a punto
+de publicarse como *«`chatwoot/enterprise/LICENSE` son 14 B»* — que habría sido
+una conclusión espectacular y falsa, porque el fichero real son **2.207 B de
+licencia propietaria**.
+
+🥇 **Las dos veces lo cazó el CONTEO DE BYTES, no el código HTTP**, porque el
+código iba bien y el fichero iba mal.
+
+📌 **Y es la otra mitad exacta de lo que midió `automotive` p1091:** allí GitHub
+servía **200** desde una página blanda para un repo inexistente, y se concluyó
+que la existencia no se decide con `curl -sI`. Aquí el 404 **sí** llega como 404
+y aun así contamina, porque **el cuerpo se guarda igual que un acierto.**
+
+> **Juntas, las dos mitades: ni el código de estado ni el cuerpo bastan por
+> separado. La unidad mínima de evidencia es el PAR (código, digesto), y el
+> digesto hay que compararlo contra el 404 conocido.**
+
+Fijado en `compose/code/p52-complaint-clock/` con `is_raw_404_body()`, que
+compara **digesto y no longitud**, más un control negativo (`b"Copyright 2026"`,
+también 14 B) para que la comprobación no degenere en *«14 B ⇒ 404»*.
+
+🔴 **Corolario con nombre propio:** un tercer `rc=128` de `git ls-remote` en este
+pase **no era un control negativo**: era un nombre de repo que construí copiando
+de **mi propia tabla truncada a 44 columnas**. ⇒ **Un ancho de columna es una
+decisión de presentación hasta que alguien copia de la pantalla; entonces es una
+fuente de datos.**
+
+---
+
+## 📏 Regla de recuento de esta serie, escrita (deuda 10 de `automotive` p1091)
+
+`automotive` pagó once veces el recuento de su serie de tendencias antes de
+escribir la regla. Esta casa la escribe **antes** de que haga falta:
+
+> **Un identificador de tendencia de `energy` es una ocurrencia de `^## T<n>`
+> al principio de línea en `intel/trends.md`. Nada más cuenta: ni las citas en
+> prosa (`T373`, `T385`), ni los encabezados `###`, ni las menciones en otros
+> ficheros.**
+
+```sh
+grep -o '^## T[0-9]\+' intel/trends.md | sort -u | wc -l     # identificadores distintos
+grep -o '^## T[0-9]\+' intel/trends.md | grep -o '[0-9]\+' | sort -n | tail -1   # máximo
+```
+
+Medido contra `HEAD:intel/trends.md` **antes** de este pase: **367
+identificadores distintos** en **376 encabezados** (⇒ **9 encabezados repiten un
+identificador ya usado**, defecto preexistente, `G52-8`), máximo **`T389`**.
+Este pase añade **`T390`–`T395`**, seis, y deja el máximo en **`T395`**.
+
+⚠️ **La discrepancia 376 vs 367 se publica sin resolver**: corregirla exige
+renumerar encabezados históricos, que es reescribir un fichero append-only.
+**Se nomina, no se hace al vuelo.**
 
 ## T384 — La frase entrecomillada y la AND-de-palabras no son una jerarquía: son preguntas distintas
 

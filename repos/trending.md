@@ -1,13 +1,109 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-18 — pase 52 (**el canal vuelve a decir «no indexado» donde `raw` sirve 200, y esta vez el fichero invisible es la LEY ENTERA; y los cuatro espejos que el `pase 51` midió convergiendo byte a byte resultan NO SER INTERCAMBIABLES: sólo uno de cuatro lleva el EnWG**)
+
+### 🥇🥇🥇 Tercera reproducción de «indexado ≠ presente», y la pieza invisible es la norma
+
+`search/code` devolvió **`total_count: 0`** para
+`repo:bundestag/gesetze filename:index.md path:e/enwg` y para
+`repo:bundestag/gesetze EnWG Verbraucherbeschwerden`, **en el mismo minuto** en
+que `raw.githubusercontent.com` sirvió
+`bundestag/gesetze/master/e/enwg_2005/index.md` con **HTTP 200**, **713.626 B**,
+`sha256₁₂ 2309e4241494`.
+
+| Canal | Qué contestó |
+|---|---|
+| `search/code` (2 consultas) | **0 / 0** |
+| `raw.githubusercontent.com` | 🟢 **200, 713.626 B** |
+| `gh api repos/<tercero>` | 🔴 **403** — *«GitHub access to this repository is not enabled for this session»* (**15.ª vez**) |
+| `gh api search/repositories` | 🟢 funciona, incluido el calificador `repo:` |
+
+📌 **La vuelta de tuerca operativa:** como `gh api repos/...` está en 403 fuera
+de `gmilano/*`, **el único modo de leer `default_branch` y licencia de un tercero
+es `search/repositories` con `repo:<owner>/<name>`**, y ese atajo es el que ha
+sostenido todo este pase. **Se documenta como el camino, no como el apaño.**
+`p1086` de `education` lo midió primero, `automotive` lo reprodujo una vez, y
+ésta es la **tercera** y la primera en que el fichero que `search/code` no ve
+**es el texto legal del que depende el plano entero.**
+
+### 🥇🥇 Corrección a la tabla de espejos del `pase 51`: convergencia ≠ COBERTURA
+
+El `pase 51` tabuló cuatro espejos markdown del derecho federal alemán y midió
+que **convergían BYTE A BYTE** en el § 9 MaStRV (1.744 B, `9ded8835b96f`), de
+donde salió `T373`: *la convergencia mide acuerdo, no vigencia*. Este pase pidió
+a los cuatro **otra** norma, en la misma forma de ruta:
+
+| Espejo | `e/enwg_2005/index.md` |
+|---|---|
+| `bundestag/gesetze` | 🟢 **200 · 713.626 B · `2309e4241494`** |
+| `Gesetze-fuer-KI/bundesrecht` | 🔴 **404** |
+| `legalize-dev/legalize-de` | 🔴 **404** |
+| `FlorianKirmaier/deutsche-gesetze` | 🔴 **404** |
+
+🥇 **Uno de cuatro.** ⇒ **`T394`: un conjunto de espejos tiene una dimensión de
+COBERTURA que el test de convergencia no puede ver.** Cuatro fuentes que
+coinciden al byte en una norma no son cuatro fuentes: **son una fuente y tres
+coincidencias, y para la norma siguiente puede que ni siquiera sean una.**
+
+🔴 **Y el agravante, que es el hallazgo honesto del pase.** El único espejo que
+sirve el EnWG es **precisamente el que el `pase 51` midió con una versión CINCO
+AÑOS vieja del § 9 MaStRV** (`Art. 9a G v. 16.7.2021` frente a
+`Art. 1 V v. 8.10.2026` en los otros tres). Y su frontmatter trae `Title`,
+`jurabk`, `layout`, `origslug`, `slug` y un `Ausfertigungsdatum: 2005-07-07`,
+pero 🔴 **NO trae `stand`, NO trae `quelle`, NO trae `doknr`** ⇒ **es de la clase
+INDATADA que `T374` definió como la peligrosa, «porque su caducidad es
+indetectable».**
+
+⇒ **El texto del § 111a se da por LEÍDO y su VERSIÓN por NO ESTABLECIDA**
+(`G52-1`). El contenido sí está corroborado de forma independiente por búsqueda
+—cuatro semanas, Textform, deber de publicar en la propia web— pero **la
+corroboración es del CONTENIDO, nunca de la VIGENCIA**, y confundir las dos es
+exactamente lo que `T373` prohíbe.
+
+### 🔴 El cuerpo del 404 de `raw` entró dos veces en mi propio instrumento
+
+`raw.githubusercontent.com` devuelve, con código 404, un **cuerpo de 14 bytes**
+que dice `404: Not Found` (`sha256₁₂ d5558cd419c8`). **Dos veces en este pase un
+bucle de `curl` reutilizó el fichero de salida y dejó ese cuerpo donde debía ir
+una licencia**; la primera vez estuvo a punto de publicarse como *«`enterprise/LICENSE`
+son 14 B»*.
+
+🥇 **Las dos veces lo cazó el CONTEO DE BYTES, no el código HTTP** — porque el
+código iba bien y el fichero iba mal. Fijado en el arnés con digesto, no con
+longitud, y con control negativo (`b"Copyright 2026"` también mide 14 B) para
+que la comprobación no degenere en *«14 B ⇒ 404»*. ⇒ **`T395`: en un barrido de
+bytes, el nombre del fichero de salida es parte del instrumento, y un bucle que
+lo reutiliza no falla ruidosamente: falla en silencio y con HTTP 200.**
+
+📌 **Y es la otra mitad exacta de lo que midió `automotive` p1091**: allí GitHub
+servía **200** desde una página blanda para un repo inexistente, y la conclusión
+fue que la existencia no se decide con `curl -sI`. Aquí el 404 **sí** llega como
+404 y aun así contamina el resultado, porque **el cuerpo se guarda igual que un
+acierto.** Juntas: 🥇 **ni el código ni el cuerpo bastan por separado.**
+
+### Liveness, re-medida y no supuesta
+
+`git ls-remote` por **código de salida, sin tubería** (deuda 7): **10 de 10 vivos**,
+con **dos controles negativos** (`gmilano/this-repo-does-not-exist-p52`,
+`upperwal/NoSuchRepoP52`) en **rc=128** en el mismo barrido.
+
+🥇 **Y un tercer rc=128 que no era un control:** construí el nombre completo de
+`fuseai-fellowship/Sambodhan-…` **a partir de una tabla truncada a 44 columnas**
+por mi propio formateador, y `ls-remote` lo rechazó. El nombre real es
+`Sambodhan-AI-Powered-Grievance-Redressal-System-for-Local-Governance`, no
+`…-Grievance-Management-System`. ⇒ 📌 **Un ancho de columna es una decisión de
+presentación hasta el momento en que alguien copia de la pantalla; entonces es
+una fuente de datos.** `curl -sI` nunca habría cazado esto: habría pedido un
+nombre inventado y recibido una respuesta.
 
 ## 2026-12-17 — pase 51 (**la sonda de licencias gana sus causas nº 5 y nº 6 en el mismo plano y la misma organización, y apuntan en direcciones opuestas: una CITA la concesión y la otra la ESCONDE DENTRO del artefacto. El `pase 50` dijo que la sonda necesita un TERCER estado; hacen falta DOS más, y uno no es estado del repo sino del ENTREGABLE**)
 

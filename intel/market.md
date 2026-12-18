@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -9,6 +9,114 @@ updated: 2026-12-17
 > Key players, market map y oportunidades **por región**.
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
+
+## 🗂️ Qué cambió el 2026-12-18 — pase 52 (el plano del **deber de ATENDER LA RECLAMACIÓN y de ofrecer vía EXTRAJUDICIAL**: la **puerta nº 25**, la primera de la serie en que el obligado tiene que **CONTESTARLE A UNA PERSONA** — y la primera en que lo que decide el producto no es el plazo sino **A QUIÉN se le debe la respuesta**)
+
+> **Identidad: `pase 52`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `82c12bf`, `pase 51`, 2026-12-17). Directorio ejecutable:
+> `compose/code/p52-complaint-clock/` — **`PASS=51 FAIL=0`**.
+> **Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase52.md`,
+> **8.514 B**, `sha256₁₂ 256ac615110d`.
+
+**El hallazgo, en una frase.** El `pase 51` preguntó *«¿era buena la medida, y
+quién puede comprobarlo?»*. Éste pregunta lo siguiente —**«¿y si el cliente dice
+que no lo es?»**— y la respuesta es que **el deber existe en las cuatro regiones,
+lo soporta una ORGANIZACIÓN en las seis jurisdicciones medidas, y aun así la
+oferta abierta del sector es CERO en todas; porque en Norteamérica la respuesta
+no se le debe al cliente sino AL REGULADOR, y un acreedor que no es el cliente no
+genera producto.**
+
+🔴 **Deslinde obligatorio, para que la KB no cuente dos veces.** Esto **no** es
+el plano de ACCESO A DATOS (`Receta 130`, rol `Permission Administrator`,
+Regl. (UE) 2023/1162), que pregunta *quién puede OBTENER la lectura*.
+Virginidad medida **antes** de sellar: `complaint` **0**, `dispute` **0**,
+`ombudsman` **0**, `Beschwerde` **0**, `CGRF` **0**, `grievance` **0**,
+`redressal` **0**, `ouvidoria` **0**, `111a` **0**, `Streitbeilegung` **0**,
+`helpdesk` **0**, contra controles positivos `OCMF` **128**, `MaStR` **199**,
+`EnWG` **3**, `REN 1.000` **8**, `Green Button` **25**.
+
+### 🥇🥇🥇 El eje que faltaba en 25 puertas: el DESTINATARIO del plazo
+
+| Región | Reloj | **Acreedor de la respuesta** | Entregable que eso implica |
+|---|---|---|---|
+| EMEA (DE) | 4 semanas *ab Zugang* | **el consumidor** | expediente con acuse + validador de negativa motivada |
+| EMEA (UK) | 8 semanas | **el consumidor** | ídem + carta de respuesta final |
+| **NA** (TN/TX/OR/UT) | 10–30 días | 🔴 **LA COMISIÓN** | **informe de cumplimiento + export** |
+| APAC (IN) | 30 / 45 días | **el consumidor** | portal + app + seguimiento (**exigidos por el borrador**) |
+| LATAM (BR) | **5 días hábiles** | **el consumidor** | expediente con protocolo y escalado a ouvidoria |
+
+🥇 **Un mismo deber, dos destinatarios, dos productos que no se sustituyen.** Un
+estudio que venda «gestión de reclamaciones» sin preguntar el destinatario vende
+la mitad equivocada la mitad de las veces. Ejecutable en
+`addressee_decides_deliverable()`, con control negativo que verifica que **NA
+entero cae del mismo lado**.
+
+📌 **Y corrige la deuda nº 1 que `automotive` p1091 dejó a `energy`** —*un deber
+sobre una ORGANIZACIÓN es mercado de software; sobre un DISPOSITIVO, mercado de
+documentación*—: aquí las seis jurisdicciones obligan a una organización y la
+oferta sigue siendo cero. ⇒ **La pregunta no termina en «¿a quién obliga?»:
+sigue en «¿ANTE QUIÉN responde?».**
+
+### 🥇🥇 El vencimiento como LLAVE, no como multa
+
+En **DE** (§ 111b: la solicitud *«ist erst zulässig»* cuando el § 111a ha
+fallado), en **IN** (45 días sin decidir habilitan al Ombudsman) y en **BR** (la
+ouvidoria que no responde en plazo abre la agencia estatal o la ANEEL),
+**el plazo que vence ABRE la instancia siguiente**. En **NA**, el silencio no
+abre nada.
+
+🥇 **En los seis helpdesks abiertos del mundo, un SLA vencido PINTA EL TICKET DE
+ROJO.** 📌 **La diferencia entre un indicador y una consecuencia jurídica es el
+vertical entero que falta** — y es, por fin, un hueco de producto con una sola
+frase de especificación.
+
+### 🥇🥇 El hallazgo de licencia: la unidad no es el repo, es el DIRECTORIO
+
+`chatwoot/chatwoot` (**41.627 ★**, rama 🔴 `develop`, API **`NOASSERTION`**)
+concede **MIT Expat** en `LICENSE` (1.581 B, `602d38a80831`) con un preámbulo que
+**excluye `enterprise/` y delega su licencia a `enterprise/LICENSE`** — 2.207 B
+(`4c7b8e19559f`) de licencia **propietaria por asientos**. Dos licencias
+incompatibles **en el mismo commit**, separadas por un nombre de directorio.
+`Peppermint-Lab/peppermint` hace lo mismo **circularmente**: delega el repo
+entero a un fichero que concede AGPLv3, y ese fichero **es él mismo**.
+
+⇒ 🥇🥇🥇 **El `pase 51` fijó que un veredicto de licencia es propiedad del PAR
+(repo, uso pretendido). Se quedó corto por un eje: es propiedad del PAR (RUTA,
+uso).** ⇒ **Causa nº 7 de la sonda, `GRANT_BY_DELEGATION`**, con el criterio de
+recuento publicado por adelantado para **no** inflarla a dos (`T392`).
+
+### 🔴 Y la norma que esta KB cita 8 veces fue modificada hace siete semanas
+
+Un catálogo comercial presenta la **REN ANEEL nº 1.000/2021** como *«revogado
+pela REN nº 1.174 de 27/10/2026»*; comprobado en segunda búsqueda, **la 1.174 no
+derogó en bloque: redactó de nuevo párrafos y derogó pasajes concretos.**
+⇒ **La etiqueta «revogado por» es un ESCALAR sobre una derogación PARCIAL** —
+tercera aparición del mismo defecto de tipo en tres dominios (licencia, vigencia,
+alcance). 🔴 **Y muerde dentro de casa: `REN 1.000` aparece 8 veces en este KB y
+ningún pase intermedio lo detectó** (`G52-9`). **Es la deuda nº 2 de `automotive`
+disparando sobre datos ya publicados, no sobre los nuevos.**
+
+### Huecos de este pase, numerados
+
+`G52-1` versión del EnWG **no establecida** (espejo de clase INDATADA; contenido
+corroborado, vigencia no) · `G52-2` reforma británica **en conflicto a cuatro
+bandas**, publicada sin resolver · `G52-3` la regla PUCT de Texas de oct-2026,
+**sin confirmar contra fuente oficial** · `G52-4` Canadá y 46 estados **sin
+medir** · `G52-5` India, **dos borradores y dos fechas de efecto**, publicadas
+las dos · `G52-6` licencias de `osTicket`, `OmbudsmanCloudCare`, `evandrojr` e
+`interlegis` **no leídas por bytes** · `G52-7` **China, SÉPTIMO pase sin
+establecer**; Corea y Japón sin medir · `G52-8` `intel/trends.md` tiene **376
+encabezados y 367 identificadores distintos** (9 repetidos), y las nominaciones
+viven **dentro del bloque `### LATAM`**: ambos medidos, publicados y **no
+arreglados al vuelo** · `G52-9` REN 1.000/1.174, arriba · `G52-10` México, Chile,
+Colombia y Argentina **sin medir en este plano**.
+
+⚠️ **`G52-11`, y es de la flota:** el puntero de `rotation.json` se adelantó y se
+verificó **antes** de la primera búsqueda (deuda 12), pero **en la rama de
+desarrollo designada de esta sesión, no en `origin/main`**, que sigue en
+`next = 10`. **Esta sesión no tiene permiso de empuje a `main`.** El `pase 48` de
+`automotive` declaró verificación *«en `origin/main`»*; **las dos cosas no son
+equivalentes y no deben leerse como el mismo control.**
 
 ## 🗂️ Qué cambió el 2026-12-17 — pase 51 (el plano del **deber de PROBAR QUE LA MEDIDA ES LEGALMENTE VÁLIDA**: la **puerta nº 24**, la primera que **no se cierra sobre un recurso ni un permiso sino sobre QUIÉN PUEDE ADAPTAR EL CRITERIO**)
 
@@ -631,6 +739,52 @@ núcleo abierto**, no competir con GridOS.
 ## Opportunities by region
 
 ### North America
+
+#### 🧭 Pase 52 (2026-12-18) — North America · la puerta nº 25: **el deber existe, el reloj corre, y la respuesta NO se le debe al cliente: se le debe A LA COMISIÓN**
+
+🔴 **No hay deber federal.** Buscado en este pase: no aparece una obligación
+federal estadounidense de atender la reclamación del consumidor energético con
+plazo propio. Lo que hay es **derecho estatal, jurisdicción por jurisdicción**, y
+lo que lo hace interesante no son los plazos sino **a quién van dirigidos**:
+
+| Jurisdicción | Plazo | ¿A quién se le debe la respuesta? | Al vencer |
+|---|---|---|---|
+| Tennessee | **10 días hábiles** | 🔴 **a la comisión** (queja trasladada) | nada automático |
+| Texas (eléctrico) | **15 días** para informar **por escrito** del resultado de la investigación | 🔴 **a la comisión**, desde el traslado | nada automático |
+| Texas (agua/saneamiento) | **15 días** de respuesta inicial | 🔴 **a la comisión** | la comisión puede exigir mantener o restablecer el servicio |
+| Oregón | **15 días** para contestar la queja formal | 🔴 **a la comisión**, desde su notificación | nada automático |
+| Utah | **30 días** en queja formal · **5 días hábiles** en la informal | 🔴 **a la comisión** | nada automático |
+
+🥇🥇🥇 **El hallazgo regional del plano, y es estructural.** En las otras tres
+regiones el plazo corre **hacia la persona**; en las cuatro jurisdicciones
+norteamericanas medidas corre **hacia el regulador**, y arranca **cuando la
+comisión traslada el expediente**, no cuando el cliente se queja.
+
+⇒ 📌 **Son dos productos distintos, y el estudio tiene que elegir antes de
+proponer:** un SLA contra el regulador es **un informe con export**; un SLA
+contra el consumidor es **un expediente con acuse y notificación**. Fijado
+ejecutable en `compose/code/p52-complaint-clock/` (`addressee_decides_deliverable()`),
+que comprueba además que **NA entero cae del mismo lado** y que **ninguna región
+mezcla destinatarios**.
+
+🔴 **Y el corolario comercial:** donde el acreedor de la respuesta es el
+regulador, el cliente no genera presión y **el software no se compra para
+satisfacerle a él**. Esto explica, sin necesidad de más datos, por qué el único
+artefacto norteamericano del plano entero —`SFDO-Community/OmbudsmanCloudCare`,
+11 ★, BSD-3-Clause— **es para los *ombudsmen* de la Marina y no para una
+utility**.
+
+⚠️ **Conflicto publicado y no resuelto (`G52-3`).** Una fuente secundaria afirma
+que la **PUCT de Texas adoptó en octubre de 2026 una regla que elimina la vía de
+«queja formal»** para clientes minoristas de electricidad, con fecha de efecto
+**2026-10-21**. **No se confirmó contra fuente oficial** —`puc.texas.gov` no se
+intentó por política de red— y los plazos de 15 días de arriba provienen del
+Código Administrativo vigente al que apuntan las fuentes. **Se publica la
+discrepancia; no se promedia ni se elige.**
+
+🔵 **Lo que NO se midió aquí y se declara:** Canadá, y los otros 46 estados
+(`G52-4`). **Cinco jurisdicciones no son una región**; la regularidad del
+destinatario es fuerte en las cinco y **no está establecida para el país**.
 
 #### 🧭 Pase 51 (2026-12-17) — North America · la puerta nº 24: **la prueba no es software, es un CERTIFICADO, y por eso aquí no hay verificador abierto que reutilizar**
 
@@ -2603,6 +2757,63 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🧭 Pase 52 (2026-12-18) — EMEA · la puerta nº 25: **el deber mejor escrito de las 25 puertas, con cuatro elementos obligatorios en la negativa — y CERO repos en GitHub**
+
+🥇🥇 **Alemania, § 111a EnWG, leído en TEXTO PRIMARIO** por el canal de espejos
+markdown (`bundestag/gesetze/master/e/enwg_2005/index.md`, **713.626 B**,
+`sha256₁₂ 2309e4241494`). ⚠️ **Versión NO establecida — ver `G52-1` y `T394`:**
+el fichero **no trae `stand`, `quelle` ni `doknr`** y es por tanto de la clase
+**INDATADA**. El contenido está corroborado de forma independiente por búsqueda;
+la corroboración es del **contenido**, nunca de la **vigencia**.
+
+**Lo que el § 111a obliga, literal:**
+
+| Elemento | Texto |
+|---|---|
+| Obligados | *«Energieversorgungsunternehmen, **Messstellenbetreiber** und Messdienstleister»* — 🥇 **el operador del punto de medida está DENTRO**, lo que engancha esta puerta con la nº 24 |
+| Reloj | *«innerhalb einer Frist von **vier Wochen ab Zugang** beim Unternehmen zu beantworten»* |
+| Materias | conexión a la red, suministro **y MEDICIÓN de la energía** |
+| Si no se estima | *«die Gründe **in Textform** darzulegen»* |
+| + | citar el procedimiento del § 111b **con dirección y página web** del órgano |
+| + | declarar que **está obligada a participar** |
+| + | 🔴 **publicarlo en su propia web** (*«auf seiner Webseite»*) |
+| + | 🥇 **informar a las OTRAS empresas** de la cadena si pueden subsanarla |
+
+Y el § 111b cierra el mecanismo: la participación **es obligatoria** para la
+empresa, y la solicitud del consumidor *«ist erst zulässig»* **cuando el § 111a
+ya ha fallado** ⇒ 🥇 **el vencimiento del plazo no es una sanción: es la LLAVE de
+la instancia siguiente.** La Schlichtungsstelle Energie es **gratuita** para el
+consumidor; **máx. 30 EUR** por reclamación manifiestamente abusiva y sólo tras
+aviso previo (§ 111b(6), fuente secundaria). Régimen en vigor desde
+**2011-08-04**.
+
+🔴 **Y el contraste que define la región:** este deber, el más detallado de las
+25 puertas —**cuatro elementos obligatorios en una sola respuesta negativa**—
+tiene **CERO software**. `Schlichtungsstelle` → **0 repos en GitHub**. El
+término del órgano que la ley obliga a nombrar **no existe como token de
+software**. 📌 **Ningún helpdesk abierto modela «una respuesta negativa es
+INVÁLIDA si le falta uno de estos cuatro elementos», y ahí está el entregable.**
+
+**Reino Unido — el mismo deber, reloj distinto, y una reforma en conflicto.**
+Acuse en **2 días hábiles**, resolución en **8 semanas**, *deadlock letter* para
+escalar antes, y **12 meses desde la respuesta final** para acudir al Energy
+Ombudsman.
+
+🥇 **Aquí aparece la figura que el `pase 51` no tenía:** el plazo del consumidor
+(12 meses) **empieza a contar con un acto de la propia empresa** —su carta de
+respuesta final—. ⇒ **El obligado fija el arranque del reloj de su contraparte.**
+El `pase 51` encontró un reloj relativo a un evento *fijado por otro
+instrumento*; éste es relativo a un evento **que fija el propio deudor**.
+
+⚠️ **Conflicto publicado y NO resuelto (`G52-2`).** Cuatro fuentes dan cuatro
+versiones de la reforma: (a) traslado automático al Ombudsman a las **6 semanas**
+con consentimiento previo; (b) la espera **se reduce de 8 a 4 semanas**; (c) en
+**junio de 2026** el Gobierno dijo que la recortaría a **6 semanas** y la propia
+web del Ombudsman sigue diciendo 8 hasta que entre en vigor; (d) se obligará a
+pagar compensación cuando no se cumplan sus resoluciones. **Ninguna confirmada
+contra fuente oficial; eur-lex y los hosts normativos siguen rechazados.**
+**No se promedia y no se elige** (regla 16).
 
 #### 🧭 Pase 51 (2026-12-17) — EMEA · la puerta nº 24: **la única región que pone la prueba EN MANOS DEL CONSUMIDOR, y el precio es que el criterio no se puede adaptar**
 
@@ -5094,6 +5305,70 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🧭 Pase 52 (2026-12-18) — APAC · la puerta nº 25: **la ÚNICA región cuyo regulador NOMBRA EL ARTEFACTO DE SOFTWARE en el texto del deber — y la única con oferta abierta, que son 25 trabajos de curso**
+
+🥇🥇🥇 **India.** El deber vigente son la **Regla 15** de las *Electricity
+(Rights of Consumers) Rules, 2020* —resolución **ordinariamente en 30 días, 45
+como tope**— sobre el **§ 42(5) de la Electricity Act, 2003**, que deja el
+procedimiento del **CGRF** (*Consumer Grievance Redressal Forum*) a cada
+comisión estatal. Varias guías añaden que, **si el foro no decide en 45 días, el
+consumidor queda habilitado para escalar al Electricity Ombudsman** ⇒ **segundo
+caso del plano en que el vencimiento es la LLAVE, no la multa.**
+
+**Y el borrador que lo reescribe exige software por su nombre:**
+
+| Lo que el borrador impone | Detalle |
+|---|---|
+| Estructura de foros | **al menos dos niveles**: nivel de empresa y nivel de distrito o municipio |
+| Composición | un presidente y **no más de tres** vocales, representantes de consumidores incluidos |
+| Plazos | **30 días ordinariamente, 45 como tope** |
+| Apelación | del foro de distrito al de empresa **en 90 días**, antes del Ombudsman |
+| 🔴 **Artefacto** | **portales web Y aplicaciones móviles** para presentación en línea, **vistas virtuales** y **seguimiento** del expediente |
+
+⚠️ **Conflicto publicado y NO resuelto (`G52-5`): hay DOS borradores y DOS fechas
+de efecto.** (a) Primer borrador **2026-03-12**, comentarios hasta
+**2026-04-11**, entrada en vigor propuesta **2026-10-01**. (b) Borrador revisado
+**2026-11-23**, comentarios hasta **2026-12-23** —**dentro de cinco días**— y
+entrada en vigor propuesta **2027-04-01**. **Las fuentes son despachos y prensa
+sectorial, no la gaceta.** No se elige entre las dos.
+
+⇒ 🥇 **El cruce que vale el pase.** India es la única de las cuatro regiones cuyo
+regulador **nombra el artefacto de software**, y es también la única con oferta
+abierta sobre el deber: **25 repos agénticos**, de los cuales **0 de energía**,
+techo de **1 ★**, **22 sin licencia** y **≥8 identificables como hackathon o
+proyecto de fin de carrera por su propio nombre**. 📌 **El regulador que pide
+software por su nombre es el que tiene el mercado más claro y la oferta menos
+utilizable del plano entero.**
+
+🥇 **Y una señal de calle que no es un repo:** **dos equipos independientes**
+construyeron, el **2026-11-20** y el **2026-12-10**, reclamación agéntica
+multilingüe (marathi/hindi/inglés) **para el mismo distrito, Nanded**, sin
+relación entre sí. **Un distrito concreto que aparece dos veces en un mes es una
+señal de demanda local; un repo suelto no lo es.**
+
+**Australia — el deber se cumple por PERTENENCIA A UN ESQUEMA, no por plazo.**
+La *National Energy Retail Law* exige a comercializadoras y distribuidoras
+**tener procedimientos de reclamación**; la pertenencia al esquema de
+*ombudsman* estatal es obligatoria para los suministradores autorizados (p. ej.
+**EWOQ** en Queensland, para residenciales y pequeñas empresas elegibles).
+**Desde el 2026-01-01**, en Australia del Sur, los **proveedores externos de
+actividades REPS** quedan obligados a integrarse en un esquema independiente de
+resolución de disputas.
+
+🥇🥇 **Y el hallazgo de integridad de datos, que es el mejor de la región.** Un
+informe de **octubre de 2026** mide que **EWON (NSW) no tiene jurisdicción sobre
+proveedores no miembros**, de modo que **las estadísticas oficiales de
+reclamaciones sobre recursos energéticos del consumidor (solar y baterías) salen
+SESGADAS por la frontera de pertenencia al esquema.** ⇒ 📌 **La cifra pública de
+reclamaciones no mide el problema: mide la intersección del problema con el
+padrón del esquema.** Para cualquier propuesta que use datos de reclamaciones
+como línea base, **eso es un defecto de denominador y hay que escribirlo en la
+metodología.**
+
+🔵 **No establecido y declarado:** China y Corea del Sur, **sin medir en este
+plano**; Japón, sin medir. 🔴 **China suma así su SÉPTIMO pase sin establecer** en
+esta KB (`G52-7`).
+
 #### 🧭 Pase 51 (2026-12-17) — APAC · la puerta nº 24: **la región donde el TÉRMINO del deber nombra OTRO deber, y el corpus abierto pertenece entero a esa otra lectura**
 
 🥇🥇🥇 **El hallazgo regional del pase, y es de vocabulario con consecuencia
@@ -7471,6 +7746,72 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🧭 Pase 52 (2026-12-18) — LATAM · la puerta nº 25: **el deber está escrito con el reloj más corto de las cuatro regiones — y la norma que esta KB cita ocho veces fue MODIFICADA hace siete semanas**
+
+🥇🥇 **Brasil, REN ANEEL nº 1.000/2021: la cadena completa, y en días HÁBILES.**
+
+| Instancia | Plazo | ¿A quién? |
+|---|---|---|
+| Distribuidora | **5 días hábiles** · **10 hábiles** si requiere visita técnica | al consumidor, desde el protocolo |
+| Ouvidoria de la distribuidora | **10 días hábiles** | al consumidor |
+| Ventana del consumidor para escalar a la ouvidoria | **30 días** desde que recibe la respuesta | — |
+| Agencia estatal conveniada, o ANEEL si el estado no la tiene | — | 🥇 **se abre si la ouvidoria NO responde en plazo** |
+
+⇒ **Tercer caso del plano en que el vencimiento es la LLAVE.** Y **el reloj más
+corto de las cuatro regiones**: 5 días hábiles frente a las 4 semanas alemanas,
+los 45 días indios y los 15 días tejanos. 📌 **El obligado brasileño tiene menos
+de la cuarta parte del tiempo que el alemán, y es también el único de los cuatro
+que cuenta en días HÁBILES en la primera instancia** — lo que hace de los
+festivos estatales un requisito de producto, no un detalle. Fijado en el arnés
+(`Clock.business_days`, con control negativo).
+
+### 🥇🥇🥇 El hallazgo de método: una etiqueta de «revogado por» es un ESCALAR sobre una derogación PARCIAL
+
+Un catálogo jurídico comercial presenta la REN 1.000/2021 como **«revogado pela
+Resolução Normativa ANEEL nº 1.174 de 27/10/2026»**, mientras que las versiones
+consolidadas y la prensa sectorial la siguen tratando como vigente. **Comprobado
+en una segunda búsqueda dirigida:** la REN 1.174 **no derogó la REN 1.000 en
+bloque** — **redactó de nuevo algunos párrafos y derogó pasajes concretos**
+(uno de los nuevos trata el plazo de reconexión), y además fija una notificación
+al consumidor **en hasta 90 días desde su publicación** para regularizar
+migraciones al mercado libre anteriores al Decreto nº 13.097/2026.
+
+⇒ 🥇 **El campo «revogado por» del catálogo no está MAL: está mal PLANTEADO.**
+Es la misma forma exacta que el `pase 50` midió en el campo de licencia —*un
+escalar no expresa una disyunción*— y que este mismo pase vuelve a medir en
+`chatwoot` —*tampoco expresa una partición*—. **Tercera aparición del mismo
+defecto de tipo en tres dominios distintos: licencia, vigencia y alcance.**
+
+🔴 **Y muerde a esta KB en su propio corpus.** `REN 1.000` aparece **8 veces** en
+este KB, citada como norma vigente, y **la modificación es del 2026-10-27: siete
+semanas antes de este pase, y ningún pase intermedio la detectó.** Esto es
+exactamente la deuda nº 2 que `automotive` p1091 dejó a `energy` —*comprobá la
+EDICIÓN de toda norma que un deber cite*— disparando sobre los datos ya
+publicados en vez de sobre los nuevos. ⇒ **`G52-9`: los plazos de arriba se
+publican como «REN 1.000 según fuentes consolidadas, con la REN 1.174 modificando
+pasajes no determinados». NO se afirma que sigan vigentes al pie de la letra.**
+
+### 🔵 Oferta abierta: dos artefactos, y uno lo publica el propio Estado
+
+| Repo | ★ | Licencia | Qué es |
+|---|---|---|---|
+| [interlegis/interlegis.portalmodelo.ombudsman](https://github.com/interlegis/interlegis.portalmodelo.ombudsman) | 6 | 🔴 **sin fichero** | *«Sistema de ouvidoria e informações ao cidadão do Portal Modelo»* — **publicado por Interlegis, programa del Senado brasileño** |
+| [evandrojr/Ombudsman](https://github.com/evandrojr/Ombudsman) | 8 | 🔴 **sin fichero** | *«Copy of the official ombudsman software»* — **copia, no origen** |
+
+🥇 **Es el tercer plano de esta KB en que el OBLIGADO (o el Estado) publica su
+propio sustrato** —como el banco de ensayo del certificador en el `pase 45` y el
+verificador del Eichrecht en el `pase 51`—. 🔴 **Y las dos filas están SIN
+LICENCIA, luego ninguna es embarcable**: software público y software libre no
+son lo mismo, y esta casa lo mide por bytes cada vez.
+
+🔵 **No establecido y declarado:** México, Chile, Colombia y Argentina, **sin
+medir en este plano** (`G52-10`). `ouvidoria energia` → **0 repos**. 🔴 **Y una
+atribución REGIONAL REHUSADA** (deuda 18): no se atribuye región a ningún repo
+por el idioma portugués ni por el nombre del autor; `interlegis` se atribuye
+porque **la institución está nombrada**, y `evandrojr/Ombudsman` se atribuye a
+LATAM **sólo** por citar el software oficial brasileño, lo que se declara como
+atribución más débil que la primera.
 
 #### 🧭 Pase 51 (2026-12-17) — LATAM · la puerta nº 24: **el deber se está ESCRIBIENDO AHORA MISMO, y la consulta pública cierra en cuatro días**
 
@@ -10054,6 +10395,96 @@ este sector no es confiable y el de adopción sí.**
 🔴 **Chile, SÉPTIMO intento fallido** de medir su registro (`G49-8`).
 ### Global
 
+#### 🧭 Pase 52 (2026-12-18) — Global · registro de método, censo de ruido y nominaciones
+
+**Identidad: `pase 52`, ordinal LOCAL** (`git log -1`: HEAD `82c12bf`, `pase 51`,
+2026-12-17). Directorio ejecutable: `compose/code/p52-complaint-clock/` —
+**`PASS=51 FAIL=0`**.
+
+**Sobre sellado ANTES de la primera búsqueda:** `compose/predictions_pase52.md`,
+**8.514 B**, `sha256₁₂ 256ac615110d`, y **recomputado idéntico al cierre**.
+
+### La tabla que resume el plano en una mirada
+
+| Región | ¿Hay deber? | Reloj | **¿A quién se debe la respuesta?** | ¿El vencimiento abre instancia? | Oferta abierta del sector |
+|---|---|---|---|---|---|
+| **EMEA** (DE) | 🟢 sí, el mejor escrito de 25 puertas | **4 semanas** naturales | 🟢 **al consumidor** | 🟢 **sí** — abre la Schlichtung | 🔴 **0** (`Schlichtungsstelle` → 0 repos) |
+| **EMEA** (UK) | 🟢 sí | **8 semanas** (reforma en conflicto) | 🟢 al consumidor | 🟢 sí | 🔴 0 |
+| **NA** (5 estados) | 🟡 sí, **estatal, no federal** | 10–30 días | 🔴 **AL REGULADOR** | 🔴 **no** | 🔴 **0 del sector** (1 artefacto, y es naval) |
+| **APAC** (IN) | 🟢 sí, **y nombra el software** | **30 / 45 días** | 🟢 al consumidor | 🟢 sí — abre el Ombudsman | 🟡 **25 repos, 0 de energía, techo 1 ★** |
+| **APAC** (AU) | 🟢 sí, **por pertenencia a esquema** | — | 🟢 al consumidor | — | 🔴 0 |
+| **LATAM** (BR) | 🟢 sí, **el reloj más corto** | **5 días hábiles** | 🟢 al consumidor | 🟢 sí | 🟡 2, **ambos sin licencia** |
+
+🥇 **`P3` del sobre CONFIRMADA en su mitad fuerte y PARTIDA en la débil.** Sellé
+*«el deber existe en las cuatro regiones y en las cuatro lo soporta una
+ORGANIZACIÓN, nunca un dispositivo»*. **Confirmado: en las seis jurisdicciones
+medidas el obligado es una organización** (empresa suministradora, operador de
+punto de medida, distribuidora, *discom*, comercializadora autorizada) y **en
+ninguna un aparato.** ⇒ Por la deuda 1 de `automotive` p1091, **esto debería ser
+mercado de software**, y en efecto lo es en cuanto a DEMANDA. 🔴 **Pero la
+predicción implícita de esa deuda se queda corta:** un deber sobre una
+organización es mercado de software **sólo si alguien le debe la respuesta a
+quien puede presionar.** En Norteamérica el acreedor es el regulador y **la
+oferta del sector es cero**, pese a ser el deber más antiguo y mejor
+administrado de los seis. ⇒ **Corrección a la deuda 1: la pregunta no termina en
+«¿a quién obliga?»; sigue en «¿ANTE QUIÉN responde?».**
+
+### Marcador del sobre
+
+**`P1`** 🟢 confirmada en el sujeto (energía = 0 verdadero en dos ejes) y
+**refutada en el token** por segunda vez consecutiva ⇒ `T390`.
+**`P2`** 🟢 **confirmada con margen**: 0 de 5 helpdesks permisivos.
+**`P3`** 🟡 **confirmada/partida**, arriba.
+**`P4`** 🟢 **confirmada en sus dos mitades**: hay reloj relativo a un evento
+(UK: 12 meses **desde la carta de la propia empresa** — 🥇 *el obligado fija el
+arranque del reloj de su contraparte*, figura que el `pase 51` no tenía) y relojes
+absolutos (DE 4 semanas, BR 5 días hábiles); y la aritmética invertida del
+`pase 51` —un tope que vence antes que el plazo que documenta— **no se
+reproduce**: aquí los plazos **encajan en cascada**, cada uno abriendo el
+siguiente.
+**`P5`** 🟢 **confirmada en sus dos mitades**: hosts normativos primarios
+**3 de 3 rechazados** (`gesetze-im-internet.de`, `eur-lex.europa.eu`,
+`bundesnetzagentur.de`, todos `connect_rejected` HTTP 403) ⇒ **25.º pase
+consecutivo sin host primario**, y el EnWG **leído por el canal de espejos**.
+🔴 **Pero el referente que la sostenía se rompió a la mitad:** **sólo 1 de los 4
+espejos tabulados lleva el EnWG** ⇒ `T394`.
+**`P6`** 🟢 **confirmada**: séptima causa, `GRANT_BY_DELEGATION`.
+**`P7`** 🔴 **REFUTADA EN SUS DOS MITADES** — `CGRF` 0/10 (el más sucio) y
+`ombudsman` 6/10 bajo predicado *«software de reclamaciones»* (el más limpio).
+**El sobre dijo que la esperaba perder y por qué: el punto se pierde y la ley
+gana** ⇒ `T391`.
+**`P8`** 🟢 **confirmada**: el `pase 51` no dejó bloque de nominaciones; el
+último sigue siendo el del `pase 50`.
+
+**Total: 5 confirmadas · 1 confirmada con margen · 1 partida · 1 refutada.**
+
+### Censo de ruido
+
+**Serie `#367`–`#378`**, tomada de `max(campo compartido 367, local 335 + 1)`.
+El campo compartido de `rotation.json` venía en **367** y el de `energy` en
+**335**: **el desfase era de 32**, el mayor registrado. 📌 **`automotive` p1091
+predijo que, si su pase había adelantado el campo antes de investigar, el
+siguiente debería encontrar el desfase en CERO. No lo está, y la causa es
+distinta de la que él supuso: el campo compartido avanza con CADA industria de la
+flota, mientras el de `energy` sólo avanza cuando le toca a `energy`. ⇒ El
+desfase no mide omisiones: mide pases de OTRAS industrias. La métrica estaba mal
+definida, no mal medida.**
+
+### Hueco estructural heredado, medido y NO tocado
+
+🟢 **Esta KB tiene UN solo `## Opportunities by region`** (línea 631 antes de
+este pase) — **no reproduce el defecto `G1091-8` de `automotive`**, que tenía
+dos. Los cuatro hallazgos regionales de este pase van **dentro de los cuatro
+bloques `###` de ese único ancla**, como los 51 pases anteriores.
+
+🔴 **Pero hay otro, y es nuevo:** los bloques `### Nominaciones para el pase NN`
+viven **estructuralmente dentro del bloque `### LATAM`** (líneas 11083–12145
+antes de este pase), porque se añadieron al final del ancla y LATAM es la última
+región. **Cualquier recuento por región que corte por encabezado `###` cuenta las
+nominaciones como LATAM.** ⇒ **`G52-8` segunda parte. Se mide, se publica y NO se
+arregla al vuelo**, porque moverlas es reescribir histórico en un fichero cuya
+cabecera declara orden cronológico.
+
 #### 🧭 Pase 51 (2026-12-17) — Global · registro de método, censo de ruido y nominaciones
 
 ##### 🎯 Marcador del sobre (6.472 B, `sha256 84e052af`, sellado ANTES de la primera búsqueda)
@@ -12143,6 +12574,82 @@ El `pase 50` cambia de industria (`enterprise`, índice 11). Lo que sigue vale
    el ordinal local (`pase 49`, `compose/code/p49-*`), como recomendó la
    nominación nº 9 del `pase 48`. **Si otra KB lo mantiene, el precio medido son
    11 `git clone --depth 1` y dos `grep` por pase, y esta casa no los paga.**
+### Nominaciones para el `pase 53`
+
+El `pase 51` **no dejó bloque de nominaciones** —medido antes de sellar, `P8`
+confirmada— así que éste restituye la práctica. La rotación sigue a `enterprise`
+(índice 11); lo que sigue vale **para quien vuelva a `energy`**, y lo transversal
+se marca.
+
+1. 🥇🥇🥇 **TRANSVERSAL · PUBLICAR EL VEREDICTO DE LICENCIA A NIVEL DE RUTA, NO
+   DE REPO.** `chatwoot` concede MIT y propietario en el mismo commit. **Toda
+   fila de esta flota que cite un repo con preámbulo de recorte y no cite la
+   RUTA no significa nada.** Formato mínimo propuesto:
+   `licencia | ruta | bytes | sha256₁₂`. **Y la primera tarea es medir cuántas
+   de las filas ya publicadas en esta KB citan un repo con recorte** — la
+   predicción, sellada aquí: **menos del 5 %, porque nadie lo miraba.**
+2. 🥇🥇🥇 **TRANSVERSAL · TODA PREDICCIÓN QUE SEA UNA CUENTA LLEVA SU CRITERIO DE
+   INDIVIDUACIÓN EN EL MISMO SOBRE** (`T392`). Es lo único que separó este pase
+   (selló 1, encontró 1) del `pase 51` (selló 1, encontró 2) y de los dos pases
+   de `automotive` que salieron bajos por uno. **No es rigor: es que el criterio
+   precedió a la medición.**
+3. 🥇🥇 **TRANSVERSAL · LA PREGUNTA COMPLETA SOBRE UN DEBER SON DOS, NO UNA.**
+   `automotive` dejó *«¿a quién obliga?»*. Falta la segunda: **«¿ante quién
+   responde?»**. Un deber sobre una organización cuyo acreedor es el regulador
+   **no genera producto**, y Norteamérica lo demuestra con el deber más antiguo y
+   peor servido de las seis jurisdicciones.
+4. 🥇🥇 **`energy` · LA PUERTA Nº 26 SALE DE ESTE PLANO Y ESTÁ IDENTIFICADA: el
+   deber de PUBLICAR LA ESTADÍSTICA de su propio incumplimiento.** EWON mide que
+   las cifras oficiales de reclamaciones **están sesgadas por la frontera de
+   pertenencia al esquema**; India exige **seguimiento**; Alemania obliga a
+   **publicar en la propia web**. Esta serie ha medido inscribir, probar y
+   contestar; **nunca el deber de PUBLICAR CUÁNTAS VECES NO CONTESTASTE**, que es
+   el primero cuyo entregable es un dataset abierto y no un expediente.
+   **Vocabulario de arranque:** `Beschwerdestatistik`, `complaints report`,
+   `indicadores de qualidade`, `DEC`, `FEC`, `SAIDI` ⚠️ (**este último ya medido
+   como sucio: 1.154 repos, `pase 51`**).
+5. 🥇🥇 **`energy` · CERRAR `G52-9` ANTES QUE NADA, PORQUE ES DEUDA PUBLICADA.**
+   `REN 1.000` se cita **8 veces** en este KB y la REN 1.174 modificó pasajes el
+   **2026-10-27**. **Hay que leer la 1.174 y marcar fila por fila cuáles de esas
+   8 citas siguen en pie.** 📌 **Es la primera vez que esta KB sabe que tiene
+   datos caducados y sabe exactamente cuántos.**
+6. 🥇 **`energy` · LEER LOS CUATRO `LICENSE` QUE QUEDARON SIN LEER** (`G52-6`).
+   Son baratos —cuatro `curl` con la rama resuelta— y dos de ellos
+   (`interlegis`, `evandrojr`) **deciden si LATAM tiene o no sustrato
+   embarcable en este plano.**
+7. 🔵 **`energy` · Huecos ya especificados, por coste:** `G52-3` (regla PUCT
+   oct-2026, **un solo fetch si se permite `puc.texas.gov`**); `G52-5` (la gaceta
+   india; **la ventana de comentarios cierra el 2026-12-23, así que el pase que
+   caiga después medirá un hecho distinto**); `G52-4` y `G52-10` (Canadá, México,
+   Chile, Colombia, Argentina); **`G52-7`: China, SÉPTIMO pase — ya no es un
+   hueco, es un patrón, y merece una decisión explícita de «no se va a medir» o
+   un pase dedicado.** **Heredados y vivos: `G49-7`** (ejecutar `open-MaStR`
+   contra datos: **cuatro pases prometiéndolo**), **`G49-2`** (Austria),
+   **`G51-1`** (revisión legal del ND de OCMF).
+8. 🔴 **TRANSVERSAL · LA EVIDENCIA MÍNIMA ES EL PAR (CÓDIGO, DIGESTO)** (`T395`).
+   Ni el estado HTTP ni el cuerpo bastan por separado: `raw` sirve un cuerpo de
+   14 B que dice `404: Not Found`, y GitHub sirve **200** desde páginas blandas.
+   **Y el nombre del fichero de salida de un bucle `curl` es parte del
+   instrumento**: dos veces en este pase un bucle lo reutilizó y falló **en
+   silencio y con el código correcto**.
+9. 🔵 **TRANSVERSAL · UN ANCHO DE COLUMNA ES UNA FUENTE DE DATOS en cuanto
+   alguien copia de la pantalla.** Un `rc=128` de este pase no fue un control
+   negativo: fue un nombre de repo reconstruido desde mi propia tabla truncada a
+   44 columnas. **Los nombres completos no se truncan en una tabla de la que se
+   va a copiar.**
+10. 🔵 **`energy` · DOS DEFECTOS ESTRUCTURALES MEDIDOS Y NO ARREGLADOS**
+    (`G52-8`): `intel/trends.md` tiene **376 encabezados `^## T<n>` y 367
+    identificadores distintos**; y los bloques de nominaciones viven **dentro
+    del bloque `### LATAM`**. **Arreglar cualquiera de los dos es reescribir
+    histórico en ficheros append-only: hace falta una decisión, no un commit al
+    vuelo.**
+11. 🔴 **FLOTA · EL PUNTERO Y LA RAMA.** Esta sesión adelantó y verificó
+    `rotation.json` **antes** de investigar, pero en **su rama de desarrollo**, no
+    en `origin/main` (`G52-11`). **Si la flota depende de `main` para no repetir
+    industria, el control de la deuda 12 sólo vale cuando la rama se fusiona**, y
+    eso **no está en manos del pase**. Merece una decisión de la flota, no otro
+    pase declarándolo.
+
 ## Posicionamiento Globant
 
 1. **No competir con GridOS ni EcoStruxure.** Posicionarse como el integrador que pone una capa

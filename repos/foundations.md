@@ -1,13 +1,80 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🏗️ Repos fundacionales — energy
 
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
+
+## La cadena de la reclamación: cinco bases reales, ninguna del sector, y la licencia depende de la RUTA (añadido en el pase 52, 2026-12-18)
+
+**Plano:** la **puerta nº 25** — el deber de atender la reclamación y ofrecer
+vía extrajudicial. Todas las licencias de abajo están **leídas por bytes** en
+`raw.githubusercontent.com`, **en la rama por defecto pedida a
+`search/repositories` ANTES de leer** (deuda 8), y **ninguna** se tomó del campo
+de la API.
+
+🔴 **El resultado que manda, dicho primero:** no hay base energética para este
+deber. Lo que hay es el **sustrato de helpdesk genérico**, que era la clase que
+el sobre nombró como *«la que no está en mi lista»* — y **esa clase es
+copyleft de punta a punta**.
+
+### Las cinco bases, por bytes
+
+| Repo | ★ | Rama | Campo API | **Licencia por bytes** | Bytes · `sha256₁₂` | Apto para producto Globant |
+|---|---|---|---|---|---|---|
+| [chatwoot/chatwoot](https://github.com/chatwoot/chatwoot) | 41.627 | 🔴 `develop` | `NOASSERTION` | 🟡 **MIT Expat en la raíz · PROPIETARIA en `enterprise/`** | 1.581 · `602d38a80831` **+** 2.207 · `4c7b8e19559f` | 🟡 **Sí, si y sólo si no se toca `enterprise/`** |
+| [zammad/zammad](https://github.com/zammad/zammad) | 6.215 | 🔴 `develop` | AGPL-3.0 | 🔴 **AGPL-3.0 íntegra** | 34.523 · `8486a10c4393` | 🔴 **No como producto; sí aislado por proceso** |
+| [freescout-help-desk/freescout](https://github.com/freescout-help-desk/freescout) | 4.732 | 🔴 **`dist`** | AGPL-3.0 | 🔴 **AGPL-3.0 íntegra** | 34.520 · `ebc66492e4ee` | 🔴 **No como producto** |
+| [osTicket/osTicket](https://github.com/osTicket/osTicket) | 4.031 | 🔴 `develop` | GPL-2.0 | *no leída en este pase* (`G52-6`) | — | 🔴 **No como producto** |
+| [Peppermint-Lab/peppermint](https://github.com/Peppermint-Lab/peppermint) | 3.154 | `main` | `NOASSERTION` | 🔴 **AGPLv3 + recorte CIRCULAR** · fichero en **minúsculas** | 35.094 · `771aea0325e7` | 🔴 **No: el recorte, leído literalmente, cubre el repo entero** |
+
+🥇 **`P2` del sobre CONFIRMADA Y CON MARGEN.** Sellé *«el sustrato que más se le
+parece es un helpdesk genérico y su licencia es COPYLEFT, no permisiva»*.
+Medido: **0 de 5 permisivas**, tres copyleft declaradas y dos `NOASSERTION` que
+por bytes resultan MIT-con-recorte-propietario y AGPL-con-recorte-circular.
+📌 **Y la inversión respecto del `pase 51`:** allí la capa permisiva era el
+**parser** y la restringida el **juicio**. Aquí **no hay capa permisiva**: el
+expediente entero es copyleft, y lo único permisivo del plano son trabajos de
+curso sin mantenimiento.
+
+### Las dos bases del deber que sí son permisivas, y por qué no sirven todavía
+
+| Repo | ★ | Rama | **Licencia por bytes** | Por qué no cierra el hueco |
+|---|---|---|---|---|
+| [upperwal/OpenComplaintNetwork](https://github.com/upperwal/OpenComplaintNetwork) | 19 | 🔴 `master` | 🟢 MIT · 1.074 B · `59a578736b59` | **Sin empujar desde 2023-01-24.** Denuncia policial, no energía |
+| [fuseai-fellowship/Sambodhan-AI-Powered-Grievance-Redressal-System-for-Local-Governance](https://github.com/fuseai-fellowship/Sambodhan-AI-Powered-Grievance-Redressal-System-for-Local-Governance) | 5 | `main` | 🟢 MIT · 1.083 B · `491fb631e19c` | Gobierno local nepalí. **Sin empujar desde 2025-11-28** |
+
+**Son siete filas reales en total y se dice el número.** El mínimo de 5 repos
+fundacionales de este fichero **se cumple**, y se cumple con una advertencia que
+vale más que las filas: **ninguna de las siete es del sector energético.**
+
+### 🔴 La banda de bytes del MIT, otra vez, y sigue sin techo
+
+`automotive` p1091 corrigió la banda MIT de esta casa (1.024–1.086 B) a **sólo
+suelo**, porque la línea de copyright es de longitud variable. Medido aquí:
+**1.071 · 1.073 · 1.074 · 1.083 B**, cuatro ficheros, los cuatro canónicos, los
+cuatro dentro. 🟢 **La corrección se sostiene y `1.073` reaparece como el valor
+exacto del MIT canónico** (`Suyash2527/codeverse-grievance-desk`), que es el
+mismo número que el `p51-metrology-gate` llevaba cableado en `CANONICAL_BYTES`.
+📌 **Primera vez que una constante de esta casa se re-mide contra un repo ajeno
+y coincide al byte.**
+
+### El veredicto que esta casa tiene que empezar a publicar a nivel de RUTA
+
+El `pase 51` fijó: *un veredicto de licencia es propiedad del PAR (repo, uso
+pretendido)*. Este plano mide que **se quedó corta por un eje**:
+
+> 🥇🥇🥇 **El veredicto es propiedad del PAR (RUTA, uso). La unidad de
+> licenciamiento es el DIRECTORIO, no el repositorio.**
+
+`chatwoot` lo demuestra con dos ficheros en un commit. ⇒ **Toda fila futura de
+este fichero que cite un repo con preámbulo de recorte debe citar la RUTA, o la
+fila no significa nada.** Ejecutable en
+`compose/code/p52-complaint-clock/` (`Repo.verdict_for_path()`), `PASS=51 FAIL=0`.
 
 ## La cadena de prueba de la medida legal: diez bases, y la restringida es la que dictamina (añadido en el pase 51, 2026-12-17)
 
