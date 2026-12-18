@@ -10,6 +10,305 @@ updated: 2026-12-18
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-18 — pase 56 (el plano del **deber hacia el CLIENTE DE PREPAGO QUE SE QUEDA SIN SALDO**: la **puerta nº 29**, la primera de las 29 en que el deber existe en las CUATRO regiones y la variable baja un escalón hasta la UNIDAD en que está escrita la cantidad y QUIÉN la escribe — y el pase en que el censo de virginidad de esta casa resultó ser MONOLINGÜE)
+
+> **Identidad: `pase 56`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `85b08f1`, `pase 55`, 2026-12-18). Directorio ejecutable:
+> `compose/code/p56-self-disconnection/`.
+> **Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase56.md`,
+> **12.273 B**, `sha256₁₂ c1c1f7b41136` — **recomputado al cierre**.
+> **Puntero adelantado y verificado ANTES de buscar** (deuda 12): `next = 11`,
+> commit `087e22c`, local == remoto por `git ls-remote`.
+> 🔴 **En `refs/heads/claude/ecstatic-mccarthy-8a1oog`, NO en `origin/main`**
+> (que marcaba `next = 10` al arrancar) — **QUINTA sesión consecutiva** (`G56-1`).
+
+### 🔴 Primero, la consecuencia consumada — y por fin con su MECANISMO
+
+El `pase 55` predijo: *«mientras el push vaya a la rama de sesión, el pase 56 vuelve
+a `energy`»*. **Cumplida: esta sesión arrancó leyendo `origin/main` = `c23e7b8` con
+`next = 10` → `energy`.** Quinto pase consecutivo sobre la misma industria.
+
+🥇 **Pero este pase aporta el dato que los cuatro anteriores no tenían, y cambia el
+diagnóstico.** `origin/main` **es un commit de FUSIÓN de una rama de sesión
+anterior** (*«Merge branch 'main' … into claude/ecstatic-mccarthy-1hlmn6»*), y el
+`rotation.json` que sirve hoy lo escribió **`automotive` pase 48**.
+
+📌 **Luego las ramas de sesión SÍ se fusionan: con retraso, y no en el orden en que
+se escriben. El puntero de `energy` lleva cuatro pases perdiendo la carrera contra
+el de otra industria sobre un único campo escalar compartido.** El defecto no es
+*«la rama no llega a `main`»* sino **una condición de carrera entre doce industrias
+sobre `rotation.json:next`**. 🔴 **Esta sesión tiene prohibido empujar a `main` sin
+permiso explícito: se deja medido, no silenciado, y la reparación se nomina abajo.**
+
+### El hallazgo, en una frase
+
+**El deber de atender al cliente de prepago sin saldo existe en las cuatro regiones;
+la cantidad que lo satisface está escrita en CUATRO UNIDADES —dinero con tope
+(Texas), una FÓRMULA sobre el consumo del propio cliente (Australia), una ENERGÍA de
+20 kWh (Brasil) y NINGÚN NÚMERO (Gran Bretaña)—, el único formato de hilo abierto
+que existe sólo sabe hablar de décimas de kWh en 16 bits, y la región con el deber
+MÁS FUERTE es precisamente la única SIN CIFRA.**
+
+### 🔴 Deslinde obligatorio — lo que ya midió el `pase 28` y NO se recuenta
+
+El `pase 28` estableció la tesis estructural con estas palabras: *«el prepago
+elimina la decisión de desconexión: cuando el saldo llega a cero el suministro cesa
+sin decisor, sin comprobación de vulnerabilidad, sin aviso y sin expediente»*, con el
+**36 % de caída «indicativa»** de Ofgem y el prepago **por defecto** en el RDSS indio.
+**Eso está medido y se enlaza, no se repite.** 🥇 **La puerta nº 29 pregunta lo que
+aquel pase no preguntó: desaparecido el acto administrativo, ¿QUÉ PONE LA LEY EN SU
+LUGAR?** Respuesta medida: un deber de **identificar** y un deber de **ofrecer
+crédito** — y en tres de cuatro regiones, una cifra.
+
+### 🥇🥇🥇 El censo de virginidad de esta casa era MONOLINGÜE (`§223`)
+
+La nominación nº 3 del `pase 55` dejó cinco tokens *«a censar con `-w` y contra el
+árbol anterior a ESTA nominación»*. Se hizo. **Los cinco están en inglés y los cinco
+dieron 0 ó 1.** Los castellanos, en el mismo árbol limpio: **`prepago` 25 · `saldo`
+24 · `recarga` 59 = 108 ocurrencias**, y una de ellas es la tesis entera del plano
+escrita cuatro pases antes.
+
+🥇 **El `pase 55` demostró que una sonda de ausencia mide su propia LISTA DE RUTAS.
+Este pase demuestra que también mide su propia LISTA DE IDIOMAS — y es peor, porque
+el idioma que faltaba es aquel en que está escrita esta KB.** C14 del gate lo vuelve
+ejecutable. ⚠️ Y `recarga` **no vale como medida sin desambiguar**: la mayoría de
+sus 59 ocurrencias son **recarga de vehículo eléctrico** (`pase 31`, Eichrecht).
+
+### 📐 La cantidad no es un número: es un número CON UNIDAD Y CON AUTOR (`§224`)
+
+| Jurisdicción | Norma | Cantidad | Unidad | Autor |
+|---|---|---|---|---|
+| **Gran Bretaña** | **SLC 27A** + decisión Ofgem 2020 | 🔴 **ninguna** | — | 🥇 **el obligado** |
+| **Texas** | **16 TAC § 25.498** | **≤ 10 USD** desconexión · **≤ 75 USD** conexión | moneda con tope | el regulador |
+| **Australia** | **NERR Parte 8** | ≈ **3 días** de consumo medio, redondeado a 1,00 AUD | 🥇 **fórmula** | el regulador (+ metodología al **AER** si la pide) |
+| **Brasil** | **REN 610/2014** | **20 kWh** a petición | energía | el regulador |
+| **India** | RDSS (PIB) | *«emergency credit … on zero balance»* | sin cifra publicada | no establecido |
+
+🔴 **Un campo `emergency_credit: Money` está equivocado en tres de las cuatro
+regiones.** Es lo que mide **C15**, y por eso `resolve_credit()` **falla en vez de
+estimar** cuando el autor es el obligado o la unidad es una fórmula.
+
+### 🥇 Y el formato de hilo cuantiza el deber (`§225`)
+
+`nxtgrid/nxt-sts` (**AGPL-3.0**, 269 ficheros, *«used in production»*) documenta que
+el crédito STS viaja en **décimas de kWh dentro de un campo de 16 bits**, y que sólo
+hay **16 valores posibles de `RND`**, de modo que **vender varias veces al mismo
+contador en el mismo minuto los agota**. 📌 **La incompatibilidad entre una cifra
+monetaria y una entrega en kWh no es jurídica ni de producto: está en 16 bits, y
+nadie regula el redondeo.**
+
+### ⚠️ El pase NO leyó ni una línea de texto normativo primario (`G56-2`)
+
+Las cinco normas de la tabla se leyeron de **codificaciones de terceros y de
+documentos secundarios** (Cornell LII / Justia para 16 TAC § 25.498; PDFs de AEMC y
+AER para la Parte 8; un portal de legislación brasileño para la REN 610/2014; PDFs
+de decisión y de condiciones de autorización de Ofgem para SLC 27A). **Ningún host
+normativo primario se reintentó y nada se parafraseó de memoria.** ⚠️ **Grado de
+fuente de TODO este plano: SECUNDARIO.**
+
+### 🔴 Conflicto publicado, no resuelto (`§226`): el preaviso de Texas
+
+| Fuente | Qué dice del preaviso antes de llegar al saldo de desconexión |
+|---|---|
+| Texto codificado (Cornell LII / Justia) | **no trae la temporización**; remite a § 25.483 salvo apartados |
+| Documento del PUCT, proyecto nº 38675 | es una **propuesta**: *«establishes the timing requirements»*, notificar antes de que el saldo baje al mínimo |
+| Sitios comerciales (varios) | **1 a 7 días** antes de los 10 USD |
+| Otros sitios comerciales | *«con muy poco aviso, a menudo el siguiente día hábil»* |
+
+🔴 **No se establece.** Dos lecturas secundarias se contradicen sobre el mismo
+apartado y el texto adoptado no se alcanzó. **No se promedia y no se elige.**
+
+### ⚠️ Segundo conflicto, en India (`§227`)
+
+El **PIB** (fuente gubernamental) lista *«emergency credit in meter to avoid
+disconnection on zero balance»* entre las prestaciones del RDSS. Un **foro de
+reclamaciones de Maharashtra** (caso 9/2026) resolvió que un consumidor de prepago
+avisado de que el saldo cero corta **no puede exigir 15 días de preaviso**. Y varias
+guías secundarias afirman que una enmienda al reglamento de medición **del
+2026-04-01 retiró la exigencia de prepago**, texto que **no se alcanzó**.
+📌 **Tres afirmaciones de rango muy distinto sobre el mismo país: se publican las
+tres con su rango, y ninguna se eleva a hecho.**
+
+### 🥇 El deber saltó de sector (`§228`)
+
+Las *general authorisation conditions* bajo **The Heat Networks (Market Framework)
+(Great Britain) Regulations 2025**, publicadas en **octubre-noviembre de 2025**,
+replican el deber en su condición **11.1.1** para redes de calor. 🥇 **El deber de
+identificar la auto-desconexión ya no es una condición de licencia eléctrica: es un
+patrón regulatorio que se copia a cada sector nuevo que se regula.** Para un estudio,
+eso amplía el mercado direccionable sin cambiar la solución.
+
+### Qué existe del lado de la oferta — **12 filas, 8 embarcables, 2 del obligado**
+
+Detalle y pruebas en `repos/foundations.md`. Resumen: **8 de 12 embarcables** (la
+cosecha más alta de las últimas cinco puertas), pero **7 de esas 8 son de EJECUCIÓN
+o del lado del CLIENTE**. Del **OBLIGADO** hay exactamente **dos**:
+`nxtgrid/nxt-sts` (**AGPL-3.0**, emisión de tokens) y
+`king-auf/kaduna-electric-v2-upgraded` (**`NO_GRANT`**, reglas de crédito con cifras
+vivas: ₦20.000 / ₦5.000 / bloqueo de compra). 🥇 **La única implementación del mundo
+con una cifra de crédito dentro está sin conceder, y sus cifras son política de
+empresa, no normativa.**
+
+### Canales: un canal GANADO, dos 403 reproducidos y un oráculo de un solo signo
+
+| Canal | Medición de hoy |
+|---|---|
+| `search/code` con `repo:owner/name` | 🟢 **FUNCIONA fuera de `gmilano/*`**: 269 · 166 · 76 · 5 · 5 · 2 ficheros con rutas |
+| el mismo, en otros dos repos | 🔴 **0** mientras `raw` servía su `package.json` |
+| `gh api repos/{o}/{r}/contents` | 🔴 **403** (15.ª reproducción) |
+| `gh api repos/{o}/{r}` | 🔴 **403** en **40 de 40** |
+| `curl https://github.com/{o}/{r}` | 🔴 **403** del proxy (736 B) |
+| `git ls-remote --symref … HEAD` | 🟢 **40 de 40** dan rama por defecto sin leer un byte del árbol |
+
+🥇🥇🥇 **`search/code` es un oráculo POSITIVO: un recuento no nulo prueba presencia y
+nombra rutas; un cero no prueba nada. `raw` prueba una ruta NOMBRADA y no enumera.
+Luego la PRESENCIA es demostrable por dos vías y la AUSENCIA por ninguna** —
+y tres pases venían publicando `HAS_CODE`/`NO_CODE` como si fuera una medida.
+
+### 🔧 El instrumento se corrige antes que el corpus, y se aparta en voz alta
+
+**Dos fallos del instrumento de ESTE pase, los dos encontrados por control:**
+
+1. 🔴 **`scan_p56.py` informó `total_defectos = 0` sobre 4,1 MB** por una ruta de raíz equivocada: apuntaba
+   un nivel por encima (`parents[2]` en vez de `parents[3]`). **Un cero por
+   error de ruta es indistinguible de un corpus limpio.** Reparación: el barrido
+   **aborta con código 2** si un **control positivo** no dispara.
+2. 🔴 **La sonda de licencia clasificó `epri-dev/DER-VET` como `UNKNOWN` siendo
+   BSD-3 verbatim**, porque **el texto canónico de BSD no se nombra a sí mismo** y la
+   sonda buscaba el título. **Tercer modo de fallo de detector catalogado.**
+
+**Apartamiento, medido:** de los **456** disparos de C14+C15 sobre el corpus
+histórico, **138 (30,3 %)** son **notación propia del instrumento** (filas de tabla
+donde la consulta de la sonda está en la celda de al lado, no en la misma línea).
+📌 **`P8` confirmada: la franja sellada era 10–40 % y salió 30,3 %. Tercer pase
+consecutivo en que el apartamiento NO es el 100 % del instrumento.**
+
+### Marcador del sobre: **6 confirmadas · 1 refutada · 2 mitades**
+
+| | Predicción sellada | Resultado |
+|---|---|---|
+| `P1` | una sola región con cifra vinculante; NA y LATAM sin deber | 🔴 **REFUTADA, y por inversión**: hay cifra en **tres** (TX, AU, BR) y la región sin número es **EMEA**, justo la del deber más fuerte |
+| `P2` | ninguna jurisdicción prescribe método de detección; ≥1 declaración escrita de que un contador apagado no se distingue de una casa vacía | ⚠️ **MITAD**: lo primero se confirma (*«all reasonable steps»* ×2, sin método) ; lo segundo **no se re-midió** en este pase, y Australia **refuta la premisa por diseño del aparato** |
+| `P3` | **2** filas del obligado con código | 🥇 **CONFIRMADA, exacta**: `nxt-sts` y `kaduna-electric-v2` |
+| `P4` | 0 causas nuevas de licencia | ✅ **CONFIRMADA** (17 licencias leídas) |
+| `P5` | >10 % de las «sin licencia» (8 rutas probadas) tienen licencia; cuota 40 | ✅ **CONFIRMADA: 6/40 = 15,0 %**, cuota cumplida |
+| `P6` | ≥1 región sin filas atribuibles; ≥1 atribución rehusada | ✅ **CONFIRMADA**: **dos** regiones sin ninguna (NA, LATAM) y `nxt-sts` **rehusada** |
+| `P7` | `self-disconnection` <5 en plano y cabeza fuera de plano; `emergency credit` colisiona con banca | ✅ **CONFIRMADA en las tres partes** (6 resultados, **0** en plano; cabeza = cuota de tráfico OpenWrt; 57 resultados de banca) |
+| `P8` | instrumento 10–40 % de los disparos; **0** dentro de las secciones nuevas | ⚠️ **MITAD**: el apartamiento sale **30,3 %**, dentro de la franja; **el cero se REFUTA — disparó 22 veces dentro de mi propio texto**, y tras reparar lo reparable quedan **9**, todas de ALCANCE DE LÍNEA |
+| `P9` | ≥1 de cada 8 filas fuera de `main` | ✅ **CONFIRMADA con holgura: 11 de 40 (27,5 %)** en la re-auditoría |
+
+🥇🥇🥇 **Y `P3` valida el método del `pase 55`.** El sobre decía: *«sólo un 2 exacto
+valida el desplazamiento de la apuesta; si salen 3 o más, esta casa subestima
+sistemáticamente; si salen 0 ó 1, está sobrecorregido»*. **Salieron exactamente 2.**
+📌 **Segunda aplicación hecha, y el sesgo bajo-por-uno deja de ser una conjetura
+sobre la redacción: se corrige desplazando la apuesta un entero hacia arriba en los
+planos de oferta mínima.**
+
+### Higiene: el gate hereda, añade dos comprobaciones y PRUEBA que disparan
+
+`compose/code/p56-self-disconnection/self_disconnection.py` importa
+`p55-reconnection-duty` sin reescribirlo (deuda 14) y añade **C14**
+(*una ausencia declara su lista de rutas Y su lista de IDIOMAS*) y **C15**
+(*toda cantidad lleva unidad y autor; `resolve()` falla en vez de estimar*).
+**`--autotest`: 22 controles, 0 fallos**, con el censo monolingüe del `pase 55` como
+control negativo explícito. Barrido: **456 disparos** en el corpus histórico,
+**control positivo activo**.
+
+### 🔴 Y el gate disparó 22 veces DENTRO de las secciones nuevas de este pase (`§229`)
+
+`P8` predijo cero. **Salieron 22.** Es la medición más incómoda del pase y por eso va
+con su reparación y su residuo, no con una excusa:
+
+| Fase | C14 | C15 | Total |
+|---|---|---|---|
+| Primera medición sobre las 1.115 líneas nuevas | 12 | 10 | **22** |
+| **Tras reparar lo reparable** (15 ediciones: añadir a la MISMA LÍNEA la lista de rutas o el AUTOR de la cifra) | **4** | **5** | **9** |
+| Al cerrar, **contando esta misma sección** | 6 | 5 | **11** |
+
+⚠️ **Y los dos de más son de esta sección, que CITA los textos que disparan
+(`«Cuenta = 0 exacta»`, `«total_defectos = 0»`): tercera reproducción en esta KB de
+que publicar una medición contamina lo medido.** No se persigue hasta cero: se dice.
+
+🥇 **Los 9 residuales son, los nueve, de ALCANCE DE LÍNEA**: `«Cuenta = 0 exacta»` en
+una celda cuyo criterio está en la prosa de al lado; `«total_defectos = 0»` cuya causa
+está en la línea siguiente; y las cifras **₦20.000 / ₦5.000** cuyo autor —*«cifras del
+obligado»*— cae en el renglón siguiente por el ajuste de línea.
+📌 **El `pase 48` de `automotive` describió exactamente esto para su C8 y lo llamó
+«desajuste de ALCANCE»: la comprobación pregunta POR LÍNEA lo que el corpus afirma POR
+FRASE. Queda reproducido en `energy`, con otra comprobación y en otro idioma, así que
+deja de ser una peculiaridad de un pase.**
+🔧 **Lo importante: las 15 ediciones NO fueron para que el texto pasara el gate —cada
+una añade a la frase su lista de rutas o el autor de su cifra, que es precisamente lo
+que C14 y C15 existen para exigir.** Lo que no se hizo fue aflojar el regex.
+
+### CERO acciones hacia afuera
+
+0 issues, 0 PR, 0 comentarios, 0 contactos — **23.º pase consecutivo**. **0 de 19
+repos ejecutados: leer bytes no es correr código, y la distinción se publica.** 🔴 **El
+contacto con `king-auf` que pediría la receta 231 para negociar licencia queda
+DECLINADO POR POLÍTICA, no aplazado: nadie está mirando en vivo.**
+
+### Huecos declarados
+
+- **`G56-1`** 🔴 **el puntero vive en la rama de sesión y la flota lo lee de `main`:
+  QUINTO pase consecutivo sobre `energy`.** Diagnóstico nuevo: **las ramas SÍ se
+  fusionan, con retraso, y hay una CONDICIÓN DE CARRERA entre doce industrias sobre
+  un campo escalar.** La reparación es de quien pueda fusionar.
+- **`G56-2`** ⚠️ **ningún texto normativo primario entró en este pase**; las cinco
+  normas se leyeron de codificaciones y documentos secundarios. **Grado: SECUNDARIO.**
+- **`G56-3`** el **preaviso de Texas** no se establece (`§226`): conflicto entre una
+  propuesta del PUCT y dos lecturas comerciales opuestas.
+- **`G56-4`** **India sin decidir** (`§227`): PIB frente a foro de Maharashtra frente
+  a una enmienda de abril de 2026 no alcanzada.
+- **`G56-5`** 🔴 **Sudáfrica NO ESTABLECIDA**: se buscó NERSA y *free basic
+  electricity* y **la consulta devolvió sólo Nigeria**. No hay dato sobre crédito de
+  emergencia en el mayor mercado de prepago del mundo.
+- **`G56-6`** 🔴 **China, Japón y Corea del Sur no establecidos** en este plano.
+  ⚠️ **China es ya TERCERA recurrencia** (`G53-7` cerrada en el `pase 54`, `G55-5`, y
+  hoy otra vez).
+- **`G56-7`** la **numeración australiana** se publica con su corrección: la consulta
+  de este pase dijo *Parte 7* y las Reglas ponen el prepago en la **Parte 8** (la 7 es
+  equipo de soporte vital). Lo leído es en parte de **mark-ups** de una modificación,
+  no del consolidado vigente.
+- **`G56-8`** el **importe de crédito de emergencia australiano** se arrastra con dos
+  magnitudes incompatibles en las fuentes: *«3 días de consumo medio»* (Reglas
+  actuales) y *«10 AUD electricidad / 5 AUD gas»* (revisión de ESCOSA). **Conflicto
+  publicado.**
+- **`G56-9`** de las **84** direcciones anotadas como sin licencia (8 rutas) se re-auditaron
+  **40** (cuota cumplida); **quedan 44**, y el catálogo completo (1.346 direcciones)
+  sigue sin re-auditar.
+- 🟢 **`G55-9` PARCIALMENTE CERRADA**: la cuota de 40 se cumplió y pagó al 15,0 %.
+- 🟢 **Nominación nº 6 del `pase 55` DECIDIDA en vez de arrastrada**: el campo
+  compartido `noise_series_next` es canónico; se retira la forma local abreviada.
+
+### Nominaciones para el `pase 57`
+
+1. 🥇🥇🥇 **TRANSVERSAL · `NO_CODE` Y `NO_GRANT` SE REESCRIBEN CON SU ORÁCULO.**
+   Medido hoy: la presencia se demuestra por dos canales y la ausencia por ninguno.
+   **Toda fila que diga `NO_GRANT` debe decir «ausente en N rutas sobre la rama R»**, y
+   toda que diga `NO_CODE`, «no indexado por `search/code` y ausente en N rutas».
+   **Cuota: las 44 direcciones restantes del `G56-9`.**
+2. 🥇🥇 **TRANSVERSAL · DOS COLUMNAS, NO UNA: causa de concesión vs modo de fallo del
+   detector.** Este pase separó ambas y encontró el tercer modo (el título ausente de
+   BSD). **Re-clasificar los `NOASSERTION` históricos de este KB bajo las dos columnas.**
+3. 🥇🥇 **`energy` · LA PUERTA Nº 30 SALE DE ESTE PLANO: el deber de DEVOLVER EL
+   SALDO NO CONSUMIDO cuando el cliente de prepago se marcha.** La Parte 8 australiana
+   ya obliga a entregar *«refund instructions»* y esta casa **nunca ha medido una
+   devolución**. ⚠️ **Vocabulario a censar con `-w`, EN LOS CUATRO IDIOMAS DEL CORPUS
+   (ley de este pase) y contra el árbol anterior a esta nominación:** `refund`,
+   `devolución`, `reembolso`, `restituição`, `Erstattung`, `final bill`,
+   `factura final`, `credit balance`, `saldo a favor`.
+4. 🔵 **FLOTA · TODO CERO SE PUBLICA CON UN DISPARO DEMOSTRADO DEL MISMO
+   INSTRUMENTO.** Ganada hoy con un falso cero de 4,1 MB. **El gate del `pase 57` debe
+   heredar el control positivo, no reinventarlo.**
+5. 🔵 **FLOTA · EL DIGESTO SE DECLARA: normalizado para CONCESIONES, crudo para
+   FICHEROS.** Medido hoy en las dos direcciones (un salto de línea separa dos
+   digestos; dos repos comparten uno).
+6. 🔵 **`energy` · LA BANDA MIT SE RETIRA COMO IDENTIDAD** y se conserva sólo como
+   olfato, con su notación escrita. Apache ya va por **cinco** recuentos distintos y
+   MIT canónica aparece a **1.088 B**.
+
+
 ## 🗂️ Qué cambió el 2026-12-18 — pase 55 (el plano del **deber de RECONECTAR el suministro en plazo tras un corte lícito**: la **puerta nº 28**, la primera en 28 cuyo reloj **lo arranca la CONTRAPARTE** y no el obligado — y el pase en que **TRES instrumentos distintos fallaron por la misma causa**, una lista de rutas incompleta, de modo que «no hay licencia», «no hay código» y «no hay README» resultaron ser hallazgos sobre la sonda y no sobre el mundo)
 
 > **Identidad: `pase 55`, ordinal LOCAL**, leído de `git log -1` de este KB
@@ -1699,6 +1998,44 @@ se confirma medido.
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 56 (2026-12-18) — North America · puerta nº 29: **la cifra más dura del mundo y CERO líneas de código — Texas regula el prepago residencial al dólar y no existe un solo repositorio**
+
+**Grado de fuente: SECUNDARIO** (codificaciones de terceros; `interchange.puc.texas.gov`
+y los PDF del PUCT se alcanzaron sólo como resultados de búsqueda, no leídos como ley).
+
+**La norma, citada:** **16 TAC § 25.498** (*Prepaid Service*), que fija para el
+cliente residencial —cifras del **regulador**, 16 TAC— un **saldo de conexión ≤ 75 USD** y un **saldo de desconexión
+≤ 10 USD**, por debajo del cual el comercializador (REP) puede iniciar la
+desconexión, y declara aplicable **§ 25.483** salvo ciertos apartados. El REP debe
+además entregar una advertencia escrita de que *«el servicio continuado depende del
+prepago puntual»* y de que **puede cortarse con muy poco aviso**.
+
+| Magnitud | Valor | Autor |
+|---|---|---|
+| Saldo de conexión (residencial) | **≤ 75 USD** | regulador |
+| Saldo de desconexión (residencial) | **≤ 10 USD** | regulador |
+| Preaviso antes de llegar a ese saldo | 🔴 **NO ESTABLECIDO** (`G56-3`) | — |
+
+🔴 **El conflicto se publica, no se resuelve.** El texto codificado **no trae la
+temporización**; un documento del **proyecto nº 38675** del PUCT la describe como
+**propuesta**; y dos familias de sitios comerciales dicen cosas opuestas (*«1 a 7
+días»* frente a *«a menudo el siguiente día hábil»*). **No se promedia.**
+
+### 🥇🥇🥇 Y la oferta abierta de esta región en este plano es **CERO**
+
+Doce filas de oferta medidas en el plano y **ninguna** es norteamericana. Ninguna de
+las consultas del pase —`self-disconnection`, `"emergency credit" electricity`,
+`prepaid meter electricity`, `token vending electricity`— devolvió un artefacto de
+EEUU o Canadá en plano.
+
+📌 **Para un estudio, la lectura es directa y es la mejor de las cuatro regiones:
+Norteamérica es, en esta puerta, un mercado de CONSTRUCCIÓN PURA.** Hay una regla
+numérica exacta contra la que programar, hay un mercado desagregado que ya demostró
+en el `pase 55` partir el deber entre REP y TDU, **y nada que adoptar: las siete
+consultas devolvieron 0 filas de la región.** 🔴 **Y hay un riesgo que nombrar: el preaviso, que es la parte del deber
+que un producto automatizaría, es justamente la que no se pudo establecer.**
+
 
 #### 🆕 Pase 55 (2026-12-18) — North America · puerta nº 28: **no hay norma federal, hay cuatro diseños estatales — y Texas PARTE EL DEBER ENTRE DOS EMPRESAS, de modo que el obligado no puede cumplirlo por sí mismo**
 
@@ -3841,6 +4178,75 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 56 (2026-12-18) — EMEA · puerta nº 29: **el deber más fuerte del mundo y SIN UNA SOLA CIFRA — Ofgem obliga a IDENTIFICAR de forma continua y declinó expresamente fijar importes, de modo que la cantidad la escribe el propio obligado**
+
+**Grado de fuente: SECUNDARIO** (decisión de Ofgem de 2020, PDF de condición de
+licencia de 2023 y *authorisation conditions* de 2025, todos leídos como resultados
+de búsqueda; `ofgem.gov.uk` no se abrió como texto primario).
+
+**La norma, citada:** **SLC 27A.1** de la licencia de suministro — *«Where a Domestic
+Customer uses a Prepayment Meter the licensee must take all reasonable steps to
+identify on an ongoing and continuous basis»* si ese cliente se está
+**autodesconectando** o **autorracionando**, con el deber de ofrecer apoyo a
+continuación. Sobre esa base:
+
+| Obligación | Alcance | Cifra |
+|---|---|---|
+| **Identificar** la auto-desconexión | continua y permanente | 🔴 **ningún método prescrito** |
+| **Crédito de emergencia** y **crédito de horas amistosas** | **todos** los clientes de prepago | 🔴 **ningún importe ni horario prescritos** |
+| **Crédito de apoyo adicional** | cliente doméstico **en situación de vulnerabilidad**, cuando el crédito se agota o baja | importe fijo **definido por el suministrador** |
+
+🥇🥇🥇 **La inversión del plano, medida aquí:** la región con la obligación más
+amplia —proactiva, continua y extendida a todos los clientes de prepago— **es la
+única de las cuatro sin un número vinculante**, porque Ofgem *«declinó fijar importes
+de crédito y horas de crédito amistoso»*. **La cifra la pone el obligado**, y se ve en
+sus propias condiciones: un suministrador define crédito amistoso como *«no perderá
+el suministro entre las 14:00 y las 10:00»*. 📌 **Un motor de cumplimiento para GB no
+lleva una constante: lleva un documento de política por suministrador.**
+
+### 🥇 El deber SALTÓ DE SECTOR, y con fecha
+
+Las *general authorisation conditions* bajo **The Heat Networks (Market Framework)
+(Great Britain) Regulations 2025**, publicadas en **octubre-noviembre de 2025**,
+replican el deber en la condición **11.1.1** para operadores de **redes de calor**.
+🥇 **El deber de identificar la auto-desconexión es ya un patrón regulatorio que se
+copia a cada sector nuevo que se regula** — y amplía el mercado direccionable sin
+tocar la solución.
+
+### 🥇🥇 La oferta: **7 de las 12 filas del plano son de aquí, y casi todas del CLIENTE**
+
+| Fila | Prueba de región (código/doc/dominio, **nunca el autor**) |
+|---|---|
+| `rorygallagher2024/ha-powerni-ble` · **MIT** 1.071 B | *«Power NI / PowerNI (Northern Ireland)»* en la descripción |
+| `itconor/powerni-keypad-plus-mqtt` · **MIT** 1.064 B | *«Power NI keypad+ prepayment electricity meter»* |
+| `ashaibani/eon-next-integration` · **MIT** 1.066 B | comercializadora británica nombrada (E.ON Next) |
+| `king-auf/kaduna-electric-v2-upgraded` · 🔴 **`NO_GRANT`** | **moneda ₦** y distribuidora nigeriana nombrada |
+| `67even/paynow-billpay-skill` · **MIT** 1.068 B | dominio de ejemplo **`developers.paynow.co.zw`** |
+| `tapiwamakandigona/voltzw` · **MIT** 1.075 B | **ZESA** (Zimbabue) nombrada |
+| `nicolemarise/tap-to-token-payment-reliability` · 🔴 **`NO_GRANT`** | *«Harare»*, **ZESA**, en el propio README |
+
+🔴 **Dos repos independientes leen EL MISMO contador de teclado de Irlanda del Norte**
+por transportes distintos (BLE y RFCOMM→MQTT) **y ninguno sabe nada del deber del
+suministrador.** 📌 **La oferta de esta región no está donde está el deber: está donde
+hay un aparato doméstico con un puerto.**
+
+### 🥇 África dentro de EMEA: la única implementación del mundo con una CIFRA de crédito dentro
+
+`king-auf/kaduna-electric-v2-upgraded` (Nigeria) trae reglas vivas: **tope ₦20.000**,
+**emisión única ₦5.000**, **bloqueo de compra mientras quede crédito pendiente**,
+administrador y libro mayor separados. 🔴 **Está `NO_GRANT` en las ocho rutas** y sus
+cifras **son política de empresa**: no se estableció ningún deber nigeriano de crédito
+de emergencia. Lo que sí se midió de Nigeria es otra cosa: **NERC aprobó la orden
+`NERC/2026/121`, tercera tanda del Meter Acquisition Fund, ₦30.000 M, efectiva
+2026-11-02**, para contadores de prepago **gratuitos** a clientes de banda A y B.
+
+🔴 **Hueco mayor y se dice: SUDÁFRICA NO ESTABLECIDA** (`G56-5`). Se buscó NERSA y
+*free basic electricity* y **la consulta devolvió exclusivamente Nigeria**. El mayor
+mercado de prepago del mundo **queda sin medir en esta puerta**, aunque su tecnología
+(`deonvdw/conlog_mqtt`, contadores Conlog, 5 ficheros, dos sketches ESP32 por radio)
+sí aparezca en la oferta.
+
 
 #### 🆕 Pase 55 (2026-12-18) — EMEA · puerta nº 28: **la única región con DOS regímenes opuestos — el Reino Unido pone 24 h y Alemania no pone ninguna cifra, y además condiciona la reconexión a que el cliente PAGUE SU PROPIO CORTE**
 
@@ -6569,6 +6975,56 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 56 (2026-12-18) — APAC · puerta nº 29: **la única región que resuelve la observación POR DISEÑO DEL APARATO, y la única que prescribe una VENTANA HORARIA para el corte — 10:00 a 15:00, día laborable**
+
+**Grado de fuente: SECUNDARIO** (PDF de AEMC/AER y nota del PIB indio leídos como
+resultados de búsqueda; `aemc.gov.au` no se abrió como texto primario).
+
+**La norma, citada:** **National Energy Retail Rules, Parte 8** (*Prepayment meter
+systems*) — ⚠️ **y con su corrección a la vista: la consulta de este pase dijo
+«Parte 7», que es EQUIPO DE SOPORTE VITAL. El prepago está en la Parte 8** (`G56-7`).
+
+| Obligación australiana | Contenido medido |
+|---|---|
+| **Crédito de emergencia** | ≈ **3 días de consumo medio**, redondeado a **1,00 AUD** (autor: **el regulador**, NERR Parte 8) |
+| 🥇 **Metodología** | el minorista debe **entregar al AER su método de cálculo** si se lo piden |
+| **Pantalla** | saldo con precisión de **1,00 AUD** (**NERR** Parte 8), **si está en modo normal o de emergencia**, y consumo en kWh/MJ **y en dólares** |
+| 🥇🥇🥇 **Ventana del corte** | la auto-desconexión **no puede cortar el suministro salvo entre las 10:00 y las 15:00 de un día laborable** |
+| **Reanudación** | el suministro debe volver en cuanto se registre un pago **superior al crédito de emergencia** |
+| **Información** | instrucciones de manejo, de acceso al crédito de emergencia y **de devolución**, gratis |
+| **Habilitación** | sólo donde un **instrumento local** permita el prepago (no es nacional de facto) |
+
+🥇🥇🥇 **Dos hallazgos que esta región aporta y ninguna otra.** (1) **La observación
+está resuelta por el aparato**: si el contador debe mostrar *en qué modo está*, el
+disparador del deber es un estado declarado, no una inferencia sobre series de
+consumo. (2) **La ventana 10:00–15:00 en día laborable es la segunda puerta
+consecutiva cuyo límite vinculante es un CALENDARIO y no una cantidad** (el `pase 55`
+midió cómo UK y Brasil desplazan el arranque del reloj al horario de oficina).
+
+⚠️ **Conflicto publicado (`G56-8`):** el importe del crédito de emergencia aparece como
+*«3 días de consumo medio»* en las Reglas actuales y como **10 AUD electricidad / 5
+AUD gas** en una revisión de **ESCOSA** (Australia del Sur). **No se promedia; son
+instrumentos y fechas distintos y no se verificó cuál rige hoy.**
+
+**India, y su conflicto propio (`§227`, `G56-4`):** la nota del **PIB** lista
+*«emergency credit in meter to avoid disconnection on zero balance»* entre las
+prestaciones del **RDSS**; un **foro de reclamaciones de Maharashtra** (caso 9/2026)
+resolvió que el consumidor de prepago **no puede exigir 15 días de preaviso**; y
+varias guías afirman una enmienda del reglamento de medición **del 2026-04-01** que
+**retiraría la exigencia de prepago**, texto **no alcanzado**. 📌 **Tres rangos de
+fuente sobre un mismo país; ninguno se eleva a hecho.**
+
+**La oferta de APAC: dos filas, y ninguna australiana.**
+[`bixbd/desco-prepaid-api`](https://github.com/bixbd/desco-prepaid-api) (**11★**, el
+techo de estrellas de todo el plano, **`NO_GRANT` en las 8 rutas**, 5 ficheros
+indexados con `examples/balance.py`) documenta la API **no oficial** de la
+distribuidora de Daca; y el heredado `m4hi2/PrepaidMeterAlert` (**MIT**, 32★) avisa
+del saldo por Telegram. 🔴 **Australia tiene las mejores reglas del mundo en esta
+puerta y cero artefactos abiertos** — el mismo patrón que el `pase 28` midió con su
+serie estadística. **China, Japón y Corea del Sur: NO ESTABLECIDOS** (`G56-6`, tercera
+recurrencia de China).
+
+
 #### 🆕 Pase 55 (2026-12-18) — APAC · puerta nº 28: **la ÚNICA región donde el plazo NO QUEDA ESTABLECIDO — y no por silencio, sino por conflicto de fuentes; Australia no pone plazo al obligado sino una VENTANA DE 10 DÍAS AL CLIENTE**
 
 🔴 **Resultado primero, y es un gap informado, no una laguna de cobertura.** Las
@@ -9224,6 +9680,52 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 56 (2026-12-18) — LATAM · puerta nº 29: **doce años de regla con cifra en ENERGÍA —20 kWh fijados por la ANEEL— un sandbox tarifario vivo en 2026, y CERO artefactos abiertos**
+
+**Grado de fuente: SECUNDARIO** (portal de legislación de terceros para la REN
+610/2014, material antiguo de preguntas y respuestas de la propia ANEEL y prensa
+sectorial de 2026; `www2.aneel.gov.br` no se abrió como texto primario).
+
+**La norma, citada:** **Resolução Normativa ANEEL n.º 610, de 01/04/2014**, que
+regula el pré-pagamento en Brasil. Lo medido:
+
+| Elemento | Contenido |
+|---|---|
+| Adhesión | **voluntaria y sin coste** para el consumidor |
+| Tarifa | **igual a la del pospago** |
+| Al agotarse los créditos | el suministro **queda sujeto a suspensión** |
+| 🥇 **Crédito emergencial** | el consumidor puede pedir a la distribuidora **20 kWh** |
+| Recuperación | se descuenta **en la compra o recarga siguiente**, cuando el contador registra consumo negativo (§ 3.º) |
+
+🥇 **La unidad es ENERGÍA, no dinero, y eso la hace la única de las cuatro
+directamente representable en el formato de hilo STS** (que viaja en décimas de kWh).
+📌 **Brasil es la jurisdicción cuya cifra un emisor de tokens puede entregar sin
+convertir nada — y es la que no tiene a nadie que la implemente en abierto.**
+
+**Lo nuevo de 2026, con su alcance acotado:** **Energisa** lanzó un *Plano Pré-pago*
+dentro del **sandbox tarifario de la ANEEL**, con piloto en **São Paulo, Paraíba y
+Tocantins**: recargas desde **R$ 30** hasta **R$ 500**, **10 % de descuento** en la
+tarifa y, *«en emergencias»*, **crédito adicional para evitar la interrupción**.
+⚠️ **Es un piloto en sandbox: no modifica la regla general y no se verificó contra
+el acto de la ANEEL.**
+
+### 🔴 Y la oferta abierta de esta región en este plano es **CERO**
+
+Doce filas medidas, **ninguna** latinoamericana. Ninguna consulta del pase devolvió
+un artefacto de la región en plano. **Y la atribución más tentadora se REHUSÓ:**
+`nxtgrid/nxt-sts` lleva el paquete Java `co.nxtgrid`, y **un `.co` no es una prueba
+de jurisdicción**; sus 269 ficheros no nombran país, moneda, utility ni dominio de
+ejemplo. 🥇 **Deuda 18 cumplida: antes que atribuir a LATAM por una partícula de un
+nombre de paquete, se rehúsa y se publica la negativa.**
+
+📌 **Lectura para un estudio: igual que Norteamérica, LATAM es en esta puerta un
+mercado de construcción pura — con la ventaja de que la cifra brasileña (20 kWh, a
+petición, recuperable en la recarga siguiente) es la más fácil de implementar de las
+cuatro, y lleva doce años esperando.** El contraste con la `recarga` del `pase 31` es
+deliberado: esta KB tenía 59 ocurrencias de esa palabra y casi todas eran **vehículo
+eléctrico**.
+
 
 #### 🆕 Pase 55 (2026-12-18) — LATAM · puerta nº 28: **la cifra MÁS DURA de las cuatro regiones y la única que define el arranque del reloj AL MINUTO — y cero oferta del obligado: lo abierto está del lado del cliente y mide el corte PROGRAMADO, no la reconexión**
 

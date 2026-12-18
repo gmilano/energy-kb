@@ -10,6 +10,74 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## El vertical de la puerta nº 29: **por primera vez en 29 puertas el vertical EXISTE, está vivo y es MIT — `micropowermanager` — y lo que le falta no es software sino la CIFRA, porque la cantidad que satisface el deber la escribe cada jurisdicción en una unidad distinta** (añadido en el pase 56, 2026-12-18)
+
+**Plano:** la **puerta nº 29**, el deber hacia el cliente de prepago sin saldo.
+Buscado el vertical completo —un sistema que una distribuidora o un operador de
+minirred pueda desplegar para **vender crédito, detectar el saldo cero, conceder el
+crédito de emergencia, recuperarlo en la recarga siguiente y rendir cuentas**— la
+respuesta es, por primera vez, **que casi todo eso existe**.
+
+### 🥇🥇🥇 El vertical: `EnAccess/micropowermanager`, MIT, 32★, **empujado el 2026-12-17**
+
+| Dato | Medición |
+|---|---|
+| Licencia | ✅ **MIT** · `LICENSE` · **1.076 B** · `220c78efbfee` |
+| Rama por defecto | `main` (medida con `--symref` antes del primer byte) |
+| Qué es | *«Open Source Management Tool for Decentralized Utilities»* — clientes, activos, tarifas, cobro y **prepago** para minirredes |
+| Ecosistema | `micropowermanager-field-app` (**MIT**), y los paquetes de integración de contador de `inensus`: **Calin** (MIT · `LICENSE` · **1.064 B** · `f6369e55e522`, rama 🔴 **`master`**), **Spark** (GPL-3.0 · `LICENSE.md` · **35.149 B** · `3972dc9744f6`, 🔴 **`master`**), **Steama** (MIT) |
+| Origen declarado | desarrollado por **INENSUS**, primera versión **2020** (fuente secundaria: wiki IEEE Smart Village) |
+
+🔴 **Y esta KB conocía la organización y no conocía el producto.** Censo antes de
+escribir: `EnAccess` **15** ocurrencias en el corpus (por `OpenSmartMeter`, `pase 55`),
+**`OpenPAYGO` 0**, `Cicada` 0, `inensus` 0. 📌 **Un catálogo puede llevar 15 citas de
+una fundación y no haber visto nunca su pieza central. Conocer al editor no es
+conocer la biblioteca.**
+
+### Las dos mitades del deber, y cuál falta de verdad
+
+| Mitad del deber | Dónde vive hoy | Madurez del tier abierto |
+|---|---|---|
+| **Vender crédito y reponerlo** (recarga, token, saldo) | STS/IEC 62055-41, PAYGO, CIS de minirred | ✅ **maduro y abierto**: Java (AGPL), Python/Go/Node (MIT/Apache), `micropowermanager` (MIT) |
+| **Saber que el saldo llegó a cero y DEBER algo por ello** | ninguna parte | 🔴 **cero**, salvo una excepción sin licencia |
+
+🥇 **La excepción es `king-auf/kaduna-electric-v2-upgraded` y merece leerse
+entera**, porque es lo más cerca que el mercado abierto ha estado del deber de esta
+puerta: tope de crédito vivo **₦20.000** y emisión única máxima **₦5.000** —cifras
+del **obligado**, no de un regulador—, **bloqueo
+de compra de tokens mientras quede crédito pendiente**, administrador de crédito y
+libro mayor separados. 🔴 **Está `NO_GRANT` en las ocho rutas canónicas, y sus cifras
+son POLÍTICA DE EMPRESA, no normativa nigeriana** (no se estableció deber de crédito
+de emergencia en Nigeria: ver `intel/market.md`).
+
+### 🔴 Por qué el vertical, estando vivo, no cierra la puerta: le falta la CIFRA, y la cifra no es un número
+
+El deber existe en las cuatro regiones y **la cantidad que lo satisface viene en
+cuatro unidades distintas** (`T410`). Un vertical que quiera representarlo necesita
+un campo que no es `decimal`:
+
+| Jurisdicción | Unidad | Autor de la cifra |
+|---|---|---|
+| Texas | **moneda con tope** ($10 de saldo de desconexión, $75 de conexión) | **el regulador** (16 TAC § 25.498) |
+| Australia | 🥇 **una FÓRMULA** (≈ 3 días de consumo medio, redondeada a 1,00 AUD) | **el regulador**, y el minorista **debe entregar al AER su METODOLOGÍA** si se la piden |
+| Brasil | **energía** (crédito emergencial de **20 kWh** a petición) | **el regulador** (REN 610/2014) |
+| Gran Bretaña | 🔴 **ninguna** | **el propio obligado** (Ofgem declinó fijar importes y horas) |
+
+📌 **Por eso `micropowermanager` no puede traerlo de fábrica y no es culpa suya: la
+cantidad no es un dato del producto, es un dato de la jurisdicción, y en una de las
+cuatro es un documento de política comercial del cliente del producto.**
+
+### Deslinde obligatorio: **PAYGO no es prepago de red**
+
+`OpenPAYGO` aparece arriba y hay que acotarlo. **PAYGO** financia un APARATO (panel,
+batería, bomba): el token desbloquea el equipo que el cliente está pagando a plazos.
+**El prepago de red** habilita el SUMINISTRO de un tercero regulado. 🥇 **La
+diferencia muerde justo en esta puerta: cuando se agota un token PAYGO el cliente se
+queda sin un bien que aún no ha terminado de comprar; cuando se agota el crédito de
+red, un suministro regulado cesa sin acto administrativo.** La pila técnica se
+parece; el deber no existe en el primer caso.
+
+
 ## El vertical de la puerta nº 28: **no hay vertical de reconexión, y por primera vez en 28 puertas la razón no es que falte software — es que el deber se ejecuta en DOS SISTEMAS QUE NADIE HA UNIDO: la pasarela de cobro y el interruptor** (añadido en el pase 55, 2026-12-18)
 
 **Plano:** la **puerta nº 28**, el deber de reconectar en plazo tras un corte

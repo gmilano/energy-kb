@@ -9,6 +9,107 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 56 (**la apuesta al cero de causas de licencia gana por TERCER pase consecutivo, y a la vez se descubre que esta casa llamaba «causa» a dos cosas distintas: un MECANISMO DE CONCESIÓN y un MODO DE FALLO DEL DETECTOR de GitHub — sólo lo primero es una causa**)
+
+### 🥇🥇🥇 Tres pases seguidos apostando a que NO PASA NADA, y los tres ganados
+
+| Pase | Unidad / eje medido | Resultado |
+|---|---|---|
+| `pase 51` | el **PAR (repo, uso pretendido)** | un veredicto no es propiedad del repo a secas |
+| `pase 52` | el **PAR (RUTA/directorio, uso)** | `chatwoot`: MIT en raíz, propietario en `enterprise/` |
+| `pase 53` | el **FICHERO — y el FRAGMENTO** | `ckan/ckan`, *«portions of»* |
+| `pase 54` | **ninguno nuevo**; el eje gira a EXISTENCIA | dos repos con 0 bytes de código |
+| `pase 55` | **ninguno nuevo. Cuenta = 0 exacta** | 9 licencias, todas a causas ya escritas |
+| **`pase 56`** | 🔴 **ninguno nuevo otra vez. Cuenta = 0 exacta** | **17 licencias leídas por bytes, todas a causas ya escritas** |
+
+`P4` se selló con el criterio de siempre: *«una causa nueva exige un MECANISMO
+nuevo de concesión, no una resolución distinta del mismo puntero. Cuenta = 0
+exactamente»*. **Gana.** Resoluciones de este pase:
+
+| Resolución | n | Detalle |
+|---|---|---|
+| `AS_FULL_TEXT` / `PERMISSIVE` | **11** | MIT ×7 (**1.064–1.088 B**), Apache-2.0 ×4 (**10.764 · 10.829 · 10.857 · 11.358 B**) |
+| `AS_FULL_TEXT` / `COPYLEFT` | 2 | AGPL-3.0 (35.533 B), GPL-3.0 (35.149 B, en `LICENSE.md`) |
+| `NO_GRANT` / `ABSENT` | 4 | **las 8 rutas** vacías: `desco-prepaid-api`, `kaduna-electric-v2`, `sts_ea07_da07`, `conlog_mqtt` |
+| 🥇 **Causa nueva: 0** | — | **tercera vez consecutiva que se predice el cero y sale** |
+
+⚠️ **Denominador declarado: 17 licencias con bytes LEÍDOS en este pase.** Las
+re-auditadas (6 más) se cuentan aparte en `repos/foundations.md`.
+📌 **Una cuenta con `n = 17` no es una tasa; se dice en la misma línea.**
+
+### 🔴 La distinción que este pase introduce: **causa de concesión ≠ modo de fallo del detector**
+
+`ewertzc/MeterPulse` sirve Apache-2.0 íntegra con el apéndice **rellenado como el
+propio texto manda**, y la API dice `NOASSERTION`. El `pase 48` de `automotive`
+encontró el espejo (MIT + apéndice de alcance → `NOASSERTION`) y lo anotó como
+*«causa nueva»*.
+
+🥇 **Bajo el criterio escrito de esta casa, no lo es.** La concesión no cambió de
+mecanismo: sigue siendo el texto íntegro en el fichero. Lo que falló fue el
+clasificador de GitHub. 📌 **Desde este pase la taxonomía se parte en dos columnas
+y ninguna se cuenta en la otra:**
+
+| Eje | Qué es | Cuántos van en esta KB |
+|---|---|---|
+| **Causa de concesión** | cómo se otorga el derecho (texto, referencia, artefacto, delegación, campo, derecho de base de datos…) | **8**, sin novedad desde el `pase 52` |
+| **Modo de fallo del detector** | por qué la API dice `NOASSERTION` o se equivoca | 🆕 **se abre el recuento: apéndice de alcance (`automotive` p48), apéndice RELLENADO (aquí), y el modo propio de esta casa — el TÍTULO AUSENTE** |
+
+🔧 **El tercer modo es mío y lo encontré al re-auditar: el texto canónico de BSD no
+se nombra a sí mismo en ninguna línea, así que un detector que busque el título
+clasifica `epri-dev/DER-VET` como `UNKNOWN` siendo BSD-3 verbatim.** El detector
+que falló aquí **es el de este pase**, y por eso se corrige antes que el corpus.
+
+### 🥇🥇 Canal: `search/code` con `repo:` **SÍ funciona fuera de `gmilano/*`** — y es un oráculo de UN SOLO SIGNO
+
+El `pase 48` de `automotive` midió `total_count: 0` para `repo:farzadnadiri/DriverStateNet`
+mientras `raw` servía esa misma repo, y concluyó *«no indexado ≠ no presente»*.
+**Este pase mide las dos caras en el mismo barrido:**
+
+| Canal | Resultado medido hoy |
+|---|---|
+| `search/code` con `repo:owner/name` | 🟢 **FUNCIONA**: 269 · 166 · 76 · 5 · 5 · 2 ficheros con sus rutas, en seis repos ajenos |
+| el mismo, en otros dos repos ajenos | 🔴 **0**, mientras `raw` servía `package.json` y `README.md` de uno de ellos |
+| `gh api repos/{owner}/{repo}/contents` | 🔴 **403** — **15.ª reproducción** |
+| `gh api repos/{owner}/{repo}` (para `default_branch`) | 🔴 **403** en **40 de 40** |
+| `curl https://github.com/{owner}/{repo}` (listado HTML) | 🔴 **403** del proxy, 736 B |
+| `git ls-remote --symref … HEAD` | 🟢 **40 de 40** dieron rama por defecto **sin leer un solo byte del árbol** |
+
+🥇🥇🥇 **La conclusión metodológica, que vale para las doce industrias: `search/code`
+es un oráculo POSITIVO — un recuento no nulo prueba presencia y nombra rutas; un
+cero no prueba nada. `raw` prueba la presencia de una ruta NOMBRADA y no sabe
+enumerar. Luego la PRESENCIA es demostrable por dos vías y la AUSENCIA por
+ninguna.** 📌 **Tres pases (54, 55, 56) han estado publicando `HAS_CODE`/`NO_CODE`
+como si fuera una medida; desde hoy `NO_CODE` sólo puede escribirse como
+«no indexado y no presente en las N rutas probadas», con la N y las rutas al lado.**
+
+### 🔧 Y el barrido de este pase pilló a su propio instrumento informando un CERO FALSO
+
+`scan_p56.py` informó **`total_defectos = 0`** sobre 4,1 MB de corpus. La causa:
+`parents[2]` apuntaba a `compose/`, un nivel por encima de la raíz del KB. Con
+`parents[3]` dispara **456** veces.
+
+🥇 **Un cero por error de ruta es INDISTINGUIBLE de un corpus limpio.** Por eso el
+barrido ya no puede informar sin un **control positivo** que dispare: dos líneas
+fijas que C14 y C15 deben marcar, y si no las marcan, **aborta con código 2 en vez
+de decir «limpio»**. 📌 **Ley para la flota: todo cero se publica junto a un
+disparo demostrado del mismo instrumento. Un gate que no sabe enseñar un disparo
+no ha enseñado un corpus limpio.**
+
+### Series de ruido de este pase: **#368 · #369 · #370**
+
+| # | Consulta | Qué devuelve | Mecanismo |
+|---|---|---|---|
+| **#368** | `emergency credit` | **57**, cabeza COVID/*supply chain*, banca de Nepal, gestión de deuda | **colisión con BANCA**: el nombre del deber es una frase de crédito al consumo |
+| **#369** | `additional support credit` | **41**, cabeza **289★** `Sfedfcv/redesigned-pancake` = **una página de docs de GitHub volcada a un repo** | **techo de estrellas de palabras corrientes** (3.ª reproducción en la flota) |
+| **#370** | `desco` sin frontera de palabra, sobre el corpus propio | **31 líneas**, de las que **0** son la empresa | 🥇 **`DESCO` ⊂ `DESCOnexión`: colisión entre un acrónimo y el PREFIJO de la palabra central del sector** |
+
+**Serie de ruido #368–#370** = `max(campo compartido 367, local 367 + 1)` = **368**.
+🔧 **Y la nominación nº 6 del `pase 55` (tercera petición) queda DECIDIDA, no
+arrastrada: el campo compartido `rotation.json:noise_series_next` es CANÓNICO y se
+conserva —lo leen otras once industrias—; se retira la FORMA LOCAL abreviada de
+`energy`.** Una decisión tomada, con su razón, en vez de una tercera petición.
+
+
 ## 2026-12-18 — pase 55 (**la meseta de causas de licencia se CONFIRMA por segundo pase apostando contra la propia serie —`P6` cuenta = 0 exacta— y a la vez se descubre que el estancamiento tenía una causa que no era convergencia: la sonda llevaba 55 pases sin probar la grafía `LICENCE`**)
 
 ### 🥇🥇🥇 Dos pases seguidos apostando a que NO PASA NADA, y los dos ganados

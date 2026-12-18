@@ -9,6 +9,116 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Las bases de la puerta nº 29: **la ejecución del prepago está madura y abierta (STS/IEC 62055-41, PAYGO), el DEBER otra vez no existe — y lo nuevo es que el FORMATO DE HILO cuantiza la cantidad que el deber manda entregar** (añadido en el pase 56, 2026-12-18)
+
+**Plano:** la **puerta nº 29** — el deber hacia el cliente de prepago que se queda
+sin saldo. Licencias **leídas por bytes de FICHERO** en `raw.githubusercontent.com`,
+**rama por defecto medida ANTES del primer byte** con `git ls-remote --symref`,
+**ninguna** tomada del campo de la API sin contrastar, cada fila con **RUTA, bytes
+y `sha256₁₂`** más el segundo veredicto `data_terms`, y **`HAS_CODE` resuelto por
+`search/code` con `repo:`** (no por manifiestos en la raíz: ver la nota de canal).
+
+🔴 **El resultado que manda, dicho primero.** De **12 filas** del plano, **8 son
+EMBARCABLES** (licencia permisiva **y** código presente) — la cosecha más alta de
+las últimas cinco puertas. **Pero 7 de las 8 son de la capa de EJECUCIÓN o del lado
+del CLIENTE.** 🥇 **Del lado del OBLIGADO hay exactamente DOS filas con código, y
+la que lleva la cifra de crédito de emergencia dentro está `NO_GRANT`.**
+
+| Repo | ★ | Rama | `code_licence` · RUTA · bytes · `sha256₁₂` | `data_terms` | Código | Capa · Región (y su prueba) |
+|---|---|---|---|---|---|---|
+| [`nxtgrid/nxt-sts`](https://github.com/nxtgrid/nxt-sts) | 3 | `main` | ⚠️ **AGPL-3.0** · `LICENSE` · **35.533 B** · `606b624f93b8` | n/d | `HAS_CODE` (**269 ficheros**) | 🥇 **OBLIGADO · ejecución.** Microservicio Spring Boot que genera tokens **STS (IEC 62055-41)**: `TOP_UP_KWH`, `CLEAR_CREDIT`, `CLEAR_TAMPER`, `SET_POWER_LIMIT`. *«used in production»*. 🔴 **Región REHUSADA** |
+| [`king-auf/kaduna-electric-v2-upgraded`](https://github.com/king-auf/kaduna-electric-v2-upgraded) | 0 | `main` | 🔴 **`NO_GRANT`** · ausente en **las 8 rutas** | n/d | `HAS_CODE` (`package.json` por `raw`; **0 indexados**) | 🥇 **OBLIGADO · deber.** Venta de tokens **con sistema de crédito/préstamo**: tope vivo **₦20.000**, emisión única **₦5.000**, **bloqueo de compra mientras haya crédito pendiente**, libro mayor separado. **EMEA** por moneda (₦) y por distribuidora nombrada (Kaduna Electric, Nigeria) |
+| [`EnAccess/OpenPAYGO-Token`](https://github.com/EnAccess/OpenPAYGO-Token) | **32** | `main` | ✅ **Apache-2.0** · `LICENSE` · **10.857 B** · `46d4cf2bb5ab` | n/d | `HAS_CODE` | **Ejecución.** Sistema de tokens PAYGO agnóstico de hardware. ⚠️ **Deslinde: PAYGO desbloquea el APARATO, el prepago de red habilita el SUMINISTRO** |
+| [`EnAccess/OpenPAYGO-python`](https://github.com/EnAccess/OpenPAYGO-python) | 18 | `main` | ✅ **MIT** · `LICENSE` · **1.088 B** · `537a50c520bd` | n/d | `HAS_CODE` | **Ejecución.** ⚠️ **1.088 B, DOS por encima del tope de banda MIT, y canónica** |
+| [`EnAccess/OpenPAYGO-HW`](https://github.com/EnAccess/OpenPAYGO-HW) | 14 | `main` | ✅ **Apache-2.0** · `LICENSE` · **10.829 B** · `c99f8b5da1c2` | n/d | `HAS_CODE` | **Ejecución (hardware).** Tercer recuento Apache distinto del pase |
+| [`EnAccess/OpenPAYGO-go`](https://github.com/EnAccess/OpenPAYGO-go) | 3 | `main` | ✅ **MIT** · `LICENSE` · **1.076 B** · `220c78efbfee` | n/d | `HAS_CODE` | **Ejecución.** 🥇 **Digesto IDÉNTICO al de `micropowermanager`** |
+| [`EnAccess/Cicada-FW`](https://github.com/EnAccess/Cicada-FW) | 25 | `main` | ✅ **MIT** · `LICENSE` · **1.065 B** · `771db4ce7a3a` | n/d | `HAS_CODE` | **Ejecución.** Módulo IoT de comunicaciones para acceso a la energía |
+| [`tindNan/OPENPAYG-node`](https://github.com/tindNan/OPENPAYG-node) | 2 | `main` | ✅ **Apache-2.0** · `LICENSE` · **11.358 B** · `cfc7749b96f6` | n/d | `HAS_CODE` | **Ejecución.** Port a Node del token de EnAccess. 🥇 **Difiere de `cB-Sigma/dlms` (11.357 B) en UN BYTE: un salto de línea inicial** |
+| [`rorygallagher2024/ha-powerni-ble`](https://github.com/rorygallagher2024/ha-powerni-ble) | 2 | `main` | ✅ **MIT** · `LICENSE` · **1.071 B** · `1ba494217bbc` | n/d | `HAS_CODE` | **Cliente.** Lee por **Bluetooth** el contador de teclado de Power NI. **EMEA** (Irlanda del Norte, nombrada en la descripción) |
+| [`itconor/powerni-keypad-plus-mqtt`](https://github.com/itconor/powerni-keypad-plus-mqtt) | 1 | `main` | ✅ **MIT** · `LICENSE` · **1.064 B** · `dacaecea9aee` | n/d | `HAS_CODE` | **Cliente.** El MISMO contador, por **RFCOMM → MQTT**. **EMEA** |
+| [`ashaibani/eon-next-integration`](https://github.com/ashaibani/eon-next-integration) | 1 | `main` | ✅ **MIT** · `LICENSE` · **1.066 B** · `4437c6b4372a` | n/d | `HAS_CODE` | **Cliente.** Saldos de *smart prepay* de E.ON Next. **EMEA** (GB, comercializadora nombrada) |
+| [`bixbd/desco-prepaid-api`](https://github.com/bixbd/desco-prepaid-api) | **11** | `main` | 🔴 **`NO_GRANT`** · ausente en **las 8 rutas** | 🔴 no concedidos | `HAS_CODE` (**5 ficheros**: `examples/balance.py`, `tests/test_balance.py`) | **Cliente · documentación.** API pública **no oficial** de DESCO (Daca). **APAC** por utility nombrada. **El techo de estrellas del plano** |
+
+**Liveness:** `git ls-remote` por **código de salida, sin tubería** — **19 de 19
+rc=0**, con **2 controles negativos inexistentes rc=128** en el mismo barrido.
+🔴 **No se usó `curl -sI` para decidir existencia:** GitHub sirve **200** desde una
+página blanda. **`default_branch` medido con `--symref` ANTES del primer byte.**
+
+### 🥇🥇🥇 El hallazgo fundacional: el FORMATO DE HILO cuantiza el deber
+
+`nxtgrid/nxt-sts` documenta, con el detalle de quien lo tuvo que implementar, tres
+restricciones del token STS que **ninguna norma del plano menciona**:
+
+| Restricción medida en el repo | Consecuencia sobre el deber |
+|---|---|
+| El crédito viaja en **décimas de kWh** (pasos de 0,1 kWh), empaquetado en un campo de **16 bits** | Un crédito de emergencia expresado en **dinero** debe convertirse a kWh **y luego truncarse**. Nadie regula el redondeo |
+| Sólo hay **16 valores posibles de `RND`** | **Vender varias veces al mismo contador dentro del mismo minuto los agota.** Un reintento automático de la pasarela puede quedarse sin token |
+| Existe `CLEAR_CREDIT` como tipo de token | El obligado puede **retirar** crédito del contador: la capacidad técnica es simétrica, el deber no |
+
+🥇 **Y aquí está el puente con `intel/trends.md` (`T410`): el deber de esta puerta
+se expresa en CUATRO UNIDADES distintas según la región —dinero con tope (Texas),
+una FÓRMULA sobre el consumo del propio cliente (Australia), una ENERGÍA (Brasil,
+20 kWh) y NINGÚN NÚMERO (Gran Bretaña)— y el único formato de hilo abierto que
+existe sólo sabe hablar de kWh en décimas.** 📌 **La incompatibilidad no es
+jurídica ni de producto: está en 16 bits.**
+
+### 🔴 Región REHUSADA, y se publica la negativa
+
+`nxtgrid/nxt-sts` **no recibe región**. Sus 269 ficheros no nombran país, moneda,
+utility ni dominio de ejemplo; el paquete Java es `co.nxtgrid`, y un `.co` **no es
+una prueba de jurisdicción**. STS domina en África y Asia, pero *«domina en»* no es
+*«este repo es de»*. 🥇 **Deuda 18 cumplida: antes que atribuir por el nombre del
+autor, se rehúsa y se dice.**
+
+### 🔧 La re-auditoría del catálogo con cuota (nominación nº 1 del `pase 55`): **6 de 40 = 15,0 %**
+
+**Cuota declarada y cumplida: 40 direcciones**, las primeras por orden alfabético
+de las **84** anotadas en este KB como *sin licencia / `NO_GRANT`*, con **8 rutas** por dirección. Rama medida con
+`--symref` antes de leer; **8 rutas** probadas por dirección; **40 de 40 vivas**.
+
+| Dirección re-auditada | Veredicto nuevo · RUTA · bytes · `sha256₁₂` | Por qué fallaba antes |
+|---|---|---|
+| [`epri-dev/DER-VET`](https://github.com/epri-dev/DER-VET) | 🥇 ✅ **BSD-3-Clause** · `LICENSE.txt` · **1.550 B** · `aa1b59868295` (© 2024 **EPRI**) | **la RUTA** (`.txt`) |
+| [`ChargePi/ocmf-go`](https://github.com/ChargePi/ocmf-go) | ✅ **MIT** · `LICENSE.md` · **1.056 B** · `75486ea0af93` | **la RUTA** (`.md`) |
+| [`GRIDAPPSD/gridappsd-state-estimator`](https://github.com/GRIDAPPSD/gridappsd-state-estimator) | ✅ **BSD-2-Clause** · `LICENSE` · **1.315 B** · `3e4ef67c6bc3` | 🔴 **la RAMA** (`master`) |
+| [`WillCodeForCats/solaredge-modbus-multi`](https://github.com/WillCodeForCats/solaredge-modbus-multi) | ✅ **Apache-2.0** · `LICENSE` · **11.343 B** · `b40ec9b1f330` | la ruta/rama |
+| [`Light-ZhangTao/Insulator-Defect-Detection`](https://github.com/Light-ZhangTao/Insulator-Defect-Detection) | ✅ **MIT** · `LICENSE` · **1.064 B** · `ba528ecaf139` | la ruta/rama |
+| [`LuYang-2023/Insulator-Defect-Detection-YOLO`](https://github.com/LuYang-2023/Insulator-Defect-Detection-YOLO) | ✅ **MIT** · `LICENSE` · **1.072 B** · `59e04d4368e4` | la ruta/rama |
+
+🥇 **`P5` CONFIRMADA: 15,0 % > 10 % sellado.** La reparación más valiosa es
+**`epri-dev/DER-VET`**, porque EPRI es un actor nombrado del sector y esta KB lo
+tenía anotado como *no concedido* siendo **BSD-3 verbatim**.
+
+🔴 **Y la causa NO fue la que predijo el `pase 55`.** La grafía británica `LICENCE`
+**no dio ni un acierto en estas 40**. Lo que pagó fue:
+
+| Causa real del falso «sin licencia» | n de 6 |
+|---|---|
+| **La RUTA** (`LICENSE.md`, `LICENSE.txt`) | 2 |
+| **La RAMA** (no era `main`) | ≥1 confirmado |
+| `LICENCE` (la causa estrella del `pase 55`) | 🔴 **0** |
+
+📌 **Y el dato estructural que sale de medir la rama de las 40: `main` 29 ·
+`master` 10 · `develop` 1. El 27,5 % del catálogo anotado como «sin licencia» (ocho rutas) NO
+ESTÁ EN `main`, de modo que una sonda que asuma `main` lee 404 en las ocho rutas y
+lo apunta como ausencia.** `P9` confirmada con holgura.
+
+### 🔧 Corrección a la provenance de esta casa: **un digesto identifica el FICHERO, no la CONCESIÓN**
+
+Dos mediciones de este pase, en direcciones opuestas:
+
+| Medición | Qué prueba |
+|---|---|
+| `tindNan/OPENPAYG-node` **11.358 B** `cfc7749b96f6` vs `cB-Sigma/dlms` **11.357 B** `c71d239df917`; `diff` = **un salto de línea inicial** | **La misma concesión con dos digestos.** Un byte cosmético y el huella no se parece en nada |
+| `EnAccess/OpenPAYGO-go` y `EnAccess/micropowermanager`: **1.076 B** `220c78efbfee` **idénticos** | **Dos repositorios con un digesto.** Contar concesiones por digesto **subcuenta repos** |
+| Apache-2.0 leída cinco veces: **10.764 · 10.829 · 10.857 · 11.343 · 11.358 B** | **Ninguna banda de bytes sirve para Apache.** La banda es un olfato, nunca una identidad |
+
+🔧 **Regla nueva, ejecutable: si el digesto ha de identificar una CONCESIÓN, se
+computa sobre texto normalizado (sin blancos de cabecera ni de cola); si ha de
+identificar un FICHERO, sobre los bytes crudos. Y SE DICE CUÁL.** Esta casa llevaba
+once pases conflando las dos cosas.
+
+
 ## Las bases de la puerta nº 28: **la capa de EJECUCIÓN está madura y abierta (DLMS/COSEM), la capa del DEBER no existe, y entre las dos hay un abismo de licencias — cinco filas embarcables, ninguna del obligado** (añadido en el pase 55, 2026-12-18)
 
 **Plano:** la **puerta nº 28** — el deber de reconectar en plazo tras un corte

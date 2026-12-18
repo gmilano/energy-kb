@@ -8,6 +8,105 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T410 — El deber hacia el cliente de prepago sin saldo existe en las CUATRO regiones, y la cantidad que lo satisface está escrita en **CUATRO UNIDADES DISTINTAS**, una de ellas vacía
+
+**Signal strength: ★★★★★ · Timeline: ahora · Regiones: Global (las cuatro, con cifra en tres)**
+
+En 28 puertas, la variable fue el deber: si existía, a quién obligaba, cuándo
+arrancaba su reloj. 🥇 **En la puerta nº 29 el deber existe en todas partes y la
+variable baja un escalón más: la UNIDAD en que está escrita la cantidad, y QUIÉN la
+escribe.**
+
+| Jurisdicción | Norma citada | Cantidad | Unidad | **Autor de la cifra** |
+|---|---|---|---|---|
+| **Gran Bretaña** | **SLC 27A** (licencia de suministro; decisión de Ofgem de 2020) | 🔴 **ninguna** | — | 🥇 **el propio obligado**: Ofgem *«declinó fijar importes de crédito y horas de crédito amistoso»* |
+| **Texas** | **16 TAC § 25.498** | saldo de desconexión **≤ 10 USD**, saldo de conexión **≤ 75 USD** (residencial) | **moneda con tope** | el regulador |
+| **Australia** | **NERR, Parte 8** (*Prepayment meter systems*) | crédito de emergencia ≈ **3 días de consumo medio**, redondeado a **1,00 AUD** | 🥇 **una FÓRMULA** | el regulador — y el minorista debe dar al **AER** su *metodología de cálculo* si se la pide |
+| **Brasil** | **REN ANEEL 610/2014** | crédito emergencial de **20 kWh** a petición, descontado de la recarga siguiente | **energía** | el regulador |
+| **India** | RDSS (nota del PIB) | *«emergency credit in meter to avoid disconnection on zero balance»* | **sin cifra publicada** | no establecido |
+
+🥇🥇🥇 **La inversión que define el plano: la región con el deber MÁS FUERTE es la
+única SIN NÚMERO.** Gran Bretaña obliga al suministrador a *«take all reasonable
+steps to identify on an ongoing and continuous basis»* si un cliente de prepago se
+está autodesconectando, y a ofrecer crédito de emergencia y de horas amistosas a
+**todos** los clientes de prepago, más crédito de apoyo adicional a los
+vulnerables. **Y no dice cuánto.** Las tres regiones que sí dicen cuánto imponen un
+deber más estrecho.
+
+🔴 **La consecuencia de ingeniería, dicha sin rodeos: un campo
+`emergency_credit: Money` está equivocado en tres de las cuatro regiones.** Hace
+falta dinero en una, kWh en otra, una función del consumo del propio cliente en la
+tercera y **un documento de política del suministrador** en la cuarta. **Y esto es
+lo que mide C15 del gate de este pase: una cantidad sin UNIDAD y sin AUTOR no es
+comprobable, y `resolve()` FALLA en vez de estimar cuando el autor es el obligado.**
+
+📌 **Simetría con las dos puertas anteriores, que ya es serie.** `Pase 54`: el
+importe era un **precio regulado que sube por calendario**, y faltaba la *fecha de
+vigencia*. `Pase 55`: el plazo era casi el mismo en todas partes y lo que decidía
+era la *regla de calendario del arranque*. **`Pase 56`: la cantidad existe en cuatro
+unidades y lo que decide es la UNIDAD y el AUTOR.** 🥇 **Tres puertas seguidas en que
+el número NO era el problema y el metadato del número SÍ.**
+
+
+## T411 — El deber de detectar la auto-desconexión **saltó de sector** (electricidad y gas → redes de calor) y sigue **sin método de observación obligatorio**
+
+**Signal strength: ★★★★☆ · Timeline: en vigor desde 2025-10 · Regiones: EMEA (Gran Bretaña), con contraste medido en APAC**
+
+**El hecho nuevo, fechado:** las *general authorisation conditions* determinadas
+bajo **The Heat Networks (Market Framework) (Great Britain) Regulations 2025**
+—publicadas por Ofgem en **octubre-noviembre de 2025**— replican el deber en su
+condición **11.1.1**: el operador autorizado debe *«take all reasonable steps … to
+identify on an ongoing basis»* si un consumidor doméstico de prepago se está
+autodesconectando.
+
+🥇 **Luego el deber ya no es una condición de licencia de suministro eléctrico: es
+un PATRÓN REGULATORIO que se está copiando a sectores nuevos a medida que se
+regulan.** Para un estudio esto cambia el tamaño del mercado direccionable sin
+cambiar una línea de la solución.
+
+🔴 **Y en los dos sitios dice lo mismo: NINGÚN método.** *«All reasonable steps»* no
+nombra umbral de consumo, ventana, frecuencia de lectura ni modelo. **El gate type
+nº 29 de esta casa queda así: un deber cuyo DISPARADOR no tiene método de
+observación obligatorio.**
+
+⚠️ **Pero el contraste de APAC obliga a matizar la tesis, y se matiza.** La Parte 8
+de las *National Energy Retail Rules* australianas **resuelve la observación por
+diseño del aparato**: por la **NERR** el contador muestra el saldo con 1,00 AUD de precisión
+y **si está en modo normal o en modo de crédito de emergencia**, y el suministro
+debe reanudarse en cuanto se registre un pago superior al crédito de emergencia.
+📌 **Donde el regulador especificó el DISPOSITIVO, el disparador es observable sin
+inferencia; donde especificó la CONDUCTA («all reasonable steps»), hay que
+inferirlo de datos de consumo.** 🥇 **La misma puerta, dos filosofías regulatorias, y
+sólo una de ellas crea un problema de ciencia de datos.**
+
+
+## T412 — La CIFRA y el CÓDIGO están en distribución **inversa** por región: donde el regulador puso el número, el mercado abierto no puso nada
+
+**Signal strength: ★★★★★ · Timeline: ahora · Regiones: las cuatro, con cero en dos**
+
+Medición de este pase, 12 filas de oferta y 40 direcciones re-auditadas:
+
+| Región | ¿Cifra vinculante? | Filas de oferta medidas | Qué hay de verdad |
+|---|---|---|---|
+| **North America** | 🥇 **sí, la más dura** (10 / 75 USD, 16 TAC § 25.498) | 🔴 **0** | Texas tiene prepago residencial regulado al detalle **y ni un repositorio** |
+| **LATAM** | **sí** (20 kWh, REN 610/2014, desde 2014) | 🔴 **0** | Doce años de regla, un *sandbox* tarifario vivo en 2026, **ningún artefacto abierto** |
+| **APAC** | **sí, como fórmula + ventana horaria** (NERR Parte 8) | **2** | Y **ninguna es australiana**: son lectores de saldo de **Bangladés** e **Indonesia** |
+| **EMEA** | 🔴 **no, ninguna** | **7 de 12** | La oferta más rica del plano, y mayoritariamente **del lado del CLIENTE** |
+
+🥇🥇🥇 **El patrón se repite por tercera puerta consecutiva y ya se puede enunciar:
+el código abierto no aparece donde el deber es más preciso, sino donde el CLIENTE
+tiene un aparato en casa del que quiere leer datos.** Dos repos independientes
+—`ha-powerni-ble` y `powerni-keypad-plus-mqtt`— leen **el mismo contador de teclado
+de Irlanda del Norte** por dos transportes distintos (BLE y RFCOMM→MQTT), **y
+ninguno de los dos sabe nada del deber del suministrador.**
+
+📌 **Para un estudio esto es una regla de prospección, no una curiosidad: la
+pregunta «¿dónde está el código?» no se contesta con «¿dónde está el deber?», sino
+con «¿dónde hay un dispositivo doméstico con un puerto».** Y la consecuencia
+comercial es que **Norteamérica y LATAM son, en esta puerta, mercados de
+construcción pura: no hay nada que adoptar.**
+
+
 ## T406 — El plazo de reconexión es el mismo en casi todas partes (24 h); lo que cambia —y lo que rompe los motores— es **QUIÉN ARRANCA EL RELOJ Y CUÁNDO SE LE RECONOCE EL ACTO**
 
 **Signal strength: ★★★★★ · Timeline: ahora · Regiones: Global (las cuatro, con cifra en tres)**

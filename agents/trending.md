@@ -9,6 +9,86 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 56 (**la novedad de la semana no es un repo: es que el CENSO DE VIRGINIDAD de esta casa resultó ser MONOLINGÜE — la nominación que definió este plano censó cinco términos en inglés y declaró virgen un plano del que esta KB ya tenía 108 ocurrencias en castellano**)
+
+### 🥇🥇🥇 El hallazgo de la semana: `prepago` 25 · `saldo` 24 · `recarga` 59, contra `prepayment` 1
+
+La **nominación nº 3 del `pase 55`** nombró la puerta nº 29 y dejó el vocabulario
+*«a censar con `-w` y contra el árbol anterior a ESTA nominación»*:
+`self-disconnection` (hoy 0), `prepayment` (1), `top-up`, `emergency credit`,
+`friendly credit`. **Se hizo. Los cinco salieron 0 ó 1. Los cinco están en inglés.**
+
+| Token | idioma | `pase 54` (árbol limpio) | `pase 55` | Δ |
+|---|---|---|---|---|
+| `self-disconnection` | EN | **0** | 1 | +1 |
+| `prepayment` | EN | **1** | 2 | +1 |
+| `prepayment meter` · `PAYG` · `pay-as-you-go` · `top-up` · `emergency credit` · `friendly credit` | EN | **0** | 0–1 | +1 |
+| 🔴 **`prepago`** | **ES** | **25** | 34 | +9 |
+| 🔴 **`saldo`** | **ES** | **24** | 27 | +3 |
+| ⚠️ **`recarga`** | **ES** | **59** | 59 | — |
+
+**108 ocurrencias en el árbol limpio**, y una de ellas, en `compose/patterns.md`,
+**es la tesis entera del plano escrita hace cuatro pases**: *«elimina el acto
+administrativo de desconexión: saldo cero ⇒ suministro cesa, sin decisor»*.
+
+🥇 **La generalización, que es lo que se lleva la flota: el `pase 55` demostró que
+una sonda de ausencia mide su propia LISTA DE RUTAS. Este pase demuestra que
+también mide su propia LISTA DE IDIOMAS — y es peor, porque el idioma que faltaba
+es el idioma en que está escrita esta KB.** C14 del gate lo hace ejecutable: una
+`AbsenceClaim` sin `probe_languages` es un defecto, no un hallazgo.
+
+⚠️ **Y `recarga` no vale como medida de nada sin desambiguar:** la mayoría de sus
+59 ocurrencias son **recarga de vehículo eléctrico** (`pase 31`, Eichrecht, punto
+de recarga como punto de venta), no recarga de saldo. **Un homónimo castellano
+colapsa dos planos ajenos.**
+
+### 🥇🥇 Serie de ruido **#370**: `DESCO` ⊂ `DESCOnexión`
+
+Al comprobar si `bixbd/desco-prepaid-api` (11★, Bangladés) ya estaba catalogado,
+`git grep -ciF desco` sobre `intel/market.md` devolvió **31 líneas**. Con `-w`
+devuelve **0**: la empresa de Daca **no aparece ni una vez** en este KB.
+
+| Lo que había de verdad en esas 31 líneas | n |
+|---|---|
+| `desconexión` | 16 |
+| `desconocido` | 5 |
+| `desconexiones` | 5 |
+| `descontonaenergia` · `desconto` · `descompilar` | 2 c/u |
+
+🥇 **Las tres reproducciones anteriores de esta ley fueron colisiones entre
+acrónimos. Ésta es distinta y peor: la colisión es entre un acrónimo y el PREFIJO
+ORDINARIO de la palabra central del propio sector.** `DESCO` vive dentro de
+`DESCOnexión`, y en mayúsculas (`DESCONEXIÓN`) la colisión es incluso
+tipográficamente perfecta.
+
+### 🔧 Lo nuevo de la semana en repositorios, con fecha
+
+| Repo | Licencia · bytes · `sha256₁₂` | `pushed_at` | Por qué aparece esta semana |
+|---|---|---|---|
+| [`tapiwamakandigona/voltzw`](https://github.com/tapiwamakandigona/voltzw) | **MIT** · 1.075 B · `62d8aad12346` | 🥇 **2026-12-18** (hoy) | Gestión de prepago **ZESA** (Zimbabue): calculadora y seguimiento de recargas |
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | **MIT** · 1.076 B · `220c78efbfee` | **2026-12-17** | El vertical de minirredes, vivo (ver `verticals/solutions.md`) |
+| [`EnAccess/OpenPAYGO-python`](https://github.com/EnAccess/OpenPAYGO-python) | **MIT** · 1.088 B · `537a50c520bd` | **2026-12-17** | ⚠️ **1.088 B: DOS bytes por encima del tope de la banda MIT de esta casa, y canónica** |
+| [`ewertzc/MeterPulse`](https://github.com/ewertzc/MeterPulse) | **Apache-2.0** · 10.764 B · `28f728b2e1fe` | **2026-12-13** | Lectura de contadores *offline-first* con OCR en dispositivo. **La API dice `NOASSERTION`** |
+
+### 🔴 Un `NOASSERTION` nuevo que NO es una causa nueva — y la distinción importa
+
+`ewertzc/MeterPulse` sirve **Apache-2.0 íntegra** en `LICENSE` y la API la reporta
+como `NOASSERTION`. La única desviación medida: **el apéndice está RELLENADO**
+(*«Copyright 2026 ewertzc / MeterPulse Contributors»*) donde el canon trae
+`[yyyy] [name of copyright owner]` — es decir, **el autor hizo exactamente lo que
+el propio texto de la licencia le manda hacer**.
+
+🔴 **Esto es el espejo del hallazgo del `pase 48` de `automotive`** (MIT + apéndice
+de alcance leída como `NOASSERTION`). Pero bajo el criterio sellado de esta casa
+**no es una novena causa de licencia**: una causa nueva exige un **mecanismo nuevo
+de concesión**, y aquí la concesión sigue siendo `AS_FULL_TEXT`/`PERMISSIVE`.
+📌 **Lo que hay es un MODO DE FALLO DEL DETECTOR, que es propiedad de GitHub y no
+del otorgante. Esta casa venía llamando «causa» a las dos cosas; desde este pase,
+no.**
+
+---
+
+
 ## 2026-12-18 — pase 55 (**la novedad no es un repo nuevo: es que TRES sondas distintas de esta casa fallaron en el mismo pase por la MISMA causa —una lista de rutas incompleta— y las tres devolvían el fallo disfrazado de hallazgo sobre el mundo; la grafía que faltaba era `LICENCE`, la británica, en una KB cuyo regulador más citado es Ofgem**)
 
 ### 🥇🥇🥇 El hallazgo de la semana: un repo pasó de «sin licencia» a «MIT embarcable» por UNA LETRA

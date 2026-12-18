@@ -11,6 +11,81 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 56 (2026-12-18) — puerta nº 29: **la capa agéntica del deber hacia el cliente de prepago sin saldo es UNA PIEZA, y no es un agente: es una SKILL de integración de pasarela — el primer artefacto de esta KB que un modelo carga en vez de ejecutar**
+
+**Plano:** la **puerta nº 29** — *el deber que se le debe al cliente de prepago
+cuando se le acaba el saldo*. Afilada antes de sellar: la tesis estructural
+—*el prepago elimina el acto administrativo de desconexión*— **ya la midió el
+`pase 28` y NO se recuenta**; aquí se mide **qué pone la ley en su lugar**.
+
+**Toda fila de abajo:** licencia **leída por bytes** en `raw.githubusercontent.com`
+con **RUTA, bytes de FICHERO y `sha256₁₂`**; rama por defecto medida **ANTES** del
+primer byte con `git ls-remote --symref` (deuda 8); liveness por **`git ls-remote`
+según código de salida** (**19 de 19 rc=0; 2 controles negativos rc=128** en el
+mismo barrido); y **existencia de código resuelta por `search/code` con
+cualificador `repo:`**, canal que este pase descubre disponible fuera de
+`gmilano/*` (abajo).
+
+🔴 **Notación declarada, porque cambia los números de esta casa: los bytes de
+este pase son BYTES DE FICHERO** (`curl -o f; wc -c < f`). Los 17 ficheros leídos
+terminan en **exactamente un salto de línea**, así que una medición con
+`printf '%s' | wc -c` sale **1 B más baja**. 📌 **La banda MIT (1.024–1.086 B) de
+esta casa está medida en una notación que nunca se escribió; bajo bytes de fichero
+`EnAccess/OpenPAYGO-python` es MIT canónica con 1.088 B.**
+
+🔴 **Cuántas filas agénticas reales hay, dicho antes de la tabla: UNA.** No se
+rellena hasta cinco. Lo que se buscó y no apareció está escrito abajo.
+
+| Agente / artefacto | ★ | Rama | `code_licence` · RUTA · bytes · `sha256₁₂` | `data_terms` | Código | Qué es, y qué NO es |
+|---|---|---|---|---|---|---|
+| [`67even/paynow-billpay-skill`](https://github.com/67even/paynow-billpay-skill) | 2 | `main` | ✅ **MIT** · `LICENSE` · **1.068 B** · `76fb27612097` | n/d | `HAS_CODE` (**76 ficheros indexados**) | 🥇 **La única fila agéntica del plano, y es una SKILL, no un agente.** Integra **Paynow BillPay** (Zimbabue) para *vender* tokens ZESA *«without double-charging anyone, and pass go-live UAT the first time»*. Trae una referencia de API corregida (`PAYNOW-BILLPAY.md`), plantillas Python/Laravel y `vendor-workflows.md`. 🔴 **NO toca el deber:** cubre la RECARGA, no el saldo cero. Región **EMEA** por dominio de ejemplo (`developers.paynow.co.zw`), no por autor |
+
+### 🥇🥇🥇 El hallazgo de la tabla: el artefacto agéntico de esta puerta se CARGA, no se corre
+
+En 29 puertas la capa agéntica ha sido casi siempre cero, y cuando no lo fue
+(`pase 55`) era un **banco de comparación** de ocho pilas de voz. Aquí es otra
+cosa: **un paquete de instrucciones y referencias que un modelo lee para integrar
+una pasarela de pago**. 📌 **Es la primera vez que esta KB cataloga un artefacto
+cuyo modo de uso es `load`, no `run`** — y por eso las sondas de ejecución de esta
+casa (manifiestos en la raíz) **no lo detectan como software**: sus 76 ficheros
+son markdown y plantillas.
+
+🔴 **Y dice algo del plano, no sólo del artefacto.** Lo que el mercado abierto
+automatiza en esta puerta **no es el deber del suministrador, es la vía de pago
+del cliente** — igual que en el `pase 55`, donde las dos mitades resueltas eran
+*hablar con el medidor* y *hablar con el cliente*, y la costura no existía.
+
+### Lo que se buscó y NO apareció, con la consulta al lado (C12 + C14)
+
+**Listas declaradas.** Rutas de licencia probadas, 8: `LICENSE`, `LICENSE.md`,
+`LICENSE.txt`, `COPYING`, `LICENCE`, `LICENCE.md`, `LICENCE.txt`, `COPYRIGHT`.
+Idiomas censados en el corpus local, 4: **es, en, pt, de** (la corrección de este
+pase: el censo del `pase 55` fue **monolingüe**).
+
+| Consulta (`search/repositories`) | `total_count` | Qué devuelve de verdad |
+|---|---|---|
+| `self-disconnection` | **6** | 🔴 **0 en plano.** Cabeza: `XIAOZHAOXSXH/luci-app-netquota` (3★, GPL-2.0) — **cuota de tráfico OpenWrt con autodesconexión**, y un proxy de *«intentional digital disconnection»* |
+| `"emergency credit" electricity` | **0** | 🥇 **El nombre propio del deber no coexiste con «electricity» en ningún repositorio de GitHub** |
+| `emergency credit` (suelto) | **57** | ⚠️ **Colisión con BANCA**: cabeza COVID/*supply chain*, un banco de Nepal, gestión de deuda. **Serie de ruido #368** |
+| `additional support credit` | **41** | ⚠️ Cabeza **289★** `Sfedfcv/redesigned-pancake`: **una página de documentación de GitHub volcada a un repo**. **Serie de ruido #369** |
+| `self disconnection energy meter` | **0** | — |
+| `disconnection vulnerable customer energy` | **0** | — |
+| `prepaid vending IEC 62055` | **0** | 🔴 **El estándar que el plano ejecuta no se nombra en ninguna descripción** |
+
+🥇 **El techo de estrellas de todo el plano on-function es 11★**
+(`bixbd/desco-prepaid-api`), y los dos resultados más estrellados que devolvieron
+las consultas del plano —289★ y 3★— **están los dos fuera de plano**. 📌 **Tercera
+reproducción en esta flota de la ley del `pase 48` de `automotive`: la búsqueda
+ordenada por estrellas tiene un techo permanente hecho de palabras corrientes.**
+
+### Las filas del plano que NO son agénticas están en `repos/foundations.md`
+
+Para no contar dos veces: las **doce** filas de oferta medidas en este pase
+(vendedores STS, lectores de teclado, verticales de minirredes) viven en
+`repos/foundations.md` y `verticals/solutions.md`. Aquí sólo va lo agéntico, y lo
+agéntico es **uno**.
+
+
 ## Pase 55 (2026-12-18) — puerta nº 28: **la capa agéntica del deber de RECONECTAR es cero, pero existe un BANCO DE COMPARACIÓN DE AGENTES DE VOZ bajo MIT para el momento inmediatamente anterior al corte — y es, con diferencia, el artefacto más accionable que este plano produce**
 
 **Plano:** la **puerta nº 28** — *el deber de reconectar el suministro en plazo tras

@@ -9,6 +9,114 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 56 (2026-12-18) — la puerta nº 29: construir **el resolvedor de cantidad con unidad y autor**, no el contador de saldo
+
+**Regla del plano, antes de las recetas.** En las puertas 1-24 la propuesta fue
+*construir*; en la 25, *adoptar y energizar*; en la 26, *adoptar el continente y
+construir el criterio*; en la 27, *negociar o reimplementar*; en la 28, *adoptar las
+dos puntas y construir la costura*. 🥇 **Aquí aparece la sexta forma de las 29:
+ADOPTAR LA PILA ENTERA Y CONSTRUIR LA TABLA.** Vender crédito, hablar con el
+contador y gestionar clientes de minirred ya existe, abierto y vivo
+(`micropowermanager` MIT, `OpenPAYGO` MIT/Apache, `nxt-sts` AGPL). **Lo único que no
+existe en ningún repositorio del mundo es la tabla que dice, por jurisdicción,
+CUÁNTO crédito se debe, EN QUÉ UNIDAD y QUIÉN fija la cifra.**
+
+🔴 **Y la frontera del plano no va por la licencia ni por el dato, sino por la
+UNIDAD** (`T410`). La aritmética vuelve a ser trivial —10 USD, 20 kWh, 3 días— y
+**toda ella es incorrecta si se guarda en un solo campo**: una región la quiere en
+dinero, otra en energía, otra como función del consumo del propio cliente y la
+cuarta **no la fija el regulador sino el obligado**. **No falla en la auditoría:
+entrega de menos en silencio, que es exactamente lo que el deber prohíbe.**
+
+## Receta 229 — El **resolvedor de cantidad** (`credit-quantity-resolver`), la pieza que ninguna de las siete consultas de este pase encontró (listas de consulta en `agents/top.md`)
+
+**Qué resuelve:** el 100 % del riesgo regulatorio del plano, porque el deber es
+uniforme y la cantidad no lo es.
+
+**Componentes, todos verificados en este pase:**
+
+| Pieza | Licencia · RUTA · bytes · `sha256₁₂` | Papel |
+|---|---|---|
+| **tabla de cantidad por jurisdicción** | — | 🔴 **hay que construirla: es el entregable** |
+| [`compose/code/p56-self-disconnection/`](../compose/code/p56-self-disconnection/) | este KB | `DutyQuantity(unidad, autor)` + `resolve_credit()`, que **falla en vez de estimar** |
+| [`nxtgrid/nxt-sts`](https://github.com/nxtgrid/nxt-sts) | **AGPL-3.0** · `LICENSE` · 35.533 B · `606b624f93b8` | emite el token STS que entrega el crédito |
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | **MIT** · `LICENSE` · 1.076 B · `220c78efbfee` | clientes, tarifas, cobro, libro mayor |
+
+**Cableado, explícito:**
+
+1. **Modelar la cantidad, no el número.** `DutyQuantity(jurisdiction, unit, author,
+   value, currency, note)` con `unit ∈ {money, energy, formula, none}` y
+   `author ∈ {REGULATOR, OBLIGOR, NO_AUTHOR}`. **Un entero desnudo es un defecto**
+   (C15), no un valor por defecto.
+2. **Fallar donde no se puede saber.** `resolve_credit()` **lanza** cuando
+   `author = OBLIGOR` (Gran Bretaña: la cifra es política del suministrador) y
+   cuando `unit = formula` (Australia: depende del consumo del propio cliente).
+   🔴 **Un `None` silencioso aquí es una entrega de menos.**
+3. **Convertir y CUANTIZAR al formato de hilo.** De dinero a kWh hace falta tarifa,
+   y después **truncar a décimas de kWh**, porque el token STS empaqueta el importe
+   en 16 bits en pasos de 0,1 kWh (medido en el README de `nxt-sts`).
+   **`_quantise_sts(0,04 kWh) = 0,0`: el token no entrega nada, y eso hay que verlo
+   antes de prometerlo.**
+4. **Emitir con reintento consciente del `RND`.** `nxt-sts` documenta **16 valores
+   posibles de `RND`**: un reintento automático al mismo contador dentro del mismo
+   minuto puede agotarlos. **El reintento necesita backoff por contador, no global.**
+5. **Anotar el reembolso en el libro mayor** de `micropowermanager` como deuda a
+   recuperar en la recarga siguiente (Brasil lo dice explícitamente; Gran Bretaña lo
+   deja al plan de pagos).
+
+**Lo que NO hay que construir:** el vendedor de tokens, el cliente DLMS, el CIS de
+minirred ni la app de campo. Están los cuatro, abiertos y empujados esta semana.
+
+## Receta 230 — El **detector de auto-desconexión** sobre lo que el cliente ya publica
+
+**Qué resuelve:** la mitad del deber británico que no tiene método —*«all reasonable
+steps to identify on an ongoing and continuous basis»*— sin inventar telemetría.
+
+| Pieza | Licencia · bytes · `sha256₁₂` | Papel |
+|---|---|---|
+| [`ashaibani/eon-next-integration`](https://github.com/ashaibani/eon-next-integration) | **MIT** · 1.066 B · `4437c6b4372a` | saldo de *smart prepay* de una comercializadora británica |
+| [`rorygallagher2024/ha-powerni-ble`](https://github.com/rorygallagher2024/ha-powerni-ble) | **MIT** · 1.071 B · `1ba494217bbc` | saldo por **BLE** del contador de teclado (Irlanda del Norte) |
+| [`itconor/powerni-keypad-plus-mqtt`](https://github.com/itconor/powerni-keypad-plus-mqtt) | **MIT** · 1.064 B · `dacaecea9aee` | el **mismo** contador por **RFCOMM → MQTT** |
+| [`m4hi2/PrepaidMeterAlert`](https://github.com/m4hi2/PrepaidMeterAlert) | **MIT** · 1.078 B · `2a2e5361fe59` (heredado del `pase 28`) | aviso de saldo bajo por **Telegram** (Bangladés) |
+
+**Cableado:** tomar la serie de saldo de cualquiera de los tres lectores → detectar
+el tramo *saldo ≈ 0 y consumo ≈ 0* → **y aquí está lo que hay que construir: separar
+«sin saldo» de «casa vacía»**, que es justamente lo que ninguna norma obliga a
+distinguir. 🔴 **El umbral es el entregable y es discutible; por eso se publica con
+su criterio, no como una constante.**
+
+⚠️ **Deslinde de honestidad:** estos cuatro repos son **del lado del cliente**. Un
+suministrador no puede cumplir su deber con ellos: puede **prototipar la señal** con
+ellos y después pedirla a su propio sistema de medición. **Lo que valen es como
+especificación viva de qué señal existe de verdad en el contador.**
+
+## Receta 231 — El **libro mayor de crédito de emergencia**, reimplementando lo único que ya lo hace
+
+**Qué resuelve:** conceder, limitar y recuperar el crédito, que es la mitad del
+deber que sí tiene cifras — cuando las tiene.
+
+**Punto de partida y su problema:**
+[`king-auf/kaduna-electric-v2-upgraded`](https://github.com/king-auf/kaduna-electric-v2-upgraded)
+es **la única implementación abierta del mundo** con reglas de crédito vivas (tope
+**₦20.000**, emisión única **₦5.000**, bloqueo de compra con crédito pendiente,
+administrador y libro mayor separados) y está **`NO_GRANT` en las ocho rutas
+canónicas**. 🔴 **No se puede adoptar: se reimplementa.** Lo que se toma de él es el
+**diseño de reglas**, que es leíble y no está concedido como código.
+
+| Pieza a cablear | Licencia | Papel |
+|---|---|---|
+| `micropowermanager` | **MIT** | entidades de cliente, tarifa y transacción donde vive el saldo deudor |
+| `nxt-sts` (`TOP_UP_KWH`) | **AGPL-3.0** | entrega del crédito concedido al contador |
+| Receta 229 | — | decide **cuánto** se concede, en qué unidad y con qué autoridad |
+| `paynow-billpay-skill` | **MIT** · 1.068 B · `76fb27612097` | el canal de recarga por el que entra la devolución |
+
+⚠️ **Advertencia de licencia que decide la arquitectura:** `nxt-sts` es **AGPL-3.0**.
+En un servicio ofrecido por red, la AGPL alcanza al servicio. 🥇 **Recomendación
+explícita: aislar la emisión de tokens en un proceso propio con su frontera de red,
+o reimplementar IEC 62055-41 contra la norma.** `micropowermanager` (MIT) y
+`OpenPAYGO` (MIT/Apache) **no** contaminan; el emisor STS sí.
+
+
 ## Recetas del pase 55 (2026-12-18) — la puerta nº 28: construir **el conciliador de arranque de reloj**, no el temporizador
 
 **Regla del plano, antes de las recetas.** En las puertas 1-24 la propuesta fue
