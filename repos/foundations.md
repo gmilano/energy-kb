@@ -9,6 +9,126 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Las bases del lado LECTOR: siete pipelines reales, y la licencia del plano no es de código sino de BASE DE DATOS (añadido en el pase 53, 2026-12-18)
+
+**Plano:** la **puerta nº 26** — el deber de publicar la estadística del propio
+incumplimiento. Todas las licencias de abajo están **leídas por bytes** en
+`raw.githubusercontent.com`, **en la rama por defecto pedida a
+`search/repositories` ANTES de leer** (deuda 8), y **ninguna** se tomó del campo
+de la API. Cada fila cita **RUTA** (nominación nº 1 del `pase 52`).
+
+🔴 **El resultado que manda, dicho primero:** no hay base del obligado. Las
+siete bases reales del plano son **del lado de quien LEE la estadística**, y la
+mayoría de ellas son brasileñas.
+
+### 🥇🥇🥇 La causa nº 8 de la sonda: `DATABASE_RIGHT` — la concesión no recae sobre el copyright del CÓDIGO sino sobre el DERECHO DE BASE DE DATOS
+
+`victorfreiredeveloper/tarifas-aneel-odbl` sirve un `LICENSE` de **25.278 B**
+(`sha256₁₂ 607680718977`) que **no es ninguna de las siete causas anteriores**:
+es la **ODC Open Database License (ODbL) 1.0** completa. Su preámbulo lo dice
+sin rodeos: *«Many databases are covered by copyright, and therefore this
+document licenses these rights. Some jurisdictions, mainly in the European
+Union, have specific rights that cover databases»*.
+
+🥇 **Es un MECANISMO nuevo de concesión, no una notación nueva, y por eso cuenta
+como causa** bajo el criterio que el sobre de este pase escribió **por
+adelantado**: las siete causas previas describían *cómo se expresa* una
+concesión sobre el **copyright de un programa** (texto completo, por referencia,
+dentro del artefacto, ausente, por delegación, sin derivados, sin concesión).
+Ésta cambia **el objeto mismo de la concesión**: el *sui generis* derecho de
+base de datos.
+
+**Y la consecuencia comercial es distinta de todo lo medido en 26 puertas.** El
+*share-alike* de la ODbL no contamina el código: contamina **la base de datos
+derivada**. Un entregable de Globant que ingiera `tarifas-aneel-odbl` y entregue
+al cliente **una base derivada** puede quedar obligado a publicar esa base. 🔴
+**La frontera no va por el binario ni por el proceso —las dos fronteras que esta
+KB ya sabía dibujar— sino por el DATASET DE SALIDA, que es justo el entregable
+de un plano de publicación.**
+
+`nswnpg/OfgemDNOdataX` lleva **CC0-1.0** en el campo de la API: mismo mecanismo
+(el objeto es el dato, no el programa), **instancia y no causa nº 9.** El
+criterio escrito por adelantado hace exactamente el trabajo que se le pidió:
+**impide inflar la cuenta.** `P6` **CONFIRMADA, cuenta = 1 exactamente.**
+
+### 🔴 Notación nueva `FIELD_ONLY`: la API afirma un SPDX concreto y detrás no hay UN SOLO BYTE
+
+Para `nswnpg/OfgemDNOdataX` la API dice **`CC0-1.0`**. Probadas **cinco** rutas
+canónicas, todas **404** con el cuerpo constante de **14 B** `d5558cd419c8`:
+`LICENSE`, `LICENSE.md`, `LICENCE`, `COPYING`, `LICENSE.txt`. Y el `README.md`
+(**2.557 B**, `fb47b43458e6`) **no contiene concesión alguna**.
+
+🥇 **Es el INVERSO de todo lo medido en los pases 50–52.** Allí los bytes
+contradecían al campo; aquí **no hay bytes que puedan contradecirlo**. Se publica
+como **notación**, no como causa: el veredicto sigue siendo `NO_GRANT`; lo nuevo
+es de dónde sale la afirmación.
+
+🔧 **Y una trampa específica del sector, que ningún pase anterior podía ver.** El
+único acierto de `grep -i licen` en ese `README` es *«This data exchange is
+currently **licensed** by the Long Term Development Statement (LTDS)»* — **la
+licencia REGULATORIA, no la de copyright.** En energía *licence* significa, por
+defecto, el título habilitante del operador. **Toda sonda de licencias que
+busque la cadena `licen` en un repo energético recoge derecho administrativo y
+lo confunde con una concesión.**
+
+### 🥇 Reproducción CRUZADA DE INDUSTRIA del hallazgo del `pase 48` de `automotive`
+
+`Janderson-eng/seb-normas`: campo de la API **`NOASSERTION`**; por bytes,
+`LICENSE` de **1.258 B** (`1383f43990d6`) que es **MIT Expat canónico en sus
+tres partes** y, tras un `---`, un apéndice de alcance:
+
+> *«Os documentos normativos e conjuntos de dados referenciados por este
+> software pertencem aos respectivos órgãos emissores e não estão cobertos por
+> esta licença.»*
+
+**Es el mismo fichero, en otra industria y en otro idioma, que
+`farzadnadiri/DriverStateNet` en el `pase 48` de `automotive`: concesión
+canónica + carve-out de alcance ⇒ la API lo llama «desconocido».** 🔧 **Y
+valida la deuda 3 de `automotive` ejecutándola: partir el fichero por la primera
+regla horizontal y leer la mitad del ALCANCE. 1.258 B queda por encima de la
+banda MIT de esta casa (1.024–1.086 B) y aun así es canónico** — la banda
+detecta un puntero de menos de 1 kB y **no debe rechazar un fichero por ser
+largo.**
+
+### Las siete bases, por bytes
+
+| Repo | ★ | Rama | Campo API | **Licencia por bytes · RUTA · bytes · `sha256₁₂`** | Región | Qué aporta |
+|---|---|---|---|---|---|---|
+| [`victorfreiredeveloper/tarifas-aneel-odbl`](https://github.com/victorfreiredeveloper/tarifas-aneel-odbl) | 0 | `main` | ODbL-1.0 | 🟡 **ODbL-1.0** · `LICENSE` · **25.278 B** · `607680718977` | LATAM | Base **derivada** de los datos abertos de ANEEL (tarifas residenciales y bandeiras). **Share-alike sobre la base derivada** |
+| [`nswnpg/OfgemDNOdataX`](https://github.com/nswnpg/OfgemDNOdataX) | 0 | `main` | 🔴 `CC0-1.0` | 🔴 **`FIELD_ONLY`** — 5 rutas **404**, `README` sin concesión | EMEA (UK) | Formato de intercambio de datos de planificación de los DNO británicos (LTDS) **en CIM**. ⚠️ El propio repo se declara **DRAFT** y avisa de que los modelos *«may contain false or misleading values»* |
+| [`Quantilica/aneel-fetcher`](https://github.com/Quantilica/aneel-fetcher) | 0 | `main` | MIT | 🟢 **MIT** · `LICENSE` · **1.067 B** · `81dfe0b57f47` | LATAM | Colector y conversor Lake Hive del dato abierto de ANEEL |
+| [`Janderson-eng/seb-normas`](https://github.com/Janderson-eng/seb-normas) | 1 | `main` | 🔴 `NOASSERTION` | 🟢 **MIT + apéndice de alcance** · `LICENSE` · **1.258 B** · `1383f43990d6` | LATAM | Acervo buscable de normas **y datos abiertos** del sector eléctrico brasileño |
+| [`tiagooaoki/dados-abertos-aneel-interrupcoes-etl`](https://github.com/tiagooaoki/dados-abertos-aneel-interrupcoes-etl) | 0 | `main` | NONE | 🔴 **sin fichero** · `LICENSE` **404** · 14 B `d5558cd419c8` | LATAM | Modelado y **ETL de los datos abiertos de ANEEL de INTERRUPCIONES** — el pipeline más cercano al deber medido |
+| [`RodrigoLuisRibeiro/dadosaneel`](https://github.com/RodrigoLuisRibeiro/dadosaneel) | 0 | `main` | NONE | 🔴 **sin concesión publicada** | LATAM | Pipeline de datos abiertos de ANEEL |
+| [`jbrabo/dicionarioAneelGeracaoDistxEmpreendimentos`](https://github.com/jbrabo/dicionarioAneelGeracaoDistxEmpreendimentos) | 1 | `main` | NONE | 🔴 **sin concesión publicada** | LATAM | Raspado construido sobre el **Diccionario de Datos Abiertos** de ANEEL |
+
+**Siete bases reales y se dicen siete.** 🔴 **Seis de siete son de LATAM y la
+séptima es británica: no hay ni una sola base del lado lector en Norteamérica ni
+en APAC** — aunque Norteamérica sí tiene el **auditor** (`blinkrate`,
+`agents/top.md`) y APAC el **vigilante** (`leco-performance-standards`).
+
+### Liveness y re-lectura
+
+`git ls-remote` **por código de salida, sin pipe** (deuda 7): **10 de 10 vivas**,
+control negativo falso `rc=128`. 🔴 **No se usó `curl -sI` para decidir
+existencia en ningún caso**: GitHub sirve **200** desde páginas blandas.
+
+🥇 **Primera confirmación POR DIGESTO de una dirección entre pases distintos.**
+`bundestag/gesetze/master/e/enwg_2005/index.md`, que el `pase 52` publicó como
+**713.626 B `sha256₁₂ 2309e4241494`**, se releyó en este pase y devolvió
+**HTTP 200, 713.626 B, `sha256₁₂ 2309e4241494`** — **idéntico byte a byte**. La
+nominación de `automotive` pedía exactamente esto y aquí tiene su primer dato.
+
+**Y la muestra de re-lectura que esa nominación pedía, corrida:** de las
+**1.330 direcciones distintas de repositorio catalogadas en este KB**, una
+muestra aleatoria **sembrada y reproducible** (`shuf -n 20 --random-source=<(yes
+53)`) da **20 de 20 re-leíbles, 0 muertas o privadas = 100 %**. ⚠️ **La
+predicción de `automotive` era 85 %, que a n=20 habría implicado unas 3 caídas:
+no se sostiene.** 📌 **Pero n=20 no distingue 100 % de 90 %: por la regla de
+esta casa esto es una cuenta con su denominador, NO una tasa de la población.**
+
+---
+
 ## La cadena de la reclamación: cinco bases reales, ninguna del sector, y la licencia depende de la RUTA (añadido en el pase 52, 2026-12-18)
 
 **Plano:** la **puerta nº 25** — el deber de atender la reclamación y ofrecer

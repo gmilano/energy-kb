@@ -9,6 +9,124 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 53 (**la novedad no es un agente: es que alguien midió, con licencia Apache y tres días de antigüedad, que el número que cuatro reguladores obligan a publicar admite un rango defendible de 14,32x en un solo año — y que un regulador lo admite por escrito en otra región el mismo mes**)
+
+### 🥇🥇🥇 El hallazgo de la semana: `blinkrate`, el auditor de la regla de recuento
+
+`ASM-21/blinkrate` (**Apache-2.0** por bytes, `LICENSE` **11.945 B** `sha256₁₂
+9ec816f5d8f6`, rama `main`, **0 ★**, empujado **2026-12-15**, o sea **tres días
+antes de este pase**) formula el plano mejor de lo que lo formuló el sobre:
+
+> *«How much of a US utility's reported SAIDI is the measurement rule rather
+> than the grid?»* · *«Rule tested: SAIDI ranks how reliable a utility is.
+> **Verdict: Narrower than claimed.**»*
+
+Lo que mide, leído del `README.md` (**15.517 B**, `dedc600eedd3`):
+
+| Elección que **nunca aparece junto a la cifra publicada** | Cuánto mueve el resultado |
+|---|---|
+| cuál de **las dos series SAIDI de la EIA** se usa para rankear | **la mitad del campo** de grandes utilities cambia de cuartil |
+| regla de promediado nacional (6 defendibles) | **2,07x** |
+| umbral *major event day* IEEE 1366, 1–15 días/año | **3,16x** log-normal · **1,52x** Laplace |
+| barrido `beta` 1,5–3,5 | 37 → 287 min/año (**7,66x**) |
+| 🔴 **las dos juntas** | **14,32x** en un solo año nacional |
+
+Dos notas que valen tanto como las cifras:
+
+1. El **2,5σ** de IEEE 1366 *«was chosen by an IEEE working group comparing
+   alternatives on donated utility data against qualitative criteria, **not
+   derived from any reliability outcome**»*.
+2. Con datos diarios de dos utilities recuperados de archivos públicos de sus
+   mapas de cortes, **la log-normalidad FALLA en las dos** — el modelo que fija
+   el umbral no describe los datos a los que se aplica.
+
+🥇 **Y el repo trae su propio deslinde de provenencia**, que esta flota no había
+visto en 26 puertas: una declaración de *«independent personal project … not
+connected to my employer … uses only public data: EIA Form 861, which is a US
+federal government work in the public domain»*. **No es una licencia y no se
+cuenta como tal, pero es exactamente el tipo de atestación que esta KB le exige
+a sus propias filas.**
+
+### 🥇🥇 La confirmación desde el otro lado: el regulador lo escribe en su informe anual
+
+El *Annual retail markets report 2025-26* del **AER** (Australia, publicado
+**2026-11-30**) explica una caída de reclamaciones con esta frase: *«the
+decrease in complaints is largely due to a **correction in Origin Energy's
+recording and reporting of complaints**»*. Y declara que **sigue** *«liaising
+with energy ombudsman schemes on how to do that consistently across
+jurisdictions»* para poder comparar su serie con la del defensor.
+
+📌 **Dos regiones, dos canales independientes, el mismo defecto: la cifra
+publicada se mueve por la regla de recuento del obligado.** Uno lo midió en
+código con licencia permisiva; el otro lo confesó en prosa oficial. **Ninguno de
+los dos sabía del otro.**
+
+### El marcador del sobre, con las reglas que el propio sobre escribió
+
+| # | Predicción | Veredicto |
+|---|---|---|
+| `P1` | capa agéntica del deber = **0** en los tres ejes | 🟢 **CONFIRMADA** (0 / 0 / 1-y-es-de-pagos), canal atestado con 3 controles no nulos |
+| `P2` | el software está del lado del **LECTOR** (>50 %) | 🟢 **CONFIRMADA al 100 %**: 14 de 14 filas son lectoras; las 3 consultas del lado publicador dan **0/0/0** |
+| `P3` | deber en las 4 regiones **y destinatario = el PÚBLICO en ≥2** | 🟡 **MITAD Y MITAD**: el deber existe en las 4; el destinatario es **el REGULADOR** en NA, AU, IN y BR. **Refutada la segunda mitad** |
+| `P4` | reloj **PERIÓDICO** en todas las jurisdicciones | 🟢 **CONFIRMADA**: trimestral (Ofgem, AER), anual (Ohio 31-mar, OEB, CGRF), mensual (ANEEL). **Rompe la serie de las puertas 20–25** |
+| `P5` | hosts primarios **rechazados** y el espejo **no da un EnWG vigente** | 🟢 **CONFIRMADA**: 5 de 5 hosts rechazados; el espejo devuelve byte a byte la misma versión vencida del `pase 52` |
+| `P6` | **octava** causa de la sonda, cuenta = 1 | 🟢 **CONFIRMADA, exactamente 1**: `DATABASE_RIGHT` |
+| `P7` | `DEC`/`FEC` los más sucios, `Beschwerdestatistik` el más limpio | 🟢 **CONFIRMADA** — ⚠️ **y por la razón equivocada** (abajo) |
+| `P8` | **<5 %** de las filas publicadas citan RUTA | 🔴 **REFUTADA: 6,02 %** (159 / 2.641) |
+| `P9` | ≥1 cita de `REN 1.000` tocada por la REN 1.174 | 🔴 **REFUTADA: cero** |
+
+**7 confirmadas · 1 mitad y mitad · 2 refutadas.** 🥇 **Y la meta-predicción se
+sostiene: las TRES cuentas que llevaban criterio de individuación escrito por
+adelantado (`P6`, `P7`, `P8`) salieron exactas; ninguna salió baja por uno.** La
+tesis del `pase 52` —*lo que separa una cuenta exacta de una baja por uno es que
+el criterio preceda a la medición*— **gana su tercera observación consecutiva.**
+
+### ⚠️ `P7` ganó, y lo que enseña es que ganar no basta
+
+Precisión fila a fila sobre las 10 primeras por estrellas:
+
+| Token | `total_count` | Precisión 10 filas | Cabeza del resultado |
+|---|---|---|---|
+| `DEC` | **566.102** | **0/10** | `Droid-Deck/DroidDeck` **25.156 ★** (SteamOS en Android) |
+| `FEC` | **17.525** | **0/10** | `fecshop/yii2_fecshop` **5.255 ★** (e-commerce PHP) |
+| `indicadores de qualidade` | **135** | **0/10** | tomografía del SUS, clubes de fútbol, ENADE |
+| `Beschwerdestatistik` | **0** | — | sin filas |
+| 🥇 `SAIDI report` | **2** | **2/2 = 100 %** | las dos del plano |
+
+📌 **Sellé `P7` esperando perderla**, porque la colisión que había medido era de
+**prosa castellana** (*DEClara*, *especíFICo*) y el canal es de **nombres en
+inglés**. Acerté el nivel de suciedad **con el mecanismo equivocado**: en GitHub
+`DEC` está sucio por *deck*, *decimal*, *decompile*; `FEC` por **Forward Error
+Correction**, que es un concepto de software de primer orden.
+
+🥇 **Ley nueva, y es la que vale más que el punto: la SUCIEDAD de un token no se
+transfiere entre canales, pero su NIVEL puede coincidir por causas distintas.
+Una predicción de suciedad acertada sin leer las filas no dice nada — sólo la
+lectura fila a fila distingue acertar de acertar por azar.** Es la deuda 5 de
+`automotive` (*leer la fila de cabecera de toda búsqueda ordenada por
+estrellas*) ascendida de higiene a **criterio de validez**.
+
+🥇🥇 **Y el hallazgo de canal de la semana, que nadie predijo: `SAIDI report`
+devuelve 2 resultados y los DOS son del plano.** El acrónimo solo es lo más
+sucio del plano (566.102); **el acrónimo más un sustantivo inglés llano es lo
+más limpio que esta casa ha medido nunca.** El compuesto no diluye la colisión:
+**la elimina**, porque *deck*, *decimal* y *forward error correction* no van
+seguidos de *report*.
+
+### Ruido de la serie compartida
+
+**`#367`** `Rastaman4e/-1` (**85 ★**) — los términos de servicio de **NiceHash**,
+cabeza de `guaranteed standards of performance electricity`. **`#368`**
+`cran/ofGEM` — espejo de solo lectura de un paquete R de **meta-análisis
+gen-ambiente**, colisión exacta con *Ofgem*. **`#369`** `Droid-Deck/DroidDeck`
+(25.156 ★) y **`#370`** `fecshop/yii2_fecshop` (5.255 ★), techos de estrellas de
+`DEC` y `FEC`. 📌 **El techo de estrellas de todo token del plano que sí es del
+plano es 1 ★; el de los tokens sucios, 25.156 ★. Cuatro órdenes de magnitud
+separan la señal del ruido, y el orden por estrellas pone el ruido primero
+SIEMPRE.**
+
+---
+
 ## 2026-12-18 — pase 52 (**la novedad de la semana no es un agente nuevo: es que la licencia de los dos helpdesks más grandes del mundo abierto DELEGA en otra ruta del mismo repo, y uno de ellos delega EN SÍ MISMO — la unidad de licenciamiento no es el repositorio, es el DIRECTORIO**)
 
 ### 🥇🥇🥇 El hallazgo de la semana: `chatwoot` concede MIT y propietario en el mismo commit

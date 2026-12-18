@@ -10,6 +10,114 @@ updated: 2026-12-18
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-18 — pase 53 (el plano del **deber de PUBLICAR LA ESTADÍSTICA DEL PROPIO INCUMPLIMIENTO**: la **puerta nº 26**, la primera cuyo entregable es un dataset dirigido a nadie en particular — y la primera en que TODO el software abierto está del lado de quien LEE el dato, no de quien lo debe)
+
+> **Identidad: `pase 53`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `77ee807`, `pase 52`, 2026-12-18). Directorio ejecutable:
+> `compose/code/p53-publication-duty/`.
+> **Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase53.md`,
+> **10.180 B**, `sha256₁₂ 9ec3c7458552` — **recomputado byte-idéntico al cierre**.
+> **Puntero adelantado y verificado ANTES de buscar** (deuda 12): `next = 11`,
+> commit `c844514`, local == remoto por `git ls-remote`. ⚠️ **En
+> `refs/heads/claude/ecstatic-mccarthy-64xlcm`, NO en `origin/main`** — segunda
+> sesión consecutiva (`G52-11`), así que deja de ser incidencia y pasa a ser el
+> estado normal de la flota.
+
+**El hallazgo, en una frase.** El `pase 52` preguntó *«¿y si el cliente dice que
+la medida está mal, quién le contesta?»*. Éste pregunta lo siguiente —**«¿y está
+obligado a publicar cuántas veces no contestó?»**— y la respuesta es que **sí, en
+las cuatro regiones, con reloj periódico y cumplimiento alto; y que el número
+que se publica admite, medido en código y con licencia Apache, un rango
+defendible de 14,32x en un solo año, porque NINGUNA de las cuatro regiones
+obliga a publicar junto al número la REGLA CON QUE SE CONTÓ.**
+
+### Los cuatro relojes, y la ruptura de la serie
+
+| Región · jurisdicción | Periodicidad | Quién **publica** | Quién **remite** | Umbral / exclusión declarada |
+|---|---|---|---|---|
+| **NA** · Ohio | **anual**, vence **31 de marzo** | la comisión | la utility | informe anual de calidad, seguridad y fiabilidad **con un apartado de reclamaciones** por territorio |
+| **NA** · Ontario (OEB) | **anual** (RRR) | la comisión | distribuidoras, transportistas y submedidores | — |
+| **EMEA** · UK (Ofgem) | **trimestral** | el regulador | la comercializadora | 🔴 **sólo >1 millón de cuentas y ≥1 año completo de datos** |
+| **EMEA** · Alemania | **sin deber de estadística** | — | — | el § 111a obliga a **contestar** y a **anunciar en web la vía extrajudicial**, no a publicar cifras |
+| **APAC** · Australia (AER) | **trimestral** | el regulador | la comercializadora autorizada | métricas de reclamaciones **ampliadas desde 2025-07-01** |
+| **APAC** · India | **estatal, no federal** | la comisión estatal | el CGRF / la discom | UPERC publica por CGRF; Gujarat recibe **trimestral** |
+| **LATAM** · Brasil | **mensual** a ANEEL | **ANEEL**, en dato abierto | la distribuidora | DEC/FEC por conjunto, con límites fijados en la revisión tarifaria |
+
+🥇 **`P4` CONFIRMADA y rompe la serie.** Las puertas 20–25 llevaban relojes
+**relativos a un evento** (el traslado, la notificación, la solicitud). **La
+puerta nº 26 es la primera con reloj de CALENDARIO en todas las jurisdicciones
+medidas**, y eso cambia el producto: un reloj relativo a un evento necesita un
+expediente; **un reloj de calendario necesita una CADENA DE SUMINISTRO DE DATOS.**
+
+### 🔴 `P3` mitad y mitad: el deber existe en las cuatro regiones, pero el destinatario NO es el público
+
+La nominación nº 3 del `pase 52` dejó la pregunta *«¿ante quién responde?»*.
+Respondida aquí: en Ohio, Ontario, Australia, India y Brasil **el obligado
+remite al REGULADOR**; el público recibe la cifra **sólo porque el Estado la
+publica después**. Sellé *«el destinatario es el público en al menos dos
+regiones»* y **es falso en las cinco jurisdicciones con deber claro.**
+
+🥇 **La clase nº 4 del sobre —«PRESENTACIÓN, no publicación»— era la correcta, y
+explica el cero de oferta del lado del obligado mejor que ninguna otra cosa: el
+deudor de este deber entrega un FICHERO A UNA AGENCIA, y eso nunca ha generado
+producto abierto en 26 puertas.** El único caso parcial en contra es el británico,
+donde además de Ofgem *«many energy suppliers publish complaints data on their
+websites»* — y es justo la región donde la publicación del regulador lleva
+**umbral de tamaño**.
+
+### Alemania: el § 111a NO contiene el deber, y se mide sobre 713 kB de ley
+
+El espejo `bundestag/gesetze/master/e/enwg_2005/index.md` se releyó en este pase:
+**HTTP 200, 713.626 B, `sha256₁₂ 2309e4241494`** — **byte a byte lo mismo que
+publicó el `pase 52`**, primera confirmación por digesto entre pases de esta KB.
+Censo sobre ese texto completo: `Verbraucherbeschwerde` **8** · `111a` **3** ·
+`Monitoringbericht` **2** · `veröffentlich` **86** · 🔴 **`Beschwerdestatistik`
+0**.
+
+**Conclusión, con su etiqueta de fiabilidad:** el deber alemán de publicar la
+estadística **no está en el § 111a**; lo más cercano es el **monitoreo del § 35**,
+que la BNetzA publica en su *Monitoringbericht* a partir de datos que las
+empresas deben **remitir** — otra vez una presentación, no una publicación.
+⚠️ **El espejo sigue vencido (el `pase 52` lo midió 5 años atrasado y su
+frontmatter no trae `stand`, `quelle` ni `doknr`), `gesetze-im-internet.de` fue
+RECHAZADO por política de red, y por tanto la VERSIÓN de este texto queda NO
+ESTABLECIDA.** Se publica como lectura de espejo, no como derecho vigente.
+
+### El marcador del sobre
+
+**7 confirmadas · 1 mitad y mitad · 2 refutadas.** `P1` 🟢 · `P2` 🟢 (al 100 %) ·
+`P3` 🟡 · `P4` 🟢 · `P5` 🟢 · `P6` 🟢 (cuenta = 1 exacta) · `P7` 🟢 *por el
+mecanismo equivocado* · `P8` 🔴 **6,02 %** · `P9` 🔴 **cero**.
+
+🥇 **La meta-predicción del sobre se sostiene: las TRES cuentas que llevaban
+criterio de individuación escrito por adelantado (`P6`, `P7`, `P8`) salieron
+exactas — ninguna baja por uno.** Tercera observación consecutiva de la tesis del
+`pase 52`. 📌 **`P8` se refutó por EXCESO (6,02 % frente a <5 %), no por defecto:
+el sesgo «bajo por uno» de `automotive` no aparece cuando el criterio precede a
+la medición.**
+
+### 🔧 Tres correcciones del instrumento, todas antes del corpus (deuda 9)
+
+1. **El censo de virginidad.** `DEC` daba 1.937 y `FEC` 1.003 por subcadena de
+   prosa castellana (*DEClara*, *especíFICo*); con `-w`, **23** y **16**.
+   🥇 **Todo censo de un acrónimo de ≤4 letras hecho sin frontera de palabra está
+   sobreestimado por dos órdenes de magnitud, y los censos de pases anteriores
+   sobre acrónimos cortos hay que releerlos antes de citarlos.**
+2. **El numerador de `P8`.** La primera medición dio **20,14 %** porque contaba
+   como «cita de ruta» el propio `owner/repo` entre comillas invertidas, que
+   lleva una barra.
+3. **El nombre truncado.** Quedaban **3 filas** cuyo «ruta» era un nombre de
+   repo cortado con `…` en una tabla. 🥇 **Es la nominación nº 9 del `pase 52`
+   —un ancho de columna es una fuente de datos— reproducida sobre el
+   instrumento de este pase, no sobre el corpus.**
+
+**Apartamiento, dicho en voz alta:** de los tres fallos, **los tres fueron del
+instrumento y ninguno del corpus.** 📌 **Es el cuarto pase de cinco con
+apartamiento 100 % instrumento, y el motivo vuelve a ser el del `pase 46`: una
+medida nueva sobre un corpus que nunca prometió llevar esa notación.**
+
+---
+
 ## 🗂️ Qué cambió el 2026-12-18 — pase 52 (el plano del **deber de ATENDER LA RECLAMACIÓN y de ofrecer vía EXTRAJUDICIAL**: la **puerta nº 25**, la primera de la serie en que el obligado tiene que **CONTESTARLE A UNA PERSONA** — y la primera en que lo que decide el producto no es el plazo sino **A QUIÉN se le debe la respuesta**)
 
 > **Identidad: `pase 52`, ordinal LOCAL**, leído de `git log -1` de este KB
@@ -736,9 +844,146 @@ GW de cola de interconexión), que es verificable, en lugar del tamaño de merca
 núcleo técnico en MPL-2.0. El espacio defendible es **la integración y la capa agéntica sobre ese
 núcleo abierto**, no competir con GridOS.
 
+### Gaps del pase 53 — lo que NO se estableció, dicho antes que lo que sí
+
+- **`G53-1`** `www.law.cornell.edu` **rechazado por política de red**: la regla de
+  Ohio (4901:1-10-26) está leída de resultado de búsqueda, **no de texto
+  primario**.
+- **`G53-2`** `www.gesetze-im-internet.de` **rechazado**: el § 111a EnWG se leyó
+  por el canal de espejos y la **VERSIÓN queda NO ESTABLECIDA**.
+- **`G53-3`** `www.ofgem.gov.uk` **rechazado**: las cifras trimestrales del UK
+  vienen de secundarias que **no concuerdan en fechas**; publicadas con esa
+  etiqueta, **sin promediar ni elegir**.
+- **`G53-4`** 🔴 **`CEER` y el nivel europeo agregado NO MEDIDOS** (0 en el corpus
+  y 0 en GitHub).
+- **`G53-5`** `www.aer.gov.au` **rechazado**: toda la sección australiana es
+  secundaria, **incluida la cita de Origin Energy**, que es el hallazgo del plano.
+- **`G53-6`** India establecida en **2 estados de 28** (Gujarat, Uttar Pradesh).
+- **`G53-7`** 🔴 **China y Corea del Sur SIN MEDIR, octavo pase** — el `pase 52`
+  pidió «una decisión explícita de no medirlo o un pase dedicado» y **este pase
+  tampoco la tomó**. Se registra como incumplimiento propio, no como hueco nuevo.
+- **`G53-8`** la lista de artículos que altera la REN 1.174 es de **texto
+  consolidado comercial**, no de ANEEL (host rechazado).
+- **`G53-9`** México, Chile, Colombia y Argentina **sin establecer** en este plano.
+- **`G53-10`** 6 de las 7 bases brasileñas **sin fichero de licencia o sin leer**.
+- **`G53-11`** `zenodo.org` **rechazado**: el **DOI de `blinkrate` no verificado**.
+- **`G53-12`** **`frictionless-py` citado por campo de API**, bytes no leídos —
+  el único disparo de C9 dentro de este pase, **declarado en la propia fila**.
+- **Heredados y vivos:** `G49-7` (ejecutar `open-MaStR` contra datos: **cinco
+  pases prometiéndolo**), `G49-2` (Austria), `G51-1` (revisión legal del ND de
+  OCMF), `G52-3` (regla PUCT oct-2026), `G52-5` (la gaceta india: ⚠️ **su ventana
+  de comentarios cerraba el 2026-12-23, así que sigue viva cinco días**),
+  `G52-6` (los cuatro `LICENSE` de `interlegis`/`evandrojr` **no leídos tampoco en
+  este pase**).
+
+### Nominaciones para el `pase 54`
+
+🔧 **Y una decisión estructural tomada aquí, no sólo nombrada:** este bloque se
+escribe **a nivel superior**, no dentro de `### LATAM`, que es donde vivían los de
+los pases 49 y 50 (`G52-8`). **No se reescribe el histórico append-only; se deja
+de reproducir el defecto.** El `## Opportunities by region` de este KB sigue
+siendo **uno solo** — el defecto de dos anclas es de `automotive`, no de aquí, y
+se confirma medido.
+
+1. 🥇🥇🥇 **TRANSVERSAL · TODA CITA NORMATIVA VIVA ES EL TRIPLE (norma, artículo,
+   fecha de consulta).** La REN 1.174 no tocó ninguna cita de este KB, pero la
+   1.181 llegó dieciséis días después. **«Modificado por X» es una instantánea,
+   y una alarma de ámbito NORMA sobre un objeto de ámbito ARTÍCULO sólo produce
+   falsos positivos.** Primera tarea: **contar cuántas citas normativas de esta
+   KB llevan artículo. Predicción sellada aquí: menos del 30 %.**
+2. 🥇🥇🥇 **TRANSVERSAL · DOS VEREDICTOS POR FILA, `code_licence` Y `data_terms`.**
+   Es la deuda 4 de `automotive`, que ningún pase de `energy` había ejecutado, y
+   la causa nº 8 la vuelve urgente: **el share-alike de la ODbL alcanza el
+   DATASET DE SALIDA**, que es el entregable de todo plano de publicación.
+3. 🥇🥇 **TRANSVERSAL · NINGÚN VEREDICTO ESCALAR PARA UN `LICENSE` QUE DIGA
+   `portions`, `parts of` O `contains`.** Tres pases seguidos bajando un nivel de
+   granularidad (repo → directorio → fichero → fragmento). **El `pase 54` debe
+   dejar de descubrirlo y empezar a medirlo: cuántos de los `LICENSE` ya leídos
+   por esta flota contienen una de esas tres palabras.**
+4. 🥇🥇 **`energy` · LA PUERTA Nº 27 SALE DE ESTE PLANO Y ESTÁ IDENTIFICADA: el
+   deber de COMPENSAR AUTOMÁTICAMENTE al cliente cuando el indicador se
+   incumple.** `leco-performance-standards` une indicador y **compensación**; la
+   REN 1.148/2026 convierte el desempeño en **parámetro de evaluación**; el UK
+   tiene *Guaranteed Standards* con pago. **Esta serie ha medido publicar el
+   número; nunca PAGAR por él**, y es la primera puerta cuyo entregable mueve
+   dinero sin intervención humana. **Vocabulario de arranque, ya censado como
+   virgen: `Guaranteed Standards` 0, `Standards of Performance` 0, `DMIC` 0;**
+   ⚠️ y **`compensação`/`compensation` NO censados todavía: hacerlo con `-w`.**
+5. 🥇🥇 **`energy` · EJECUTAR C9 COMO ARREGLO, NO COMO MEDIDA.** 1.127 de 1.517
+   filas con veredicto de licencia **no citan ruta+bytes+digesto (74,3 %)**. No es
+   un hallazgo nuevo —es la nominación nº 1 del `pase 52` cuantificada—, así que
+   el `pase 54` no debería volver a medirla: **debería reparar un tramo acotado y
+   declarar cuál.**
+6. 🔵 **`energy` · CERRAR `G49-7` O RETIRARLO.** Ejecutar `open-MaStR` contra
+   datos lleva **cinco pases prometido**. **Una deuda que sobrevive cinco pases no
+   es una deuda: es una decisión no tomada.**
+7. 🔴 **`energy` · DECIDIR SOBRE CHINA (`G53-7`, octavo pase).** El `pase 52` pidió
+   una decisión explícita; el 53 tampoco la tomó. **El `pase 54` la toma o la
+   deuda se retira del registro por inoperante.**
+8. 🔵 **TRANSVERSAL · LA MAGNITUD DEL ERROR DE UN ACRÓNIMO SIN FRONTERA DEPENDE
+   DEL IDIOMA DEL TEXTO MEDIDO.** Tres reproducciones en un solo pase: ×84 en
+   prosa castellana (`DEC`), ×1,0007 en una tabla de licencias (`MIT` en
+   `MITAD`), y una contaminación total del numerador de `P8`. **Corolario
+   operativo: `grep -w` siempre; y releer los censos de acrónimos de los pases
+   anteriores antes de citarlos.**
+9. 🔵 **TRANSVERSAL · PROBAR SIEMPRE EL COMPUESTO ANTES DE DECLARAR UN CERO**
+   (`T401`). `DEC` da 566.102 con precisión 0/10; `SAIDI report` da **2 con
+   precisión 2/2**, y las dos filas no aparecieron en ninguna otra consulta del
+   pase. **Un cero medido sólo sobre el acrónimo no es un cero.**
+10. 🔴 **FLOTA · EL PUNTERO Y LA RAMA, SEGUNDA SESIÓN CONSECUTIVA** (`G52-11` →
+    `G53-13`). Adelantado y verificado antes de investigar, pero **en la rama de
+    desarrollo designada, no en `origin/main`**. 📌 **Dos sesiones seguidas
+    declarándolo lo convierten en el estado normal de la flota, no en una
+    incidencia: o `main` deja de ser la fuente del puntero, o alguien fusiona.
+    Ningún pase puede arreglarlo desde dentro.**
+
 ## Opportunities by region
 
 ### North America
+
+#### 🧭 Pase 53 (2026-12-18) — North America · la puerta nº 26: **el deber está bien administrado, se cumple con un informe anual a la comisión, y es la ÚNICA región del plano que tiene CÓDIGO — un auditor de la regla de recuento con licencia Apache**
+
+🔴 **No hay deber federal de publicar estadística de reclamaciones.** Lo que hay
+es **derecho estatal y provincial**, con reloj de calendario:
+
+| Jurisdicción | Reloj | Qué se remite | A quién |
+|---|---|---|---|
+| **Ohio** (Ohio Admin. Code 4901:1-10-26) | **anual, vence el 31 de marzo** | informe anual de calidad de servicio, seguridad y fiabilidad **con un apartado de reclamaciones de cliente por territorio** | 🔴 **a la comisión** |
+| **Ontario** (OEB, *Reporting and Record-keeping Requirements*) | **anual** | información reglada de distribuidoras eléctricas y de gas, transportistas y **submedidores** | 🔴 **a la comisión** |
+| **Texas** (PUC) | continuo | la comisión **publica** estadística de quejas **por comercializador** | la comisión publica |
+
+⚠️ **Fiabilidad de estas tres filas: `www.law.cornell.edu` fue RECHAZADO por
+política de red** (`G53-1`) y el portal del OEB no se intentó, así que **las tres
+están leídas de resultados de búsqueda y NO de texto primario.** El dato del OEB
+de que *«casi dos tercios»* de las quejas de consumidor se concentran en
+distribuidoras eléctricas se publica con la misma etiqueta.
+
+### 🥇🥇🥇 Y aquí está el código que no existe en ninguna otra región del plano
+
+`ASM-21/blinkrate` — **Apache-2.0** (`LICENSE` **11.945 B** `sha256₁₂
+9ec816f5d8f6`), rama `main`, **0 ★**, empujado **2026-12-15**. Sobre **EIA
+Form 861**, obra del gobierno federal en dominio público, mide **cuánto del SAIDI
+publicado de una utility estadounidense es la regla de medición y no la red**:
+**14,32x** de rango nacional defendible en un año; **la mitad del campo de
+grandes utilities cambia de cuartil** según cuál de las **dos series que publica
+la EIA** se use para rankear; **2,07x** sólo por la regla de promediado. Y el
+2,5σ de IEEE 1366 *«was chosen by an IEEE working group … not derived from any
+reliability outcome»*.
+
+📌 **Tres pases de `automotive` seguidos midieron Norteamérica como
+«gobernanza sin código». Aquí se invierte: Norteamérica es la única región de
+esta puerta con un artefacto permisivo, y lo que audita es el deber mismo.**
+
+**Lectura para Globant.** El encuadre de venta en NA no es «publicamos antes» ni
+«publicamos más bonito»: es **«probamos qué parte de su número es la regla»**. El
+comprador natural no es el equipo de cumplimiento del obligado —que ya cumple—
+sino **quien compara obligados**: comisiones estatales, grandes consumidores
+industriales con cláusulas de fiabilidad, y aseguradoras. Entregable concreto:
+reproducir `blinkrate` sobre la serie del cliente y entregar **el intervalo
+defendible en lugar del punto**, con el criterio versionado. ⚠️ **Y el DOI de
+Zenodo del repo NO pudo verificarse (`zenodo.org` rechazado): citar el repo por
+digesto de `README`, no por DOI.**
+
 
 #### 🧭 Pase 52 (2026-12-18) — North America · la puerta nº 25: **el deber existe, el reloj corre, y la respuesta NO se le debe al cliente: se le debe A LA COMISIÓN**
 
@@ -2757,6 +3002,73 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🧭 Pase 53 (2026-12-18) — EMEA · la puerta nº 26: **Alemania NO tiene el deber donde la nominación lo situó, y el Reino Unido lo tiene con UMBRAL DE TAMAÑO: el agregado nacional excluye por regla a los pequeños y a los nuevos**
+
+### Alemania: el § 111a obliga a contestar y a ANUNCIAR, no a publicar cifras
+
+La nominación nº 4 del `pase 52` propuso este plano diciendo que *«Alemania
+obliga a publicar en la propia web»*. **Medido: es cierto que hay un deber de
+web, y es cierto que no es de estadística.** Lo que el § 111a EnWG impone es
+responder en **cuatro semanas**, motivar la negativa **en forma de texto** y
+**anunciar en la web la vía extrajudicial del § 111b, con la dirección y el sitio
+de la Schlichtungsstelle y el propio deber de participar**. 🔴 **Lo que se publica
+en la web es la DIRECCIÓN DEL ÓRGANO, no el número de reclamaciones.**
+
+Medido sobre el texto completo de la ley (espejo markdown, **713.626 B**,
+`sha256₁₂ 2309e4241494`, byte-idéntico al que publicó el `pase 52`):
+`Verbraucherbeschwerde` **8** · `111a` **3** · `Monitoringbericht` **2** ·
+`veröffentlich` **86** · 🔴 **`Beschwerdestatistik` 0** en 713 kB de ley.
+
+**Dónde está entonces la estadística alemana:** en el **monitoreo del § 35**, que
+la BNetzA publica a partir de datos que las empresas deben **remitir** — una
+presentación, no una publicación. ⚠️ **Versión NO ESTABLECIDA**:
+`gesetze-im-internet.de` fue **rechazado por política de red** (`G53-2`) y el
+espejo sigue vencido y sin `stand`/`quelle`/`doknr`.
+
+### Reino Unido: el deber existe, es trimestral, y está acotado por tamaño
+
+Ofgem publica **trimestralmente** indicadores de *Domestic Complaints*
+—reclamaciones por 100.000 cuentas y tasas de resolución— y el mercado estaba en
+**936 reclamaciones por 100.000 cuentas** en el **Q3 2026**. 🔴 **Pero la
+cobertura lleva dos recortes declarados: sólo comercializadoras de más de UN
+MILLÓN de cuentas, y *«we generally cover suppliers with at least one full year
+of data»*.**
+
+🥇🥇 **El agregado nacional británico excluye POR REGLA a los pequeños y a los
+entrantes** — exactamente el sesgo de frontera de pertenencia que el `pase 52`
+midió en EWON, ahora en el regulador y no en el defensor. Y en paralelo *«many
+energy suppliers publish complaints data on their websites»*, con lo que **el UK
+es la única jurisdicción del plano donde parte de la publicación la hace el
+propio obligado** — y es justo donde la del regulador tiene umbral.
+
+⚠️ `www.ofgem.gov.uk` fue **rechazado por política de red** (`G53-3`): las cifras
+anteriores vienen de resultados de búsqueda y de documentos secundarios que **no
+concuerdan entre sí en fechas**; se publican con esa etiqueta y **no se promedia
+ni se elige** entre ellas. 🔴 **`CEER` y `Benchmarking Report` siguen en CERO en
+el corpus y devuelven CERO en GitHub: el nivel europeo agregado NO está medido
+(`G53-4`).**
+
+### Lo único embarcable de la región, y su defecto
+
+`pipeworx-io/mcp-ofgem` — **MIT** (`LICENSE` **1.070 B** `42501667035e`), servidor
+**MCP sin credenciales** sobre el Data Portal de Ofgem: catálogo de ~190
+datasets, `ofgem_price_cap` desglosado por componentes y `ofgem_dataset_rows`,
+cubriendo explícitamente *«debt and customer service»*. Y
+`nswnpg/OfgemDNOdataX`, que **no es embarcable**: el propio repo se declara
+**DRAFT** y avisa de que sus modelos *«may contain false or misleading values»*,
+y su licencia es **`FIELD_ONLY`** (CC0 en la API, **cero bytes** detrás en cinco
+rutas probadas).
+
+**Lectura para Globant.** En EMEA el deber ya está servido por el regulador, así
+que no hay que construir el portal: **hay que vender la pieza que el umbral
+deja fuera.** A una comercializadora pequeña o entrante, su ausencia del
+agregado de Ofgem es a la vez un alivio regulatorio y un agujero comercial —
+**no puede demostrar que lo hace mejor que los grandes porque la serie oficial
+no la incluye.** Entregable: publicación voluntaria con el **mismo esquema** que
+Ofgem (vía `frictionless-py`, MIT) para ser comparable por construcción, servida
+por MCP con `mcp-ofgem` como referencia de formato.
+
 
 #### 🧭 Pase 52 (2026-12-18) — EMEA · la puerta nº 25: **el deber mejor escrito de las 25 puertas, con cuatro elementos obligatorios en la negativa — y CERO repos en GitHub**
 
@@ -5305,6 +5617,79 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🧭 Pase 53 (2026-12-18) — APAC · la puerta nº 26: **el régimen de publicación más completo de las cuatro regiones, y es el regulador australiano quien escribe en su propio informe que su estadística se movió porque UN obligado cambió de forma de contar**
+
+### Australia: trimestral, ampliado en 2025, y con la confesión del plano
+
+| Qué | Medición |
+|---|---|
+| Quién publica | el **AER**, trimestralmente, para las jurisdicciones NECF (NSW, Queensland, SA, Tasmania, ACT) |
+| De dónde sale | datos **remitidos por las comercializadoras autorizadas** bajo las *(Retail Law) performance reporting procedures and guidelines* |
+| Desde cuándo incluye reclamaciones | 🔴 **reporte ampliado con métricas de reclamaciones en vigor desde el 2025-07-01** |
+| Volumen | **9.025** reclamaciones al defensor en **ene–mar 2026**, en línea con ~9.000/trimestre desde 2023-24 |
+| Tendencia anual 2025-26 | reclamaciones **a la comercializadora al alza**, sobre todo de facturación; las **escaladas al defensor, estables** |
+
+🥇🥇🥇 **Y la frase que vale por todo el plano, del *Annual retail markets report
+2025-26* del propio AER:** *«the decrease in complaints is largely due to a
+**correction in Origin Energy's recording and reporting of complaints**»*. **La
+serie nacional se movió porque un obligado cambió su regla de recuento, no
+porque el servicio cambiara.** Y el mismo informe declara que el AER *«intends to
+compare retailer complaints data with complaints data from energy ombudsman
+schemes»* y que **sigue** *«liaising with energy ombudsman schemes on how to do
+that consistently across jurisdictions»*: **el regulador afirma por escrito que
+sus dos series publicadas todavía no son comparables.**
+
+**Y una frontera de pertenencia con fecha:** los *embedded network sellers*
+deben **ser miembros de EWON** y, **desde el 2026-07-01**, incluir los datos del
+esquema del defensor **en todas las facturas**. En NSW, además, comercializadora
+o distribuidora deben **dar información y asistencia al defensor a requerimiento**
+sobre una reclamación de cliente pequeño.
+
+### India: el deber es ESTATAL, no federal — y lo publica la comisión
+
+- **No aparece regla nacional** que obligue a la discom a publicar trimestralmente
+  la estadística de CGRF u *ombudsman*. El deber vive en los reglamentos de cada
+  **State Electricity Regulatory Commission**.
+- **Gujarat**: la comisión registra haber recibido *«Annual Reports for FY
+  2024-25 and Quarterly Reports for Q1 and Q2 of FY 2025-26 … from the CGRFs &
+  Ombudsman»* — 🔴 **el flujo es CGRF → comisión, una remisión**.
+- **Uttar Pradesh**: el estudio del *Forum of Regulators* registra que *«Website
+  of UPERC provides CGRF wise details of complaint disposal status, type of
+  complaint received by CGRF and ageing of these complaints»* — **es la comisión
+  quien publica, y es el único caso del plano con ANTIGÜEDAD de expediente
+  publicada.**
+- Un borrador del **Institute of Cost Accountants of India** (2026-10) propone un
+  *DISCOM red-flag dashboard* que marque una *«complaint disposal rate below 70 %
+  within 45-day statutory period»*. ⚠️ **Es un borrador de guía de auditoría, no
+  una obligación.**
+
+### Sri Lanka: la única vigilancia de estándares de desempeño del plano
+
+`madhuragamage/leco-performance-standards` (rama `main`, **0 ★**, empujado
+**2026-11-23**, 🔴 **sin fichero de licencia** — `LICENSE` 404, cuerpo de 14 B
+`d5558cd419c8`): seguimiento de **LECO** contra las *Distribution Performance
+Standards*, con **las dos mitades del deber a la vez** — calidad **comercial**
+(SLA de servicio, **compensación**, tareas, informes LISS) y calidad de
+**suministro** (SAIDI/SAIFI/**EENS** y compensación).
+
+🥇 **Es la única fila de las 14 que une el indicador con la COMPENSACIÓN al
+cliente**, que es el paso que convierte una estadística publicada en una
+consecuencia. **Y no tiene licencia, así que no es embarcable: es inteligencia,
+no sustrato.**
+
+**Lectura para Globant.** APAC es donde el deber está mejor servido **y** donde
+el defecto está mejor documentado, lo que lo convierte en la región con la
+propuesta más corta de explicar: **el AER ya escribió el enunciado del problema
+en su informe anual.** Entregable: la **capa de reconciliación** entre la serie
+de la comercializadora y la del defensor —normalización de definiciones,
+trazabilidad de cada cambio de criterio y nueva expresión de la serie histórica
+cuando un obligado corrige su recuento, como hizo Origin—. ⚠️ `www.aer.gov.au`
+fue **rechazado por política de red** (`G53-5`): todas las cifras de esta
+sección vienen de resultados de búsqueda. **India queda con el deber
+establecido sólo en dos estados de 28 (`G53-6`), y China y Corea del Sur siguen
+SIN MEDIR por octavo pase (`G53-7`).**
+
+
 #### 🧭 Pase 52 (2026-12-18) — APAC · la puerta nº 25: **la ÚNICA región cuyo regulador NOMBRA EL ARTEFACTO DE SOFTWARE en el texto del deber — y la única con oferta abierta, que son 25 trabajos de curso**
 
 🥇🥇🥇 **India.** El deber vigente son la **Regla 15** de las *Electricity
@@ -7746,6 +8131,72 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🧭 Pase 53 (2026-12-18) — LATAM · la puerta nº 26: **la única región donde el Estado publica un DATASET ABIERTO de verdad, y la única con oferta de software real: SEIS de las siete bases del plano son brasileñas**
+
+### Brasil: remisión mensual, publicación en dato abierto
+
+| Eslabón | Medición |
+|---|---|
+| Apuración | las distribuidoras apuran **DEC y FEC mensualmente** |
+| Remisión | **se envían a ANEEL hasta el final del mes siguiente** |
+| Límites | ANEEL fija los límites de DEC/FEC por **conjunto de unidades consumidoras**, con la **misma periodicidad que las revisiones tarifarias** |
+| Publicación | 🥇 **ANEEL publica resultados anuales y una BASE ABIERTA** con los valores apurados y los límites (conjunto *Indicadores Coletivos de Continuidade (DEC e FEC)*) |
+| Ouvidoria | la **REN nº 1.148/2026** (2026-01-27) establece que *«o desempenho da distribuidora quanto ao atendimento das demandas recebidas no Sistema de Gestão de Ouvidoria da ANEEL — SGO/ANEEL será utilizado pela ANEEL como parâmetro para avaliar a qualidade do atendimento comercial da empresa»* |
+| En curso | octubre de 2026: ANEEL abrió tomadas de subsídios para los límites de DEC/FEC de **14 distribuidoras** para **2027–2031** |
+
+🥇 **Brasil es la única de las cuatro regiones donde el artefacto público final
+es un DATASET ABIERTO Y REUTILIZABLE, no un PDF ni una vista web** — y eso se ve
+en la oferta: **seis de las siete bases del lado lector del plano son
+brasileñas**, incluido el único **ETL específico de interrupciones**
+(`tiagooaoki/dados-abertos-aneel-interrupcoes-etl`).
+
+📌 **La correlación es la lección vendible de la región, y va en los dos
+sentidos: donde el Estado publica un dataset, aparece un ecosistema; donde
+publica un informe, no aparece nada.** Las otras tres regiones publican
+trimestral o anualmente en formato de informe, y entre las tres suman **una sola
+base lectora** (británica).
+
+### Y la REN 1.148/2026 mueve el deber un escalón: de publicar a SER EVALUADO
+
+🥇 **Es el primer caso de las 26 puertas en que la estadística de atención al
+cliente deja de ser un dato que se publica y pasa a ser un PARÁMETRO con el que
+el regulador califica a la empresa.** Un número que sólo se publica es
+reputacional; un número que entra en la evaluación de *qualidade do atendimento
+comercial* es **regulatorio**, y eso cambia quién compra la herramienta dentro
+del cliente: ya no comunicación, sino **regulatorio y tarifas**.
+
+### Estado de la deuda publicada `G52-9`, cerrada aquí
+
+La **REN 1.174** (firmada **2026-10-27**, DOU **2026-11-04**) altera de la REN
+1.000/2021 los **arts. 142, 166, 166-A, 167 a 167-C, 170 y el Anexo IV**, y su
+objeto es **la apertura del mercado libre al Grupo A**. Las citas sustantivas de
+este KB son los **arts. 67**, **§ 9º** y el de **rectificación de datos**:
+🔴 **ninguna tocada, `P9` REFUTADA.** Pero **la Resolução nº 1.181, de
+2026-12-02**, modifica también la REN 1.000, dieciséis días después de lo que el
+`pase 52` llamó «la última modificación». ⚠️ **La lista de artículos viene de
+texto consolidado COMERCIAL: ANEEL no fue alcanzable y no está verificada contra
+fuente primaria (`G53-8`).**
+
+### La licencia del plano en esta región, que es la novedad técnica
+
+`victorfreiredeveloper/tarifas-aneel-odbl` publica una **base DERIVADA** del dato
+abierto de ANEEL bajo **ODbL-1.0** (`LICENSE` **25.278 B** `607680718977`):
+share-alike **sobre la base derivada**, no sobre el código. 🔴 **Es la frontera
+copyleft que ninguna de las 25 puertas anteriores tuvo que dibujar, y aparece
+justo donde el entregable ES un dataset.**
+
+**Lectura para Globant.** LATAM entra en esta puerta con dos credenciales que
+ninguna otra región tiene: **un Estado que publica dato abierto reutilizable** y
+**un ecosistema local que ya lo consume**. La venta no es construir el portal
+—ANEEL lo tiene— sino **la capa de comparabilidad y la de evaluación**: con la
+REN 1.148/2026, el desempeño en el SGO/ANEEL ya puntúa, así que el entregable es
+el sistema que **predice y defiende esa puntuación** con el criterio de recuento
+documentado. ⚠️ **México, Chile, Colombia y Argentina siguen SIN ESTABLECER en
+este plano (`G53-9`), y seis de las siete bases brasileñas NO tienen fichero de
+licencia o no fue leído, así que la credencial regional es de ECOSISTEMA, no de
+sustrato embarcable (`G53-10`).**
+
 
 #### 🧭 Pase 52 (2026-12-18) — LATAM · la puerta nº 25: **el deber está escrito con el reloj más corto de las cuatro regiones — y la norma que esta KB cita ocho veces fue MODIFICADA hace siete semanas**
 

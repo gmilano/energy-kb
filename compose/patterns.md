@@ -9,6 +9,172 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 53 (2026-12-18) — la puerta nº 26: comprar el catálogo y construir el CRITERIO DE RECUENTO
+
+**Regla del plano, antes de las recetas.** En las puertas 1–24 la propuesta fue
+*construir*, porque no había sustrato. En la **puerta 25** fue *adoptar y
+energizar*, porque el sustrato existía maduro y era de otro sector. 🥇 **Aquí es
+la tercera forma de las 26: ADOPTAR EL CONTINENTE Y CONSTRUIR EL CRITERIO.** El
+catálogo de datos abiertos existe, tiene 5.174 ★ y lo despliega ya el propio
+regulador brasileño; **lo que no existe en ningún repo del mundo es el libro de
+reglas versionado que hace comparable el número publicado**, y es justo lo que un
+regulador admite por escrito echar en falta.
+
+🔴 **Y la frontera de licencia de este plano NO va por el binario ni por el
+proceso, sino por el DATASET DE SALIDA** (`T399`): la ODbL impone share-alike
+sobre la **base derivada**. Si la receta ingiere una base ODbL y el entregable es
+una base, **esa cláusula se escribe en la propuesta, no se descubre en la
+auditoría.**
+
+---
+
+## Receta 217 — Reconciliador de series de reclamaciones (el entregable que el AER dice que le falta)
+
+**Caso de uso:** una comercializadora o un regulador que publica una serie de
+reclamaciones y necesita compararla con la del defensor del pueblo, o consigo
+misma después de corregir su forma de contar — el caso Origin Energy, literal.
+**Región de arranque:** APAC (AU), trasladable a EMEA (UK) sin cambio de forma.
+**Licencias:** MIT + Apache-2.0 + AGPL-3.0 (servicio) — **frontera declarada**.
+
+```
+  [AER / Ofgem: serie del obligado]      [defensor: serie del esquema]
+                 │                                    │
+                 └──────────────┬─────────────────────┘
+                                ▼
+                 frictionless-py  (MIT)  ── Table Schema por serie,
+                                            con el CRITERIO como campo
+                                            del Data Package, no nota al pie
+                                ▼
+                 reconciliador   (código propio, propietario)
+                   · mapa de definiciones (qué cuenta como 1 reclamación)
+                   · reloj: periodo y fecha de corte
+                   · exclusiones declaradas (umbral, major event day)
+                   · diff de criterio entre versiones de la serie
+                                ▼
+                 CKAN (AGPL-3.0, servicio gestionado) ── publicación
+                                ▼
+                 mcp-ofgem (MIT) como PATRÓN de superficie agéntica
+```
+
+```python
+# El núcleo no es el panel: es que un valor publicado NUNCA viaje sin su criterio.
+from frictionless import Package, Resource, Schema
+
+CRITERIO = {                      # versionado, con digesto, igual que una licencia
+    "unidad":        "una reclamación = un contacto registrado como queja por el obligado",
+    "reloj":         "trimestral, corte el último día del trimestre",
+    "exclusiones":   ["major event day segun IEEE 1366 umbral 2.5 sigma log-normal"],
+    "umbral_cobertura": ">1e6 cuentas y >=1 anio completo",   # Ofgem, declarado
+    "version":       "2026-Q3",
+    "cambios_desde": "2026-Q2: el obligado corrigio el registro (caso Origin)",
+}
+
+pkg = Package(resources=[Resource(path="complaints_q3_2026.csv",
+                                  schema=Schema.from_descriptor({...}))])
+pkg.custom["counting_rule"] = CRITERIO          # viaja DENTRO del paquete
+pkg.to_json("datapackage.json")
+# Regla dura: si falta counting_rule, el pipeline NO publica. Un numero sin
+# criterio es exactamente lo que este plano midio que no sirve para decidir.
+```
+
+**Por qué esta receta y no un panel:** los seis paneles abiertos del plano
+pintan el número. **Ninguno registra qué cambió cuando el obligado cambió de
+forma de contar**, que es la única razón por la que la serie del AER bajó.
+
+---
+
+## Receta 218 — Auditoría del intervalo defendible (reproducir `blinkrate` sobre la serie del cliente)
+
+**Caso de uso:** un comprador que compara obligados —comisión estatal, gran
+consumidor industrial con cláusula de fiabilidad, aseguradora— y necesita saber
+qué parte del ranking es la red y qué parte la regla.
+**Región:** North America (EIA Form 861), trasladable a cualquier serie con
+exclusión de *major event days*.
+**Licencias:** Apache-2.0 (`blinkrate`) + MIT (`frictionless-py`) — **las dos
+permisivas, el entregable puede ser cerrado.**
+
+```
+  EIA Form 861 (dominio publico) ──► ASM-21/blinkrate  (Apache-2.0,
+                                      LICENSE 11.945 B 9ec816f5d8f6)
+         │                              · barrido de umbral 1–15 dias/ano
+         │                              · 6 reglas de promediado
+         │                              · log-normal vs Laplace
+         ▼
+  salida: INTERVALO, no punto  ──►  informe de posicion relativa
+                                    "su cuartil cambia / no cambia segun
+                                     que serie publicada se use"
+```
+
+**El entregable que se factura** no es «su SAIDI es X» sino **«su SAIDI
+defendible está entre X₁ y X₂, su cuartil es estable / inestable, y aquí está qué
+elección lo mueve»**. Magnitudes medidas por el repo, citables en la propuesta:
+**14,32x** de rango nacional en un año; **2,07x** sólo por promediado; **la mitad
+del campo de grandes utilities** cambia de cuartil según la serie elegida.
+
+⚠️ **Dos cautelas que van en la propuesta, no en el anexo:** la log-normalidad
+**falla** en las dos utilities con datos diarios recuperados, así que el modelo
+de IEEE 1366 no describe sus propios datos; y el **DOI de Zenodo del repo no
+pudo verificarse** en este pase (`zenodo.org` rechazado), así que se cita por
+digesto de `README` (**15.517 B** `dedc600eedd3`).
+
+---
+
+## Receta 219 — Publicación voluntaria comparable para quien queda FUERA del umbral
+
+**Caso de uso:** comercializadora británica pequeña o entrante, excluida del
+agregado trimestral de Ofgem por no llegar al millón de cuentas o no tener un año
+completo de datos, que **no puede demostrar que lo hace mejor que los grandes
+porque la serie oficial no la incluye**.
+**Región:** EMEA (UK). **Licencias:** MIT de punta a punta.
+
+```
+  datos internos del obligado
+        ▼
+  frictionless-py (MIT) ── MISMO Table Schema que publica Ofgem
+        ▼                   (comparable POR CONSTRUCCION, no por conversion)
+  publicacion propia (web del obligado — el UK ya lo hace: "many energy
+                      suppliers publish complaints data on their websites")
+        ▼
+  superficie agentica con el patron de pipeworx-io/mcp-ofgem (MIT,
+  LICENSE 1.070 B 42501667035e): ofgem_datasets / ofgem_dataset_rows
+```
+
+🥇 **La jugada comercial, en una línea: el umbral de Ofgem es a la vez un alivio
+regulatorio y un agujero competitivo, y el segundo se vende mejor que el
+primero.** Publicar voluntariamente **con el esquema del regulador** convierte una
+exclusión en una ventaja demostrable.
+
+---
+
+## Receta 220 — Portal de dato abierto sectorial, con la frontera AGPL escrita el día uno
+
+**Caso de uso:** un regulador o una asociación sectorial que debe publicar
+estadística reutilizable, no un PDF. **Región:** LATAM como referencia viva —
+`dadosabertos.aneel.gov.br` es un despliegue de esta clase.
+**Licencias:** 🔴 **AGPL-3.0 (CKAN o udata) como SERVICIO GESTIONADO + MIT
+(`frictionless-py`) dentro del entregable.**
+
+| Pieza | Repo | Licencia por bytes | Rol |
+|---|---|---|---|
+| catálogo | [`ckan/ckan`](https://github.com/ckan/ckan) | 🟡 AGPL-3.0 **por referencia** + BSD-3 sobre `ckan/lib/pagination.py` · `LICENSE.txt` **2.504 B** `843897bdf5db` | el continente |
+| alternativa | [`opendatateam/udata`](https://github.com/opendatateam/udata) | 🟡 AGPL-3.0 texto completo · `LICENSE` **34.520 B** `57c8ff33c9c0` | portal *social* |
+| esquema | [`frictionlessdata/frictionless-py`](https://github.com/frictionlessdata/frictionless-py) | 🟢 MIT | convierte «publiqué un XLSX» en «publiqué un dataset con esquema» |
+| normalizador regional | [`Quantilica/aneel-fetcher`](https://github.com/Quantilica/aneel-fetcher) | 🟢 MIT · `LICENSE` **1.067 B** `81dfe0b57f47` | ingesta del dato abierto de ANEEL |
+
+🔴 **Tres cláusulas que van en el contrato, no en la auditoría:**
+1. **AGPL en servicio web**: CKAN/udata se entregan como **servicio gestionado**;
+   el producto propietario del proyecto es el **criterio** y la **validación**, no
+   el portal.
+2. **El carve-out por FICHERO**: `ckan/lib/pagination.py` es BSD-3 *«contains
+   PARTS of»* WebHelpers. **Ningún veredicto escalar describe este repo**
+   (`T398`).
+3. **El dato de entrada tiene sus propios términos**: si entra una base ODbL
+   (`tarifas-aneel-odbl`, 25.278 B `607680718977`), **el share-alike alcanza la
+   base de salida** (`T399`). `code_licence` y `data_terms` son dos veredictos,
+   no uno.
+
+---
+
 ## Recetas del pase 52 (2026-12-18) — la puerta nº 25: comprar el expediente y construir el RELOJ
 
 **Regla del plano, antes de las recetas.** En 24 puertas la propuesta fue

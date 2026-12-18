@@ -10,6 +10,76 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## El vertical de la puerta nº 26: **el que publica el dato es un CATÁLOGO DE DATOS, existe, tiene 5.174 ★ y es AGPL — pero el vertical que falta no es el catálogo, es el LIBRO DE REGLAS DE RECUENTO** (añadido en el pase 53, 2026-12-18)
+
+**Plano:** la **puerta nº 26**, el deber de publicar la estadística del propio
+incumplimiento. Buscado el vertical completo —un sistema que una
+comercializadora, distribuidora o regulador pueda desplegar para **recoger,
+consolidar, versionar, publicar y hacer comparable** la estadística de
+reclamaciones y de calidad— la respuesta se parte en dos mitades, y es la
+primera vez en 26 puertas que se parte así.
+
+### Mitad 1: el continente existe y es maduro. Es el catálogo de datos abiertos
+
+🥇 **El equivalente a lo que Odoo es a ERP, aquí, es CKAN** — y no es una
+analogía: **el portal de datos abiertos de ANEEL (`dadosabertos.aneel.gov.br`),
+que es donde se publica realmente el DEC/FEC brasileño, es un despliegue de esta
+clase de software.**
+
+| Plataforma | ★ | Rama | Campo API | **Licencia por bytes · RUTA · bytes · `sha256₁₂`** | Qué es |
+|---|---|---|---|---|---|
+| [`ckan/ckan`](https://github.com/ckan/ckan) | **5.174** | `master` | 🔴 `NOASSERTION` | 🟡 **AGPL-3.0 por referencia + BSD-3 sobre `ckan/lib/pagination.py`** · `LICENSE.txt` · **2.504 B** · `843897bdf5db` | El DMS de datos abiertos de referencia mundial. Empujado **2026-12-18** |
+| [`opendatateam/udata`](https://github.com/opendatateam/udata) | 276 | `main` | AGPL-3.0 | 🟡 **AGPL-3.0 texto completo** · `LICENSE` · **34.520 B** · `57c8ff33c9c0` | Portal de datos abiertos *social*, el de `data.gouv.fr`. Empujado **2026-12-17** |
+| [`frictionlessdata/frictionless-py`](https://github.com/frictionlessdata/frictionless-py) | 865 | `main` | **MIT** | 🟢 **MIT** (campo; bytes no leídos en este pase) | Validación y descripción de datos tabulares: **la pieza que convierte «publiqué un XLSX» en «publiqué un dataset con esquema»** |
+
+🔴 **La frontera de licencia del vertical, dicha antes de que la descubra una
+auditoría:** las dos plataformas de portal son **AGPL**, que en un servicio web
+es la copyleft que más alcance tiene. **La pieza MIT del stack es la de
+validación, no la de publicación.** Un despliegue de CKAN para un cliente es
+servicio gestionado sobre AGPL, no producto propietario; `frictionless-py` sí
+puede ir dentro de un entregable cerrado.
+
+### Mitad 2: el contenido NO existe, y es lo que decide la propuesta
+
+Lo que ninguna de las tres plataformas modela, y ningún repo abierto del mundo
+tampoco (3 consultas del lado publicador, **0/0/0**):
+
+| Pieza que falta | Por qué el catálogo no la cubre |
+|---|---|
+| **El libro de reglas de recuento** | CKAN publica *un dataset*. No publica **qué cuenta como una reclamación**, ni cuándo arranca el reloj, ni qué se excluye |
+| **La exclusión declarada** | IEEE 1366 permite retirar *major event days* con un umbral ajustado a la propia historia del obligado. **El dataset publicado no lleva el umbral que lo produjo** |
+| **La reconciliación entre series** | El AER declara que **todavía** está viendo cómo comparar su serie de reclamaciones a comercializadora con la del defensor del pueblo |
+| **La frontera de pertenencia** | Ofgem publica **sólo** comercializadoras de **más de 1 millón de cuentas** y **con al menos un año completo de datos**: el agregado publicado excluye por regla a los pequeños y a los nuevos |
+| **El versionado del criterio** | Cuando un obligado corrige cómo cuenta —el caso Origin— **la serie histórica cambia de significado y nada lo registra** |
+
+🥇🥇🥇 **De ahí sale la recomendación de la puerta nº 26, y es distinta de las 25
+anteriores. En las puertas 1–24 la propuesta era CONSTRUIR porque no había
+sustrato. En la puerta 25 era ADOPTAR Y ENERGIZAR porque el sustrato existía y
+era de otro sector. Aquí es la tercera: ADOPTAR EL CONTINENTE Y CONSTRUIR EL
+CRITERIO.** Se compra CKAN; se construye **el libro de reglas versionado que
+convierte un número publicado en un número comparable**, que es exactamente la
+pieza que cuatro reguladores no exigen y que uno de ellos admite echar en falta.
+
+### Lo que sí se puede desplegar mañana
+
+- **Portal**: CKAN (AGPL-3.0, por referencia) o udata (AGPL-3.0) — como
+  **servicio gestionado**, con la cláusula AGPL en el contrato desde el día uno.
+- **Esquema y validación**: `frictionless-py` (MIT) — Table Schema + Data
+  Package sobre cada serie publicada, con el criterio de recuento **como campo
+  del paquete, no como nota al pie**.
+- **Acceso agéntico**: `pipeworx-io/mcp-ofgem` (MIT, `LICENSE` 1.070 B
+  `42501667035e`) — ya sirve el catálogo de ~190 datasets de Ofgem por MCP,
+  **sin credenciales**, incluidos los de *customer service*.
+- **Auditoría del criterio**: `ASM-21/blinkrate` (Apache-2.0, 11.945 B
+  `9ec816f5d8f6`) — el único código del mundo que cuantifica cuánto del número
+  publicado es la regla y no la red.
+- ⚠️ **Lo que NO se puede dar por desplegable**: `nswnpg/OfgemDNOdataX`, que el
+  propio repo declara **DRAFT** y cuyos modelos *«may contain false or misleading
+  values»*, y cuya licencia es **`FIELD_ONLY`** (CC0 en la API, cero bytes
+  detrás, cinco rutas probadas).
+
+---
+
 ## El vertical de la reclamación: **existe, es maduro, tiene 41.627 ★ — y no es del sector; el energético es cero** (añadido en el pase 52, 2026-12-18)
 
 **Plano:** la **puerta nº 25**. Buscado el vertical completo —un sistema que una

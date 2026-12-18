@@ -9,6 +9,109 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 53 (**la unidad de licenciamiento baja un tercer escalón consecutivo: el `pase 51` dijo REPO, el `pase 52` dijo DIRECTORIO, y CKAN nombra UN FICHERO — y ni siquiera entero, sino «portions of»**)
+
+### 🥇🥇🥇 Tercer escalón seguido, y esta vez se ve dónde termina el descenso
+
+| Pase | Unidad de licenciamiento medida | Evidencia |
+|---|---|---|
+| `pase 51` | el **PAR (repo, uso pretendido)** | un veredicto no es propiedad del repo a secas |
+| `pase 52` | el **PAR (RUTA/directorio, uso)** | `chatwoot` concede MIT en la raíz y propietario en `enterprise/` |
+| **`pase 53`** | 🔴 **el FICHERO — y en realidad el FRAGMENTO** | `ckan/ckan` |
+
+`ckan/ckan` (**5.174 ★**, rama `master`, empujado **2026-12-18**, el mismo día de
+este pase) trae campo de API **`NOASSERTION`**. `LICENSE` da **404** (14 B
+`d5558cd419c8`); la concesión vive en **`LICENSE.txt`**, **2.504 B**, `sha256₁₂
+843897bdf5db`. Y lo que dice ese fichero es dos cosas, no una:
+
+1. AGPL-3.0 **por referencia**, no en texto completo (notación `BY_REFERENCE`,
+   causa nº 5 del `pase 51`): *«This program is free software … under the terms
+   of the GNU Affero General Public License … either version 3 … or (at your
+   option) any later version»*.
+2. 🔴 Un carve-out que **nombra un fichero por su ruta exacta**: *«The
+   ``ckan/lib/pagination.py`` module contains parts of the WebHelpers library,
+   which is distributed under the following license»* — y a continuación
+   **BSD-3-Clause** completa (Lawrence Journal-World).
+
+🥇 **La frase exacta es «contains PARTS of» y «PORTIONS of WebHelpers covered by
+the following license». No es que ese fichero sea BSD: es que PARTE de ese
+fichero lo es.** Así que la corrección del `pase 52` —*la unidad es el
+directorio*— **se queda corta por un eje, igual que la del `pase 51` se quedó
+corta por un eje.** 📌 **Tres pases seguidos encontrando la granularidad
+anterior demasiado gruesa por exactamente un nivel no es una casualidad: es una
+regresión, y ahora se puede nombrar su final. El descenso termina cuando la
+concesión nombra BYTES, y «portions of» ya está a un paso.** La regla operativa
+para la flota, en una línea: **ningún veredicto escalar describe un repo cuyo
+fichero de licencia contenga la palabra `portions`, `parts of` o `contains`.**
+
+### El canal, re-probado y no supuesto
+
+| Canal | Qué contestó |
+|---|---|
+| `gh api search/repositories` | 🟢 funciona, incluido `repo:` |
+| `raw.githubusercontent.com` | 🟢 **200** en 11 de 18 rutas probadas |
+| `git ls-remote` por código de salida | 🟢 **10 de 10 vivas**, control negativo falso `rc=128` |
+| `gh api repos/<tercero>` | 🔴 **403** fuera de `gmilano/*` (**16.ª vez**) |
+| **hosts normativos primarios** | 🔴 **5 de 5 RECHAZADOS por política de red** |
+
+🔴 **Los cinco rechazos, nombrados**: `www.law.cornell.edu` (la regla de Ohio),
+`www.gesetze-im-internet.de` (§ 111a EnWG), `www.ofgem.gov.uk` (la API del Data
+Portal), `www.aer.gov.au` (el informe anual) y `dadosabertos.aneel.gov.br` (el
+dataset DEC/FEC). **Ninguno reintentado, nada parafraseado de memoria, así que
+NINGÚN texto legal primario entró en este pase.** `P5` **CONFIRMADA, 26.º pase
+consecutivo.** Y uno más, que es nuevo y duele distinto: **`zenodo.org` también
+rechazado**, así que **el DOI de `blinkrate` no se pudo verificar** — la fila se
+publica con el `README` leído por bytes y el DOI marcado como **no
+establecido**.
+
+### 🥇 El cuerpo de 14 bytes, ya constante reproducible
+
+El `pase 52` dejó escrito que `raw` sirve un cuerpo de **14 B** que dice
+`404: Not Found`. Este pase lo midió **7 veces** en 7 repos distintos y las 7
+dieron el **mismo digesto**: `sha256₁₂ d5558cd419c8`. 📌 **Deja de ser una
+anécdota y pasa a ser un control: cualquier lectura cuyo digesto sea
+`d5558cd419c8` es una ausencia, sea cual sea el código HTTP que la acompañe.**
+Es la deuda 8 del `pase 52` —*la evidencia mínima es el PAR (código,
+digesto)*— convertida en una constante que se puede comparar.
+
+### El dato que esta KB tenía caducado, y lo que resultó al mirarlo (`G52-9`)
+
+El `pase 52` descubrió que la **REN 1.174** modificó la **REN 1.000/2021** el
+**2026-10-27** sin que ningún pase lo viera, y lo dejó como deuda publicada. Lo
+medido ahora:
+
+- La REN 1.174 se firmó el **2026-10-27** y se publicó en el DOU el
+  **2026-11-04**. Su objeto es **la apertura del mercado libre a los
+  consumidores del Grupo A**, y los artículos que altera de la REN 1.000 son
+  **142, 166, 166-A, 167 a 167-C, 170 y el Anexo IV** (según texto consolidado
+  comercial; ⚠️ **ANEEL no fue alcanzable, así que la lista NO está verificada
+  contra fuente primaria**).
+- Las citas **sustantivas** de `REN 1.000` en este KB son el **art. 67**
+  (`STANDING`, 5 días hábiles), el **§ 9º** y el artículo de **rectificación de
+  datos**. **Ninguno está en la lista de alterados.**
+
+🔴 **`P9` REFUTADA: cero citas tocadas.** Pero la lección no es «los datos
+estaban bien»:
+
+🥇 **La alarma estaba sin apuntar.** Una modificación normativa es **de ámbito
+ARTICULAR**, y la alarma del `pase 52` era **de ámbito NORMA** («la REN 1.000 fue
+modificada»). Una alarma de grano más grueso que el objeto que vigila **sólo
+puede producir falsos positivos**. 📌 **Y es el mismo defecto de tipo que esta
+KB ya había nombrado tres veces: un ESCALAR sobre una derogación PARCIAL. Cuarta
+aparición, ahora en el instrumento de vigilancia y no en el dato vigilado.**
+
+🔴 **Y la deuda se reabre un nivel más abajo, porque la 1.174 YA NO ES LA
+ÚLTIMA:** la **Resolução ANEEL nº 1.181, de 2026-12-02**, también modifica la
+REN 1.000/2021 (créditos de PIS/PASEP y COFINS tras la reforma tributaria).
+**El `pase 52` midió «la última modificación» y dieciséis días después ya había
+otra.** 🥇 **«Modificado por X» no es sólo un escalar sobre una derogación
+parcial: es una INSTANTÁNEA. La modificación más reciente en el momento de medir
+no es la modificación más reciente.** La única forma correcta de citar una norma
+viva en esta KB es **(norma, artículo, fecha de consulta)**, y ninguna de las
+filas actuales lo hace.
+
+---
+
 ## 2026-12-18 — pase 52 (**el canal vuelve a decir «no indexado» donde `raw` sirve 200, y esta vez el fichero invisible es la LEY ENTERA; y los cuatro espejos que el `pase 51` midió convergiendo byte a byte resultan NO SER INTERCAMBIABLES: sólo uno de cuatro lleva el EnWG**)
 
 ### 🥇🥇🥇 Tercera reproducción de «indexado ≠ presente», y la pieza invisible es la norma

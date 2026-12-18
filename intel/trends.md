@@ -8,6 +8,164 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T396 — El deber de publicar se cumple publicando un número cuya regla de recuento es discrecional del obligado, y ya hay código que mide cuánto vale esa discreción
+
+**Signal strength: ★★★★★ · Timeline: ahora · Regiones: NA (medido en código) + APAC (admitido por el regulador)**
+
+`ASM-21/blinkrate` (Apache-2.0, empujado 2026-12-15) mide sobre EIA Form 861 que
+**el espacio de valores nacionales defendibles del SAIDI estadounidense de UN
+año abarca 14,32x** combinando dos elecciones que nunca acompañan a la cifra
+publicada: el umbral de *major event day* de IEEE 1366 y la regla de promediado.
+Cuál de **las dos series que publica la EIA** se use para rankear **mueve la
+mitad del campo de grandes utilities entre cuartiles**.
+
+En la misma ventana temporal y sin relación entre ambos, el **AER** australiano
+explica una caída de reclamaciones como *«a correction in Origin Energy's
+recording and reporting of complaints»*.
+
+🥇 **El mecanismo, ya nombrable: un deber de PUBLICAR sin un deber paralelo de
+PUBLICAR EL CRITERIO produce una serie que no es comparable ni entre obligados
+ni consigo misma en el tiempo.** El deber se cumple al 100 % y el dato no
+sostiene ninguna decisión.
+
+**Acción:** en toda propuesta de reporting regulatorio, el entregable que se
+vende no es el panel sino **el libro de reglas de recuento versionado**. El panel
+lo tiene ya cualquiera; el criterio no lo tiene nadie, y un regulador acaba de
+escribir que lo echa en falta.
+
+---
+
+## T397 — En un deber de PUBLICACIÓN el software abierto vive del lado del LECTOR, no del obligado
+
+**Signal strength: ★★★★★ · Timeline: ahora · Regiones: LATAM (6 de 7 bases) + EMEA (1)**
+
+Medido en la puerta nº 26 con el canal atestado: **14 de 14 filas reales son del
+lado lector** (raspadores, ETL, normalizadores, paneles, un servidor MCP y un
+auditor del criterio). Las tres consultas del lado publicador
+—`utility complaints register regulatory reporting`,
+`electricity complaints quarterly report generator`,
+`regulatory reporting utility complaints submission`— devuelven **0, 0 y 0**.
+
+🥇 **Es la primera de 26 puertas en que el mercado abierto está en el ACREEDOR
+del deber y no en el deudor.** La razón es económica y no técnica: el obligado
+cumple remitiendo un fichero y no tiene incentivo a publicar la herramienta; el
+lector necesita comparar y no tiene el dato normalizado, así que lo construye.
+
+**Acción:** al entrar en un plano nuevo, **buscar primero del lado de quien
+consume el deber**. Si el deber produce un artefacto público, la oferta abierta
+estará ahí, y las consultas del lado del obligado devolverán cero aunque el
+mercado exista.
+
+---
+
+## T398 — La unidad de licenciamiento desciende un nivel por pase, y el descenso termina en el FRAGMENTO
+
+**Signal strength: ★★★★☆ · Timeline: ahora · Región: Global**
+
+Tres pases consecutivos han encontrado la granularidad anterior demasiado gruesa
+por exactamente un nivel: `pase 51` el par *(repo, uso)*; `pase 52` el par
+*(directorio, uso)* con `chatwoot`; `pase 53` **el fichero**, con `ckan/ckan`
+nombrando `ckan/lib/pagination.py` como BSD-3 dentro de una concesión AGPL.
+
+🥇 **Y el propio CKAN enseña el escalón siguiente y último: la frase es
+«contains PARTS of» y «PORTIONS of WebHelpers».** No es que el fichero sea BSD:
+es que **parte del fichero** lo es. El descenso termina cuando la concesión
+nombra bytes.
+
+**Acción:** regla operativa, sin excepciones — **ningún veredicto escalar
+describe un repo cuyo fichero de licencia contenga `portions`, `parts of` o
+`contains`.** Y toda fila de esta flota cita `licencia | ruta | bytes | sha256₁₂`.
+
+---
+
+## T399 — La concesión puede recaer sobre el DERECHO DE BASE DE DATOS, y entonces la frontera copyleft va por el DATASET DE SALIDA
+
+**Signal strength: ★★★★☆ · Timeline: ahora · Región: LATAM (medido) / EMEA (jurisdicción)**
+
+Causa nº 8 de la sonda de licencias: **`DATABASE_RIGHT`**.
+`victorfreiredeveloper/tarifas-aneel-odbl` sirve 25.278 B de **ODbL-1.0**, cuyo
+preámbulo distingue expresamente el copyright de los *«specific rights that
+cover databases»* del derecho europeo.
+
+🥇 **El share-alike de la ODbL no contamina el código: contamina la BASE
+DERIVADA.** En 26 puertas esta KB había aprendido a dibujar la frontera copyleft
+por el binario y por el proceso. **Ninguna de las dos sirve aquí**, y es
+precisamente el plano donde el entregable *es* un dataset.
+
+**Acción:** en cualquier ingesta de dato abierto, publicar **dos veredictos por
+fila**: `code_licence` y `data_terms`. Son cosas distintas y en este plano
+divergen.
+
+---
+
+## T400 — La suciedad de un token no se transfiere entre canales, pero su NIVEL puede coincidir por causas distintas
+
+**Signal strength: ★★★★☆ · Timeline: ahora · Región: Global**
+
+El `pase 53` selló que `DEC` y `FEC` serían los tokens más sucios del plano y
+acertó —**0/10 de precisión los dos**, con `total_count` de **566.102** y
+**17.525**— pero **el mecanismo predicho era falso**. La colisión medida antes de
+sellar era de **prosa castellana** (*DEClara*, *especíFICo*); la colisión real
+del canal es de **inglés de software**: *deck*, *decimal*, *decompile*, y sobre
+todo **Forward Error Correction**.
+
+🥇 **Acertar el nivel sin acertar la causa es indistinguible del azar si no se
+leen las filas.** La deuda 5 de `automotive` —*leer la fila de cabecera de toda
+búsqueda ordenada por estrellas*— deja de ser higiene y pasa a ser **criterio de
+validez de la predicción**.
+
+**Acción:** ninguna afirmación de suciedad se publica sin la tabla de precisión
+fila a fila que la sostiene.
+
+---
+
+## T401 — El compuesto «acrónimo + sustantivo llano» es el canal más limpio medido en esta casa; el acrónimo solo, el más sucio
+
+**Signal strength: ★★★★★ · Timeline: ahora · Región: Global**
+
+Medido en el mismo barrido, sin predecirlo:
+
+| Consulta | `total_count` | Precisión |
+|---|---|---|
+| `DEC` | **566.102** | **0/10** |
+| `SAIDI report` | **2** | 🥇 **2/2 = 100 %** |
+
+El compuesto **no diluye** la colisión del acrónimo: **la elimina**, porque
+*deck*, *decimal* y *forward error correction* no van seguidos de *report*. Y las
+dos filas que devolvió son las dos mejores del plano en sus regiones
+(`ASM-21/blinkrate` en NA, `madhuragamage/leco-performance-standards` en APAC),
+ninguna de las cuales apareció en ninguna otra consulta.
+
+**Acción:** para todo acrónimo sectorial, **probar siempre el compuesto con el
+sustantivo del deber** (`report`, `register`, `statement`, `filing`) antes de
+declarar un cero. Un cero medido sólo sobre el acrónimo no es un cero.
+
+---
+
+## T402 — «Modificado por X» no es sólo un escalar sobre una derogación parcial: es una INSTANTÁNEA
+
+**Signal strength: ★★★★☆ · Timeline: ahora · Región: LATAM**
+
+El `pase 52` descubrió que la **REN 1.174** (2026-10-27) modificó la **REN
+1.000/2021** sin que ningún pase lo viera, y lo dejó como deuda publicada
+(`G52-9`). Medido ahora: la 1.174 altera los **arts. 142, 166, 166-A, 167 a
+167-C, 170 y el Anexo IV**, sobre apertura del mercado libre al Grupo A —
+**ninguno de los artículos que este KB cita** (67, § 9º, rectificación de datos).
+**Cero citas tocadas.**
+
+🔴 Pero **dieciséis días después de la 1.174 llegó la Resolução 1.181
+(2026-12-02)**, que también modifica la REN 1.000. 🥇 **La modificación más
+reciente en el momento de medir no es la modificación más reciente.** Y la alarma
+del `pase 52` era **de ámbito NORMA** mientras su objeto es **de ámbito
+ARTÍCULO**: una alarma más gruesa que lo que vigila sólo puede dar falsos
+positivos. **Cuarta aparición del mismo defecto de tipo —un escalar sobre una
+realidad particionada— ahora en el instrumento y no en el dato.**
+
+**Acción:** toda cita normativa viva de esta KB pasa a ser el triple
+**(norma, artículo, fecha de consulta)**. Hoy ninguna fila lo cumple.
+
+---
+
 ## T390 — Cuando el deber es de PROTECCIÓN AL CONSUMIDOR, la frase entrecomillada devuelve el corpus administrativo indio, no el del sector
 
 **Segunda reproducción consecutiva, y una reproducción vale más que el hallazgo.**

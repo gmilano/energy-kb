@@ -11,6 +11,137 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 53 (2026-12-18) — puerta nº 26: **el deber de PUBLICAR la estadística existe en las cuatro regiones, y TODO el software del plano está del lado de QUIEN LA LEE; del lado del obligado hay exactamente CERO**
+
+**Plano:** la **puerta nº 26** — *el deber de publicar la estadística del propio
+incumplimiento*. Lo nombró la nominación nº 4 del `pase 52` y se toma tal cual.
+En 25 puertas el obligado tuvo que conectar, ensayar, certificar, inscribir,
+actualizar, rectificar, conservar, borrar, probar y contestar. **Ésta es la
+primera cuyo entregable natural es un dataset abierto dirigido a nadie en
+particular.**
+
+🔴 **Deslinde obligatorio.** Esto **no** es el plano del `pase 26` (2026-12-01,
+*continuidad del suministro*), que midió el **indicador** (SAIDI/SAIFI/CAIDI,
+DEC/FEC), la **restauración** (FLISR) y la **penalización**. Aquél preguntó
+*«¿cuánto se interrumpió y quién paga?»*. Éste pregunta **«¿está obligado a
+PUBLICARLO, dónde, cada cuánto, y qué pasa si no?»** — el deber de publicación,
+no la métrica publicada.
+
+🥇 **Virginidad DEMOSTRADA, no declarada** (primera vez en esta casa): las tres
+únicas apariciones del vocabulario del plano en el corpus previo
+—`Beschwerdestatistik`, `complaints report`, `indicadores de qualidade`, **1
+cada una**— están **las tres en `intel/market.md:12608-12609`**, que es la
+nominación del `pase 52` que propuso este plano. El vocabulario entró al corpus
+**con la propuesta y no antes**. Cero del plano: `CEER`, `Guaranteed Standards`,
+`Standards of Performance`, `quality of supply`, `Versorgungsunterbrechung`,
+`DMIC`, `Qualitätselement`, `Benchmarking Report`.
+
+### 🥇🥇🥇 El hallazgo del plano: el deber se cumple publicando un número cuya REGLA DE RECUENTO es discrecional del obligado — y ya hay quien midió cuánto vale esa discreción
+
+`ASM-21/blinkrate` (**Apache-2.0**, `LICENSE` **11.945 B** `sha256₁₂
+9ec816f5d8f6`, rama `main`, **0 ★**, empujado **2026-12-15**) pregunta, literal:
+*«How much of a US utility's reported SAIDI is the measurement rule rather than
+the grid?»*. Lo que mide, citado de su `README.md` (**15.517 B**, `sha256₁₂
+dedc600eedd3`):
+
+| Elección de medición | Cuánto mueve el resultado |
+|---|---|
+| Cuál de **las dos series SAIDI que publica la EIA** se usa para rankear | mueve **la mitad del campo de grandes utilities entre cuartiles**, y sobrevive a comparar utilities de exposición a tormenta parecida |
+| Cómo se **promedia** la cifra nacional (6 reglas defendibles) | **2,07x** |
+| El umbral de *major event day* de **IEEE 1366** (1–15 días/año) | **3,16x** bajo el modelo log-normal de la propia IEEE 1366 · **1,52x** bajo Laplace |
+| Barrido ancho de `beta` 1,5–3,5 | 37 → 287 min/año = **7,66x** |
+| 🔴 **Umbral + promediado a la vez** | **el espacio de valores nacionales defendibles de UN año abarca 14,32x** |
+
+Y dos notas que valen tanto como las cifras: el 2,5σ de IEEE 1366 *«was chosen by
+an IEEE working group comparing alternatives on donated utility data against
+qualitative criteria, not derived from any reliability outcome»*; y con datos
+diarios de dos utilities recuperados de archivos públicos **la log-normalidad
+FALLA en las dos**, o sea que el propio modelo que fija el umbral no describe
+los datos a los que se aplica.
+
+🥇🥇🥇 **Y el regulador lo admite por escrito, en otra región.** El *Annual
+retail markets report 2025-26* del **AER australiano** explica una bajada de
+reclamaciones así: *«the decrease in complaints is largely due to a correction
+in Origin Energy's recording and reporting of complaints»* — **la estadística
+nacional se movió porque UN obligado cambió su forma de contar, no porque el
+servicio cambiara**. Y el mismo AER declara que *«intends to compare retailer
+complaints data with complaints data from energy ombudsman schemes»* y que
+**sigue «liaising with energy ombudsman schemes on how to do that consistently
+across jurisdictions»**: el regulador dice, en su propio informe, que sus dos
+series publicadas **todavía no son comparables**.
+
+📌 **La consecuencia para esta KB es incómoda y hay que escribirla:** la
+nominación nº 2 del `pase 52` —*toda cuenta lleva su criterio de individuación
+en el mismo sobre*— se adoptó aquí como **higiene metodológica propia**. Este
+pase mide que **es el defecto regulatorio del plano entero**. Lo que esta casa
+se exige a sí misma, cuatro reguladores no se lo exigen a sus obligados.
+
+### La capa agéntica del DEBER: cero, en los tres ejes, con canal atestado
+
+| Eje (`T384`) | Consulta | `total_count` | Veredicto |
+|---|---|---|---|
+| frase entrecomillada | `"complaints statistics" energy agent` | **0** | no existe |
+| AND de palabras | `regulator complaints report agent LLM energy` | **0** | no existe |
+| fragmento de símbolo | `publish_complaints_statistics` | **1** | y es de **Razorpay**, pagos, no energía |
+
+**Canal atestado en el mismo barrido** (no es fallo de canal): `aneel dados
+abertos` **30** · `ofgem data` **14** · `DEC` **566.102**. `P1` **CONFIRMADA**.
+
+### Y la pregunta inversa, que es la que decide el mercado: ¿existe el artefacto DEL OBLIGADO?
+
+| Consulta (lado publicador) | `total_count` |
+|---|---|
+| `utility complaints register regulatory reporting` | **0** |
+| `electricity complaints quarterly report generator` | **0** |
+| `regulatory reporting utility complaints submission` | **0** |
+
+🥇 **`P2` CONFIRMADA y es el resultado estructural de la puerta nº 26: de las 14
+filas reales del plano, CERO son del obligado. El 100 % consume la estadística
+ya publicada.** Es la primera puerta de 26 en que **el mercado abierto está en el
+ACREEDOR del deber y no en el deudor** — la clase que el sobre nombró como *«la
+que no está en mi lista»*, y acertó.
+
+### Las filas reales del plano — 7 agentes/herramientas, licencia leída POR BYTES
+
+Rama por defecto pedida a `search/repositories` **antes** de leer un solo byte
+(deuda 8). Liveness por `git ls-remote` **por código de salida** (deuda 7):
+**10 de 10 vivas**, control negativo falso `rc=128` en el mismo barrido.
+🔧 Cada fila cita **RUTA**, por la nominación nº 1 del `pase 52`.
+
+| Agente / herramienta | Repo | ★ | Rama | Campo API | **Licencia por bytes (ruta · bytes · `sha256₁₂`)** | Lado | Qué hace |
+|---|---|---|---|---|---|---|---|
+| MCP sobre la estadística publicada | [`pipeworx-io/mcp-ofgem`](https://github.com/pipeworx-io/mcp-ofgem) | 0 | `main` | MIT | 🟢 **MIT** · `LICENSE` · **1.070 B** · `42501667035e` | **lector** | Servidor **MCP sin credenciales** sobre el Data Portal de Ofgem: `ofgem_datasets` (catálogo de ~190 datasets), `ofgem_price_cap`, `ofgem_dataset_rows`. Cubre explícitamente *«debt and customer service»* |
+| auditor de la regla de recuento | [`ASM-21/blinkrate`](https://github.com/ASM-21/blinkrate) | 0 | `main` | Apache-2.0 | 🟢 **Apache-2.0** · `LICENSE` · **11.945 B** · `9ec816f5d8f6` | **lector** | Mide cuánto del SAIDI publicado de una utility estadounidense es la **regla de medición** y no la red: **14,32x** de rango nacional defendible en un año (EIA Form 861) |
+| vigilancia de estándares de desempeño | [`madhuragamage/leco-performance-standards`](https://github.com/madhuragamage/leco-performance-standards) | 0 | `main` | NONE | 🔴 **sin fichero** · `LICENSE` **404** (cuerpo de **14 B** `d5558cd419c8`) | **lector** | Seguimiento de LECO (**Sri Lanka**) contra las *Distribution Performance Standards*: calidad comercial (SLA, **compensación**, informes LISS) y de suministro (SAIDI/SAIFI/EENS) |
+| normalizador de dato abierto | [`Quantilica/aneel-fetcher`](https://github.com/Quantilica/aneel-fetcher) | 0 | `main` | MIT | 🟢 **MIT** · `LICENSE` · **1.067 B** · `81dfe0b57f47` | **lector** | Colector y conversor a Lake Hive de los datos abertos de ANEEL |
+| RAG citado sobre la norma | [`Bbvmex/aneel-regulatory-rag`](https://github.com/Bbvmex/aneel-regulatory-rag) | 1 | `main` | NONE | 🔴 **sin concesión publicada** | **lector** | Q&A **con cita** sobre la regulación eléctrica brasileña (REN 1.000/2021); su PR #9 actualiza el corpus a la versión **2026-10-27 (REN 1.174)** |
+| acervo buscable de normas + dato abierto | [`Janderson-eng/seb-normas`](https://github.com/Janderson-eng/seb-normas) | 1 | `main` | 🔴 `NOASSERTION` | 🟢 **MIT + apéndice de alcance** · `LICENSE` · **1.258 B** · `1383f43990d6` | **lector** | Acervo pesquisável de normas y datos abiertos del Setor Elétrico Brasileiro |
+| analítica de fiabilidad + satisfacción | [`jumma786/dno-network-reliability-analytics`](https://github.com/jumma786/dno-network-reliability-analytics) | 0 | 🔴 `master` | NONE | 🔴 **sin fichero** · `LICENSE` **404** · 14 B `d5558cd419c8` | **lector** | Fiabilidad de la red de distribución GB **y satisfacción de cliente** por DNO |
+
+**Siete filas reales, y se dicen siete.** No hay relleno: las otras siete
+direcciones del barrido (`dadosaneel`, `api_aneel`, `dicionarioAneel…`,
+`tarifas-aneel-odbl`, `OfgemDNOdataX`, `ha-aneel-tarifa`, `wattcerto/dados`)
+están en `repos/foundations.md` por ser **bases de datos o pipelines**, no
+agentes, y se catalogan allí para no contarlas dos veces.
+
+### 🔧 Corrección del instrumento ANTES del corpus (deuda 9), y esta vez el instrumento era el censo de virginidad
+
+El censo por subcadena daba `DEC` **1.937**, `FEC` **1.003**, `DIC` **2.175**,
+`FIC` **4.594**, `ENS` **2.857**. **Ninguna es una cita**: son subcadenas de
+prosa castellana (*DEClara*, *especíFICo*, *DICiembre*, *ENSayo*). Con frontera
+de palabra: `DEC` **23** · `FEC` **16** · `DIC` **0** · `FIC` **0** · `DMIC`
+**0** · `ENS` **3** · `AIDI` **0**.
+
+🥇 **La ley de colisión de acrónimos que esta flota midió en el canal de
+búsqueda se reproduce DENTRO DEL PROPIO CORPUS, y ahí es peor, porque un corpus
+en castellano no tiene el inglés administrativo que la diluye. Todo censo de
+virginidad de un acrónimo de ≤4 letras hecho sin `-w` está sobreestimado por dos
+órdenes de magnitud.** Es una deuda que apunta hacia atrás, no hacia adelante:
+**los censos de pases anteriores sobre acrónimos cortos hay que releerlos con
+esta corrección antes de citarlos.**
+
+---
+
 ## Pase 52 (2026-12-18) — reclamaciones: **la capa agéntica del DEBER existe, son 25 repos, y ni uno es de energía; el techo de estrellas del plano entero es 1 ★**
 
 **Plano:** la **puerta nº 25** — el deber de *atender la reclamación del cliente
