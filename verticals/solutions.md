@@ -10,6 +10,57 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 59 (2026-12-18) — puerta nº 32: **la plataforma del sector dice `bearer` 43 veces y `voucher` NINGUNA — y sus 43 son la cabecera HTTP, exactamente la colisión que el censo de control había medido antes de buscar**
+
+**Plataformas reales, re-verificadas hoy por rama y por bytes** (no son agentes: son
+sistemas que se personalizan y sobre los que se pone IA encima). La pregunta de esta
+puerta a cada una: **¿sabe si un VALE AL PORTADOR fue canjeado?**
+
+| Plataforma | Qué es | Licencia leída por bytes | Rama | ¿Sabe del CANJE de un vale? |
+|---|---|---|---|---|
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | La ERP/CRM del sector offgrid | **MIT**, `LICENSE`, 1.076 B, `220c78efbfee` | `main` | 🔴🔴 **No, y de un modo que engaña.** Índice de `search/code`: **`voucher` 0 · `redemption` 0 · `redeem` 1** · `reconcil` 6 · `settlement` 9 — pero **`bearer` 43** y `token` 491 |
+| [`odoo/odoo`](https://github.com/odoo/odoo) | ERP generalista; el patrón de referencia de esta serie | **MIT**, `LICENSE`, 43.529 B, `abc09dad5f84` | 🔴 **`20.0`** | 🥇 **Sí, el ciclo entero:** `voucher` **124** · `redeem` **78** · `redemption` **18** · `expiry` **663** · `reconcil` **544** · `settlement` 245 |
+
+### 🥇🥇🥇 La trampa, y es la razón por la que el censo de control se corre ANTES de buscar
+
+Un vistazo a `bearer` **43** en la plataforma del sector diría *«sí conoce el
+instrumento al portador»*. **Es falso: son cabeceras de autenticación HTTP**, el
+mismo homógrafo que el censo de control de este pase había encontrado como **única
+aparición histórica de `bearer` en toda esta KB** (`#382`).
+
+📌 **El censo se hizo para saber si el plano estaba virgen y acabó prediciendo el
+falso positivo que iba a encontrar dentro del producto.** 🥇 **Lección trasladable:
+el vocabulario que colisiona en tu corpus colisiona también en el código que vas a
+auditar — el censo no es sólo una comprobación de virginidad, es una LISTA DE
+FALSOS POSITIVOS ESPERADOS.**
+
+### 🥇🥇 La inversión del `pase 58` se reproduce, en la misma dirección y con otra palabra
+
+| Pase | Pregunta | Plataforma del sector | ERP generalista |
+|---|---|---|---|
+| `pase 58` | ¿de quién era el dinero? | `tariff` 257 · **`subsidy` 0 · `voucher` 0** | `agency` 245 · `voucher` 124 · `subsidy` 12 |
+| **`pase 59`** | **¿se canjeó el vale?** | **`voucher` 0 · `redemption` 0** · `bearer` 43 (falso) | **`voucher` 124 · `redeem` 78 · `redemption` 18** |
+
+🥇 **Dos puertas consecutivas, el mismo veredicto: la plataforma energética conoce
+LA ENERGÍA y el ERP generalista conoce EL DINERO.** Y la consecuencia de entrega ya
+no es una hipótesis: **la capa de conciliación de este plano no va dentro de la
+plataforma del sector.** Va en el ERP, o en un libro mayor aparte, con la
+plataforma energética aportando únicamente la identidad del punto de suministro.
+
+⚠️ **Lo que sigue sin resolverse, y se nombra:** `odoo/odoo` tiene el ciclo de
+canje **y no conoce ni el kWh ni el token STS**; `micropowermanager` conoce el kWh
+**y no conoce el canje**. **Ninguna de las dos resuelve la puerta sola, y la costura
+entre ambas es exactamente la Receta 238.**
+
+### 🔧 Y una advertencia sobre el método de esta misma tabla
+
+Los recuentos de arriba son del **índice de `search/code`**, no del árbol. El
+`pase 58` dejó probado que *«0 ficheros indexados» ≠ «0 ficheros»*. **Para
+`voucher` 0 en `micropowermanager` eso significa: está establecido que el índice no
+lo tiene, NO que el árbol no lo tenga.** 📌 Para un entregable de cliente la
+diferencia importa y se resuelve clonando, no consultando — **y este pase no clonó
+la plataforma, así que el veredicto queda en ese grado** (`G59-6`).
+
 ## Pase 58 (2026-12-18) — puerta nº 31: **la plataforma del sector modela el PRECIO 257 veces y al PAGADOR ninguna; el ERP generalista, al revés**
 
 **Plataformas reales, re-verificadas hoy por rama y por bytes** (no son agentes:

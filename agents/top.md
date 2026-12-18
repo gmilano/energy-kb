@@ -11,6 +11,93 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 59 (2026-12-18) — puerta nº 32: **el plano no tiene agentes, y el único sistema multiagente que aparece es el MISMO inembarcable del pase anterior**
+
+**Plano:** la **puerta nº 32** — *la RECONCILIACIÓN DEL VALE AL PORTADOR*. Nominación
+nº 3 del `pase 58`, heredada literalmente.
+**Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase59.md`,
+**5.631 B**, `sha256₁₂ 6e23be7ad7b2`.
+
+**Toda fila de abajo:** liveness por **`git ls-remote` según código de salida y
+publicando el número de refs** — **22 de 22 vivas (rc=0)**, más **2 controles
+negativos rc=128** en el mismo barrido. `default_branch` medido con **`--symref`
+ANTES del primer byte** (deuda 8). Licencia **leída en bytes** en
+`raw.githubusercontent.com`, con **bytes y digest** (deuda 4 de `automotive`).
+
+### 🔴 El resultado más importante de esta sección es una AUSENCIA, y se publica como tal
+
+**No hay agentes en este plano.** De 22 direcciones vivas verificadas, **ninguna es
+un agente ni tooling agéntico del canje**. La única pieza multiagente que devolvió
+el canal es **`Kealu-Labs/kealu-benefits-navigator`** — **la misma que el `pase 58`
+ya catalogó como inembarcable** (licencia propietaria completa de 18.847 B, uso no
+comercial, patente *pending*). Reaparece hoy bajo el token `LIHEAP`.
+
+🥇 **Es la primera REPRODUCCIÓN de una fila inembarcable en dos planos consecutivos
+de esta KB, y dice algo de mercado, no de canal:** el único que ha construido un
+agente sobre ayudas energéticas lo ha cerrado, y lo ha cerrado dos veces seguidas
+en los dos planos adyacentes. 📌 **Cuando la misma pieza cerrada es la respuesta a
+dos preguntas distintas, el hueco no es de software: es de licencia.**
+
+**Lo que se buscó y devolvió cero en función** (se publica para que el cero sea
+información y no silencio): `voucher redemption energy` → **0**, `paypoint
+redemption` → **0**, `meal voucher redemption merchant` → **0**, `benefit
+redemption platform government` → **1 y fuera de plano**.
+
+### Las 22 filas vivas, ordenadas por cercanía a la función (ninguna es un agente)
+
+| # | Repo | Licencia leída en bytes | Rama | ¿Toca el EVENTO DE CANJE? | ¿Agéntico? |
+|---|---|---|---|---|---|
+| 1 | [`Esh07/iGSE-Energy-Management-System`](https://github.com/Esh07/iGSE-Energy-Management-System) | **MIT**, `LICENSE`, 1.060 B, `46e12e5cdd80` | `main` (4 refs) | 🥇 **SÍ, y es la única** — **EVC (*Energy Voucher Code*)** por QR contra el contador | No |
+| 2 | [`Sammy949/reliefvault`](https://github.com/Sammy949/reliefvault) | **MIT**, `LICENSE`, 1.427 B, `790bb5ebb399` | `main` (3 refs) | 🥇 **SÍ, en otro sector** — canje y liquidación **atómicos** | No |
+| 3 | [`ojassurana/cdc-voucher-bot`](https://github.com/ojassurana/cdc-voucher-bot) | **MIT**, `LICENSE`, 1.068 B, `cb0f79131fb5` | `main` (3 refs) | ⚠️ **Mecanismo sí, sector no** — vale público al portador en mostrador (Singapur) | No |
+| 4 | [`clodhub/voucher-codes`](https://github.com/clodhub/voucher-codes) | **Apache-2.0**, 🔴 `LICENCE` (grafía británica), 11.358 B, `cfc7749b96f6` | `main` (6 refs) | ⚠️ **Sólo la pieza del código al portador** | No |
+| 5 | [`Benkhelifafarouk/TADAMOUN-FAWTIR`](https://github.com/Benkhelifafarouk/TADAMOUN-FAWTIR) | 🥇 **MIT + recorte REGULATORIO**, `LICENSE`, 1.386 B, `708ebc8fe476` (API: `NOASSERTION`) | `main` (6 refs) | ⚠️ Ayuda a factura, no canje | No |
+| 6 | [`ITMOSOFT/laravel-gift-cards`](https://github.com/ITMOSOFT/laravel-gift-cards) | 🔴 **MIT TRUNCADA**, `LICENSE`, **668 B** (bajo banda), `08baf9e5a763` | `main` (7 refs) | ⚠️ Emisión/canje/libro mayor, fuera de sector | No |
+| 7 | [`Mitul-Dial/Bill-Wakeel`](https://github.com/Mitul-Dial/Bill-Wakeel) | **MIT**, `LICENSE`, 1.067 B, `2723be6604e2` | `main` (3 refs) | No — investiga la factura | No |
+| 8 | [`jloosli/fuel`](https://github.com/jloosli/fuel) | **MIT**, `LICENSE`, 1.078 B, `54962fcc8c73` | `master` (3 refs) | ⚠️ *Fuel Vouchers*, sin README de función | No |
+| 9 | [`PinkyJie/eleven-voucher`](https://github.com/PinkyJie/eleven-voucher) | **MIT**, `LICENSE`, 1.066 B, `7fad7900de25` | `master` (**88 refs**) | ⚠️ Vale de combustible de retail (7-Eleven AU) | No |
+| 10 | [`iwtglobal/voucher-inventory-reconciliation`](https://github.com/iwtglobal/voucher-inventory-reconciliation) | **MIT**, `LICENSE`, 1.078 B, `77fc20e17ee8` | `main` (3 refs) | 🔴 **NO: no contiene software** (ver §siguiente) | No |
+| 11 | [`iwtglobal/electronic-voucher-distribution-system`](https://github.com/iwtglobal/electronic-voucher-distribution-system) | **MIT**, `LICENSE`, 1.078 B, **`77fc20e17ee8` — byte-idéntica a la nº 10** | `master` (3 refs) | 🔴 **NO: no contiene software** | No |
+| 12 | [`drscript/zesco-units-calculator`](https://github.com/drscript/zesco-units-calculator) | **sin fichero** (7 sondas en `main`) | `main` (3 refs) | No — bandas tarifarias de prepago (Zambia) | No |
+| 13 | [`Cephasb/FuelVoucher`](https://github.com/Cephasb/FuelVoucher) | **sin fichero** (5 sondas en `master`) | `master` (3 refs) | ⚠️ API REST de vales de combustible | No |
+| 14 | [`cheeaun/sg60-cdc-vouchers-locations-changelog`](https://github.com/cheeaun/sg60-cdc-vouchers-locations-changelog) | **sin fichero** (5 sondas en `main`) | `main` (3 refs) | ⚠️ **Dónde se puede canjear**, no si se canjeó | No |
+| 15 | [`Kaiden-13D/energy_voucher`](https://github.com/Kaiden-13D/energy_voucher) | **sin fichero** (7 sondas en `main`) | `main` (3 refs) | ❓ **Sin descripción: función NO ESTABLECIDA** | ❓ |
+| 16 | [`olabeann/energy-voucher-2026`](https://github.com/olabeann/energy-voucher-2026) | **sin fichero** (7 sondas en `master`) | `master` (3 refs) | ❓ **Sin descripción: función NO ESTABLECIDA** | ❓ |
+| 17 | [`qa921/mined-t322-v2-voucher-ui`](https://github.com/qa921/mined-t322-v2-voucher-ui) | **sin fichero** (7 sondas en `main`) | `main` (3 refs) | 🔴 Se **autodeclara** *fixture* sintético | No |
+| 18 | [`BradyD11/sunpath`](https://github.com/BradyD11/sunpath) | **sin fichero** (7 sondas en `main`) | `main` (3 refs) | No — elegibilidad (Arizona) | No |
+| 19 | [`aliustunyer/Anonymized-Utility-Bill-Support-Platform`](https://github.com/aliustunyer/Anonymized-Utility-Bill-Support-Platform) | **sin fichero** (7 sondas en `main`) | `main` (3 refs) | No — apoyo a factura | No |
+| 20 | [`farhan85azad/utility-aid-finder`](https://github.com/farhan85azad/utility-aid-finder) | **sin fichero** (7 sondas en `main`) | `main` (3 refs) | No — buscador de programas | No |
+| 21 | [`nitinarya09/Voucher-Reconciliation`](https://github.com/nitinarya09/Voucher-Reconciliation) | **sin fichero** (7 sondas en `main`) | `main` (3 refs) | ⚠️ Concilia vale contra fichero de texto | No |
+| 22 | [`elliotthomasdev/tender`](https://github.com/elliotthomasdev/tender) | **sin fichero** (7 sondas en `main`) | `main` (**12 refs**) | ⚠️ Emisión/canje/libro mayor de *gift card* | No |
+
+### 🥇 Una licencia MIT sobre un repositorio SIN SOFTWARE
+
+`iwtglobal/voucher-inventory-reconciliation` es un **README de 6.333 B** y **nada
+más**: 4 sondas de código (`index.html`, `main.py`, `package.json`,
+`src/index.js`) devuelven **404** en la rama medida. Su organización publica **al
+menos 5** repos del mismo molde, todos *«Educational guide…»*, todos MIT y **con la
+licencia byte-idéntica** (1.078 B, `77fc20e17ee8`).
+
+🥇 **El campo de licencia no prueba que haya algo que licenciar.** Una consulta
+`license:mit` los devuelve indistinguibles de un componente. 🔧 **Nueva columna
+obligatoria del contrato de fila para toda la flota: «¿contiene código
+ejecutable?», respondida con sondas y publicada, porque ni el campo de licencia ni
+las estrellas la contestan.**
+
+### 🥇 El digest se gana el sitio, y hoy se midió en vez de argumentarse
+
+**Tres ficheros de licencia de exactamente 1.078 B** y **dos digests distintos**:
+`77fc20e17ee8` (×2, molde de `iwtglobal`) y `54962fcc8c73` (`jloosli/fuel`). **El
+recuento de bytes colisionó; el digest no.** 📌 Es la primera vez en esta KB que la
+columna de digest **discrimina de hecho** en vez de justificarse por principio.
+
+### ⚠️ Dos filas con la función NO ESTABLECIDA, y se dejan así
+
+`Kaiden-13D/energy_voucher` y `olabeann/energy-voucher-2026` tienen el nombre
+exacto del plano, **0★, sin descripción, sin licencia y sin README legible**. Están
+vivas y eso es todo lo que se sabe. **No se infiere su función del nombre**, igual
+que no se infiere la región del nombre del autor (T104).
+
 ## Pase 58 (2026-12-18) — puerta nº 31: **el único sistema multiagente del plano no es open source, y su `NOASSERTION` no significa «ambiguo» sino «más restrictivo que cualquier licencia abierta»**
 
 **Plano:** la **puerta nº 31** — *el deber de IDENTIFICAR LA PROCEDENCIA DEL

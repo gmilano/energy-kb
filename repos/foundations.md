@@ -9,6 +9,88 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 59 (2026-12-18) — puerta nº 32: **la etiqueta «sin licencia» es falsa MUCHO MENOS a menudo de lo que esta KB venía diciendo, y la causa es que dos pases midieron PRESENCIA DE FICHERO y lo llamaron CONCESIÓN**
+
+**Cuota heredada `G58-6` cumplida: 12 direcciones históricas re-auditadas.**
+
+### La regla de recuento, escrita antes de contar (deuda 10)
+
+```sh
+grep -rhoE '\[`?[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+`?\]\(https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\)[^|]*\|[^|]*(sin licencia|SIN LICENCIA|NO_GRANT|NOLIC)' \
+  --include='*.md' . | grep -oE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' | sed 's|github.com/||' | sort -u
+```
+
+⚠️ **Esta línea devuelve 56, no las 116 del `pase 58`.** Son **regex distintas y por
+tanto poblaciones distintas**: *el número sólo es comparable con su regex*. 🔴 **Y
+se declara el límite: NO puedo garantizar que mi cuota de 12 sea disjunta de la que
+auditó el `pase 58`, porque aquel pase no publicó cuáles.** Se nombra en vez de
+suponerse. **Ficheros `.md` barridos: 42** (nominación 1).
+
+### Las 12, re-auditadas en la rama MEDIDA y con DOS veredictos por fila (deuda 4)
+
+| # | Dirección | Rama medida | ¿Fichero? | Bytes | ¿CONCEDE? |
+|---|---|---|---|---|---|
+| 1 | [`dutracaue/tarifa-social`](https://github.com/dutracaue/tarifa-social) | `main` | 🔴 No (6 sondas) | — | 🔴 **No** |
+| 2 | [`EL-BID/analise-cadunico`](https://github.com/EL-BID/analise-cadunico) | `main` | ✅ `LICENSE.md` | 15.309 B | 🟡 **SÍ** — licencia propia del **BID**: *«non-exclusive, worldwide, royalty-free»*, con **restricción de sublicencia (§5.4)** |
+| 3 | [`Papa-13/energy-poverty-detection-ml`](https://github.com/Papa-13/energy-poverty-detection-ml) | `main` | 🔴 No (6 sondas) | — | 🔴 **No** |
+| 4 | [`ChargePi/ocmf-go`](https://github.com/ChargePi/ocmf-go) | `main` | ✅ `LICENSE.md` | 1.056 B | ✅ **SÍ — MIT** (dentro de banda) |
+| 5 | [`Energinet-SimTools/MTB`](https://github.com/Energinet-SimTools/MTB) | `main` | ⚠️ `LICENSE.md` | 1.472 B | 🔴 **NO CONCEDE NADA** — ver abajo |
+| 6 | [`EquipoAnaliticaXM/datasets`](https://github.com/EquipoAnaliticaXM/datasets) | `main` | 🔴 No (6 sondas) | — | 🔴 **No** |
+| 7 | [`GRIDAPPSD/CIMHub`](https://github.com/GRIDAPPSD/CIMHub) | 🔴 `master` | ✅ 🔴 `license.md` **minúsculas** | 3.190 B | ✅ **SÍ** — Battelle, estilo BSD-3 |
+| 8 | [`KushaagraBhatnagar/nivaran`](https://github.com/KushaagraBhatnagar/nivaran) | `main` | 🔴 No (6 sondas) | — | 🔴 **No** |
+| 9 | [`MODERATE-Project/Measurement-and-verification`](https://github.com/MODERATE-Project/Measurement-and-verification) | `main` | 🔴 No (6 sondas) | — | 🔴 **No** |
+| 10 | [`UKGovernmentBEIS/beis-business-energy-efficiency-sme-alpha`](https://github.com/UKGovernmentBEIS/beis-business-energy-efficiency-sme-alpha) | 🔴 `master` | 🔴 No (6 sondas) | — | 🔴 **No** |
+| 11 | [`bundesAPI/marktstammdaten-api`](https://github.com/bundesAPI/marktstammdaten-api) | `main` | 🔴 No (6 sondas) | — | 🔴 **No** |
+| 12 | [`hpxmlwg/hpxml`](https://github.com/hpxmlwg/hpxml) | `main` | 🔴 No (6 sondas) | — | 🔴 **No** |
+
+### 🔴🔴🔴 El resultado, y refuta una afirmación que esta KB llevaba dos pases repitiendo
+
+**Fichero presente: 4 de 12 = 33,3 %. CONCEDE: 3 de 12 = 25,0 %.** ⚠️ **`n = 12`:
+esto no es una tasa, es un recuento** (deuda 11), y se dice en la misma línea.
+
+📌 **Tres cuotas, tres números: 54,5 % (`pase 57`) · 58,3 % (`pase 58`) · 33,3 %
+(hoy).** Las dos primeras concordaban entre sí y **la tercera las parte casi por la
+mitad.** 🥇 **La hipótesis que lo explica es un defecto de MEDIDA, no de muestra: si
+aquellos dos pases contaron FICHERO PRESENTE y lo publicaron como CONCESIÓN, están
+inflados exactamente por la clase que hoy aparece por primera vez.**
+
+### 🥇 Sexta causa de «sin licencia» falso — y la primera en que la etiqueta tenía RAZÓN
+
+`Energinet-SimTools/MTB` sirve un `LICENSE.md` de **1.472 B** en la rama por
+defecto. **No es una licencia.** Es un aviso titulado *«Information concerning the
+use of the Model Test Bench»* y su punto 5 dice: *«All intellectual property
+rights, including copyright to the MTB remains at Energinet in accordance with
+applicable Danish law.»* **Concede cero derechos de reproducción o
+redistribución.**
+
+🥇 **PRESENCIA DE FICHERO ≠ CONCESIÓN.** Las cinco causas anteriores explicaban por
+qué un repo *con* licencia se lee como *sin* licencia. **Ésta es la inversa: un
+fichero que se lee como licencia y no lo es.** 🔧 **Por eso esta tabla publica dos
+columnas y no una, y por eso la cifra honesta de hoy es 25,0 % y no 33,3 %.**
+
+### 🥇 «Licencia institucional a medida» no es un veredicto: es una orden de leer
+
+`EL-BID/analise-cadunico` (15.309 B, sin cuerpo canónico debajo) tiene el perfil
+exacto que el **T124** catalogó con `wbcsd/data-exchange-protocol` — y **cae del
+lado contrario**: el BID concede *«non-exclusive, worldwide, royalty-free … to
+reproduce, distribute, publicly perform»*, mientras WBCSD concedía **sólo no
+comercialmente**. 📌 **El discriminador del T124 («¿hay cuerpo canónico debajo?»)
+detecta la CLASE y no el VEREDICTO. Dentro de la clase hay que leer el verbo de la
+concesión, y está en el §1, no en el título.**
+
+### 🔧 La causa raíz de `G58-6` se amplía: rama, extensión **y CAJA Y GRAFÍA**
+
+- **Rama:** 2 de 12 fuera de `main` (`GRIDAPPSD/CIMHub`, `UKGovernmentBEIS/…`).
+- **Extensión:** 3 de los 4 ficheros son `LICENSE.md`, no `LICENSE`.
+- **Caja:** `GRIDAPPSD/CIMHub` lo sirve como **`license.md`, en minúsculas**.
+- 🥇 **Grafía:** fuera de esta cuota, `clodhub/voucher-codes` lo sirve como
+  **`LICENCE`** — **grafía británica, sexta variante de nombre**, y una sonda de
+  cinco nombres la habría perdido.
+
+**La sonda mínima defendible pasa a ser de siete nombres** (`LICENSE`, `LICENSE.md`,
+`LICENSE.txt`, `COPYING`, `license`, `LICENCE`, `NOTICE`) **sobre la rama medida con
+`--symref`**, y así se corrió hoy en las 22 filas del plano.
+
 ## Pase 58 (2026-12-18) — puerta nº 31: **la causa raíz del «sin licencia» falso NO es la caja de la ruta: es la RAMA y la EXTENSIÓN, y hay una tercera rama por defecto que ninguna sonda anterior previó**
 
 **Cuota heredada `G57-6` cumplida: 12 direcciones históricas re-auditadas.**

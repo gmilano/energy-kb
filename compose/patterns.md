@@ -9,6 +9,125 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 59 (2026-12-18) — la puerta nº 32: **adoptar el libro mayor de la AYUDA HUMANITARIA y aislar la regla que el regulador todavía no ha escrito**
+
+**Regla del plano, antes de las recetas.** Las formas vistas en 31 puertas:
+*construir* (1-24), *adoptar y energizar* (25), *adoptar el continente y construir el
+criterio* (26), *negociar o reimplementar* (27), *adoptar las dos puntas y construir
+la costura* (28), *adoptar la pila entera y construir la tabla* (29), *adoptar un
+libro mayor de fuera del sector y construir la procedencia* (30), *adoptar dos
+piezas de dos sectores ajenos y construir sólo el vocabulario* (31). 🥇 **Aquí
+aparece la novena: ADOPTAR UN PATRÓN —no un repositorio— Y CONSTRUIR CONTRA UNA
+ESPECIFICACIÓN QUE AÚN NO EXISTE.** Porque el único artefacto que resuelve bien el
+problema es inembarcable por su infraestructura, y la regla que hay que cumplir
+está diferida por el regulador.
+
+## Receta 238 — El **conciliador del vale al portador** (`bearer-voucher-reconciler`), la costura que ninguna de las dos plataformas de referencia cubre sola
+
+**El problema, medido, no supuesto.** `EnAccess/micropowermanager` conoce el kWh y
+dice `voucher` **0** veces; `odoo/odoo` conoce el ciclo de canje (`voucher` 124,
+`redeem` 78, `expiry` 663, `reconcil` 544) y no conoce ni el kWh ni el token STS.
+**La pieza que falta es la costura, y es pequeña.**
+
+**Cableado:**
+
+1. **Libro mayor del canje → [`odoo/odoo`](https://github.com/odoo/odoo)** (MIT,
+   `LICENSE` 43.529 B `abc09dad5f84`, rama **`20.0`** — medida, no supuesta). Se
+   adopta su ciclo de vida de vale: emisión, caducidad, canje, conciliación.
+   Aporta `expiry` y `reconcil` ya hechos.
+2. **Identidad del punto de suministro →
+   [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager)**
+   (MIT, 1.076 B `220c78efbfee`, `main`). **Sólo** para resolver contador ↔ cliente
+   ↔ token. **No se le pide nada del vale: no lo tiene.**
+3. **Generación del código al portador →
+   [`clodhub/voucher-codes`](https://github.com/clodhub/voucher-codes)**
+   (**Apache-2.0**, fichero 🔴 `LICENCE` 11.358 B `cfc7749b96f6`, `main`). Produce
+   códigos legibles tipo `ABCD-EFGH-JKMN`, que es exactamente el formato que un
+   mostrador tiene que teclear sin errores.
+4. **La costura que se construye (y es lo único nuevo):** una tabla
+   `redemption_event` con `voucher_code`, `issued_at`, `expires_at`,
+   `redeemed_at`, `redeemer_channel` ∈ {`post_office`, `paypoint`, `payzone`},
+   `settlement_id` y **`observed_by`** ∈ {`obligado`, `tercero`}.
+   🥇 **`observed_by` es la columna que esta puerta añade al oficio:** sin ella no
+   se puede distinguir *«no se canjeó»* de *«se canjeó y el tercero aún no nos lo
+   ha dicho»*, **y son dos estados con consecuencias regulatorias opuestas.**
+
+⚠️ **Lo que NO se puede hacer y se dice:** el fichero de canje del tercero (Correos,
+PayPoint) **no está documentado en ninguna fuente pública que este pase haya
+alcanzado**. El esquema de arriba es correcto en su forma y **queda pendiente de
+la interfaz real** (`G59-3`).
+
+## Receta 239 — El **aislador de regla diferida** (`deferred-rule-isolator`), la respuesta de ingeniería a un regulador que anunció la guía y no la ha publicado
+
+**Por qué existe.** Ofgem dice que la guía de conciliación de los años 16-20 **se
+publicará por separado, más adelante**, mientras el año 16 ya corre
+(2026-04-01 → 2027-03-31). **Quien construya hoy, construye contra una
+especificación futura.**
+
+**Cableado:**
+
+1. **Todo lo que la regla futura puede cambiar va en un único módulo de política**,
+   declarativo y sin lógica de negocio: ventana de validez del vale, política de
+   reemisión, qué cuenta como canje probado, plazo de informe, tratamiento del vale
+   caducado no canjeado.
+2. **El motor de conciliación no lee la norma: lee ese módulo.** Se versiona con el
+   año de esquema (`SY16`…`SY20`), porque las *Regulations 2026* cubren los cinco.
+3. **Toda fila conciliada guarda la VERSIÓN DE POLÍTICA con que se decidió.** Cuando
+   llegue la guía, el trabajo es **re-decidir el histórico**, no reescribir el
+   motor — y hay que poder probar con qué regla se decidió cada caso.
+4. **Prueba de aceptación que se escribe hoy:** inyectar dos políticas
+   contradictorias (p. ej. validez de 90 días frente a validez hasta fin del año de
+   esquema) y comprobar que el motor produce **dos informes distintos y trazables**
+   sin tocar una línea de lógica.
+
+🥇 **Esto es lo contrario de esperar a la norma, y también lo contrario de
+adivinarla.** ⚠️ **Y la razón por la que la ventana es el parámetro nº 1 está
+medida: la única cifra de caducidad que encontró este pase —90 días— viene de un
+sitio de asesoría sobre ayudas, NO de Ofgem ni de la norma** (`G59-5`). **Un número
+que no se puede defender es precisamente un número que tiene que ser
+configuración.**
+
+## Receta 240 — El **canje atómico** (`atomic-redeem-settle`), el patrón que hace desaparecer el deber en vez de cumplirlo
+
+**De dónde sale.** [`Sammy949/reliefvault`](https://github.com/Sammy949/reliefvault)
+(**MIT**, `LICENSE` 1.427 B `790bb5ebb399`, `main`) describe el problema con las
+palabras de la puerta —*«a recipient hands a voucher to a pharmacy, and then the
+paperwork starts. The pharmacy waits to be paid»*— y lo resuelve **pagando al
+comercio en la misma transacción en que el beneficiario canjea**.
+
+🥇 **La conciliación es un artefacto del HUECO TEMPORAL entre canje y liquidación.
+Cerrado el hueco, no hay nada que conciliar.** No es una optimización: **es la
+disolución del deber.**
+
+**Cableado, y la parte honesta primero:**
+
+1. ⚠️ **NO se embarca `reliefvault` tal cual.** Es un programa **Solana** con USDC
+   de prueba. Ninguna comercializadora británica obligada por el WHD va a liquidar
+   vales en una cadena pública. **Se adopta el PATRÓN, no el libro mayor.**
+2. **Traducción a infraestructura admisible:** el *vault* pasa a ser una cuenta de
+   garantía del obligado; el `pay_from_vault` del programa pasa a ser un **pago
+   iniciado por el propio evento de canje** (mandato de débito o pago inmediato
+   tipo *Faster Payments*), disparado por el mensaje del mostrador.
+3. **La condición dura, que decide si la receta es aplicable:** el tercero redentor
+   tiene que poder **confirmar el canje en línea, en el momento**. Donde sólo mande
+   un fichero por lotes al día siguiente, **el hueco no se puede cerrar y hay que
+   volver a la Receta 238.**
+4. **Criterio de elección, explícito:** *¿el canal de canje confirma en línea?* →
+   **240**. *¿Confirma por lotes?* → **238**. *¿No hay vale porque el Estado lo
+   sustituyó por una banda tarifaria (Brasil)?* → **ninguna de las dos: no hay
+   producto.**
+
+### 🔴 Lo que ninguna receta de este plano puede hacer todavía
+
+- **Conciliar contra Correos o PayPoint de verdad**: su interfaz no es pública en
+  ninguna fuente alcanzada (`G59-3`).
+- **Afirmar la ventana de validez**: 90 días es de fuente secundaria (`G59-5`).
+- **Servir a Brasil**: 🥇 **y no es un hueco, es la respuesta correcta.** Donde el
+  Estado eliminó el instrumento, **no hay mercado de conciliación, y venderlo sería
+  vender un problema que esa región ya resolvió por diseño.**
+- **Servir a LATAM con oferta abierta propia**: **0 filas atribuidas** y **1
+  atribución rehusada** (`G59-7`).
+
 ## Recetas del pase 58 (2026-12-18) — la puerta nº 31: **adoptar la MÁQUINA DE REGLAS de un gobierno y el LIBRO MAYOR de otro sector; el único comprador obligado por norma está en Brasil**
 
 **Regla del plano, antes de las recetas.** Las formas vistas en 30 puertas:

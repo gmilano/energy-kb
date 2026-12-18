@@ -10,6 +10,226 @@ updated: 2026-12-18
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-18 — pase 59 (el plano de la **RECONCILIACIÓN DEL VALE AL PORTADOR**: la **puerta nº 32**, la primera de las 32 cuyo libro de reglas está **ANUNCIADO Y AUSENTE** — el regulador declaró que la guía de conciliación se publicará «en su momento» mientras el esquema ya corre)
+
+> **Identidad: `pase 59`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `67fe331`, `pase 58`, 2026-12-18). Directorio ejecutable:
+> `compose/code/p59-bearer-voucher/`.
+> **Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase59.md`,
+> **5.631 B**, `sha256₁₂ 6e23be7ad7b2` — **recomputado al cierre**.
+> **Puntero adelantado y verificado ANTES de buscar** (deuda 12, 22.º pase de flota
+> consecutivo): `next = 11`, commit `9051236`, local == remoto por `git ls-remote`.
+
+### 🔴 El censo de control volvió a salvar el pase, y esta vez contra la nominación misma
+
+Contra `HEAD` el plano **no estaba virgen**: `voucher` 11, `Warm Home Discount` 8,
+`canje` 7, `al portador` 6, `PayPoint` 5. **Los 37 son la nominación del `pase 58`**,
+escrita al nominar el plano. Medido contra **`214b817`** (el árbol anterior a la
+nominación), **10 de 12 tokens en cero**.
+
+🥇 **Es la segunda vez que esta KB cae en lo mismo y la segunda vez que lo detecta:
+el `pase 57` ya documentó que «todo el Δ es la nominación misma».** 📌 **Deja de ser
+un incidente y pasa a ser regla de la casa: UNA NOMINACIÓN CONTAMINA EL CORPUS QUE
+EL PASE SIGUIENTE VA A CENSAR, así que el censo se corre SIEMPRE contra el árbol
+anterior a la nominación, identificado por SHA.** Ficheros `.md` barridos: **42** en
+`HEAD`, **40** en `214b817` (nominación 1).
+
+Las dos no-ceros: `bearer` **1** = 🔴 **contaminación** (un *bearer token* de HTTP) y
+`fuel poverty` **1** = ⚠️ **adyacencia real** (`blackwellrd/fuel_poverty_refined`,
+BSD-3, ya catalogado). 🥇 **La KB conocía al BENEFICIARIO y no conocía el EVENTO DE
+CANJE** — y la colisión interna de `bearer` **predijo el falso positivo que luego
+apareció dentro de la plataforma del sector**.
+
+### El hallazgo, en una frase
+
+**El deber está vigente, el instrumento es el más débil que existe —un papel al
+portador— y el procedimiento para cumplirlo es el único pedazo que el regulador
+todavía no ha escrito.**
+
+### 🥇🥇🥇 La clase nueva: el deber con el LIBRO DE REGLAS DIFERIDO
+
+Ofgem declara que **no ha incluido guía de conciliación para los años de esquema 16
+a 20** y que *«a separate guidance will be published for this in due course»*,
+mientras el **año 16 corre de 2026-04-01 a 2027-03-31** bajo las ***Warm Home
+Discount (England and Wales) Regulations 2026*** (guía en borrador v3.0, esquema
+hasta **2031-03-31**, **348 M£** según Ofgem).
+
+**Las 31 puertas anteriores tenían regla en algún sitio** —norma sectorial, contrato
+bilateral, instrucción municipal, estándar técnico— aunque costase leerla o
+estuviese en una edición retirada. **Ésta tiene una referencia adelantada.**
+📌 **Convierte el riesgo de entrega en riesgo de CALENDARIO, no de alcance, y la
+respuesta de ingeniería no es esperar: es AISLAR LA REGLA** (Receta 239).
+
+### 🥇 Nueva primera pregunta, que sustituye a la del `pase 58` sin anularla
+
+El `pase 58` dejó *«preguntar a quién obliga el deber y qué instrumento lo
+escribe»*. **La de hoy es anterior: «¿QUÉ GRADO DE PORTADORIDAD TIENE EL
+INSTRUMENTO?»** — porque es la que dice si existe un evento que conciliar.
+**Al portador ⇒ mercado de conciliación. Entrada contable ⇒ ningún mercado.**
+Y corre **al revés de la fuerza del deber**: Brasil, la única región que escribe el
+deber en norma sectorial, **no tiene problema porque eliminó el instrumento**.
+
+### 🔧 Correcciones del instrumento, antes que el corpus (deuda 9)
+
+1. **Escribí «sin fichero (5 sondas)» para dos filas que NO había sondeado**
+   (`nitinarya09/Voucher-Reconciliation`, `elliotthomasdev/tender`). **Detectado
+   releyendo mi propia tabla contra el log de sondas, corregido sondeando las dos
+   (7 nombres cada una, ambas sin fichero) antes de escribir el fichero.** 🔴 **Es
+   el fallo más grave del pase: una afirmación verificable escrita sin verificar, y
+   habría sido indistinguible de una medida real.** 📌 **Toda celda de medida tiene
+   que poder señalar la orden que la produjo; si no puede, no es una medida.**
+2. **La sonda mínima pasa de 5 a 7 nombres** tras aparecer `LICENCE` (grafía
+   británica) y `license.md` (minúsculas) en el mismo pase.
+3. **La tabla de re-auditoría publica DOS columnas** —fichero presente y concede—
+   porque hoy apareció la clase que las separa.
+
+### 🔧 El gate, y la APORTION en voz alta (deuda 9)
+
+`compose/code/p59-bearer-voucher/scan_p59.py` **hereda C14, C15, C16 y C17 sin
+tocarlos** (deuda 14) y añade **C18**: *un veredicto de ausencia de licencia que no
+declara LA RAMA sondeada*. Nace de la causa raíz nombrada hoy —rama + extensión +
+caja + grafía—: C17 cubre la caja, y un *«sin fichero»* que no dice sobre qué rama
+se sondeó **es infalsificable**, porque `GRIDAPPSD/CIMHub` sirve `license.md` en
+`master` y nada en `main`.
+
+**ÁMBITO DECLARADO ANTES DEL CÓDIGO** (nominación 2 del `pase 58`): **detección por
+CELDA, declaración por FILA** — la rama se declara una vez, normalmente en una
+columna propia.
+
+🔴 **Y aun habiéndolo declarado antes, hubo que corregirlo TRES veces, siempre antes
+que el corpus:**
+
+| Disparos | Qué se corrigió | Ámbito de la corrección |
+|---|---|---|
+| **520** | **Prosa que narra.** Un párrafo que explica cómo se midió un `NO_GRANT` no es un veredicto | **Se sigue del ámbito ya declarado**: sin celdas no hay veredicto de celda. C18 sólo mira filas de tabla |
+| **197** | **Celdas que cuentan.** `\| Sin fichero de licencia \| 22 de 25 \|` resume, no asevera — y el recuento vive en OTRA celda | 🔴 **FILA, no celda**: es la clase de ETIQUETA DE FILA que el `pase 58` ya había medido |
+| **194** | **Órdenes dentro de un bloque cercado.** La línea del `grep` que publica la regla de recuento lleva `\|` (tuberías) y lleva `sin licencia` | 🔴 **ESTADO DE FICHERO**: saber si una línea está dentro de un cercado exige haber leído las anteriores. Se aplica en el barrido, no en el predicado |
+
+**APPORTION: 326 de los 520 disparos iniciales (62,7 %) eran del PROPIO
+INSTRUMENTO.** De los **194** que quedan, **0 están dentro de las secciones nuevas
+del `pase 59`** y **194 (100 %) son del corpus histórico** — filas reales de pases
+anteriores a la disciplina de rama. 🥇 **Ésa es la señal y por eso no se silencia:
+son filas cuyo veredicto no se puede defender.**
+
+🥇🥇 **La lección del pase sobre su propia maquinaria: DECLARAR EL ÁMBITO NO BASTA,
+HAY QUE HACERLO CUMPLIR.** La nominación 2 pedía declararlo y se declaró **antes** de
+escribir una línea; aun así las tres correcciones fueron **tres escalas de ámbito
+distintas** (prosa, fila, fichero). 📌 **Cuarto pase consecutivo de la flota en que
+el fallo del control es de ámbito: C8 fichero-vs-fila, C17 fila-vs-celda, C18
+celda-vs-prosa y celda-vs-cercado. La declaración es necesaria y no es suficiente.**
+
+**Recuento de ficheros leídos, impreso SIEMPRE y PRIMERO** (nominación 1): `8 de 8`,
+con la raíz resuelta y los ausentes nombrados. **Si el barrido lee 0 ficheros ahora
+devuelve código 1 y lo dice**, en vez de parecer un corpus limpio — que fue el fallo
+nº 1 del `pase 58`.
+
+### Resultado de las predicciones
+
+| id | veredicto | medida |
+|---|---|---|
+| `P1` | 🔴 **REFUTADA, y refutada POR HABER CORREGIDO** | selló ≥2 y **corrigió al alza a 3**; bajo la frontera del §2 son **2** (UK y la tarjeta coreana). **Mi instinto decía ≤2 y acertaba** |
+| `P2` | ✅ **ACERTADA** | en **2 regiones** el obligado no puede observar el canje: Correos/PayPoint (UK) y el comerciante de queroseno/GLP (KR) |
+| `P3` | ⚠️ **HALF, y por el mismo motivo que `P1`** | selló ≤1 y **corrigió al alza a 2**; en función estricta hay **1** (`Esh07/iGSE`). **El sellado original era correcto; la corrección, no** |
+| `P4` | ⚠️ **HALF** | colisiones **ACERTADA y superada**: tres, no dos (cupón · `bearer token` · **asiento contable Tally**). **Techo de estrellas: predije ≤5★ y son 7★ — REFUTADO** |
+| `P5` | ✅ **ACERTADA** | **10 de 11** ficheros legibles son MIT = 90,9 %. ⚠️ **`n = 11`: NO es una tasa** (deuda 11), declarado de antemano en el sobre |
+| `P6` | ✅ **ACERTADA** | **2 valores** (`main` 17 · `master` 5), **5 de 22 fuera de `main`** (22,7 %), medidos con `--symref` antes del primer byte. **Sin `develop` hoy** |
+| `P7` | 🔴 **REFUTADA** | **33,3 % con fichero y sólo 25,0 % que conceden**, frente al ≥50 % sellado |
+| `P8` | ⚠️ **HALF** | el control **dispara** (194 veces) ✅, pero **el 62,7 % de los disparos iniciales eran del PROPIO INSTRUMENTO** (326 de 520) frente al <50 % sellado 🔴. **Dentro de mis secciones nuevas: 0 de 194** |
+| `P9` | ✅ **ACERTADA** | `www.ofgem.gov.uk` **ENOTFOUND**; **ningún texto legal primario entró**; `eur-lex` suma su **39.ª** negativa de flota |
+| `P10` | ✅ **ACERTADA** | **1 atribución rehusada** (`aliustunyer/…`, *«nationwide»* sin país nombrado) |
+
+**SCORE: 5 acertadas, 3 half, 2 refutadas.** 🥇🥇 **Y el patrón de los fallos es
+nuevo y limpio: las DOS predicciones que corregí al alza para compensar un sesgo
+medido (`P1`, `P3`) fallaron, y en AMBAS el valor original era el correcto.**
+📌 **Corregir un sesgo medido a ciegas no lo elimina: le cambia de lado. El
+`pase 58` cerró diciendo «esta casa predice bien su maquinaria y mal la extensión de
+los deberes»; hoy la maquinaria volvió a acertar en casi todo (`P5`, `P6`, `P9`, `P10`) y la
+extensión falló otra vez, pero ESTA VEZ POR EXCESO.** 🔧 **Regla nueva: un sesgo se
+corrige con una MEDIDA del sesgo, no con un empujón en la dirección contraria. Hasta
+tenerla, se sella el instinto y se publica el sesgo al lado.**
+
+### 🔴 Huecos declarados
+
+- **`G59-1`** El puntero no llega a `origin/main`: la sesión sólo puede empujar a
+  `claude/ecstatic-mccarthy-itnkoq`. **OCTAVA vez. Establecido, no nominado.**
+- **`G59-2`** 🔴 **Ningún texto legal primario entró en este pase.**
+  `www.ofgem.gov.uk` devolvió **ENOTFOUND** (fuera de la política de red de la
+  sesión); **no se reintentó y nada se parafraseó de memoria**. Las *Regulations
+  2026*, la guía v3.0, el PRORET, el SGB II y las reglas del LIHEAP federal se
+  conocen **sólo por resultados de búsqueda y fuentes secundarias**. **Grado de
+  fuente: SECUNDARIO en las cuatro regiones.**
+- **`G59-3`** **La interfaz real de canje de Correos / PayPoint no se estableció.**
+  Es la pieza de la que depende la Receta 238 y no hay fuente pública alcanzada.
+- **`G59-4`** Las fechas del programa coreano salen de guías de consumo, no de
+  `에너지바우처` ni de 복지로. **Conflicto publicado, no resuelto** (2027-05-25 vs
+  2027-05-31).
+- **`G59-5`** **La ventana de 90 días del vale británico NO está confirmada**: única
+  fuente, un sitio de asesoría sobre ayudas. Ofgem no la da en lo alcanzado.
+- **`G59-6`** Los recuentos de `search/code` de las plataformas son **del índice, no
+  del árbol**: establecido que el índice no tiene `voucher` en
+  `micropowermanager`, **no que el árbol no lo tenga**. No se clonó.
+- **`G59-7`** **LATAM: 0 filas de oferta atribuidas y 1 atribución REHUSADA.**
+- **`G59-8`** Mi regex de no-concesión devuelve **56** y la del `pase 58`, **116**:
+  **no puedo garantizar que mi cuota de 12 sea disjunta de la suya**, porque aquel
+  pase no publicó cuáles auditó. **Se nombra en vez de suponerse.**
+- **`G59-9`** 🟢 **`## Opportunities by region`: UNO solo, verificado antes de
+  escribir.** El defecto estructural de `automotive` sigue sin reproducirse aquí.
+
+### CERO acciones hacia fuera
+
+**0 issues, 0 PRs, 0 comentarios, 0 contactos — 23.º pase consecutivo — y 0 de 22
+repositorios ejecutados.** Leer bytes no es ejecutar código, y la distinción se
+publica. ⚠️ **Dato de entorno reproducido por tercera vez en la flota:
+`gmilano/energy-kb` NO estaba en el conjunto de repositorios autorizados de la
+sesión y hubo que adjuntarlo con `add_repo` (access: push) antes de poder empujar.
+Esperadlo en TODAS las KB de industria.**
+
+### Verificación de cierre
+
+| Comprobación | Resultado |
+|---|---|
+| Sobre recomputado al cierre | **5.631 B**, `sha256₁₂ 6e23be7ad7b2` — **idéntico byte a byte al sellado** |
+| Frontmatter en los 8 ficheros | ✅ `industry: energy` · `region: Global` · `updated: 2026-12-18` |
+| Vocabulario de región | ✅ **CERRADO**, ningún bucket nuevo |
+| `## Opportunities by region` | ✅ **UNO solo**, con su bloque regional intacto |
+| Orden append-only | ✅ los 8 ficheros abren con la sección del `pase 59` |
+| Filas de cabecera compiladas como dato | ✅ **0** |
+| Repos vivos | **22 de 22** (`git ls-remote` rc=0), **2 de 2** controles negativos rc=128 |
+| `--autotest` del gate | **14 controles, 0 fallos** |
+
+### Nominaciones para el `pase 60`
+
+1. 🥇🥇🥇 **TRANSVERSAL · TODA CELDA DE MEDIDA DEBE PODER SEÑALAR LA ORDEN QUE LA
+   PRODUJO.** El fallo nº 1 de hoy fue escribir *«sin fichero (5 sondas)»* para dos
+   filas no sondeadas. **No lo habría detectado ningún control de formato: sólo
+   cotejar la tabla contra el log de órdenes.** Se propone que el gate **exija un
+   identificador de evidencia por celda de medida**, y que una celda sin él sea
+   **FALLO, no INFO**.
+2. 🥇🥇 **TRANSVERSAL · UN SESGO SE CORRIGE CON UNA MEDIDA, NO CON UN EMPUJÓN.** Las
+   dos predicciones corregidas al alza fallaron y las originales eran correctas.
+   **Hasta tener una medida del sesgo, sellar el instinto y publicar el sesgo al
+   lado.**
+3. 🥇🥇 **`energy` · LA PUERTA Nº 33 SALE DE ESTE PLANO: el DEBER DE REEMITIR.** Si
+   el vale al portador se pierde, caduca o es robado, el obligado tiene que
+   **reemitirlo** — y eso es el único punto del plano donde el fraude y el deber se
+   tocan. ⚠️ **Vocabulario a censar con `-w` ANTES de buscar y CONTRA EL ÁRBOL
+   ANTERIOR A ESTA NOMINACIÓN:** `reissue`, `reemisión`, `replacement voucher`,
+   `lost voucher`, `stolen`, `duplicate`, `void`, `anulación`, `Zweitschrift`.
+4. 🔵 **FLOTA · LA SONDA DE LICENCIA SON SIETE NOMBRES Y LA RAMA SE MIDE.**
+   `LICENCE` (grafía británica) y `license.md` (minúsculas) aparecieron el mismo
+   día. **Cinco nombres pierden filas.**
+5. 🔵 **FLOTA · PRESENCIA DE FICHERO ≠ CONCESIÓN.** Un `LICENSE.md` puede ser un
+   aviso de condiciones que retiene todos los derechos
+   (`Energinet-SimTools/MTB`). **Publicar siempre las dos columnas**, y revisar si
+   el 54,5 % y el 58,3 % de los pases 57-58 midieron presencia y lo llamaron
+   concesión.
+6. 🔵 **FLOTA · ¿CONTIENE CÓDIGO EJECUTABLE?** Nueva columna obligatoria.
+   `iwtglobal/*` son READMEs con licencia MIT y **cero ficheros de código**.
+   **El campo de licencia no prueba que haya algo que licenciar.**
+7. 🔴 **`energy` · EL CENSO SE CORRE CONTRA EL ÁRBOL ANTERIOR A LA NOMINACIÓN,
+   POR SHA.** Segunda vez que la nominación contamina el censo del pase siguiente.
+   **Deja de ser incidente: es regla.**
+
 ## 🗂️ Qué cambió el 2026-12-18 — pase 58 (el plano del **deber de IDENTIFICAR LA PROCEDENCIA DEL FONDO**: la **puerta nº 31**, la primera de las 31 cuyo objeto no es ni una cantidad, ni un plazo, ni un documento, sino una ATRIBUCIÓN sobre dinero fungible — y la primera que el derecho sectorial casi no escribe)
 
 > **Identidad: `pase 58`, ordinal LOCAL**, leído de `git log -1` de este KB
@@ -2416,6 +2636,56 @@ se confirma medido.
 
 ### North America
 
+#### 🆕 Pase 59 (2026-12-18) — North America · puerta nº 32: **la región con el régimen de conciliación MÁS desarrollado del plano, sobre un vale que NO es al portador — y cero oferta abierta por cuarta vez consecutiva**
+
+**El deber existe, está detallado al nivel de día hábil, y no es una norma federal
+nueva:** vive en los **acuerdos de proveedor** y los **planes estatales** del
+**LIHEAP**. La guía federal (OCS, material de formación a proveedores) establece que
+**el beneficiario de la subvención debe conciliar los fondos federales entregados a
+los proveedores de energía** y tener procedimientos para determinar si procede
+devolución; los **informes mensuales de conciliación** que verifican que cada pago
+se aplicó a la cuenta son el ejemplo citado, y **el acuerdo de proveedor fija la
+documentación y los plazos**.
+
+**Mecánica medida, estado a estado:**
+
+| Estado | Mecánica publicada |
+|---|---|
+| **Pensilvania (2026/27)** | Los vales se publican en **PROMISe** los **lunes, nueve días antes** de la fecha de pago del Tesoro. La subvención **sólo cuenta como crédito disponible cuando el proveedor la ha recibido**. Si el proveedor no responde a la petición de reintegro en **una semana**, se descuenta del **siguiente vale de pago** (*expedited recoupment*, con adhesión voluntaria) |
+| **Iowa (FY26)** | La conciliación de la cuenta de prepago debe hacerse en **45 días naturales** tras el periodo de solicitud — ⚠️ **pero ese requisito está SUSPENDIDO para FY26** en el acuerdo de combustible entregable prepagado. El proveedor **no recibe nuevos fondos prepagados hasta conciliar los anteriores** |
+| **Carolina del Sur** | El proveedor **verifica titular y saldo** al recibir el vale y lo remite a la agencia de acción comunitaria; el pago vence en **30 días** desde la recepción |
+
+### 🔴 Pero el instrumento NO es al portador, y eso cambia el producto entero
+
+El vale del LIHEAP **viaja de la agencia al proveedor y está ligado a una cuenta**:
+Carolina del Sur lo dice explícitamente al exigir que el proveedor **verifique el
+titular** al recibirlo. **Nadie lo canjea en un mostrador.**
+
+🥇 **Consecuencia directa, y es la que decide la propuesta comercial: en North
+America el problema es un LIBRO MAYOR (conciliar cuentas entre dos entidades que
+ambas ven el movimiento), no un EVENTO DE CANJE (averiguar si un tercero entregó
+algo a alguien).** 📌 **Es la región que más ha escrito sobre conciliación y la que
+menos necesita la conciliación DE ESTE PLANO.**
+
+### 🔴 Y la oferta abierta de esta región en este plano vuelve a ser CERO
+
+**0 filas atribuibles a North America**, con la única candidata descartada por
+función: `BradyD11/sunpath` (sin licencia, 7 sondas en `main`) es un **cuestionario
+de elegibilidad** para residentes de Arizona, no toca el canje.
+
+⚠️ **Cuarta asimetría inversa consecutiva de esta región en esta KB: gobierno sin
+código.** El régimen más detallado del plano —plazos de siete días, ventanas de
+nueve días, suspensiones por ejercicio fiscal— **no ha producido ni un repositorio
+abierto**. 🥇 **Y hay una explicación medible, no cultural: lo que PA, IA y SC
+describen son procedimientos de un sistema estatal propietario (PROMISe y sus
+equivalentes). La regla pública describe el comportamiento de un software
+cerrado.**
+
+**Oportunidad, acotada:** el motor de reglas de los plazos estatales (Receta 239
+aplicada a 50 jurisdicciones) sigue siendo la partida facturable de la región — y
+es la misma conclusión del `pase 58`, **ahora reforzada con fechas y plazos
+concretos en tres estados**.
+
 #### 🆕 Pase 58 (2026-12-18) — North America · puerta nº 31: **la única región donde el deber no es una norma sino CINCUENTA CONTRATOS, y donde el sector público publica sus reglas de elegibilidad como código sin concederlas**
 
 **Grado de fuente: SECUNDARIO.** Los *vendor agreements* se leyeron a través de
@@ -4687,6 +4957,70 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 59 (2026-12-18) — EMEA · puerta nº 32: **el deber está vigente, el instrumento es un PAPEL AL PORTADOR canjeado por un tercero, y el procedimiento para cumplirlo es el único pedazo que el regulador NO ha escrito**
+
+**Ésta es la región que define el plano.** El *Warm Home Discount* entrega **150 £**
+y el modo de entrega **depende de cómo paga el cliente**:
+
+- **Crédito y prepago inteligente** → se aplica a la cuenta o al contador. **No hay
+  vale.**
+- 🔴 **Prepago tradicional (llave o tarjeta)** → **un vale**, canjeable en **una
+  oficina de Correos o un comercio PayPoint** (*«however this may vary depending on
+  your supplier»*; alguna fuente añade **Payzone**), y varias fuentes advierten de
+  que **suele pedirse identificación** al canjear.
+
+**Marco medido:** ***Warm Home Discount (England and Wales) Regulations 2026***,
+guía en borrador **v3.0** para los años de esquema **16 a 20**; **año 16:
+2026-04-01 → 2027-03-31**; esquema hasta **2031-03-31**; **348 M£** entregados según
+Ofgem. El obligado debe **aplicar la devolución antes del fin del año de esquema** e
+**informar de lo entregado entre el 1 de abril y el 31 de agosto**.
+
+### 🥇🥇🥇 Y aquí está la clase nueva: el regulador ANUNCIÓ la guía de conciliación y NO LA HA PUBLICADO
+
+Ofgem declara que **no ha incluido guía de conciliación para los años 16 a 20** y
+que *«a separate guidance will be published for this in due course»*.
+
+📌 **El esquema ya está corriendo y los vales ya se están emitiendo.** Es la primera
+de 32 puertas cuyo libro de reglas es **una referencia adelantada**, y mueve el
+riesgo de entrega del **alcance** al **calendario**. La respuesta es la **Receta
+239**: aislar en un módulo de política versionado por año de esquema todo lo que esa
+guía pueda cambiar, y guardar en cada fila conciliada **con qué versión se decidió**.
+
+⚠️ **Y la ventana de validez, que es el parámetro nº 1 de ese módulo, NO está
+establecida:** la única cifra encontrada —**90 días**— viene de un sitio de asesoría
+sobre ayudas, **no de Ofgem ni de la norma** (`G59-5`). Alguna fuente añade que el
+obligado **puede reemitir** el vale perdido o caducado; tampoco está confirmado, **y
+es la nominación de la puerta nº 33.**
+
+### Alemania, y el contraste que confirma el eje
+
+El `pase 58` localizó el deber alemán en el **§ 22 Abs. 7 SGB II** y en las
+*Fachliche Weisungen* de cada Jobcenter: una **transferencia bancaria** con el
+concepto como único identificador. 🥇 **Alemania paga con asiento; Gran Bretaña, con
+papel. Mismo fin social, lados opuestos del gradiente de portadoridad — y por eso
+Alemania tiene un problema de *parser* y Gran Bretaña uno de conciliación de
+eventos.** `Gutschein`: **0** apariciones en el corpus antes de la nominación, y el
+canal no devolvió nada alemán en función.
+
+### La oferta abierta de esta región: **2 filas, y ninguna del Reino Unido**
+
+| Repo | Licencia leída en bytes | Rama | Región por evidencia del ARTEFACTO (T104) |
+|---|---|---|---|
+| [`Benkhelifafarouk/TADAMOUN-FAWTIR`](https://github.com/Benkhelifafarouk/TADAMOUN-FAWTIR) | 🥇 **MIT 1.386 B** `708ebc8fe476` **+ recorte regulatorio** (API: `NOASSERTION`) | `main` (6 refs) | **Argelia, nombrada EN EL TEXTO DE LA PROPIA LICENCIA** (*«to provide payment services in Algeria or elsewhere»*), no por el nombre del autor |
+| [`drscript/zesco-units-calculator`](https://github.com/drscript/zesco-units-calculator) | **sin fichero** (7 sondas en `main`) | `main` (3 refs) | **Zambia**, por **ZESCO** nombrada en la descripción |
+
+🥇 **Las dos son africanas y ninguna es europea.** El programa social más nombrado
+de Gran Bretaña tiene **5 repositorios en el mundo** y **el primero por estrellas no
+es uno de ellos** (`Sfedfcv/redesigned-pancake`, 289★, una página de documentación
+de GitHub volcada). 📌 **EMEA en este plano es el deber más claro y la oferta más
+vacía: el hueco no está en la norma, está en que nadie ha escrito el software.**
+
+**Y la licencia argelina es la lectura más pertinente del plano entero:** concede el
+código en MIT y **no concede «authorisation to operate a donation platform, to
+collect funds, to process personal data, or to provide payment services»**.
+🥇 **El código se licencia; la operación se AUTORIZA. En un plano que mueve dinero
+ajeno, son dos trámites distintos y sólo uno sale de un `LICENSE`.**
 
 #### 🆕 Pase 58 (2026-12-18) — EMEA · puerta nº 31: **la trazabilidad del dinero de un tercero en la mayor economía de la región es un CAMPO DE TEXTO LIBRE de una transferencia bancaria — y en Gran Bretaña el pagador tercero es el propio obligado**
 
@@ -7581,6 +7915,79 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 59 (2026-12-18) — APAC · puerta nº 32: **`G58-3` QUEDA SALDADO — la región sí tiene el deber, y además es el único sitio del mundo donde un mismo programa usa los DOS mecanismos y los reparte por el tipo de energía**
+
+🟢 **El `pase 58` cerró declarando «APAC NO ESTABLECIDO en el eje del deber». Hoy
+está establecido, y el instrumento tiene nombre: el 에너지바우처 (*energy voucher*)
+de Corea del Sur.** 📌 **Es la segunda vez en esta KB que una afirmación «la región X
+no tiene esto» se revierte en el pase siguiente al cambiar de plano** (la primera
+fue T131, con `tiangong-lca`). **Y la causa vuelve a ser la misma: no era que la
+región no tuviera el deber, era que la KB no tenía el plano.**
+
+**Mecánica medida — y es el control experimental del gradiente de portadoridad:**
+
+| Vía | Para qué energía | ¿Al portador? | Quién ve el canje |
+|---|---|---|---|
+| **요금차감** (descuento en factura) | **Electricidad, gas y calefacción urbana** | 🔴 **No**: es un asiento en la factura | **El obligado**, en su propio ciclo de lectura y facturación |
+| **국민행복카드** (tarjeta) | 🔴 **Sólo queroseno, GLP y briquetas** | ✅ **Sí**: plástico que se presenta en un comercio | 🔴 **El comerciante, y nadie más** |
+
+🥇🥇🥇 **Un solo programa, dos mecanismos, y la frontera entre ellos es exactamente
+la frontera de la observabilidad:** donde hay contador y red, asiento; donde el
+combustible se compra en un comercio y se quema fuera de toda red, instrumento al
+portador. 📌 **Esto convierte el T425 de hipótesis en medida: la portadoridad no es
+una decisión de diseño de política, es una CONSECUENCIA de que el obligado no pueda
+ver el consumo.** Y explica el caso británico sin apelar a la cultura
+administrativa: el cliente de prepago tradicional es precisamente aquel cuyo consumo
+el obligado no observa en tiempo útil.
+
+**Detalles medidos del programa (fuentes secundarias, `G59-4`):** descuento de
+verano **2026-07-01 → 2026-09-30**; descuento de invierno **2026-10-01 →
+2027-05-31**; tarjeta de invierno desde **2026-10-03**. Presupuesto **494.000
+millones de wones (+2,6 %)**. **Los saldos no consumidos NO se arrastran.** El vale
+**se aplica primero a la deuda atrasada** y sólo después al cargo corriente — 🥇 **y
+eso es un requisito de conciliación disfrazado de detalle: una caída brusca de saldo
+es liquidación de atrasos, no un canje, y un conciliador que no lo sepa produce
+falsas alarmas.** Si la aprobación llega después de la fecha de lectura, **se aplica
+a la factura siguiente**. Mudanza después del 2026-10-01 → **hay que volver a
+solicitar** el descuento en el nuevo distrito.
+
+⚠️ **Conflicto publicado, no resuelto** (deuda 16): una guía da **2027-05-25** como
+fin del descuento de invierno frente al **2027-05-31** de la mayoría. **No se
+promedia y no se elige.**
+
+### El resto de la región, y lo que NO se estableció
+
+- **Wuhan (China)** reemitió en septiembre de 2026 un **vale de potencia de cálculo**
+  (100 M¥ anuales, tope 3 M¥ por entidad, vigente desde 2026-10-29, ampliado a
+  universidades, centros de investigación y hospitales). ⚠️ **Se declara FUERA DE
+  PLANO por el §2 del sobre**: es un vale de **cómputo**, no de energía de hogar.
+  Se registra para que otro pase no lo redescubra como si lo fuera. Fuente: una
+  entrada de enciclopedia; **sin verificar contra publicaciones oficiales**.
+- **Vietnam**: su primera ley de IA (en vigor **2026-03-01**) incluye un esquema de
+  **vales** para startups. **Fuera de plano** por la misma razón.
+- **Tailandia**: 88 proyectos de IA y centros de datos aprobados por valor de
+  **886.000 M THB** en el primer semestre de 2026, con **pausa** a la espera de
+  nuevas reglas y el principio explícito de que **los hogares no subvencionen a los
+  grandes operadores**. 🥇 **Es el deber de este plano puesto del revés: en lugar de
+  ayudar al hogar pobre, impedir que pague la factura del centro de datos.**
+- 🔴 **NO ESTABLECIDO: Japón e India en el eje del vale**, y **China a nivel
+  nacional** (`G59-4`).
+
+### La oferta abierta de esta región: **2 filas, y la más estrellada del plano**
+
+| Repo | Licencia leída en bytes | Rama | Región por evidencia del ARTEFACTO (T104) |
+|---|---|---|---|
+| [`ojassurana/cdc-voucher-bot`](https://github.com/ojassurana/cdc-voucher-bot) | **MIT**, `LICENSE`, 1.068 B, `cb0f79131fb5` | `main` (3 refs) | **Singapur**, por *«Heartland»* y **CDC** en la descripción |
+| [`Mitul-Dial/Bill-Wakeel`](https://github.com/Mitul-Dial/Bill-Wakeel) | **MIT**, `LICENSE`, 1.067 B, `2723be6604e2` | `main` (3 refs) | **Pakistán, nombrado en la descripción** |
+
+🥇 **Y el dato de mercado está en el token, no en la fila: `CDC voucher` devuelve
+28 repositorios y `energy voucher`, 11.** Los vales CDC son **vales públicos al
+portador canjeados en mostrador** — el objeto exacto de la puerta — con comunidad
+alrededor. 📌 **Lo que esa comunidad resuelve es *dónde se puede canjear*
+(`cheeaun/sg60-cdc-vouchers-locations-changelog`, 10★) y no *si se canjeó*: la mitad
+del problema que le toca al ciudadano tiene software; la que le toca al obligado,
+ninguno.**
+
 #### 🆕 Pase 58 (2026-12-18) — APAC · puerta nº 31: **la asimetría INVERSA a la de North America — cuatro filas de oferta abierta y CERO deber localizado**
 
 🔴 **`G58-3`: el deber NO ESTÁ ESTABLECIDO en esta región.** La búsqueda regional
@@ -10373,6 +10780,82 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 59 (2026-12-18) — LATAM · puerta nº 32: **la región que el pase anterior coronó por escribir el deber en norma sectorial AQUÍ NO TIENE EL PROBLEMA — porque eliminó el instrumento, y eso es la respuesta correcta, no un hueco**
+
+**Brasil no entrega un vale.** La **Tarifa Social de Energia Elétrica** es una
+**banda tarifaria**: **100 % de descuento sobre los primeros 80 kWh/mes** para
+familias del **CadÚnico** con renta de hasta medio salario mínimo por persona
+(**R$ 810,50** según los portales consultados), pagando tarifa plena **sólo sobre el
+excedente**. Desde **enero de 2026** existe además el **Desconto Social** para la
+franja de medio a un salario mínimo por persona: **no zera la energía**, exime la
+parte de la **CDE** hasta **120 kWh/mes**. Indígenas y quilombolas inscritos en el
+CadÚnico entran en la franja de 80 kWh.
+
+**Y se aplica automáticamente**, por **cruce de los datos del CadÚnico y del BPC con
+los sistemas de las concesionarias**. 🔴 **No hay emisión, no hay papel, no hay
+mostrador, no hay canje. No hay NADA que conciliar en el sentido de esta puerta.**
+
+### 🥇🥇🥇 El hallazgo regional, y corrige la lectura del `pase 58`
+
+El `pase 58` cerró coronando a Brasil como **la única región de las cuatro donde el
+regulador del sector escribe el deber** (REN ANEEL 1.000/2021, PRORET 5.2). **Es
+cierto y hoy se confirma por otra vía — y precisamente por eso aquí no hay
+mercado.**
+
+📌 **Brasil resolvió el problema de la puerta nº 32 ELIMINANDO EL INSTRUMENTO.**
+Donde el Reino Unido emite papel al portador porque no puede ver el consumo del
+cliente de prepago, Brasil **cruza dos bases de datos del Estado contra el sistema
+de la distribuidora** y aplica la banda. 🥇 **El deber más fuerte del plano produce
+el mercado más pequeño, y la correlación va en ese sentido en las cuatro
+regiones: cuanto mejor escrita la norma, menos software de conciliación hace
+falta.** 🔴 **Para un estudio esto es una instrucción comercial explícita: no se
+vende conciliación de vales en Brasil. Sería vender un problema que esa región ya
+resolvió por diseño.**
+
+**Lo que sí hay en Brasil, y es otro producto:** el deber se desplaza del canje al
+**mantenimiento del registro**. Las distribuidoras tienen **hasta el 2026-12-31**
+—según una de las fuentes— para llamar a las familias que deben regularizar su
+inscripción, y el descuento se cae si el **CadÚnico o el BPC no está actualizado o
+no está en el mismo municipio** que la cuenta, o si la cuenta está **a nombre de
+otra persona**. 🥇 **El producto de esta región no es un conciliador: es un
+detector de divergencia entre tres registros (CadÚnico, BPC y el padrón de la
+distribuidora) con 13 días de plazo en el momento de escribir esto.**
+
+⚠️ **Conflicto publicado, no resuelto** (deuda 16): las fuentes discrepan sobre la
+base legal y la fecha de inicio —unas citan la **MP 1.300/2025**, otras la **Lei
+12.212/2010** y la **Lei 15.235/2025**, y una fija el **2025-07-05** como inicio de
+la regla actual. **Todas son secundarias** (`G59-2`): ni ANEEL ni el texto legal
+entraron en este pase.
+
+### 🔴 La oferta abierta de esta región en este plano: **CERO filas atribuidas, y UNA atribución REHUSADA**
+
+- **`dutracaue/tarifa-social`** está en el corpus histórico con el nombre exacto del
+  programa. **Re-auditada hoy: `main`, sin fichero de licencia (6 sondas).** 🔴 **La
+  etiqueta «sin licencia» era CORRECTA en este caso.** No se puede embarcar.
+- 🔴 **`aliustunyer/Anonymized-Utility-Bill-Support-Platform`: ATRIBUCIÓN REHUSADA.**
+  Se autodescribe como *«nationwide web-based solution»* **sin nombrar el país**. El
+  nombre del autor sugiere una región y **T104 prohíbe atribuir por el nombre del
+  autor**. 📌 **Se rehúsa y se dice: una atribución cómoda es exactamente la que
+  fabrica datos falsos de región, y el campo `region` es vocabulario cerrado.**
+- **`EL-BID/analise-cadunico`**, re-auditado hoy, **sí concede** (licencia del BID,
+  15.309 B, *«non-exclusive, worldwide, royalty-free»*, con restricción de
+  sublicencia en §5.4) y **toca el CadÚnico**, que es el registro del que depende
+  todo el mecanismo brasileño. ⚠️ **Pero es análisis de datos del padrón, no
+  conciliación**, y su región de artefacto es **institucional (BID), no
+  nacional** — por eso no cuenta como fila de oferta LATAM y se nombra aquí en
+  lugar de tabularse como tal.
+
+**El resto de la región, medido y fuera del eje del vale:** Perú tiene la primera
+ley de IA de la región; el proyecto brasileño **PL 2338/2023** sigue en la Cámara;
+México lo discute en el Senado. Y en energía, una fuente de junio de 2026 sostiene
+que **ninguna economía grande de América Latina ha publicado marco regulatorio sobre
+el consumo energético de los centros de datos** — con el dato de que el Ministerio de
+Minas y Energía brasileño **sólo pudo identificar 22 centros de datos conectados a
+la red básica, y 13 de los 22 pidieron confidencialidad sobre su consumo**.
+🥇 **Mismo patrón que el del vale, en el extremo opuesto de la escala: donde el
+Estado no cruza registros, no sabe; y aquí 13 de 22 han pedido formalmente que no
+sepa.**
 
 #### 🆕 Pase 58 (2026-12-18) — LATAM · puerta nº 31: **la ÚNICA región donde el regulador del sector escribe el deber, donde se debe en LOS DOS SENTIDOS y donde hay fecha, importe y comprador obligado**
 

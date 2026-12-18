@@ -9,6 +9,63 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Semana del 2026-12-18 — pase 59 · puerta nº 32: **el movimiento de la semana es que el REGULADOR anunció el libro de reglas y no lo ha escrito, y la respuesta técnica al plano venía de la ayuda humanitaria, no de la energía**
+
+> **Append-only.** Esta sección se antepone; nada de lo anterior se reescribe.
+
+**Lo nuevo de esta semana, medido hoy:**
+
+1. 🥇🥇🥇 **El movimiento no es un repo: es un hueco normativo declarado por el
+   propio regulador.** Ofgem, en su llamada a comentarios sobre la guía del *Warm
+   Home Discount*, dice que **no ha incluido guía de conciliación para los años de
+   esquema 16 a 20** y que *«a separate guidance will be published for this in due
+   course»*. El esquema **ya está corriendo** (año 16: 2026-04-01 → 2027-03-31) y el
+   obligado ya está emitiendo vales. 📌 **Es la primera vez en 32 puertas que el
+   deber está vigente y su libro de reglas está ANUNCIADO Y AUSENTE.**
+
+2. 🥇🥇 **`Sammy949/reliefvault` (MIT, 1.427 B, `790bb5ebb399`, `main`, 3 refs) es
+   el hallazgo técnico del plano y NO ES DEL SECTOR ENERGÉTICO.** Su README plantea
+   el problema con las palabras exactas de la puerta —*«a recipient hands a voucher
+   to a pharmacy, and then the paperwork starts. The pharmacy waits to be paid»*— y
+   lo resuelve haciendo que **el comercio cobre en la MISMA transacción del canje**.
+   🥇 **La conciliación es un artefacto del HUECO entre canje y liquidación: cerrado
+   el hueco, el deber se evapora.** ⚠️ **Y no se embarca tal cual:** es un programa
+   Solana con USDC de prueba, y ninguna comercializadora británica va a liquidar
+   vales en cadena. **Lo transferible es el patrón, no el libro mayor.**
+
+3. 🥇 **`Esh07/iGSE-Energy-Management-System` (MIT, 1.060 B, `46e12e5cdd80`) es la
+   ÚNICA fila del plano que modela un vale energético contra un contador** — lo
+   llama **EVC, *Energy Voucher Code*** y lo canjea por QR. ⚠️ **Se declara lo que
+   es: un trabajo de asignatura universitaria**, no un producto. Pero es la única
+   pieza viva del corpus que conoce el objeto.
+
+4. 🔴 **La pieza multiagente del plano es la MISMA del pase anterior, y sigue sin
+   poder embarcarse.** `Kealu-Labs/kealu-benefits-navigator` reaparece hoy bajo
+   `LIHEAP` tras haber sido el movimiento de la semana del `pase 58` bajo otro
+   token. Licencia propietaria completa de **18.847 B**, uso **no comercial**,
+   patente *pending*. 📌 **Dos planos consecutivos, misma respuesta cerrada: el
+   hueco no es de software, es de licencia.**
+
+5. ⚠️ **El repo más fresco del plano se autodeclara falso.**
+   `qa921/mined-t322-v2-voucher-ui` dice en su propia descripción ser un *«Synthetic
+   Home Energy Credits voucher UI fixture»*. 🥇 **Primera fila de esta KB descartada
+   por CONFESIÓN del propio artefacto**, no por medición. Se cataloga igualmente,
+   porque un *fixture* sintético indexado como software del sector **es ruido que
+   otro pase volvería a encontrar.**
+
+6. 🔵 **Singapur tiene el mecanismo entero y no tiene el sector.** 28 repos bajo
+   `CDC voucher`, encabezados por `cheeaun/sg60-cdc-vouchers-locations-changelog`
+   (**10★**, sin licencia) y `ojassurana/cdc-voucher-bot` (**MIT**, 1.068 B, 7★,
+   QR de importe exacto para canjear en comercios *heartland*). **Es el vale público
+   al portador canjeado en mostrador, exactamente el objeto de la puerta, con una
+   comunidad de desarrolladores alrededor — y ni un kWh.** 📌 **La ausencia no está
+   en el mecanismo: está en que nadie ha cruzado el mecanismo con la energía.**
+
+**Techo de estrellas de todo token EN FUNCIÓN del plano: `7★`.** La cabeza por
+estrellas de `warm home discount` es **`Sfedfcv/redesigned-pancake` (289★)**, una
+**página de documentación de GitHub raspada** — sexta reproducción del artefacto de
+cabecera, y se lee antes de usar la lista (deuda 5).
+
 ## 🆕 Semana del 2026-12-18 — pase 58 · puerta nº 31: **el movimiento de la semana es un agente que no se puede embarcar, y el repo más fresco del plano se publicó ayer**
 
 > **Append-only.** Esta sección se antepone; nada de lo anterior se reescribe.

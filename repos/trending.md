@@ -9,6 +9,54 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Pase 59 (2026-12-18) — ruido del canal, serie `#381`–`#386`
+
+> **Append-only.** Sección antepuesta; la historia queda debajo.
+
+**Serie de ruido `#381`–`#386`** = `max(campo compartido 367, local 380 + 1)` =
+**381**. (El campo compartido `rotation.json:noise_series_next` iba **trece por
+detrás** del máximo local, frente a los ocho del `pase 58` y los cuatro del
+`pase 57`. 🔴 **La brecha vuelve a CRECER y ya van tres pases: 4 → 8 → 13.**
+📌 **El `pase 58` dejó escrito que adelantó el campo compartido antes de
+investigar; si lo hizo y aun así la brecha creció en cinco, los cinco son de OTRAS
+KB de la flota que empujaron su industria y no el puntero. El tamaño de la brecha
+sigue siendo el diagnóstico gratis de ese fallo, y ahora también su TENDENCIA.**
+Este pase adelantó el campo compartido a **381 antes de la primera búsqueda**.)
+
+| # | Consulta | Qué devolvió | Lección |
+|---|---|---|---|
+| **#381** | `voucher reconciliation`, ordenado por estrellas | **35** resultados, cabeza `manikantadm09/tally-prime-erpnext-migrator` **7★** — *«Full vouchers, bill-wise fidelity, GL reconciliation»* | 🥇🥇 **OCTAVO modo de fallo del canal: COLISIÓN CON EL ASIENTO CONTABLE.** En el ecosistema Tally/ERPNext, **«voucher» ES el apunte de diario**. La consulta literal del plano devuelve software de migración contable |
+| **#382** | `bearer voucher` | **3** resultados, ninguno del sector; y el token `bearer` ya colisionaba **dentro de mi propio corpus** con `bearer token` de HTTP | 🥇 **NOVENO modo: COLISIÓN CON LA CABECERA DE AUTENTICACIÓN.** Medido ANTES de buscar, en el censo de control: la única aparición histórica de `bearer` en esta KB era un *bearer token* |
+| **#383** | `warm home discount` | **5** resultados, cabeza **otra vez** `Sfedfcv/redesigned-pancake` **289★** | 🔴 **El mismo vertedero del `pase 58` encabeza la misma consulta un pase después: el artefacto de cabecera es ESTABLE, no aleatorio.** Cuarta vez consecutiva en la flota que la cabeza es un documento ajeno volcado |
+| **#384** | `voucher redemption energy` · `paypoint redemption` · `meal voucher redemption merchant` | **0 · 0 · 0** | 🔴 **Tercer pase consecutivo confirmando T127: la especificidad no filtra, VACÍA.** Las tres formulaciones más exactas del objeto de la puerta devuelven cero |
+| **#385** | `energy voucher` · `fuel voucher` · `CDC voucher` | **11 · 22 · 28** | 🥇 **El vale público al portador tiene COMUNIDAD — pero en Singapur y sin energía.** `CDC voucher` triplica a `energy voucher` y es el mismo mecanismo jurídico |
+| **#386** | `gh api repos/iwtglobal/.../contents` | 🔴 **403** fuera de `gmilano/*`, mientras `raw.githubusercontent.com` servía su `LICENSE` y su `README.md` **en el mismo minuto** | 🔴 **16.ª medida consecutiva de la flota**, y hoy **decidió el veredicto de dos filas**: sin el canal `raw` no se habría podido probar que esos repos **no contienen código** |
+
+### 🥇 El recuento de refs predijo «esto no es un sistema», y esta vez con un contraejemplo
+
+El `pase 58` dejó escrito que **2 refs** es un predictor barato de «descripción, no
+sistema». Hoy el mínimo del barrido fue **3 refs** y lo tienen **16 de 22** filas,
+así que el predictor **no discrimina en esta muestra**. Lo que sí discriminó fue la
+**sonda de ficheros de código**: `iwtglobal/voucher-inventory-reconciliation` tiene
+3 refs, MIT y **404 en las cuatro sondas de código**.
+
+🔧 **Corrección del predictor, no abandono:** el recuento de refs acota por arriba
+(muchas refs ⇒ hay proyecto: `PinkyJie/eleven-voucher` **88**,
+`elliotthomasdev/tender` **12**) **y no acota por abajo**. 📌 **Para «¿hay código?»
+no hay atajo de metadatos: hay que pedir un fichero de código y mirar el código de
+respuesta.**
+
+### Canales, re-probados y no asumidos
+
+| Canal | Veredicto de hoy |
+|---|---|
+| `gh api repos/{owner}/{repo}/contents` fuera de `gmilano/*` | 🔴 **refusado 403** (16.ª medida consecutiva) |
+| `gh api search/repositories` | ✅ **200** — 14 consultas, único canal de metadatos sin límite de ámbito |
+| `raw.githubusercontent.com` | ✅ **200** — sirvió **12 ficheros de licencia** y **3 README** de repos que la API rechaza |
+| `git ls-remote --symref` (código de salida + refs) | ✅ **22 de 22 vivas**, 2 controles negativos `rc=128` |
+| `curl -sI` para decidir existencia | 🔴 **NO USADO** (deuda 7) |
+| `www.ofgem.gov.uk` vía `WebFetch` | 🔴 **ENOTFOUND — fuera de la política de red de la sesión.** NO se reintentó y **nada se parafraseó de memoria** (`G59-2`) |
+
 ## 🆕 Pase 58 (2026-12-18) — ruido del canal, serie `#375`–`#380`
 
 > **Append-only.** Sección antepuesta; la historia queda debajo.

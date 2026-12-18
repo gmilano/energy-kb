@@ -8,6 +8,141 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T424 — El GRADIENTE DE PORTADORIDAD: el mismo objetivo social se implementa con cuatro grados distintos de «vale», y el grado decide si existe problema de conciliación
+
+**Puerta nº 32, pase 59.** Las cuatro regiones persiguen el mismo fin —que un hogar
+pobre pueda pagar la energía— y **el instrumento con que lo hacen es distinto en
+cada una, en un eje que no es la fuerza jurídica sino la PORTADORIDAD**:
+
+| Región | Instrumento | ¿Al portador? | Dónde se canjea | Quién VE el canje |
+|---|---|---|---|---|
+| **EMEA** (Reino Unido) | *Warm Home Discount*, vale de **150 £** al cliente de prepago tradicional | ✅ **SÍ, al portador** (varias fuentes citan ID al canjear) | 🔴 **Mostrador de una oficina de Correos o un comercio PayPoint** (alguna fuente añade Payzone) | 🔴 **UN TERCERO, no el obligado** |
+| **North America** (EE. UU.) | *Vendor voucher* del **LIHEAP** | 🔴 **NO: va ligado a una CUENTA**, viaja agencia→proveedor | El libro mayor del propio proveedor | El proveedor **y** la agencia |
+| **APAC** (Corea del Sur) | **에너지바우처** (*energy voucher*) | ⚠️ **MITAD Y MITAD, dentro del MISMO programa** | **요금차감** = descuento en la factura · **국민행복카드** = tarjeta, **sólo queroseno, GLP y briquetas** | **Partido**: la eléctrica en la factura, el comerciante en la tarjeta |
+| **LATAM** (Brasil) | **Tarifa Social de Energia Elétrica** | 🔴 **NO ES UN VALE EN ABSOLUTO**: es una banda tarifaria | 🔴 **En ningún sitio: no hay canje** | La distribuidora, automáticamente, por cruce de CadÚnico/BPC |
+
+🥇🥇🥇 **El hallazgo: el grado de portadoridad decide si hay software de
+conciliación que construir, y corre al revés de la fuerza del deber.** Brasil —que
+el `pase 58` coronó como **la única región que escribe el deber en norma sectorial**
+(REN ANEEL 1.000/2021)— **aquí no tiene problema de conciliación porque ELIMINÓ el
+instrumento**: una banda tarifaria no se canjea. El Reino Unido, con el instrumento
+más débil que existe —un papel al portador—, tiene el problema más duro.
+
+📌 **Nueva primera pregunta, que sustituye a la del `pase 58` sin anularla.** Aquélla
+era *«¿a quién obliga el deber?»*. La de hoy es **«¿QUÉ GRADO DE PORTADORIDAD TIENE
+EL INSTRUMENTO?»**, porque es la que dice si hay un evento que conciliar:
+**instrumento al portador ⇒ mercado de conciliación · entrada contable ⇒ ningún
+mercado.**
+
+## T425 — Un instrumento se vuelve AL PORTADOR exactamente cuando el obligado NO PUEDE OBSERVAR EL CONSUMO, y Corea lo demuestra dentro de un solo programa
+
+El caso coreano es el control experimental del T424, porque **un mismo programa usa
+los dos mecanismos y los reparte por el tipo de energía**:
+
+- **Electricidad, gas y calefacción urbana** → **descuento en factura**
+  (`요금차감`). El obligado tiene cuenta, contador y ciclo de lectura: **puede ver el
+  consumo**, así que no hace falta instrumento.
+- **Queroseno, GLP y briquetas** → **tarjeta al portador** (`국민행복카드`), y las
+  fuentes coinciden en que esos tres **sólo** pueden comprarse con la tarjeta. Son
+  combustibles que se compran en un comercio y se queman fuera de toda red: **nadie
+  del lado del obligado puede ver el consumo**.
+
+🥇 **La portadoridad no es una decisión de diseño de política: es una CONSECUENCIA
+DE LA OBSERVABILIDAD.** Donde hay contador, hay asiento; donde no hay contador, hay
+papel o plástico. 📌 **Y explica el caso británico sin recurrir a la cultura
+administrativa: el cliente de prepago tradicional con llave o tarjeta es
+precisamente aquel cuyo consumo el obligado NO observa en tiempo útil.**
+
+**Fechas medidas del programa coreano (fuentes secundarias, ver `G59-4`):**
+descuento de verano 2026-07-01 → 2026-09-30; descuento de invierno 2026-10-01 →
+2027-05-31; tarjeta de invierno desde 2026-10-03. Presupuesto **494.000 millones de
+wones, +2,6 %**. **Los saldos no consumidos NO se arrastran.** ⚠️ **Conflicto
+publicado, no resuelto** (deuda 16): una guía da **2027-05-25** como fin del
+descuento de invierno frente al **2027-05-31** de la mayoría.
+
+## T426 — La puerta nº 32 es la primera de 32 cuyo LIBRO DE REGLAS está ANUNCIADO Y AUSENTE
+
+Ofgem, en la llamada a comentarios sobre la guía del *Warm Home Discount*, declara
+que **no ha incluido guía de conciliación para los años de esquema 16 a 20** y que
+*«a separate guidance will be published for this in due course»*.
+
+Mientras tanto, lo que **sí** está vigente y medido:
+
+- **Año de esquema 16: 2026-04-01 → 2027-03-31**; el esquema, hasta **2031-03-31**.
+- Guía en borrador **versión 3.0**, bajo las ***Warm Home Discount (England and
+  Wales) Regulations 2026***, cubriendo los años 16 a 20.
+- El obligado **debe aplicar la devolución a la cuenta del cliente antes del fin del
+  año de esquema** e **informar de las devoluciones entregadas entre el 1 de abril y
+  el 31 de agosto** de cada año.
+- Cifra del programa: **348 millones de libras**, récord según Ofgem.
+
+🥇 **Trigésimo segundo tipo de puerta: el deber EXIGIBLE cuyo procedimiento está
+diferido por el propio regulador.** Las 31 anteriores tenían regla en algún sitio
+—norma sectorial, contrato bilateral, instrucción municipal, estándar técnico—,
+aunque costara leerla. **Ésta tiene una referencia adelantada.**
+
+📌 **Y eso convierte el riesgo de entrega en riesgo de CALENDARIO, no de alcance:**
+quien construya hoy la conciliación del vale británico está construyendo contra una
+especificación que el regulador publicará después. **La respuesta de ingeniería a
+una regla diferida no es esperar: es aislar la regla** — exactamente lo que hace la
+Receta 239.
+
+## T427 — El objeto de la puerta tiene comunidad de desarrolladores, y está en Singapur sin un solo kWh
+
+`CDC voucher` devuelve **28** repositorios; `energy voucher`, **11**. Los vales CDC
+de Singapur son **vales públicos al portador canjeados en el mostrador de comercios
+*heartland***, es decir, **el mismo objeto jurídico de la puerta nº 32**, con
+aplicaciones de terceros alrededor: `cheeaun/sg60-cdc-vouchers-locations-changelog`
+(10★, sin licencia, **rastrea los cambios de la lista de sitios donde se puede
+canjear**) y `ojassurana/cdc-voucher-bot` (**MIT**, 1.068 B `cb0f79131fb5`, 7★,
+genera el QR del importe exacto).
+
+🥇 **La ausencia del plano no está en el MECANISMO: está en que nadie ha cruzado el
+mecanismo con la energía.** 📌 **Y nótese qué resuelve la comunidad singapurense:
+`cheeaun` resuelve *dónde se puede canjear*, no *si se canjeó*. La mitad del
+problema que le toca al ciudadano tiene software; la mitad que le toca al obligado,
+ninguno.**
+
+## T428 — La API de GitHub se equivoca en LAS DOS DIRECCIONES sobre la misma pregunta, y sólo los bytes dicen hacia cuál
+
+Dos filas del plano, leídas byte a byte el mismo día:
+
+| Repo | Qué dice la API | Qué dicen los bytes | Dirección del error |
+|---|---|---|---|
+| [`Benkhelifafarouk/TADAMOUN-FAWTIR`](https://github.com/Benkhelifafarouk/TADAMOUN-FAWTIR) | `NOASSERTION` | **MIT canónico** 1.386 B `708ebc8fe476` **+ recorte** | 🔴 **SUB-reporta**: la trata de ambigua y concede |
+| [`ITMOSOFT/laravel-gift-cards`](https://github.com/ITMOSOFT/laravel-gift-cards) | **`MIT`** | 668 B `08baf9e5a763`: MIT con la **cláusula de garantía truncada a UNA frase** | 🔴 **SOBRE-reporta**: la trata de MIT estándar y **no es el texto de la MIT** |
+
+🥇 **El error no tiene un sentido fijo, así que no se puede corregir con una regla
+de signo: sólo con los bytes.** Y el detalle que importa para un estudio: en el caso
+truncado **lo que falta no es la CONCESIÓN sino el DESCARGO** (desaparecen
+*MERCHANTABILITY*, *FITNESS*, *NONINFRINGEMENT* y toda la limitación de
+responsabilidad). 📌 **Por debajo de la banda de 1.024-1.086 B el riesgo no está en
+lo que te dejan hacer: está en lo que no te protegen.** Complementa exactamente la
+corrección de `automotive` (*«una licencia demasiado larga no es sospechosa»*): **la
+demasiado CORTA sí lo es, y por otro motivo.**
+
+## T429 — El recorte de una licencia puede ser REGULATORIO, y en este plano es la lectura más pertinente de todas
+
+El apéndice de `TADAMOUN-FAWTIR`, tras una línea horizontal, dice:
+
+> *«This licence covers source code only. It does not grant any authorisation to
+> operate a donation platform, to collect funds, to process personal data, or to
+> provide payment services in Algeria or elsewhere.»*
+
+🥇 **Quinta causa catalogada de `NOASSERTION`, y la primera REGULATORIA en vez de
+sobre datos.** `automotive` encontró un recorte que excluía un *dataset*; éste
+excluye **el derecho a OPERAR**. 📌 **Y es la frase más pertinente del plano entero,
+porque la puerta nº 32 va de mover dinero ajeno: el código se licencia, la
+operación se AUTORIZA, y son dos trámites distintos.** Para un entregable de
+Globant: el repositorio se puede usar; **el permiso para liquidar vales no sale de
+un `LICENSE`, sale de un regulador financiero.**
+
+🔧 **Y una corrección al método heredado:** la deuda 3 de `automotive` decía
+*«pártelo por la primera línea horizontal y lee la mitad del alcance»*. Hoy esa
+mitad contuvo **un recorte regulatorio** (TADAMOUN) **y un aviso de terceros**
+(`Sammy949/reliefvault`, 1.427 B: CSS adaptado de Microsoft PowerToys). **La línea
+horizontal ordena LEER; no anuncia qué se va a encontrar.**
+
 ## T419 — El deber de identificar la procedencia existe en TRES regiones y en ninguna lo escribe el regulador de energía salvo en una
 
 **Puerta nº 31, pase 58.** El deber de que el obligado sepa **de quién era cada
