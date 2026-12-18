@@ -9,6 +9,106 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 55 (**la novedad no es un repo nuevo: es que TRES sondas distintas de esta casa fallaron en el mismo pase por la MISMA causa —una lista de rutas incompleta— y las tres devolvían el fallo disfrazado de hallazgo sobre el mundo; la grafía que faltaba era `LICENCE`, la británica, en una KB cuyo regulador más citado es Ofgem**)
+
+### 🥇🥇🥇 El hallazgo de la semana: un repo pasó de «sin licencia» a «MIT embarcable» por UNA LETRA
+
+`tinguar/cnel-ficha` (**13★**, Ecuador, ficha de cortes de CNEL) estaba catalogable
+como **sin conceder**: las cuatro rutas canónicas de la flota —`LICENSE`,
+`LICENSE.md`, `LICENSE.txt`, `COPYING`— devuelven el **cuerpo de ausencia de 14 B**
+`d5558cd419c8`, reproducido ya once veces por esta casa.
+
+**Tiene licencia. Está en `LICENCE`.** MIT canónica, **1.064 B**, `dd97a8a9b89f`,
+**dentro de la banda MIT** (1.024–1.086 B).
+
+🔴 **Lo incómodo no es el fallo, es dónde estaba.** `Ofgem` aparece **72** veces en
+este KB; `ANEEL` **181**. La sonda de esta casa lleva 55 pases midiendo mercados
+británicos **sin saber escribir «licence» a la británica.**
+
+### Las tres sondas, el mismo fallo, en un solo pase
+
+| Sonda | Veredicto que daba | Lo que había de verdad | Ruta ausente de la lista |
+|---|---|---|---|
+| **Licencia** | `cnel-ficha` = sin conceder | **MIT 1.064 B** `dd97a8a9b89f` | **`LICENCE`** |
+| **Existencia de código** | 14/23 sirven código (**60,9 %**) | **23/24 (95,8 %)** sirven algo que no es README ni LICENSE | `Project.toml`, `build.gradle`, `pom.xml`, `setup.py`, `.gitignore` |
+| **README** | `open-MaStR` no tiene README (**14 B**) | **`README.rst` 9.384 B** `1f9c72b38f1d` | **`.rst`** |
+
+🥇 **La generalización, que es lo que se lleva la flota: una sonda de ausencia mide
+su propia lista de rutas, no el mundo. Publicar «no hay X» exige publicar la lista
+con la que se buscó X.**
+
+### 🥇🥇 `P7` gana su punto y enseña algo más fuerte que el punto
+
+Sellada: *«más del 90 % de las direcciones de repo de esta KB sirven al menos un
+fichero que no sea `README.md` ni `LICENSE`»*, con muestreo escrito por adelantado
+(24 direcciones, ordenadas por `sha256(dirección)` sobre **1.346 distintas**).
+
+**La MISMA muestra de 24 dio TRES cifras:**
+
+| Lista de rutas | Cifra | Qué estaba midiendo en realidad |
+|---|---|---|
+| 10 manifiestos (Node/Python/Go/Rust/Docker/Make) | **60,9 %** | *«¿tiene un manifiesto que yo reconozca?»* |
+| +14 rutas de ecosistema (Julia, Gradle, Maven, setuptools) | **79,2 %** | *«¿tiene un manifiesto de ALGÚN ecosistema?»* |
+| La pregunta que `P7` hacía de verdad | **95,8 %** | *«¿sirve algo que no sea README ni LICENSE?»* |
+
+🔴 **El sesgo tenía dirección y causa nombrable: la lista de 10 era de pila web, y
+`energy` es un sector de Julia, CMake y Fortran.** `LAMPSPUC/StateSpaceLearning.jl`
+y `rjmalves/sddp-lab` sólo aparecen con `Project.toml`; `opfab/operatorfabric-core`
+(proyecto LF Energy) con `build.gradle`; `GreenDelta/olca-license` con `pom.xml`.
+📌 **Una sonda diseñada sobre supuestos de desarrollo web lee de menos un KB de
+energía de forma sistemática, no aleatoria.**
+
+### 🔧 Y con la sonda arreglada se VERIFICA al `pase 54` en lugar de sospechar de él
+
+El `pase 54` declaró dos filas con *«cero bytes de código, 404 en 6 rutas»*. Con el
+38 % de falsos `README_ONLY` que acaba de medirse, esa afirmación quedaba en
+entredicho. **Re-sondeadas con 15 rutas:**
+
+| Repo | Rutas que responden |
+|---|---|
+| `outageaustralia/au-nz-utility-outage-observatory` | **sólo `README.md`** |
+| `ukoutage/uk-outage-status-widget` | **sólo `README.md`** |
+
+**Ni siquiera `.gitignore`** — que sí sirven **22 de los 24** repos ordinarios
+(**91,7 %**). 🥇 **El `pase 54` queda CONFIRMADO, y mejor instrumentado: lo que
+separa un repositorio-backlink de uno real no es el manifiesto, es `.gitignore`.
+Una sola petición decide lo que seis sondas de manifiesto no decidieron.**
+
+### 🔴 La primera procedencia de esta KB que NO reproduce
+
+`leco-performance-standards/README.md`:
+
+| Pase | Bytes | `sha256₁₂` | `pushed_at` |
+|---|---|---|---|
+| 54 | **19.092** | `03e142b78751` | 2026-11-23 |
+| **55** | **19.093** | `81ff0a079697` | **2026-11-23 (idéntico)** |
+
+Estable en **tres descargas** hoy. **Causa indeterminable desde aquí; se publica el
+conflicto, no se resuelve** (deuda 16).
+
+🥇 **Consecuencia firme y reutilizable: `pushed_at` NO ES UN DETECTOR DE CAMBIO DE
+CONTENIDO. Sólo el digesto lo es.** Esta KB usa `pushed_at` como señal de frescura
+en cientos de filas, y acaba de quedar medido que una ruta puede cambiar de bytes y
+de digesto con `pushed_at` congelado.
+
+### Lo agéntico de la semana, en una línea
+
+`veris-ai/rory-agent` (**10★**, MIT **1.080 B** `9c42d821ba8d`, push **2026-12-16**):
+**ocho implementaciones del mismo flujo de cobros de utility, una por pila de voz**,
+que llega a `arrears`, `payment arrangements` y `shutoff protection`. **Es un banco
+de comparación con datos sintéticos, no un producto** — y lo dice su propio README.
+**Del momento posterior al corte, la reconexión, no hay un solo agente.**
+
+### 🥇 Y la colisión de homónimos más limpia que ha medido esta casa
+
+`"religação"` en GitHub devuelve **exactamente 1** repositorio:
+`Alcateia-DS/resonance-nx`, *«artefatos públicos e **religação LGPL 2.1**
+(Nintendo Switch)»*. **Re-enlazado dinámico en el sentido de la LGPL, no reconexión
+eléctrica.** El `pase 48` de `automotive` registró la colisión de acrónimos; esto es
+peor y más interesante: **un homónimo entre dos cuerpos de derecho distintos
+—licencias de software y servicio universal— en la misma palabra portuguesa.**
+
+
 ## 2026-12-18 — pase 54 (**la novedad no es un agente: es que el único sistema del mundo que calcula la compensación automática del lado del OBLIGADO existe, está terminado, y no tiene fichero de licencia — y que dos de las seis filas del plano son repositorios con cero bytes de código**)
 
 ### 🥇🥇🥇 El hallazgo de la semana: `leco-performance-standards`, el obligado que nadie puede usar

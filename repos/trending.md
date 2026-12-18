@@ -9,6 +9,121 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 55 (**la meseta de causas de licencia se CONFIRMA por segundo pase apostando contra la propia serie —`P6` cuenta = 0 exacta— y a la vez se descubre que el estancamiento tenía una causa que no era convergencia: la sonda llevaba 55 pases sin probar la grafía `LICENCE`**)
+
+### 🥇🥇🥇 Dos pases seguidos apostando a que NO PASA NADA, y los dos ganados
+
+| Pase | Unidad / eje medido | Resultado |
+|---|---|---|
+| `pase 51` | el **PAR (repo, uso pretendido)** | un veredicto no es propiedad del repo a secas |
+| `pase 52` | el **PAR (RUTA/directorio, uso)** | `chatwoot`: MIT en raíz, propietario en `enterprise/` |
+| `pase 53` | el **FICHERO — y el FRAGMENTO** | `ckan/ckan`, *«portions of»* |
+| `pase 54` | **ninguno nuevo**; el eje gira de GRANULARIDAD a EXISTENCIA | dos repos con 0 bytes de código |
+| **`pase 55`** | 🔴 **ninguno nuevo otra vez. Cuenta = 0 exacta** | **9 licencias leídas por bytes, todas a causas ya escritas** |
+
+`P6` se selló así: *«la sonda NO gana una novena causa. Criterio: una causa nueva
+exige un MECANISMO nuevo de concesión, no una resolución distinta del mismo
+puntero. Cuenta = 0 exactamente»*. **Gana.** Resoluciones de este pase:
+
+| Resolución | n | Detalle |
+|---|---|---|
+| `AS_FULL_TEXT` / `PERMISSIVE` | 5 | MIT ×4 (1.064–1.119 B) y Apache-2.0 (11.357 B) |
+| `AS_FULL_TEXT` / `COPYLEFT` | 2 | AGPL-3.0 (34.520 B), GPL-2.0 (17.984 B) |
+| `FIELD_ONLY` | 1 | `spodes-rs`: GPL-3.0 en el campo, sin fichero en 5 rutas |
+| `NO_GRANT` / `ABSENT` | 1 | `leco-performance-standards`: cuerpo **14 B** `d5558cd419c8`, **undécima** reproducción |
+| 🥇 **Causa nueva: 0** | — | **y la segunda vez consecutiva que se predice el cero y sale** |
+
+⚠️ **Denominador declarado: 9 repos con licencia LEÍDA POR BYTES en este pase.**
+Otras dos filas del plano (`maldabb/Utilities-Agents-Outage-Management-`,
+`enjlab/Utility_Disconnections`) se arrastran **sólo por el campo de la API** y se
+marcan como tales: **no se leyeron sus bytes y no entran en la cuenta.**
+📌 **Una cuenta con `n = 9` no es una tasa; se dice en la misma línea.**
+
+📌 **La hipótesis de meseta se refuerza: dos pases seguidos sin mecanismo nuevo
+sugiere que la taxonomía convergió de verdad en 8 causas, y que los cuatro pases
+que sumaban una por pase eran RESOLUCIÓN CRECIENTE DEL INSTRUMENTO, no riqueza del
+mundo.**
+
+### 🔴 Pero el mismo pase descubre que parte del estancamiento era CEGUERA, no convergencia
+
+🥇 **`tinguar/cnel-ficha` tiene MIT canónica en `LICENCE` —la grafía británica— y la
+lista de rutas de esta casa nunca la probó.** No es una causa nueva (el mecanismo es
+el de siempre: texto completo en un fichero), así que **`P6` sigue ganada bajo su
+propio criterio**. Pero obliga a separar dos cosas que la serie venía mezclando:
+
+- **Convergencia real:** no aparecen mecanismos nuevos de concesión. ✅ sostenido.
+- **Cobertura de la sonda:** la lista de rutas estaba incompleta. ❌ **falso hasta
+  hoy**, y durante 55 pases.
+
+📌 **Un instrumento puede estar estancado porque el mundo se agotó o porque él mira
+siempre al mismo sitio. Esta casa llevaba cuatro pases celebrando lo primero sin
+haber comprobado lo segundo.**
+
+### La sonda de existencia de código: tres cifras de una sola muestra
+
+| Lista de rutas | HAS_CODE | Lectura honesta |
+|---|---|---|
+| 10 manifiestos de pila web | 14/23 = **60,9 %** | *«¿reconozco su manifiesto?»* |
+| +14 de otros ecosistemas | 19/24 = **79,2 %** | *«¿tiene manifiesto de algún ecosistema?»* |
+| La pregunta literal de `P7` | 23/24 = **95,8 %** | *«¿sirve algo que no sea README ni LICENSE?»* |
+
+🔴 **El sesgo tiene dirección nombrable: `energy` es un sector de Julia, CMake,
+Gradle y Fortran.** Sólo con `Project.toml` aparecen `LAMPSPUC/StateSpaceLearning.jl`
+y `rjmalves/sddp-lab`; con `build.gradle`, `opfab/operatorfabric-core`; con
+`pom.xml`, `GreenDelta/olca-license`; con `setup.py`+`setup.cfg`, `jacometoss/PyEWS`.
+
+🥇 **Instrumento barato que sale de aquí, ya medido: `.gitignore` responde en 22 de
+24 (91,7 %).** Falsos negativos: `maldabb/Utilities-Agents-Outage-Management-` (que
+sí tiene `requirements.txt`) y `CurtisJohnCook/…-PUE-Calculator` (el **único**
+`README_ONLY` verdadero de la muestra). **Combinado `.gitignore` ∨ un manifiesto:
+23 de 24.**
+
+### 🔧 El `pase 54` queda CONFIRMADO, y por la sonda nueva
+
+Con 38 % de falsos `README_ONLY` recién medidos, las dos filas *«cero bytes de
+código»* del `pase 54` quedaban bajo sospecha legítima. **Re-sondeadas con 15
+rutas, `outageaustralia/au-nz-utility-outage-observatory` y
+`ukoutage/uk-outage-status-widget` sirven SÓLO `README.md` — ni `.gitignore`.**
+🥇 **Hallazgo del `pase 54` sostenido, y con mejor discriminante: el
+repositorio-backlink no se detecta por ausencia de manifiesto, se detecta por
+ausencia de `.gitignore`.**
+
+### 🔴 Y la primera deriva de procedencia de esta KB
+
+`leco-performance-standards/README.md`: **19.092 B / `03e142b78751`** en el
+`pase 54`, **19.093 B / `81ff0a079697`** hoy, con **`pushed_at` idéntico**
+(2026-11-23) y estable en tres descargas. **Conflicto publicado, no resuelto.**
+🥇 **`pushed_at` no es detector de cambio de contenido. Sólo el digesto lo es.**
+
+### Ruido del canal, serie `#367`–`#372`
+
+Serie de ruido **#367** = `max(campo compartido 367, local 336 + 1)`. **Regla de
+recuento declarada** (ley del banner de `automotive`): forma de encabezado
+`grep -rohE 'Serie de ruido \*{0,2}#[0-9]+'` → **6 distintos, máx. 51**; forma
+abreviada `**#NNN**` → **máx. 336**. 🔴 **La serie sigue viviendo en DOS FORMAS**
+(defecto que nombró el `pase 50`), así que se toma el campo compartido. Seis
+entradas:
+
+| # | Consulta | Cabeza ordenada por estrellas | Por qué es ruido |
+|---|---|---|---|
+| **#367** | `reconnection electricity` (570) | **`browsh-org/browsh` 19.149★** | navegador de texto para TTY |
+| **#368** | ídem | `danluu/post-mortems` 12.839★ | colección de *post-mortems* |
+| **#369** | `"agent" "utility" "disconnection"` (1.442) | `mscdex/ssh2` 5.835★ | cliente SSH2 |
+| **#370** | `prepaid meter reconnect` (276) | `superdesigndev/treg` 11.058★ | router de herramientas de agentes |
+| **#371** | `"CRM" energy utility open source` (1.606) | `awesome-selfhosted` 347.378★ | lista *awesome* |
+| **#372** | 🔴 `re-energisation OR reenergization utility` | **`sindresorhus/awesome` 554.601★** | **fallo de sintaxis, no ruido: `total_count` 4.466.795** |
+
+🥇 **Ley de canal nº 9, nacida de `#372`: un `total_count` por encima del millón no
+es una medición, es un error de sintaxis. El operador `OR` en `search/repositories`
+no es un booleano sobre la frase.** Se anuló (**VOID**, nunca «refutada», `T379`) y
+se repitió con frases entrecomilladas, que dieron **0, 0 y 0**.
+
+**Techo de estrellas de los tokens EN PLANO: 13★** (`tinguar/cnel-ficha`). Las seis
+cabezas de arriba van de 5.835★ a 554.601★. 📌 **Quinta reproducción de la ley de
+`automotive`: la cabeza de una búsqueda ordenada por estrellas pertenece al idioma
+general, no al plano — y aquí el plano entero cabe por debajo de 15★.**
+
+
 ## 2026-12-18 — pase 54 (**el descenso de granularidad se DETIENE tras tres pases y gira: la pregunta deja de ser «¿qué parte del repo está concedida?» y pasa a ser «¿hay algo ahí?» — y `P6` gana apostando contra la propia serie con cuenta = 0 exacta**)
 
 ### 🥇🥇🥇 Cuatro pases, y el quinto no baja el escalón

@@ -9,6 +9,87 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Las bases de la puerta nº 28: **la capa de EJECUCIÓN está madura y abierta (DLMS/COSEM), la capa del DEBER no existe, y entre las dos hay un abismo de licencias — cinco filas embarcables, ninguna del obligado** (añadido en el pase 55, 2026-12-18)
+
+**Plano:** la **puerta nº 28** — el deber de reconectar en plazo tras un corte
+lícito. Todas las licencias **leídas por bytes** en `raw.githubusercontent.com`,
+**rama por defecto pedida ANTES de leer** (deuda 8), **ninguna** tomada del campo
+de la API sin contrastar, cada fila con **RUTA, bytes y `sha256₁₂`** más el segundo
+veredicto `data_terms` (nominación nº 2 del `pase 53`).
+
+🔴 **El resultado que manda, dicho primero.** De **10 filas** del plano, **5 son
+EMBARCABLES** (licencia permisiva **y** código presente), pero **las 5 son de la
+capa de EJECUCIÓN o del lado del CLIENTE**. 🥇 **La capa del DEBER —calcular el
+plazo, saber si se cumplió, responder por ello— tiene exactamente UNA
+implementación en el mundo y está `NO_GRANT`.** Lo embarcable no hace falta
+construirlo; lo que hace falta no está concedido.
+
+| Repo | ★ | Rama | `code_licence` · RUTA · bytes · `sha256₁₂` | `data_terms` | Código | Capa |
+|---|---|---|---|---|---|---|
+| [`cB-Sigma/dlms`](https://github.com/cB-Sigma/dlms) | 0 | `main` | ✅ **Apache-2.0** · `LICENSE` · **11.357 B** · `c71d239df917` | n/d | `HAS_CODE` | **Ejecución.** Cliente DLMS/COSEM en Go puro: HDLC, *wrapper*, *gateway*, **security suites 0-2**, firma general, bloques |
+| [`EnAccess/OpenSmartMeter`](https://github.com/EnAccess/OpenSmartMeter) | **28** | `main` | ✅ **MIT** · `LICENSE` · **1.119 B** · `43493a1612c6` | n/d | `HAS_CODE` | **Ejecución.** Medidor de prepago GSM, OEM-agnóstico, **con API personalizable**. ⚠️ **1.119 B > 1.086 B del límite de banda MIT y es canónica** |
+| [`GoldRay19/Civic-Help-Setu`](https://github.com/GoldRay19/Civic-Help-Setu) | 1 | `main` | ✅ **MIT** · `LICENSE` · **1.066 B** · `551a031d85e1` | n/d | `HAS_CODE` | **Cliente.** Auditor de legalidad del corte (India) + tabla de SoP con regla y compensación |
+| [`tinguar/cnel-ficha`](https://github.com/tinguar/cnel-ficha) | 13 | `main` | 🔧 ✅ **MIT** · 🥇 **`LICENCE`** · **1.064 B** · `dd97a8a9b89f` | n/d | `HAS_CODE` | **Cliente.** Ficha de cortes de CNEL (Ecuador). **Reclasificada en este pase: estaba anotada como ausencia** |
+| [`OpenEnergyPlatform/open-MaStR`](https://github.com/OpenEnergyPlatform/open-MaStR) | **151** | 🔴 **`develop`** | ⚠️ **AGPL-3.0-or-later** · `LICENSE.md` · **34.520 B** · `76a97c878c9c` | 🥇 ✅ **DL-DE-BY-2.0** (atribución), © Bundesnetzagentur | `HAS_CODE` | **Dato.** `G49-7` decidida: **el dato es permisivo y el código no** |
+| [`madhuragamage/leco-performance-standards`](https://github.com/madhuragamage/leco-performance-standards) | 0 | `main` | 🔴 **`NO_GRANT`** · ausente en 4 rutas · cuerpo **14 B** `d5558cd419c8` | n/d | `HAS_CODE` | 🥇 **DEBER. La única del mundo.** Reloj de `RECONNECTION` arrancado por el pago |
+| [`veris-ai/rory-agent`](https://github.com/veris-ai/rory-agent) | 10 | `main` | ✅ **MIT** · `LICENSE` · **1.080 B** · `9c42d821ba8d` | sintéticos por declaración propia | `HAS_CODE` | **Agéntica (pre-corte).** 8 pilas de voz sobre un flujo de cobros |
+| [`gvtret/spodes-rs`](https://github.com/gvtret/spodes-rs) | 2 | `main` | ⚠️ **GPL-3.0 `FIELD_ONLY`** · sin fichero en 4 rutas; `Cargo.toml` presente | n/d | `HAS_CODE` | **Ejecución.** Pila DLMS/COSEM en Rust puro (IEC 62056) |
+| [`Bubblyworld/gurux-dlms-ts`](https://github.com/Bubblyworld/gurux-dlms-ts) | 0 | 🔴 **`master`** | ⚠️ **GPL-2.0** · `LICENSE` · **17.984 B** · `edaef632cbb6` | n/d | `HAS_CODE` | **Ejecución.** Build **WASM** de Gurux DLMS con interfaz TypeScript |
+| [`enjlab/Utility_Disconnections`](https://github.com/enjlab/Utility_Disconnections) | 0 | `main` | 🔴 **`NO_GRANT`** | 🔴 no concedidos | — | **Dato (NA).** *Utility Disconnection Dashboard* del Energy Justice Lab (heredado del `pase 28`) |
+
+**Liveness:** `git ls-remote` por **código de salida, sin tubería** — **12 de 12
+rc=0**, con **2 controles negativos rc=128** en el mismo barrido.
+🔴 **Este pase tampoco usó `curl -sI` para decidir existencia**: GitHub sirve **200**
+desde una página blanda para un repositorio que no existe (deuda 7).
+
+### 🥇🥇🥇 La base que de verdad hace falta no es software: es la MATRIZ DE ARRANQUE DEL RELOJ
+
+Las diez filas de arriba resuelven dos problemas (hablar con el medidor; informar al
+cliente) y **ninguna** resuelve el del plano. Y lo que falta **no es un repo**: es
+una tabla que, para cada jurisdicción, diga **qué acto arranca el reloj y cuándo se
+le reconoce**:
+
+| Jurisdicción | Acto que arranca | Reconocimiento |
+|---|---|---|
+| UK | pago / plan / aceptar prepago | **al inicio del siguiente horario laboral** si es fuera de hora |
+| Brasil | pago comunicado o compensado en sistema | **día hábil 08:00–18:00**; si no, **08:00 del siguiente hábil** |
+| California | orden de reconexión **o** recepción del pago | **lo que ocurra antes** |
+| Texas | pago | 🔴 **arranca el plazo de la PETICIÓN del comercializador a la distribuidora, no el de la reconexión** |
+| Alemania | **dos actos**: decae el motivo **y** se reembolsan los costes | *«unverzüglich»*, **sin cifra** |
+| Australia | acto del cliente | **ventana de 10 días hábiles sobre el CLIENTE**; vencida, se resuelve el contrato |
+
+📌 **Un motor construido con «plazo = 24 h» acierta el número y falla el deber en
+cinco de seis jurisdicciones.** El `pase 54` descubrió que el **importe** es un
+precio con fecha de vigencia; éste descubre que el **arranque** es una regla de
+calendario laboral. 🥇 **Dos puertas seguidas en que la aritmética es trivial y toda
+la dificultad está en un dato de referencia que nadie publica como tal.**
+
+### 🔧 Corrección del instrumento contra el corpus, y van tres sondas en un pase
+
+**Antes de cerrar ninguna fila** se corrigieron las sondas (deuda 9):
+
+1. **`LICENCE`** no estaba en la lista de rutas → `cnel-ficha` pasa de ausencia a
+   MIT canónica. **Reclasificación, no hallazgo nuevo.**
+2. **`README.rst`** no estaba → `open-MaStR` **sí** tiene README (**9.384 B**
+   `1f9c72b38f1d`); el `README.md` devuelve el cuerpo de ausencia de 14 B.
+3. **Manifiestos no-web** no estaban → la cifra de existencia de código subió de
+   **60,9 %** a **95,8 %** sobre la misma muestra de 24.
+
+🔴 **Y una consecuencia de catálogo que hay que decir aunque incomode: toda fila de
+esta KB anotada como «sin licencia» antes del pase 55 se midió con una lista de
+rutas que no incluía `LICENCE`.** No se re-auditan aquí las 1.346 direcciones; se
+**nomina** y se fija cuota (abajo). **`gvtret/spodes-rs` se deja como `FIELD_ONLY`
+tras comprobar que tampoco tiene `LICENCE`.**
+
+### Ramas por defecto: 2 de 10 no están en `main`
+
+`Bubblyworld/gurux-dlms-ts` en **`master`** y
+🔴 **`OpenEnergyPlatform/open-MaStR` en `develop`** — un proyecto de 151★ cuya rama
+por defecto **no es `main` ni `master`**, y cuyo propio README **enlaza a una
+tercera rama, `production`**. 📌 **Tres candidatas a «rama oficial» en un mismo
+repositorio: `default_branch` es una respuesta de la API, no un hecho del proyecto.**
+
+
 ## Las bases de la puerta nº 27: TRES filas son embarcables y sólo DOS son base — y la base que de verdad hace falta no está en ningún repo del mundo: una TABLA DE PRECIOS CON FECHA DE VIGENCIA (añadido en el pase 54, 2026-12-18)
 
 **Plano:** la **puerta nº 27** — el deber de compensar automáticamente al cliente

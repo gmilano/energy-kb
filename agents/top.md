@@ -11,6 +11,84 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 55 (2026-12-18) — puerta nº 28: **la capa agéntica del deber de RECONECTAR es cero, pero existe un BANCO DE COMPARACIÓN DE AGENTES DE VOZ bajo MIT para el momento inmediatamente anterior al corte — y es, con diferencia, el artefacto más accionable que este plano produce**
+
+**Plano:** la **puerta nº 28** — *el deber de reconectar el suministro en plazo tras
+un corte lícito*. Afilada antes de sellar: la mitad *«no cortar al cliente
+protegido»* ya la midió el `pase 28` y **no se recuenta** (censo con `-w` contra
+`55c7202`: 43 ocurrencias en el árbol limpio).
+
+**Toda fila de abajo:** licencia **leída por bytes** en `raw.githubusercontent.com`
+con **RUTA, bytes y `sha256₁₂`**, rama por defecto pedida **ANTES** de leer
+(deuda 8), liveness por **`git ls-remote` según código de salida** (**12 de 12
+rc=0; 2 controles negativos rc=128** en el mismo barrido) y **sonda de existencia
+de código** (nominación nº 1 del `pase 54`).
+
+🔴 **Cuántas filas reales hay, dicho antes de la tabla: CUATRO, y ninguna implementa
+el deber del plano.** No se rellena hasta cinco. Lo que se buscó y no apareció está
+escrito abajo.
+
+| Agente / artefacto | ★ | Rama | `code_licence` · RUTA · bytes · `sha256₁₂` | `data_terms` | Código | Qué es, y qué NO es |
+|---|---|---|---|---|---|---|
+| [`veris-ai/rory-agent`](https://github.com/veris-ai/rory-agent) | **10** | `main` | ✅ **MIT** · `LICENSE` · **1.080 B** · `9c42d821ba8d` | **sintéticos por declaración propia** | `HAS_CODE` | 🥇 **Ocho implementaciones del MISMO flujo de atención de utility, una por pila de voz**, para comparar: Pipecat (Deepgram+OpenAI+ElevenLabs), Gemini Live, Gemini Live Extended Thinking, OpenAI Realtime, LiveKit Agents, Vapi, Deepgram Voice Agent, ElevenLabs Conversational AI. El flujo **llega a `arrears`, `payment arrangements` y `shutoff protection`**. 🔴 **NO es producto:** *«Rory is a simulation and reference project, not a production utility service»*; cuentas, facturas, lecturas y acuerdos **sintéticos**, credenciales de *sandbox*. Hermano de `riley-agent` (banca) |
+| [`madhuragamage/leco-performance-standards`](https://github.com/madhuragamage/leco-performance-standards) | 0 | `main` | 🔴 **`NO_GRANT`** · ausente en `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING` · cuerpo **14 B** `d5558cd419c8` | n/d | `HAS_CODE` | **La única fila del OBLIGADO del plano.** `RECONNECTION` es uno de 8 `serviceType`; *«For RECONNECTION, `submittedAt` is the payment time, because that is when the clock starts»*. Eventos de cliente aceptados: sólo `PAYMENT` y `CONFORMITY_RECEIVED`. Días hábiles `Asia/Colombo`, festivos, exclusiones que **pausan** el reloj, `ClockResult` como instantánea. ⚠️ Umbrales **provisionales por declaración propia** |
+| [`GoldRay19/Civic-Help-Setu`](https://github.com/GoldRay19/Civic-Help-Setu) | 1 | `main` | ✅ **MIT** · `LICENSE` · **1.066 B** · `551a031d85e1` | n/d | `HAS_CODE` | Asistente cívico con IA del lado del **CLIENTE** (India). Trae `src/components/electricity/DisconnectionLegalityCard.jsx`, `ElectricityConsumerWorkspace.jsx`, `electricityConsumerService.js` y `docs/electricity-rights-of-consumers-cgrf.md` (**4.828 B** `8047932ecc32`). 🔴 **Su tabla de SoP NO trae fila de reconexión tras pago** |
+| [`maldabb/Utilities-Agents-Outage-Management-`](https://github.com/maldabb/Utilities-Agents-Outage-Management-) | 0 | `main` | 🔴 **`NO_GRANT`** · ausente en las rutas canónicas | n/d | `HAS_CODE` (`requirements.txt`) | *«Outage Management Agent»*, push **2025-10-13**. **Apagón, no corte por impago**: adyacente, fuera de plano. ⚠️ **No sirve `README.md` ni `.gitignore`** |
+
+### 🥇 El hallazgo de la tabla: el único agente del sector es un BANCO, y eso es mejor noticia de lo que parece
+
+En 28 puertas, la capa agéntica ha sido casi siempre **cero**. Aquí no es cero: es
+**una cosa distinta de un producto**. `rory-agent` no resuelve el problema del
+cliente — **resuelve el problema del comprador**, que es *«¿qué pila de voz
+elijo?»*. 📌 **Para AI Studios eso vale más en el arranque de un *engagement* que un
+agente terminado: permite llegar con ocho implementaciones comparables del mismo
+flujo de cobros y decidir con evidencia, bajo MIT, sin negociar nada.**
+
+🔴 **Y marca la frontera del plano con precisión incómoda: cubre el momento ANTERIOR
+al corte (`shutoff protection`, planes de pago). Del momento POSTERIOR —la
+reconexión, que es el que tiene plazo legal en tres regiones— no hay un solo
+agente.**
+
+### Lo que se buscó y NO apareció (para que el cero sea interpretable)
+
+| Consulta | `total_count` | Resultado |
+|---|---|---|
+| `"re-energisation"` | **0** | el término exacto de la ley australiana **no existe en GitHub** |
+| `"reconnection" "guaranteed standards"` | **0** | — |
+| `"reconnection order" utility` | **0** | — |
+| `"religação"` | **1** | 🥇 **homónimo jurídico**: `Alcateia-DS/resonance-nx`, *re-enlazado* **LGPL 2.1** en una Nintendo Switch |
+| `"agent" "utility" "disconnection"` | 1.442 | cabeza: `post-mortems` 12.839★, `ssh2` 5.835★ — **ruido** |
+| `utility customer service agent energy billing arrears` | 37 | de ahí sale `rory-agent` (10★) |
+| `reconnection electricity in:name,description,readme` | 570 | cabeza: **`browsh` 19.149★**, un navegador de texto |
+
+**Controles de acento corridos ANTES de creer los ceros** (`T379`, el control
+negativo es propiedad del par *(token, canal)*): `"configuração"` **10.710**,
+`"energia elétrica"` **558**, `"corte de energia"` **22**. **El canal sirve
+acentos; los ceros son del sujeto.**
+
+🔴 **Un fallo de canal declarado VOID, no refutación:** `re-energisation OR
+reenergization utility` devolvió **4.466.795** con `sindresorhus/awesome` en
+cabeza. **El operador `OR` en `search/repositories` no es un booleano sobre la
+frase.** Nueva ley de canal: *un `total_count` por encima del millón no es una
+medición, es un error de sintaxis.*
+
+### 🔧 Corrección de instrumento que afecta a TODA esta tabla, y a las 54 anteriores
+
+La sonda de licencias de esta casa **nunca probó la grafía `LICENCE`**. Con ella,
+`tinguar/cnel-ficha` pasa de *sin conceder* a **MIT canónica (1.064 B,
+`dd97a8a9b89f`)**. Y la sonda de README nunca probó `.rst`: `open-MaStR` **sí**
+tiene README, en `README.rst` (**9.384 B** `1f9c72b38f1d`).
+🥇 **Tres sondas distintas —licencia, existencia de código y README— fallaron en
+este pase por la MISMA causa: una lista de rutas declarada incompleta. Los tres
+fallos se presentaban como hallazgos sobre el mundo.**
+
+📌 **Y `EnAccess/OpenSmartMeter` reproduce, en una industria distinta, la corrección
+de banda MIT del `pase 48` de `automotive`: su `LICENSE` mide 1.119 B — POR ENCIMA
+del límite superior (1.086 B) de la banda de esta casa— y es canónica; sólo tiene
+la línea de copyright larga. La banda detecta un puntero sub-kB; NUNCA debe
+rechazar un fichero por ser largo.**
+
+
 ## Pase 54 (2026-12-18) — puerta nº 27: **la capa agéntica es CERO, el único obligado con software terminado NO TIENE LICENCIA, y dos de las seis filas no contienen código**
 
 **Plano:** la **puerta nº 27** — *el deber de compensar automáticamente al cliente

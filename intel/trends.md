@@ -8,6 +8,129 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T406 — El plazo de reconexión es el mismo en casi todas partes (24 h); lo que cambia —y lo que rompe los motores— es **QUIÉN ARRANCA EL RELOJ Y CUÁNDO SE LE RECONOCE EL ACTO**
+
+**Signal strength: ★★★★★ · Timeline: ahora · Regiones: Global (las cuatro, con cifra en tres)**
+
+En 27 puertas el reloj lo disparó el obligado (su propio fallo), un evento físico,
+un período de calendario o una petición del cliente. **La puerta nº 28 es la
+primera en que lo dispara el PAGO de la contraparte**, y el obligado **no controla
+el inicio de su propio plazo**: se entera por una conciliación de cobros, no por un
+sensor.
+
+| Jurisdicción | Plazo | **Arranque del reloj** |
+|---|---|---|
+| UK | **24 h** | pago / plan / aceptar prepago — **si es fuera de horario, empieza al abrir la oficina** |
+| Brasil | **4 h** indebida · **4/8 h** urgente · **24/48 h** normal | pago **comunicado o compensado en sistema**, día hábil **08:00–18:00**; si no, **08:00 del siguiente hábil** |
+| California | **24 h** remota · **1 día hábil** campo | **lo primero** entre la orden de reconexión y el cobro |
+| Washington | **24 h** · **4 h** si fue remota | el pago, o una hora pactada |
+| Pensilvania | **24 h** | el pago (ídem cortes erróneos y 1-dic a 31-mar) |
+| Texas | 🔴 **el plazo es de la PETICIÓN** | pago < 12:00 → petición **antes de 14:00 del mismo día** |
+| Alemania | **«unverzüglich»**, sin cifra | **DOS actos**: decae el motivo **y** se reembolsan los costes del corte |
+| Australia | 🔴 **ventana de 10 días hábiles sobre el CLIENTE** | el acto del cliente; vencida, **se resuelve el contrato** |
+
+🥇🥇🥇 **La consecuencia de ingeniería está medida en código real, no supuesta.**
+`madhuragamage/leco-performance-standards` tuvo que **sobrecargar un campo de su
+API** por esta sola razón: *«For `RECONNECTION`, `submittedAt` is the payment time,
+because that is when the clock starts»* — el mismo campo significa otra cosa para
+uno de sus ocho tipos de servicio.
+
+🔴 **Un motor que codifique «plazo = 24 h» acierta el número y falla el deber en
+cinco de ocho jurisdicciones.** 📌 **Y hay simetría con el `pase 54`: allí el dato
+que faltaba era la FECHA DE VIGENCIA del importe; aquí es la REGLA DE CALENDARIO
+LABORAL del arranque. Dos puertas seguidas donde la aritmética es trivial y toda la
+dificultad vive en un dato de referencia que nadie publica como dato.**
+
+---
+
+## T407 — El deber puede estar PARTIDO ENTRE DOS EMPRESAS: en Texas quien debe el plazo no toca el interruptor, y quien lo toca no debe el plazo
+
+**Signal strength: ★★★★☆ · Timeline: ahora · Regiones: North America (Texas) + APAC (Australia, rr. 121/122)**
+
+**16 TAC § 25.483** no pone plazo a la reconexión: pone plazo a la **petición** que
+el comercializador minorista (REP) debe cursar a la distribuidora (TDU). Pago antes
+de las 12:00 de un día hábil → petición **antes de las 14:00 del mismo día**; pago
+tras las 19:00 → **14:00 del siguiente día hábil**; fin de semana o festivo →
+**14:00 del primer día hábil**.
+
+🥇 **Ninguna de las 27 puertas anteriores tenía un obligado incapaz de cumplir por
+sí mismo su obligación.** Australia muestra la misma forma con otro reparto: la
+**regla 121** obliga al comercializador a *gestionar* la energización y la **122**
+obliga a la distribuidora a *ejecutarla*.
+
+📌 **Consecuencia de modelado, directa: la unidad del deber no es la empresa, es el
+PAR (deber, capacidad de ejecución). Un motor de SLA con una sola entidad
+«obligado» es estructuralmente incapaz de representar un mercado desagregado** — y
+el mercado desagregado es justamente el modelo de Texas, Australia y buena parte de
+EMEA.
+
+🔴 **Y hay un efecto de medición colateral:** en estos mercados *«la distribuidora
+incumplió»* y *«el comercializador incumplió»* son hechos distintos que se agregan
+al mismo indicador. **Cualquier estadística de cumplimiento que no diga cuál de los
+dos midió es ambigua por construcción.**
+
+---
+
+## T408 — Una sonda de ausencia mide su propia lista de rutas: tres instrumentos de esta casa dijeron «no hay» y los tres se equivocaron en el mismo pase
+
+**Signal strength: ★★★★★ · Timeline: ahora · Regiones: Global (defecto de método, no de mercado)**
+
+| Sonda | Veredicto | Realidad | Ruta ausente |
+|---|---|---|---|
+| Licencia | `tinguar/cnel-ficha` sin conceder | **MIT 1.064 B** `dd97a8a9b89f` | 🥇 **`LICENCE`**, grafía británica |
+| Existencia de código | 14/23 = **60,9 %** | 23/24 = **95,8 %** | `Project.toml`, `build.gradle`, `pom.xml`, `setup.py`, `.gitignore` |
+| README | `open-MaStR` sin README (**14 B**) | **`README.rst` 9.384 B** `1f9c72b38f1d` | **`.rst`** |
+
+🥇🥇🥇 **La misma muestra de 24 direcciones dio TRES cifras —60,9 %, 79,2 % y
+95,8 %— según la lista de rutas. «¿Cuántos repos tienen código?» no es una pregunta
+bien planteada sin lista declarada: el número es propiedad de la SONDA.** Es la ley
+de la regla de recuento que la flota aprendió para las series de identificadores,
+reproducida ahora en una sonda de existencia.
+
+🔴 **El sesgo tiene dirección nombrable y no es aleatorio: la lista de 10 rutas era
+de pila web y `energy` es un sector de Julia, CMake, Gradle y Fortran.** Una sonda
+diseñada sobre supuestos de desarrollo web **lee de menos un KB de energía de forma
+sistemática**.
+
+**Instrumento barato que sale de aquí, ya medido:** `.gitignore` responde en **22 de
+24** (**91,7 %**); combinado con un manifiesto cualquiera, **23 de 24**. **Una sola
+petición decide lo que seis sondas de manifiesto no decidieron.** Y discrimina lo
+que importa: las dos filas *repositorio-backlink* del `pase 54` **no sirven
+`.gitignore`**, lo que **confirma** aquel hallazgo en vez de refutarlo.
+
+📌 **Corolario para la flota, escrito como regla: publicar «no hay X» obliga a
+publicar la lista con la que se buscó X. Sin ella, la afirmación no es falsable.**
+
+---
+
+## T409 — `pushed_at` no detecta cambios de contenido: la primera procedencia de esta KB que no reproduce lo hace con la fecha de empuje congelada
+
+**Signal strength: ★★★★☆ · Timeline: ahora · Regiones: Global (metodología)**
+
+`madhuragamage/leco-performance-standards/README.md`, misma ruta y misma rama:
+
+| Pase | Bytes | `sha256₁₂` | `pushed_at` |
+|---|---|---|---|
+| 54 | 19.092 | `03e142b78751` | 2026-11-23 |
+| **55** | **19.093** | **`81ff0a079697`** | **2026-11-23** |
+
+Estable en **tres descargas** consecutivas hoy. **La causa no es determinable desde
+aquí** —no hay historia del repositorio de un tercero y no se clonó— así que **se
+publica el conflicto y no se resuelve**.
+
+🥇 **Lo que sí queda firme: `pushed_at` NO es un detector de cambio de contenido.
+Sólo el digesto lo es.** Esta KB usa `pushed_at` como señal de frescura en cientos
+de filas, y acaba de quedar medido que una ruta puede cambiar de bytes **y** de
+digesto con la fecha de empuje inmóvil.
+
+🔴 **Y la lectura fuerte, que es la que importa para la nominación nº 1 del
+`pase 54`:** la primera vez que esta casa re-lee una terna de procedencia *(ruta,
+bytes, digesto)* un pase después, **no reproduce**. Si eso se repite al re-auditar
+el catálogo, **el corpus estaría sosteniendo veredictos que ya no puede defender**.
+**Una no-reproducción no es una tasa; hace falta la auditoría con cuota para
+saberlo.**
+
+
 ## T403 — El deber de compensar se cumple pagando un número que SUBE CADA AÑO POR CALENDARIO, y ningún obligado publica la fecha de la tabla que aplicó
 
 **Signal strength: ★★★★★ · Timeline: ahora · Regiones: EMEA (CPIH, 1 de abril) + North America (Michigan, 1 de octubre)**

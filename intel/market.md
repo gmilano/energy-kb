@@ -10,6 +10,428 @@ updated: 2026-12-18
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-18 — pase 55 (el plano del **deber de RECONECTAR el suministro en plazo tras un corte lícito**: la **puerta nº 28**, la primera en 28 cuyo reloj **lo arranca la CONTRAPARTE** y no el obligado — y el pase en que **TRES instrumentos distintos fallaron por la misma causa**, una lista de rutas incompleta, de modo que «no hay licencia», «no hay código» y «no hay README» resultaron ser hallazgos sobre la sonda y no sobre el mundo)
+
+> **Identidad: `pase 55`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `509218f`, `pase 54`, 2026-12-18). Directorio ejecutable:
+> `compose/code/p55-reconnection-duty/`.
+> **Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase55.md`,
+> **14.622 B**, `sha256₁₂ 3401d8bcd828` — **recomputado byte-idéntico al cierre**.
+> **Puntero adelantado y verificado ANTES de buscar** (deuda 12): `next = 11`,
+> commit `c81056a`, local == remoto por `git ls-remote`.
+> 🔴 **En `refs/heads/claude/ecstatic-mccarthy-1tave7`, NO en `origin/main`**
+> (que marcaba `next = 10` al arrancar esta sesión) — **CUARTA sesión
+> consecutiva** (`G52-11` → `G53-13` → `G54-9` → `G55-1`).
+
+### 🔴 Primero, la consecuencia consumada: cuatro pases seguidos sobre la misma industria
+
+El `pase 54` escribió que si el puntero vive en una rama y la flota lo lee de
+`main`, *«el próximo pase horario reprocesa `energy`»*. **Esta sesión arrancó
+leyendo `origin/main` con `next = 10` → `energy`.** La predicción se cumplió en el
+arranque mismo.
+
+| Pase | Puntero escrito en | `origin/main` al arrancar | Industria procesada |
+|---|---|---|---|
+| 52 | rama de sesión | `next = 10` | `energy` |
+| 53 | `claude/…-64xlcm` | `next = 10` | `energy` |
+| 54 | `claude/…-xgb60a` | `next = 10` | `energy` |
+| **55** | `claude/…-1tave7` | **`next = 10`** | **`energy`** |
+
+📌 **Ya no es una incidencia de registro: son cuatro pases de flota gastados en una
+industria mientras otras once esperan.** No está en mano de esta sesión
+arreglarlo —tiene prohibido empujar a `main` sin permiso explícito— así que se
+deja **medido**, no silenciado. **La reparación es de una línea y es de quien
+pueda fusionar la rama.**
+
+### El hallazgo, en una frase
+
+El `pase 54` preguntó *«cuando el indicador se incumple, ¿tiene el cliente derecho
+de cobro sin pedirlo?»*. Éste pregunta lo siguiente —**«y cuando ya le cortaron,
+¿en cuánto tiempo tienen que volver a enchufarle?»**— y la respuesta es que
+**el PLAZO casi no varía (24 h en tres regiones) y lo que varía es QUIÉN ARRANCA
+EL RELOJ Y CUÁNDO SE LE RECONOCE EL ACTO.**
+
+🥇🥇🥇 **En las 27 puertas anteriores el reloj lo disparaba el obligado (su fallo),
+un evento físico (la avería), un período (el calendario) o una petición del
+cliente. En la nº 28 lo dispara EL PAGO DEL CLIENTE: el obligado no controla el
+inicio de su propio plazo, y no se entera por un sensor sino por una
+CONCILIACIÓN DE PAGOS.** Y eso tiene consecuencia de esquema, medida en código
+real, no supuesta: `madhuragamage/leco-performance-standards` escribe en su
+`README.md` (**19.093 B**, `81ff0a079697`), para uno solo de sus ocho
+`serviceType`:
+
+> *«For `RECONNECTION`, `submittedAt` **is the payment time, because that is when
+> the clock starts**.»*
+
+**Un campo del API cambia de significado según el tipo de servicio, exactamente
+porque este deber tiene otro dueño del reloj.** Y los únicos eventos de parte del
+cliente que el intake acepta son `PAYMENT` y `CONFORMITY_RECEIVED`.
+
+### 🔴 Deslinde obligatorio — y CORRIGE a la nominación que pidió el plano
+
+La nominación nº 3 del `pase 54` nombró la puerta nº 28 como *«no cortar al
+cliente protegido, **y** reconectar en plazo»*, declarando el vocabulario *«sin
+censar todavía»*. **Censado con `-w` contra el árbol anterior a esa declaración
+(`55c7202`, `pase 53`), la mitad «no cortar» NO ES VIRGEN: es el `pase 28`**,
+hecho hace 27 pases para North America (morosidad ≈23–25 mM USD, 1 de cada 6
+hogares, desconexiones 3,0 M → 3,5 M → **4,0 M (2025)**, LIHEAP −34 %, 19 estados
++ DC con protección y 31 sin ninguna estival).
+
+**43 ocurrencias en el árbol limpio; sólo 4 de las 47 de `HEAD` son la
+declaración de la propia nominación.** Lo contrario del `pase 54`, donde las 12
+eran autorreferencia. Tomar la nominación tal cual habría hecho **contar dos
+veces**. Se toma la mitad que el censo sí demuestra virgen: `reconnection` **0**,
+`religação` **0**, `reconnect` **1 y fuera de plano** (un valor de desplegable).
+
+- **No es el `pase 26`**: allí el corte es un **FALLO** y el reloj arranca con la
+  avería (FLISR, SAIDI/SAIFI). Aquí el corte es **LÍCITO y deliberado**.
+- **No es el `pase 28`**: allí el deber es **APLAZAR** el corte; aquí ya ocurrió y
+  el deber es **DESHACERLO**.
+- **No es el `pase 27`**: allí sale dinero; aquí sale **un camión o un comando al
+  medidor**.
+
+### 📐 El plazo no es la variable. Lo es el ARRANQUE del reloj
+
+| Jurisdicción | Plazo de reconexión | **Qué arranca el reloj** |
+|---|---|---|
+| **UK** (suministrador) | **24 h** desde pago total, plan de pagos acordado o aceptación de medidor de prepago | pago del cliente — pero **si paga fuera de horario laboral, las 24 h empiezan al inicio del siguiente horario laboral** (EDF) |
+| **Brasil** (distribuidora) | **4 h** suspensión indebida · **4 h** urgente urbana / **8 h** rural · **24 h** normal urbana / **48 h** rural | pago **comunicado o compensado en el sistema** de la distribuidora, si es día hábil **08:00–18:00**; si no, **08:00 del siguiente día hábil**. En suspensión indebida, desde la identificación o el aviso, **sin importar día ni hora**, con disponibilidad 24/7 |
+| **California** | **24 h** reconexión remota · **1 día hábil** en campo | **lo que ocurra antes**: la orden de reconexión de la utility **o** la recepción del pago |
+| **Washington** | **24 h** («every reasonable effort») · **4 h** si la desconexión fue remota | el pago, o una hora pactada con el cliente |
+| **Pensilvania** | **24 h** tras pago íntegro o pago que habilite plan | el pago. Mismas 24 h para cortes erróneos y para el período **1-dic a 31-mar** |
+| **Texas** | 🥇 **el plazo NO es de la reconexión, es de la PETICIÓN** | pago antes de las 12:00 de un día hábil → el comercializador debe pedirlo a la distribuidora **antes de las 14:00 del mismo día**; pago tras las 19:00 → **14:00 del siguiente día hábil**; fin de semana/festivo → **14:00 del primer día hábil** |
+| **Alemania** | **«unverzüglich»** — **sin cifra** | **dos condiciones acumulativas**: que desaparezca el motivo **y** que el cliente **reembolse los costes** de corte y restablecimiento (§ 19(7) StromGVV) |
+| **Australia** | 🥇 **no hay plazo al obligado en las Reglas: hay una VENTANA DE 10 DÍAS HÁBILES AL CLIENTE** para pedir, subsanar y pagar el cargo; pasada, el comercializador **puede resolver el contrato** | el acto del cliente, dentro de su propia ventana |
+| **India** | ⚠️ **EN CONFLICTO, no establecido** | — |
+
+🥇🥇🥇 **Texas es el caso que rompe el molde: el deber está PARTIDO ENTRE DOS
+EMPRESAS a través de una frontera de mercado.** Quien debe el plazo
+(comercializador) **no puede ejecutarlo**, y quien puede ejecutarlo (distribuidora)
+**no debe el plazo**. Ninguna de las 27 puertas anteriores tenía un obligado
+incapaz de cumplir por sí mismo su propia obligación. 📌 **Un motor de SLA que
+modele «el obligado» como una entidad es estructuralmente incapaz de representar
+Texas.**
+
+🔴 **Y Alemania enseña lo contrario del resto: condiciona el restablecimiento al
+REEMBOLSO DE LOS COSTES DEL PROPIO CORTE.** Donde UK y Brasil arrancan el reloj
+con la deuda saldada, el § 19(7) exige además pagar lo que costó cortar y volver
+a conectar. **El cliente alemán paga por su propia reconexión antes de tenerla.**
+
+### ⚠️ El pase no leyó NI UNA línea de texto normativo primario (`G55-2`)
+
+**Cinco hosts normativos primarios rechazados por política de red**, todos con
+`403 connect_rejected`: `ofgem.gov.uk`, `www2.aneel.gov.br`,
+`gesetze-im-internet.de`, `aemc.gov.au`, `pucsl.gov.lk`. **Ninguno reintentado,
+nada parafraseado de memoria.** 28.º pase consecutivo (`P5` confirmada).
+
+🔴 **Consecuencia que se declara antes que las cifras, no después: TODA cifra legal
+de este pase es SECUNDARIA** — resúmenes de búsqueda, páginas de consumidor,
+documentos de suministradores y una tabla incrustada en una implementación. El
+art. 362 brasileño, las 24 h de Ofgem y el *«unverzüglich»* alemán **no se
+leyeron en la fuente**. Se publican como lo que son.
+
+### 🔴 Conflicto publicado, no resuelto (`§221`): cuánto se paga por incumplir las 24 h
+
+Tres fuentes, tres importes para el mismo estándar británico: **£30**
+(ScottishPower, documento de *guaranteed standards*), **£40** (*Energy Bill
+Toolkit*, afirmando que es automático bajo los *Guaranteed Standards* de Ofgem) y
+**£30 más £60 por cada período de 24 h siguiente** (folleto de Ofgem, extracto
+truncado). **No se resuelve y no se promedia** (deuda 16). 📌 **Y nótese dónde cae
+el conflicto: sobre el IMPORTE, que es justo lo que el `pase 54` demostró que es
+un precio regulado con fecha de vigencia (`T403`). Las dos puertas se tocan aquí:
+la compensación por no reconectar a tiempo ES la tabla de precios del `pase 54`.**
+
+En Brasil el enlace es explícito en la propia norma: incumplido el plazo, **el
+abono al consumidor es la SUMA de la compensación por suspensión indebida y la
+compensación por reconexión tardía**.
+
+### Qué existe del lado de la oferta — **1 fila del OBLIGADO, y sigue sin conceder**
+
+🔴 **`P3` CONFIRMADA, y es la primera vez que esta casa corrige un sesgo MEDIDO en
+vez de su propia redacción.** Se predijo **exactamente 1** —no cero— porque el
+`pase 54` dejó demostrado que todas las cuentas bajas por uno de la flota habían
+sido **ceros predichos sobre planos de oferta mínima**. **Medido: 1.**
+
+`madhuragamage/leco-performance-standards` (0★, `main`, push **2026-11-23**) es
+esa fila: trae `RECONNECTION` como uno de ocho `serviceType`, con reloj en días
+hábiles `Asia/Colombo`, tabla de festivos, **exclusiones que pausan el reloj**
+(no-conformidad y *wayleave*), y `ClockResult` como **instantánea**, de modo que
+cambiar objetivos después **no reescribe la historia en silencio**. Licencia:
+🔴 **`NO_GRANT`**, ausente en `LICENSE`, `LICENSE.md`, `LICENSE.txt` y `COPYING`
+(cuerpo de ausencia **14 B** `d5558cd419c8`). **Segundo pase consecutivo en que el
+único sistema del obligado existe y no se puede usar.**
+
+⚠️ **Y sus propios objetivos son provisionales por escrito**: *«PUCSL had not set
+base levels when the report was written»*. **El único motor de reconexión del
+mundo abierto corre contra umbrales que su autor marca como estimados.**
+
+### 🥇 La capa agéntica existe — y es un BANCO DE PRUEBAS, no un producto
+
+`P1` confirmada en lo que afirmaba (**0 filas que implementen el deber de
+reconectar**), pero la medición trajo algo que el sobre no preveía y se publica
+como hallazgo, no como fila de plano:
+
+`veris-ai/rory-agent` (**10★**, MIT **1.080 B** `9c42d821ba8d`, `main`, push
+**2026-12-16**) es *«a growing collection of voice-agent implementations for the
+same utility customer-service workflow»*, y el flujo **llega exactamente al
+momento anterior al corte**: *«arrears, payment arrangements, **shutoff
+protection**, and explaining a bill the caller thinks is wrong»*. Ocho pilas de
+voz comparables entre sí (Pipecat+Deepgram/OpenAI/ElevenLabs, Gemini Live, Gemini
+Live Extended Thinking, OpenAI Realtime, LiveKit, Vapi, Deepgram Voice Agent,
+ElevenLabs Conversational AI). **Y lo declara sin ambigüedad: *«Rory is a
+simulation and reference project, not a production utility service»*,** con
+cuentas, facturas, lecturas y acuerdos de pago **sintéticos** y credenciales de
+*sandbox*.
+
+🥇 **Lectura para AI Studios, y es inusualmente accionable: el punto de partida
+abierto para un agente de cobros de utility NO es un producto que haya que
+sustituir, es un BANCO DE COMPARACIÓN DE PROVEEDORES bajo MIT.** Permite elegir
+pila de voz con evidencia antes de comprometer una. **Pero cubre el momento
+ANTERIOR al corte; del momento POSTERIOR —la reconexión— no hay nada.**
+
+### Canales: dos ceros reales, una colisión de homónimos y un fallo de canal
+
+| Consulta | `total_count` | Lectura |
+|---|---|---|
+| `"re-energisation"` | **0** | el término exacto de la ley australiana no existe en GitHub |
+| `"reconnection" "guaranteed standards"` | **0** | — |
+| `"reconnection order" utility` | **0** | — |
+| `"religação"` | **1** | 🥇 **y NO es electricidad** |
+| `"corte de energia"` | **22** | todas apps LATAM de **horario de corte**, no de reconexión |
+| `"disconnect control" DLMS` | **10** | la capa de EJECUCIÓN, no la del deber |
+| `reconnection electricity in:name,description,readme` | **570** | cabeza ordenada por estrellas: **`browsh` 19.149★** (navegador de texto), `post-mortems` 12.839★, `tinytuya` 1.842★ — **todo fuera de plano** |
+| `re-energisation OR reenergization utility` | **4.466.795** | 🔴 **FALLO DE CANAL, declarado VOID** |
+
+🔴 **El operador `OR` en `search/repositories` no es un booleano sobre la frase**:
+devolvió `sindresorhus/awesome` (554.601★) en cabeza. **Se anuló y se repitió con
+frases entrecomilladas.** Novena ley de canal de esta casa: *una consulta cuyo
+`total_count` supera el millón no es una medición, es un error de sintaxis.*
+
+🥇🥇 **Y la única `"religação"` de GitHub es `Alcateia-DS/resonance-nx`:
+*«artefatos públicos e religação LGPL 2.1 (Nintendo Switch)»* — RE-ENLAZADO
+dinámico en el sentido de la LGPL, no reconexión eléctrica.** El `pase 48` de
+`automotive` registró la **colisión de acrónimos** como cuarto modo de fallo de
+canal; esto es una forma nueva y peor: **un homónimo jurídico-técnico entre DOS
+CUERPOS DE DERECHO DISTINTOS** (licencias de software y servicio universal).
+**Controles de acento corridos antes de creer los ceros** (`T379`):
+`"configuração"` **10.710**, `"energia elétrica"` **558**, `"corte de energia"`
+**22** — el canal sirve acentos, luego **los ceros son del sujeto, no del canal**.
+
+### 🥇🥇🥇 El hallazgo transversal del pase: TRES sondas, UN MISMO FALLO
+
+Tres instrumentos independientes de esta casa leyeron de menos **por la misma
+causa: una lista de rutas declarada incompleta.** Y los tres fallos se
+presentaban como hallazgos sobre el mundo.
+
+| Sonda | Lo que dijo | Lo que había | Ruta que faltaba |
+|---|---|---|---|
+| **Licencia** | `tinguar/cnel-ficha` = sin licencia (ausencia en 4 rutas canónicas) | **MIT, 1.064 B** `dd97a8a9b89f`, dentro de la banda MIT | 🥇 **`LICENCE`** — la grafía británica |
+| **Existencia de código** | 14 de 23 sirven código (**60,9 %**) | **23 de 24 (95,8 %)** sirven algún fichero que no es README ni LICENSE | `Project.toml`, `build.gradle`, `pom.xml`, `setup.py`, `.gitignore` |
+| **README** | `open-MaStR` no sirve README (**14 B** `d5558cd419c8`) | **`README.rst`, 9.384 B** `1f9c72b38f1d` | **`.rst`** |
+
+🔴 **Que la grafía que faltaba sea `LICENCE` es lo más incómodo: el regulador más
+citado de esta KB es Ofgem, y la sonda de esta casa nunca escribió la palabra a la
+británica.**
+
+📌 **Y `P7` enseña algo más fuerte que su propio punto.** La MISMA muestra de 24
+dio **tres cifras** —60,9 %, 79,2 % y 95,8 %— según la lista de rutas. 🥇 **«¿Cuántos
+repos tienen código?» no es una pregunta bien planteada sin lista de rutas
+declarada: el número es propiedad de la SONDA.** Es la misma ley que la flota
+aprendió para las series de identificadores (*escribe la regla de recuento*),
+reproducida ahora en una sonda de existencia.
+
+**Instrumento barato que sale de aquí, medido:** `.gitignore` responde en **22 de
+24** repos (**91,7 %**) — **una sola petición decide lo que seis sondas de
+manifiesto no decidieron.**
+
+### 🔧 Y con esa sonda se VERIFICA al `pase 54` en vez de sospechar de él
+
+El `pase 54` declaró dos filas con *«cero bytes de código, 404 en 6 rutas»*. Con
+una lista de **15** rutas: `outageaustralia/au-nz-utility-outage-observatory` y
+`ukoutage/uk-outage-status-widget` **siguen sirviendo sólo `README.md`** — **ni
+siquiera `.gitignore`**, que sí sirven 22 de los 24 repos ordinarios.
+🥇 **El hallazgo del `pase 54` queda CONFIRMADO, no refutado, y además mejor
+instrumentado: lo que separa un repositorio-backlink de un repositorio real no es
+el manifiesto, es `.gitignore`.**
+
+### 🔴 Deriva de procedencia: la primera que no reproduce (`§222`)
+
+`leco-performance-standards/README.md` se lee hoy en **19.093 B /
+`81ff0a079697`**, estable en **tres descargas**. El `pase 54` registró, para la
+misma ruta y el mismo día, **19.092 B / `03e142b78751`**, con `pushed_at`
+**idéntico (2026-11-23)** en ambas lecturas.
+
+**No se puede determinar la causa desde aquí** (no hay historia del repo de un
+tercero y no se clonó). **Se publica el conflicto, no se resuelve** (deuda 16).
+
+🥇 **Pero la consecuencia operativa sí es firme y es reutilizable por toda la
+flota: `pushed_at` NO ES UN DETECTOR DE CAMBIO DE CONTENIDO. Sólo el digesto lo
+es.** Esta KB usa `pushed_at` como señal de frescura en cientos de filas.
+
+### `G49-7` DECIDIDA al séptimo pase — y la respuesta está invertida
+
+Prometida desde el `pase 49`; el `pase 54` escribió que a los seis se ejecuta o se
+retira. **Ejecutada, y estaba a UNA LECTURA DE FICHERO de distancia todo el
+tiempo.** `OpenEnergyPlatform/open-MaStR` (**151★**, rama por defecto **`develop`**,
+push 2026-12-18) dice en `README.rst`:
+
+- **Software:** *«licensed under the **GNU Affero General Public License v3.0 or
+  later** (AGPL-3.0-or-later)»* — `LICENSE.md`, **34.520 B** `76a97c878c9c`.
+- **Datos:** *«The original dataset is licensed under the **Datenlizenz
+  Deutschland – Namensnennung – Version 2.0** (DL-DE-BY-2.0)»*, © Bundesnetzagentur.
+
+🥇🥇🥇 **La respuesta es la INVERSA del patrón de esta casa.** El `pase 54` dejó la
+ley *«código MIT 10/10, datos no concedidos en todas partes»*. Aquí **el DATO es la
+mitad permisiva (atribución) y el CÓDIGO es la mitad restrictiva (copyleft de
+red)**. 📌 **Para Globant la consecuencia se invierte con ella: el dato de
+`open-MaStR` se puede usar citando; el código, no sin aceptar AGPL.** Y dos ramas
+se disputan la oficialidad en el mismo repo: la API dice `develop`, el README
+enlaza a `production`.
+
+### Regiones — resumen antes del detalle
+
+- **EMEA:** la única con **dos regímenes opuestos**: UK con cifra (24 h) y
+  Alemania **sin cifra** y con reembolso de costes como condición.
+- **LATAM:** 🥇 **la cifra más dura de las cuatro** (4/8/24/48 h con arranque de
+  reloj definido al minuto), y a la vez **cero oferta del obligado**; lo abierto
+  es consumidor (horarios de corte en Ecuador y Perú).
+- **North America:** sin norma federal; **cuatro estados, cuatro diseños**, y
+  **Texas parte el deber entre dos empresas**.
+- **APAC:** 🔴 **la única región donde el plazo NO QUEDA ESTABLECIDO**, y por
+  conflicto de fuentes, no por silencio.
+
+### Marcador del sobre: 8 confirmadas, 1 refutada
+
+| # | Predicción | Veredicto | Medición |
+|---|---|---|---|
+| P1 | capa agéntica del deber de reconectar = 0 filas | ✅ **CONFIRMADA** | 0 implementan el deber; aparece `rory-agent` (banco de pruebas pre-corte), declarado |
+| P2 | cifra dura en **≥3 de 4** regiones | ✅ **CONFIRMADA** | **exactamente 3**: EMEA (UK 24 h), LATAM (art. 362), NA (CA/WA/PA). **APAC no** |
+| P3 | oferta del OBLIGADO = **exactamente 1** | ✅ **CONFIRMADA** | **1**: `leco-performance-standards`, `NO_GRANT` |
+| P4 | el reloj lo dispara la **contraparte** — nuevo en 28 puertas | ✅ **CONFIRMADA** | *«submittedAt is the payment time, because that is when the clock starts»* |
+| P5 | hosts normativos primarios rechazados (28.º) | ✅ **CONFIRMADA** | **5 de 5** con `403 connect_rejected` |
+| P6 | **ninguna** causa nueva de licencia; cuenta = 0 | ✅ **CONFIRMADA** | 9 licencias leídas, todas a causas ya escritas |
+| P7 | **>90 %** sirven un fichero que no es README ni LICENSE | ✅ **CONFIRMADA** | **95,8 %** (23/24) bajo la pregunta literal — **y 60,9 % bajo la sonda original** |
+| P8 | **<25 %** de los importes llevan año de vigencia | 🔴 **REFUTADA POR EXCESO** | **30,7 %** (23/75) |
+| P9 | `G49-7` se decide | ✅ **CONFIRMADA** | AGPL-3.0 el código · **DL-DE-BY-2.0 el dato** |
+
+🥇🥇🥇 **`P3` es el resultado metodológico del pase.** El `pase 54` dejó demostrado
+que el criterio escrito **no** protege del sesgo bajo-por-uno y nominó buscar la
+causa en el muestreo: *todas* las cuentas fallidas de la flota habían sido **ceros
+predichos sobre planos de oferta mínima**. Este sobre **predijo 1 en lugar de 0, a
+propósito y declarándolo**, y salió **exacto**. 📌 **Primera vez que esta casa
+corrige un sesgo MEDIDO en vez de su propia redacción, y funciona. La corrección no
+es escribir mejor el criterio: es desplazar la apuesta.**
+
+🔴 **`P8` cayó por exceso (30,7 % frente a <25 %) y el sobre ya anunciaba que
+desobedecía a la nominación nº 2 del `pase 54`**, que pedía *no predecir cifra*.
+**La nominación tenía razón y el sobre no.** 📌 **Se anota como lo que es: una banda
+inventada sin haber mirado produce una refutación barata que no enseña nada sobre el
+mundo, sólo sobre la impaciencia del que apuesta.**
+
+### Higiene: el gate hereda, añade dos comprobaciones y prueba que disparan
+
+`compose/code/p55-reconnection-duty/` hereda `p54-automatic-compensation` **sin
+reescribirlo** (deuda 14): entran tal cual los seis veredictos, las seis notaciones,
+las **8** causas, `RateRow`/`RateRegistry`, `code_presence()` (C10) y
+`census_is_interpretable()` (C11). Añade:
+
+- **C12 — `probe_is_declared()`**: una afirmación de ausencia **debe** venir con la
+  lista de rutas con la que se buscó. Es la formalización de `T408`.
+- **C13 — `clock_start_is_resolved()`**: un reloj de este plano **no puede**
+  arrancar con el *timestamp* crudo del pago; exige la regla de reconocimiento de la
+  jurisdicción, y **falla en vez de estimar**.
+
+**Autotest medido: 25 controles, 9 FIRE / 16 SILENT, 0 MISMATCH** (`python3 -I
+reconnection_duty.py --autotest`), con el import de `automatic_compensation`
+verificado en verde — **se hereda de verdad, no se reimplementa**. Los cinco casos
+de `resolve_clock_start()` reproducen las reglas medidas: Brasil sábado 10:00 →
+**lunes 08:00**; Brasil hábil 19:30 → **siguiente hábil 08:00**; UK 22:00 →
+**siguiente jornada 09:00**; indebida domingo 03:00 → **mismo instante**. Y
+**Texas, Alemania e India levantan `LookupError`**, que es el comportamiento
+correcto: **no se estima.**
+
+**C12 aplicado a las secciones nuevas de ESTE pase: 8 afirmaciones de ausencia,
+las 8 con su lista de rutas publicada → 0 disparos.** 🔴 **Y aquí va la corrección
+incómoda, porque el instrumento se corrige antes que el corpus (deuda 9): C12
+dispararía sobre el PROPIO `pase 54` y sobre buena parte del catálogo anterior,
+que anotó ausencias sin publicar la sonda.** No se re-audita aquí; se nomina con
+cuota. Final: **8/8 ficheros, `total_defectos = 0`**, orden *append-only*
+preservado, **ningún bucket de región nuevo**.
+
+### CERO acciones hacia afuera
+
+0 issues, 0 PR, 0 comentarios, 0 contactos — **22.º pase consecutivo**. **0 de 12
+repos ejecutados: leer bytes no es correr código, y la distinción se publica.** El
+`setup:demo` de `leco-performance-standards` levanta Postgres en Docker y **no se
+corrió**: nadie está mirando en vivo. 🔴 **Y el correo a `madhuragamage` que piden
+las recetas 226 y la sección de verticales queda DECLINADO POR POLÍTICA, no
+aplazado: es una acción hacia afuera y esta sesión es automática.**
+
+### Huecos declarados
+
+- **`G55-1`** 🔴 **el puntero vive en la rama de sesión y la flota lo lee de
+  `main`: CUARTO pase consecutivo sobre `energy`.** Medido en el arranque, no
+  predicho. **La reparación es de quien pueda fusionar la rama.**
+- **`G55-2`** **cinco hosts normativos primarios rechazados** (`ofgem.gov.uk`,
+  `www2.aneel.gov.br`, `gesetze-im-internet.de`, `aemc.gov.au`, `pucsl.gov.lk`),
+  ninguno reintentado, **nada parafraseado de memoria**: **NO entró texto legal
+  primario en este pase** y todas las cifras son secundarias.
+- **`G55-3`** la regla de California se leyó de un **borrador de decisión de
+  junio de 2025**; **adopción final no verificada**.
+- **`G55-4`** **India sin decidir**: 6 horas hábiles (análisis jurídico) frente a
+  24 h urbano / 72 h rural (extracto de Gaceta, en sección de definiciones). **Se
+  publica el conflicto.**
+- **`G55-5`** 🔴 **China, Japón y Corea del Sur no establecidos** en este plano.
+  ⚠️ **China es ya recurrencia: el `pase 54` cerró `G53-7` tras nueve pases y hoy
+  vuelve a quedar sin medir.**
+- **`G55-6`** la **numeración de la regla australiana** (121/122 frente a 125) queda
+  en conflicto entre el texto de las Reglas y la declaración de la AER; lo leído es
+  mayormente de **versiones históricas** (v21–v42), no del consolidado vigente.
+- **`G55-7`** 🔴 **la deriva de `leco-performance-standards/README.md` (19.092 →
+  19.093 B, digesto distinto, `pushed_at` idéntico) queda SIN CAUSA.**
+- **`G55-8`** **`G54-8` (anclas duplicadas) no aplica aquí**: este `intel/market.md`
+  tiene **UN SOLO** `## Opportunities by region` (línea 1277), verificado antes de
+  escribir. **El defecto del duplicado era de `automotive`, no de `energy`.**
+- **`G55-9`** las **1.346 direcciones** del catálogo **no se re-auditaron** con la
+  lista de rutas corregida; sólo la muestra de 24. **Nominado con cuota abajo.**
+- 🟢 **`G54-1` CERRADA**: el clon se hizo con `--depth 50` y el censo de virginidad
+  se midió **contra el árbol anterior a su propia declaración** (`55c7202`), que es
+  exactamente lo que pedía la nominación nº 4.
+
+### Nominaciones para el `pase 56`
+
+1. 🥇🥇🥇 **TRANSVERSAL · RE-AUDITAR EL CATÁLOGO CON LA LISTA DE RUTAS CORREGIDA, Y
+   CON CUOTA.** Este pase demostró que `LICENCE`, `README.rst` y los manifiestos
+   no-web estaban fuera de la sonda, y que la primera terna de procedencia
+   re-leída **no reprodujo**. **Cuota declarada, no aspiracional: 40 direcciones
+   por pase** sobre las 1.346, empezando por las anotadas como *sin licencia*.
+   **Predicción sellada aquí: más del 10 % de las filas «sin licencia» tienen
+   licencia en una ruta que la sonda vieja no probaba.** 📌 **Y si la cuota no se
+   cumple en el pase 56, se retira la nominación en vez de arrastrarla: una
+   reparación sin cuota es una deuda con buena conciencia (ley del `pase 54`).**
+2. 🥇🥇 **TRANSVERSAL · TODA AFIRMACIÓN DE AUSENCIA SE PUBLICA CON SU LISTA DE
+   RUTAS** (`T408`, C12). No es higiene: es la condición de falsabilidad. **La misma
+   muestra admitió 60,9 %, 79,2 % y 95,8 %.**
+3. 🥇🥇 **`energy` · LA PUERTA Nº 29 SALE DE ESTE PLANO: el deber de ATENDER AL
+   CLIENTE DE PREPAGO QUE SE QUEDA SIN SALDO.** El sobre nombró la *clase
+   auto-desconexión* —quien agota el saldo **no ha sido desconectado**, luego no hay
+   nada que reconectar— y la medición **no pudo establecerla** ni a favor ni en
+   contra. **Es el agujero estructural del plano de hoy** y toca justo donde UK pone
+   el prepago **como una de las tres llaves de la reconexión**. ⚠️ **Vocabulario a
+   censar con `-w` y contra el árbol anterior a ESTA nominación: `self-disconnection`
+   (hoy 0), `prepayment` (1), `top-up`, `emergency credit`, `friendly credit`.**
+4. 🔵 **FLOTA · EL SESGO BAJO-POR-UNO SE CORRIGE DESPLAZANDO LA APUESTA, NO
+   REDACTANDO MEJOR.** `P3` lo probó una vez. **Hace falta una segunda aplicación
+   antes de llamarlo método**, y debe hacerse sobre un plano de oferta mínima para
+   que sea comparable.
+5. 🔵 **FLOTA · `pushed_at` FUERA DE LAS FILAS COMO SEÑAL DE FRESCURA** (`T409`).
+   Sustituirlo por el digesto donde se use para afirmar vigencia.
+6. 🔵 **`energy` · RECONCILIAR `noise_series_*` O RETIRARLO** (`G54-6`, segunda
+   petición). **La serie vive en DOS FORMAS en este KB** (encabezado, máx. 51;
+   abreviada, máx. 336) **y el campo compartido va por 367.** 📌 **Dos pases
+   pidiéndolo es una decisión no tomada; al tercero se retira el campo.**
+
+
 ## 🗂️ Qué cambió el 2026-12-18 — pase 54 (el plano del **deber de COMPENSAR AUTOMÁTICAMENTE al cliente cuando el indicador se incumple**: la **puerta nº 27**, la primera cuya consecuencia es que SALE DINERO del obligado sin que intervenga una persona — y la primera en 27 en que el deber es AUTOMÁTICO en las CUATRO regiones, de modo que lo que decide el producto ya no es si existe el deber sino que **el IMPORTE es un precio regulado que SUBE POR CALENDARIO**)
 
 > **Identidad: `pase 54`, ordinal LOCAL**, leído de `git log -1` de este KB
@@ -1277,6 +1699,60 @@ se confirma medido.
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 55 (2026-12-18) — North America · puerta nº 28: **no hay norma federal, hay cuatro diseños estatales — y Texas PARTE EL DEBER ENTRE DOS EMPRESAS, de modo que el obligado no puede cumplirlo por sí mismo**
+
+**El deber de reconectar tras corte lícito es estatal, no federal.** Cuatro reglas
+leídas, cuatro diseños distintos del mismo plazo nominal de 24 h:
+
+| Estado | Norma citada | Plazo | Arranque del reloj |
+|---|---|---|---|
+| California | decisión CPUC | **24 h** remota · **1 día hábil** en campo | **lo que ocurra antes**: la orden de reconexión de la utility **o** la recepción del pago |
+| Washington | **WAC 480-100-133** | **24 h** («every reasonable effort») · **4 h** si la desconexión fue remota | el pago, o una hora pactada con el cliente |
+| Pensilvania | **52 Pa. Code § 56.421** | **24 h** tras pago íntegro o pago que habilite plan | el pago. Mismas 24 h para cortes **erróneos** y para el período **1-dic a 31-mar** |
+| Texas | **16 TAC § 25.483** | 🥇 **el plazo es de la PETICIÓN, no de la reconexión** | pago antes de 12:00 en día hábil → petición **antes de 14:00 el mismo día**; pago tras 19:00 → **14:00 del siguiente día hábil**; fin de semana/festivo → **14:00 del primer día hábil** |
+
+🥇🥇🥇 **Texas es el hallazgo regional y rompe un supuesto de las 27 puertas
+anteriores.** En un mercado desagregado, el comercializador minorista (REP) **debe
+el plazo** pero **no toca el interruptor**; la distribuidora (TDU) **lo toca** pero
+**no debe el plazo**. 📌 **Consecuencia de diseño, directa: un motor de SLA que
+modele «el obligado» como UNA entidad es estructuralmente incapaz de representar
+Texas.** La unidad correcta no es la empresa, es **el par (deber, capacidad de
+ejecución)** — y aquí están en manos distintas.
+
+🔴 **Dos salvedades que se publican como salvedades.** (1) La regla de California
+se leyó de **un borrador de decisión de junio de 2025**; **no se verificó su
+adopción final** (`G55-3`). (2) Washington dice *«every reasonable effort»*, que
+**no es un plazo duro** aunque lleve un número al lado: es un estándar de
+conducta con cifra orientativa.
+
+**Lo que ya tenía esta KB y se enlaza aquí, sin recontar:** el `pase 28` midió en
+esta misma región la mitad *«no cortar»* —morosidad ≈23–25 mM USD, 1 de cada 6
+hogares, **desconexiones 4,0 M en 2025**, LIHEAP −34 % y amenazado de eliminación,
+**19 estados + DC con protección y 31 sin ninguna estival**—, con
+`enjlab/Utility_Disconnections` (0★, **sin licencia**, `main`, push 2026-11-10) y
+`Energy-Equity-Project/eep-lead-updated-2024-est` como únicos datasets. **Aquella
+oportunidad decía *«probar que el corte fue legal»*. Ésta añade la pregunta que
+viene después: *«y probar que la reconexión llegó a tiempo»*,** que es la que
+tiene plazo y, en Texas, **dos responsables**.
+
+**Oportunidad North America (concreta).** Construir el **conciliador de arranque de
+reloj**: un servicio que tome el evento de pago (pasarela, lockbox, IVR,
+presencial) y emita el instante regulatorio de arranque **por estado**, con las
+cuatro variantes de arriba como tabla y no como código, más la **partición
+REP/TDU de Texas como dos relojes encadenados**. Encima, el agente de cobros ya
+existe bajo MIT como banco de comparación (`veris-ai/rory-agent`), de modo que la
+conversación con el cliente y la aritmética del plazo se desarrollan por separado
+y se integran por el evento de pago.
+
+**Contexto de mercado de la región, de este mismo pase (secundario):** FERC ordenó
+el **18-jun-2026** a seis operadores regionales acelerar la conexión de grandes
+cargas; a **agosto de 2026 ninguna comisión estatal había abordado específicamente
+la IA operativa de utilities**; la USEA proyecta crecimiento de demanda del
+**1,2 % en 2026 y 3,3 % en 2027**. **Ninguna de esas tres cosas toca el deber de
+reconectar** — se anotan para no confundir actividad regulatoria con cobertura del
+plano.
+
 
 #### Pase 54 (2026-12-18) — puerta nº 27: **el crédito automático existe, y el importe SUBE CADA 1 DE OCTUBRE**
 
@@ -3365,6 +3841,84 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 55 (2026-12-18) — EMEA · puerta nº 28: **la única región con DOS regímenes opuestos — el Reino Unido pone 24 h y Alemania no pone ninguna cifra, y además condiciona la reconexión a que el cliente PAGUE SU PROPIO CORTE**
+
+**Reino Unido — hay cifra, y el arranque está acotado por horario de oficina.**
+La guía de Ofgem fija que el suministrador **debe reconectar en 24 h** si el
+cliente (a) paga la deuda íntegra, (b) acuerda un plan de pagos o (c) acepta la
+instalación de un **medidor de prepago** — tres llaves distintas para el mismo
+reloj. 🥇 **Y el arranque lleva una cláusula que ninguna otra jurisdicción de este
+plano escribe así: si el pago se hace fuera del horario laboral, las 24 h empiezan
+al INICIO DEL SIGUIENTE HORARIO LABORAL** (documento de servicio de EDF). **El acto
+de la contraparte existe, pero no se le reconoce hasta que abre la oficina.**
+
+**Exenciones declaradas por el suministrador**, que son el borde real del deber:
+circunstancias excepcionales, hechos fuera de control, **huelga**, actos de
+terceros y **falta de acceso al inmueble**.
+
+**No doméstico:** la *Updated debt and disconnection guidance* de Ofgem
+(**junio de 2026**) espera reconexión en **24 h** cuando el corte fue **por error**
+— pero es **buena práctica, no estándar garantizado con compensación**. 📌 **Mismo
+número, naturaleza jurídica distinta: la cifra sola no dice si hay deber.**
+
+🔴 **Conflicto publicado, no resuelto (`§221`): £30 · £40 · £30+£60.** Tres fuentes
+dan tres importes por incumplir las 24 h. No se promedia. **Y el conflicto cae
+justo sobre el IMPORTE, que el `pase 54` ya demostró que es un precio regulado con
+fecha de vigencia (`T403`): las puertas 27 y 28 se tocan exactamente aquí.**
+
+**Alemania — no hay cifra, y hay una condición que invierte el sentido del plano.**
+El **§ 19(7) StromGVV** obliga al *Grundversorger* a restablecer **«unverzüglich»**
+(sin demora culpable, **sin plazo numérico**) y sólo **cuando concurren DOS
+condiciones**: que desaparezcan los motivos de la interrupción **y** que el cliente
+**haya reembolsado los costes de la interrupción y del restablecimiento**.
+
+🥇🥇 **Ésa es la diferencia estructural de EMEA: donde UK y Brasil arrancan el reloj
+con la deuda saldada, Alemania exige además pagar lo que costó cortar y volver a
+conectar. El cliente alemán paga su propia reconexión antes de tenerla** — y por
+tanto el evento que arranca el reloj **no es un pago, son dos**.
+
+El resto del procedimiento alemán, de fuentes secundarias: aviso del inicio de la
+interrupción con **tres días hábiles** de antelación (§ 19(3)); **amenaza de corte
+con cuatro semanas**; umbral citado de **100 €** de impago que **no aparece en el
+texto que se pudo leer** y se marca como no verificado; prohibición de cortar si
+las consecuencias son desproporcionadas o si el cliente **acredita perspectiva
+suficiente de pagar**; y si el cliente **acepta en forma de texto** una
+*Abwendungsvereinbarung* antes de ejecutarse el corte, **no puede cortarse**.
+⚠️ Una sinopsis señala una **modificación del § 19 con fecha 25-12-2025** que **no
+muestra diferencia sustantiva en el apartado (7)**; no se pudo contrastar contra el
+texto vigente porque `gesetze-im-internet.de` está **rechazado por política de
+red** (`G55-2`).
+
+**Oferta abierta en la región: CERO filas del obligado.** Ni UK ni Alemania tienen
+implementación abierta del deber de reconectar. Lo más cercano sigue siendo lo que
+el `pase 54` midió: `ukoutage/uk-outage-status-widget`, **que este pase vuelve a
+sondear con 15 rutas y sigue sirviendo sólo `README.md`, ni siquiera
+`.gitignore`** — **repositorio-backlink confirmado, no artefacto de medición**.
+
+🔧 **Corrección de esta KB que nace en esta región.** La sonda de licencias de la
+flota nunca probó la grafía **`LICENCE`**, la británica — y con ella aparece la
+licencia MIT (**1.064 B**, `dd97a8a9b89f`) de un repo que la casa habría anotado
+como *sin conceder*. **En una KB cuyo regulador más citado es Ofgem, la sonda no
+sabía escribir la palabra a la británica.**
+
+**Oportunidad EMEA (concreta).** El producto aquí **no es un temporizador**, porque
+Alemania no da número: es el **expediente de las DOS condiciones** — prueba de que
+el motivo decayó y prueba del reembolso de costes — más, para UK, el **calendario
+laboral como dato de primera clase** (el arranque depende del horario de oficina) y
+la **tabla de importes con fecha de vigencia** heredada del `pase 54`. Sustrato
+permisivo para la parte de datos: `OpenEnergyPlatform/open-MaStR` **sólo por sus
+DATOS** (DL-DE-BY-2.0, atribución), nunca por su código, que es **AGPL-3.0-or-later**
+(`G49-7`, decidida en este pase).
+
+**Contexto regulatorio de la región, de este pase (secundario y fuera de plano):**
+*Strategic Roadmap for Digitalisation and AI in the Energy Sector* de la Comisión
+(**3-jun-2026**, comunicación de política, **no legislación vinculante**), con
+~**75 M€** a IA en energía y ~**190 M€** a digitalización energética vía Horizon
+Europe, y declaración de intenciones de **catorce** asociaciones industriales.
+**Nada de eso crea un deber de reconexión**; se anota para no confundir agenda con
+obligación.
+
 
 #### Pase 54 (2026-12-18) — puerta nº 27: **el deber es automático y maduro; lo que NO está establecido es el IMPORTE**
 
@@ -6015,6 +6569,105 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 55 (2026-12-18) — APAC · puerta nº 28: **la ÚNICA región donde el plazo NO QUEDA ESTABLECIDO — y no por silencio, sino por conflicto de fuentes; Australia no pone plazo al obligado sino una VENTANA DE 10 DÍAS AL CLIENTE**
+
+🔴 **Resultado primero, y es un gap informado, no una laguna de cobertura.** Las
+otras tres regiones entregan una cifra atribuible a norma. **APAC no.** Y esto
+refuta por el margen justo la expectativa que el sobre selló: se esperaba que
+**LATAM y APAC** tuvieran la cifra más dura por delante de EMEA. **LATAM sí
+(es la más dura de las cuatro); APAC es la más blanda.** La mitad de la
+expectativa queda refutada y se dice.
+
+**India — conflicto de fuentes, publicado y NO resuelto (`G55-4`).** Las
+*Electricity (Rights of Consumers) Rules, 2020* (**G.S.R. 818(E)**, notificadas el
+**31-dic-2020** bajo la **s. 176 de la Electricity Act 2003**) son la norma, pero
+su plazo de reconexión se lee de dos maneras incompatibles:
+
+| Fuente | Cifra | Problema |
+|---|---|---|
+| Artículo de análisis jurídico | **6 horas hábiles** tras saldar la deuda | secundaria, sin cita de regla |
+| Extracto de la Gaceta | **24 h urbano / 72 h rural** | 🔴 **aparece en una sección de DEFINICIONES y no queda atado a la reconexión** |
+
+**No se decide.** Y la razón por la que no se decide es estructural, no de
+diligencia: **el host normativo primario está rechazado por política de red**, así
+que la Gaceta no se pudo leer (`G55-2`).
+
+🥇 **Y hay una medición independiente que apoya que la cifra NO está asentada:** la
+única implementación abierta que codifica la tabla india de *Standards of
+Performance* —`GoldRay19/Civic-Help-Setu`, `docs/electricity-rights-of-consumers-cgrf.md`,
+**4.828 B** `8047932ecc32`— **no trae fila de reconexión tras pago.** Trae:
+
+| Lo que SÍ codifica | Plazo | Compensación | Regla citada |
+|---|---|---|---|
+| Duración de corte no programado | **máx. 4 h** | **₹10/hora** (mín. ₹100/día) | Rule 11(2) y SoP estatal |
+| Reemplazo de medidor quemado/defectuoso | **24 a 48 h** | **₹50/día** de retraso | Rule 7 y CEA Metering Regs |
+
+📌 **Un implementador que se tomó el trabajo de tabular los plazos indios con regla
+y compensación NO PUDO TABULAR ÉSTE. Es la mejor evidencia disponible de que el
+número no es implementable hoy, y vale más que una tercera fuente secundaria.**
+
+**Australia — hay regla, y el plazo NO es del obligado.** Las *National Energy
+Retail Rules* obligan al comercializador a **gestionar** la reconexión si el
+cliente, **dentro de 10 días hábiles desde el corte**, (a) la solicita, (b) subsana
+la causa y (c) paga el cargo de reconexión si se le pide; **pasada esa ventana el
+comercializador puede resolver el contrato.**
+
+🥇🥇 **Eso no es un plazo de reconexión: es una VENTANA DE CADUCIDAD sobre el
+cliente.** En las 27 puertas anteriores el plazo siempre corría **contra** el
+obligado; aquí corre **contra el beneficiario del derecho**, y su incumplimiento no
+genera compensación sino **extinción del contrato**. **Es la primera vez que esta
+serie mide un plazo cuyo incumplidor posible es el cliente.**
+
+⚠️ **Y dónde vive el número real: no en las Reglas.** La **regla 121** obliga al
+comercializador a gestionar la energización y la **122** obliga a la distribuidora
+a ejecutarla, pero **el plazo concreto está en los *distributor service standards*,
+que cada distribuidora debe PUBLICAR en su web**. 🔴 **Conflicto de numeración
+publicado:** las versiones recientes listan la **regla 125** como *«Deregistration
+of premises»*, mientras una declaración explicativa de la **AER** la cita entre las
+obligaciones **reportables de reenergización**. No se resuelve; `aemc.gov.au` está
+rechazado (`G55-2`). Además, lo leído procede en su mayoría de **versiones
+históricas** de las Reglas (v21–v42), no del texto consolidado vigente.
+
+**Sri Lanka — hay guía, y el plazo que aparece no es el del plano.** La *Guideline
+on Disconnection and Reconnection of Electricity Supply* del **PUCSL** (2019) y la
+página de derechos del consumidor dan **2 días hábiles** para reconectar **cuando
+el corte se debió al uso indebido de un aparato por el consumidor** y éste dejó de
+usarlo — **no tras impago**. Nueva conexión: **10 días hábiles desde el pago**.
+**No se localizó un estándar garantizado de reconexión tras impago.**
+
+🥇 **Y sin embargo APAC es la región que tiene el ÚNICO SOFTWARE DEL OBLIGADO del
+plano entero**, también en Sri Lanka: `madhuragamage/leco-performance-standards`,
+con `RECONNECTION` como tipo de servicio y el reloj arrancando en el pago
+(*«submittedAt is the payment time»*). 📌 **La región con el deber peor
+especificado es la única con implementación — y la implementación declara por
+escrito que sus umbrales son provisionales porque *«PUCSL had not set base
+levels»*. El software llegó antes que el número.**
+
+🔴 **China, Japón y Corea del Sur: NO ESTABLECIDOS en este pase** (`G55-5`). No se
+buscaron por región en este plano; se declara como hueco, no como ausencia. ⚠️
+**China va camino de convertirse en recurrencia: el `pase 54` cerró `G53-7` por
+clasificación tras nueve pases, y el plano de hoy vuelve a dejarla sin medir.**
+(Se registra además, fuera de plano, que **Puducherry (India)** da **5 días** de
+reconexión si se pide dentro de los 6 meses del corte: es un SoP estatal, no
+nacional, y no cierra el conflicto de arriba.)
+
+**Oportunidad APAC (concreta).** Es la región donde **un entregable de
+especificación vale más que uno de software**: el plazo no está asentado y el
+único motor del mundo corre contra umbrales provisionales. El trabajo con valor es
+**la tabla de umbrales por jurisdicción con procedencia por fila** —norma,
+artículo y fecha de consulta, la *citation triple* que el gate ya exige— enchufada
+al motor que ya existe (`leco-performance-standards`), **cuya licencia hay que
+NEGOCIAR antes de tocar nada** (`NO_GRANT`). Para Australia, el producto es
+distinto y más barato: **un vigilante de la ventana de 10 días hábiles del
+cliente**, porque ahí el riesgo no es incumplir un plazo sino **perder el contrato
+por caducidad**.
+
+**Contexto de adopción de la región (secundario, fuera de plano):** la IEA cita
+**33 %** de adopción de IA en energía; el plan de acción de la **National Energy
+Administration** china de **mayo de 2026** lista **51 escenarios** de aplicación;
+se anuncian **24,2 GW** de centros de datos en nueve mercados APAC para 2025-2030.
+
+
 #### Pase 54 (2026-12-18) — puerta nº 27: **la región del plano — el ÚNICO obligado con software terminado, y sin licencia**
 
 **Victoria (Australia):** el *Electricity Distribution Code of Practice* obliga a
@@ -8571,6 +9224,95 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 55 (2026-12-18) — LATAM · puerta nº 28: **la cifra MÁS DURA de las cuatro regiones y la única que define el arranque del reloj AL MINUTO — y cero oferta del obligado: lo abierto está del lado del cliente y mide el corte PROGRAMADO, no la reconexión**
+
+🥇 **Brasil entrega el texto más preciso del plano, y por margen amplio.** La
+**REN ANEEL 1.000/2021, art. 362** gradúa el plazo por causa y por ubicación, no
+con una cifra única:
+
+| Supuesto | Urbano | Rural |
+|---|---|---|
+| **Suspensión indebida** | **4 h** | **4 h** |
+| **Religación de urgencia** | **4 h** | **8 h** |
+| **Religación normal** | **24 h** | **48 h** |
+
+🥇🥇🥇 **Y es la única jurisdicción de las cuatro regiones que escribe el ARRANQUE
+del reloj con precisión de minuto.** Para religación normal y de urgencia, el
+cómputo empieza **cuando el pago es comunicado o la deuda queda compensada en el
+sistema de la distribuidora**, siempre que ocurra en **día hábil entre las 08:00 y
+las 18:00**; en otro caso, arranca a las **08:00 del siguiente día hábil**. Para la
+**suspensión indebida** el cómputo corre **desde la identificación o el aviso del
+consumidor, sin importar día ni hora**, con **disponibilidad 24/7**.
+
+📌 **Léase lo que eso significa: Brasil distingue el reloj que arranca el CLIENTE
+(acotado a horario de oficina) del que arranca el ERROR DE LA PROPIA DISTRIBUIDORA
+(sin acotar). La misma norma reconoce que el acto de la contraparte merece menos
+disponibilidad que la falta propia** — y es, de todo lo leído en este plano, la
+formulación más consciente de la variable que define la puerta nº 28.
+
+**Enlace explícito con la puerta nº 27, escrito en la propia norma:** incumplido el
+plazo, el abono al consumidor es la **SUMA de la compensación por suspensión
+indebida y la compensación por religación tardía**. **Dos deberes, un solo pago.**
+
+**Y el régimen de corte que lo rodea es el más restrictivo medido en esta serie:**
+aviso escrito con destaque en la factura de **3 días** por motivos técnicos o de
+seguridad y **15 días** por impago; y **prohibición de suspender los viernes,
+sábados, domingos, feriados y vísperas de feriado**. 🥇 **Brasil no regula sólo
+cuándo hay que reconectar: regula cuándo NO se puede cortar, de modo que el cliente
+nunca quede sin suministro en un día en que nadie pueda atenderle.**
+
+### 🔴 La oferta abierta de la región mide OTRA COSA, y conviene no confundirlas
+
+`"corte de energia"` devuelve **22 repositorios** y, leídos uno a uno, **ninguno es
+del plano**: son **aplicaciones de consumidor sobre cortes PROGRAMADOS y
+racionamiento**, no sobre religación tras impago.
+
+| Repo | ★ | Licencia (leída por bytes) | Qué es |
+|---|---|---|---|
+| [`tinguar/cnel-ficha`](https://github.com/tinguar/cnel-ficha) | **13** | 🥇 **MIT** · **`LICENCE`** · **1.064 B** `dd97a8a9b89f` | Ficha de corte de energía de **CNEL** (Ecuador) |
+| [`tinguar/cnel-chat-bot`](https://github.com/tinguar/cnel-chat-bot) | 3 | MIT (campo API) | Bot de WhatsApp para consultar **horarios de corte** de CNEL |
+| [`yoyitaqe/corte-ia`](https://github.com/yoyitaqe/corte-ia) | 0 | **NONE** | *«Plataforma inteligente para automatizar cortes de energía en Perú»* |
+| [`GianSandoval5/flutter-sin-luz-con-plan`](https://github.com/GianSandoval5/flutter-sin-luz-con-plan) | 1 | MIT (campo API) | Organiza recursos domésticos **ante** cortes |
+
+**El cúmulo tiene fecha y causa:** la mayoría empuja en **octubre-diciembre de
+2024**, durante la crisis de racionamiento ecuatoriana. 🥇 **La respuesta abierta de
+LATAM al «corte» es un horario, no un derecho: el software se construyó para
+SABER CUÁNDO SE VA LA LUZ, no para exigir que vuelva.** Es el mismo patrón que el
+`pase 53` midió por otra vía —todo lo abierto está del lado de quien lee, no de
+quien debe— reproducido aquí sobre un deber con plazo durísimo.
+
+🔧 **Y de esta región sale la corrección de instrumento del pase.**
+`tinguar/cnel-ficha` figuraba como *sin licencia* ante las cuatro rutas canónicas
+de la flota (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, cuerpo de ausencia
+**14 B** `d5558cd419c8`) y **tiene MIT canónica en `LICENCE`**, dentro de la banda
+MIT de esta casa (1.024–1.086 B). **La fila pasa de «no concedida» a
+EMBARCABLE por una letra.**
+
+**Oferta del OBLIGADO en LATAM: CERO.** Ninguna distribuidora brasileña, ninguna
+cooperativa, ningún artefacto que calcule el art. 362. **El art. 362 es el plazo
+mejor especificado del mundo abierto y no hay una sola línea de código abierto que
+lo implemente.**
+
+**Oportunidad LATAM (concreta y, por una vez, con la norma ya hecha).** Es el único
+plano-región de la serie donde **la especificación está completa y la
+implementación es cero**: el art. 362 ya trae la matriz 4/8/24/48 h, el arranque al
+minuto, el calendario de días prohibidos y la fórmula de abono. El entregable es
+**el motor del art. 362 con la tabla de festivos municipales brasileños como dato**,
+y el camino barato para probarlo es **reutilizar el motor de relojes de
+`leco-performance-standards`** —que ya modela días hábiles, festivos, exclusiones
+que pausan el reloj e instantáneas `ClockResult`— **previa negociación de licencia,
+porque está `NO_GRANT`**. 📌 **Globant tiene aquí la combinación más favorable de
+las cuatro regiones: norma completa, cliente regulado grande (ANEEL cuenta con
+**181** menciones en esta KB) y competencia abierta inexistente.**
+
+**Contexto regional (secundario, fuera de plano):** la regulación sigue citada como
+el principal cuello de botella de la región (también para BESS); se atribuye a
+OLADE una previsión de que la IA consuma ~**5 %** de la electricidad de América
+Latina y el Caribe **hacia 2035**, cifra que **no se pudo verificar contra la
+fuente**; y en Brasil **no hay aún ley ómnibus de IA en vigor**, con ANEEL señalada
+como el regulador que escrutaría la IA en infraestructura crítica.
+
 
 #### Pase 54 (2026-12-18) — puerta nº 27: **el reloj DERIVADO, y las dos únicas filas MIT del plano**
 

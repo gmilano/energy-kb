@@ -10,6 +10,92 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## El vertical de la puerta nº 28: **no hay vertical de reconexión, y por primera vez en 28 puertas la razón no es que falte software — es que el deber se ejecuta en DOS SISTEMAS QUE NADIE HA UNIDO: la pasarela de cobro y el interruptor** (añadido en el pase 55, 2026-12-18)
+
+**Plano:** la **puerta nº 28**, el deber de reconectar en plazo tras un corte
+lícito. Buscado el vertical completo —un sistema que una distribuidora o
+comercializadora pueda desplegar para **detectar el pago, arrancar el reloj
+regulatorio, ejecutar la reconexión, probar que llegó a tiempo y rendir cuentas**—
+la respuesta es que **ese sistema no existe**, y la causa es nueva.
+
+### 🥇🥇🥇 La causa: el deber atraviesa una frontera de sistemas, no una laguna de software
+
+| Mitad del deber | Dónde vive hoy | Madurez del tier abierto |
+|---|---|---|
+| **Saber que el cliente pagó** (arranca el reloj) | CIS / *billing* / pasarela de pago | 🔴 **cero** — es el rincón del sector con menos open source, igual que el *apunte en factura* del `pase 54` |
+| **Volver a dar corriente** (cierra el reloj) | medidor: DLMS/COSEM, objeto *Disconnect Control* | ✅ **maduro y abierto**: Go (Apache-2.0), Rust, WASM/TS, ESPHome |
+
+📌 **Las dos mitades están resueltas por separado y ninguna sabe de la otra.** El
+que cobra no sabe que ha arrancado un plazo legal; el que conmuta no sabe por qué
+se le pide. 🥇 **El vertical que falta no es una aplicación: es una CONCILIACIÓN.**
+
+**Y esto repite, por un mecanismo distinto, el resultado del `pase 54`.** Allí el
+entregable era *un apunte en el ciclo de facturación* y por eso la oferta era cero
+**por arquitectura**. Aquí el entregable es *un evento de pago reconocido en
+horario hábil* y la oferta vuelve a ser cero **por arquitectura**.
+🔴 **Dos puertas consecutivas cuyo entregable crítico cae FUERA del software de
+energía. Deja de ser anécdota: el perímetro «sector energético» está cortando por
+un sitio donde el trabajo no pasa.**
+
+### Lo más parecido a un vertical: el del obligado, otra vez sin conceder
+
+| Plataforma | ★ | Rama | Campo API | **`code_licence` · RUTA · bytes · `sha256₁₂`** | Qué es |
+|---|---|---|---|---|---|
+| [`madhuragamage/leco-performance-standards`](https://github.com/madhuragamage/leco-performance-standards) | 0 | `main` | `NONE` | 🔴 **`NO_GRANT`** · ausente en `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING` · cuerpo **14 B** `d5558cd419c8` | **El único sistema del mundo que modela el deber.** `RECONNECTION` entre 8 `serviceType`; *«submittedAt is the payment time, because that is when the clock starts»*; intake que sólo acepta `PAYMENT` y `CONFORMITY_RECEIVED`; días hábiles `Asia/Colombo` con tabla de festivos; **exclusiones que PAUSAN el reloj**; `ClockResult` como instantánea para que un cambio de objetivos **no reescriba la historia**; salida **LISS R1–R7** al PUCSL. Node 22 + Postgres en Docker |
+
+**Segundo pase consecutivo con el mismo diagnóstico y conviene decirlo sin adorno:
+adoptar es imposible y construir es redundante.** El `pase 54` lo encontró para la
+compensación; aquí reaparece para la reconexión, **en el mismo repositorio**.
+🥇 **Un solo autor en Sri Lanka ha implementado las puertas 27 y 28, y las dos
+están `NO_GRANT`. La acción correcta no es escribir código: es escribir un correo.**
+
+### La capa de ejecución, que sí es un vertical adoptable
+
+Lo que una distribuidora puede desplegar hoy, con licencia leída por bytes:
+
+| Pieza | ★ | `code_licence` · RUTA · bytes · `sha256₁₂` | Rol en el plano |
+|---|---|---|---|
+| [`cB-Sigma/dlms`](https://github.com/cB-Sigma/dlms) | 0 | ✅ **Apache-2.0** · `LICENSE` · **11.357 B** · `c71d239df917` | Cliente DLMS/COSEM en Go: HDLC, *gateway*, **security suites 0-2**. **La ruta abierta y permisiva al `Disconnect Control`** |
+| [`EnAccess/OpenSmartMeter`](https://github.com/EnAccess/OpenSmartMeter) | **28** | ✅ **MIT** · `LICENSE` · **1.119 B** · `43493a1612c6` | Medidor de prepago GSM **con API personalizable**: el banco de pruebas físico del plano |
+| [`gvtret/spodes-rs`](https://github.com/gvtret/spodes-rs) | 2 | ⚠️ **GPL-3.0 `FIELD_ONLY`** · sin fichero en 5 rutas | Pila DLMS/COSEM en Rust (IEC 62056) |
+| [`Bubblyworld/gurux-dlms-ts`](https://github.com/Bubblyworld/gurux-dlms-ts) | 0 | ⚠️ **GPL-2.0** · `LICENSE` · **17.984 B** · `edaef632cbb6` | Gurux DLMS compilado a **WASM** con interfaz TypeScript |
+
+🔴 **El abismo de licencias del plano, en una frase: la única pieza permisiva de la
+capa de ejecución es `cB-Sigma/dlms` (Apache-2.0, 0★). Todo lo demás con tracción
+es GPL, o es el campo de la API sin fichero que lo respalde.**
+`"disconnect control" DLMS` devuelve **10** repositorios en total.
+
+### 🔴 La clase que el sobre nombró antes de medir, y que la medición confirma a medias
+
+El sobre selló cuatro clases *«que no están en mi lista»*. Resultado:
+
+| Clase predicha | Veredicto |
+|---|---|
+| **Pasarela de pago** (el entregable es *saber que cobraste*) | ✅ **CONFIRMADA** — es la mitad que falta, y la que no tiene tier abierto |
+| **Medidor inteligente como abogado** (el plazo se vuelve latencia) | ⚠️ **PARCIAL** — la capa existe y es abierta, pero **ningún repo la ata al plazo regulatorio** |
+| **Auto-desconexión** (el prepago que se queda sin saldo *no fue desconectado*) | ⚠️ **NO ESTABLECIDA** — no se encontró texto normativo que la excluya o la incluya; queda como hueco, no como hallazgo |
+| **Expediente** (sólo existe deber de documentar) | ❌ **REFUTADA** — hay plazo duro en tres regiones, no sólo deber de archivo |
+
+### Qué desplegaría Globant mañana, y en qué orden
+
+1. **`cB-Sigma/dlms` (Apache-2.0)** como actuador: es la única pieza permisiva que
+   habla con el medidor.
+2. **`EnAccess/OpenSmartMeter` (MIT)** como banco de pruebas de extremo a extremo
+   sin tocar red real.
+3. **`veris-ai/rory-agent` (MIT)** como capa de conversación con el cliente
+   —cobros, planes de pago, `shutoff protection`— **sabiendo que sus datos son
+   sintéticos** y que cubre el momento **anterior** al corte.
+4. **Construir lo único que no existe: el conciliador que convierte un evento de
+   pago en un instante regulatorio de arranque**, con la matriz por jurisdicción
+   como **dato con fecha de vigencia**, no como código.
+5. **Negociar** `leco-performance-standards` antes de reimplementar su motor de
+   relojes, que ya resuelve días hábiles, festivos, exclusiones e instantáneas.
+
+📌 **El orden no es arbitrario: los pasos 1-3 son adopción pura bajo licencia
+permisiva y se pueden tener esta semana; el 4 es el único trabajo de ingeniería
+real del plano; el 5 es jurídico y no técnico.**
+
+
 ## El vertical de la puerta nº 27: **el vertical EXISTE, está terminado, lo escribió el propio obligado — y no tiene licencia. Por primera vez en 27 puertas el problema no es construir, es NEGOCIAR** (añadido en el pase 54, 2026-12-18)
 
 **Plano:** la **puerta nº 27**, el deber de compensar automáticamente. Buscado el

@@ -9,6 +9,167 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 55 (2026-12-18) — la puerta nº 28: construir **el conciliador de arranque de reloj**, no el temporizador
+
+**Regla del plano, antes de las recetas.** En las puertas 1-24 la propuesta fue
+*construir*; en la 25, *adoptar y energizar*; en la 26, *adoptar el continente y
+construir el criterio*; en la 27, *negociar o reimplementar*. 🥇 **Aquí aparece la
+quinta forma de las 28: ADOPTAR LAS DOS PUNTAS Y CONSTRUIR LA COSTURA.** Las dos
+mitades del deber ya existen y son abiertas —hablar con el medidor (DLMS/COSEM) y
+hablar con el cliente (`rory-agent`)— y **lo único que no existe en ningún sitio es
+lo que las une: convertir un evento de pago en un instante regulatorio de arranque.**
+
+🔴 **Y la frontera del plano no va por la licencia ni por el dato, sino por el
+ARRANQUE DEL RELOJ** (`T406`). La aritmética es trivial —24 h, 4 h, 48 h— y **toda
+ella es incorrecta si el instante inicial se toma del *timestamp* del pago en bruto**:
+UK lo desplaza al siguiente horario laboral, Brasil a las 08:00 del siguiente día
+hábil, California toma *lo que ocurra antes* entre dos eventos, Texas mide otra cosa
+y Alemania exige **dos** actos. **No falla en la auditoría: reconecta tarde en
+silencio, que en tres regiones es compensación debida.**
+
+## Receta 224 — El **conciliador de arranque de reloj** (`clock-start-resolver`), la pieza que no existe en ningún repo del mundo
+
+**Qué resuelve:** el 100 % del riesgo regulatorio del plano, porque el plazo es
+trivial y el instante inicial no lo es.
+
+**Componentes, todos verificados en este pase:**
+
+| Pieza | Licencia · RUTA · bytes · `sha256₁₂` | Papel |
+|---|---|---|
+| **tabla de arranque por jurisdicción** | — | 🔴 **hay que construirla: es el entregable** |
+| [`cB-Sigma/dlms`](https://github.com/cB-Sigma/dlms) | **Apache-2.0** · `LICENSE` · 11.357 B · `c71d239df917` | ejecuta la reconexión (`Disconnect Control`) |
+| [`EnAccess/OpenSmartMeter`](https://github.com/EnAccess/OpenSmartMeter) | **MIT** · `LICENSE` · 1.119 B · `43493a1612c6` | banco de pruebas físico sin tocar red real |
+
+**Cableado:**
+
+1. **Un `PaymentEvent` entra** desde pasarela, *lockbox*, IVR o caja. Lleva
+   `received_at` con zona horaria **y canal**.
+2. **`ClockStartResolver(jurisdiction, obligor_class, payment_event)`** devuelve el
+   **instante regulatorio**, no el del pago, aplicando la tabla de `T406`. 🔴 **Si no
+   hay fila vigente para esa jurisdicción, FALLA; no estima** — misma disciplina que
+   el `RateRegistry` del `pase 54`, por la misma razón.
+3. **El reloj arranca en ese instante** y se evalúa contra el objetivo de la fila.
+4. **Al cerrarse, se guarda una instantánea** (`ClockResult`), de modo que cambiar
+   la tabla después **no reescriba la historia**. *Esta idea no es nuestra: se toma
+   de `leco-performance-standards`, que ya la implementa.*
+5. **La ejecución** sale por `cB-Sigma/dlms` hacia el medidor, y **se registra el
+   instante de confirmación del medidor**, no el del comando.
+
+**Por qué este orden y no el inverso:** empezar por el actuador DLMS es la
+tentación, y es el error. **El actuador ya está resuelto y es Apache-2.0; el
+instante inicial no está resuelto en ningún sitio.** Construir primero el reloj y
+después la tabla produce un motor que hay que reescribir por cada jurisdicción.
+
+## Receta 225 — **Dos relojes encadenados** para mercado desagregado (Texas, Australia): el obligado no puede cumplir solo
+
+**Qué resuelve:** la única topología del plano que un motor de una sola entidad no
+puede representar (`T407`).
+
+```
+PaymentEvent ──► Reloj A (REP): "cursar la petición a la TDU"
+                   objetivo = 14:00 del día hábil que marca § 25.483
+                   └──► PeticionCursada ──► Reloj B (TDU): "reenergizar"
+                                              objetivo = service standards de la TDU
+```
+
+**Cableado:**
+
+1. **Modelar el deber como el PAR `(deber, capacidad de ejecución)`**, no como una
+   empresa. En Texas el `obligor` del reloj A **no tiene** capacidad de ejecución.
+2. **El reloj A se cierra con un acuse de la TDU**, no con la reconexión: es el
+   único hecho que el REP controla y por el que responde.
+3. **El reloj B se abre con ese mismo acuse.** Entre A y B hay una **frontera de
+   empresa**, así que el evento tiene que ser *no repudiable* por ambas partes.
+4. **Reportar los dos por separado y etiquetados.** 🔴 **Un indicador agregado de
+   «cumplimiento de reconexión» que no diga cuál de los dos relojes midió es ambiguo
+   por construcción.**
+
+**Reutilización inmediata:** la misma forma sirve para Australia (**r. 121**
+comercializador / **r. 122** distribuidora), donde además hay que vigilar la
+**ventana de 10 días hábiles del CLIENTE** — un tercer reloj, y el único de esta
+serie cuyo posible incumplidor es el beneficiario del derecho.
+
+## Receta 226 — El **motor del art. 362** (LATAM): la especificación más completa del mundo abierto, sin una línea que la implemente
+
+**Qué resuelve:** la combinación más favorable de las cuatro regiones — **norma
+completa, competencia abierta inexistente, cliente regulado grande**.
+
+**Componentes:**
+
+| Pieza | Estado |
+|---|---|
+| matriz **4 h / 4 h / 8 h / 24 h / 48 h** por causa y zona | ✅ ya está en la norma |
+| arranque **día hábil 08:00–18:00**, si no **08:00 del siguiente hábil** | ✅ ya está en la norma |
+| días en que **no se puede cortar** (viernes, fin de semana, víspera de feriado) | ✅ ya está en la norma |
+| abono = **suspensión indebida + religación tardía** | ✅ ya está en la norma |
+| **tabla de feriados municipales brasileños** | 🔴 **hay que construirla** |
+| motor de relojes hábiles con exclusiones e instantáneas | ⚠️ **existe: `leco-performance-standards`, `NO_GRANT` — negociar** |
+
+**Cableado:** tomar el motor de relojes de `leco-performance-standards` (días
+hábiles, festivos, exclusiones que pausan, `ClockResult`), **sustituir el calendario
+`Asia/Colombo` por el brasileño** y cargar la matriz del art. 362 **como datos con
+fecha de vigencia**. 🔴 **Paso cero, y es jurídico: el repositorio no tiene licencia.
+Se negocia antes de leer una línea con intención de derivar.** La alternativa es
+reimplementar el motor, que es trabajo de semanas, no de meses — pero **no se
+empieza reimplementando sin haber preguntado.**
+
+## Receta 227 — El **agente de cobros**, adoptando un BANCO DE COMPARACIÓN en vez de un producto
+
+**Qué resuelve:** la conversación con el cliente moroso **antes** del corte, que es
+donde sí hay artefacto abierto.
+
+**Componente:** [`veris-ai/rory-agent`](https://github.com/veris-ai/rory-agent) —
+**MIT**, `LICENSE`, **1.080 B**, `9c42d821ba8d`, `main`, push **2026-12-16**.
+
+**Cableado:**
+
+1. **Elegir pila con evidencia, no con preferencia.** El repo trae **ocho
+   implementaciones del mismo flujo** (Pipecat+Deepgram/OpenAI/ElevenLabs, Gemini
+   Live, Gemini Live Extended Thinking, OpenAI Realtime, LiveKit, Vapi, Deepgram
+   Voice Agent, ElevenLabs Conversational AI). **Es un comparador, y ése es su
+   valor.**
+2. **Sustituir los datos sintéticos por el CIS real** — y hacerlo sabiendo lo que
+   el propio README advierte: cuentas, facturas, lecturas y acuerdos de pago son
+   **sintéticos** y las credenciales son de *sandbox*. 🔴 *«Review authentication,
+   authorization, privacy, and provider-cost controls before adapting any
+   implementation for real callers or data.»*
+3. **Enganchar la salida al conciliador de `P656`**: cuando el agente cierra un plan
+   de pagos o toma un cobro, **ese evento es el que arranca el reloj legal**. Es la
+   costura que no existe en ningún repositorio del mundo.
+4. **No pedirle la reconexión.** El flujo de `rory-agent` llega a `arrears`,
+   `payment arrangements` y `shutoff protection`: **cubre el momento anterior al
+   corte, no el posterior.**
+
+## Receta 228 — **La lista de rutas es parte del hallazgo** (higiene: toda ausencia se publica con su sonda)
+
+**Qué resuelve:** que esta casa vuelva a publicar «no hay X» sin decir cómo buscó X.
+
+```bash
+# 1. ¿Hay licencia?  (nunca 4 rutas: 6, y una es británica)
+for p in LICENSE LICENSE.md LICENSE.txt LICENCE COPYING COPYING.md; do ...; done
+
+# 2. ¿Hay algo ahí?   (una sola petición resuelve el 91,7 %)
+curl -s -o /dev/null -w '%{http_code}' ".../$repo/HEAD/.gitignore"
+
+# 3. ¿Hay README?    (.md NO es la única forma)
+for p in README.md README.rst README.txt; do ...; done
+
+# 4. ¿Vive?          (código de salida, SIN tubería; nunca curl -sI)
+git ls-remote "https://github.com/$repo" >/dev/null 2>&1; echo $?
+```
+
+**Por qué cada línea:** (1) `tinguar/cnel-ficha` pasó de *sin conceder* a **MIT
+1.064 B** por la grafía británica, en una KB cuyo regulador más citado es Ofgem;
+(2) `.gitignore` responde en **22 de 24** repos y **no** en los dos
+repositorio-backlink del `pase 54`, así que discrimina exactamente lo que hay que
+discriminar; (3) `open-MaStR` **sí** tiene README y está en `.rst`; (4) GitHub sirve
+**200** desde una página blanda para un repositorio inexistente.
+
+🥇 **Y la regla que envuelve a las cuatro: toda afirmación de ausencia se publica
+JUNTO A SU LISTA DE RUTAS. Sin ella no es falsable, y este pase demostró que la
+misma muestra admite 60,9 %, 79,2 % o 95,8 % según cómo se la interrogue.**
+
+
 ## Recetas del pase 54 (2026-12-18) — la puerta nº 27: construir la TABLA DE PRECIOS, no la calculadora
 
 **Regla del plano, antes de las recetas.** En las puertas 1-24 la propuesta fue
