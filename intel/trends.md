@@ -8,6 +8,102 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T431 — **QUIÉN ESCRIBE EL DEBER**: el único deber vinculante y mecánico de impedir el doble cobro no lo escribe ningún regulador energético, sino una AGENCIA DE BIENESTAR en un CONTRATO BILATERAL — y por eso es el único con algoritmo
+
+**Puerta nº 34, pase 61.** El `T430` midió **a quién obliga** el deber de reemitir. Esta
+puerta mide **quién lo escribe**, y resulta ser la variable que decide si existe un
+algoritmo que implementar o sólo un riesgo que litigar.
+
+⚠️ **`source_completeness: degraded` (M8 / AP-4).** Los hosts `pa.gov` y
+`liheapch.acf.hhs.gov` fueron **rehusados por la política de red** (`ENOTFOUND`, sin
+reintento). Las cláusulas de abajo se leen **a través de extractos de resultados de
+búsqueda, NO del documento obtenido**. **No se parafrasea nada de memoria** y la
+confianza baja en consecuencia: lo que sigue es *deber documentado por extracto*, no
+*texto primario leído*.
+
+| Región | ¿Existe deber de impedir / corregir el doble cobro? | **QUIÉN LO ESCRIBE** | Instrumento | ¿Hay algoritmo? | Deliverable de software |
+|---|---|---|---|---|---|
+| **North America** (EE. UU., Pensilvania) | 🟢 **Sí, el único vinculante y mecánico** | 🥇🥇 **LA AGENCIA DE BIENESTAR (DHS), en un CONTRATO BILATERAL de proveedor** — ningún regulador energético | *Vendor Agreement* de LIHEAP + guía federal de la ACF | 🟢🟢 **Sí, completo y numerado** (ver abajo) | **Libro de recobro que NETEA contra el siguiente pago** |
+| **EMEA** (Reino Unido) | ⚠️ **No publicado como deber** | 🔴 **NADIE lo escribe: se LITIGA** entre obligado y canal | Demanda ante el **CAT** bajo s.47A de la Competition Act 1998 | 🔴 **No**: hay cuantía, no hay procedimiento | **Conciliación a tres bandas, sin norma que la especifique** |
+| **APAC** (Corea del Sur) | ⚠️ **Sólo donde hay comercio; y el hogar puede elegir que no lo haya** | **LA RED DE PAGOS** (가맹점 de la 국민행복카드) | Tarjeta de vale electrónico integrada | ⚠️ **No establecido** (`G61-4`) | 🔴 **Ninguno para el sector** |
+| **LATAM** (Brasil) | 🔴 **Estructuralmente INAPLICABLE** | ⚠️ **Nadie, porque no hay a quién** | **No hay instrumento**: la Tarifa Social es una banda tarifaria | 🔴 n/a | 🔴 **Ninguno: no existe el comercio redentor** |
+
+### 🥇🥇🥇 El hallazgo: la única región con algoritmo es aquélla en que el deber NO es energético
+
+Pensilvania publica el procedimiento completo, y es directamente implementable:
+
+1. **El disparador está enumerado**, y el doble cobro es uno de la lista: *«The vendor
+   receives a duplicate payment»*, junto a *«The vendor is deactivated…»* y *«LIHEAP Cash
+   grants received in error»*.
+2. **El reloj arranca en el DESCUBRIMIENTO, no en el pago**: refundir *«within 30 days
+   from the date of discovery»*.
+3. **El acto lleva formulario**: *«A LIHEAP Refund Form (HSEA 37) must accompany
+   payment»*.
+4. **El escalado está numerado**: *«DHS will send the vendor up to three dunning letters
+   requesting payment of the funds»*.
+5. **Y el remedio final es NETEO, no cobro**: los importes impagados se *«deducted from
+   the vendor's next payment(s) until the funds are repaid»* — el *expedited recoupment*
+   reduce el siguiente pago en lugar de exigir un cheque.
+6. **El beneficiario está blindado**: *«LIHEAP recipients cannot be billed for services
+   or late payment fees as a result of a vendor's failure to comply»*.
+7. **Y la guía federal de la ACF añade el paso previo que ninguna otra región tiene**:
+   separar primero los pagos de crisis de los duplicados verdaderos; *«If a true
+   duplicate payment has been made, the partnering agency shall request a refund from the
+   utility or bulk fuel supplier»*.
+
+📌 **Siete pasos, un formulario, dos relojes y una exclusión. Es el deber más
+implementable de las 34 puertas, y lo escribe un departamento de servicios sociales en
+un contrato que el proveedor firma voluntariamente.** 🥇 **La deuda nº 1 de `automotive`
+decía «pregunta a QUIÉN obliga antes de cuán fuerte es». Esta puerta añade el escalón
+siguiente: pregunta QUIÉN LO ESCRIBE. Un regulador escribe principios; un CONTRATO
+escribe procedimientos, porque tiene que ser ejecutable entre dos partes.**
+
+### 🥇🥇🥇 Y el Reino Unido demuestra la inversión: la concentración que te lleva a juicio es la misma que suprime el doble cobro
+
+El único litigio cuantificado en libras entre un proveedor energético británico y el
+canal de vales **no trata del doble cobro**: es una demanda de **abuso de posición
+dominante**. Utilita Energy demandó a PayPoint ante el **Competition Appeal Tribunal**
+bajo la s.47A de la Competition Act 1998, alegando dominancia en el *«OTC Pre-payment
+Market»* y atacando restricciones de no competencia ligadas al desarrollo de su propia
+app *«My Utilita»*; reclamó **≈ £46,12 M** con interés compuesto (**≈ £41,97 M** por el
+abuso exclusionario). **Se zanjó el 13 de mayo de 2025 por £14,2 M**, contabilizados por
+PayPoint como **deducción excepcional de ingresos y provisión**, junto a un nuevo
+contrato de 5 años de servicios OTC de prepago. Una demanda paralela de **Global-365**
+(presentada el 18 de julio de 2023) fue ordenada ver conjuntamente; las dos juntas
+pedían **más de £200 M**.
+
+🥇 **El resultado estructural, y es contraintuitivo: el doble cobro entre dos canales
+exige DOS canales. Con un canal dominante en el mostrador, el riesgo de que el original
+se canjee en un sitio y el sustituto en otro está suprimido POR LA MISMA
+CONCENTRACIÓN que genera la demanda antimonopolio.** 📌 **Resolver el problema de
+competencia CREA el problema de conciliación. Cualquier *roadmap* que proponga abrir el
+canal de canje británico a varios operadores está proponiendo, sin decirlo, construir
+antes el libro mayor anti-doble-canje — y ése es el argumento comercial más fuerte que
+esta puerta produce.**
+
+### 🥇🥇 Corea: el deber desaparece porque el hogar puede elegir que no haya comercio
+
+El vale energético coreano se paga con la **국민행복카드** en **가맹점** (comercios
+adheridos) para **등유, LPG y 연탄** — pero para **electricidad** el hogar elige entre
+**요금차감** (descuento directo en factura) y la tarjeta.
+
+📌 **Donde el beneficio se entrega como descuento en factura NO HAY COMERCIO REDENTOR, y
+el deber se queda sin sujeto.** 🥇 **Es la misma conclusión que Brasil alcanza por otro
+camino —allí no hay instrumento, aquí el instrumento es opcional— y juntas dan la regla
+de diseño: el riesgo de doble cobro es una función del CANAL DE ENTREGA, no del
+beneficio. Un producto de conciliación de vales tiene mercado sólo donde el beneficio
+viaja por un tercero, y en dos de las cuatro regiones el regulador ha elegido que no
+viaje.**
+
+### `P2` ACCURATE: el `T430` predijo al titular del riesgo, región por región
+
+| Región | `T430` decía que el deber de REEMITIR obliga a… | …y el riesgo de DOBLE COBRO resulta ser de… | ¿Predicho? |
+|---|---|---|---|
+| EMEA (UK) | **al proveedor de energía** | **del obligado** — por eso es quien litiga | 🟢 sí |
+| North America | **a la agencia estatal** | **de la agencia**, que lo netea contra el proveedor | 🟢 sí |
+| APAC (KR) | **al emisor de la tarjeta** | **de la red de pagos**, no del sector | 🟢 sí |
+| LATAM (BR) | **a nadie (no hay instrumento)** | **inexistente** | 🟢 sí, y literalmente |
+
 ## T430 — **A QUIÉN OBLIGA**: el mismo deber de reemitir se cuelga de cuatro sujetos distintos, y sólo en UNA región el obligado es la empresa energética
 
 **Puerta nº 33, pase 60.** El `T424` midió el *gradiente de portadoridad* del

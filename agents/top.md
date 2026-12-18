@@ -11,6 +11,103 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 61 (2026-12-18) — puerta nº 34: **la arquitectura completa del deber existe en abierto y bajo MIT, pero es PROSA; el único artefacto que IMPLEMENTA la ventana de liquidación no tiene licencia; y por cuarta puerta consecutiva no hay un solo agente**
+
+**Plano:** la **puerta nº 34** — *el DEBER DE IMPEDIR EL DOBLE COBRO AL COMERCIO
+REDENTOR*. Nominación nº 3 del `pase 60`, heredada literalmente.
+**Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase61.md`,
+**8.900 B**, `sha256₁₂ 9d9e8cdd02e1` — **recomputado al cierre**.
+
+**Toda fila de abajo:** liveness por **`git ls-remote` según código de salida**
+(deuda 7, nunca `curl -sI`) — **13 de 13 vivas (rc=0)**, más **2 controles negativos
+rc=128** en el mismo barrido. `default_branch` medido con **`--symref` ANTES del primer
+byte** (deuda 8). Licencia **leída en bytes** con la sonda de siete grafías, publicando
+**bytes y `sha256₁₂`** (deuda 4).
+
+### 🔴 Por cuarta puerta consecutiva, la sección de agentes publica una AUSENCIA
+
+**No hay agentes en este plano, y esta vez tampoco hay protocolos.** De 13 direcciones
+vivas verificadas, ninguna es un agente ni tooling agéntico del doble cobro. Lo que hay
+son **dos bibliotecas embarcables** y **un corpus documental**, y la distinción vuelve a
+cambiar la forma de la receta.
+
+### Las DOS filas embarcables — y `P3` acierta exactamente tras corregir el sesgo POR LA MEDIDA
+
+| Artefacto | Qué aporta al plano | `code_licence` (bytes, `sha256₁₂`) | `data_terms` | ¿Código ejecutable? | Rama · refs | Región |
+|---|---|---|---|---|---|---|
+| [`moonetix/referral-engine`](https://github.com/moonetix/referral-engine) · 5★ | **Libro mayor de comisiones *append-only* donde cada comisión enlaza con la ganancia que la produjo**, *«so a reversal takes back exactly that commission and nothing more»*; el *clawback* emite un campo **`uncollected`** y `balance()` devuelve `{pending, available, total, uncollected}` | **MIT**, `LICENSE`, 1.065 B, `3573d02710c5` | n/a — no publica datos | 🟢 **sí**: ESM sin dependencias (Node 20+) **y** PHP 8.1+, publicado en npm y Packagist, CI en el repo | `main` · rc=0 · refs=6 | ⚠️ **ATRIBUCIÓN REHUSADA** (ver abajo) |
+| [`tt8r8z2vfd-glitch/payment-reconciliation-engine`](https://github.com/tt8r8z2vfd-glitch/payment-reconciliation-engine) | **Conciliación a dos caras con enlace de reversión**: *«Pair a mirror debit with the credit it cancels. Only the debit is retired»*; cubre 400 filas individuales contra **un solo abono por lote**, y *«Friday evening capture → settles Monday, not Saturday»* | **MIT**, `LICENSE`, 1.074 B, `324fa2a7acef` | n/a | 🟢 **sí**: `requirements.txt` **200** (pandas/numpy/openpyxl), `docs/METHODOLOGY.md` **200** | `main` · rc=0 · refs=2 | ⚠️ **ATRIBUCIÓN REHUSADA** (ver abajo) |
+
+🥇 **`P3` selló ≤2 tras SUMAR UNO POR LA MEDIDA** (nominación nº 1 del `pase 60`: tres
+refutaciones consecutivas por exactamente uno, n=3) **y midió exactamente 2.** 📌 **La
+corrección por medida queda VALIDADA: el instinto llevaba razón tres veces y la medida
+llevó razón la cuarta. Un sesgo con n=3 sí se corrige, y se corrige SUMANDO EL SESGO, no
+re-adivinando.**
+
+### 🥇🥇🥇 El hallazgo del pase: la arquitectura entera del deber está escrita bajo MIT — y no tiene una sola línea de código
+
+Tres repositorios de un mismo autor comparten **el MISMO fichero de licencia byte a
+byte** (`77fc20e17ee8`, 1.078 B, *«Copyright (c) 2026 MoboGage / EVD System»*) y entre
+los tres describen la puerta completa:
+
+| Artefacto | Qué trozo del deber describe | ¿Código ejecutable? |
+|---|---|---|
+| [`iwtglobal/voucher-channel-inventory-allocation`](https://github.com/iwtglobal/voucher-channel-inventory-allocation) | **La prevención del doble canje entre canales**: *«a central ledger ensures the same PIN or serial cannot be sold twice»*, con *global available pool* + reservas por canal + *atomic commit at sale time* (POS, USSD, app, API) | 🔴 **no**: 6 de 6 sondas de ruta → 404 |
+| [`iwtglobal/reseller-commission-settlement`](https://github.com/iwtglobal/reseller-commission-settlement) | **El devengo y el NETEO** de comisión en jerarquía multinivel: *«calculates, accrues, and pays (or nets) earnings owed to distributors, sub-dealers, and agents»*; *«parent overrides must not silently steal child earnings»* | 🔴 **no**: 6 de 6 sondas → 404 |
+| [`iwtglobal/gift-card-reseller-stock-returns`](https://github.com/iwtglobal/gift-card-reseller-stock-returns) | **El recobro aguas arriba**: *«how credit flows back up the hierarchy, and how to stop returned cards from being sold twice»*, y el caso exacto del plano — *«A distributor may also have already paid commission to the sub-dealer who now wants their money back»* | 🔴 **no**: 10 de 10 sondas → 404 |
+
+**22 sondas de ruta, 22 respuestas 404.** ⚠️ Las 22 prueban **esas 22 rutas ausentes**,
+no la ausencia universal de código (deuda 6): `gh api repos/.../git/trees` devolvió
+**403** fuera de `gmilano/*` por **16.ª vez consecutiva de flota**, así que el árbol no
+se pudo enumerar y lo que se publica es exactamente lo que se midió.
+
+### 🥇🥇 Y la inversión que lo vuelve accionable: la licencia está sobre el DOCUMENTO y falta sobre el CÓDIGO
+
+El artefacto que mejor **implementa** la mitad difícil del plano —la **ventana de
+liquidación**— es [`degee147/hotspot-ledger`](https://github.com/degee147/hotspot-ledger):
+vale de Wi-Fi prepago cuyo precio se reparte **55/35/10** entre *hotspot*, plataforma y
+agente, y donde la parte del comercio **madura a «available» 72 horas después del
+canje**. Esa ventana de 72 h es, literalmente, el intervalo en que un doble cobro tiene
+que detectarse antes de pagarse.
+
+🔴 **No tiene licencia.** 7 sondas de grafía en la raíz (`LICENSE`, `LICENSE.md`,
+`LICENCE`, `LICENCE.md`, `license`, `license.md`, `COPYING`) + `LICENSE.txt` y
+`license.txt` → ninguna 200; `backend/package.json` responde **200** y **no trae campo
+`license`**. **No embarcable**, y es la pérdida más cara del pase.
+
+### 🔴 `P7` REFUTADA COMO ESTABA ESCRITA — y la preocupación de fondo CONFIRMADA en un sitio que el método predicho no alcanza
+
+`P7` pedía ≥1 `LICENSE` presente que no concediera derechos, aislado **partiendo el
+fichero en el primer filete horizontal** (nominación nº 4 del `pase 60`). El método se
+ejecutó sobre los 7 ficheros legibles y **no encontró nada que partir**: los 7 son MIT
+canónica, **21 líneas, 0 filetes horizontales, 0 líneas después de `SOFTWARE.`**
+
+Pero el README de `gift-card-reseller-stock-returns` termina así:
+
+> `## License` — *«MIT. See [LICENSE](./LICENSE). **Educational material only.**»*
+
+🥇🥇 **La restricción existe y vive FUERA del fichero de licencia.** La insignia de la
+API dice MIT, el fichero dice MIT sin reservas, y la reserva de alcance está en el
+README. 📌 **Regla nueva y reutilizable: la CONCESIÓN está en `LICENSE`; la declaración
+de ALCANCE puede estar en el `README`. Partir el fichero de licencia no puede encontrar
+una restricción que no está dentro de él — hay que leer los dos.**
+
+### ⚠️ Atribución de región REHUSADA en 6 de 13 filas, y el motivo de cada una (deuda 18)
+
+| Fila | Por qué se rehúsa |
+|---|---|
+| `iwtglobal/gift-card-reseller-stock-returns` | Cero divisas, cero países, cero jurisdicciones en 4.938 B de README. *«EVD»* y *«telecom airtime PINs»* sugieren mercados emergentes: **sugerir no es evidenciar** |
+| `iwtglobal/reseller-commission-settlement` | Ídem sobre 6.598 B (`README.md` leído en `raw.githubusercontent.com`) |
+| `iwtglobal/voucher-channel-inventory-allocation` | Ídem sobre 6.239 B. *«USSD»* es un indicio de mercado, no de región |
+| `moonetix/referral-engine` | npm + Packagist + sitio propio; ningún país, divisa ni norma en 36.734 B (`README.md` en `raw.githubusercontent.com`) |
+| `tt8r8z2vfd-glitch/payment-reconciliation-engine` | Fecha `15/03/2024` (día primero) y códigos de retorno `AC01`/`AC04` apuntan a ISO 20022, **pero inferir EMEA de un código de retorno es inferir** |
+| `degee147/hotspot-ledger` | Reparto 55/35/10 y red de agentes son la forma de un mercado, no su sitio |
+
+🔴 **Y una corrección a mi propio instrumento mientras lo medía:** el `grep` con que
+busqué evidencia de raíl de pago (`ACH|SEPA|IBAN`) devolvió tres falsos positivos
+porque **`ach` está dentro de `each`**. Es la colisión de acrónimo del `pase 48`
+—`DADSS`— reproducida **dentro de mi propia sonda** y no en el canal ajeno.
+
 ## Pase 60 (2026-12-18) — puerta nº 33: **el plano no tiene agentes, y los dos artefactos que sí lo resuelven no son agentes sino PROTOCOLOS — uno de ellos es criptográfico y ninguno de los dos es del sector energético**
 
 **Plano:** la **puerta nº 33** — *el DEBER DE REEMITIR* el vale al portador perdido,

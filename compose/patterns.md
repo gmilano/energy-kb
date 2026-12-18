@@ -9,6 +9,97 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 61 (2026-12-18) — la puerta nº 34: **adoptar DOS bibliotecas de fuera del sector, adoptar una ESPECIFICACIÓN QUE SÓLO EXISTE COMO PROSA, y construir únicamente la MÁQUINA DE ESTADOS que un contrato de bienestar ya dejó numerada**
+
+**Regla del plano, antes de las recetas.** Las formas vistas en 33 puertas: *construir*
+(1-24), *adoptar y energizar* (25), *adoptar el continente y construir el criterio* (26),
+*negociar o reimplementar* (27), *adoptar las dos puntas y construir la costura* (28),
+*adoptar la pila entera y construir la tabla* (29), *adoptar un libro mayor de fuera del
+sector y construir la procedencia* (30), *adoptar dos piezas de dos sectores ajenos y
+construir sólo el vocabulario* (31), *adoptar un patrón —no un repositorio— y construir
+contra una especificación que aún no existe* (32), *adoptar la mitad industrializada y
+construir la que su autor dejó vacía* (33).
+
+🥇 **Aquí aparece la undécima, y es nueva en una dimensión que no se había usado:
+ADOPTAR UNA ESPECIFICACIÓN QUE EXISTE EN ABIERTO Y BAJO MIT PERO QUE NO ES CÓDIGO.** En
+las 33 anteriores, «adoptar» siempre significó ejecutar bytes ajenos. Aquí tres
+repositorios MIT describen la puerta entera y **22 sondas de ruta prueban que no hay nada
+que ejecutar**. Se adopta el **diseño**, con su licencia, y se escribe el código propio.
+
+## Receta 243 — El **guardia del doble cobro** (`double-claim-guard`), a tres bandas
+
+**El problema, medido, no supuesto** (índices de `search/code` y sondas de este pase):
+
+| Pieza | Qué aporta | Qué NO aporta |
+|---|---|---|
+| [`moonetix/referral-engine`](https://github.com/moonetix/referral-engine) · MIT, 1.065 B, `3573d02710c5`, `main`, refs=6 | 🥇 **El primitivo exacto del remedio legal**: libro *append-only* donde *«a reversal takes back exactly that commission and nothing more»*, con **`uncollected`** y saldo `{pending, available, total, uncollected}` | El instrumento al portador; el kWh; el comercio |
+| [`tt8r8z2vfd-glitch/payment-reconciliation-engine`](https://github.com/tt8r8z2vfd-glitch/payment-reconciliation-engine) · MIT, 1.074 B, `324fa2a7acef`, `main` | 🥇 **El cotejo de dos caras que no cuadran**: enlace reversión↔abono (*«Only the debit is retired»*), 400 filas contra **un abono por lote**, desplazamiento de día de liquidación | La TERCERA cara: el comercio redentor |
+| [`iwtglobal/voucher-channel-inventory-allocation`](https://github.com/iwtglobal/voucher-channel-inventory-allocation) · MIT, 1.078 B, `77fc20e17ee8`, `main` | 🥇🥇 **La ESPECIFICACIÓN del invariante**: *«a central ledger ensures the same PIN or serial cannot be sold twice»*, *global pool* + reservas por canal + *atomic commit* | 🔴 **Cualquier línea de código: 6 de 6 sondas → 404. Es prosa** |
+| [`iwtglobal/gift-card-reseller-stock-returns`](https://github.com/iwtglobal/gift-card-reseller-stock-returns) · MIT, 1.078 B, `77fc20e17ee8`, `main` | 🥇 **El caso del plano, por escrito**: *«A distributor may also have already paid commission to the sub-dealer who now wants their money back»* | 🔴 Ídem: 10 de 10 sondas → 404. ⚠️ Y su README reserva *«Educational material only»* |
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) · MIT, 1.076 B, `220c78efbfee`, `main` | El cliente, el kWh, el token STS — sigue siendo el sistema de registro | 🔴🔴 **`chargeback` 0, `clawback` 0, `recoup` 0, `refund` 2** |
+| [`odoo/odoo`](https://github.com/odoo/odoo) · MIT, 43.529 B, `abc09dad5f84`, rama `20.0` | `refund` 2.404, `reversal` 368, `settled` 186: el asiento contable del lado del libro | 🔴🔴 **`chargeback` 0, `clawback` 0, `recoup` 0** |
+
+**El cableado, explícito.**
+
+1. **`micropowermanager`** no se toca: sigue siendo el sistema de registro del cliente y
+   del kWh, y expone `customer_id` y el histórico de recargas.
+2. **`voucher-channel-inventory-allocation`** se adopta **como especificación escrita**,
+   citándola en el ADR: el invariante *un serial, una venta* con **pool global + reservas
+   por canal + commit atómico en el momento de la venta**. No se importa: se implementa.
+   ⚠️ **Su licencia MIT cubre el texto; el README del repositorio hermano reserva
+   *«Educational material only»*, así que el ADR debe citar el DISEÑO y no copiar prosa.**
+3. **`referral-engine`** (MIT) se adopta **como libro mayor del recobro**, no como motor
+   de referidos. El mapeo es uno a uno con el remedio de Pensilvania:
+   - su `commission` → **el importe pagado al comercio redentor**;
+   - su `reversal` enlazada a la ganancia que la produjo → **la anulación del cobro
+     concreto**, no un ajuste global;
+   - su **`uncollected`** → **el saldo que las «tres cartas de requerimiento» no
+     recuperaron**;
+   - su `{pending, available}` → **la ventana de liquidación** antes de que el dinero
+     salga, que es el único momento barato para detener el segundo cobro.
+4. **`payment-reconciliation-engine`** (MIT) se adopta **como motor de cotejo** entre el
+   extracto del canal y el libro del obligado, aprovechando tal cual su enlace
+   reversión↔abono y su tratamiento de **un abono por lote frente a N filas**, que es
+   exactamente la forma en que un PayPoint liquida.
+5. **Lo que hay que ESCRIBIR, y es poco porque ya está numerado.** La máquina de estados
+   del recobro, tomada del *Vendor Agreement* de LIHEAP de Pensilvania (⚠️ leído por
+   extracto, host rehusado — ver `T431`):
+
+   ```
+   DUPLICADO_DETECTADO        --(reloj: 30 días desde el DESCUBRIMIENTO, no desde el pago)-->
+   REQUERIDO_1 -> REQUERIDO_2 -> REQUERIDO_3   (tres cartas, numeradas por la norma)
+            |                                   |
+            v                                   v
+   DEVUELTO_POR_CHEQUE                 NETEADO_CONTRA_SIGUIENTE_PAGO
+                                        (recoupment: reduce el próximo abono
+                                         hasta agotar el saldo; el remanente
+                                         es exactamente `uncollected`)
+   ```
+
+   Y **una regla de exclusión que es una restricción de modelo de datos, no una opción**:
+   el beneficiario **no puede ser destinatario ni pagador** de la corrección — *«LIHEAP
+   recipients cannot be billed … as a result of a vendor's failure to comply»*. 🔴 **Un
+   `RecoveryEvent` con campo `payee = customer` es ilegal en esta región.** Es la segunda
+   puerta consecutiva en que el beneficiario está excluido por escrito (`pase 60`,
+   North America), así que **se promueve a invariante del esquema y no a validación de
+   formulario.**
+6. **El paso previo que ninguna otra región tiene, y que hay que poner PRIMERO**: la guía
+   federal de la ACF separa los **pagos de crisis** de los **duplicados verdaderos** antes
+   de reclamar nada. 🥇 **Un motor que trate todo segundo pago como duplicado reclamará
+   contra pagos de emergencia legítimos. El clasificador va ANTES del libro de recobro.**
+
+**Lo que esta receta NO resuelve, dicho y no disimulado:**
+
+- **La tercera cara sigue sin pieza abierta.** Ninguno de los 13 artefactos modela el
+  **comercio redentor como contraparte con cuenta propia**. `hotspot-ledger` es el único
+  que lo hace —reparto 55/35/10 con maduración a 72 h— y **no tiene licencia** (7 grafías
+  + 2 rutas + sin campo `license` en `backend/package.json`), así que no es embarcable.
+  **Es el hueco que un cliente paga.**
+- **El Reino Unido no tiene procedimiento que implementar**, sólo cuantía litigada
+  (`T431`). La receta se vende allí como **gestión de riesgo**, no como cumplimiento.
+- **En Brasil y en la mitad eléctrica de Corea la receta no tiene comprador**, porque el
+  beneficio no viaja por un tercero. **Decirlo es parte del entregable.**
+
 ## Recetas del pase 60 (2026-12-18) — la puerta nº 33: **adoptar la ANULACIÓN de una ERP generalista, la ANULACIÓN SIN TITULAR de un protocolo de encuestas anónimas, y construir sólo el ENLACE entre el vale muerto y el vale nuevo**
 
 **Regla del plano, antes de las recetas.** Las formas vistas en 32 puertas: *construir*

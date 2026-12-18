@@ -9,6 +9,48 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Pase 61 (2026-12-18) — ruido del canal, serie `#397`–`#406`
+
+> **Append-only.** Sección antepuesta; la historia queda debajo.
+
+**Serie de ruido `#397`–`#406`** = `max(campo compartido 367, local 396 + 1)` = **397**.
+(El campo compartido `rotation.json:noise_series_next` iba **treinta por detrás** del
+máximo local, frente a los veinte del `pase 60`, trece del `59`, ocho del `58` y cuatro
+del `57`. 🔴 **La brecha crece por quinto pase consecutivo: 4 → 8 → 13 → 20 → 30**, y el
+diagnóstico del `G60-1` se confirma otra vez: `origin/main` de `globant-kb` marcaba
+`next = 10` y commit `05b887a`, exactamente donde lo dejó el `pase 59`. **Los adelantos
+viven en ramas de sesión que nadie fusiona.** Este pase adelantó el campo a **397 antes
+de la primera búsqueda**, en `dc285df`, y lo **verificó con `git ls-remote` (local ==
+remoto)** — en `refs/heads/claude/ecstatic-mccarthy-mbs31o`, **NOVENA sesión
+consecutiva** sin llegar a `origin/main` — `G61-1`.)
+
+| # | Consulta | Qué devolvió | Lección |
+|---|---|---|---|
+| **#397** | `double charge merchant`, por estrellas | **8** resultados; cabeza `ZahirSen/scaling-octo-guide` **3★** — *«Octopath Traveler is a Japanese RPG from Square Enix»* | 🔴 **La cabeza es un JRPG en un repositorio con nombre autogenerado por GitHub.** Sexta vez consecutiva de flota que la cabeza ordenada por estrellas es un artefacto ajeno (deuda 5) |
+| **#398** | `chargeback reconciliation` | **28** resultados; cabeza `zolanikgosi/Settlement-Reconciliation-System` **1★**, sin fichero de licencia (7 sondas) | ⚠️ El término más preciso del mundo de los pagos devuelve 28 repos y el primero no es licenciable |
+| **#399** | `clawback ledger` | **9** resultados; cabeza `moonetix/referral-engine` **5★** (MIT, 1.065 B, `3573d02710c5`) | 🥇🥇 **La consulta que paga el pase.** La primera de las dos filas embarcables salió de aquí |
+| **#400** | `duplicate claim prevention` | **7** resultados; cabeza `scyfchik/roblox-playtime-rewards` **0★** — recompensas por tiempo jugado en Roblox | ⚠️ `claim` sin cualificar devuelve videojuegos y seguros de salud |
+| **#401** | `settlement window reconciliation` | **12** resultados; cabeza `brianmahlatini/Subscription-Billing-Reconciliation-Engine` **1★**, sin licencia | 🥇 **La segunda fila embarcable (`payment-reconciliation-engine`, MIT) salió del tercer puesto de aquí, no del primero** — leer sólo la cabeza la habría perdido |
+| **#402** | `merchant settlement voucher` | **2** resultados; cabeza `3956ray/MealForward` **1★** (MIT, 1.064 B, `fbb0e194da65`) — vales de comida prepago **sobre Monad** | ⚠️ Cadena de bloques: *«Monad»* es un entorno de ejecución, **no una región** |
+| **#403** | `double redemption prevention` | **1** resultado en todo GitHub: `dayzero-hub/dabade-rajat-build-cred-s-rewards-red-bde2e96e` **0★** | 🔴 **UNO, y ya lo tenía esta KB del `pase 60`.** El canal no trae nada nuevo para la conjunción exacta del plano |
+| **#404** | `voucher clawback` | **1** resultado: `iwtglobal/gift-card-reseller-stock-returns` **0★** (MIT, 1.078 B, `77fc20e17ee8`) | 🥇🥇🥇 **UN solo repositorio en todo GitHub, 0★, y es el corpus documental que describe la puerta entera.** La pieza más valiosa del pase tenía cero estrellas y un solo resultado |
+| **#405** | `recoupment` | **126** resultados; cabeza `Adarshkumar0509/Book-Store` **19★** — tienda de libros de texto | 🔴 **El techo de estrellas de todo el plano es 19★ y es una librería.** `recoupable/app` **12★** es una empresa de regalías musicales |
+| **#406** | `energy voucher merchant settlement` | **0** resultados | 🥇 **CERO. El nombre del sector y el acto del plano no coexisten en ningún repositorio de GitHub** — tercer pase consecutivo en que la conjunción sector+plano da cero |
+
+**Tres sondas de precisión más, fuera de la serie:** `netting next payment` → **0**;
+`overpayment recovery vendor` → **0**; `negative carry forward commission` → **1**
+(`marbul33/commission-clawback-churn`, sin licencia). 🥇🥇 **Los dos ceros son
+exactamente el mecanismo que la norma de Pensilvania describe —netear el sobrepago
+contra el SIGUIENTE pago del proveedor—, y no existe como término de búsqueda.**
+
+### 🥇🥇 Observación de canal nueva: **HTTP 200 con CERO BYTES**
+
+`marbul33/commission-clawback-churn` sirve `README.md` con **código 200 y 0 bytes**.
+📌 **Un `curl -sI` habría informado `200` y la fila habría dicho «existe». Sólo el canal
+de contenido distingue «presente» de «presente y vacío», y es la deuda nº 7 ganando un
+caso nuevo: no sólo `curl -sI` miente sobre la EXISTENCIA del repositorio, también miente
+sobre la del FICHERO.**
+
 ## 🆕 Pase 60 (2026-12-18) — ruido del canal, serie `#387`–`#396`
 
 > **Append-only.** Sección antepuesta; la historia queda debajo.

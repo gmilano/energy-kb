@@ -9,6 +9,86 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 61 (2026-12-18) — puerta nº 34: **`P6` se parte por la población POR SEGUNDA VEZ CONSECUTIVA, y el `G60-8` se cierra tras un falso cierre propio que vale más que el barrido**
+
+**Las tres columnas obligatorias** (`code_licence` leída en bytes · `data_terms` ·
+**¿código ejecutable?**) se mantienen.
+
+### La regla de recuento, escrita antes de contar (deuda 10, nominación nº 6 del `pase 60`)
+
+```sh
+# Sonda de licencia de SIETE grafías, por fila, sobre la rama MEDIDA con --symref:
+for n in LICENSE LICENSE.md LICENCE LICENCE.md license license.md COPYING; do
+  curl -s -o f -w '%{http_code}' "https://raw.githubusercontent.com/$REPO/$BRANCH/$n"
+done   # primer 200 gana; se publican bytes y sha256_12 de ESE fichero
+# Liveness y rama, SIEMPRE antes del primer byte:
+git ls-remote --symref "https://github.com/$REPO" HEAD   # veredicto por CODIGO DE SALIDA
+```
+
+**Ficheros `.md` barridos en el censo de control: 46 en `HEAD` (`9bbf2f9`) / 44 en
+`9df7636`** (árbol anterior a la nominación). **Direcciones sondeadas: 13**, más **1
+plataforma del `G60-8`** y **2 plataformas re-medidas**. Liveness **13 de 13 (rc=0)**,
+**2 controles negativos rc=128** en el mismo barrido.
+
+### Las 13 filas del plano, con los TRES veredictos y la evidencia por fila
+
+| Repo | `code_licence` (bytes, `sha256₁₂`) | `data_terms` | ¿Código ejecutable? | Rama · refs | En función (§2 del sobre) |
+|---|---|---|---|---|---|
+| [`moonetix/referral-engine`](https://github.com/moonetix/referral-engine) | **MIT**, 1.065 B, `3573d02710c5` | n/a | 🟢 **sí**: ESM sin dependencias + PHP 8.1, npm y Packagist, CI | `main` · rc=0 · refs=6 | 🟢 **SÍ** — *clawback* con campo `uncollected` y saldo `{pending, available}` |
+| [`tt8r8z2vfd-glitch/payment-reconciliation-engine`](https://github.com/tt8r8z2vfd-glitch/payment-reconciliation-engine) | **MIT**, 1.074 B, `324fa2a7acef` | n/a | 🟢 **sí**: `requirements.txt` 200 (pandas), `docs/METHODOLOGY.md` 200 | `main` · rc=0 · refs=2 | 🟢 **SÍ** — enlace reversión↔abono, lote contra filas, desplazamiento de día de liquidación |
+| [`iwtglobal/voucher-channel-inventory-allocation`](https://github.com/iwtglobal/voucher-channel-inventory-allocation) | **MIT**, 1.078 B, `77fc20e17ee8` | n/a | 🔴 **no** (6 sondas → 404) | `main` · rc=0 · refs=2 | 🟢 **SÍ, y es la descripción más exacta del plano** — un serial no se vende dos veces entre canales |
+| [`iwtglobal/reseller-commission-settlement`](https://github.com/iwtglobal/reseller-commission-settlement) | **MIT**, 1.078 B, `77fc20e17ee8` — **mismo fichero por digest** | n/a | 🔴 **no** (6 sondas → 404) | `main` · rc=0 · refs=2 | 🟢 **SÍ** — devengo y **neteo** en jerarquía multinivel |
+| [`iwtglobal/gift-card-reseller-stock-returns`](https://github.com/iwtglobal/gift-card-reseller-stock-returns) | **MIT**, 1.078 B, `77fc20e17ee8` — **mismo fichero por digest** | ⚠️ **el README reserva alcance: *«Educational material only»*, y el `LICENSE` no lo dice** | 🔴 **no** (10 sondas → 404) | `main` · rc=0 · refs=2 | 🟢 **SÍ** — crédito aguas arriba con comisión ya pagada |
+| [`degee147/hotspot-ledger`](https://github.com/degee147/hotspot-ledger) | 🔴 **sin fichero** (7 grafías + `LICENSE.txt` + `license.txt`; `backend/package.json` 200 **sin campo `license`**) | n/a | 🟢 sí (Express/Mongo/React, `docker-compose.yml`) | `main` · rc=0 · refs=2 | 🟢 **SÍ — y es la pérdida del pase**: ventana de maduración de **72 h** sobre la parte del comercio |
+| [`marbul33/commission-clawback-churn`](https://github.com/marbul33/commission-clawback-churn) | 🔴 **sin fichero** (7 sondas) | n/a | 🔴 **contenido NO establecido**: `README.md` sirve **200 con 0 bytes** | `main` · rc=0 · refs=2 | ⚠️ adyacente declarado: el nombre promete *negative carry-forward*, el repositorio no prueba nada |
+| [`T-mayne/RailIQ`](https://github.com/T-mayne/RailIQ) | **MIT**, 1.069 B, `4ea9737103ac` | n/a | ⚠️ no establecido | `main` · rc=0 · refs=4 | ⚠️ adyacente: orquestación de pagos por tarjeta, no hay comercio redentor |
+| [`Liyuk/incentive-ledger`](https://github.com/Liyuk/incentive-ledger) | **MIT**, 1.062 B, `c5291a19c13a` | n/a | ⚠️ no establecido | `main` · rc=0 · refs=6 | ⚠️ adyacente: libro de incentivos (efectivo/puntos/derechos) |
+| [`3956ray/MealForward`](https://github.com/3956ray/MealForward) | **MIT**, 1.064 B, `fbb0e194da65` | n/a | ⚠️ no establecido | `main` · rc=0 · **refs=157** | ⚠️ adyacente: vale de comida prepago sobre Monad |
+| [`Beanstown/ClaimFlow`](https://github.com/Beanstown/ClaimFlow) | **MIT**, 1.069 B, `f80ca664a387` | n/a | ⚠️ no establecido | `main` · rc=0 · refs=2 | 🔴 **NO** — siniestros de hipoteca; `claim` es el de un seguro |
+| [`zolanikgosi/Settlement-Reconciliation-System`](https://github.com/zolanikgosi/Settlement-Reconciliation-System) | 🔴 **sin fichero** (7 sondas) | n/a | ⚠️ no establecido | `main` · rc=0 · refs=2 | ⚠️ adyacente: cotejo esperado/real de liquidaciones |
+| [`AshokRana25/healthcare-claims-integration`](https://github.com/AshokRana25/healthcare-claims-integration) | 🔴 **sin fichero** (7 sondas) | n/a | ⚠️ no establecido | `main` · rc=0 · refs=2 | 🔴 **NO** — sanidad; el `claim` del `#400` |
+
+**`P5` ACCURATE con su `n` al lado:** de los ficheros legibles, **7 de 7 son MIT = 100 %**
+— ⚠️ **`n = 7 ≤ 10`, luego NO es una tasa** (deuda 11) y se dice en la misma línea. Los
+7 son canónicos: **21 líneas, 0 filetes horizontales, 0 líneas tras `SOFTWARE.`**
+**6 de 13 filas no tienen fichero de licencia.**
+
+### 🔴 `P6` REFUTADA bajo la población del plano y ACCURATE bajo la población barrida — y es la SEGUNDA vez consecutiva
+
+Se publican **las dos lecturas** y no se elige (nominación nº 8 del `pase 60`):
+
+| Población | `default_branch` distintos | Filas fuera de `main` | Veredicto de `P6` |
+|---|---|---|---|
+| Las **13 filas del plano** | **1** (`main`) | **0** | 🔴 **REFUTADA en sus dos mitades** |
+| Las **16 direcciones barridas** (+ `odoo/odoo` `20.0`, `gridsingularity/gsy-e` `master`, `EnAccess/micropowermanager` `main`) | **3** (`main`, `20.0`, `master`) | **2** | 🟢 **ACCURATE** |
+
+📌 **`P6` se partió por la población en el `pase 60` y se ha vuelto a partir hoy: n=2.
+La causa no es la medida, es la REDACCIÓN — la predicción fija el umbral y no fija el
+censo. Corrección para el `pase 62`: toda predicción numérica debe nombrar su POBLACIÓN
+en el propio sobre, o no es puntuable.**
+
+### 🥇🥇🥇 `G60-8` cerrado — y el falso cierre que precedió al cierre vale más que el barrido
+
+El `G60-8` decía que `gridsingularity/gsy-e` estaba *«ausente de esta KB en 60 pases»*.
+Mi primera medición sobre `HEAD` devolvió **`gsy-e` 7** y **`gridsingularity` 7**, y
+estuve a punto de declarar el gap refutado. Medido contra el árbol **anterior a la
+nominación** (`9df7636`): **`gsy-e` 0, `gridsingularity` 0**. **Las 7 apariciones son la
+nota de gap del propio `pase 60`.**
+
+📌 **Regla nueva: una nota de gap FABRICA sus propias apariciones en el corpus. Preguntar
+«¿sigue ausente X?» contra `HEAD` después de haber anotado el gap devuelve siempre
+«presente». El CIERRE de un gap se mide contra el árbol que precede a la nota — que es
+exactamente la regla que la nominación nº 7 del `pase 59` dio para los CENSOS, y que hoy
+se demuestra aplicable también a los CIERRES.**
+
+**Barrido, ya que estaba nominado:**
+
+| Plataforma | Licencia leída por bytes | Rama · refs | `chargeback` | `clawback` | `settlement` | `voucher` | Veredicto |
+|---|---|---|---|---|---|---|---|
+| [`gridsingularity/gsy-e`](https://github.com/gridsingularity/gsy-e) | **AGPL-3.0**, `LICENSE`, 34.523 B, `0d96a4ff68ad` | 🔴 **`master`** · rc=0 · **refs=2.030** | **0** | **0** | 72 | **0** | 🔴 **Fuera del foco MIT/Apache/BSD, y fuera del plano**: sus 72 `settlement` son la **liquidación del DESVÍO**, la colisión del §1 reproducida en un tercer artefacto |
+
+**`G60-8` CLOSED:** presente, viva, AGPL-3.0, **cero vocabulario de la puerta**.
+
 ## Pase 60 (2026-12-18) — puerta nº 33: **la nominación nº 4 del `pase 59` queda REFUTADA por medición, y la causa del `NOASSERTION` queda AISLADA: no es la grafía del fichero ni la ausencia de concesión, es la PRESENCIA DE CUALQUIER COSA detrás del texto canónico**
 
 **Las tres columnas obligatorias de las nominaciones 5 y 6 se estrenan aquí**:

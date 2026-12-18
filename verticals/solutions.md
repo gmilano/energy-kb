@@ -10,6 +10,48 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 61 (2026-12-18) — puerta nº 34: **las dos plataformas de referencia saben DEVOLVER a un cliente y REVERTIR su propio asiento; ninguna tiene un solo token para RECUPERAR dinero de una contraparte ya pagada**
+
+**Plataformas reales, re-interrogadas hoy con la pregunta de esta puerta: ¿saben impedir
+que DOS comercios redentores cobren el mismo instrumento, y recuperar lo ya pagado al
+equivocado?** Recuentos del índice de `search/code` (deuda 6: *«no indexado» ≠ «no
+presente»*; las tres plataformas están indexadas y por eso los recuentos son comparables
+entre sí). `default_branch` medido con `--symref` **antes del primer byte**.
+
+| Plataforma | Licencia leída por bytes | Rama | `refund` | `refunded` | `reversal` | `reversed` | `settle` | `settled` | `settlement` | **`chargeback`** | **`clawback`** | **`recoup`** | ¿Sabe RECOBRAR de una contraparte? |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [`odoo/odoo`](https://github.com/odoo/odoo) | **MIT**, `LICENSE`, 43.529 B, `abc09dad5f84` | 🔴 **`20.0`** | 🟢 **2.404** | 🟢 **381** | 🟢 368 | 🟢 490 | 🟢 589 | 🟢 186 | 245 | 🔴 **0** | 🔴 **0** | 🔴 **0** | 🔴🔴 **No. Sabe devolver y revertir; no sabe recobrar** |
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | **MIT**, `LICENSE`, 1.076 B, `220c78efbfee` | `main` | ⚠️ **2** | 🔴 **0** | 🔴 **0** | — | 45 | 26 | 9 | 🔴 **0** | 🔴 **0** | 🔴 **0** | 🔴🔴 **No, y además casi no sabe devolver: `refund` 2** |
+| [`gridsingularity/gsy-e`](https://github.com/gridsingularity/gsy-e) | **AGPL-3.0**, `LICENSE`, 34.523 B, `0d96a4ff68ad` | 🔴 **`master`** | — | — | — | — | — | — | 72 | 🔴 **0** | 🔴 **0** | — | 🔴 **Fuera de foco (AGPL) y fuera de plano**: sus 72 son el DESVÍO |
+
+### 🥇🥇🥇 El resultado que decide el producto: la asimetría no es anular/reemitir, es ADENTRO/AFUERA
+
+El `pase 60` midió en Odoo `voided` **210** contra `reissue` **3** y concluyó que la
+mitad a construir era el sustituto. Hoy la misma plataforma mide **`refund` 2.404** y
+**`chargeback` 0 · `clawback` 0 · `recoup` 0**.
+
+📌 **Las dos mediciones son el mismo hallazgo visto dos veces: la ERP industrializa
+todo acto cuyo sujeto es ELLA MISMA o su CLIENTE —anular su asiento, devolver al
+cliente, revertir su apunte— y no tiene vocabulario para ningún acto cuyo objeto sea
+una CONTRAPARTE a la que ya pagó.** 🥇 **Con n=2 en dos puertas distintas y dos pares de
+tokens distintos, esto deja de ser una laguna del plano y pasa a ser una propiedad
+estructural de la pila abierta: el software de gestión abierto está escrito desde el
+punto de vista del titular del libro, nunca desde el de la relación con el canal.**
+
+### 🥇 Y la plataforma del sector es la más débil de las tres, por tercer pase consecutivo
+
+`EnAccess/micropowermanager` mide **`refund` 2** y **`refunded` 0** — y el `0` se
+**re-consultó** porque la primera sonda devolvió **cadena vacía, no cero**. 📌 **Una
+sonda vacía no es un cero medido; se repite o se declara no establecida. Aquí se
+repitió y dio 0.** La plataforma del sector *offgrid* no sabe devolver dinero, no
+digamos recobrarlo: lo que sabe es cobrar y entregar kWh.
+
+### ⚠️ Lo que NO se pudo medir, dicho y no rellenado
+
+No hay plataforma vertical abierta de **gestión del canal de canje** (el equivalente a
+Odoo para un PayPoint). La búsqueda `energy voucher merchant settlement` devolvió **0**
+en todo GitHub (`#406`). **No se inventa una fila: la casilla queda vacía y medida.**
+
 ## Pase 60 (2026-12-18) — puerta nº 33: **la plataforma del sector repite la trampa del pase anterior con otra palabra, y la forma CONJUGADA la desarma: `void` 1.048 son tipos de retorno de PHP y `voided` es CERO**
 
 **Plataformas reales, re-interrogadas hoy con la pregunta de esta puerta: ¿saben

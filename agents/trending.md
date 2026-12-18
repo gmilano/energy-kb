@@ -9,6 +9,63 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Semana del 2026-12-18 — pase 61 · puerta nº 34: **el movimiento de la semana es una AUSENCIA DE VOCABULARIO medida en las dos plataformas de referencia: saben devolver dinero a un CLIENTE y no tienen un solo token para quitárselo a una CONTRAPARTE ya pagada**
+
+> **Append-only.** Esta sección se antepone; nada de lo anterior se reescribe.
+
+**Lo nuevo de esta semana, medido hoy:**
+
+1. 🥇🥇🥇 **El recuento que decide el plano: `refund` 2.404 y `chargeback` 0.** En
+   `odoo/odoo` (índice de `search/code`, rama medida `20.0`): `refund` **2.404**,
+   `refunded` **381**, `reversal` **368**, `reversed` **490**, `settle` **589**,
+   `settled` **186** — y **`chargeback` 0, `clawback` 0, `recoup` 0**. En
+   `EnAccess/micropowermanager` (la ERP/CRM del sector *offgrid*, rama `main`): `settle`
+   **45**, `settled` **26**, `settlement` **9**, `refund` **2**, `refunded` **0** — y
+   otra vez **`chargeback` 0, `clawback` 0, `recoup` 0**. 📌 **Las dos plataformas saben
+   hacer dos cosas y les falta exactamente la tercera: saben DEVOLVER dinero a un
+   cliente y saben REVERTIR su propio asiento; ninguna tiene vocabulario para RECUPERAR
+   dinero de una contraparte a la que ya pagó.** 🥇 **Y ésa es la única mitad que el
+   deber de esta puerta exige, igual que el `pase 60` midió `voided` 210 / `reissue` 3 y
+   concluyó que lo que había que construir era el sustituto. Dos puertas seguidas, el
+   mismo diagnóstico: la ERP industrializa el acto que mira hacia adentro y deja vacío
+   el que mira hacia la contraparte.**
+
+2. 🥇🥇 **La nominación nº 2 del `pase 60` —medir la forma conjugada— se aplicó y esta
+   vez NO cambió el veredicto, y eso también es dato.** `settle` 589 / `settled` 186 /
+   `settlement` 245 en Odoo son los tres del mismo orden: ninguna de las tres formas es
+   palabra reservada de Python ni de PHP, así que no hay homógrafo que desarmar.
+   📌 **La regla de la forma conjugada tiene una PRECONDICIÓN que el `pase 60` no
+   escribió: sólo paga cuando el token ES palabra reservada. `void` lo era; `settle` no.
+   Aplicarla a ciegas cuesta una consulta y no devuelve nada.**
+
+3. 🥇🥇🥇 **Undécimo modo de fallo del canal, y es UNIVERSAL: COLISIÓN CON EL PAPELEO DE
+   GOBERNANZA DEL PROPIO REPOSITORIO.** Predije que `claim` colisionaría con el *claim*
+   de un JWT. Falso. La cabeza del índice de `claim` en `odoo/odoo` (676) es
+   **`doc/cla/icla-1.0.md`** y **`doc/cla/ccla-1.0.md`** — los **Contributor License
+   Agreements** del propio proyecto — seguidos de `addons/l10n_rw/i18n/fr.po` y
+   `addons/l10n_rw/i18n/sw.po`, ficheros de traducción. 📌 **Es peor que las diez
+   colisiones anteriores porque es REPRODUCIBLE EN CUALQUIER PROYECTO GRANDE: todos
+   tienen un CLA y todos tienen `.po`. Ningún token jurídico-comercial se puede contar en
+   un repo grande sin descontar primero `doc/` e `i18n/`.**
+
+4. 🥇 **El techo de estrellas del plano, medido y contrario a lo que sellé.** `P4`
+   predijo **≥100★** razonando que los pagos son una industria grande. Medido sobre 10
+   consultas: el máximo absoluto es **19★ y es una LIBRERÍA DE LIBROS DE TEXTO**
+   (`Adarshkumar0509/Book-Store`, cabeza de `recoupment`); el máximo **en función** es
+   **5★**. 📌 **El razonamiento falló de forma instructiva: una industria grande NO
+   implica una oferta abierta grande. Los pagos son enormes y son propietarios.**
+
+5. ⚠️ **Movimiento sectorial de la semana, fuera del plano pero medido contra el corpus**
+   (nominación nº 5 del `pase 60`): las cuatro patas genéricas devolvieron 22 nombres y
+   **21 ya estaban en esta KB** — `VOLTTRON` **177**, `myems` **89**, `OFBiz` **40**,
+   `opentaps` **36**, `zeus` **20**, `OLADE` **20**, `Dolibarr` **15**, `C3.ai` **13**,
+   `perun` **11**, `OpenHands` **8**, `gsy-e` **7**, `Eletrobras` **7**, `OpenClaw` **7**,
+   `Ember` **4**, `LangChain` **3**, `Jmix` **2**, `Hermes Agent` **2**, `Browser-Use` **1**.
+   **El único ausente es `ADempiere` (0), y es GPLv2, luego fuera del foco MIT/Apache/BSD
+   de esta casa.** 📌 **Las patas genéricas vuelven a no aportar al plano, y esta vez
+   tampoco al sector: su rendimiento marginal después de 61 pases es, medido, un nombre
+   descartable.**
+
 ## 🆕 Semana del 2026-12-18 — pase 60 · puerta nº 33: **el movimiento de la semana es una REGLA DE MEDICIÓN, no un repositorio: para un token que además es palabra reservada del lenguaje, hay que medir la forma CONJUGADA**
 
 > **Append-only.** Esta sección se antepone; nada de lo anterior se reescribe.
