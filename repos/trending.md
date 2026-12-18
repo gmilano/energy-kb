@@ -9,6 +9,36 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 62 (puerta nº 35): **cuatro de las seis consultas más precisas devolvieron `total_count: 0`**
+
+- 🔴 **El canal vuelve a premiar lo vago y castigar lo exacto.** `sub-dealer+commission`
+  **0**, `payout+hold+clawback` **0**, `STS+token+vending+prepaid+meter` **0**,
+  `distributor+stock+float+reconciliation` **0**, `energy+voucher+merchant+redemption`
+  **0**. Las consultas que devolvieron algo fueron las genéricas:
+  `agent+banking+float` **4**, `commission+ledger+payout` **9**,
+  `mobile+money+agent+liquidity` **6**. 📌 **Cuarto pase consecutivo en que las consultas
+  más precisas del plano son las que devuelven cero.**
+- 🥇🥇 **La colisión del `float` se reproduce FUERA de mi corpus.** En
+  [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) (**MIT**,
+  1.076 B `220c78efbfee`, **sin reserva leída**) el token `float` da **288** y **no es el
+  float del agente**: vive en `src/backend/app/Models/EBike.php`,
+  `src/backend/app/Models/Tariff.php` y `src/frontend/src/mixins/numbers.js` — **el tipo
+  primitivo de PHP y de JavaScript**. 🔴 **Exactamente la misma colisión que el censo de
+  este pase midió en el corpus de esta casa, donde `float` 24 eran todas
+  `pue: float = 1`.** 📌 **El desambiguador es la forma COMPUESTA, no la conjugada:
+  `agent_balance` 6, `AgentBalance` 47, `agent commission` 99.**
+- 🔴 **Nuevo modo de fallo del canal, el duodécimo: la ACEPCIÓN INSTITUCIONAL.** En el
+  censo pre-nominación `commission` daba **24** y ninguna era una comisión de comercio:
+  eran **European Commission JRC** y **california-energy-commission**. **`-w` no separa un
+  nombre propio; sólo lo hace la palabra adyacente.**
+- 🔴 **`search/code` dijo `total_count: 0` para `CharlesMfouapon/agentic-liquidity-router`
+  mientras `raw.githubusercontent.com` servía su `LICENSE` y su `README.md` en el mismo
+  minuto.** Tercera reproducción de la ley de `p1086` — *«0 ficheros indexados» ≠ «0
+  ficheros»* — y la primera en `energy`.
+- 🥇 **Hallazgo de instrumento:** `ahumuzaJohnbaptist5/KakasaPay` devuelve **`rc=0` con
+  CERO referencias**. Existe y está vacío. **`git ls-remote` prueba que el nombre
+  resuelve, no que haya árbol.**
+
 ## 🆕 Pase 61 (2026-12-18) — ruido del canal, serie `#397`–`#406`
 
 > **Append-only.** Sección antepuesta; la historia queda debajo.

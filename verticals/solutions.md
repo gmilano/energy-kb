@@ -10,6 +10,72 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 62 (2026-12-18) — puerta nº 35: **la plataforma vertical del sector ya trae la cuenta del comercio, y la trae como mecanismo de EJECUCIÓN, no de reporte**
+
+[`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) — **MIT**,
+`LICENSE`, 1.076 B, `220c78efbfee`, **sin reserva leída**, `data_terms` n/a, `main`,
+refs=1.060 — es la plataforma vertical de este plano, y su documentación
+(`docs/usage-guide/agents/commission-and-balance.md`, leída por `raw`) publica el modelo
+entero.
+
+### 🥇🥇🥇 DOS cuentas, no una, y apuntan en sentidos opuestos
+
+- **`Balance`** — *«the amount of company money the agent currently holds»*. Cada venta
+  **SUMA** (el agente ha recaudado efectivo de la empresa); el recibo de liquidación
+  **RESTA**. **Es lo que el agente DEBE a la empresa.**
+- **`Commission`** — *«the commission the agent has earned but not yet been credited»*.
+  **Es lo que la empresa DEBE al agente**, y *«is kept strictly separate from the balance
+  until a receipt is created»*.
+
+📌 **Modelar al comercio como contraparte no es abrirle UNA cuenta: es abrirle DOS
+pasivos enfrentados y prohibir que se toquen hasta el acto de liquidación.** Una sola
+cifra neta destruye la información que el deber necesita.
+
+### 🥇🥇🥇 El `risk balance` RECHAZA LA VENTA — y es el mismo mecanismo que el tope del banco central
+
+*«The **risk balance** is the ceiling the balance may not rise above — the maximum amount
+of company money an agent is allowed to hold before they must transfer it back.»* Cuando
+una venta en efectivo lo superaría, **la aplicación la RECHAZA** con *«Risk balance
+exceeded»* y el agente **no puede seguir cobrando**.
+
+🥇🥇 **Compárese con el deber vinculante de EMEA:** el **CBN de Nigeria** fija un **tope
+diario acumulado de cobro de ₦1,2 M por agente**, en vigor desde el **1 de abril de 2026**.
+📌 **Un regulador y una plataforma de código abierto inventaron POR SEPARADO el mismo
+mecanismo: un techo sobre el dinero ajeno que el comercio puede retener, que BLOQUEA la
+operación al superarse. La cuenta del comercio no es un constructo de REPORTE: es un
+constructo de EJECUCIÓN.** Es la primera vez en 35 puertas que esta casa encuentra una
+norma y un repositorio convergiendo en la misma primitiva sin conocerse.
+
+### El neteo vuelve a ser el remedio, igual que en la puerta nº 34
+
+Al liquidar, *«their earned commission is credited to them as an explicit **Payout** entry
+… and the cash they actually hand over is the amount collected minus that commission»*.
+📌 **Efectivo entregado = recaudado − comisión. El `pase 61` midió que el remedio del
+doble cobro era NETEO y no cobro; aquí el neteo es además el acto NORMAL de liquidación.**
+
+### 🔴 Dos trampas de integración que la documentación publica y que cuestan dinero
+
+1. **La comisión es una FRACCIÓN entre 0 y 1, no un porcentaje.** *«`0.1` means 10%»*, y
+   el aviso es explícito: *«Entering `10` to mean "10%" is interpreted as 1000%, and `50`
+   becomes 5000%»*. 📌 **El `pase 56` concluyó que la variable decisiva era la UNIDAD en
+   que está escrita la cantidad. Aquí la misma lección aparece en un artefacto, con
+   aviso del propio autor y un factor de error de 100×.**
+2. **El SIGNO del saldo cambió de significado en la versión 0.1.34.** *«Prior to version
+   0.1.34, an agent holding company cash was displayed as a negative balance. It is now
+   shown as a positive "money held" figure»*. 📌 **Quien integre contra datos anteriores
+   a 0.1.34 los leerá invertidos. Una migración semántica de un campo de libro mayor,
+   publicada — y la clase de detalle que no aparece en ninguna consultoría.**
+
+### 🥇🥇🥇 Y la frase que explica el plano entero
+
+*«A payment the customer makes from their own phone through a payment provider (for
+example mobile money) goes straight to the company. **The agent never holds that money,
+so it does not add to their balance.**»*
+
+📌 **La cuenta del comercio es función del RAÍL DE PAGO, no del sector ni de la región.
+Raíl en efectivo → contraparte con saldo, techo de riesgo y neteo de comisión. Raíl
+digital → la contraparte DESAPARECE, y con ella el deber entero.**
+
 ## Pase 61 (2026-12-18) — puerta nº 34: **las dos plataformas de referencia saben DEVOLVER a un cliente y REVERTIR su propio asiento; ninguna tiene un solo token para RECUPERAR dinero de una contraparte ya pagada**
 
 **Plataformas reales, re-interrogadas hoy con la pregunta de esta puerta: ¿saben impedir

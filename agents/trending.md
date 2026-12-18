@@ -9,6 +9,35 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 62 (puerta nº 35): **el primer agente del plano en cinco puertas, y viene del sector de PAGOS**
+
+- 🥇🥇🥇 **Termina la sequía de agentes.** Cuatro puertas consecutivas publicaron una
+  ausencia. [`CharlesMfouapon/agentic-liquidity-router`](https://github.com/CharlesMfouapon/agentic-liquidity-router)
+  (2★, **Apache-2.0**, 11.357 B `c71d239df917`, **sin reserva leída**, `main`, Rust) es un
+  agente autónomo real: *«observes real-time rates, reasons about optimal paths, and
+  routes value across the most complex payment corridors in the world»*, con lazo
+  declarado Rate Fetcher → AI Agent → Routing Decision y la advertencia explícita
+  *«Not a chatbot. Not a simple swap widget»*. **Región EMEA por evidencia
+  intra-artefacto**: Nigeria, Côte d'Ivoire, **NGN**, **XOF**, MTN Mobile Money, Orange Money.
+- 🥇 **Y no es energético.** Es de pagos transfronterizos. 📌 **Cuando un plano
+  energético no tiene agentes, la pregunta útil no es «¿cuándo los tendrá?» sino «¿de qué
+  sector vendrán cuando lleguen?».** En este plano la respuesta estaba sellada en `P4` y
+  `P5` antes de buscar: del lado de los PAGOS.
+- 🥇 **Segundo agente, de otra especie:** [`David-Porto-Baraldes/pacioli-agentic-desk`](https://github.com/David-Porto-Baraldes/pacioli-agentic-desk)
+  (**Apache-2.0**, 10.329 B `69434aaf414d`, **sin reserva leída**), aplicación de
+  referencia del *Open Agentic Web MVP Profile 0.3* con contabilidad racional exacta
+  **sin coma flotante**. ⚠️ **Ejecutabilidad NO establecida**: 10 sondas de construcción
+  → 404. ⚠️ **Atribución de región REHUSADA.**
+- 🔴 **El techo de estrellas del plano on-function es 2★** (`agentic-liquidity-router`
+  2★, `nishantsingh02/Faym.co-SDE-Assignment` 2★, `mixro/svc-backend` 2★). La cabecera de
+  la búsqueda ordenada por estrellas es, otra vez, RUIDO: **`Rastaman4e/-1` a 85★ resultó
+  ser los TÉRMINOS DE SERVICIO DE NICEHASH.** 📌 **Tercer pase consecutivo de la flota en
+  que la fila de cabecera de un orden por estrellas es un documento que no es software.**
+- 🔴 **Sexta aparición del molde `iwtglobal`** ([`agent-banking-float-management`](https://github.com/iwtglobal/agent-banking-float-management),
+  **MIT** 1.078 B `77fc20e17ee8`, 🔴 **reserva en el README: «Educational material only»**,
+  `master`): misma licencia byte-idéntica que las cinco filas que esta KB ya tenía, misma
+  prosa (11 de 11 sondas → 404), misma reserva. **El digest predice el contenido.**
+
 ## 🆕 Semana del 2026-12-18 — pase 61 · puerta nº 34: **el movimiento de la semana es una AUSENCIA DE VOCABULARIO medida en las dos plataformas de referencia: saben devolver dinero a un CLIENTE y no tienen un solo token para quitárselo a una CONTRAPARTE ya pagada**
 
 > **Append-only.** Esta sección se antepone; nada de lo anterior se reescribe.

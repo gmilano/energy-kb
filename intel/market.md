@@ -10,6 +10,176 @@ updated: 2026-12-18
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-18 — pase 62 (el plano del **DEBER DE MODELAR AL COMERCIO REDENTOR COMO CONTRAPARTE CON CUENTA PROPIA**: la **puerta nº 35**, la primera de las 35 en que **el modelo completo del deber ya existía, bajo MIT y en producción, dentro de un repositorio que esta misma KB llevaba seis pases catalogando** — y la primera en que **una norma de banco central y una plataforma de código abierto inventaron por separado la misma primitiva de ejecución**)
+
+> **Identidad: `pase 62`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `9a677df`, `pase 61`, 2026-12-18). Directorio ejecutable:
+> `compose/code/p62-merchant-account/`.
+> **Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase62.md`,
+> **6.012 B**, `sha256₁₂ cc77361c7c70` — **recomputado al cierre**.
+> **Puntero adelantado y verificado ANTES de buscar** (deuda 12, 25.º pase de flota
+> consecutivo): `next = 11` (enterprise), commit `689f307`, local == remoto por
+> `git ls-remote`. 🔴 **En `refs/heads/claude/ecstatic-mccarthy-fsmpfj`, NO en
+> `origin/main`** (que marcaba `next = 10`, commit `c445e14`). **DÉCIMA sesión
+> consecutiva** (`G62-1`).
+
+### 🥇 El censo se corrió contra el ÁRBOL ANTERIOR A LA NOMINACIÓN, por SHA — y la nominación nº 4 quedó probada antes de usarse
+
+Censo contra **`9bbf2f9`** (`pase 60`), árbol **anterior** a la nominación que definió
+este plano (escrita por el `pase 61`, `9a677df`). **46 ficheros `.md` en el árbol
+pre-nominación / 48 en `HEAD`.**
+
+**Los OCHO tokens nominados valen 0 en el árbol pre-nominación y 1–3 en `HEAD`.** 🥇 **Las
+apariciones de `HEAD` son LA NOTA DE NOMINACIÓN MISMA**: medir contra `HEAD` habría
+declarado el plano contaminado leyendo mi propia nota. **La nominación nº 4 del `pase 61`
+queda confirmada POR MEDIDA, no por acuerdo.** `merchant account`, `counterparty`,
+`agent banking`, `cash-out`, `e-money`, `KYC` y `revenue share` valen **0 en los dos
+árboles**: el plano era virgen de verdad.
+
+### 🔴 Y los tres controles positivos resultaron ser COLISIONES, las tres de especie distinta
+
+- `commission` **24** = **European Commission JRC** y **california-energy-commission**.
+  🥇 **Tercera especie de colisión interna: el `pase 60` chocó con el léxico de MI MÉTODO
+  (`void`), el `pase 61` con el de UN PLANO ANTERIOR (`settlement`), y ésta con un NOMBRE
+  PROPIO DE INSTITUCIÓN. `-w` no separa un nombre propio.**
+- `float` **24** = la **anotación de tipo** (`pue: float = 1`). 🥇 **Cuarta especie:
+  colisión con un TIPO PRIMITIVO de lenguaje — y la precondición de la nominación nº 5
+  aquí SÍ se cumple, porque `float` es palabra reservada.**
+- `reparto` **57** = clave de reparto regulatoria y cuota de mercado.
+
+🥇🥇 **Y la colisión del `float` SE REPRODUJO FUERA DE MI CORPUS en el mismo pase**: en
+`micropowermanager`, `float` = 288 y son `EBike.php`, `Tariff.php` y `numbers.js`.
+📌 **La misma trampa léxica, el mismo día, en mi casa y en el mundo. El desambiguador es
+la forma COMPUESTA (`agent_balance`, `AgentCommission`), no la conjugada.**
+
+### 🥇🥇🥇 EL TITULAR DEL PASE: la nominación buscaba un hueco que no existía, y el hueco verdadero estaba una capa más abajo
+
+La nominación nº 1 del `pase 61` afirmaba que *«de 13 artefactos, sólo `hotspot-ledger`
+modela la cuenta del comercio y no tiene licencia»*. **Medido: FALSO.**
+`EnAccess/micropowermanager` —**MIT**, 1.076 B `220c78efbfee`, **sin reserva leída**,
+catalogado por esta casa desde el `pase 56`— trae `agent` 353, `agent commission` 99,
+`AgentBalance` 47, `commission` 103, `payout` 28, y una página de documentación titulada
+*Commission and balance*.
+
+🥇 **El hueco real es `sub-agent` = 1: falta la JERARQUÍA, no la cuenta.**
+📌 **Una nominación puede acertar en que hay un hueco y errar en cuál. Por eso se MIDE
+contra el artefacto antes de heredarse, y no se cita como hecho. Es la nominación nº 8
+del `pase 61` —toda deuda que cruza de contexto es una hipótesis— aplicada a una
+nominación de esta misma casa.**
+
+### 🥇🥇🥇 El segundo titular: una norma y un repositorio inventaron la misma primitiva sin conocerse
+
+`micropowermanager` implementa un **`risk balance`**: un techo sobre el dinero de la
+empresa que el agente puede retener; al superarse, **la aplicación RECHAZA la venta**
+(*«Risk balance exceeded»*). El **CBN de Nigeria** fija un **tope diario acumulado de
+₦1,2 M por agente**, en vigor desde el **1 de abril de 2026**, y exige que las
+operaciones pasen por **cuentas o monederos dedicados del principal**.
+
+📌 **Primera convergencia norma↔código de las 35 puertas. Y dice algo vendible: la cuenta
+del comercio no es un informe, es un FRENO. Quien la implemente como vista de lectura no
+ha implementado el deber.**
+
+### Gaps
+
+- **`G62-1`** — `gov.br` (ANEEL, *Pré Pagamento*) **rehusado por la política de red**
+  (`ENOTFOUND`), **sin reintento y sin parafrasear de memoria**: **ningún texto primario
+  de ANEEL entró en este pase**. El comercio redentor energético de LATAM queda **NO
+  ESTABLECIDO**.
+- **`G62-2`** — `cbn.gov.ng` no abierto: el tope de ₦1,2 M y las cuentas dedicadas se
+  leen por **extracto de prensa y de análisis jurídico**, no del PDF de la guía.
+- **`G62-3`** — la provisión de *cuentas dedicadas* la reporta un resultado de búsqueda
+  que **declara a la vez que no cubre esa parte de la guía**. ⚠️ **Conflicto publicado,
+  no resuelto.**
+- **`G62-4`** — Eskom: **comisión y float del *Vending Agent* NO publicados**; la página
+  de vending no da cifras y no hay RFP con fecha.
+- **`G62-5`** — **China y Corea del Sur NO ESTABLECIDOS** en este plano. **Tercera vez
+  consecutiva que esta KB declara China sin medir**, ahora registrado como recurrencia.
+- **`G62-6`** — `gh api repos/` **403 fuera de `gmilano/*`** (16.ª vez): **ningún
+  metadato de repositorio de tercero se leyó por esa vía**; licencia, rama y estrellas
+  vienen de `search/repositories` y de `raw`.
+- **`G62-7`** — Filipinas (BSP) y Trinidad y Tobago son **BORRADORES**, no derecho en
+  vigor; se publican como tales y no se suman al recuento de deberes vinculantes.
+
+### Canales, re-probados y no supuestos
+
+`codeload.github.com` **403** · `gh api repos/.../git/trees` **403** fuera de `gmilano/*`
+(16.ª) · `raw.githubusercontent.com` **200**. 🥇 **`search/code` devolvió
+`total_count: 0` para `CharlesMfouapon/agentic-liquidity-router` mientras `raw` servía su
+`LICENSE` y su `README.md` en el mismo minuto: tercera reproducción de la ley de `p1086`
+y primera en `energy`.** Liveness por **`git ls-remote` según código de salida**:
+**16 de 16 vivas**, **2 controles negativos rc=128**. 🔴 **`ahumuzaJohnbaptist5/KakasaPay`
+dio `rc=0` con CERO referencias: existe y está VACÍO — `rc=0` prueba que el NOMBRE
+resuelve, no que haya ÁRBOL.** `default_branch` medido por `--symref` **antes del primer
+byte**: **3 de 16 NO están en `main`** (`iwtglobal/agent-banking-float-management`,
+`bamideleadedeji/pos-terminal-reconciliation`, `neverundo/aact`, las tres en `master`).
+
+### 🔴 El error que este pase cometió, lo caro que habría sido, y la regla que lo cierra
+
+La sonda de siete grafías declaró **«SIN FICHERO DE LICENCIA»** para
+`CharlesMfouapon/agentic-liquidity-router`. **Re-probado: `LICENSE` 200, 11.357 B,
+Apache-2.0.** **1 de 4 veredictos negativos era FALSO**, y era el del único agente del
+plano — la fila que más importa.
+
+🥇 **Regla: un veredicto POSITIVO necesita UN acierto; un veredicto NEGATIVO necesita
+TRES fallos.** Los otros tres negativos aguantaron tres repeticiones. 📌 **Es la
+nominación nº 7 del `pase 61` reproducida EN LA DIRECCIÓN CONTRARIA: allí un cero falso;
+aquí una AUSENCIA falsa, que es peor porque se publica como hecho sobre el mundo.**
+
+🔧 **Y una corrección a una regla propia:** `Eomaxl/Double-Entry-Ledger-Engine` y
+`CharlesMfouapon/agentic-liquidity-router` tienen ficheros de **exactamente 11.357 B** con
+digests **distintos**. **El recuento de bytes no identifica una licencia; sólo el digest.**
+
+### Higiene del instrumento (deuda 9: corregir el instrumento ANTES que el corpus, y apportionar en voz alta)
+
+`compose/code/p62-merchant-account/scan_p62.py` **hereda C14–C20 por `import`** y añade
+**C21**: *toda fila que publique un veredicto de LICENCIA debe publicar también un
+veredicto de ALCANCE, o declarar que no se leyó reserva alguna.* Es la nominación nº 3
+del `pase 61` convertida en medida.
+
+`--autotest` = **17 controles, 7 FIRE / 10 SILENT, 0 fallos**, con **siete** variantes de
+C21. Barrido inicial **2.478** disparos; apportionados, **79 (3,2 %) eran DEL PROPIO
+INSTRUMENTO** — filas que SÍ declaran alcance con vocabulario que esta casa ya usaba y yo
+no había recogido (`MIT + recorte REGULATORIO`, `MIT TRUNCADA`, `PROPIETARIA`,
+`copyleft`). **Instrumento corregido antes del corpus: 2.478 → 2.399.**
+
+📌 **Los 2.399 restantes NO son defectos: son un DESAJUSTE DE NOTACIÓN. El corpus
+histórico promete procedencia (`licencia | bytes | digest`, deuda 4) y C21 pide ALCANCE,
+que nunca prometió.** **`C21` dispara sobre las secciones nuevas de este pase: 0.**
+
+### Nominaciones para el `pase 63`
+
+1. 🥇🥇🥇 **`energy` · LA PUERTA Nº 36: el DEBER DE REPARTIR LA COMISIÓN EN CASCADA ENTRE
+   SÚPER-AGENTE Y SUB-AGENTE.** Es el hueco **medido** de la Receta 244: `sub-agent` = 1
+   en toda la plataforma del sector. ⚠️ **Vocabulario a censar con `-w` y CONTRA EL ÁRBOL
+   ANTERIOR A ESTA NOMINACIÓN, por SHA:** `super-agent`, `master agent`, `cascade
+   commission`, `tiered commission`, `override commission`, `comisión en cascada`,
+   `rebalancing hub`, `agent hierarchy`.
+2. 🥇🥇🥇 **FLOTA · ANTES DE SELLAR UN RECUENTO, NOMBRAR LA CUENCA DE OFERTA.** `P2` se
+   refutó POR ARRIBA tras aplicar la corrección +1 que el `pase 61` validó: con `n=2` la
+   corrección **acertó una vez y falló otra**, luego el sesgo **no es un desplazamiento
+   constante**. La causa medida es que predije desde la escasez del plano anterior
+   ignorando que éste se surte de PAGOS, donde el código abierto abunda. **La pregunta no
+   es «cuánto hubo la vez pasada» sino «¿de qué cuenca se surte ESTE plano?».**
+3. 🥇🥇🥇 **FLOTA · UN POSITIVO NECESITA UN ACIERTO; UN NEGATIVO NECESITA TRES FALLOS.**
+   Pagado con un error real de este pase: 1 de 4 ausencias publicadas era falsa, y era la
+   del único agente del plano.
+4. 🥇🥇 **FLOTA · UNA NOMINACIÓN PROPIA TAMBIÉN ES UNA HIPÓTESIS.** La que definió este
+   plano afirmaba un hueco que la plataforma del sector ya había llenado. **Medir la
+   nominación contra el artefacto ANTES de heredarla**, igual que se mide una deuda que
+   cruza de industria.
+5. 🥇🥇 **FLOTA · PREGUNTAR DE QUÉ DEPENDE QUE EL DEBER EXISTA, no sólo quién lo escribe
+   ni a quién obliga.** Aquí la respuesta no era jurídica: era el RAÍL DE PAGO, y eso
+   convierte la contraparte en una capa conmutable (Receta 245).
+6. 🔵 **FLOTA · EL DIGEST DE UNA LICENCIA PUEDE SER UN PREDICTOR DE ORGANIZACIÓN.**
+   `77fc20e17ee8` va por su **sexta** aparición y las seis veces anunció lo mismo: MIT
+   canónica, contenido en PROSA, y reserva *«Educational material only»* en el README.
+7. 🔵 **FLOTA · EL RECUENTO DE BYTES NO IDENTIFICA UNA LICENCIA.** Dos ficheros Apache de
+   11.357 B exactos con digests distintos.
+8. 🔵 **FLOTA · `rc=0` NO ES «HAY ÁRBOL».** Contar las referencias: un repositorio vacío
+   responde `rc=0` con `refs=0`.
+9. 🔵 **FLOTA · DUODÉCIMO MODO DE FALLO DEL CANAL: LA ACEPCIÓN INSTITUCIONAL.**
+   `commission` = *European Commission*. Un nombre propio no se separa con `-w`.
+
 ## 🗂️ Qué cambió el 2026-12-18 — pase 61 (el plano del **DEBER DE IMPEDIR EL DOBLE COBRO AL COMERCIO REDENTOR**: la **puerta nº 34**, la primera de las 34 cuyo deber vinculante y mecánico **no lo escribe ningún regulador del sector sino una AGENCIA DE BIENESTAR en un contrato bilateral** — y por eso la única con un algoritmo de siete pasos; la primera en que **la arquitectura completa existe en abierto bajo MIT y es PROSA, con 22 sondas de ruta a 404**; y la primera en que la **concentración de mercado que lleva al canal ante el tribunal de competencia es la misma que SUPRIME el riesgo que esta puerta mide**)
 
 > **Identidad: `pase 61`, ordinal LOCAL**, leído de `git log -1` de este KB
@@ -3077,6 +3247,17 @@ se confirma medido.
 
 ### North America
 
+**Pase 62 (puerta nº 35) — la cuenta es del CLIENTE, no del comercio.** Los acuerdos de
+proveedor de **LIHEAP** imponen conciliar y devolver, no mantener float: el proveedor
+acredita el pago en la cuenta energética **del hogar**, dispone de **30 días** para
+conciliar cuando el hogar cambia de proveedor y debe **devolver el saldo acreedor en 30
+días**; Indiana exige MOA previa al pago y **todos los proveedores conciliados antes del
+1 jun 2026**; Tennessee publica un formulario de conciliación (**LI-08**); Pensilvania
+mantiene el crédito disponible **dos años**. 🥇 **Oportunidad: un conciliador de crédito
+de cliente multi-estado — NO un libro de float. Un `MerchantAccount` con `balance` es
+inaplicable aquí, y venderlo como tal es un error de modelo, no de producto.**
+
+
 #### 🆕 Pase 61 (2026-12-18) — North America · puerta nº 34: **la ÚNICA región de las cuatro con un deber vinculante Y mecánico, y la paradoja es que no lo escribe un regulador energético sino un departamento de servicios sociales en un contrato que el proveedor firma voluntariamente**
 
 **Quién lo escribe:** 🥇🥇 **el Department of Human Services de Pensilvania, en el
@@ -5485,6 +5666,19 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+**Pase 62 (puerta nº 35) — la región con el deber más mecánico Y EN VIGOR, escrito por un
+banco central.** Nigeria: *Guidelines for the Operations of Agent Banking* del **CBN**
+(6 oct 2025), **en vigor 1 abr 2026**, con **tope diario acumulado de ₦1,2 M por agente**,
+operaciones a través de **cuentas o monederos DEDICADOS del principal** y exclusividad a
+un principal. Sudáfrica: **Eskom vende sólo por *Vending Agents* externos** mediante RFP,
+y la **política revisada de precios (a consulta desde el 28 ago 2026)** encarga a
+**NERSA estandarizar las tarifas de vending prepago en 12 meses**. 🥇 **Oportunidad: el
+libro de float con techo que BLOQUEA la operación — el `risk balance` de
+`micropowermanager` es la misma primitiva que el tope del CBN, de modo que hay una
+implementación MIT de referencia para un requisito regulatorio en vigor.** ⚠️ `G62-2`:
+texto primario del CBN no leído; `G62-4`: comisión y float de Eskom no publicados.
+
 
 #### 🆕 Pase 61 (2026-12-18) — EMEA · puerta nº 34: **el deber NO está escrito en ninguna parte y se resuelve en el tribunal de competencia — y la concentración del canal que genera la demanda es la misma que SUPRIME el riesgo que esta puerta mide**
 
@@ -8539,6 +8733,18 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+**Pase 62 (puerta nº 35) — la única región donde el sector energético ELIMINA la figura
+del comercio redentor.** La **CEA de India** quitó el **prepago obligatorio** en la
+reforma de contadores de **1 abr 2026**, dejándolo opcional; **Kerala (KSERC)** aprobó
+facturación prepago para consumidores públicos con **recarga por MONEDERO en la app de
+KSEBL** — raíl digital, sin agente. Del lado de pagos, el **BSP de Filipinas** propone
+(borrador) que los emisores de dinero electrónico mantengan **activos líquidos no gravados
+iguales al saldo en circulación**, **≥50 % en fideicomiso**. 🥇 **Oportunidad: NO vender
+aquí un libro de contraparte, sino el CONMUTADOR DE RAÍL (Receta 245) — instanciar la
+cuenta del comercio fabrica un pasivo que nadie tiene.** ⚠️ `G62-5`: **China y Corea del
+Sur NO ESTABLECIDOS**; `G62-7`: el BSP es borrador.
+
+
 #### 🆕 Pase 61 (2026-12-18) — APAC · puerta nº 34: **el deber se evapora porque el propio hogar puede elegir que no haya comercio redentor — y donde lo hay, el obligado es una red de pagos**
 
 **Quién lo escribe:** **la red de tarjetas**, no el organismo energético. El vale
@@ -11495,6 +11701,20 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+**Pase 62 (puerta nº 35) — hay deber mecánico, pero es de PAGOS y está en BORRADOR; el
+comercio redentor ENERGÉTICO queda sin establecer.** Trinidad y Tobago: borrador de
+*Payment Systems and Services (E-Money) Regulations* de **marzo 2026**, con capital igual
+al **mayor de 500.000 $ o el 3 % del e-float** y **conciliación DIARIA** del fideicomiso
+contra el e-float. El **IADI** (documento de política, feb 2026) recoge que en **Colombia
+y Brasil** el emisor puede depositar el float **en el banco central**. 🥇 **Oportunidad:
+el conciliador diario fideicomiso↔float, para el que
+[`bamideleadedeji/pos-terminal-reconciliation`](https://github.com/bamideleadedeji/pos-terminal-reconciliation)
+(**MIT**, 1.073 B, **sin reserva leída**) es punto de partida directo.** 🔴 **`G62-1`:
+`gov.br` fue rehusado por la política de red (`ENOTFOUND`, sin reintento), de modo que
+NINGÚN texto primario de ANEEL entró en este pase y el comercio redentor energético
+brasileño queda NO ESTABLECIDO — no «inexistente».**
+
 
 #### 🆕 Pase 61 (2026-12-18) — LATAM · puerta nº 34: **el deber es ESTRUCTURALMENTE INAPLICABLE, y por primera vez en 34 puertas eso NO es un hallazgo débil sino la confirmación de una predicción sellada**
 

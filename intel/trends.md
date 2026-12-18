@@ -8,6 +8,60 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T432 — **LA CUENTA DEL COMERCIO ES FUNCIÓN DEL RAÍL DE PAGO, NO DEL SECTOR NI DE LA REGIÓN** — y por eso el deber aparece y desaparece por región sin que ningún regulador energético lo escriba
+
+**Puerta nº 35, pase 62.** El `T430` midió **a quién obliga** el deber; el `T431`, **quién
+lo escribe**. Éste mide **de qué depende que exista**, y la respuesta no es jurídica:
+es de INFRAESTRUCTURA DE PAGO.
+
+⚠️ **`source_completeness: degraded` (M8 / AP-4).** El host `gov.br` fue **rehusado por
+la política de red** (`ENOTFOUND`, sin reintento) y `cbn.gov.ng` no se abrió. Las
+cláusulas de abajo se leen **a través de extractos de resultados de búsqueda y de
+análisis jurídico secundario, NO del documento primario**. **No se parafrasea nada de
+memoria.** Lo que sigue es *deber documentado por extracto*, no *texto primario leído*.
+
+### Las tres fuentes independientes que convergen
+
+1. **La plataforma** ([`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager),
+   **MIT**, 1.076 B, **sin reserva leída**): *«A payment the customer makes from their own
+   phone … goes straight to the company. The agent never holds that money, so it does not
+   add to their balance.»*
+2. **El regulador energético de APAC**: la **CEA de India** eliminó el **prepago
+   obligatorio** para contadores inteligentes en la reforma de **1 de abril de 2026**,
+   dejándolo como función opcional; y **Kerala (KSERC)** aprobó facturación prepago para
+   consumidores públicos con **recarga por monedero en la app de KSEBL** — raíl digital,
+   sin agente.
+3. **Los reguladores de PAGOS**, que regulan el raíl y no la energía (abajo).
+
+🥇🥇🥇 **Donde el cliente paga desde su propio teléfono no hay comercio redentor que
+modelar. El deber no se debilita: se EXTINGUE junto con la contraparte.**
+
+| Región | ¿Existe deber de llevar al comercio una cuenta con saldo propio? | **QUIÉN LO ESCRIBE** | Instrumento | ¿Hay algoritmo? | Deliverable de software |
+|---|---|---|---|---|---|
+| **EMEA** (Nigeria; Sudáfrica) | 🟢🟢 **Sí, el más mecánico y EN VIGOR** | 🥇 **EL BANCO CENTRAL (CBN)** — ningún regulador energético | *Guidelines for the Operations of Agent Banking* (6 oct 2025), **en vigor 1 abr 2026** | 🟢 **Sí**: tope diario acumulado de **₦1,2 M por agente**; operaciones por **cuentas o monederos DEDICADOS del principal**; exclusividad a un principal | **Libro de float con techo que BLOQUEA la operación** |
+| **LATAM** (Trinidad y Tobago; Colombia, Brasil) | ⚠️ **Sí, pero en BORRADOR** | 🥇 **EL BANCO CENTRAL** | Borrador de *Payment Systems and Services (E-Money) Regulations*, **marzo 2026** | 🟢 **Sí**: capital = **mayor de 500.000 $ o 3 % del e-float**; **conciliación DIARIA** del fideicomiso contra el e-float | **Conciliador diario fideicomiso↔float** |
+| **APAC** (Filipinas; India) | ⚠️ **Borrador en pagos; y el sector energético ELIMINA la figura** | **EL BANCO CENTRAL (BSP)** / la **CEA** en sentido contrario | Enmiendas propuestas del BSP; **CEA, reforma de 1 abr 2026** | ⚠️ **Parcial**: activos líquidos no gravados = saldo de dinero electrónico, **≥50 % en fideicomiso** | 🔴 **Ninguno para el sector: el raíl va a la app** |
+| **North America** (EE. UU., LIHEAP) | ⚠️ **Deber de CONCILIAR y DEVOLVER, no de mantener saldo** | **LA AGENCIA DE BIENESTAR**, en contrato bilateral | Acuerdos de proveedor estatales de LIHEAP | 🟢 **Sí, con plazos**: conciliación en **30 días** al cambiar de proveedor; saldo acreedor devuelto en **30 días**; Indiana exige MOA previa y **todos los proveedores conciliados antes del 1 jun 2026** | **Conciliador de crédito del cliente, NO libro de float** |
+
+### 🥇 La asimetría que decide el producto
+
+**En EMEA la cuenta es del COMERCIO y vive en los libros del principal. En Norteamérica
+la cuenta es del CLIENTE y vive en los libros de la ELÉCTRICA; el proveedor sólo tiene el
+deber de conciliarla y devolver el remanente.** 📌 **El mismo sustantivo —«cuenta del
+proveedor»— nombra dos objetos incompatibles, y un `MerchantAccount` con campo `balance`
+es correcto en Lagos e inaplicable en Indiana.** Es la tercera vez en tres puertas que
+esta casa encuentra **un verbo o un sustantivo único con dos objetos regionales
+incompatibles** (`pase 60`: reemitir; `pase 61`: impedir el doble cobro; ahora: la cuenta).
+
+### 🔴 Donde el regulador energético SÍ se acerca, regula el PRECIO y no la CUENTA
+
+Sudáfrica: **Eskom vende sólo a través de *Vending Agents* externos**, que deben concurrir
+a un **RFP**; y la **política revisada de precios de la electricidad, publicada a consulta
+el 28 de agosto de 2026**, encarga a **NERSA estandarizar las tarifas de vending
+prepago en 12 meses**. 📌 **El único regulador energético de las cuatro regiones que toca
+al comercio redentor le fija la TARIFA, no la CUENTA. `P4` acierta: CERO de cuatro
+regiones impone el deber de cuenta por derecho energético.**
+
 ## T431 — **QUIÉN ESCRIBE EL DEBER**: el único deber vinculante y mecánico de impedir el doble cobro no lo escribe ningún regulador energético, sino una AGENCIA DE BIENESTAR en un CONTRATO BILATERAL — y por eso es el único con algoritmo
 
 **Puerta nº 34, pase 61.** El `T430` midió **a quién obliga** el deber de reemitir. Esta

@@ -9,6 +9,82 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 62 (2026-12-18) — la puerta nº 35: **no construir la cuenta del comercio, sino ADOPTAR LA QUE LLEVA SEIS AÑOS CORRIGIÉNDOSE y construir sólo la jerarquía que le falta**
+
+**Regla del plano, antes de las recetas.** Las formas vistas en 34 puertas van de
+*construir* (1-24) a *adoptar una especificación que existe en abierto bajo MIT pero no
+es código* (34).
+
+🥇 **Aquí aparece la duodécima, y es la primera que mira HACIA DENTRO:
+ADOPTAR UN MODELO DE DATOS JUNTO CON SU HISTORIAL DE CORRECCIONES.** En las 34
+anteriores «adoptar» significó tomar código ajeno o un diseño ajeno. Aquí se adopta algo
+más barato y más raro: **seis años de migraciones que ya cometieron y deshicieron los
+errores que nosotros íbamos a cometer** — y estaba en un repositorio que esta KB ya tenía
+catalogado.
+
+## Receta 244 — El **libro de la contraparte** (`merchant-counterparty-ledger`)
+
+**El problema, medido, no supuesto** (índices de `search/code` y sondas de este pase):
+
+| Pieza | Qué aporta | Qué NO aporta |
+|---|---|---|
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) · **MIT**, 1.076 B, `220c78efbfee`, **sin reserva leída**, `main`, refs=1.060 | 🥇🥇🥇 **La cuenta del comercio ENTERA y en producción**: `Balance` + `Commission` separados, `risk balance` que **bloquea la venta**, neteo en el recibo, y el rastro de migraciones 2020→2026 | 🔴 **La JERARQUÍA: `sub-agent` = 1.** No hay súper-agente ni sub-distribuidor |
+| [`Eomaxl/Double-Entry-Ledger-Engine`](https://github.com/Eomaxl/Double-Entry-Ledger-Engine) · **Apache-2.0**, 11.357 B, `d5367c8d6ce2`, **sin reserva leída**, `main` | 🥇 **Partida doble estricta, inmutable, multidivisa (Go)**: el primitivo que soporta DOS pasivos enfrentados sin netearlos antes de tiempo | El kWh, el token STS, el cliente |
+| [`zanehu-ai/pg-ai-payment-guardrails`](https://github.com/zanehu-ai/pg-ai-payment-guardrails) · **MIT**, 1.064 B, `a78d4e95a645`, **sin reserva leída**, `main` | 🥇 **El candado**: bloqueo de fila por transacción única y FIFO estricto en PostgreSQL — lo que hace que el techo de riesgo sea ATÓMICO y no una condición de carrera | Cualquier semántica de comisión |
+| [`neverundo/aact`](https://github.com/neverundo/aact) · **MIT**, 1.063 B, `99c06d115519`, **sin reserva leída**, `master` | Atribución y liquidación de comisiones a varios negocios, autoalojado | El techo de riesgo; el raíl |
+| [`bamideleadedeji/pos-terminal-reconciliation`](https://github.com/bamideleadedeji/pos-terminal-reconciliation) · **MIT**, 1.073 B, `6119ffa3e4f4`, **sin reserva leída**, `master` | **Conciliación diaria caja↔float** (Streamlit/Python): justo el artefacto que el borrador de Trinidad y Tobago exige DIARIAMENTE | El kWh |
+| [`iwtglobal/agent-banking-float-management`](https://github.com/iwtglobal/agent-banking-float-management) · **MIT**, 1.078 B, `77fc20e17ee8`, 🔴 **reserva en README: «Educational material only»**, `master` | El **vocabulario** del plano: e-float vs cash float, rebalanceo por súper-agentes | 🔴 **Cualquier línea de código: 11 de 11 sondas → 404. Es PROSA** |
+
+**El cableado, explícito.**
+
+1. **`micropowermanager` NO se reimplementa: se LEE PRIMERO.** Antes de escribir una
+   línea, ejecutar sobre él las cinco migraciones del rastro
+   (`create_agent_balance_histories` 2020-07-13 → `remove_duplicate_agent_balance_histories`
+   2026-07-30). **Son la lista de los errores que ya se pagaron.** En particular:
+   un solo campo de saldo (no «due» redundantes), un solo histórico (sin duplicados), y
+   la comisión acreditada como campo **del recibo**, no del agente.
+2. **`Double-Entry-Ledger-Engine` sostiene los DOS pasivos** — `Balance` (el agente debe
+   a la empresa) y `Commission` (la empresa debe al agente) — **como cuentas distintas y
+   con el invariante de no netearlas hasta el recibo**.
+3. **`pg-ai-payment-guardrails` hace ATÓMICO el techo de riesgo.** El `risk balance` de
+   `micropowermanager` rechaza la venta con *«Risk balance exceeded»*; sin bloqueo de
+   fila, dos ventas concurrentes lo atraviesan. **Este es el único componente que hay que
+   cablear por razones de corrección, no de comodidad.**
+4. **`bamideleadedeji/pos-terminal-reconciliation` cubre el deber de LATAM** (borrador de
+   Trinidad y Tobago: conciliación **diaria** del fideicomiso contra el e-float) y el de
+   **North America** (LIHEAP: conciliación en 30 días y devolución del saldo acreedor).
+5. **Lo único que se CONSTRUYE es la jerarquía** (`sub-agent` = 1 en toda la plataforma):
+   súper-agente, sub-distribuidor, y el reparto de comisión en cascada.
+
+🔴 **Dos reglas de integración que NO son opcionales, y las publica el propio autor:**
+- **La comisión se almacena como fracción 0–1.** Escribir `10` por «10 %» da **1000 %**.
+  Validar en el borde, no en la UI.
+- **El signo del saldo cambió de significado en 0.1.34.** Cualquier carga de datos
+  anteriores debe invertirlo explícitamente.
+
+## Receta 245 — El **conmutador de raíl** (`rail-aware-counterparty`)
+
+**La receta que sale del `T432`, y es de arquitectura, no de componentes.**
+
+Dado que *«the agent never holds that money»* cuando el cliente paga desde su teléfono,
+**la cuenta del comercio debe ser una capa CONMUTABLE, no un supuesto del dominio**:
+
+1. **Raíl en efectivo** (Nigeria, Sudáfrica, redes PAYGo): se instancia el libro de la
+   Receta 244 **completo**, con techo de riesgo y neteo.
+2. **Raíl digital** (Kerala/KSEBL por monedero en app, pagos *mobile money* directos):
+   **la contraparte no se instancia en absoluto.** No es una cuenta a cero: es una cuenta
+   que **no debe existir**, porque crearla fabrica un pasivo que nadie tiene.
+3. **El conmutador se decide por RAÍL, nunca por país** — un mismo país opera los dos a
+   la vez, y `micropowermanager` lo demuestra dentro de una sola instalación.
+4. **`CharlesMfouapon/agentic-liquidity-router`** (**Apache-2.0**, 11.357 B,
+   `c71d239df917`, **sin reserva leída**) es el componente natural del lado digital:
+   enruta valor entre raíles de *mobile money* y observa tarifas en tiempo real.
+   ⚠️ **2★ y sin pruebas publicadas: evaluar, no adoptar a ciegas.**
+
+📌 **Quien modele la contraparte como constante del dominio escribirá software correcto
+en Lagos e incorrecto en Kerala, y el error no se verá hasta que los saldos fantasma no
+cuadren.**
+
 ## Recetas del pase 61 (2026-12-18) — la puerta nº 34: **adoptar DOS bibliotecas de fuera del sector, adoptar una ESPECIFICACIÓN QUE SÓLO EXISTE COMO PROSA, y construir únicamente la MÁQUINA DE ESTADOS que un contrato de bienestar ya dejó numerada**
 
 **Regla del plano, antes de las recetas.** Las formas vistas en 33 puertas: *construir*

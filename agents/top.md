@@ -11,6 +11,112 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 62 (2026-12-18) — puerta nº 35: **el modelo completo del comercio-como-contraparte YA EXISTÍA, bajo MIT, en la plataforma del propio sector que esta KB catalogó hace seis pases — y la nominación que definió este plano afirmaba lo contrario**
+
+**Plano:** la **puerta nº 35** — *el DEBER DE MODELAR AL COMERCIO REDENTOR COMO
+CONTRAPARTE CON CUENTA PROPIA*. Nominación nº 1 del `pase 61`, heredada literalmente.
+**Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase62.md`,
+**6.012 B**, `sha256₁₂ cc77361c7c70` — **recomputado al cierre**.
+
+**Toda fila de abajo:** liveness por **`git ls-remote` según código de salida**
+(deuda 7) — **16 de 16 vivas (rc=0)**, más **2 controles negativos rc=128** en el mismo
+barrido. `default_branch` medido con **`--symref` ANTES del primer byte** (deuda 8).
+Licencia **leída en bytes** con la sonda de siete grafías, publicando **bytes,
+`sha256₁₂` Y VEREDICTO DE ALCANCE por separado** (deuda 4 + nominación nº 3 del `pase 61`,
+que es la razón de ser de `C21`).
+
+### 🥇🥇🥇 `P1` REFUTADA: la sequía de agentes TERMINA en la quinta puerta
+
+Cuatro puertas seguidas publicaron una ausencia de agentes. **Esta publica uno real**, y
+no viene del sector energético sino del de PAGOS — que es exactamente de donde `P4` y
+`P5` predijeron que vendría todo lo mecánico de este plano.
+
+| Artefacto | Qué aporta al plano | `code_licence` (bytes, `sha256₁₂`) | `scope_claim` | ¿Ejecutable? | Rama · refs | Región |
+|---|---|---|---|---|---|---|
+| [`CharlesMfouapon/agentic-liquidity-router`](https://github.com/CharlesMfouapon/agentic-liquidity-router) · 2★ | 🥇 **Agente autónomo de enrutado de liquidez**: *«observes real-time rates, reasons about optimal paths, and routes value»*, con lazo explícito Rate Fetcher → AI Agent → Routing Decision. *«Not a chatbot»* | **Apache-2.0**, `LICENSE`, 11.357 B, `c71d239df917` | **sin reserva leída** en README ni NOTICE | 🟢 **sí**: `Cargo.toml` **200** (Rust) | `main` · rc=0 · refs=2 | **EMEA** — el README nombra Nigeria y Côte d'Ivoire, divisas **NGN** y **XOF**, y los raíles **MTN Mobile Money** y **Orange Money** |
+| [`David-Porto-Baraldes/pacioli-agentic-desk`](https://github.com/David-Porto-Baraldes/pacioli-agentic-desk) · 0★ | Aplicación de referencia del *Open Agentic Web MVP Profile 0.3*: contabilidad de partida doble **racional exacta sin coma flotante** (BigInt Q) | **Apache-2.0**, `LICENSE`, 10.329 B, `69434aaf414d` | **sin reserva leída** | ⚠️ **no establecido**: 10 sondas de construcción → 404 | `main` · rc=0 · refs=2 | ⚠️ **ATRIBUCIÓN REHUSADA** — ninguna evidencia intra-artefacto |
+
+🔴 **La atribución de la segunda fila se REHÚSA explícitamente** (deuda 18): el único dato
+geográfico disponible sería el nombre del autor, y esta casa no atribuye por nombre.
+
+### Las filas EMBARCABLES — y `P2` refutada POR ARRIBA tras aplicar la corrección que el `pase 61` validó
+
+| Artefacto | Qué aporta | `code_licence` (bytes, `sha256₁₂`) | `scope_claim` | ¿Ejecutable? | Rama · refs | Región |
+|---|---|---|---|---|---|---|
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | 🥇🥇🥇 **EL HALLAZGO DEL PASE: la cuenta del comercio, completa y en producción** — `Agent.php`, tabla `agent_balance_histories`, `AgentCommissionList.vue` y migración `2026_07_17_000000_add_commission_credited_to_agent_receipt_details_table.php` | **MIT**, `LICENSE`, 1.076 B, `220c78efbfee` | **sin reserva leída**; `data_terms` n/a — no publica datos | 🟢 **sí**: aplicación Laravel + Vue completa | `main` · rc=0 · refs=1.060 | **EMEA / APAC** — documentación de redes de agentes y *mobile money* fuera de red |
+| [`bamideleadedeji/pos-terminal-reconciliation`](https://github.com/bamideleadedeji/pos-terminal-reconciliation) · 0★ | **Conciliación diaria de caja y float de agente**: *«balances starting morning cash floats»* para operadores POS, comercios de *mobile money* y oficinas de banca de agentes | **MIT**, `LICENSE`, 1.073 B, `6119ffa3e4f4` | **sin reserva leída** en el README | 🟢 **sí**: `requirements.txt` **200** (Streamlit/Python 3.10+) | `master` · rc=0 · refs=2 | ⚠️ **ATRIBUCIÓN REHUSADA** — el README nombra *«agency banking»* (término panafricano) pero NO una divisa, un dominio ni una institución |
+| [`Eomaxl/Double-Entry-Ledger-Engine`](https://github.com/Eomaxl/Double-Entry-Ledger-Engine) · 0★ | **Libro mayor inmutable multidivisa en Go** que impone partida doble estricta: el primitivo del saldo del comercio | **Apache-2.0**, `LICENSE`, 11.357 B, `d5367c8d6ce2` | **sin reserva leída** | 🟢 **sí**: `go.mod`, `Makefile`, `docker-compose.yml` **200** | `main` · rc=0 · refs=2 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`zanehu-ai/pg-ai-payment-guardrails`](https://github.com/zanehu-ai/pg-ai-payment-guardrails) · 0★ | **Barandillas de pago sobre PostgreSQL**: bloqueo de fila por transacción única y libro FIFO estricto *zero-float* | **MIT**, `LICENSE`, 1.064 B, `a78d4e95a645` | **sin reserva leída** | 🟢 **sí**: `package.json` **200** | `main` · rc=0 · refs=2 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`neverundo/aact`](https://github.com/neverundo/aact) · 0★ | **Hub autoalojado de atribución y liquidación de comisiones** para varios negocios | **MIT**, `LICENSE`, 1.063 B, `99c06d115519` | **sin reserva leída** | 🟢 **sí**: `Makefile` **200** | `master` · rc=0 · refs=2 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+
+🔴 **`P2` SELLÓ ≤3 Y SE MIDIERON 5 NUEVAS EMBARCABLES (6 con `micropowermanager`).**
+📌 **Y la refutación es por ARRIBA, después de haber SUMADO el sesgo +1 que el `pase 61`
+validó.** Con `n=2`, la corrección por la medida **acertó una vez y falló la otra**: el
+sesgo **no es un desplazamiento constante**. 🥇 **La causa, nombrada: predije desde la
+ESCASEZ del plano anterior, y este plano vive en otra CUENCA DE OFERTA — pagos y fintech,
+donde el código abierto abunda — mientras la conciliación de vales no la tenía. La
+pregunta correcta antes de sellar un recuento no es «cuánto hubo la vez pasada» sino
+«¿de qué cuenca se surte ESTE plano?».**
+
+### 🥇 El molde `iwtglobal`, SEXTA aparición: un digest que predice TRES cosas a la vez
+
+| Artefacto | `code_licence` (bytes, `sha256₁₂`) | `scope_claim` | ¿Ejecutable? | Rama · refs | Región |
+|---|---|---|---|---|---|
+| [`iwtglobal/agent-banking-float-management`](https://github.com/iwtglobal/agent-banking-float-management) · 0★ | **MIT**, `LICENSE`, 1.078 B, **`77fc20e17ee8` — byte-idéntica a las CINCO filas `iwtglobal` que esta KB ya tenía** | 🔴 **RESERVA FUERA DEL FICHERO DE LICENCIA**: el README, línea 140, dice *«Educational material only. Not a substitute for vendor due diligence or regulatory advice»* | 🔴 **NO: 11 de 11 sondas de código → 404. Es PROSA** | `master` · rc=0 · refs=2 | **EMEA** — el propio README dice *«MEA-style agent economics»* y enlaza `evdsystem.com` |
+
+🥇🥇 **Esta KB ya había catalogado cinco repositorios de `iwtglobal` con esta licencia
+byte-idéntica. Éste es el sexto, en un plano distinto y un pase después, y repite las
+TRES propiedades: licencia MIT canónica de 1.078 B, contenido que es PROSA y no código,
+y una reserva *«Educational material only»* en el README.** 📌 **El digest ha dejado de
+ser una huella de fichero para ser un PREDICTOR DE ORGANIZACIÓN: `77fc20e17ee8` anuncia,
+antes de abrir el repositorio, qué se va a encontrar dentro. Es el primer predictor de
+este tipo que esta casa publica.**
+
+🔴 **Y `P7` acierta por este caso: de 5 READMEs leídos, SÓLO UNO lleva reserva de
+alcance — luego no es una propiedad del plano, es una propiedad de la ORGANIZACIÓN.**
+
+### 🔴 Una sonda única fabricó una AUSENCIA FALSA, y estuvo a punto de publicarse
+
+`CharlesMfouapon/agentic-liquidity-router` fue reportado por la sonda de siete grafías
+como **«SIN FICHERO DE LICENCIA»**. Re-probado, su `LICENSE` responde **200** con
+**11.357 B** de Apache-2.0. **1 de 4 veredictos negativos era FALSO.**
+
+🥇 **Regla nueva, barata y comprobable, que este pase pagó con un error real:**
+**un veredicto POSITIVO necesita UN acierto; un veredicto NEGATIVO necesita TRES fallos.**
+Es la nominación nº 7 del `pase 61` (*«una sonda vacía no es un cero medido»*) reproducida
+**en la dirección contraria**: allí un cero falso, aquí una AUSENCIA falsa, que es peor
+porque se publica como hecho sobre el mundo. Los otros tres negativos aguantaron las
+tres repeticiones y son ausencias verdaderas.
+
+### 🔴 `rc=0` con `refs=0`: la deuda 7 se refina
+
+`ahumuzaJohnbaptist5/KakasaPay` devuelve **`rc=0` y CERO referencias**: el repositorio
+existe y está **VACÍO**. 📌 **`git ls-remote` por código de salida prueba que el NOMBRE
+RESUELVE, no que haya un ÁRBOL. La deuda 7 sigue siendo correcta frente a `curl -sI`,
+pero necesita un segundo escalón: contar las referencias.** La fila queda **fuera del
+censo de artefactos** por vacía, no por muerta.
+
+### Recuento de licencias — `P3` REFUTADA, y se publica como RECUENTO (deuda 11)
+
+**De 11 filas con fichero de licencia legible: MIT 6, Apache-2.0 3, Elastic 2.0 1,
+AGPL-3.0 1.** `P3` selló **MIT ≥ 70 %** y midió **6 de 11**. 🔴 **`n = 11`: es un
+RECUENTO, no una tasa, y se dice en esta misma línea.**
+
+🥇🥇 **Y el caso que justifica `C21` entero:**
+[`openfiliate/openfiliate`](https://github.com/openfiliate/openfiliate) publica un
+`LICENSE` de **4.286 B** que es **Elastic License 2.0 — fuente-disponible, NO abierta —
+*«except the contents of the sdks/ directory and the cli/openfiliate/ directory … which
+are licensed under the MIT License»***. 📌 **La licencia es FUNCIÓN DEL CAMINO, y una
+celda que dijera sólo «Elastic 2.0» o sólo «MIT» sería falsa en los dos sentidos.** GitHub
+lo reporta como `NOASSERTION`. [`flexprice/flexprice`](https://github.com/flexprice/flexprice),
+`LICENSE` de **34.590 B**, es **AGPL-3.0** — copyleft de red, **fuera de la política de
+compra de esta casa**, y conviene saberlo antes y no después.
+
+🔧 **Corrección a una regla propia:** `Eomaxl/Double-Entry-Ledger-Engine` y
+`CharlesMfouapon/agentic-liquidity-router` tienen ficheros de **exactamente 11.357 B** y
+digests **distintos** (`d5367c8d6ce2` / `c71d239df917`). **El recuento de bytes NO
+identifica una licencia; sólo el digest lo hace.**
+
 ## Pase 61 (2026-12-18) — puerta nº 34: **la arquitectura completa del deber existe en abierto y bajo MIT, pero es PROSA; el único artefacto que IMPLEMENTA la ventana de liquidación no tiene licencia; y por cuarta puerta consecutiva no hay un solo agente**
 
 **Plano:** la **puerta nº 34** — *el DEBER DE IMPEDIR EL DOBLE COBRO AL COMERCIO

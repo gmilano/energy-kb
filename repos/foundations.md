@@ -9,6 +9,61 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 62 (2026-12-18) — puerta nº 35: **los cimientos del comercio-como-contraparte ya estaban puestos, y los puso la plataforma del propio sector**
+
+**La medida que da la vuelta al plano.** La nominación que definió esta puerta afirmaba
+que *«de 13 artefactos, sólo `hotspot-ledger` modela la cuenta del comercio y no tiene
+licencia»*. **Medido contra `EnAccess/micropowermanager` — MIT, 1.076 B `220c78efbfee`,
+sin reserva leída, ya catalogado por esta casa — la afirmación es FALSA:**
+
+| Token en `search/code` | Apariciones | Dónde vive |
+|---|---|---|
+| `agent` | **353** | `src/backend/app/Models/Agent.php` |
+| `agent commission` | **99** | `src/frontend/src/modules/Agent/Commission/AgentCommissionList.vue` |
+| `AgentBalance` | **47** | migraciones de inquilino |
+| `commission` | **103** | `docs/usage-guide/agents/commission-and-balance.md` |
+| `agent_balance` | **6** | `2020_07_13_132006_create_agent_balance_histories_table.php` |
+| `payout` | **28** | `docs/usage-guide/agents/overview.md` |
+| `sub-agent` | 🔴 **1** | — **AQUÍ SÍ está el hueco real** |
+
+🥇🥇🥇 **El hueco que la nominación buscaba existe, pero no es el que nombró.** La cuenta
+del comercio está construida, probada y en producción. **Lo que NO está es la JERARQUÍA:
+`sub-agent` = 1.** 📌 **Una nominación puede acertar en que hay un hueco y equivocarse
+en cuál; por eso la nominación se MIDE antes de usarse y no se hereda como hecho.**
+
+### 🥇 El rastro de migraciones es el hallazgo, no la tabla
+
+| Migración | Fecha | Qué dice |
+|---|---|---|
+| `create_agent_balance_histories_table` | **2020-07-13** | nace el histórico de saldo del agente |
+| `add_commission_credited_to_agent_receipt_details_table` | **2026-07-17** | la comisión acreditada pasa a ser un campo del RECIBO |
+| `simplify_agent_balance_field` | **2026-07-21** | se SIMPLIFICA el campo de saldo |
+| `drop_redundant_agent_due_columns` | **2026-07-21** | se ELIMINAN las columnas «due» redundantes |
+| `remove_duplicate_agent_balance_histories` | **2026-07-30** | se eliminan históricos DUPLICADOS |
+
+🥇🥇 **Seis años de convergencia hacia UNA representación del saldo del agente, y en
+julio de 2026 tres migraciones en catorce días para quitar duplicados y columnas
+redundantes.** 📌 **Esto es evidencia empírica de cuál es el modelo de datos correcto,
+publicada como migraciones: no hay que inventar la cuenta del comercio, hay que LEER
+SEIS AÑOS DE CORRECCIONES de la única que existe. Es el cimiento más barato de este
+plano y estaba dentro de casa.**
+
+### Los cimientos de fuera del sector, verificados en bytes
+
+| Repo | Papel de cimiento | `code_licence` (bytes, `sha256₁₂`) | `scope_claim` | Rama · refs | Región |
+|---|---|---|---|---|---|
+| [`Eomaxl/Double-Entry-Ledger-Engine`](https://github.com/Eomaxl/Double-Entry-Ledger-Engine) | Partida doble estricta, inmutable, multidivisa, en Go — el primitivo del saldo | **Apache-2.0**, 11.357 B, `d5367c8d6ce2` | **sin reserva leída** | `main` · rc=0 · refs=2 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`zanehu-ai/pg-ai-payment-guardrails`](https://github.com/zanehu-ai/pg-ai-payment-guardrails) | Bloqueo de fila y FIFO estricto en PostgreSQL — el candado del saldo | **MIT**, 1.064 B, `a78d4e95a645` | **sin reserva leída** | `main` · rc=0 · refs=2 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`neverundo/aact`](https://github.com/neverundo/aact) | Atribución y liquidación de comisiones, autoalojado | **MIT**, 1.063 B, `99c06d115519` | **sin reserva leída** | `master` · rc=0 · refs=2 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`bamideleadedeji/pos-terminal-reconciliation`](https://github.com/bamideleadedeji/pos-terminal-reconciliation) | Conciliación diaria de caja y float de agente | **MIT**, 1.073 B, `6119ffa3e4f4` | **sin reserva leída** | `master` · rc=0 · refs=2 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`CharlesMfouapon/agentic-liquidity-router`](https://github.com/CharlesMfouapon/agentic-liquidity-router) | Enrutado de liquidez entre raíles de *mobile money* | **Apache-2.0**, 11.357 B, `c71d239df917` | **sin reserva leída** | `main` · rc=0 · refs=2 | **EMEA** — NGN, XOF, MTN, Orange Money en el README |
+
+🔴 **No embarcables, y por qué:** [`openfiliate/openfiliate`](https://github.com/openfiliate/openfiliate)
+es **Elastic 2.0 salvo `sdks/` y `cli/openfiliate/`, que son MIT** — fuente-disponible en
+el núcleo; [`flexprice/flexprice`](https://github.com/flexprice/flexprice) es **AGPL-3.0**,
+copyleft de red. **Ambas quedan fuera de la política MIT/Apache/BSD de esta casa, y se
+publican precisamente para que nadie las descubra tarde.**
+
 ## Pase 61 (2026-12-18) — puerta nº 34: **`P6` se parte por la población POR SEGUNDA VEZ CONSECUTIVA, y el `G60-8` se cierra tras un falso cierre propio que vale más que el barrido**
 
 **Las tres columnas obligatorias** (`code_licence` leída en bytes · `data_terms` ·
