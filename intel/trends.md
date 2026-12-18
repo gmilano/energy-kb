@@ -8,6 +8,96 @@ updated: 2026-12-18
 
 > Estado del sector al **2026-11-20**.
 
+## T435 — **LAS CUATRO REGIONES ESCRIBEN SOBRE EL MISMO OBJETO CON CUATRO VERBOS DISTINTOS, Y NINGUNA ESCRIBE UN NÚMERO**
+
+**Puerta nº 36, pase 63.** El `T430` midió **a quién obliga** el deber; el `T431`,
+**quién lo escribe**; el `T432`, **de qué depende que exista**. Éste mide **QUÉ HACE CON
+ÉL CADA REGIÓN** — y es la primera de las 36 puertas en que **las cuatro regiones tienen
+instrumento y ninguna queda vacía**.
+
+⚠️ **`source_completeness: degraded` (M8 / AP-4).** `www.moneyweb.co.za` fue **rehusado
+por la política de red** (`ENOTFOUND`, sin reintento). Las cláusulas de abajo se leen
+**a través de extractos de resultados de búsqueda y de análisis secundario, NO del
+documento primario**. **No se parafrasea nada de memoria.** Es *deber documentado por
+extracto*, no *texto primario leído*.
+
+| Región | VERBO | Quién lo escribe | Instrumento | ¿Hay aritmética? | Deliverable |
+|---|---|---|---|---|---|
+| **EMEA** (Nigeria) | 🥇 **CONSTITUIR el árbol** | **EL BANCO CENTRAL (CBN)** | *Guidelines for the Operations of Agent Banking*, 6 oct 2025, **en vigor 1 abr 2026** | 🔴 **No sobre el reparto.** Sí sobre la FORMA: súper-agente con **≥50 agentes** por zonas geopolíticas; agente **exclusivo de UN principal y UN súper-agente**; súper-agente **prohibido** de operar como agente; un súper-agente puede servir a varios principales | **Árbol con invariantes de forma, profundidad 1** |
+| **EMEA** (Sudáfrica) | ⚠️ **ENCARGAR que se escriba el deber** | 🥇 **EL REGULADOR ENERGÉTICO**, por mandato de política | *Revised Electricity Pricing Policy*, **Gazette 55257, Notice 7852, 28 ago 2026**, **Posición de Política 45** | ⚠️ **Todavía no**: NERSA tiene **12 meses** para fijar un marco estandarizado de comisiones de *vending* que *«defina las tarifas de servicio y las estructuras de comisión admisibles»* | **Tope de tasa configurable, sin valor aún** |
+| **APAC** (India) | 🥇 **ORDENAR QUE EL REPARTO SE REVISE** | **EL BANCO CENTRAL (RBI)** | Circulares **RBI/2026-27/332** y **/333**, dic 2026, **en vigor 1 abr 2027** | ⚠️ **Nombrado, no numerado**: un comité permanente con representación de los BC revisará periódicamente *«the sharing of remuneration between BCs and their sub-agents»*; la parte fija la fija el **IBA** contra referencia externa y la variable responde a **satisfacción del cliente, NO a volumen de transacción** | **Reparto versionado y auditable, sin fórmula fija** |
+| **LATAM** (México; Rep. Dominicana) | **NOMBRAR al intermediario** | **EL SUPERVISOR BANCARIO (CNBV; SB)** | **Administrador de corresponsales** por *contrato de comisión mercantil*; en Rep. Dominicana existe un ***Reglamento de Subagente Bancario*** (Res. JM 230209-03) | 🔴 **Ninguna**: el reparto queda al contrato mercantil. **La responsabilidad de contratar a los corresponsales finales sigue siendo DEL BANCO** | **Registro de mandato, no libro de comisión** |
+| **North America** (EE. UU., estados) | 🔴 **APLANAR el árbol y ABOLIR la comisión** | 🥇 **EL REGULADOR ENERGÉTICO ESTATAL** | **52 Pa. Code Cap. 111** (vigente); Delaware tít. 26 §3001 (vigente); Illinois 2026 e **NY S.3143** (pendientes); Maine **L.D. 508** y Maryland **HB 974** (pendientes) | 🟢 **Sí, y es un CERO**: Pensilvania define «agente» como *«an employee, a representative, an independent contractor or a vendor»* — **todos son el agente del proveedor**; NY S.3143 prohibiría *«pay a commission or other incentive-based compensation … for residential service»* | **Perfil de profundidad 0 con comisión apagada** |
+
+### 🥇🥇🥇 Las dos mitades se encuentran exactamente
+
+**Ningún regulador de las cuatro regiones escribe la ARITMÉTICA del reparto.** Y en el
+código, `[0-9]+ (level|tier|nivel)` vale **0 en 19 de 19 READMEs** y **4 de los 5
+artefactos que nombran la FORMA no tienen licencia**.
+
+🥇 **Nadie escribe la aritmética en la ley y nadie la licencia en el código.** No es
+casualidad: **la ley regula a la PERSONA (quién puede ser súper-agente, de quién depende,
+a quién responde) y el código modela el ÁRBOL (anchura y profundidad).** Son objetos
+distintos, y por eso **16 de 19 artefactos pueden no llevar ninguna marca de región y
+aun así ser correctos**: el árbol es universal, la contraparte es local.
+
+### 📌 El contraste con el `pase 62`, que es el que da la regla
+
+| | `pase 62` (puerta nº 35) | `pase 63` (puerta nº 36) |
+|---|---|---|
+| Qué varía entre regiones | **El SIGNIFICADO**: «cuenta del proveedor» nombra la cuenta del COMERCIO en Lagos y la del CLIENTE en Indiana | **Un NÚMERO**: profundidad 0 en Pensilvania, 1 en Nigeria y en la India, tasa topada en Sudáfrica |
+| ¿Sirve un solo modelo? | 🔴 **No.** Un `MerchantAccount` con campo `balance` es inaplicable en Indiana | 🟢 **Sí.** `Matrix(anchura, profundidad)` expresa las cuatro |
+
+🥇 **La regla, por fin enunciable: cuando el regulador varía un NÚMERO, un modelo
+parametrizado sirve a todas las jurisdicciones; cuando varía un SIGNIFICADO, ningún
+modelo único sirve a ninguna. Antes de diseñar, preguntar cuál de las dos cosas varía.**
+
+## T434 — **EL ACRÓNIMO DEL SECTOR DE OFERTA COLISIONA CON EL ACRÓNIMO DE LA INDUSTRIA QUE ESTA KB ESTUDIA**
+
+**Puerta nº 36, pase 63.** `MLM` significa *multi-level marketing* en la cuenca de oferta
+de este plano y ***masked language model*** en el campo del que trata cada pata genérica
+del encargo. Es el **decimotercer modo de fallo del canal** de esta casa, y el peor
+posible para una KB de IA.
+
+| Consulta | `total_count` | Filas on-function en los 10-12 primeros |
+|---|---|---|
+| `mlm commission engine in:name,description` | **5** | 🥇 **5 de 5 — el 100 %** |
+| `tiered commission in:name,description` | 137 | 4 de 12 |
+| `downline in:name,description` | 117 | 9 de 10, **pero la cabecera no** |
+| `multi-level commission in:name,description,readme` | **1.983** | 🔴 **0 de 12** |
+| `cascade commission in:name,description,readme` | **5.283** | 🔴 **0 de 10** |
+| `mlm in:name,description license:mit` | **888** | 🔴 **0 de 10** — `MLModelCamera` 388★, `mlm-pytorch` 182★, `mlmorph` 69★ |
+
+🥇🥇 **La consulta que devuelve 5 resultados acierta el 100 %; la que devuelve 5.283
+acierta el 0 %. El token que discrimina es el ACRÓNIMO DE GREMIO, no la descripción
+funcional en inglés llano** — pero **sólo cuando va CONJUNTO con la palabra de función**:
+`mlm` a secas devuelve modelos de lenguaje enmascarado.
+
+📌 **Regla: si la función tiene nombre de gremio, buscar el nombre de gremio junto a la
+función. Una descripción funcional en inglés corriente es INBUSCABLE, y un acrónimo
+desnudo pertenece a quien más publique con él.**
+
+## T433 — **EL CENTRO DE GRAVEDAD REGULATORIO DEL REPARTO ESTÁ EN 2027, NO EN 2026**
+
+**Puerta nº 36, pase 63.** Fechas, tal como las dan las fuentes alcanzables:
+
+| Instrumento | Fecha | Estado al 18 dic 2026 |
+|---|---|---|
+| CBN Nigeria, *Agent Banking Guidelines* | firmadas **6 oct 2025**, en vigor **1 abr 2026** | 🟢 **En vigor.** ⚠️ No se halló reporte de implementación, enmienda ni ejecución posterior a oct 2025 (`G63-4`) |
+| Sudáfrica, *Revised Electricity Pricing Policy* | gazetada **28 ago 2026** | ⚠️ **BORRADOR.** NERSA aún no publica el marco de *vending* |
+| RBI India, circulares 332 / 333 | **dic 2026** | ⚠️ **En vigor el 1 abr 2027** |
+| NY S.3143 · Illinois 2026 · Maine L.D. 508 · Maryland HB 974 | 2026 | ⚠️ **Pendientes, ninguno confirmado como promulgado** |
+
+🔴 **CONFLICTO PUBLICADO, NO RESUELTO (`G63-2`): el plazo de comentarios del borrador
+sudafricano.** Una fuente lo cierra el **20 sep 2026**; otra dice que un aviso posterior
+lo extendió al **28 oct 2026**. **Ambas fechas ya pasaron y no se estableció si la
+política fue finalizada.** No se promedia y no se elige.
+
+🥇 **Consecuencia comercial: la única obligación EN VIGOR del plano es la que NO regula
+el reparto (Nigeria). Las dos que sí lo tocan — Sudáfrica y la India — vencen DESPUÉS de
+este pase. Un compromiso que arranque hoy construye contra un deber futuro, y por eso la
+parametrización no es elegancia: es la única forma de no reescribir en abril.**
+
 ## T432 — **LA CUENTA DEL COMERCIO ES FUNCIÓN DEL RAÍL DE PAGO, NO DEL SECTOR NI DE LA REGIÓN** — y por eso el deber aparece y desaparece por región sin que ningún regulador energético lo escriba
 
 **Puerta nº 35, pase 62.** El `T430` midió **a quién obliga** el deber; el `T431`, **quién

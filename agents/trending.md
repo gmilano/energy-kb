@@ -9,6 +9,46 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 63 (puerta nº 36): **el plano tiene oferta abundante y CERO agentes — y por primera vez la escasez no es del plano sino del VERBO**
+
+**Sobre sellado:** `compose/predictions_pase63.md`, **5.300 B**, `sha256₁₂ 0aba41d68ae1`.
+
+**`P1` ACIERTA, y es la PRIMERA predicción POR ARRIBA de esta casa que aguanta.** Sellé
+**≥8 embarcables** tras nombrar la cuenca de oferta antes de buscar (nominación nº 2 del
+`pase 62`); se midieron **12**. 📌 **El `pase 62` se refutó por arriba por predecir desde
+la escasez del plano anterior sin nombrar la cuenca. Nombrarla funcionó. `n=1`.**
+
+🔴 **Pero la cuenca predice el RECUENTO y no la LICENCIABILIDAD, y eso es nuevo:**
+
+| | `pase 62` (cuenca: pagos y fintech) | `pase 63` (cuenca: afiliación y MLM) |
+|---|---|---|
+| Filas on-function halladas | 13 | **19** |
+| Con fichero de licencia legible | **10 de 10 leíbles** | **13 de 19** |
+| **Sin fichero alguno** | **0** | 🔴 **6 (siete grafías → 404 en cada una)** |
+
+🥇 **Abundancia y licenciabilidad son ejes INDEPENDIENTES. La cuenca de oferta responde
+«¿cuántos hay?» y no responde «¿puedo embarcarlos?». Son dos preguntas y hay que sellar
+las dos.**
+
+### Agentes: **CERO**, y la razón está medida
+
+**Ni un solo artefacto agéntico en los 19.** No es sequía de oferta —hay 19 artefactos
+vivos— sino que **el verbo de este plano es REPARTIR, que es aritmética determinista**.
+Un reparto en cascada no se negocia ni se razona: se calcula, y un LLM en ese lazo sólo
+añade no-determinismo a una cifra que un regulador puede auditar.
+
+📌 **Es la sexta puerta de las últimas seis sin agente propio, pero la primera en que la
+ausencia tiene una causa INTERNA al deber y no a la oferta.** 🥇 **Regla: antes de buscar
+agentes en un plano, mirar el VERBO del deber. `decidir`, `clasificar` y `conciliar`
+admiten agente; `repartir`, `contar` y `topar` no lo admiten, y buscarlo es gastar el canal.**
+
+### Lo más cercano a un agente, y por qué no lo es
+
+| Artefacto | Por qué parece | Por qué NO es un agente |
+|---|---|---|
+| [`codesphere-u/agentfloat-opt`](https://github.com/codesphere-u/agentfloat-opt) · **MIT**, 1.116 B, `787081917c24`, **sin reserva leída**, `main` · refs=3 | Lleva `agent` en el nombre y **decide** el float diario del nodo | Es un **newsvendor cerrado**: optimización exacta, sin lazo, sin modelo de lenguaje. El `agent` del nombre es el **comercio**, no el software |
+| [`Yuanyangh/NGE`](https://github.com/Yuanyangh/NGE) · 🔴 **SIN LICENCIA** (7 grafías → 404), `main` · refs=3 | *«configurable incentive platform»* suena a política aprendida | «Configurable» es **una tabla**, no una política: parámetros que fija un humano |
+
 ## 2026-12-18 — pase 62 (puerta nº 35): **el primer agente del plano en cinco puertas, y viene del sector de PAGOS**
 
 - 🥇🥇🥇 **Termina la sequía de agentes.** Cuatro puertas consecutivas publicaron una

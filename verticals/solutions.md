@@ -10,6 +10,34 @@ updated: 2026-12-18
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 63 (2026-12-18) — puerta nº 36: **la plataforma vertical del sector y la oferta de cascada comparten RUNTIME, y es la única razón por la que esta puerta tiene integración y no reescritura**
+
+**El hallazgo de alcance:** `EnAccess/micropowermanager`, la plataforma vertical del
+sector energético de acceso, corre **`php ^8.5` con `laravel/framework ^12.0`**
+(`src/backend/composer.json`, **200**). Y la cuenca de oferta de la comisión en cascada
+—afiliación y MLM— es, mayoritariamente, **PHP y Laravel**.
+
+🥇 **Es la primera vez en 36 puertas que la plataforma del sector y la cuenca de oferta
+del deber comparten gestor de paquetes.** No es una coincidencia estética: significa
+`composer require` en vez de un servicio nuevo con su propia base de datos.
+
+| Plataforma | Papel vertical | `code_licence` (bytes, `sha256₁₂`) | Runtime declarado | ¿Convive con `micropowermanager`? |
+|---|---|---|---|---|
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | 🥇 **La vertical del sector**: clientes, tarifas, medidores, recibos, cuenta y comisión del agente | **MIT**, 1.076 B, `220c78efbfee`, **sin reserva leída** | `php ^8.5`, `laravel/framework ^12.0` | — (es el anfitrión) |
+| [`jobmetric/laravel-affiliate`](https://github.com/jobmetric/laravel-affiliate) | Paquete de afiliación y comisión para Laravel | **MIT**, 1.098 B, `a51405f870c5`, **sin reserva leída** | `php >=8.0.1`, `laravel/framework >=9.19` | 🟢 **SÍ** |
+| [`nepster-web/php-mlm-matrix`](https://github.com/nepster-web/php-mlm-matrix) | Librería de plan matricial con **profundidad y anchura parametrizadas**, agnóstica de framework | **MIT**, 1.098 B, `68c5bf1ff7aa`, **sin reserva leída** | `php >=7.2` | 🟢 **SÍ, y con cualquier runtime PHP** |
+| [`keithbrink/affiliates-spark`](https://github.com/keithbrink/affiliates-spark) | Afiliados para Laravel Spark | **MIT**, 1.077 B, `78495cb11bd7`, **sin reserva leída** | `illuminate/database >=5` | ⚠️ **Restricción abierta sin tope: no se afirma compatibilidad** |
+| [`voidnerd/MLM-Solution`](https://github.com/voidnerd/MLM-Solution) | Plataforma MLM completa en Laravel, **88★** | **MIT**, 1.072 B, `4da01f031054`, **sin reserva leída** | `laravel/framework 5.7.*`, `php ^7.1.3` | 🔴 **NO: siete versiones mayores por detrás** |
+
+🥇🥇 **La fila más estrellada es la única que NO entra.** 📌 **En una decisión de
+plataforma vertical, la restricción de versión del `composer.json` es un dato DURO y las
+estrellas son un dato BLANDO; cuando se contradicen, gana el manifiesto.**
+
+🔴 **Y lo que NINGUNA de estas verticales trae:** el plan de compensación. Las seis
+piezas que implementan `binary`, `unilevel`, `upline` y `downline` **no tienen fichero de
+licencia** (siete grafías → 404 en las seis), de modo que **la aritmética del reparto es
+la única parte de esta puerta que hay que escribir dentro de casa**.
+
 ## Pase 62 (2026-12-18) — puerta nº 35: **la plataforma vertical del sector ya trae la cuenta del comercio, y la trae como mecanismo de EJECUCIÓN, no de reporte**
 
 [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) — **MIT**,

@@ -11,6 +11,96 @@ updated: 2026-12-18
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 63 (2026-12-18) — puerta nº 36: **nadie escribe la aritmética de la cascada en la ley y nadie la licencia en el código — y las dos mitades se encuentran exactamente**
+
+**Plano:** la **puerta nº 36** — *el DEBER DE REPARTIR LA COMISIÓN EN CASCADA ENTRE
+SÚPER-AGENTE Y SUB-AGENTE*. Nominación nº 1 del `pase 62`, **medida antes de heredarla**
+(nominación nº 4 del `pase 62`) y **CONFIRMADA**: en `EnAccess/micropowermanager`,
+`sub-agent` = **1**, `subagent` = **0**, `super-agent` = **0**, `parentAgent` = **0**,
+contra controles positivos `agent_id` = **87** y `commission` = **103**.
+📌 **De las dos nominaciones medidas antes de heredarse, una se refutó (`pase 62`) y
+ésta se confirma. `n=2`: por eso se mide y no se supone.**
+
+**Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase63.md`,
+**5.300 B**, `sha256₁₂ 0aba41d68ae1` — **recomputado byte-idéntico al cierre**.
+
+**Toda fila de abajo:** liveness por **`git ls-remote` según código de salida** (deuda 7)
+— **19 de 19 vivas (rc=0)**, más **2 controles negativos rc=128** en el mismo barrido.
+`default_branch` medido con **`--symref` ANTES del primer byte** (deuda 8):
+🥇 **7 de 19 NO están en `main`** — `master` ×5, `develop` ×1 y **`upstream-base` ×1**,
+una cuarta grafía que esta casa no había visto. Licencia **leída en bytes** con la sonda
+de siete grafías, publicando **bytes, `sha256₁₂` y VEREDICTO DE ALCANCE por separado**
+(deuda 4). **Profundidad de la cascada medida en el README, por exigencia de `C22`.**
+
+### 🥇🥇🥇 EL TITULAR: la FORMA del plan está en abierto; la LICENCIA de la forma, no — salvo en una fila
+
+`[0-9]+ (level|tier|generation|nivel)` vale **CERO en 19 de 19 READMEs**: **ni un solo
+artefacto del plano declara cuántos niveles tiene su cascada.** Cinco nombran la FORMA
+(`binary`, `unilevel`, `matrix`, `upline`, `downline`). **Cuatro de esos cinco no tienen
+fichero de licencia** (siete grafías → 404 cada uno). `n=5`, **no es una tasa** (deuda 11).
+
+🥇 **La excepción es una sola y es la receta entera:** `nepster-web/php-mlm-matrix` es la
+**única implementación legalmente adoptable de una FORMA de cascada en todo el plano**.
+
+| Artefacto | Qué aporta al plano | `code_licence` (bytes, `sha256₁₂`) | `scope_claim` | ¿Ejecutable? | Profundidad | Rama · refs | Región |
+|---|---|---|---|---|---|---|---|
+| [`nepster-web/php-mlm-matrix`](https://github.com/nepster-web/php-mlm-matrix) · 60★ | 🥇🥇🥇 **EL HALLAZGO DEL PASE: el plan matricial como LIBRERÍA.** `new Matrix(3, 2)`, `getDepth()`, `getPow()`, tests y esquema MySQL de muestra; publicada en Packagist | **MIT**, `LICENSE.md`, 1.098 B, `68c5bf1ff7aa` | **sin reserva leída** en README | 🟢 **sí**: `composer.json` **200**, `src/Matrix.php` **200**; `php >=7.2`, **sin framework** | 🥇 **PARAMETRIZADA**: anchura y profundidad son argumentos del constructor | `master` · rc=0 · refs=7 | ⚠️ **ATRIBUCIÓN REHUSADA** — ninguna evidencia intra-artefacto |
+| [`jobmetric/laravel-affiliate`](https://github.com/jobmetric/laravel-affiliate) · 5★ | 🥇 **El único paquete Laravel de comisión que se puede `composer require` AL LADO de la plataforma del sector** (ver abajo) | **MIT**, `LICENCE.md`, 1.098 B, `a51405f870c5` | **sin reserva leída** | 🟢 **sí**: `composer.json` **200**; `php >=8.0.1`, `laravel/framework >=9.19` | ⚠️ **no declara profundidad** | `master` · rc=0 · refs=3 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`voidnerd/MLM-Solution`](https://github.com/voidnerd/MLM-Solution) · 88★ | La plataforma MLM en Laravel **más estrellada del plano** — y la menos embarcable | **MIT**, `LICENSE`, 1.072 B, `4da01f031054` | **sin reserva leída** | 🔴 **no, contra la plataforma del sector**: `laravel/framework 5.7.*`, `php ^7.1.3` | ⚠️ **no declara profundidad** | `master` · rc=0 · refs=8 | **EMEA** — el README nombra **Paystack**, pasarela nigeriana |
+| [`keithbrink/affiliates-spark`](https://github.com/keithbrink/affiliates-spark) · 25★ | Seguimiento de referidos y **pago de comisiones** para Laravel Spark | **MIT**, `LICENSE`, 1.077 B, `78495cb11bd7` | **sin reserva leída** | 🟢 **sí**: `composer.json` **200**, `illuminate/database >=5` | ⚠️ **no declara profundidad** | `master` · rc=0 · refs=59 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`prathammahajan13/affiliate-management-system`](https://github.com/prathammahajan13/affiliate-management-system) · 14★ | Gestión de afiliados en Node con **programas multi-escalón** y pagos | **MIT**, `LICENSE`, 1.072 B, `7081794992cc` | **sin reserva leída** | 🟢 **sí**: `package.json` **200** | ⚠️ **no declara profundidad** | **APAC** — el README nombra **INR** |
+| [`hyz-is/arandu-affiliate`](https://github.com/hyz-is/arandu-affiliate) · 0★ | **Árbol de referidos vitalicio** con comisiones multinivel, en Go | **MIT**, `LICENSE.md`, 1.082 B, `3d72531b7eb3` | **sin reserva leída** | 🟢 **sí**: `go.mod` **200** | ⚠️ **no declara profundidad** | `develop` · rc=0 · refs=28 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`codesphere-u/agentfloat-opt`](https://github.com/codesphere-u/agentfloat-opt) · 0★ | 🥇 **El «rebalancing hub» del vocabulario nominado, y existe**: optimizador *newsvendor* de caja contra e-float del agente, sin dependencias | **MIT**, `LICENSE`, 1.116 B, `787081917c24` | **sin reserva leída** | 🟢 **sí**: `pyproject.toml` **200** | ⚠️ **no aplica: no es un árbol** | `main` · rc=0 · refs=3 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`ZeusbyteInc/fiverscan`](https://github.com/ZeusbyteInc/fiverscan) · 4★ | Panel de **agentes por escalones** (sector del juego), Node + Socket.IO | **MIT**, `LICENSE`, 1.068 B, `552008335dad` | **sin reserva leída** | 🟢 **sí**: `package.json` **200** | ⚠️ **no declara profundidad** | `main` · rc=0 · refs=3 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`bensblueprints/affiliate-tracker-mvp`](https://github.com/bensblueprints/affiliate-tracker-mvp) · 2★ | Programa de referidos autoalojado: enlaces, clics, atribución de conversión | **MIT**, `LICENSE`, 1.077 B, `28fd880192af` | **sin reserva leída** | 🟢 **sí**: `package.json` + `docker-compose.yml` **200** | ⚠️ **no declara profundidad** | `main` · rc=0 · refs=3 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`OnlyMyLifebrrby-jpg/BioFuturNet-Global-MLM-Platform`](https://github.com/OnlyMyLifebrrby-jpg/BioFuturNet-Global-MLM-Platform) · 0★ | Plataforma MLM en FastAPI + PostgreSQL | **MIT**, `LICENSE`, 1.076 B, `d4f5fc428ddd` | ⚠️ **no establecido: 5 grafías de README → 404** | 🟢 **sí**: `requirements.txt` **200** | ⚠️ **sin README que lo declare** | `main` · rc=0 · refs=3 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`mimeticinc/x402-referral`](https://github.com/mimeticinc/x402-referral) · 1★ | Extensión de **reparto de referidos** sobre `coinbase/x402`: comisiones de afiliado demostrables en cadena | **Apache-2.0**, `LICENSE`, 11.324 B, `50e6751797c5` | **sin reserva leída** | 🟢 **sí**: `package.json` **200** | ⚠️ **no declara profundidad** | 🥇 **`upstream-base`** · rc=0 · refs=6 | ⚠️ **ATRIBUCIÓN REHUSADA** |
+| [`isaac-easie/boda-boda-fare-splitter`](https://github.com/isaac-easie/boda-boda-fare-splitter) · 0★ | Calculadora de transacción de *mobile money* **y comisión**, de consola | **Apache-2.0**, `LICENSE`, 11.357 B, `c71d239df917` | **sin reserva leída** | ⚠️ **no establecido**: 8 sondas de construcción → 404, sólo `README.md` **200** | ⚠️ **no declara profundidad** | `main` · rc=0 · refs=3 | **EMEA** — *boda-boda*, mototaxi de África oriental, en el README |
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | 🥇 **La plataforma del sector**, catalogada desde el `pase 56` — y el hueco medido de nuevo | **MIT**, `LICENSE`, 1.076 B, `220c78efbfee` | **sin reserva leída**; `data_terms` n/a | 🟢 **sí**: `src/backend/composer.json` **200**, `php ^8.5`, `laravel/framework ^12.0` | 🔴 **`sub-agent` = 1: profundidad 1, confirmada por medida** | `main` · rc=0 · refs=1.061 | **EMEA / APAC** |
+
+### 🔴 Las SEIS filas on-function que NO se pueden embarcar — y son justo las que nombran la forma
+
+Siete grafías de licencia (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`,
+`LICENCE.md`, `COPYING`, `license`) → **404 en las seis**.
+
+| Artefacto | Qué implementa | Forma declarada | Profundidad | Licencia | Rama |
+|---|---|---|---|---|---|
+| [`bhandariankit/ci4-mlm-commission-engine`](https://github.com/bhandariankit/ci4-mlm-commission-engine) | Motor de comisión MLM en CodeIgniter 4 | 🥇 **`binary` + `unilevel` + `multi-level`** | ⚠️ **no declara profundidad** | 🔴 **SIN FICHERO (7 grafías → 404)** | `main` · refs=3 |
+| [`omarothmann/Multi-level-Marketing-Nodes-Development`](https://github.com/omarothmann/Multi-level-Marketing-Nodes-Development) | Estructura de datos para consultar `upline` y `downline` en árbol binario | 🥇 **`binary` + `upline` + `downline`** | ⚠️ **no declara profundidad** | 🔴 **SIN FICHERO** | `main` · refs=3 |
+| [`mdashifraza7786/Binary-MLM-System`](https://github.com/mdashifraza7786/Binary-MLM-System) | Distribuidores en árbol binario y cálculo de comisión | 🥇 **`binary`** | ⚠️ **no declara profundidad** | 🔴 **SIN FICHERO** | `main` · refs=3 |
+| [`Kalinka5/AnyforSoft_task`](https://github.com/Kalinka5/AnyforSoft_task) | **Motor de comisión diaria para una red MLM de 10 niveles** | 🥇 **`downline` + jerarquía** | 🔴 **DICE «10 niveles» EN LA DESCRIPCIÓN Y NADA EN EL README** | 🔴 **SIN FICHERO** | `main` · refs=3 |
+| [`codegeasss/agency-commission`](https://github.com/codegeasss/agency-commission) | *«Calculates commission based on agent hierarchy and commission plans»* — la descripción más exacta del plano entero | jerarquía de agentes | ⚠️ **no declara profundidad** | 🔴 **SIN FICHERO** | `master` · refs=3 |
+| [`Yuanyangh/NGE`](https://github.com/Yuanyangh/NGE) | Plataforma de incentivos configurable para afiliación, referidos y MLM | ⚠️ no nombra forma | ⚠️ **no declara profundidad** | 🔴 **SIN FICHERO** | `main` · refs=3 |
+
+🔴 **`codegeasss/agency-commission` y `omarothmann/...` son PROSA, no código**: 8 sondas
+de construcción cada uno y sólo `README.md` **200**. **Negativo con 8 fallos, muy por
+encima de los TRES que exige la nominación nº 3 del `pase 62`.**
+
+### 🥇🥇 La magnitud que decide la embarcabilidad INVIERTE el orden de estrellas
+
+La plataforma del sector corre **`php ^8.5` / `laravel/framework ^12.0`**.
+
+| Artefacto | ★ | Restricción | ¿`composer require` junto a `micropowermanager`? |
+|---|---|---|---|
+| `voidnerd/MLM-Solution` | **88** | `laravel/framework 5.7.*`, `php ^7.1.3` | 🔴 **NO — siete versiones mayores por detrás** |
+| `keithbrink/affiliates-spark` | 25 | `illuminate/database >=5` | ⚠️ restricción abierta, sin tope declarado |
+| `jobmetric/laravel-affiliate` | **5** | `php >=8.0.1`, `laravel/framework >=9.19` | 🟢 **SÍ** |
+| `nepster-web/php-mlm-matrix` | 60 | `php >=7.2`, **sin framework** | 🟢 **SÍ, y en cualquier runtime PHP** |
+
+🥇 **De los cuatro artefactos PHP del plano, exactamente UNO de los que dependen de
+Laravel puede instalarse al lado de la plataforma del sector, y es el de 5 estrellas, no
+el de 88.** 📌 **Las estrellas ordenan el PASADO; la restricción de versión ordena el
+FUTURO, y es un RECUENTO — la lección de `automotive` («la magnitud que decide la
+embarcabilidad no cabe en un booleano») reproducida en un tercer eje.**
+
+### 🔴 Un defecto propio, publicado: la sonda de manifiesto fabricó una ausencia
+
+La primera pasada de sondas declaró que `EnAccess/micropowermanager` **no tiene
+`composer.json`**. Es FALSO: está en `src/backend/composer.json` (**200**). **Una sonda
+única a la raíz de un monorepo fabrica una ausencia.** Es la nominación nº 3 del
+`pase 62` reproducida sobre el eje del MANIFIESTO después de haberlo sido sobre el de la
+LICENCIA. 📌 **Un negativo necesita tres fallos Y una segunda profundidad de ruta.**
+
 ## Pase 62 (2026-12-18) — puerta nº 35: **el modelo completo del comercio-como-contraparte YA EXISTÍA, bajo MIT, en la plataforma del propio sector que esta KB catalogó hace seis pases — y la nominación que definió este plano afirmaba lo contrario**
 
 **Plano:** la **puerta nº 35** — *el DEBER DE MODELAR AL COMERCIO REDENTOR COMO

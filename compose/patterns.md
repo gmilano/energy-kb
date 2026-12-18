@@ -9,6 +9,101 @@ updated: 2026-12-18
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 63 (2026-12-18) — la puerta nº 36: **la forma de la cascada es un PARÁMETRO, y por eso un solo núcleo sirve a las cuatro regiones**
+
+**Regla del plano, antes de las recetas.** Las formas vistas en 35 puertas van de
+*construir* (1-24) a *adoptar un modelo de datos junto con su historial de correcciones*
+(35).
+
+🥇 **Aquí aparece la decimotercera: ADOPTAR UNA FORMA PARAMETRIZADA Y DEJAR QUE EL
+REGULADOR FIJE LOS PARÁMETROS.** No se adopta código que hace lo que el deber pide; se
+adopta una estructura cuyos **argumentos** son exactamente las variables que las cuatro
+regiones mueven. **Funciona porque ninguna de las cuatro escribe una aritmética** (`T435`):
+lo que varía es un número, no un significado.
+
+## Receta 246 — El **núcleo de cascada parametrizado** (`cascade-commission-kernel`)
+
+**El problema, medido, no supuesto** (19 artefactos sondeados, este pase):
+
+| Pieza | Qué aporta | Qué NO aporta |
+|---|---|---|
+| [`nepster-web/php-mlm-matrix`](https://github.com/nepster-web/php-mlm-matrix) · **MIT**, `LICENSE.md`, 1.098 B, `68c5bf1ff7aa`, **sin reserva leída**, `master`, refs=7 | 🥇🥇🥇 **LA FORMA, y con anchura y profundidad como ARGUMENTOS**: `new Matrix(3, 2)`, `getDepth()`, `getPow()`, tests y esquema MySQL. `php >=7.2`, **sin framework** | El dinero, la comisión, el kWh, el token STS, la identidad del agente |
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) · **MIT**, 1.076 B, `220c78efbfee`, **sin reserva leída**, `main`, refs=1.061 | 🥇 **La cuenta del comercio entera y en producción** (`pase 62`), sobre `php ^8.5` / `laravel/framework ^12.0` | 🔴 **La JERARQUÍA: `sub-agent` = 1, `super-agent` = 0, `parentAgent` = 0, medidos este pase. Profundidad 1 y ni un súper-agente** |
+| [`jobmetric/laravel-affiliate`](https://github.com/jobmetric/laravel-affiliate) · **MIT**, `LICENCE.md`, 1.098 B, `a51405f870c5`, **sin reserva leída**, `master` | 🥇 **El ÚNICO paquete Laravel de comisión instalable al lado de la plataforma del sector**: `php >=8.0.1`, `laravel/framework >=9.19` | La forma del plan; no declara profundidad |
+| [`zanehu-ai/pg-ai-payment-guardrails`](https://github.com/zanehu-ai/pg-ai-payment-guardrails) · **MIT**, 1.064 B, `a78d4e95a645`, **sin reserva leída**, `main` *(del `pase 62`)* | 🥇 **El candado**: bloqueo de fila por transacción y FIFO estricto en PostgreSQL | Cualquier semántica de cascada; **profundidad: n/a, no es un árbol** |
+| [`Eomaxl/Double-Entry-Ledger-Engine`](https://github.com/Eomaxl/Double-Entry-Ledger-Engine) · **Apache-2.0**, 11.357 B, `d5367c8d6ce2`, **sin reserva leída**, `main` *(del `pase 62`)* | **Partida doble estricta multidivisa**: sostiene el pasivo del súper-agente y el del sub-agente **sin netearlos** | La forma del árbol; **profundidad: n/a, sostiene cuentas y no niveles** |
+| [`codesphere-u/agentfloat-opt`](https://github.com/codesphere-u/agentfloat-opt) · **MIT**, 1.116 B, `787081917c24`, **sin reserva leída**, `main` | 🥇 **El rebalanceo de float del nodo**, con modelo *newsvendor* exacto y sin dependencias | El reparto; no es un árbol |
+
+**El cableado, explícito.**
+
+1. 🔴 **NO se escribe un árbol.** `php-mlm-matrix` ya lo es, es MIT y está en Packagist:
+   `composer require nepster-web/php-mlm-matrix`. Es, de los cinco artefactos del plano
+   que nombran una FORMA, **el único con fichero de licencia**.
+2. **El PERFIL DE JURISDICCIÓN es una tabla, no una rama de código.** Una fila por
+   jurisdicción con `(profundidad, anchura_min, tope_tasa, comision_habilitada)`:
+
+   | Perfil | `profundidad` | `anchura_min` | `tope_tasa` | `comision_habilitada` | Fuente |
+   |---|---|---|---|---|---|
+   | `NG-CBN` | **1** | **50** | — | sí | Guidelines 6 oct 2025, en vigor 1 abr 2026 |
+   | `IN-RBI` | **1** | — | — | sí, **revisable por comité** | RBI/2026-27/332 y /333, en vigor 1 abr 2027 |
+   | `ZA-NERSA` | sin cambio | — | ⚠️ **pendiente: 12 meses desde la EPP** | sí | Gazette 55257, Notice 7852, 28 ago 2026 |
+   | `US-PA` / `US-NY-propuesto` | **0** | — | — | 🔴 **no** | 52 Pa. Code Cap. 111; NY S.3143 |
+
+3. **`micropowermanager` aporta la CUENTA de cada nodo, no la jerarquía.** Su
+   `sub-agent` = 1 se midió este pase. Lo que se añade es el **enlace padre** y nada más:
+   el saldo, la comisión, el neteo en el recibo y el `risk balance` ya existen.
+4. **Los DOS pasivos del nodo intermedio van en `Double-Entry-Ledger-Engine`** — lo que
+   el súper-agente debe a la empresa y lo que la empresa debe al súper-agente — **sin
+   netear hasta el recibo**, exactamente como el `pase 62` estableció para un solo nivel.
+5. **`pg-ai-payment-guardrails` hace ATÓMICO el recorrido del árbol.** Un reparto en
+   cascada lee N saldos y escribe N: sin bloqueo de fila, dos ventas concurrentes
+   duplican la comisión del padre. **Este componente se cablea por corrección, no por
+   comodidad** — misma razón que en la Receta 244, con N veces más superficie.
+6. **`agentfloat-opt` se ejecuta POR NODO, no por red.** Cada nodo del árbol tiene su
+   propio problema de caja-contra-e-float; el *newsvendor* no se agrega hacia arriba.
+
+🔴 **Dos reglas de integración que NO son opcionales, y las dicta la medida, no el gusto:**
+- **La profundidad se CONFIGURA, nunca se codifica.** `Matrix(anchura, profundidad)` es
+  un constructor: Pensilvania es `profundidad = 0` y Nigeria `profundidad = 1` **en la
+  misma instalación**. Un `if (pais == 'NG')` convierte el perfil en una bifurcación
+  permanente.
+- **Ningún artefacto del plano declara su profundidad** (`0` de `19` READMEs). **El
+  número lo pone el perfil, y el perfil cita la norma.** Si la fila del perfil no tiene
+  fuente, el reparto no es defendible ante el regulador que lo revise.
+
+## Receta 247 — El **conmutador de profundidad cero** (`depth-zero-switch`)
+
+**Para qué.** North America es la única región donde el regulador **energético** escribe
+sobre el agente, y escribe para **aplanar y abolir**: 52 Pa. Code Cap. 111 define
+«agente» como *«an employee, a representative, an independent contractor or a vendor»* —
+todos son agentes del proveedor— y **NY S.3143** prohibiría pagar *«a commission or other
+incentive-based compensation … for residential service»*.
+
+**El cableado.**
+
+1. **`profundidad = 0` NO es un caso especial: es el caso degenerado del mismo
+   constructor.** `Matrix(anchura, 0)` produce un árbol de un nivel, que es exactamente
+   la figura jurídica de Pensilvania: no hay sub-agente porque todo el mundo cuelga del
+   proveedor.
+2. **`comision_habilitada = false` apaga el módulo de reparto, no lo desinstala.** El
+   registro de atribución (quién inscribió a quién) **sigue siendo obligatorio** en
+   Delaware (tít. 26 §3001: identificación, horario de puerta a puerta y verificación de
+   antecedentes penales del agente) aunque no se pague nada por él.
+3. **El mismo despliegue sirve a los dos lados del Atlántico.** Lo que cambia entre
+   Lagos y Harrisburg es **una fila de la tabla de perfiles**, no una rama del repositorio.
+
+🥇 **Por qué esta receta existe y la del `pase 62` no pudo existir:** allí el mismo
+sustantivo nombraba dos objetos incompatibles y ningún modelo único servía. Aquí las
+cuatro regiones discuten **el mismo objeto** —el árbol— y sólo difieren en sus
+**dimensiones**. 📌 **La pregunta a hacerse antes de diseñar cualquier plano futuro:
+¿el regulador está moviendo un número o un significado?**
+
+🔴 **Lo que esta receta NO resuelve, dicho aquí:** las seis piezas on-function que
+implementan `binary`, `unilevel`, `upline` y `downline` **no tienen licencia** (siete
+grafías → 404 en las seis). **El plan de compensación concreto — qué cobra el padre
+cuando vende el hijo — hay que escribirlo.** El árbol se adopta; la aritmética, no, y
+tampoco la escribe ningún regulador.
+
 ## Recetas del pase 62 (2026-12-18) — la puerta nº 35: **no construir la cuenta del comercio, sino ADOPTAR LA QUE LLEVA SEIS AÑOS CORRIGIÉNDOSE y construir sólo la jerarquía que le falta**
 
 **Regla del plano, antes de las recetas.** Las formas vistas en 34 puertas van de

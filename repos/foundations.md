@@ -9,6 +9,57 @@ updated: 2026-12-18
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 63 (2026-12-18) — puerta nº 36: **los cimientos de la cascada existen y están partidos en dos: la FORMA tiene licencia una sola vez, el PLAN ninguna**
+
+**Criterio de esta sección:** un cimiento es lo que se adopta sin reescribir. Para la
+puerta nº 36 eso significa **una estructura de árbol cuyas dimensiones sean parámetros**,
+porque las cuatro regiones mueven un número y no un significado (`T435`).
+
+**Liveness por `git ls-remote` según código de salida** (deuda 7): **19 de 19 rc=0**, con
+**2 controles negativos rc=128**. `default_branch` por `--symref` **antes del primer
+byte** (deuda 8). Licencia con la **sonda de siete grafías**, publicando bytes, digest y
+alcance por separado (deuda 4).
+
+### Los cimientos EMBARCABLES
+
+| Repositorio | `code_licence` (bytes, `sha256₁₂`) | `scope_claim` | Runtime declarado | Profundidad del árbol | Rama · refs | Para qué sirve en la puerta nº 36 |
+|---|---|---|---|---|---|---|
+| [`nepster-web/php-mlm-matrix`](https://github.com/nepster-web/php-mlm-matrix) · 60★ | **MIT**, `LICENSE.md`, 1.098 B, `68c5bf1ff7aa` | **sin reserva leída** | `php >=7.2`, **sin framework** | 🥇 **PARAMETRIZADA** (`getDepth()`, `getPow()`) | `master` · rc=0 · refs=7 | 🥇🥇🥇 **El cimiento del pase**: el plan matricial como librería, con anchura y profundidad en el constructor |
+| [`EnAccess/micropowermanager`](https://github.com/EnAccess/micropowermanager) | **MIT**, `LICENSE`, 1.076 B, `220c78efbfee` | **sin reserva leída**; `data_terms` n/a | `php ^8.5`, `laravel/framework ^12.0` (en `src/backend/`) | 🔴 **profundidad 1**, medida: `sub-agent` = 1 | `main` · rc=0 · refs=1.061 | La cuenta de cada nodo, ya en producción en el sector |
+| [`jobmetric/laravel-affiliate`](https://github.com/jobmetric/laravel-affiliate) · 5★ | **MIT**, `LICENCE.md`, 1.098 B, `a51405f870c5` | **sin reserva leída** | `php >=8.0.1`, `laravel/framework >=9.19` | ⚠️ **no declara profundidad** | `master` · rc=0 · refs=3 | El único paquete Laravel de comisión compatible con la plataforma del sector |
+| [`keithbrink/affiliates-spark`](https://github.com/keithbrink/affiliates-spark) · 25★ | **MIT**, `LICENSE`, 1.077 B, `78495cb11bd7` | **sin reserva leída** | `illuminate/database >=5` | ⚠️ **no declara profundidad** | `master` · rc=0 · refs=59 | Pago de comisiones a referidores sobre Laravel Spark |
+| [`codesphere-u/agentfloat-opt`](https://github.com/codesphere-u/agentfloat-opt) · 0★ | **MIT**, `LICENSE`, 1.116 B, `787081917c24` | **sin reserva leída** | `pyproject.toml` **200** | ⚠️ **no aplica, no es un árbol** | `main` · rc=0 · refs=3 | Rebalanceo caja↔e-float **por nodo**: el *newsvendor* no se agrega hacia arriba |
+| [`mimeticinc/x402-referral`](https://github.com/mimeticinc/x402-referral) · 1★ | **Apache-2.0**, `LICENSE`, 11.324 B, `50e6751797c5` | **sin reserva leída** | `package.json` **200** | ⚠️ **no declara profundidad** | 🥇 **`upstream-base`** · rc=0 · refs=6 | Reparto de referidos demostrable en cadena, sobre `coinbase/x402` |
+| [`hyz-is/arandu-affiliate`](https://github.com/hyz-is/arandu-affiliate) · 0★ | **MIT**, `LICENSE.md`, 1.082 B, `3d72531b7eb3` | **sin reserva leída** | `go.mod` **200** | ⚠️ **no declara profundidad** | `develop` · rc=0 · refs=28 | Árbol de referidos vitalicio en Go, si el stack no es PHP |
+
+### 🥇 La banda de bytes de la MIT, corregida por SEGUNDA industria
+
+Rango MIT medido aquí: **1.068 – 1.116 B** sobre **11 ficheros**. La banda que
+`automotive` publica es **1.024 – 1.086 B**: **4 de estos 11 la superan por arriba y los
+cuatro son MIT canónica**, porque la línea de copyright es de longitud variable.
+📌 **La corrección que `automotive` pagó en su `pase 48` queda REPRODUCIDA en `energy`:
+la banda detecta un puntero de menos de 1 kB y NUNCA debe rechazar un fichero por largo.**
+
+### 🔧 Y una corrección a la nominación nº 6 del `pase 62`: el digest predice ORGANIZACIÓN sólo si es RARO
+
+| Digest | Apariciones previas en este corpus | Qué predice |
+|---|---|---|
+| `c71d239df917` (Apache, 11.357 B) | **68** | 🔴 **NADA. Es la plantilla Apache que GitHub emite.** Aquí la trae `isaac-easie/boda-boda-fare-splitter`, sin relación alguna con `CharlesMfouapon/agentic-liquidity-router`, que la traía en el `pase 62` |
+| `77fc20e17ee8` (MIT, 1.078 B) | **18** | 🟢 **El molde `iwtglobal`**: MIT canónica, contenido en PROSA, reserva *«Educational material only»* en el README |
+
+🥇 **El discriminador no es que el digest se repita, sino que sea RARO.** Y la familia
+Apache tiene **al menos dos longitudes en circulación** — 11.324 B y 11.357 B —, de modo
+que **una banda de bytes para Apache sería tan falsa como lo era la de MIT**.
+
+### 🔴 Un defecto del propio instrumento, corregido antes de publicar
+
+`jobmetric/laravel-affiliate` tiene el fichero en `LICENCE.md` **y el texto dice
+*«The MIT Licence (MIT)»***. La sonda de siete grafías acertó el NOMBRE DEL FICHERO y
+falló el TEXTO, porque su expresión regular sólo contemplaba `MIT License`.
+📌 **Catorcavo modo de fallo del canal: una sonda anglocéntrica en el CUERPO después de
+haber sido políglota en el NOMBRE. Se corrigió antes de publicar la fila; si no, esta KB
+habría registrado «licencia desconocida» sobre una MIT canónica.**
+
 ## Pase 62 (2026-12-18) — puerta nº 35: **los cimientos del comercio-como-contraparte ya estaban puestos, y los puso la plataforma del propio sector**
 
 **La medida que da la vuelta al plano.** La nominación que definió esta puerta afirmaba

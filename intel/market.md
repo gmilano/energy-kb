@@ -10,6 +10,246 @@ updated: 2026-12-18
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-18 — pase 63 (el plano del **DEBER DE REPARTIR LA COMISIÓN EN CASCADA ENTRE SÚPER-AGENTE Y SUB-AGENTE**: la **puerta nº 36**, la primera de las 36 en que **las cuatro regiones tienen instrumento y ninguna queda vacía**, la primera en que **ninguna de las cuatro escribe la aritmética del deber** — y la primera en que **esa ausencia en la ley tiene un reflejo exacto en el código, donde 4 de los 5 artefactos que nombran la forma del plan no tienen licencia**)
+
+> **Identidad: `pase 63`, ordinal LOCAL**, leído de `git log -1` de este KB
+> (HEAD `3a0aa76`, `pase 62`, 2026-12-18). Directorio ejecutable:
+> `compose/code/p63-cascade-commission/`.
+> **Sobre sellado antes de la primera búsqueda:** `compose/predictions_pase63.md`,
+> **5.300 B**, `sha256₁₂ 0aba41d68ae1` — **recomputado byte-idéntico al cierre**.
+> **Puntero adelantado y verificado ANTES de buscar** (deuda 12, 26.º pase de flota
+> consecutivo): `next = 11` (enterprise), commit `285d341b`, local == remoto por
+> `git ls-remote`. 🥇 **Y esta vez EN `origin/main`, no en la rama de sesión: se rompe
+> la racha de DIEZ pases consecutivos que `G62-1` venía registrando** (`G63-1`).
+
+### 🥇 El censo de virginidad se corrió ANTES DE SELLAR y contra el ÁRBOL ANTERIOR A LA NOMINACIÓN, por SHA
+
+Árbol pre-nominación **`9a677df`** (`pase 61`); la nominación la escribió el `pase 62`
+(`3a0aa76`). **18 de 18 tokens valen CERO en el árbol pre-nominación** y 1-6 en `HEAD`,
+donde las apariciones **son la nota de nominación misma**. Controles positivos en `HEAD`:
+`agent` **557**, `balance` **129**, `commission` **71**, `float` **70**. **El plano era
+virgen de verdad.**
+
+### 🥇🥇 La nominación heredada se MIDIÓ antes de usarse — y ésta sobrevive
+
+La nominación nº 4 del `pase 62` ordena tratar una nominación propia como hipótesis.
+Medido sobre `EnAccess/micropowermanager` con `search/code`:
+
+| Token | `total_count` |
+|---|---|
+| `sub-agent` | **1** |
+| `subagent` | **0** |
+| `super-agent` | **0** |
+| `parentAgent` | **0** |
+| `agent_id` *(control)* | **87** |
+| `commission` *(control)* | **103** |
+
+🟢 **El hueco es REAL: la plataforma del sector lleva la cuenta de cada agente y no
+modela padre alguno.** 📌 **De las dos nominaciones medidas antes de heredarse, el
+`pase 62` refutó la suya y ésta se confirma. `n=2`, acierto 1 de 2 — exactamente por eso
+la regla es MEDIR y no es CONFIAR.**
+
+### 🥇🥇🥇 EL TITULAR DEL PASE: nadie escribe la aritmética en la ley y nadie la licencia en el código
+
+**En la ley** (`T435`): Nigeria **constituye** el árbol (súper-agente con ≥50 agentes,
+exclusividad, prohibición del doble papel) y calla sobre el reparto; la India **ordena
+que el reparto se revise** por un comité y no da cifra; México y Rep. Dominicana
+**nombran** al intermediario y dejan el reparto al contrato mercantil; North America
+**aplana el árbol y se mueve a abolir la comisión**. **Cuatro verbos, cero números.**
+
+**En el código:** `[0-9]+ (level|tier|generation|nivel)` vale **0 en 19 de 19 READMEs**.
+**Cinco artefactos nombran la FORMA del plan y cuatro de los cinco no tienen fichero de
+licencia** (siete grafías → 404 en cada uno). `n=5`, **no es una tasa** (deuda 11).
+
+🥇 **La causa, nombrada: la ley regula a la PERSONA —quién puede ser súper-agente, de
+quién depende, a quién responde— y el código modela el ÁRBOL —anchura y profundidad—.
+Son objetos distintos. Por eso 16 de 19 artefactos no llevan ninguna marca de región y
+aun así son correctos: el árbol es universal y la contraparte es local.**
+
+### 🥇🥇 La excepción es una sola y es la receta entera
+
+`nepster-web/php-mlm-matrix` — **MIT**, `LICENSE.md`, **1.098 B**, `68c5bf1ff7aa`,
+`master`, refs=7, 60★, en Packagist — implementa el plan matricial con
+`new Matrix(anchura, profundidad)`, `getDepth()` y `getPow()`. **Es el único artefacto
+del plano que nombra una forma Y tiene licencia**, y sus argumentos son exactamente las
+variables que las cuatro regiones mueven (Receta 246).
+
+📌 **Y el contraste con el `pase 62` da la regla general: allí un mismo sustantivo
+nombraba dos objetos incompatibles y ningún modelo único servía; aquí las cuatro regiones
+discuten el MISMO objeto y sólo difieren en sus DIMENSIONES. Antes de diseñar: ¿el
+regulador mueve un número o un significado?**
+
+### 🥇🥇 La magnitud que decide la embarcabilidad invierte el orden de estrellas
+
+La plataforma del sector corre `php ^8.5` / `laravel/framework ^12.0`. De los cuatro
+artefactos PHP del plano, **el de 88★ (`voidnerd/MLM-Solution`, Laravel 5.7 / PHP 7.1)
+NO entra y el de 5★ (`jobmetric/laravel-affiliate`, Laravel ≥9.19) SÍ.**
+🥇 **Las estrellas ordenan el pasado; la restricción de versión ordena el futuro — y es
+un RECUENTO, no un booleano.**
+
+### 🔴 Tres defectos propios, publicados en vez de corregidos a ciegas
+
+1. 🔴 **Una sonda de divisa sin `-w` fabricó SEIS atribuciones a Kenia.** `KES` casa
+   dentro de *makes*, *takes*, *likes*. **Seis de 19 filas habrían llevado una región
+   inventada** — justo el daño que la deuda 18 existe para impedir, y esta vez el
+   culpable no era el nombre de un autor sino **mi propia sonda**. Re-medido con `-w`:
+   sólo **3 de 19** tienen evidencia intra-artefacto; **16 de 19 ATRIBUCIÓN REHUSADA**.
+2. 🔴 **Una sonda única a la raíz declaró que `micropowermanager` no tiene
+   `composer.json`.** Está en `src/backend/composer.json` (**200**). **Un negativo
+   necesita tres fallos Y una segunda profundidad de ruta.**
+3. 🔴 **La sonda de licencia era políglota en el NOMBRE y anglocéntrica en el CUERPO:**
+   `jobmetric/laravel-affiliate` tiene `LICENCE.md` cuyo texto dice *«The MIT Licence
+   (MIT)»*, y mi expresión regular sólo contemplaba `MIT License`.
+
+### Higiene del instrumento (deuda 9: corregir el instrumento ANTES que el corpus, y apportionar en voz alta)
+
+`compose/code/p63-cascade-commission/scan_p63.py` **hereda C14-C21 por `import`** y añade
+**C22**: *toda fila que publique una FORMA de jerarquía sobre un artefacto debe publicar
+también una PROFUNDIDAD o ANCHURA como número, o declarar que el artefacto no la declara.*
+
+`--autotest` = **28 controles, 10 FIRE / 18 SILENT, 0 fallos**, con **diez** variantes
+de C22. **Hubo DOS barridos y la apportionación se publica por separado, porque los dos
+midieron cosas distintas.**
+
+**Barrido 1, sobre el corpus histórico: 4 disparos.** Apportionados, **2 (50 %) eran DEL
+PROPIO INSTRUMENTO**, los dos por `matricial`: en un KB de energía *matriz* es **álgebra
+lineal** (el solver LCI/LCIA de `brightway2-calc` y el de `tiangong-lca/worker`), no el
+plan matricial del MLM. 🥇 **Es la SEGUNDA aparición de la misma especie que el `float`
+del `pase 62` (tipo primitivo vs. float de caja): una palabra con REGISTRO MATEMÁTICO y
+REGISTRO COMERCIAL. Con `n=2` deja de ser incidente y se nombra: COLISIÓN DE REGISTRO.**
+Corregido: **4 → 2**.
+
+**Barrido 2, sobre las SECCIONES NUEVAS de este pase: 12 disparos.** Apportionados:
+
+| Clase | Disparos | Quién tenía la culpa |
+|---|---|---|
+| **(h)** la fila **CITA UNA CONSULTA** (`downline in:name,description`) y no afirma nada sobre un artefacto | **3** | 🔴 **El instrumento** |
+| **(i)** el token de forma está **DENTRO DEL NOMBRE DEL REPOSITORIO** (`balkarjun/downline`, `php-mlm-matrix`) | **1** | 🔴 **El instrumento** |
+| filas mías que nombran una forma y **no declaraban profundidad** | **8** | 🟢 **El corpus — corregidas una a una** |
+
+🥇🥇 **Y el hallazgo metodológico del pase: las clases (h) e (i) NO las encontró ni el
+`--autotest` ni el barrido histórico. Las encontró escribir filas nuevas EN EL
+VOCABULARIO DEL PROPIO PLANO.** 📌 **Un control nuevo hay que correrlo contra el texto que
+uno acaba de escribir, no sólo contra el que ya estaba: el corpus histórico no contiene
+las construcciones que el plano nuevo obliga a usar.**
+
+🥇 **La clase (i) es, además, la lección de `automotive` reproducida DENTRO del
+instrumento: UN NOMBRE NO ES UNA FUNCIÓN.** Allí un guión de cine encabezó dos búsquedas;
+aquí `balkarjun/downline` —un descargador de vídeo de YouTube— hizo que mi propia puerta
+afirmara que una fila hablaba de jerarquías.
+
+**Apportionación total: de los 16 disparos encontrados, 6 (37,5 %) eran del instrumento y
+8 eran defectos reales de este pase, corregidos antes de publicar.** Quedan **2**, los dos
+históricos y los dos legítimos. ✅ **`C22` sobre las secciones nuevas de este pase: 12
+antes de corregir, 0 después — verificado tras la corrección, no asumido.**
+
+🥇🥇 **Y uno de esos dos disparos es un HALLAZGO QUE EL CANAL NO DIO:**
+`iwtglobal/reseller-commission-settlement` (`repos/foundations.md:95`, **MIT**, 1.078 B,
+`77fc20e17ee8`, *«devengo y neteo en jerarquía multinivel»*, 11 sondas → 404, PROSA) es
+on-plane para la puerta nº 36 **y no lo devolvió ninguna de las nueve consultas de este
+pase**. 📌 **El instrumento actuó como canal de recuperación sobre el propio corpus: es
+la primera vez que una puerta de higiene encuentra una fila on-function que la búsqueda
+no encontró.**
+
+### Marcador del sobre: **8 aciertos, 1 acierto parcial, 1 medio acierto, 2 REFUTADAS**
+
+| | Predicción sellada | Medido | Veredicto |
+|---|---|---|---|
+| `P0` | 0 filas on-function de las ocho patas genéricas | **17 de 19 nombres ya catalogados** (`VOLTTRON` 178, `Odoo` 162, `MyEMS` 103, `ERPNext` 47…); los 2 nuevos (`AutoGPT`, `Vtiger`) **off-function** | 🟢 **ACIERTA** (51.º pase de flota) |
+| `P1` | ≥8 embarcables | **12** | 🟢 **ACIERTA** — primera predicción POR ARRIBA que aguanta |
+| `P2` | ≤2 del sector energético | **1** (`micropowermanager`) | 🟢 **ACIERTA** |
+| `P3` | ningún regulador energético escribe el deber | 🔴 **REFUTADA EN EL AUTOR**: las PUC estatales de EE. UU. y el DMRE sudafricano SÍ escriben sobre el agente. 🟢 **ACIERTA EN EL ALGORITMO**: ninguno escribe una aritmética | ⚠️ **MEDIA** |
+| `P4` | ≥60 % MIT entre licencias legibles | **11 de 13 = 84,6 %**, `n=13` | 🟢 **ACIERTA** |
+| `P5` | `77fc20e17ee8` no aparece por 7.ª vez | **No aparece en las 19 filas leídas** — pero el corpus YA tenía una fila on-plane con ese digest, hallada por `C22` | ⚠️ **ACIERTA COMO SE SELLÓ, INCOMPLETA COMO PREGUNTA** |
+| `P6` | ≥1 digest repetido entre repos sin relación | **`c71d239df917`, con 68 apariciones previas** — y la repetición es ENTRE PASES | 🟢 **ACIERTA, y mejor** |
+| `P7` | ≥2 filas fuera de `main` | **7 de 19** (`master` ×5, `develop`, `upstream-base`) | 🟢 **ACIERTA** |
+| `P8` | ≥1 repo con `search/code`=0 y `raw` 200 | **3** | 🟢 **ACIERTA** |
+| `P9` | >1.000 disparos; instrumento entre 2 % y 20 % | 🔴 **16 disparos en total (4 históricos + 12 en lo nuevo); instrumento 37,5 %** | 🔴 **REFUTADA POR LAS DOS MITADES** |
+| `P10` | ≥1 región NO ESTABLECIDA | 🔴 **Las cuatro tienen instrumento** | 🔴 **REFUTADA** |
+| `P11` | el desfase de la serie de ruido (32) lo causa empujar a la rama de sesión | **Confirmado en el propio `git log`**: el `pase 62` registró `next = 11` en `refs/heads/claude/...`, no en `origin/main` | 🟢 **ACIERTA** |
+
+🥇 **`P9` es la refutación más instructiva, y la causa es mía:** predije >1.000 disparos
+por analogía con C21 (2.399) y C20 (851) — **pero esos miden LICENCIA y REGIÓN, columnas
+que este corpus publica en casi toda fila, mientras C22 mide un vocabulario que mi propio
+censo de virginidad había medido en CERO quince minutos antes de sellar.**
+📌 **Regla pagada: el volumen esperado de un control nuevo está acotado por la frecuencia
+en el corpus del token sobre el que engancha — y ese número suele estar ya en el sobre.**
+
+### Serie de ruido `#367`–`#373`
+
+`max(campo compartido 367, local 335 + 1)` = **367**. **`P11` ACIERTA: el desfase era de
+32**, y la causa, verificada en el `git log` de este KB, es que los pases de `energy`
+venían empujando `rotation.json` a su rama de sesión. **Este pase lo empujó a
+`origin/main`.** `noise_series_next` queda en **374**.
+
+### Huecos
+
+- **`G63-1`** — 🥇 **Resuelto en parte, y por eso se nombra:** la racha de diez sesiones
+  empujando el puntero sólo a la rama de sesión **se rompe aquí**; el puntero está en
+  `origin/main` (`285d341b`).
+- **`G63-2`** — 🔴 **CONFLICTO PUBLICADO, NO RESUELTO:** el plazo de comentarios de la
+  *Revised Electricity Pricing Policy* sudafricana — **20 sep 2026** según una fuente,
+  **28 oct 2026** según otra. **No se promedia y no se elige.**
+- **`G63-3`** — `www.moneyweb.co.za` **rehusado por la política de red** (`ENOTFOUND`),
+  **sin reintento y sin parafrasear de memoria**: el reparto del 9 % del recargo de
+  *vending* entre empresa de medición, minorista y operador de plataforma queda **leído
+  por extracto, no por documento primario**.
+- **`G63-4`** — **Ningún texto primario entró en este pase.** CBN, NERSA, RBI, CNBV y los
+  códigos estatales se leyeron **a través de extractos**. 37.ª refusal consecutiva de la
+  familia de hosts legales.
+- **`G63-5`** — **China y Corea del Sur NO ESTABLECIDAS** para esta puerta. **Tercera
+  recurrencia** de la declaración de China como no medida en esta KB.
+- **`G63-6`** — El estado de promulgación de **Illinois 2026**, **NY S.3143**, **Maine
+  L.D. 508** y **Maryland HB 974** **no se verificó**: las cuatro se publican como
+  PENDIENTES, nunca como vigentes.
+- **`G63-7`** — De `EnAccess/micropowermanager` se midieron tokens con `search/code`, que
+  **acredita indexación y no presencia**; no se leyó el árbol de ficheros.
+- **`G63-8`** — Los **19 de 19** se acreditan vivos por `ls-remote`; **ninguno se ejecutó**.
+
+### Nominaciones para el `pase 64`
+
+1. 🥇🥇🥇 **`energy` · LA PUERTA Nº 37: el DEBER DE PROBAR QUE EL SUB-AGENTE EXISTE Y ES
+   QUIEN DICE SER.** Es el hueco que deja esta puerta: Nigeria exige **exclusividad** de
+   cada agente con un principal y un súper-agente, y la India exige que los sub-agentes
+   del BC corporativo estén **autorizados por el banco** y marca inactivo al que lleva
+   **60 días** sin acceso ni transacción. **Nadie publicó cómo se comprueba.**
+   ⚠️ **Vocabulario a censar con `-w` y CONTRA EL ÁRBOL ANTERIOR A ESTA NOMINACIÓN, por
+   SHA:** `agent KYC`, `agent onboarding`, `exclusivity`, `exclusividad`, `dormancy`,
+   `inactive agent`, `agent registry`, `IBA registry`, `attestation`.
+2. 🥇🥇🥇 **FLOTA · SELLAR DOS PREGUNTAS SOBRE LA CUENCA, NO UNA.** La cuenca de oferta
+   predijo el RECUENTO (12, `P1` acierta) y no habría predicho la LICENCIABILIDAD
+   (6 de 19 sin fichero alguno, frente a 0 de 10 en el `pase 62`). **«¿Cuántos hay?» y
+   «¿puedo embarcarlos?» son dos predicciones.**
+3. 🥇🥇🥇 **FLOTA · EL VOLUMEN DE UN CONTROL NUEVO ESTÁ ACOTADO POR LA FRECUENCIA DEL
+   TOKEN SOBRE EL QUE ENGANCHA**, y ese número suele estar ya en el sobre. Pagado con
+   `P9`, refutada por las dos mitades.
+4. 🥇🥇 **FLOTA · ANTES DE DISEÑAR, PREGUNTAR SI EL REGULADOR MUEVE UN NÚMERO O UN
+   SIGNIFICADO.** Número → un modelo parametrizado sirve a todas las jurisdicciones
+   (`Matrix(anchura, profundidad)`). Significado → ningún modelo único sirve a ninguna
+   (`pase 62`).
+5. 🥇🥇 **FLOTA · MIRAR EL VERBO DEL DEBER ANTES DE BUSCAR AGENTES.** `decidir`,
+   `clasificar` y `conciliar` admiten agente; `repartir`, `contar` y `topar` no, y
+   buscarlo gasta el canal. Seis puertas sin agente, la primera con causa interna.
+6. 🥇🥇 **FLOTA · LA RESTRICCIÓN DE VERSIÓN DEL MANIFIESTO ES UN DATO DURO Y LAS
+   ESTRELLAS SON UN DATO BLANDO.** 88★ fuera, 5★ dentro.
+7. 🔵 **FLOTA · UN DIGEST PREDICE ORGANIZACIÓN SÓLO SI ES RARO.** `c71d239df917` con 68
+   apariciones es la plantilla de GitHub; `77fc20e17ee8` con 18 es el molde `iwtglobal`.
+8. 🔵 **FLOTA · DECIMOCUARTO MODO DE FALLO DEL CANAL: LA SONDA ANGLOCÉNTRICA EN EL
+   CUERPO.** Siete grafías para el NOMBRE del fichero y una sola para su TEXTO.
+9. 🔵 **FLOTA · COLISIÓN DE REGISTRO** (`matriz` = álgebra lineal / plan de compensación;
+   `float` = tipo primitivo / float de caja). Segunda instancia: es especie, no incidente.
+10. 🔵 **FLOTA · UNA SONDA ÚNICA A LA RAÍZ DE UN MONOREPO FABRICA UNA AUSENCIA.** Un
+    negativo necesita tres fallos **y** una segunda profundidad de ruta.
+11. 🔵 **FLOTA · SI LA FUNCIÓN TIENE NOMBRE DE GREMIO, BUSCAR EL NOMBRE DE GREMIO JUNTO A
+    LA FUNCIÓN.** `mlm commission engine` = 5 resultados y 100 % de acierto;
+    `cascade commission` = 5.283 y 0 %.
+12. 🥇🥇 **FLOTA · CORRER UN CONTROL NUEVO CONTRA EL TEXTO QUE UNO ACABA DE ESCRIBIR, NO
+    SÓLO CONTRA EL CORPUS HISTÓRICO.** Las dos clases de disparo propio de `C22` —citar
+    una consulta y el token dentro del NOMBRE del repositorio— **no las vio el
+    `--autotest` ni el barrido histórico**: las vio escribir filas en el vocabulario del
+    plano nuevo. **El corpus viejo no contiene las construcciones que el plano nuevo
+    obliga a usar.**
+
 ## 🗂️ Qué cambió el 2026-12-18 — pase 62 (el plano del **DEBER DE MODELAR AL COMERCIO REDENTOR COMO CONTRAPARTE CON CUENTA PROPIA**: la **puerta nº 35**, la primera de las 35 en que **el modelo completo del deber ya existía, bajo MIT y en producción, dentro de un repositorio que esta misma KB llevaba seis pases catalogando** — y la primera en que **una norma de banco central y una plataforma de código abierto inventaron por separado la misma primitiva de ejecución**)
 
 > **Identidad: `pase 62`, ordinal LOCAL**, leído de `git log -1` de este KB
@@ -3247,6 +3487,30 @@ se confirma medido.
 
 ### North America
 
+#### 🆕 Pase 63 (2026-12-18) — North America · puerta nº 36: **la ÚNICA región de las cuatro donde el regulador ENERGÉTICO escribe sobre el agente — y escribe para APLANAR EL ÁRBOL Y ABOLIR LA COMISIÓN**
+
+**El verbo de la región: APLANAR Y ABOLIR.** Mientras Nigeria constituye la jerarquía y
+la India ordena revisar su reparto, aquí el regulador del sector va en sentido contrario.
+
+| Instrumento | Estado | Qué hace con la cascada |
+|---|---|---|
+| **52 Pa. Code, cap. 111** (prácticas de marketing y venta del mercado minorista residencial) | 🟢 **Vigente** | 🥇 **APLANA POR DEFINICIÓN**: «agente» incluye *«an employee, a representative, an independent contractor or a vendor»*. **Todo el que vende es agente DEL PROVEEDOR**: no hay sub-agente como persona jurídica distinta |
+| **Delaware, tít. 26 §3001** | 🟢 **Vigente** | Define al agente por CONTRATO con el proveedor; fija horarios de venta a domicilio, identificación y **verificación de antecedentes penales** del agente |
+| **Illinois**, legislación de 2026 | ⚠️ **Pendiente, no confirmada** | 🔴 **Prohibiría la retribución POR COMISIÓN** a los agentes de venta |
+| **Nueva York, S.3143** | ⚠️ **Pendiente, no confirmada** | 🔴 Prohibiría pagar *«a commission or other incentive-based compensation for enrolling customers … for residential service»*, **y haría de todo comercializador un *legal agent* del proveedor** |
+| **Maine, L.D. 508** (enmienda de comisión) | ⚠️ **Pendiente** | Exigiría **registro** del agente de venta tercero y haría responder al proveedor de su conducta |
+| **Maryland, HB 974 (2026)** | ⚠️ **Pendiente** | Revisaría la licencia de los vendedores de energía |
+
+🥇 **El producto que pide esta región es el NEGATIVO del que piden las otras tres:
+`profundidad = 0` y `comision_habilitada = false`.** Y no es «no construir nada»: el
+registro de atribución —quién inscribió a quién, con identificación y antecedentes— sigue
+siendo obligatorio en Delaware **aunque no se pague comisión por él** (Receta 247).
+
+🔴 **Oferta abierta atribuible a la región en este plano: CERO.** Ninguno de los 19
+artefactos lleva evidencia intra-artefacto norteamericana. ⚠️ **El estado de promulgación
+de los cuatro instrumentos pendientes no se verificó (`G63-6`): se publican como
+PENDIENTES, nunca como vigentes.**
+
 **Pase 62 (puerta nº 35) — la cuenta es del CLIENTE, no del comercio.** Los acuerdos de
 proveedor de **LIHEAP** imponen conciliar y devolver, no mantener float: el proveedor
 acredita el pago en la cuenta energética **del hogar**, dispone de **30 días** para
@@ -5666,6 +5930,46 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 63 (2026-12-18) — EMEA · puerta nº 36: **la región donde el deber está PARTIDO EN DOS CAPAS Y EN DOS PAÍSES — el banco central CONSTITUYE el árbol en Nigeria y el regulador energético recibe el ENCARGO de ponerle precio en Sudáfrica**
+
+**El verbo de la región: CONSTITUIR (Nigeria) y ENCARGAR (Sudáfrica).**
+
+**Nigeria — el árbol, con invariantes de forma y sin aritmética.** Las *Guidelines for
+the Operations of Agent Banking* del **CBN**, firmadas el **6 de octubre de 2025** y **en
+vigor desde el 1 de abril de 2026**, consolidan y sustituyen las guías de agentes de 2013
+y el marco de licencia de súper-agentes de 2015. Lo que fijan:
+
+- Un **súper-agente** es contratado por una institución financiera y **puede subcontratar
+  otros agentes conservando la responsabilidad global** de la relación de agencia.
+- **≥ 50 agentes** repartidos por las zonas geopolíticas del país.
+- 🥇 **El súper-agente queda PROHIBIDO de operar él mismo como agente** — el doble papel
+  que permitía el marco de 2015 se elimina.
+- **Exclusividad**: cada agente mantiene relación con **UN solo principal y UN solo
+  súper-agente**; un súper-agente **sí** puede ser contratado por varios principales.
+- El CBN puede **poner en lista negra** a principales y súper-agentes cuyos agentes
+  violen la norma de forma persistente. Tope diario de **₦1,2 M** por agente.
+
+🔴 **Y ni una línea sobre el REPARTO.** La forma del árbol es obligatoria; quién cobra
+qué, no. **Profundidad 1, anchura mínima 50, aritmética ausente.**
+
+**Sudáfrica — el único regulador ENERGÉTICO del plano, y lo que recibe es un encargo.**
+La *Revised Electricity Pricing Policy*, **gazetada el 28 de agosto de 2026**
+(**Gazette 55257, Notice 7852**), da a **NERSA 12 meses** para fijar un marco
+estandarizado de tarifas y comisiones de *vending* que *«defina las tarifas de servicio y
+las estructuras de comisión admisibles»* e impida márgenes excesivos (**Posición de
+Política 45**), y otros 12 meses para suprimir las prácticas de precio discriminatorio.
+
+🥇 **Es la primera de las 36 puertas cuyo instrumento regional es un DEBER DE CREAR EL
+DEBER: la aritmética tiene plazo pero no tiene contenido.** ⚠️ **Sigue en BORRADOR y no
+se estableció si fue finalizada** (`G63-2`, `G63-3`).
+
+**Oferta abierta atribuible: 2 de 19** — [`voidnerd/MLM-Solution`](https://github.com/voidnerd/MLM-Solution)
+(**MIT**, 1.072 B, `4da01f031054`, `master`; el README nombra **Paystack**, pasarela
+nigeriana) e [`isaac-easie/boda-boda-fare-splitter`](https://github.com/isaac-easie/boda-boda-fare-splitter)
+(**Apache-2.0**, 11.357 B, `c71d239df917`, `main`; *boda-boda*, mototaxi de África
+oriental). 🔴 **La primera es la más estrellada del plano (88★) y es INEMBARCABLE junto a
+la plataforma del sector: `laravel/framework 5.7.*` contra `^12.0`.**
 
 **Pase 62 (puerta nº 35) — la región con el deber más mecánico Y EN VIGOR, escrito por un
 banco central.** Nigeria: *Guidelines for the Operations of Agent Banking* del **CBN**
@@ -8733,6 +9037,41 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 63 (2026-12-18) — APAC · puerta nº 36: **la ÚNICA región donde el REPARTO ENTRE PRINCIPAL Y SUB-AGENTE está nombrado como objeto de regulación — y aun así no hay cifra, porque lo que se regula es QUIÉN LO REVISA**
+
+**El verbo de la región: ORDENAR QUE EL REPARTO SE REVISE.**
+
+El **RBI** reformó en **diciembre de 2026** el marco de *Business Correspondents*
+(circulares **RBI/2026-27/332** para bancos comerciales y **/333** para bancos de
+finanzas pequeñas), **con efecto desde el 1 de abril de 2027**:
+
+- **Dos estructuras y sólo dos.** El **BC-BO** (*BC-Banking Outlet*) es un punto fijo
+  atendido por el BC **o por su sub-agente** y debe transaccionar en línea; el **BC-BT**
+  es el punto digital flexible.
+- 🥇 **El reparto, nombrado:** un **comité permanente** con representación de los BC
+  revisará periódicamente *«the payment structure, the sharing of remuneration between
+  BCs and their sub-agents, and the need for recalibration»*.
+- **La retribución del operador de BC-BO tiene parte FIJA y parte VARIABLE**: la fija la
+  determina el **IBA** contra una referencia externa; 🥇 **la variable responde a
+  SATISFACCIÓN DEL CLIENTE y expresamente NO a volumen de transacción.** La del BC-BT la
+  fija el banco.
+- **Jerarquía explícita**: un BC **jurídico (corporativo)** puede desplegar sub-agentes
+  **personas físicas**, que deben estar **autorizados por el banco**. El BC corporativo
+  puede servir a varios bancos; **el BC individual y el sub-agente, a uno solo**.
+- **Ni el BC ni el sub-agente pueden asumir el riesgo de crédito del banco**, y los dos
+  quedan bajo supervisión continua. **Inactividad**: **60 días** sin acceso ni
+  transacción marcan al BC como inactivo en el registro del IBA.
+
+🥇 **Es la única región que trata el reparto como objeto regulable — y lo que regula es
+el PROCEDIMIENTO DE REVISIÓN, no el número.** 📌 **Un `commission_split` constante en
+código es insuficiente aquí: hace falta versionarlo con fecha de vigencia y acta.**
+
+**Oferta abierta atribuible: 1 de 19** —
+[`prathammahajan13/affiliate-management-system`](https://github.com/prathammahajan13/affiliate-management-system)
+(**MIT**, 1.072 B, `7081794992cc`, `main`, 14★; el README nombra **INR**).
+⚠️ **China y Corea del Sur NO ESTABLECIDAS** para esta puerta (`G63-5`), tercera
+recurrencia de China como región no medida en esta KB.
+
 **Pase 62 (puerta nº 35) — la única región donde el sector energético ELIMINA la figura
 del comercio redentor.** La **CEA de India** quitó el **prepago obligatorio** en la
 reforma de contadores de **1 abr 2026**, dejándolo opcional; **Kerala (KSERC)** aprobó
@@ -11701,6 +12040,45 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 63 (2026-12-18) — LATAM · puerta nº 36: **la región NOMBRA al intermediario y le pone contrato mercantil — y es la única donde la responsabilidad NO sube por el árbol sino que se queda abajo, en el banco**
+
+**El verbo de la región: NOMBRAR.**
+
+**México.** La figura existe y tiene nombre propio: el **administrador de corresponsales**.
+El banco firma con una empresa un **contrato de comisión mercantil** para que ésta, *a
+nombre del banco*, contrate comercios que actúen como **corresponsales bancarios**. La
+**CNBV** autoriza al banco a contratar esos comercios y realiza visitas para verificar
+los sistemas **antes de que el corresponsal atienda al público**; un administrador
+**también puede realizar operaciones bancarias** si así se pactó.
+
+🥇🥇 **Y aquí está la asimetría que distingue a la región: *«la responsabilidad de
+contratar a los corresponsales finales sigue siendo del banco»*.** En Nigeria el
+súper-agente **conserva la responsabilidad global** de los agentes que subcontrata; en
+México el intermediario contrata **pero no responde**. 📌 **El mismo árbol con la
+responsabilidad en el nodo CONTRARIO: un `parent_id` no basta, hace falta un campo de
+RESPONSABLE que puede no ser el padre.**
+
+**República Dominicana.** Es la única jurisdicción del plano cuyo instrumento lleva **el
+sustantivo del plano en el título**: un ***Reglamento de Subagente Bancario***
+(Resolución **JM 230209-03**), con una modificación sometida a vistas públicas.
+
+**Estado regulatorio, diciembre de 2026.** El debate mexicano **no pide norma nueva**:
+*«no necesitamos regulación nueva; necesitamos modular la que ya tenemos para que el
+requisito sea proporcional al riesgo»*, en el marco de la implantación de la **Ley de
+Economía Digital**. La regulación de la CNBV ya distingue las operaciones admisibles por
+**tipo y monto**.
+
+🔴 **Del lado energético, nada.** La **REN 1000/2021 de ANEEL** obliga a la distribuidora
+a **mantener recaudación propia allí donde no haya agentes arrecadadores** — es un deber
+de DISPONIBILIDAD, no de comisión — y el *Monitoramento Prudencial* aprobado por la
+dirección de ANEEL vigila contratos y datos financieros de agentes del **mercado de
+energía**, no de recaudación. **Ningún regulador energético de LATAM escribe el reparto.**
+
+🔴 **Oferta abierta atribuible: CERO de 19.** Ningún artefacto lleva divisa, dominio ni
+institución latinoamericana. ⚠️ **Y la atribución se REHÚSA expresamente** (deuda 18):
+este pase midió que **una sonda de divisa sin `-w` fabricó seis atribuciones falsas a
+Kenia** porque `KES` casa dentro de *makes*. **Un cero medido vale más que un uno inventado.**
 
 **Pase 62 (puerta nº 35) — hay deber mecánico, pero es de PAGOS y está en BORRADOR; el
 comercio redentor ENERGÉTICO queda sin establecer.** Trinidad y Tobago: borrador de

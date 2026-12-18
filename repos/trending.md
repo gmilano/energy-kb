@@ -9,6 +9,61 @@ updated: 2026-12-18
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-18 — pase 63 (puerta nº 36): **la consulta de 5 resultados acierta el 100 % y la de 5.283 acierta el 0 %**
+
+**Nueve consultas a `search/repositories`, con el `total_count` y el acierto medidos fila
+a fila sobre las 10-12 primeras.**
+
+| Consulta | `total_count` | On-function en cabeza | Cabecera por estrellas |
+|---|---|---|---|
+| `mlm commission engine in:name,description` | **5** | 🥇 **5 / 5 = 100 %** | `Sknadim6297/DevEngine-MLM-Management-System` · 1★ |
+| `referral tree commission in:name,description` | **3** | 2 / 3 | `manmathamk/Mlm-Complete-project-in-PHP` · 10★ |
+| `commission split in:name,description license:apache-2.0` | **2** | 2 / 2 | `mimeticinc/x402-referral` · 1★ |
+| `affiliate commission multi level in:name,description` | 12 | 9 / 12 | `glennneiger/Magento-2-affiliate-pro` · 26★ |
+| `distributor hierarchy commission in:name,description` | **1** | 1 / 1 | `M-Naga-Shankar/MLM` · 3★ |
+| `agent hierarchy commission in:name,description` | 7 | 4 / 7 | 🔴 `Aryia-Behroziuan/References` · 81★ — **una bibliografía** |
+| `downline in:name,description` | 117 | 9 / 10 | 🔴 `balkarjun/downline` · **151★** — **descargador de vídeo de YouTube** |
+| `multi-level commission in:name,description,readme` | **1.983** | 🔴 **0 / 12** | `avelino/awesome-go` · 200.340★ |
+| `cascade commission in:name,description,readme` | **5.283** | 🔴 **0 / 10** | `public-apis` · 505.437★ |
+| `mlm in:name,description license:mit` | **888** | 🔴 **0 / 10** | `shu223/MLModelCamera` · 388★ |
+
+🥇🥇 **La relación es INVERSA y es monótona en estas diez consultas: cuanto mayor el
+`total_count`, menor el acierto.** Las tres consultas de ≤5 resultados aciertan
+**9 de 10**; las tres de ≥888 aciertan **0 de 32**.
+
+📌 **El token que discrimina es el ACRÓNIMO DE GREMIO conjugado con la palabra de
+función (`mlm commission engine`). El mismo acrónimo DESNUDO (`mlm`) devuelve modelos de
+lenguaje enmascarado, Core ML y morfología malayalam.**
+
+### 🔴 Ruido catalogado este pase
+
+- **`#367`** — `balkarjun/downline`, **151★**, descargador de vídeo y música de YouTube.
+  Cabecera de `downline`. 🥇 **Y su `default_branch` es `v2`**, una quinta grafía.
+- **`#368`** — `mlm license:mit`: `shu223/MLModelCamera` **388★** (`.mlmodel` de Core ML),
+  `lucidrains/mlm-pytorch` **182★** (*masked language modeling*), `smc/mlmorph` **69★**
+  (morfología malayalam). 🥇 **La colisión más cara posible para una KB de IA.**
+- **`#369`** — `cascade commission`: `public-apis`, **505.437★**. Dos palabras corrientes.
+- **`#370`** — `multi-level commission`: `avelino/awesome-go`, **200.340★**.
+- **`#371`** — `agent hierarchy commission`: `Aryia-Behroziuan/References` **81★** (una
+  bibliografía) y `RichieEdwardsIT/nhs-commissioning-data-ingest` (*NHS commissioning*).
+  🥇 **La acepción institucional del `pase 62` reproducida con otro nombre propio.**
+- **`#372`** — 🥇 **ESPECIE NUEVA: GRANJA DE CONTENIDO SEO.** `tiered commission` devuelve
+  **tres** repositorios de 1★ de cuentas distintas (`ghhhn2`, `vvodro6`, `miphsa789`) con
+  descripciones casi idénticas sobre el programa de afiliados de Mangools. **No son
+  código: son texto posicionado en el buscador de GitHub.**
+- **`#373`** — 🔴 **RUIDO PROPIO:** `matricial` en mi propio corpus = **álgebra lineal**
+  (`brightway2-calc`, `tiangong-lca/worker`), no plan matricial de MLM.
+
+### 🥇 Y el canal volvió a decir «no indexado» donde no quería decir «no existe»
+
+`search/code` devolvió **`total_count: 0`** para `codesphere-u/agentfloat-opt`,
+`Yuanyangh/NGE` y `codegeasss/agency-commission` mientras `raw.githubusercontent.com`
+servía el `README.md` de los tres con **200 en el mismo minuto**. Control positivo:
+`nepster-web/php-mlm-matrix` → **21**.
+
+📌 **Tercera industria en que se reproduce la ley de `education` (`p1086`): `search/*`
+sostiene «no indexado»; sólo un canal de contenido sostiene «no está».**
+
 ## 2026-12-18 — pase 62 (puerta nº 35): **cuatro de las seis consultas más precisas devolvieron `total_count: 0`**
 
 - 🔴 **El canal vuelve a premiar lo vago y castigar lo exacto.** `sub-dealer+commission`
