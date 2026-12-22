@@ -1,13 +1,75 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-22 — pase 64 (puerta nº 37): **la sequía de agentes termina del todo, y la prueba del VERBO acierta por primera vez EN LA DIRECCIÓN POSITIVA**
+
+**13 agentes on-function**, frente a **1** en el `pase 62` y **0** en las cinco puertas
+anteriores. Es el recuento más alto de la serie.
+
+### 🥇🥇🥇 El movimiento de la semana: la prueba del verbo, usada como PREDICCIÓN y no como explicación
+
+La nominación nº 5 del `pase 63` dejó escrita una ley de esta casa: *«`decidir`,
+`clasificar` y `conciliar` admiten agente; `repartir`, `contar` y `topar` no»*. Hasta
+ahora esa ley sólo había **explicado sequías pasadas**. Este pase la usó **al revés**: el
+verbo de la puerta nº 37 es **`probar` / `verificar` / `comprobar`**, de la familia que SÍ
+admite agente, y el sobre selló **`P4` = «≥ 1 agente real, y no vendrá del sector
+energético»** antes de buscar.
+
+**Medido: 13 agentes, ninguno del sector energético.** ✅ `P4` **ACERTADA en sus dos
+mitades.** 📌 **`64-L7`: la prueba del verbo es PREDICTIVA, no sólo explicativa — y es la
+primera regla de esta KB que se verifica por adelantado en vez de justificarse después.**
+
+### 🔴 Pero el verbo predice que HAYA agente, no que el agente SIRVA
+
+De los 13, **sólo 2 hacen lo que la puerta nº 37 pide de verdad**:
+
+- `arnavanuj/kyc-adverse-agent` (**MIT**, 1.065 B `7a46141733d4`) — comprobación
+  **negativa** de medios adversos, que es literalmente lo que exige EMEA: BVN no
+  señalada, sin felonía, sin préstamo moroso en 12 meses.
+- `voice-agent-ai/conversational-ai-for-banking-kyc` (**MIT**, 1.074 B `a0b01918372e`) —
+  KYC **por voz**, la única modalidad que funciona donde el sub-agente no tiene pantalla,
+  que es el caso de campo de la India y de Nigeria.
+
+Los otros 11 verifican **al CLIENTE**, no **al AGENTE**. 📌 **`64-L8`: el verbo acierta el
+ACTO y no el OBJETO. `verificar` admite agente; `verificar AL AGENTE` casi no tiene
+oferta, porque toda la cuenca está construida para verificar al cliente.** El hueco de
+esta puerta no es de capacidad: es de **sujeto**.
+
+### 🔴 Cuatro de los 13 son agentes de IA que verifican a OTROS AGENTES DE IA
+
+`agntcy/identity` (Apache-2.0, 112★), `VibeTensor/attestix` (Apache-2.0, 608★),
+`newtype-ai/nit-sdk` (MIT, 70★) y `recommend-dev/recommend-agentic-trust-layer`
+(MIT, 26★) resuelven **identidad de agente — en el registro de la IA**. Son artefactos
+reales, vivos y con licencia limpia, y **no sirven a esta puerta**: el «agente» cuya
+identidad acreditan es un proceso de software, no una persona con un POS en un mercado.
+
+⚠️ **Se catalogan con el registro MARCADO EN LA FILA** (`atestación(IA)`,
+`agentes(IA)`), no se descartan: son la oferta que un lector de esta KB encontrará
+primero al buscar «agent identity», y el valor de la fila está en decir **por qué no es
+esto**. ⇒ Es el `#408` del censo de ruido convertido en catálogo.
+
+### 📈 Recuento de la capa agéntica por licencia (y el contraste con el sustrato)
+
+**MIT 7 · Apache-2.0 3 · sin fichero 3 · MPL-2.0 0.** El sustrato del mismo plano, en
+`repos/foundations.md`, da **Apache-2.0 6 · MPL-2.0 4 · MIT 2 · sin fichero 0**.
+📌 **Las dos capas del MISMO plano publican bajo familias OPUESTAS en la misma semana.**
+
+### 🔴 Y el agente más estrellado del plano no se puede embarcar
+
+`FaceOnLive/IDV-Agent`, **824★**, sin fichero de licencia tras 15 sondas reales
+(`refs=1`: una sola rama, luego las «45 sondas» fueron 15 efectivas — **declarado, no
+inflado**). Su README ofrece el código completo *«on approval»* en **repositorio
+privado**. 📌 **Las estrellas miden atención, no disponibilidad**, y en esta puerta las
+dos cosas están invertidas: los 824★ son el techo de atención y el suelo de embarcabilidad.
+
 
 ## 2026-12-18 — pase 63 (puerta nº 36): **el plano tiene oferta abundante y CERO agentes — y por primera vez la escasez no es del plano sino del VERBO**
 

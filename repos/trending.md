@@ -1,13 +1,140 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 🆕 Pase 64 (2026-12-22) — puerta nº 37: ruido del canal, serie `#407`–`#416`
+
+**Serie de ruido `#407`–`#416`** = `max(campo compartido 374, local 406 + 1)` = **407**.
+
+### 🔴🔴 Primero, un defecto de numeración de esta KB, medido y corregido
+
+El campo compartido `noise_series_by_industry.energy` de `rotation.json` valía **374**,
+pero el máximo LOCAL medido en este corpus es **`#406`** (`pase 61`, serie `#397`–`#406`).
+🔴 **Y el `pase 63` usó `#367`–`#373`, que el `pase 57` ya había usado en su serie
+`#371`–`#374`: `#371` y `#372` están DUPLICADOS en el corpus.** La causa es exactamente
+la de la brecha que el `pase 61` ya diagnosticó: el `pase 63` tomó el campo compartido
+(367) como máximo y **no midió el local**. Este pase toma `max(374, 406) + 1` y
+**fija el campo compartido en 416**, que es la primera vez que el campo queda por encima
+del máximo local y no por debajo.
+
+### Once consultas a `search/repositories`, acierto medido fila a fila sobre las cabeceras
+
+| Consulta | `total_count` | On-function en cabeza | Cabecera por estrellas |
+|---|---|---|---|
+| `agent banking KYC in:name,description` | **32** | 🥇 **3 / 3** | `ravimshetty/banking-kyc-agent` · 0★ |
+| `agent kyc automation in:name,description` | **21** | 3 / 4 | `ShivamGuj/KYC-Automation-Agent` · 0★ |
+| `kyc agent LLM in:name,description` | **41** | 3 / 4 | `QuantumBreakz/Ali-Ahmed` · 4★ |
+| `BVN verification in:name,description` | **82** | 3 / 4 | `hiroyalty/airtelBVN` · 6★ |
+| `esignet in:name,description` | **106** | 4 / 4 | `mosip/esignet` · 44★ |
+| `verifiable credential … license:apache-2.0` | **120** | 4 / 4 | `credo-ts` · 364★ |
+| `business correspondent in:name,description` | **9** | 🔴 **0 / 4** | `Aldrin-Rodrigues/…-Business-Correspondents` · 0★ |
+| `dormancy in:name,description` | **1.436** | 🔴 **0 / 4** | `argoproj-labs/argocd-operator` · 894★ |
+| `know your agent in:name,description` | **1.235** | 🔴 **0 / 4** | `jazzenchen/agent-hud-open` · 1.582★ |
+| `agent registry in:name,description` | **5.035** | 🔴 **0 / 4** | `ascending-llc/jarvis-registry` · 4.482★ |
+| `identity verification in:name,description` | **10.825** | 🔴 **0 / 4** | `stripe-samples/identity` · 64★ |
+
+🥇🥇 **La ley de la nominación nº 11 del `pase 63` SE SOSTIENE y es monótona otra vez:
+las cuatro consultas de ≤ 120 resultados aciertan 14 de 15; las cuatro de ≥ 1.235
+aciertan 0 de 16.** El token que discrimina sigue siendo **el nombre de gremio junto a la
+palabra de función** (`agent banking KYC` = 32 y 100 % en cabeza).
+
+🔴 **Pero la excepción es informativa y es nueva: `business correspondent`, que es el
+nombre de gremio EXACTO del instrumento de APAC, devuelve 9 resultados y acierta 0.** Los
+cuatro de cabeza son cuadros de mando de estudiantes, 0★ y sin licencia. ⇒ **`64-L5`: el
+nombre de gremio sirve cuando el gremio ESCRIBE CÓDIGO. El *business correspondent*
+indio está regulado hasta el día de inactividad y no tiene un solo repositorio propio: el
+gremio existe en la norma y no en el registro.**
+
+### 🔴 Ruido catalogado este pase — 10 filas, cabecera leída en todas
+
+- **`#407`** — `attestation` (**8.927**), token de registro ambiguo: `vvb2060/KeyAttestation`
+  **2.256★** es atestación(TPM) de clave de Android, e `in-toto/attestation` 408★ es
+  atestación(suministro).
+  📌 **No es homografía: son dos ACEPCIONES INFORMÁTICAS VECINAS**, y por eso es peor que
+  un homógrafo — el lector cree estar en el dominio correcto.
+- **`#408`** — `agent registry` (**5.035**): `ascending-llc/jarvis-registry` **4.482★**,
+  `AgenticResourceRegistry` **4.162★**, `agentclientprotocol/registry` 505★. 🥇🥇 **Los
+  tres de cabeza son REGISTROS DE AGENTES DE IA (vocabulario de 2026), ninguno bancario.
+  Es la colisión más cara posible para esta KB, porque `agent` es el nombre de su propio
+  fichero `agents/top.md`.**
+- **`#409`** — `dormancy` (**1.436**): `argoproj-labs/argocd-operator` 894★,
+  **`cpw/ironchest` 189★ — un MOD DE MINECRAFT**, `autonome/Dormancy` 50★.
+  🥇 **ESPECIE NUEVA: MOD DE VIDEOJUEGO.** 🔴 **Y refuta `P9`, que predijo botánica
+  (latencia de semilla) por analogía con el herbario del `pase 60`: la botánica NO aparece
+  en cabeza.**
+- **`#410`** — `know your agent` (**1.235**): `jazzenchen/agent-hud-open` 1.582★,
+  `vercel-labs/knowledge-agent-template` 1.093★, `knowns-dev/knowns` 264★.
+  🥇 **MODO NUEVO DEL CANAL: LA FRASE SE DISUELVE EN RAÍCES.** `know` casa con
+  *knowledge* y con *knowns*. **La frase de tres palabras no se busca como frase**, y el
+  término técnico del plano (*Know Your Agent*, KYA) es por eso **inbuscable**.
+- **`#411`** — `identity verification` (**10.825**): `stripe-samples/identity` 64★,
+  **`pyca/service-identity` 106★ — identidad de SERVICIO TLS**, `agntcy/identity` 112★.
+  Dos palabras corrientes; el token más voluminoso del pase.
+- **`#412`** — `eKYC` (**1.479**): on-function pero `LorranSutter/eKYC` 51★ es **GPL-3.0**
+  y `manhcuong02/eKYC` 65★ **sin fichero**. **Ruido de CALIDAD, no de dominio.**
+- **`#413`** — 🔴 **RUIDO PROPIO:** `liveness`, token de registro ambiguo, vale **41 líneas
+  en el árbol pre-nominación** y las 41 son liveness(repo) — «el nombre resuelve por `ls-remote`»,
+  deuda 7 — y **ninguna** es liveness(persona), la prueba de vida biométrica que este
+  plano necesita. **Tercera instancia de la COLISIÓN DE REGISTRO y la primera contra el
+  VOCABULARIO METODOLÓGICO DE LA PROPIA CASA.** ⇒ control `C23`.
+- **`#414`** — 🔴 **RUIDO PROPIO, Y SOBRE LA SONDA:** al sondear `licen[cs]e` en el README
+  de `FaceOnLive/IDV-Agent`, los aciertos son **permisos de conducir** — los documentos
+  que el artefacto lee. 🥇🥇 **Cuarta instancia de la especie y la primera que no toca al
+  corpus sino al INSTRUMENTO: en un plano de verificación de identidad, la palabra con la
+  que se sonda una licencia es el objeto que el plano procesa.**
+- **`#415`** — 🔴 **RUIDO PROPIO:** `badge` / `insignia` en este corpus = **distintivo de
+  shields.io en un README** (`ecmwf/*`, «sin *badge*»). 🥇🥇 **Quinta instancia de la
+  especie, y la peor colocada de las cinco: el instrumento ENTERO de North America en
+  esta puerta ES UNA INSIGNIA DE IDENTIFICACIÓN con fotografía.** Escribir `badge` en una
+  fila de North America colisiona con el significado que esta KB ya fijó.
+- **`#416`** — `agent onboarding verification` (**148**): cabecera
+  `fluyeporlaweb/awesome-design-stack` 60★ (CC0) — **una lista curada de diseño**. La
+  acepción de *onboarding* como «alta de usuario en un producto» se come la de «alta de
+  un agente ante un principal».
+
+📌 **Cinco de las diez filas son RUIDO PROPIO o ruido de la SONDA, no del canal.**
+Es la proporción más alta jamás medida en esta KB, y tiene causa: **cuando el plano nuevo
+habla de identidad, choca con el vocabulario con el que esta casa describe su propio
+método** (`liveness`, `license`, `badge`, `agent`). ⇒ **`64-L6`: el riesgo de colisión de registro
+no es uniforme — crece cuando el DOMINIO del plano se solapa con el
+METALENGUAJE del instrumento.**
+
+### 🔵 Y el canal de BÚSQUEDA vuelve a servir lo que el canal de RECURSO niega (`T382`)
+
+`gh api repos/{owner}/{repo}` devuelve **«GitHub access to this repository is not enabled
+for this session»** para los 5 terceros consultados, mientras `gh api
+search/repositories` **sirve `license.spdx_id` de esos mismos 5 repositorios en el mismo
+minuto**. 📌 **Reproducción exacta de `T382`, ahora con la causa nombrada: el ALCANCE DE
+SESIÓN se aplica al endpoint de RECURSO y no al de BÚSQUEDA.** Consecuencia práctica:
+**todas las licencias «de API» de este pase provienen de `search/*`**, y la comparación
+API↔fichero sólo fue posible por esa asimetría.
+
+### 🔵 Los repos del barrido genérico (las 4 patas de prosa del prompt de la flota)
+
+Las cuatro consultas genéricas del prompt devolvieron sobre todo listículos. Su **único
+rendimiento real** fue la hornada de **LF Energy de septiembre de 2026**, verificada aquí
+en bytes porque los listículos la nombran mal:
+
+| Repo | Licencia (bytes) | ★ | Nota de verificación |
+|---|---|---|---|
+| [citylearn-project/CityLearn](https://github.com/citylearn-project/CityLearn) | **MIT** (1.119 B · `75fc23678e53`) | 674 | Banco de pruebas de control de demanda |
+| [Grid2op/grid2op](https://github.com/Grid2op/grid2op) | **MPL-2.0** (16.724 B · `4b89d4518bd1`) | 500 | Entorno RL de operación de red |
+| [gridstatus/gridstatus](https://github.com/gridstatus/gridstatus) | **BSD-3-Clause** (1.460 B · `2ef1fb80a07a`) | 462 | Datos de ISOs en vivo |
+| [gridsingularity/gsy-e](https://github.com/gridsingularity/gsy-e) | 🔴 **AGPL-3.0** (34.522 B · `4df3c306ddda`) | 91 | ⚠️ **AGPL: no embarcable** en los términos de esta KB |
+| [energnn/energnn](https://github.com/energnn/energnn) | **MPL-2.0** (16.725 B · `86cf9656479f`) | 37 | ⚠️ **`lfenergy/energnn` → `refs = 0`: NO EXISTE.** El nombre correcto es `energnn/energnn` |
+| [assetlife-project/assetlife](https://github.com/assetlife-project/assetlife) | **Apache-2.0** (11.356 B · `43070e2d4e53`) | 12 | Vida útil de activos de red |
+
+🔴 **`lfenergy/energnn` es el nombre que la prosa del anuncio sugiere y NO RESUELVE
+(`refs = 0`).** 📌 La organización que anuncia un proyecto y la organización que lo aloja
+**no son la misma**, y un listículo nunca lo distingue.
+
 
 ## 2026-12-18 — pase 63 (puerta nº 36): **la consulta de 5 resultados acierta el 100 % y la de 5.283 acierta el 0 %**
 

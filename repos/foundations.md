@@ -1,13 +1,100 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🏗️ Repos fundacionales — energy
 
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
+
+## Pase 64 (2026-12-22) — puerta nº 37: **una enumeración de 45 rutas declaró SIN LICENCIA a un proyecto de la Apache Software Foundation, y lo resolvió el README**
+
+**Toda fila:** liveness(repo) por `git ls-remote`, discriminador **`refs ≥ 1`**; licencia
+por **lectura en BYTES** con enumeración de **15 rutas × 3 ramas**, publicando tamaño y
+`sha256_12`.
+
+### Los 13 cimientos del plano: el sustrato de la credencial verificable
+
+| Repo | Licencia (bytes) | ★ | Para qué sirve en la puerta nº 37 |
+|---|---|---|---|
+| [apache/fineract](https://github.com/apache/fineract) | **Apache-2.0** ⚠️ en **`APACHE_LICENSETEXT.md`** (749 B · `1420334db7dc`) | **2.748** | 🥇 El núcleo bancario del agente: cliente, cuenta, *teller*, jerarquía de oficinas. **La base de todo el plano** |
+| [digital-credential-frameworks/credo-ts](https://github.com/digital-credential-frameworks/credo-ts) | **Apache-2.0** (11.605 B · `7923f373da6f`) | 364 | Agente de credencial verificable en TypeScript: emitir, portar y **presentar** la prueba del sub-agente |
+| [openMF/mifos-x-field-officer-app](https://github.com/openMF/mifos-x-field-officer-app) | **MPL-2.0** ⚠️ en **`LICENCE`** (grafía británica, 4.886 B · `b9aa300122f3`) | 248 | 🥇 La app del **oficial de campo**: el sub-agente de la India y de Nigeria, ya modelado |
+| [hyperledger-aries/aries-framework-go](https://github.com/hyperledger-aries/aries-framework-go) | **Apache-2.0** (11.356 B · `c5accbbd8546`) | 237 | Agente Aries en Go: DIDComm, emisión y verificación |
+| [opencrvs/opencrvs-core](https://github.com/opencrvs/opencrvs-core) | ⚠️ **MPL-2.0 POR FICHERO** (18.493 B · `3a95b3dd8960`) — **la API dice `NOASSERTION`** | 125 | Registro civil: la fuente de verdad del nombre que el sub-agente dice tener |
+| [mosip/mosip](https://github.com/mosip/mosip) | **MPL-2.0** (16.724 B · `4b89d4518bd1`) | 90 | Plataforma de identidad nacional. **El BVN/NIN nigeriano y el Aadhaar indio son esta forma** |
+| [anoncreds/anoncreds-rs](https://github.com/anoncreds/anoncreds-rs) | **Apache-2.0** (10.809 B · `a19351e698f4`) | 90 | Credencial con **divulgación selectiva**: probar «soy sub-agente autorizado» sin revelar el expediente |
+| [digital-credential-frameworks/askar](https://github.com/digital-credential-frameworks/askar) | **Apache-2.0** (10.775 B · `613e52929489`) | 89 | Almacén de secretos y claves del agente |
+| [bcgov/issuer-kit](https://github.com/bcgov/issuer-kit) | **Apache-2.0** (11.357 B · `aff1d3b1740b`) | 49 | 🥇 Kit de **emisor** de un gobierno real (Columbia Británica): el principal que acredita al agente |
+| [trustbloc/vcs](https://github.com/trustbloc/vcs) | **Apache-2.0** (11.356 B · `c5accbbd8546`) | 49 | Servicio de credencial verificable: emisor + verificador como servicio |
+| [mosip/esignet](https://github.com/mosip/esignet) | **MPL-2.0** (16.724 B · `4b89d4518bd1`) | 44 | OIDC sobre identidad nacional: el **login** del sub-agente contra el registro del Estado |
+| [fsi-sandbox/bvn-verifier-client-app-js](https://github.com/fsi-sandbox/bvn-verifier-client-app-js) | **MIT** (1.085 B · `578eeb969030`) | 1 | 🥇🥇 **El único artefacto del corpus que toca el BVN**, el identificador exacto que exige el instrumento de EMEA |
+| [openMF/mifosX-PGS_v2](https://github.com/openMF/mifosX-PGS_v2) | **MPL-2.0** ⚠️ **talón de 192 B** en `LICENSE.md` (`d186aa11e4c5`) | 1 | 🥇🥇 **PAYGo Solar sobre Mifos: la junta exacta entre el sector ENERGÉTICO y la banca de agentes** |
+
+**13 de 13 vivos.**
+
+### 🥇🥇🥇 Titular: `apache/fineract`, 2.748★, declarado SIN LICENCIA por 45 sondas de ruta
+
+La enumeración de **15 rutas × 3 ramas** (`LICENSE`, `LICENSE.txt`, `LICENSE.md`,
+`LICENCE`, `license`, `COPYING`, `NOTICE`, `legal/LICENSE`, `licenses/LICENSE`…) devolvió
+**404 en las 45**. Una ampliación a 12 nombres más, sobre la rama por defecto real
+(`develop`, leída con `git ls-remote --symref`), devolvió **404 en las 12**.
+
+**Lo resolvió el README**, cuya sección `LICENSE` dice literalmente:
+*«This project is licensed under Apache License Version 2.0»* y **enlaza la ruta**:
+**`APACHE_LICENSETEXT.md`** — 749 B, `sha256_12 1420334db7dc`, texto
+*«…to you under the Apache License, Version 2.0…»*.
+
+📌 **`64-L3`, y es una REGLA DE PROCEDIMIENTO, no una anécdota: cuando la enumeración de
+rutas agota sin acierto, LA SIGUIENTE SONDA NO ES OTRA RUTA — ES EL README, que NOMBRA la
+ruta.** Esto cierra por el otro extremo la lección `51-L5` de `automotive` («la
+enumeración de rutas sub-reporta, siempre en la dirección de descartar un activo
+usable»): `automotive` amplió el glob a 18 rutas y encontró una; aquí **ninguna ampliación
+del glob habría encontrado `APACHE_LICENSETEXT.md`**, porque el nombre no pertenece a la
+familia. 🔴 **Un glob tiene techo; el README tiene la respuesta.**
+
+⚠️ **Y ni siquiera esa ruta trae el texto canónico:** 749 B frente a los 11.356–11.357 B
+de un Apache-2.0 completo. **Es una cabecera de concesión de la ASF, no la licencia.**
+La concesión es real y el texto no está: **dos hechos distintos, publicados por separado.**
+
+### 🔴 Segunda discrepancia API↔fichero, en la misma dirección que TODAS las anteriores
+
+`opencrvs/opencrvs-core`: **la API dice `NOASSERTION`; el fichero dice Mozilla Public
+License 2.0**, 18.493 B. El canónico de MPL-2.0 mide **16.724 B** (medido tres veces en
+este mismo pase: `mosip/mosip`, `mosip/esignet`, `Grid2op/grid2op`). Sobran **1.769 B**.
+
+🥇 **Esto REPRODUCE sobre un instrumento NUEVO la causa que el `pase 61` aisló para el
+`NOASSERTION`: no es la grafía del fichero ni la retención de derechos, sino la MERA
+PRESENCIA de cualquier cosa alrededor del texto canónico.** El `pase 61` lo probó sobre
+MIT y GPL-3.0; aquí se cumple sobre **MPL-2.0**. `openMF/mifosX-PGS_v2` da el caso
+simétrico: **192 B**, es decir el texto canónico AUSENTE y sólo el encabezado — y la API
+también lo deja en `NOASSERTION`. **Sobrar y faltar producen el mismo veredicto de API.**
+
+**Tasa de discrepancia de este pase: 2 de 29 artefactos leídos en bytes = 6,9 %.**
+📌 Es el **SEGUNDO dato de la flota** para la nominación nº 3 de `automotive` («adoptar la
+puerta 8 de `P666` en otra industria y publicar la tasa»): `automotive` midió **21,4 %**
+sobre 14 repos, `energy` mide **6,9 %** sobre 29. **Con n=2 la tasa no es una tasa, pero
+la DIRECCIÓN es 5 de 5: el error siempre sub-reporta.**
+
+### 🥇 Un digest identifica organización sólo si es raro — y UN BYTE lo rompe
+
+Nominación nº 7 del `pase 63`, pagada con dos medidas nuevas y opuestas:
+
+- **`c5accbbd8546` (11.356 B)** aparece en `aries-framework-go` **y** `trustbloc/vcs`:
+  **misma estirpe** (TrustBloc/SecureKey). ✅ El digest SÍ predice organización.
+- 🔴 **Pero `assetlife-project/assetlife` mide TAMBIÉN 11.356 B con digest
+  `43070e2d4e53`** — y `ecmwf/*`, ya en este corpus, también. **El TAMAÑO no identifica.**
+- 🔴 **Y `energnn/energnn` mide 16.725 B — UN BYTE más que el MPL canónico de 16.724 B —
+  con un digest COMPLETAMENTE distinto (`86cf9656479f` vs `4b89d4518bd1`).**
+
+📌 **`64-L4`: un salto de línea final convierte una licencia idéntica en dos digests
+distintos, y un tamaño compartido cubre al menos dos textos distintos. El digest
+SOBRE-discrimina y el tamaño INFRA-discrimina: hacen falta los dos, y aun así sólo
+concluyen cuando el digest es RARO.** `4b89d4518bd1`, con tres organizaciones sin relación
+en este solo pase (MOSIP, Grid2op), es la plantilla de MPL-2.0 y **no predice nada**.
+
 
 ## Pase 63 (2026-12-18) — puerta nº 36: **los cimientos de la cascada existen y están partidos en dos: la FORMA tiene licencia una sola vez, el PLAN ninguna**
 

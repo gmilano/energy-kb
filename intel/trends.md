@@ -1,12 +1,109 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 📡 Tendencias — energy
 
 > Estado del sector al **2026-11-20**.
+
+## T441 — **UN PASE PUEDE VOLVER AMBIGUA, RETROACTIVAMENTE, LA PROSA CORRECTA DE LOS PASES ANTERIORES**
+
+`C23` dispara **8 veces sobre el corpus histórico**. Las ocho son líneas que escriben
+`liveness`, token de registro ambiguo, en contexto de medida y sin calificarlo — y las ocho **eran correctas
+cuando se escribieron**, porque hasta este pase `liveness` tenía un solo registro en esta
+casa. **Las volvió ambiguas este pase, al introducir el segundo.**
+
+📌 **`64-L11`: una deuda de control puede CREARLA el pase que escribe el control, sin que
+nadie cometiera un error.** Paga la nominación nº 12 del `pase 63` por el lado contrario:
+aquélla decía «corre el control nuevo contra el texto que acabas de escribir, no sólo
+contra el corpus histórico»; ésta añade que **el texto nuevo puede DESCALIFICAR el corpus
+histórico**, y que entonces lo que hay que publicar no es una corrección sino **la fecha
+desde la cual el token tiene dos sentidos**.
+
+
+## T440 — **EL RIESGO DE COLISIÓN DE REGISTRO NO ES UNIFORME: CRECE CUANDO EL DOMINIO DEL PLANO SE SOLAPA CON EL METALENGUAJE DEL INSTRUMENTO**
+
+Cinco instancias de la especie **en un solo pase**, frente a dos en toda la historia
+previa de esta KB (`matriz`, `float`):
+
+| # | Token | Registro de esta casa | Registro del plano |
+|---|---|---|---|
+| `#413` | `liveness` | «el nombre resuelve por `ls-remote`» (41 líneas) | prueba de vida biométrica |
+| `#414` | `licen[cs]e` | la concesión del artefacto | **permiso de conducir** (lo que el artefacto lee) |
+| `#415` | `badge` / `insignia` | distintivo de shields.io en un README | **la insignia de identificación de North America** |
+| `#408` | `agent` | el nombre del fichero `agents/top.md` | agente bancario / agente de IA |
+| `#407` | `attestation` | — | atestación(suministro) / atestación(TPM) / atestación(IA) |
+
+📌 **`64-L6`: no es mala suerte. Un plano de IDENTIDAD Y PRUEBA habla, por fuerza, el
+mismo idioma con el que un instrumento describe cómo prueba sus propias afirmaciones.**
+Las dos instancias peores (`licen[cs]e` y `badge`) **no afectan al corpus: afectan a la
+SONDA y a la FILA que la sonda escribe.** ⇒ Antes de abrir un plano, medir qué parte de su
+vocabulario es también vocabulario del método. Es el control `C23`.
+
+## T439 — **EL ÚNICO TOKEN DEL PLANO CON IMPLEMENTACIÓN PROPIA ES UN IDENTIFICADOR NACIONAL, Y TIENE UN SOLO REPOSITORIO DE UNA ESTRELLA**
+
+De los identificadores de los cuatro instrumentos —insignia, BVN/NIN, fila de registro
+IBA, certificado AUDI— **sólo el BVN nigeriano tiene código abierto propio**:
+`fsi-sandbox/bvn-verifier-client-app-js`, **MIT** (1.085 B · `578eeb969030`), **1★**,
+`refs=2`. 📌 **La proporción del plano: un deber escrito en cuatro continentes y un cliente
+de verificación de 1★.**
+
+## T438 — **UN GREMIO PUEDE ESTAR REGULADO HASTA EL DÍA DE INACTIVIDAD Y NO TENER UN SOLO REPOSITORIO**
+
+El *business correspondent* indio tiene, desde el **15 dic 2026**, un régimen de dos
+formatos (BC-BO y BC-BT), una definición legal de sub-agente (*persona física contratada
+por un BC jurídico y autorizada por el banco*), un umbral de inactividad de **60 días
+consecutivos sin login ni transacción**, un **portal de registro del gremio (IBA)** y una
+**diligencia debida obligatoria antes de reactivar**.
+
+`business correspondent in:name,description` → **9 repositorios**, los cuatro de cabeza
+con **0★ y sin licencia**, todos cuadros de mando de estudiantes. **0 / 4 on-function.**
+
+📌 **`64-L5`: el nombre de gremio sólo sirve como token de búsqueda cuando el gremio
+escribe código.** La ley de la nominación nº 11 del `pase 63` («buscar el nombre de gremio
+junto a la función») se sostiene en 10 de 11 consultas de este pase **y ésta es su
+excepción, con causa nombrada.**
+
+## T437 — **EL INSTRUMENTO MÁS AUTOMATIZABLE DE LOS CUATRO ES TAMBIÉN EL MÁS ANTIGUO, Y NADIE LO HA IMPLEMENTADO EN ABIERTO**
+
+La Circular 3/2025 de Banxico pide **certificados vigentes** del personal del corresponsal
+registrados en AUDI. Es un requisito de PKI, declarativo, verificable por máquina y con
+plazo fijo (**10 días hábiles**). **Oferta abierta medida que lo implemente: CERO.**
+`AUDI`, `corresponsal bancario` y `Circular 3/2025` no devuelven artefacto alguno.
+
+📌 **Confirma `51-L1` de `automotive` desde el lado contrario y la generaliza:** allí la
+oferta seguía al **formato de cable publicado** y no a la severidad del deber. Aquí el
+deber es **el más mecanizable de los cuatro** y la oferta sigue siendo cero, porque **lo
+que falta no es el formato: es que el obligado sea un desarrollador.** El obligado de
+Banxico es un banco que rellena un formulario, no un equipo que publica un SDK.
+⇒ **`64-L10`: la mecanizabilidad del deber NO predice la oferta abierta. Lo que la
+predice es si el obligado escribe software como parte de su oficio.**
+
+## T436 — **LAS CUATRO REGIONES EXIGEN LA MISMA PRUEBA SOBRE CUATRO OBJETOS DISTINTOS, Y EL ÚNICO QUE ESCRIBE UN REGULADOR ENERGÉTICO ES EL MENOS COMPROBABLE POR MÁQUINA**
+
+El deber de probar que el sub-agente existe y es quien dice ser se cumple, en las cuatro
+regiones, **presentando cosas de naturaleza incompatible**:
+
+| Región | Objeto de la prueba | Instrumento | Quién la comprueba |
+|---|---|---|---|
+| **North America** | 🪪 **UNA INSIGNIA FÍSICA EN EL CUERPO**, con fotografía y nombre completo | 52 Pa. Code § 111.9; COMAR 20.59.10.06 (gas); **COMAR 20.62.05.19 (solar comunitaria)**; guía de la NY PSC | 🔴 **El cliente, en la puerta de su casa** |
+| **EMEA** | 🔢 **UN IDENTIFICADOR NACIONAL + UNA COMPROBACIÓN NEGATIVA** (BVN y NIN; BVN no señalada; sin préstamo moroso 12 meses; sin felonía) | Guías CBN de 2025 para la operación de banca de agentes; exclusividad desde **1 abr 2026** | El principal, por *Know Your Agent* |
+| **APAC** | 🗂️ **UNA FILA EN UN REGISTRO CENTRAL** + autorización del banco | Directrices RBI de BC, **emitidas el 15 dic 2026**, vigentes **1 abr 2027**; portal **IBA BC registry**; portal **CISBI** | El banco, y el registro del gremio |
+| **LATAM** | 🔐 **UN PADRÓN DE PERSONAL CON CERTIFICADOS VIGENTES, PRESENTADO POR ADELANTADO** | **Circular 3/2025 de Banxico**, sistema **AUDI**: nombres, claves, RFC, firmas autógrafas y **certificados vigentes**, con **≥ 10 días hábiles** de antelación | El banco central, antes del hecho |
+
+🥇🥇🥇 **La relación es INVERSA y es el hallazgo del pase: la única región donde escribe el
+regulador ENERGÉTICO (North America, derecho de marketing minorista de electricidad y gas)
+exige el objeto MENOS comprobable por máquina —un trozo de plástico mirado por un
+particular—, mientras la región cuyo instrumento es puramente bancario (LATAM) exige el
+MÁS comprobable: certificados criptográficos vigentes, depositados diez días antes.**
+
+📌 Es el `T435` del `pase 63` subido un escalón: allí las cuatro regiones usaban **cuatro
+verbos** sobre el mismo objeto; aquí usan **el mismo verbo sobre cuatro objetos**. ⇒ Un
+`AgentCredential` con campo `photo` es correcto en Pensilvania e **inútil** en México,
+donde lo que se presenta es una cadena de certificación; y un `x509` vigente es la prueba
+en México e **irrelevante** en la puerta de una casa de Pittsburgh.
 
 ## T435 — **LAS CUATRO REGIONES ESCRIBEN SOBRE EL MISMO OBJETO CON CUATRO VERBOS DISTINTOS, Y NINGUNA ESCRIBE UN NÚMERO**
 

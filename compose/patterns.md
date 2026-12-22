@@ -1,13 +1,114 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🧩 Patrones de composición — Energy
 
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
+
+## Recetas del pase 64 (2026-12-22) — la puerta nº 37: **la prueba del sub-agente es un ADAPTADOR POR REGIÓN sobre un núcleo único, porque el objeto de la prueba cambia y el acto no**
+
+El `pase 63` dejó la regla: *«si el regulador mueve un NÚMERO, un modelo parametrizado
+sirve a todas las jurisdicciones; si mueve un SIGNIFICADO, ninguno sirve a ninguna.»*
+Esta puerta mueve **las dos cosas a la vez**, y por eso tiene **dos recetas y no una**:
+el **acto** (comprobar, fechar, caducar) es un número y se parametriza; el **objeto**
+(insignia, identificador, fila de registro, certificado) es un significado y se adapta.
+
+## Receta 248 — El **reloj de latencia del agente** (`agent-dormancy-clock`)
+
+**Qué resuelve.** El único requisito del plano que es un NÚMERO y es idéntico en forma
+para las cuatro regiones: declarar inactivo a un sub-agente tras *N* días sin login ni
+transacción, y exigir diligencia debida antes de reactivarlo.
+
+**Cifra dura, medida:** **60 días consecutivos** sin login ni transacción financiera ni
+no financiera (directrices RBI de BC, emitidas **15 dic 2026**, vigentes **1 abr 2027**).
+Es la **única cifra** que alguna de las cuatro regiones pone sobre este deber.
+
+**Cableado concreto:**
+
+1. **Sustrato de padrón:** [`apache/fineract`](https://github.com/apache/fineract)
+   (**Apache-2.0**, licencia en `APACHE_LICENSETEXT.md`). La jerarquía de oficinas y el
+   *teller* ya modelan principal → agente → sub-agente. **No se añade tabla: se añade
+   `last_activity_at` al empleado de oficina.**
+2. **Reloj:** `p64-agent-attestation/agent_attestation.py` parametriza *N*; `N=60` es
+   India, `N=∞` es Nigeria y Pensilvania (**no tienen umbral: se declara explícitamente,
+   no se asume 60**).
+3. **Señal de actividad:** el login del
+   [`openMF/mifos-x-field-officer-app`](https://github.com/openMF/mifos-x-field-officer-app)
+   (**MPL-2.0**, fichero `LICENCE`) **ya es** el evento que RBI define como «login». No
+   hay que instrumentar nada nuevo: hay que **no descartar el que existe**.
+4. **Reactivación:** gancho obligatorio a la Receta 249 antes de volver a poner
+   `active = true`. 🔴 **La inactividad NO es cierre** (medido): un padrón que borre la
+   fila al expirar el reloj implementa mal el deber.
+
+🔴 **Lo que esta receta NO hace:** no decide si el agente es quien dice ser. Sólo decide
+si **sigue estando**. Son dos deberes y el `pase 63` ya avisó de confundirlos.
+
+## Receta 249 — El **adaptador de prueba por región** (`agent-proof-adapter`)
+
+**Qué resuelve.** Que el objeto de la prueba es incompatible entre regiones (`T436`) y
+sin embargo el acto —emitir, presentar, verificar, caducar— es el mismo.
+
+**Interfaz única, cuatro implementaciones.** `verify(agent, jurisdiction) -> Proof`:
+
+| Jurisdicción | Implementación | Repos concretos |
+|---|---|---|
+| **North America** | `BadgeProof{photo, full_name, supplier, phone}` — 🔴 **verificación HUMANA, no criptográfica**: lo único que el software puede hacer es EMITIRLA y registrar que se emitió | [`credo-ts`](https://github.com/digital-credential-frameworks/credo-ts) (Apache-2.0) sólo como emisor + almacén de la foto |
+| **EMEA** | `NationalIdProof{bvn, nin}` + **comprobación NEGATIVA** | [`fsi-sandbox/bvn-verifier-client-app-js`](https://github.com/fsi-sandbox/bvn-verifier-client-app-js) (**MIT**, 1.085 B) para el BVN; [`arnavanuj/kyc-adverse-agent`](https://github.com/arnavanuj/kyc-adverse-agent) (**MIT**) para medios adversos |
+| **APAC** | `RegistryRowProof{iba_id, bank_authorisation, last_activity}` | [`apache/fineract`](https://github.com/apache/fineract) como padrón + Receta 248. 🔴 **El portal IBA no tiene API pública medida: `G64-3`** |
+| **LATAM** | `CertificateRosterProof{rfc, cert_chain, filed_at}` con **≥ 10 días hábiles** de antelación | [`askar`](https://github.com/digital-credential-frameworks/askar) (Apache-2.0) para custodia de clave; 🔴 **cero oferta que hable AUDI: `G64-4`** |
+
+**La pieza que hace que esto no sea reescritura:** las cuatro implementaciones emiten la
+misma credencial verificable con
+[`credo-ts`](https://github.com/digital-credential-frameworks/credo-ts) y, donde hace
+falta divulgación selectiva —probar «soy sub-agente autorizado» sin abrir el expediente—,
+[`anoncreds/anoncreds-rs`](https://github.com/anoncreds/anoncreds-rs) (Apache-2.0).
+**Toda la pila es Apache-2.0 o MPL-2.0: embarcable en los términos de esta KB.**
+
+🔴 **Advertencia de licencia, por fila:** la pila del sustrato es limpia; **3 de los 13
+agentes del plano no tienen fichero de licencia**, incluido el de 824★. **No entra ninguno
+de los tres en esta receta.**
+
+## Receta 250 — **Re-apuntar `BulkRegistration` al padrón de agentes** (`agent-roster-repoint`)
+
+**Qué resuelve.** El hallazgo de `verticals/solutions.md`: la plataforma del sector **ya
+tiene** un subsistema de documento de identidad y está enchufado al **cliente**.
+
+**Medida que la justifica:** en `EnAccess/micropowermanager` (**MIT**, 1.075 B
+`faa4d3a57182`), `agent` = 358 y `agent kyc` = **0**. Las dos mitades nunca se tocan.
+
+**Cableado:**
+
+1. El plugin `BulkRegistration` ya acepta una columna de documento de identidad
+   (verificado: existe el fixture
+   `src/backend/app/Plugins/BulkRegistration/Test/Feature/test-files/test.csv`).
+2. Se instancia un **segundo** destino del mismo plugin cuyo sujeto es el **agente**, no
+   el cliente — misma validación, otro padrón.
+3. El campo de documento se resuelve por región con la Receta 249.
+4. El reloj de la Receta 248 cuelga del login del agente, que la plataforma ya registra.
+
+🥇 **Es integración y no reescritura, y es la cuarta puerta consecutiva en que esta
+plataforma lo permite.** ⚠️ **Pero el fixture es UN fichero de test**: que el plugin
+acepte la columna **no prueba que la valide**. `G64-5`: no se leyó el validador.
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 64)
+
+- 🔴 **No proponer un `AgentCredential` con `photo` como esquema único.** Es la prueba de
+  North America y es **inútil** en México, donde se presenta una cadena de certificación.
+- 🔴 **No proponer los cuatro agentes de identidad de IA** (`agntcy/identity`,
+  `attestix`, `nit-sdk`, `recommend-agentic-trust-layer`) para este deber. Son reales,
+  vivos y Apache/MIT, y **el «agente» cuya identidad acreditan es un proceso**, no una
+  persona con un POS. Es el `#408` del censo de ruido.
+- 🔴 **No proponer `FaceOnLive/IDV-Agent`** pese a sus 824★: sin fichero de licencia y con
+  el código completo tras *«on approval»* en repositorio privado.
+- 🔴 **No proponer `gridsingularity/gsy-e`** en una entrega de cliente: **AGPL-3.0**
+  (34.522 B · `4df3c306ddda`), medido en este pase.
+- 🔴 **No prometer verificación automática del padrón indio:** el portal IBA no tiene API
+  pública medida (`G64-3`). Lo que se puede prometer es **mantener la fila y el reloj**.
+
 
 ## Recetas del pase 63 (2026-12-18) — la puerta nº 36: **la forma de la cascada es un PARÁMETRO, y por eso un solo núcleo sirve a las cuatro regiones**
 

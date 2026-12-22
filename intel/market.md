@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -9,6 +9,199 @@ updated: 2026-12-18
 > Key players, market map y oportunidades **por región**.
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
+
+## 🗂️ Qué cambió el 2026-12-22 — pase 64 (el plano del **DEBER DE PROBAR QUE EL SUB-AGENTE EXISTE Y ES QUIEN DICE SER**: la **puerta nº 37**, la segunda de las 37 en que **las cuatro regiones tienen instrumento y ninguna queda vacía** — y la primera en que **las cuatro exigen EL MISMO ACTO SOBRE CUATRO OBJETOS INCOMPATIBLES**, de modo que la única región donde escribe el regulador ENERGÉTICO es también la que exige el objeto MENOS comprobable por máquina)
+
+**Sobre sellado:** `compose/predictions_pase64.md`, **8.625 B**, `sha256_12 5c03a4958115`,
+**2026-12-22T13:36:26Z**, antes de la primera `WebSearch` y del primer `gh api search/*`.
+
+### 🥇 El censo de virginidad se corrió ANTES DE SELLAR, contra el árbol ANTERIOR A LA NOMINACIÓN, por SHA — y la primera corrida estaba ROTA
+
+Árbol pre-nominación **`3a0aa76`** (`pase 62`); la nominación la escribió el `pase 63`
+(**`d8285e2`**). **7 de 18 tokens vírgenes en los dos árboles; 8 de 18 los introdujo la
+propia nominación; 3 de 18 NO eran vírgenes** (`exclusividad` 7, `due diligence` 9, y
+`liveness` 41, las 41 en el registro liveness(repo)).
+
+🔴 **La primera corrida usó `git grep -rwoiF --include='*.md'` y devolvió 20 ceros de 20**,
+incluido `exclusividad`, que el `pase 63` había escrito once veces. **Causa: `--include` es
+opción de `grep(1)` y NO de `git grep`, que toma *pathspec* (`-- '*.md'`).** La sonda no
+falló ruidosamente: **devolvió un cero limpio y uniforme, que es exactamente el resultado
+que un plano virgen debe dar.** ⇒ **`64-L0`: un censo de virginidad no tiene control
+negativo natural —todo cero es su resultado esperado— y por eso necesita un CONTROL
+POSITIVO OBLIGATORIO.** El usado: `micropowermanager` → **110**.
+
+### 🥇🥇🥇 Titular 1 — EL MISMO VERBO SOBRE CUATRO OBJETOS, Y LA INVERSIÓN QUE IMPORTA
+
+`T436` lo desarrolla. **North America** pide una **insignia física con fotografía**
+(52 Pa. Code § 111.9; COMAR 20.59.10.06; **COMAR 20.62.05.19**, solar comunitaria; guía de
+la NY PSC), comprobada **por el cliente en la puerta de su casa**. **EMEA** pide un
+**identificador nacional más una comprobación negativa** (BVN + NIN, BVN no señalada, sin
+préstamo moroso en 12 meses, sin felonía; *Know Your Agent*; exclusividad agente↔principal
+desde el **1 abr 2026**). **APAC** pide una **fila en un registro central** (directrices
+RBI de BC **emitidas el 15 dic 2026**, vigentes **1 abr 2027**; portal **IBA BC registry**;
+**CISBI**; inactividad a los **60 días**; diligencia debida antes de reactivar).
+**LATAM** pide un **padrón de personal con certificados vigentes presentado por
+adelantado** (**Circular 3/2025** de Banxico, sistema **AUDI**; claves, RFC, firmas
+autógrafas y certificados; **≥ 10 días hábiles** de antelación).
+
+🥇🥇 **La única región donde el deber lo escribe un regulador ENERGÉTICO exige el objeto
+MENOS automatizable de los cuatro; la región cuyo instrumento es puramente bancario exige
+el MÁS automatizable.** ⇒ Un `AgentCredential` con `photo` es correcto en Pensilvania e
+inútil en México; un `x509` vigente es la prueba en México e irrelevante en Pittsburgh.
+
+### 🥇🥇🥇 Titular 2 — LA MECANIZABILIDAD DEL DEBER NO PREDICE LA OFERTA ABIERTA
+
+El instrumento de LATAM es PKI pura, declarativa y con plazo fijo: **el más mecanizable de
+los cuatro**. Oferta abierta que lo implemente: **CERO** (`AUDI`, `corresponsal bancario`,
+`Circular 3/2025` → 0 artefactos). ⇒ **`64-L10`: lo que predice la oferta no es si el
+deber se puede mecanizar, sino si EL OBLIGADO ESCRIBE SOFTWARE COMO PARTE DE SU OFICIO.**
+El obligado de Banxico es un banco que rellena un formulario. **Esto FALSIFICA, sobre un
+plano nuevo, la nominación nº 2 de `automotive` tal como estaba planteada** («buscar un
+plano con formato publicado y oferta cero»): aquí no hace falta el formato — basta con que
+el obligado no sea desarrollador.
+
+### 🥇🥇🥇 Titular 3 — UNA ENUMERACIÓN DE 45 RUTAS DECLARÓ SIN LICENCIA A UN PROYECTO DE LA ASF
+
+`apache/fineract`, **2.748★**, guarda su concesión en **`APACHE_LICENSETEXT.md`** (749 B ·
+`1420334db7dc`). **45 sondas de ruta × rama devolvieron 404**, y 12 nombres más también.
+**Lo resolvió el README**, que nombra y enlaza la ruta. ⇒ **`64-L3`: cuando la enumeración
+de rutas agota, la siguiente sonda NO es otra ruta — es el README, que NOMBRA la ruta.**
+Cierra por el otro extremo la lección `51-L5` de `automotive`: **un glob tiene techo.**
+
+**Tasa de discrepancia API↔fichero: 2 de 29 = 6,9 %** (`opencrvs/opencrvs-core`
+NOASSERTION→MPL-2.0 por fichero; `openMF/mifosX-PGS_v2` talón de 192 B). **Segundo dato de
+la flota** tras el 21,4 % de `automotive`. 🔴 **Dirección: 5 de 5 errores sub-reportan.**
+
+### 🥇🥇 Titular 4 — LA FAMILIA DE LICENCIA ES PROPIEDAD DE LA CAPA, NO DEL PLANO
+
+**Sustrato (13):** Apache-2.0 **6** · MPL-2.0 **4** · MIT 2 · sin fichero **0**.
+**Capa agéntica (13):** MIT **7** · Apache-2.0 3 · sin fichero **3** · MPL-2.0 0.
+📌 **El mismo plano, la misma semana, familias opuestas.** `P3` **acertada para el
+sustrato y refutada para la capa agéntica**: un consorcio escribe la credencial, una
+persona escribe el agente que la pide.
+
+### 📊 Regiones — las cuatro cierran con instrumento nombrado
+
+**NA** 🟢 instrumento vigente y citado al artículo; ⚠️ **sólo 4 estados medidos** (PA, MD,
+NY, DE) de 50, y la insignia de **Maryland para solar comunitaria** —`COMAR 20.62.05.19`,
+**virgen en este corpus: `COMAR` valía 0**— es la única pieza del plano escrita para un
+producto explícitamente energético. **EMEA** 🟢 cierra **por África (Nigeria)** y no por la
+UE: la figura del agente bancario es marginal en la UE, donde el equivalente se resuelve
+por externalización prudencial. ⚠️ Kenia no medida. **APAC** 🟢 el régimen más detallado y
+el único con cifra; ⚠️ **China y Corea del Sur NO ESTABLECIDAS, cuarta recurrencia.**
+**LATAM** 🟢 México por Banxico; ⚠️ **Brasil leído sólo por fuente secundaria** (Resolución
+CMN 3654/2008 vía tesis de 2013; BCB 519/2025 citada por un blog y **no verificada**).
+
+### 🎯 Marcador del sobre — **7 ACERTADAS · 3 REFUTADAS · 3 PARTIDAS**
+
+| | Predicción | Veredicto |
+|---|---|---|
+| `P1` | ≥ 12 artefactos on-function | ✅ **13** |
+| `P2` | ≤ 2 de cada 10 sin fichero de licencia | 🔴 **REFUTADA: 3 de 13 = 2,31 por 10.** Por **0,31 de repositorio** — y con n=13 **no es una tasa** (`pase 61`) |
+| `P3` | dominante Apache-2.0/MPL-2.0, no MIT | 🟡 **PARTIDA: cierta en el sustrato, falsa en la capa agéntica** |
+| `P4` | ≥ 1 agente real, no del sector energético | ✅ **13, ninguno energético.** 🥇 Primera vez que la prueba del verbo se usa **por adelantado** |
+| `P5` | EMEA cierra por África, no por la UE | ✅ **Exacto** |
+| `P6` | el deber mueve un NÚMERO ⇒ reloj parametrizado sirve a las 4 | 🔴 **REFUTADA: mueve un número (60 d) Y un significado (el objeto).** El reloj sirve a **una** región |
+| `P7` | `attestation` (token de registro ambiguo), el más ruidoso; 10³–10⁴★; 0 on-function en cabeza | 🟡 **PARTIDA: el mecanismo acertado (acepción vecina, 2.256★, 0/4), el superlativo NO** — `identity verification` da 10.825 > 8.927 |
+| `P8` | `agent registry` → registros de agentes de IA | ✅ **3 de 3 en cabeza** |
+| `P9` | `dormancy` → botánica | 🔴 **REFUTADA: Argo CD y un mod de Minecraft** |
+| `P10` | gremio+función gana; `identity verification` ≥10³ y 0 % | ✅ **Las dos mitades** |
+| `P11` | `C23` sobre el token dispara 43; sobre el registro ≤ 5 | 🟡 **PARTIDA: 8, no ≤5** — y el **39** por líneas revela que sellé **43 OCURRENCIAS** y medí **LÍNEAS**. ⇒ **`64-L12`: una cifra sellada sin UNIDAD sellada no es una predicción** |
+| `P12` | `agent` en centenares; tokens de identidad < 10 | ✅ **358; `kyc`=1, `biometric`=0, `attestation`=0, `exclusivity`=0, `agent kyc`=0.** La refutación aparente (`id card`=192) era un **ARTEFACTO DEL CANAL**: 192 coincidencias en **1 fichero de test** |
+| `P13` | **meta:** romperán `P1`/`P2`, y en direcciones OPUESTAS | ✅🥇 **ACERTADA AL DETALLE: `P1` acertada, `P2` refutada.** Primera vez que la meta-predicción de esta casa acierta la pareja exacta |
+
+### ✅ Higiene — la puerta corrigió el texto de este pase, y también a sí misma
+
+`compose/code/p64-agent-attestation/auditoria.sh`, **10 puertas, ejecutada antes del
+commit: VERDE**. Frontmatter 9/9 conformante, vocabulario de región dentro del conjunto
+cerrado, newline final 8/8, **33 de 33 slugs nuevos vivos** por `refs ≥ 1`, control
+inventado `gmilano/repo-inventado-control-p64` **muerto** (`refs = 0`), sobre sellado
+**byte-idéntico al cierre** (`5c03a4958115`, 8.625 B).
+
+🥇🥇 **Lo que la puerta corrigió DEL PROPIO PASE, después de escrito y antes de
+confirmarlo:**
+
+1. **Seis líneas de prosa** en cuatro ficheros, donde `C23` disparó sobre el texto recién
+   escrito. Causa medida: **es un control de LÍNEA sobre prosa ajustada a 90 columnas**, y
+   el calificador caía en la línea siguiente. **Se movió el calificador; no se relajó el
+   control.** Disparos sobre el texto nuevo al cierre: **0**.
+2. 🔴 **El orden interno de la serie `T`.** Las seis tendencias nuevas se escribieron
+   **T436 → T441 ascendente**, y este fichero escribe la serie **DESCENDENTE** (T435, T434,
+   T433…). **La convención se había medido al abrir el pase y aun así se violó al
+   escribir.** La puerta la detectó y el bloque se invirtió a **T441 → T436**.
+3. 🔴 **Dos defectos del propio instrumento:** la poda de identificadores borraba
+   calificadores que viven dentro de comillas invertidas (el recuento **subió de 12 a 23**),
+   y la puerta 7 **se medía a sí misma** porque el corpus ya contiene la cadena que leía.
+
+🔴 **Y la puerta tenía TRES defectos propios, corregidos en la puerta y no en los datos:**
+medía una **fecha de la prosa** en el único fichero cuya serie no lleva fecha (declaró
+`intel/trends.md` en rojo por un invariante equivocado); marcaba como dato las **etiquetas
+de fila** de tablas clave-valor —**los mismos 6 de 6 falsos positivos que `automotive` ya
+había medido**, y la nominación de `automotive` pedía *estrechar el detector en vez de
+re-inspeccionar las mismas filas*, que es lo que se hizo: una etiqueta con **valor** al
+lado queda exenta—; y fijaba una **constante** (`T436`) donde el invariante es un
+**descenso**.
+
+⇒ **`64-L13`: una puerta que corre después de la prosa no sólo caza afirmaciones falsas —
+caza violaciones de convención que el pase había MEDIDO correctamente al abrir y
+desobedecido al escribir.** Medir la convención no basta: hay que **asertarla en código**.
+
+⚠️ **MARCADOR COMO DATO: 0 filas compiladas como dato** con el detector estrecho.
+**Código de terceros NO EJECUTADO, 34º pase:** se leyeron ficheros de licencia y READMEs
+por `raw.githubusercontent.com`; **0 repositorios clonados o ejecutados**.
+
+### 🔴 Huecos declarados de este pase
+
+- **`G64-1`** — Sólo **4 de 50** estados de EE. UU. medidos; la **capa federal** no se leyó.
+- **`G64-2`** — El texto PRIMARIO de las directrices RBI del **15 dic 2026** no se leyó:
+  todo APAC es **fuente secundaria**, y las fuentes **discrepan en el número de párrafo**
+  (42G para cooperativas rurales, 71H para urbanas).
+- **`G64-3`** — El portal **IBA BC registry** no tiene API pública medida.
+- **`G64-4`** — **Cero oferta** que hable **AUDI**; no se buscó en repositorios privados.
+- **`G64-5`** — De `BulkRegistration` se leyó el **fixture**, no el **validador**.
+- **`G64-6`** — **Brasil** sólo por fuente secundaria; **BCB 519/2025 sin verificar**.
+- **`G64-7`** — `opentaps`, único ERP energético del barrido genérico, **sin licencia
+  medida**.
+- **`G64-8`** — **China, Corea del Sur y Kenia** no establecidas para esta puerta.
+- **`G64-9`** — Los 29 artefactos se acreditan vivos por `refs ≥ 1`; **ninguno se ejecutó**.
+- **`G64-10`** — **`#371` y `#372` quedan DUPLICADOS** en el corpus (`pase 57` y
+  `pase 63`). Se documenta y **no se reescribe el histórico**.
+
+### Nominaciones para el `pase 65`
+
+1. 🥇🥇🥇 **`energy` · LA PUERTA Nº 38: el DEBER DE PUBLICAR EL PADRÓN DE AGENTES ANTE EL
+   CLIENTE.** Es el hueco exacto que deja ésta: las cuatro regiones obligan a **probar** la
+   condición de agente ante quien está delante, y **ninguna de las cuatro obliga al
+   principal a publicar una lista consultable** con la que el cliente pueda comprobarlo por
+   su cuenta. Nigeria tiene el dato (padrón del súper-agente), la India tiene el portal
+   (IBA) y **nadie lo abre al cliente.** ⚠️ **Vocabulario a censar con `-w` y CONTRA EL
+   ÁRBOL ANTERIOR A ESTA NOMINACIÓN, por SHA:** `agent directory`, `agent lookup`,
+   `public register`, `padrón público`, `verify my agent`, `agent finder`, `branch
+   locator`, `tenant directory`.
+2. 🥇🥇🥇 **FLOTA · CUANDO LA ENUMERACIÓN DE RUTAS AGOTE, LEER EL README, QUE NOMBRA LA
+   RUTA.** `64-L3`, pagada con un proyecto de 2.748★ de la ASF. **Es la continuación
+   natural de la puerta 8 de `P666` y debería entrar en el glob de todas las industrias.**
+3. 🥇🥇🥇 **FLOTA · SELLAR LA UNIDAD JUNTO CON LA CIFRA.** `64-L12`: sellé «43» y medí
+   «39», y la diferencia entera era *ocurrencias* contra *líneas*. **Una predicción
+   numérica sin unidad no es falsable.**
+4. 🥇🥇 **FLOTA · UN CENSO DE VIRGINIDAD EXIGE CONTROL POSITIVO.** `64-L0`: `--include`
+   en `git grep` dio 20 ceros limpios, que es el resultado esperado de un plano virgen.
+   **Todo cero necesita un token que DEBA salir distinto de cero.**
+5. 🥇🥇 **FLOTA · `search/code` CUENTA COINCIDENCIAS, NO FICHEROS.** `64-L9`: 192 «hits»
+   en **un** fixture. Con el defecto espejo del `pase 63`, **la misma herramienta fabrica
+   presencias y ausencias según se lea el recuento o la lista.**
+6. 🥇🥇 **FLOTA · MEDIR EL SOLAPE ENTRE EL DOMINIO DEL PLANO Y EL METALENGUAJE DEL
+   MÉTODO ANTES DE ABRIR EL PLANO.** `64-L6`: cinco colisiones de registro en un pase
+   frente a dos en toda la historia previa, y las dos peores tocaron a la **sonda**.
+7. 🔵 **FLOTA · UN DIGEST SOBRE-DISCRIMINA Y UN TAMAÑO INFRA-DISCRIMINA.** `64-L4`: un
+   salto de línea parte un digest (16.724 vs 16.725 B); un tamaño (11.356 B) cubre al
+   menos tres textos distintos.
+8. 🔵 **FLOTA · EL NOMBRE DE GREMIO SÓLO SIRVE SI EL GREMIO ESCRIBE CÓDIGO.** `64-L5`:
+   `business correspondent`, regulado hasta el día de inactividad, **9 repos y 0 aciertos**.
+9. 🔵 **`energy` · PAGAR `G64-2` CON EL TEXTO PRIMARIO DEL RBI**, que es barato: el
+   documento existe, tiene fecha (**15 dic 2026**) y resolvería la discrepancia de
+   párrafo entre 42G y 71H.
+
 
 ## 🗂️ Qué cambió el 2026-12-18 — pase 63 (el plano del **DEBER DE REPARTIR LA COMISIÓN EN CASCADA ENTRE SÚPER-AGENTE Y SUB-AGENTE**: la **puerta nº 36**, la primera de las 36 en que **las cuatro regiones tienen instrumento y ninguna queda vacía**, la primera en que **ninguna de las cuatro escribe la aritmética del deber** — y la primera en que **esa ausencia en la ley tiene un reflejo exacto en el código, donde 4 de los 5 artefactos que nombran la forma del plan no tienen licencia**)
 
@@ -3487,6 +3680,34 @@ se confirma medido.
 
 ### North America
 
+#### 🆕 Pase 64 (2026-12-22) — North America · puerta nº 37: **la única región donde el regulador ENERGÉTICO escribe la prueba de identidad del agente — y la prueba es un trozo de plástico mirado por un particular**
+
+**El verbo de la región: EXHIBIR.** Y el objeto es **una insignia física sobre el cuerpo**.
+
+| Instrumento | Estado | Qué exige como PRUEBA del agente |
+|---|---|---|
+| **52 Pa. Code § 111.9** (venta a domicilio, mercado minorista) | 🟢 **Vigente** | 🥇 Insignia emitida por el proveedor, **con FOTOGRAFÍA y NOMBRE COMPLETO**, **exhibida de forma prominente**; prohíbe ropa o accesorios que sugieran una relación inexistente con la distribuidora o con un organismo público |
+| **COMAR 20.59.10.06** (suministro de gas, Maryland) | 🟢 **Vigente** | Insignia exhibida de forma prominente que **identifique con exactitud al proveedor**, con foto y nombre completo |
+| **COMAR 20.62.05.19** (**organizaciones de suscripción de SOLAR COMUNITARIA**) | 🟢 **Vigente** | 🥇🥇 **La ÚNICA pieza del plano escrita para un producto explícitamente ENERGÉTICO Y RENOVABLE.** Mismo deber de exhibición sobre el agente de venta de solar comunitaria. ⚠️ **`COMAR` valía 0 en este corpus: instrumento VIRGEN** |
+| **Guía de la NY PSC** (compra de servicios energéticos) | 🟡 Guía, no reglamento | Insignia **en todo momento**, con nombre, foto, **nombre de la ESCO y teléfono** |
+| **Delaware, tít. 26 § 3001** | 🟢 Vigente (ya en el corpus desde el `pase 63`) | Identificación y **verificación de antecedentes penales** del agente |
+
+🔴 **La inversión que define la puerta:** es la región con el regulador más cercano al
+sector y **la prueba menos comprobable por máquina de las cuatro**. El software sólo puede
+**emitir** la insignia y **registrar que se emitió**; quien la verifica es el cliente en la
+puerta de su casa. ⇒ En la Receta 249, `BadgeProof` es la única de las cuatro
+implementaciones **sin verificador**.
+
+**Oportunidad para Globant:** emisión y ciclo de vida de la insignia (alta, foto,
+caducidad, revocación al cesar el agente) sobre
+[`credo-ts`](https://github.com/digital-credential-frameworks/credo-ts) (Apache-2.0) como
+emisor, con el padrón en [`apache/fineract`](https://github.com/apache/fineract). **El
+entregable que el regulador premia no es la verificación: es la PRUEBA DE EMISIÓN.**
+⚠️ **`G64-1`: 4 de 50 estados medidos; capa federal sin leer.** 🔴 **Y `badge` colisiona
+en este corpus con el distintivo de shields.io (`#415`): escribir la fila exige calificar
+el registro.**
+
+
 #### 🆕 Pase 63 (2026-12-18) — North America · puerta nº 36: **la ÚNICA región de las cuatro donde el regulador ENERGÉTICO escribe sobre el agente — y escribe para APLANAR EL ÁRBOL Y ABOLIR LA COMISIÓN**
 
 **El verbo de la región: APLANAR Y ABOLIR.** Mientras Nigeria constituye la jerarquía y
@@ -5930,6 +6151,37 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 64 (2026-12-22) — EMEA · puerta nº 37: **la región cierra POR ÁFRICA, no por la UE — y es la única de las cuatro que exige una comprobación NEGATIVA**
+
+**El verbo de la región: IDENTIFICAR Y DESCARTAR.** El objeto es **un identificador
+nacional más una lista de exclusiones**.
+
+| Instrumento | Estado | Qué exige como PRUEBA del agente |
+|---|---|---|
+| **Guías del CBN para la operación de banca de agentes (2025)** | 🟢 Emitidas **6 oct 2025**; exclusividad desde **1 abr 2026** | 🥇 **BVN y NIN** del agente individual y de los empleados designados del agente corporativo; **BVN no señalada ni en lista negra**; **sin préstamo moroso en los 12 meses previos**; sin quiebra ni condena por felonía; verificación por el principal mediante ***Know Your Agent* (KYA)** |
+| Exclusividad agente↔principal | 🟢 Desde **1 abr 2026** | Un agente, **un solo principal**; un agente, **una sola red de súper-agente**. El súper-agente sí puede tener varios principales |
+| Umbral de súper-agente | 🟢 Vigente | **≥ 50 agentes** repartidos por las zonas geopolíticas |
+
+🔴 **La UE no cierra esta puerta y se declara, no se omite:** la figura del agente bancario
+como sujeto registrado es **marginal** en la UE, donde el equivalente se resuelve por
+**externalización prudencial** sobre la entidad y no por un padrón de agentes. **Ningún
+instrumento de la UE exige probar la identidad de un sub-agente de energía.** ✅ Esto
+**confirma `P5`**, sellada antes de buscar.
+
+🥇 **Y es la única región con oferta abierta propia sobre su identificador exacto:**
+[`fsi-sandbox/bvn-verifier-client-app-js`](https://github.com/fsi-sandbox/bvn-verifier-client-app-js)
+(**MIT**, 1.085 B · `578eeb969030`, `refs=2`, **1★**) — cliente de verificación de BVN.
+**Un deber escrito en cuatro continentes y un verificador de una estrella.**
+
+**Oportunidad para Globant:** el **único** sitio del plano donde la comprobación negativa
+se puede automatizar de extremo a extremo: BVN/NIN contra el padrón +
+[`arnavanuj/kyc-adverse-agent`](https://github.com/arnavanuj/kyc-adverse-agent) (**MIT**)
+para medios adversos, con la **exclusividad** como invariante de base de datos (un agente,
+un principal) — que es una restricción de unicidad, no un informe.
+⚠️ **Kenia no medida (`G64-8`).** ⚠️ La aplicación efectiva de la exclusividad desde el
+1 abr 2026 **no se confirmó en fuente primaria**.
+
 
 #### 🆕 Pase 63 (2026-12-18) — EMEA · puerta nº 36: **la región donde el deber está PARTIDO EN DOS CAPAS Y EN DOS PAÍSES — el banco central CONSTITUYE el árbol en Nigeria y el regulador energético recibe el ENCARGO de ponerle precio en Sudáfrica**
 
@@ -9037,6 +9289,42 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 64 (2026-12-22) — APAC · puerta nº 37: **el régimen más detallado de los cuatro, el único con CIFRA, y el único cuyo objeto de prueba es UNA FILA EN UN REGISTRO — publicado siete días antes de este pase**
+
+**El verbo de la región: INSCRIBIR Y MANTENER.** El objeto es **una fila viva en un
+registro central**.
+
+| Instrumento | Estado | Qué exige como PRUEBA del agente |
+|---|---|---|
+| **Directrices del RBI sobre *Business Correspondents*** | 🟢 **Emitidas el 15 dic 2026**, vigentes **1 abr 2027** — **7 días antes de este pase** | 🥇 Define al **sub-agente** como *persona física contratada por un BC jurídico y **autorizada por el banco***. Dos formatos: **BC-BO** y **BC-BT** |
+| **Portal IBA BC registry** | 🟢 En uso | 🥇🥇 **El padrón del gremio: el banco reporta ahí a cada operador.** Es el objeto de la prueba |
+| **Portal CISBI** | 🟢 En uso | Si **todos** los operadores de un BC-Banking Outlet quedan inactivos, el banco actualiza también el registro del **punto** |
+| Umbral de inactividad | 🟢 En la norma | 🥇 **60 días consecutivos** sin login y sin transacción financiera **ni no financiera** ⇒ **inactivo** |
+| Reactivación | 🟢 En la norma | **Diligencia debida obligatoria** antes de volver a operar. 🔴 **La inactividad NO es cierre del punto** |
+
+🥇🥇🥇 **Es la única región que pone un NÚMERO sobre este deber, y por eso es la única a la
+que sirve un reloj parametrizado (Receta 248).** Nigeria y Pensilvania **no tienen
+umbral**, y eso se declara explícitamente en la receta en vez de asumir 60.
+
+🔴 **Y aquí la nominación heredada queda REFUTADA EN SU PREMISA, medida antes de usarse:**
+el `pase 63` la escribió diciendo que *«nadie publicó cómo se comprueba»*. **La India SÍ
+lo publicó** — un portal de registro, un umbral en días y una diligencia debida nombrada.
+📌 **La nominación acertó el PLANO y se equivocó en el HUECO**, y es la segunda vez en tres
+pases que medir la nominación antes de usarla cambia lo que el pase busca.
+
+⚠️ **`G64-2`, el hueco más caro del pase:** el **texto primario** del RBI **no se leyó**;
+todo lo de arriba es **fuente secundaria**, y las fuentes **discrepan en el número de
+párrafo** (42G para cooperativas rurales, 71H para urbanas). **La cifra de 60 días es
+consistente en todas las fuentes leídas; la referencia de párrafo NO.**
+⚠️ **China y Corea del Sur NO ESTABLECIDAS — cuarta recurrencia en esta KB.**
+
+**Oportunidad para Globant:** el padrón y su reloj. `apache/fineract` (**Apache-2.0**) ya
+modela la jerarquía; lo que falta es `last_activity_at` sobre el operador y el gancho de
+diligencia debida antes de reactivar. 🔴 **No prometer verificación automática contra el
+portal IBA: no tiene API pública medida (`G64-3`).** Lo prometible es **mantener la fila y
+el reloj**, que es exactamente lo que la norma obliga al banco a hacer.
+
+
 #### 🆕 Pase 63 (2026-12-18) — APAC · puerta nº 36: **la ÚNICA región donde el REPARTO ENTRE PRINCIPAL Y SUB-AGENTE está nombrado como objeto de regulación — y aun así no hay cifra, porque lo que se regula es QUIÉN LO REVISA**
 
 **El verbo de la región: ORDENAR QUE EL REPARTO SE REVISE.**
@@ -12040,6 +12328,41 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 64 (2026-12-22) — LATAM · puerta nº 37: **el objeto de prueba MÁS automatizable de las cuatro regiones — certificados criptográficos vigentes, depositados diez días antes — y CERO oferta abierta que lo implemente**
+
+**El verbo de la región: DEPOSITAR POR ADELANTADO.** El objeto es **un padrón de personal
+con credenciales vigentes**.
+
+| Instrumento | Estado | Qué exige como PRUEBA del agente |
+|---|---|---|
+| **Circular 3/2025, Banco de México** — sistema **AUDI** | 🟢 Vigente | 🥇🥇 Registrar en AUDI, del **personal del corresponsal**: nombres, **claves y contraseñas**, **RFC**, correo, **firmas autógrafas** y **certificados vigentes** — y notificar el listado con **≥ 10 días hábiles** de antelación |
+| **CNBV**, operación en corresponsales | 🟢 Vigente | Para retiro y consulta de saldo, el **cliente** acredita identidad con **dos** elementos (tarjeta con chip, NIP…). ⚠️ Obliga sobre el CLIENTE, no sobre el agente |
+| Biometría facial (CNBV/DOF) | 🟡 **Vigente con alcance limitado** | Coincidencia **≥ 90 %** contra registros del INE, **por ahora sólo en apps móviles de las instituciones** ⇒ **no alcanza al corresponsal físico** |
+| **Brasil** — Resolución CMN 3654/2008 y ss. | ⚠️ **Sólo fuente secundaria** | Registro del corresponsal en el sistema de información del Banco Central. **BCB 519/2025 citada por un blog y NO verificada (`G64-6`)** |
+
+🥇🥇🥇 **El titular de la región y uno de los tres del pase:** este es el **único de los
+cuatro objetos de prueba que una máquina puede verificar sola** —una cadena de
+certificación tiene validez comprobable y fecha de caducidad—, y la oferta abierta que lo
+implemente es **CERO**: `AUDI`, `corresponsal bancario` y `Circular 3/2025` no devuelven un
+solo artefacto. ⇒ **`64-L10`: la mecanizabilidad del deber NO predice la oferta abierta;
+lo que la predice es si EL OBLIGADO ESCRIBE SOFTWARE COMO PARTE DE SU OFICIO.** El obligado
+de Banxico es un banco que rellena un formulario con diez días de antelación.
+
+🔴 **Y el deber mexicano reparte su peso al revés que los otros tres:** sobre el **agente**
+pone un trámite de padrón, y la verificación **biométrica fuerte** la pone sobre el
+**cliente** — y encima limitada a las apps móviles, es decir **fuera del corresponsal
+físico**, que es justo donde está el agente de esta puerta.
+
+**Oportunidad para Globant:** es el hueco más limpio de los cuatro y el más barato de
+entrar: un **expedidor y custodio del padrón AUDI** —alta, vigencia, caducidad y aviso de
+los diez días hábiles— sobre
+[`askar`](https://github.com/digital-credential-frameworks/askar) (**Apache-2.0**) para la
+custodia de clave y
+[`credo-ts`](https://github.com/digital-credential-frameworks/credo-ts) (**Apache-2.0**)
+para el ciclo de vida de la credencial. **No compite con nadie: no hay nadie.**
+⚠️ No se buscó en repositorios privados ni en proveedores comerciales mexicanos (`G64-4`).
+
 
 #### 🆕 Pase 63 (2026-12-18) — LATAM · puerta nº 36: **la región NOMBRA al intermediario y le pone contrato mercantil — y es la única donde la responsabilidad NO sube por el árbol sino que se queda abajo, en el banco**
 

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🎯 Agentes AI — energy
@@ -10,6 +10,76 @@ updated: 2026-12-18
 > Toda fila verificada contra la GitHub REST API (`search/repositories`, campos `license.spdx_id`,
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
+
+## Pase 64 (2026-12-22) — puerta nº 37: **el plano con MÁS agentes de las siete últimas puertas, y el más estrellado de todos no se puede embarcar**
+
+**Plano:** el **DEBER DE PROBAR QUE EL SUB-AGENTE EXISTE Y ES QUIEN DICE SER**
+(nominación nº 1 del `pase 63`). **Sobre sellado** antes de la primera búsqueda:
+`compose/predictions_pase64.md`, 8.625 B, `sha256_12 5c03a4958115`, 2026-12-22T13:36:26Z.
+
+**Toda fila de abajo:** liveness(repo) por **`git ls-remote`, discriminador `refs ≥ 1`**
+(no por `rc`: ver el defecto propio al pie). Licencia por **lectura en BYTES** del fichero
+sobre `raw.githubusercontent.com`, con **enumeración de 15 rutas × 3 ramas**; se publican
+tamaño y `sha256_12`. 🔴 **`curl -sI` sobre `github.com` devuelve 403 para los nombres
+reales Y para el control inventado — ciego, 4º pase consecutivo**: el paso de verificación
+del prompt de la flota fue **SUSTITUIDO, no ejecutado**.
+
+### Los 13 agentes on-function de la puerta nº 37
+
+| Agente | Repo | Licencia (bytes) | ★ | Qué hace, y en qué REGISTRO |
+|---|---|---|---|---|
+| IDV-Agent | [FaceOnLive/IDV-Agent](https://github.com/FaceOnLive/IDV-Agent) | 🔴 **SIN FICHERO** (15 sondas reales: `refs=1`, una sola rama) | **824** | Verificación de identidad extremo a extremo: lee documento, MRZ y código de barras. **El más estrellado del plano y el único inembarcable** |
+| attestix | [VibeTensor/attestix](https://github.com/VibeTensor/attestix) | **Apache-2.0** (10.765 B · `0f8602aa5203`) | 608 | Atestación(IA) de identidad y procedencia para agentes autónomos |
+| identity (AGNTCY) | [agntcy/identity](https://github.com/agntcy/identity) | **Apache-2.0** (11.373 B · `17e8e31c4643`) | 112 | 🔴 **OTRO REGISTRO:** identidad de **agente de IA**, no de agente bancario. Cabecera de tres consultas distintas de este pase |
+| nit-sdk | [newtype-ai/nit-sdk](https://github.com/newtype-ai/nit-sdk) | **MIT** (1.079 B · `54d493c6c466`) | 70 | SDK de identidad y confianza para agentes(IA) |
+| recommend-agentic-trust-layer | [recommend-dev/recommend-agentic-trust-layer](https://github.com/recommend-dev/recommend-agentic-trust-layer) | **MIT** (1.084 B · `3fcc7f4ea2c6`) | 26 | Capa de confianza y verificación entre agentes(IA) |
+| kakunin-sdk | [kakunin-ai/kakunin-sdk-typescript](https://github.com/kakunin-ai/kakunin-sdk-typescript) | **Apache-2.0** (11.357 B · `58d1e17ffe51`) | 15 | SDK de verificación de identidad (*kakunin* = «verificación» en japonés) |
+| kyc-adverse-agent | [arnavanuj/kyc-adverse-agent](https://github.com/arnavanuj/kyc-adverse-agent) | **MIT** (1.065 B · `7a46141733d4`) | 2 | 🥇 Agente de **adverse media** sobre un sujeto KYC — el único del plano que hace la comprobación NEGATIVA que pide Nigeria (BVN no señalada, sin felonía) |
+| LLM-KYC-Automation-Agent | [alvarozampieri/LLM-KYC-Automotation-Agent](https://github.com/alvarozampieri/LLM-KYC-Automotation-Agent) | **MIT** (1.070 B · `a5a4e2fe427b`) | 1 | Automatiza el expediente KYC con LLM. ⚠️ El nombre del repo trae «Automotation», errata del autor: **la URL exige la errata** |
+| KYC-Automation-Agent | [ShivamGuj/KYC-Automation-Agent](https://github.com/ShivamGuj/KYC-Automation-Agent) | **MIT** (1.076 B · `9e4f3c909a40`) | 0 | Flujo agéntico de alta KYC |
+| conversational-ai-for-banking-kyc | [voice-agent-ai/conversational-ai-for-banking-kyc](https://github.com/voice-agent-ai/conversational-ai-for-banking-kyc) | **MIT** (1.074 B · `a0b01918372e`) | 0 | 🥇 KYC **por voz** — la única modalidad del plano que funciona sin que el sub-agente tenga pantalla |
+| fsi-agentic-wealth-transfer | [JamieMagee/fsi-agentic-wealth-transfer](https://github.com/JamieMagee/fsi-agentic-wealth-transfer) | **MIT** (1.065 B · `6bdb1abb10f3`) | 0 | Flujo agéntico de servicios financieros con verificación de parte |
+| banking-kyc-agent | [ravimshetty/banking-kyc-agent](https://github.com/ravimshetty/banking-kyc-agent) | 🔴 **SIN FICHERO** (15 sondas, `refs=1`) | 0 | Agente KYC bancario. Cabecera de la consulta más precisa del pase |
+| kyc-onboarding-agent | [Mxjoshi/kyc-onboarding-agent](https://github.com/Mxjoshi/kyc-onboarding-agent) | 🔴 **SIN FICHERO** (15 sondas, `refs=1`) | 0 | Alta de cliente con verificación documental |
+
+**13 de 13 vivos** (`refs ≥ 1`); control inventado `gmilano/repo-inventado-control-p64`
+→ **`refs = 0`**.
+
+### 🥇🥇🥇 Titular: la familia de licencia no es propiedad del PLANO sino de la CAPA
+
+**`P3` se sella diciendo «la licencia dominante NO será MIT sino Apache-2.0 o MPL-2.0,
+porque la cuenca es de consorcio».** Medido, se parte limpiamente en dos:
+
+| Capa | Apache-2.0 | MPL-2.0 | MIT | Sin fichero |
+|---|---|---|---|---|
+| **Sustrato** (`repos/foundations.md`, 13 artefactos) | **6** | **4** | 2 | 0 |
+| **Capa agéntica** (los 13 de arriba) | 3 | 0 | **7** | **3** |
+
+📌 **`64-L1`: el sustrato se publica bajo licencia de CONSORCIO y la capa agéntica bajo
+licencia de AUTOR ÚNICO, en el mismo plano y la misma semana.** `P3` queda **ACERTADA
+PARA EL SUSTRATO Y REFUTADA PARA LA CAPA AGÉNTICA**, y lo que predice la familia de
+licencia no es la cuenca del plano: es **a qué ALTURA de la pila está el artefacto**.
+Un consorcio escribe la credencial; una persona escribe el agente que la pide.
+
+### 🔴 El artefacto más estrellado del plano es el único que no se puede embarcar — y su README lo dice en otra palabra
+
+`FaceOnLive/IDV-Agent`, **824★**, no tiene fichero de licencia tras 15 sondas reales. Su
+README ofrece, *«on approval»*, **un repositorio privado** con la solución completa: el
+público es un **embudo comercial**, no una entrega. 🥇🥇 **Y al sondear `licen[cs]e` en
+ese README para resolver la concesión, los aciertos fueron PERMISOS DE CONDUCIR** — los
+documentos que el propio artefacto lee. **La palabra con la que se sonda una licencia es
+el objeto que este plano procesa: la colisión no le tocó al corpus, le tocó a la SONDA.**
+⇒ `C23`, el control nuevo de este pase (`compose/code/p64-agent-attestation/`).
+
+### 🔴 Defecto propio, publicado y no corregido a ciegas
+
+El barrido de liveness imprimió `rc=$?` **después de un pipe a `wc -l`**, de modo que
+`$?` reporta el código de `wc` y **vale 0 siempre, también para el control inventado**.
+La cifra que de verdad discrimina es **`refs`**, y el control inventado la deja en 0.
+⇒ **`64-L2`: un barrido de liveness(repo) que lee `$?` tras un pipe mide el ÚLTIMO mandato de
+la tubería, no la sonda.** Es la cuarta vez que esta KB publica un defecto de su propia
+sonda antes que el resultado que la sonda produjo.
+
 
 ## Pase 63 (2026-12-18) — puerta nº 36: **nadie escribe la aritmética de la cascada en la ley y nadie la licencia en el código — y las dos mitades se encuentran exactamente**
 

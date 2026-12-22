@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -9,6 +9,68 @@ updated: 2026-12-18
 > Plataformas verticales reales y funcionales, customizables con una capa agéntica arriba.
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
+
+## Pase 64 (2026-12-22) — puerta nº 37: **la plataforma del sector YA TIENE un subsistema de documento de identidad, y está enchufado al CLIENTE mientras el deber cuelga del AGENTE**
+
+### 🥇🥇🥇 Titular: no hay que construir el subsistema, hay que RE-APUNTARLO
+
+Censo de tokens sobre `EnAccess/micropowermanager` (**MIT**, 1.075 B · `faa4d3a57182`,
+`refs=35`), con `search/code`:
+
+| Token | `total_count` | Resuelto a FICHEROS | Lectura |
+|---|---|---|---|
+| `agent` | **358** | — | El agente existe y es de primera clase |
+| `id card` | **192** | 🔴 **1 fichero** | `src/backend/app/Plugins/BulkRegistration/Test/Feature/test-files/test.csv` |
+| `national id` | **47** | 🔴 **0 ficheros** | El canal da recuento y **lista vacía** |
+| `inactive` | 30 | — | Hay noción de inactividad… del **medidor**, no del agente |
+| `onboarding` | 28 | — | Alta… de **cliente** |
+| `verification` | 20 | — | — |
+| `dormant` | 5 | — | — |
+| `kyc` | **1** | — | — |
+| `attestation` · `biometric` · `exclusivity` | **0** | — | Vocabulario del deber: **ausente** |
+| **`agent kyc` (co-ocurrencia)** | 🔴 **0** | — | 🥇 **La medida que decide: las dos mitades NUNCA se tocan** |
+
+📌 **El subsistema de documento de identidad EXISTE** (`BulkRegistration`, alta masiva con
+columna de documento) **y está construido para el CLIENTE que se conecta a la mini-red.**
+El deber de la puerta nº 37 cuelga del **AGENTE que vende**. ⇒ **La receta no es
+«construir verificación de identidad en micropowermanager»: es RE-APUNTAR el plugin
+`BulkRegistration` al padrón de agentes.** Es integración, no reescritura — y es el
+cuarto pase consecutivo en que esta plataforma permite integrar en vez de reescribir.
+
+### 🔴 Dos defectos del canal medidos aquí, y apuntan en direcciones OPUESTAS
+
+- **`id card` = 192 «resultados» que viven en UN SOLO FICHERO, y es un FIXTURE DE TEST.**
+  `search/code` cuenta **COINCIDENCIAS, no ficheros**. ⇒ **`64-L9`: un censo de tokens
+  sobre `search/code` que no resuelve a RUTAS fabrica una PRESENCIA.** Es el espejo exacto
+  del defecto que el `pase 63` publicó («una sonda única a la raíz de un monorepo fabrica
+  una AUSENCIA»): **la misma herramienta fabrica las dos cosas, según se lea el recuento
+  o la lista.**
+- **`national id` = 47 de recuento y `.items[]` VACÍO** para la misma consulta en el mismo
+  minuto. ⇒ **El recuento y la lista del mismo endpoint se contradicen**, y la lista es la
+  que se puede verificar. **Se publica la contradicción, no se elige el número cómodo.**
+
+### Las plataformas verticales de esta puerta
+
+| Plataforma | Licencia (bytes) | ★ | Qué aporta a la puerta nº 37 |
+|---|---|---|---|
+| [apache/fineract](https://github.com/apache/fineract) | **Apache-2.0** en `APACHE_LICENSETEXT.md` (749 B · `1420334db7dc`) | 2.748 | 🥇 Núcleo bancario con jerarquía de oficinas y *teller*: **el padrón de agentes ya está modelado** |
+| [openMF/mifos-x-field-officer-app](https://github.com/openMF/mifos-x-field-officer-app) | **MPL-2.0** en `LICENCE` (4.886 B · `b9aa300122f3`) | 248 | La app del oficial de campo = **el sub-agente, con su sesión y su login** |
+| [opencrvs/opencrvs-core](https://github.com/opencrvs/opencrvs-core) | **MPL-2.0 por fichero** (18.493 B · `3a95b3dd8960`) | 125 | Registro civil: la fuente contra la que se contrasta el nombre |
+| [mosip/mosip](https://github.com/mosip/mosip) + [mosip/esignet](https://github.com/mosip/esignet) | **MPL-2.0** (16.724 B · `4b89d4518bd1`, byte-idénticas) | 90 / 44 | Identidad nacional + OIDC: **la forma de la que BVN, NIN y Aadhaar son instancias** |
+| [EnAccess/micropowermanager](https://github.com/EnAccess/micropowermanager) | **MIT** (1.075 B · `faa4d3a57182`) | — | La plataforma del sector; aporta el agente y el plugin de alta |
+| [openMF/mifosX-PGS_v2](https://github.com/openMF/mifosX-PGS_v2) | **MPL-2.0**, talón de 192 B (`d186aa11e4c5`) | 1 | 🥇🥇 **PAYGo Solar sobre Mifos: la ÚNICA junta explícita energía↔banca de agentes del corpus** |
+
+### 🔵 Nota sobre el ERP generalista, y una corrección heredada que NO se repite
+
+El barrido genérico del prompt («`open source platform energy ERP CRM MIT Apache`»)
+devolvió de nuevo Odoo, ERPNext, Huly y Krayin. ⚠️ **Esta KB ya midió en bytes que la
+prosa de esos listículos se equivoca con dos de ellos** (Huly se publica como
+**EPL-2.0** y no Apache-2.0; Odoo como **LGPL-3.0** y no «GPL v3»), y `automotive` volvió
+a re-publicar el error en su pase 51. **Aquí no se re-publica: no se añade ninguna fila de
+ERP generalista a este plano, porque ninguno de los cuatro toca el padrón de agentes.**
+`opentaps`, el único ERP del resultado que es ENERGÉTICO, **no declara licencia en los
+resultados y no se le midió el fichero: queda como `G64-7`, hueco declarado.**
+
 
 ## Pase 63 (2026-12-18) — puerta nº 36: **la plataforma vertical del sector y la oferta de cascada comparten RUNTIME, y es la única razón por la que esta puerta tiene integración y no reescritura**
 
