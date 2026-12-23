@@ -1,13 +1,67 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 🆕 Pase 65 (2026-12-23) — puerta nº 38: ruido del canal, serie `#417`–`#426`
+
+**Serie de ruido `#417`–`#426`** = `max(campo compartido 416, local 416 + 1)` = **417**.
+🟢 **El campo `noise_series_by_industry.energy` de `rotation.json` decía `416` al abrir y
+ERA CIERTO** — concuerda con el máximo local medido en este fichero. Segundo pase
+consecutivo en que ese campo cuadra. Queda en **426**. El global `noise_series_next` (456)
+pertenece a otras industrias y se deja **INTACTO**. **No promediado.**
+
+**Diez colisiones, todas con la fila de cabeza leída.** Este pase bate el récord de
+`automotive` (una colisión a tres bandas): aquí **seis de las diez comparten una única
+causa**, y la causa es que el plano se llama como la tecnología.
+
+| # | Token sondeado | Sentido intruso que gana | Cabeza medida | Mecanismo |
+|---|---|---|---|---|
+| `#417` | `agent directory` | **carpeta `.agents/`** de agentes de código | `mattpocock/skills`, **355.779 ★**, MIT | homonimia sujeto↔tecnología |
+| `#418` | `agent directory` | **catálogo de productos** de IA agéntica | `DirectorySurf/awesome-ai-agents-directories`, 166 ★, MIT | homonimia, 2.º sentido |
+| `#419` | `agent banking` | **asistente bancario LLM** | `Azure-Samples/agent-openai-java-banking-assistant`, 168 ★, MIT | homonimia sujeto↔tecnología |
+| `#420` | `agent finder` | **agente inmobiliario** | `Krishmal2004/RealState-Agent-Finder`, Apache-2.0 | polisemia de oficio |
+| `#421` | `agent finder` | **_free agent_ deportivo** (spikeball) | `btbunze/spikehub`, 4 ★ | polisemia de oficio |
+| `#422` | `agent locator` | **espionaje** | `mrogman/doubleAgentLocator`, 1 ★ | polisemia de oficio |
+| `#423` | `branch locator` | **rama de `git`** | `SuperMarioYL/bisectrun`, 1 ★, MIT — «*git-bisect for coding agents*» | **homonimia DOBLE: `branch` Y `agent` a la vez** |
+| `#424` | `business correspondent` | **analítica de zonas rurales** | `pnkalbhavi15/TerraTech-Challenge-2024`, 1 ★ | colisión de dominio |
+| `#425` | `aggregator register energy` (`in:readme`) | **awesome-list gigante** | `public-apis/public-apis`, **505.997 ★**, MIT | `in:readme` sin anclaje |
+| `#426` | `store locator` | **extensión de e-commerce** | `motou/magento2-store-locator-...`, 64 ★, MIT | colisión de capa |
+
+### 🥇🥇 `#423` es la peor de la serie y merece nombre propio
+
+`branch locator` colisiona **dos veces en el mismo resultado**: `branch` (sucursal → rama de
+git) **y** `agent` (agente regulado → agente de código). `SuperMarioYL/bisectrun` se
+describe como *«git-bisect for coding agents — locate the first divergent span»*: **contiene
+`branch`, `locator` y `agent` en sus tres sentidos equivocados a la vez.**
+📌 **Una colisión de dos tokens del mismo plano no suma, multiplica: no hay reformulación
+del par que la esquive, porque ambas palabras están tomadas.**
+
+### 🔴 Lo que esto le hace a `65-P5`: **ACIERTO CON MECANISMO EQUIVOCADO, y no se reinterpreta**
+
+El sobre predijo **≥1 colisión** entre el dominio del plano y el metalenguaje del método,
+«*concretamente `agent directory` contra LDAP/Active Directory*». **La colisión existe y es
+masiva: 10 medidas. Pero de LDAP/Active Directory hay `0` de `10`.** El intruso real es el
+convenio `.agents/` y el catálogo de productos agénticos — **el metalenguaje de ESTA DÉCADA,
+no el de los noventa.** Se publica como acierto con mecanismo equivocado, igual que `109-P3`
+en `education`, **y la cifra acertada no rescata la causa errada.**
+
+### Repos trending verificados este pase
+
+| Repo | Licencia (frase) | ★ | Push | Nota |
+|---|---|---|---|---|
+| [Mcp-Brasil/mcp-brasil](https://github.com/Mcp-Brasil/mcp-brasil) | **MIT** (concesión `1`) | 1.906 | 2026-12-21 | 301 forks; 70 APIs públicas brasileñas vía MCP |
+| [open-energy-transition/Awesome-Electrical-Grid-Mapping](https://github.com/open-energy-transition/Awesome-Electrical-Grid-Mapping) | **CC0-1.0** (renuncia) | 174 | 2026-12-21 | corpus de mapas de red; **octavo estado de licencia** |
+| [diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) | **MIT** (concesión `1`) | 67 | 2026-12-22 | ANEEL/ONS/CCEE en Python |
+| [ons-ccee-epe/novomodelo](https://github.com/ons-ccee-epe/novomodelo) | **Apache-2.0** (concesión `4`) | 48 | 2026-12-22 | **los tres organismos del sector BR publicando juntos** |
+
+**Cuatro filas porque cuatro resistieron el doble canal y la lectura de bytes.**
 
 ## 🆕 Pase 64 (2026-12-22) — puerta nº 37: ruido del canal, serie `#407`–`#416`
 

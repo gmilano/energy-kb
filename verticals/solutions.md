@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -9,6 +9,42 @@ updated: 2026-12-22
 > Plataformas verticales reales y funcionales, customizables con una capa agéntica arriba.
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
+
+## Pase 65 (2026-12-23) — puerta nº 38: **la plataforma de este deber NO es software: es el PADRÓN DEL REGULADOR, y la única región que lo tiene abierto lo abrió para otra cosa**
+
+La pregunta del encargo —¿hay una plataforma vertical, tipo Odoo, que se pueda customizar
+con IA encima?— tiene aquí una respuesta **negativa y con mecanismo**: el objeto que habría
+que customizar no es un producto, es un **registro público**, y su dueño es un regulador.
+
+| Candidato a «plataforma» | Qué es realmente | Licencia | ¿Customizable con IA encima? |
+|---|---|---|---|
+| Padrón de super-agentes del CBN (Nigeria) | Obligación del PRINCIPAL de publicar en SU web (§ 10.2). **No hay registro central descargable**: una revisión de oct. 2026 no halló lista descargable de super-agentes en la web del CBN | n/a (acto administrativo) | 🔴 **No: no existe el objeto**. Hay tantos padrones como principales. |
+| `relação dos agentes de comercialização` de ANEEL (Brasil) | Deber de divulgación con **contenido mínimo tasado** (contacto; clasificación; nº de consumidores), REN nº 1174 de 27/10/2026 | n/a (acto administrativo) | 🟢 **Sí, y es el mejor objetivo del plano**: el contenido está especificado, así que el esquema es conocido antes de escribir una línea. |
+| *BC registry Portal* (India) | Registro central con fechas de alta, inactivación, reactivación y baja de cada BC | n/a | 🟡 **Desconocido**: no consta si el público puede consultarlo. **Laguna declarada `G65-1`.** |
+| *BC Agent finder* de Bank of Baroda | **Un localizador de agentes REAL y en producción**, con `BC Agent ID`, sucursal de enlace y distrito | propietario | 🟡 Es el artefacto que el plano buscaba — **y es VOLUNTARIO**, en la región donde la norma sólo dice «*may*». |
+| [bjorn2404/jQuery-Store-Locator-Plugin](https://github.com/bjorn2404/jQuery-Store-Locator-Plugin) | Localizador genérico sobre Google Maps | **MIT** (concesión `1`) | 🟢 Sí, pero **no trae una sola línea que sepa qué es un agente regulado**. |
+| [diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) | Librería de datos abiertos ANEEL/ONS/CCEE | **MIT** (concesión `1`) | 🟢 Sí — **es el cliente natural del padrón de REN 1174, y todavía no lo lee.** |
+
+### 🥇🥇 La inversión que define el pase: la región que lo MANDA no lo ha construido, y la que lo PERMITE sí
+
+- **Nigeria (EMEA) lo MANDA** — «*Principals **shall** publish an updated list of all their
+  Agents on their websites*» — y el regulador **no publica padrón descargable propio**.
+- **India (APAC) sólo lo PERMITE** — la información sobre BC y sub-agentes «***may** be placed
+  on the bank's website*» — y un banco, **Bank of Baroda, construyó el buscador igualmente**.
+
+📌 **El deber vinculante no produjo el artefacto y el deber potestativo sí.** Es el
+contrapunto exacto de `64-L10` (*la mecanizabilidad del deber no predice la oferta; la
+predice si el obligado escribe software*): aquí **ambos obligados escriben software**, y lo
+que decidió fue otra cosa. 🔑 **`65-L6`: lo que predice el artefacto no es la fuerza del
+deber sino si el obligado ya tiene un CANAL DE CARA AL CLIENTE donde encaje.** Un banco con
+app y buscador de sucursales añade una pestaña; un principal de agentes sin canal propio
+cumple subiendo un PDF.
+
+🔴 **Y hay un tercer diseño que no es ni uno ni otro: Portugal.** El deber lo cumple **el
+regulador**, cuya herramienta gratuita de comparación muestra «*an updated list of all
+registered aggregators*». **Tres arquitecturas para un mismo deber —principal publica,
+distribuidora publica, regulador publica— y la elección cambia por completo quién es el
+cliente de una intervención de Globant.**
 
 ## Pase 64 (2026-12-22) — puerta nº 37: **la plataforma del sector YA TIENE un subsistema de documento de identidad, y está enchufado al CLIENTE mientras el deber cuelga del AGENTE**
 

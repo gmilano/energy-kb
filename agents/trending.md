@@ -1,13 +1,55 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-23 — pase 65 (puerta nº 38): **la sequía de agentes vuelve, y esta vez el cero no es de oferta sino de SONDA: el sector y esta KB llaman «agente» a dos cosas distintas**
+
+**0 agentes on-function**, frente a los **13** del `pase 64` y tras siete puertas de ceros.
+Pero el cero de este pase **no se parece a los otros siete**, y la diferencia es el hallazgo.
+
+🔑 **El objeto regulado de este plano se llama «agente». El artefacto que esta KB cataloga
+también se llama «agente».** No es ambigüedad: es homonimia total entre el sujeto del deber
+y la tecnología del catálogo. Medido sobre siete sondas:
+
+| Sonda | `total_count` | Sentido que DOMINA la cabeza | On-function |
+|---|---|---|---|
+| `"agent directory"` | 129 | carpeta `.agents/` de agentes de código — `mattpocock/skills`, **355.779 ★** | 0 |
+| `"agent banking"` | 56 | asistente bancario LLM — `Azure-Samples/...`, 168 ★ MIT | 0 |
+| `"agent finder"` | 14 | inmobiliaria / *free agent* deportivo | 0 |
+| `"agent locator"` | 7 | espionaje, `fzf`, `git bisect` | 0 |
+| `"branch locator"` | 8 | sucursal bancaria **real**, todas `≤1 ★`, ninguna con licencia | 0 |
+| `"business correspondent"` | 2 | analítica rural | 0 |
+| `"prepaid meter vendor"` | 0 | — | 0 |
+
+📌 **`65-L2`: cuando el objeto del plano y el artefacto catalogado comparten el sustantivo,
+la sonda por nombre no degrada, se anula.** El relevo es el **VERBO del deber** (`publicar`,
+`divulgar`, `shall publish`) o el **nombre del INSTRUMENTO** (`REN 1174`, `§ 10.2`), y fue
+por ahí por donde aparecieron las cuatro fichas reales del pase.
+
+🥇 **El agente que el plano pedía EXISTE y es propietario:** el *BC Agent finder* de **Bank
+of Baroda** publica agentes con su `BC Agent ID`, sucursal de enlace y distrito — en la
+única de las cuatro regiones donde la norma **no obliga** a publicarlo, sólo lo permite
+(«*may be placed on the bank's website*»).
+
+✅ **`64-L5` reproducida en el mismo gremio y en la misma dirección:** `business
+correspondent`, regulado hasta el día de inactividad (60 días), da **2 repos y 0 aciertos**
+(el `pase 64` midió 9 y 0). **Dos pases, dos medidas, misma conclusión: el nombre de gremio
+sólo sirve si el gremio escribe código.**
+
+🔴 **Las cuatro consultas genéricas del encargo volvieron a dar 0 altas adoptables — 54ª vez
+consecutiva — y esta vez se puntuó POR NOMBRE contra el corpus, no por impresión:** ninguno
+de los nombres de cabeza que devolvieron (`OpenClaw`, `Hermes Agent`, `Flowise`, `OpenHands`,
+`Goose`, `CrewAI`, `AutoGPT`, `Dify`) es del sector energético ni entra en una tabla de esta
+KB. La consulta de plataforma (`ERP/CRM MIT Apache`) devolvió además la respuesta
+**contraria** a su premisa: `opentaps`, el único ERP que viró a energía, **abandonó el ERP**
+para construir sobre datos tipo VOLTTRON.
 
 ## 2026-12-22 — pase 64 (puerta nº 37): **la sequía de agentes termina del todo, y la prueba del VERBO acierta por primera vez EN LA DIRECCIÓN POSITIVA**
 

@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🎯 Agentes AI — energy
@@ -10,6 +10,65 @@ updated: 2026-12-22
 > Toda fila verificada contra la GitHub REST API (`search/repositories`, campos `license.spdx_id`,
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
+
+## Pase 65 (2026-12-23) — puerta nº 38: **la capa agéntica on-function de este plano vale CERO, y el nombre del plano es inservible como sonda porque el sector y esta KB usan LA MISMA PALABRA**
+
+**Plano:** el **deber de PUBLICAR EL PADRÓN DE AGENTES ANTE EL CLIENTE** — que el cliente
+pueda comprobar por su cuenta, en una lista consultable, que quien tiene delante es
+efectivamente agente del principal.
+
+🔴 **La capa agéntica on-function de este plano vale `0`** — cero repos que publiquen un
+directorio de agentes REGULADOS consultable por el cliente, con licencia permisiva y `≥1 ★`.
+Es el resultado que el sobre sellado predijo (`65-P2`), y rompe la racha que el `pase 64`
+había abierto con 13 agentes on-function.
+
+### 🥇🥇🥇 El hallazgo del pase: la sonda por NOMBRE no es ruidosa, es INUTILIZABLE
+
+El objeto de este plano se llama **agente**. El artefacto que esta KB cataloga también se
+llama **agente**. **No es una colisión: es la misma palabra para dos cosas sin relación**, y
+por eso el censo por nombre no devuelve señal degradada sino señal **nula**.
+
+| Sonda | `total_count` | Qué devuelve de verdad en cabeza | On-function |
+|---|---|---|---|
+| `"agent directory"` | **129** | el convenio de carpeta `.agents/` de los agentes de código (`mattpocock/skills`, **355.779 ★**) | **0** |
+| `"agent banking"` | **56** | asistentes bancarios LLM (`Azure-Samples/agent-openai-java-banking-assistant`, 168 ★, MIT) | **0** |
+| `"agent finder"` | **14** | inmobiliaria coreana y *free agents* de spikeball | **0** |
+| `"agent locator"` | **7** | espionaje (`mrogman/doubleAgentLocator`) y `fzf` | **0** |
+| `"branch locator"` | **8** | sucursales bancarias reales, **todas `≤1 ★` y sin licencia** | **0** |
+| `"business correspondent"` | **2** | analítica rural, un cacharro ATM | **0** |
+| `"prepaid meter vendor"` | **0** | — | **0** |
+
+🔑 **`65-L2`: cuando el OBJETO del plano y el ARTEFACTO que la KB cataloga comparten el
+sustantivo, el censo por nombre no es ruidoso: es INUTILIZABLE. La única sonda que
+discrimina es el VERBO del deber (`publicar`, `divulgar`) o el nombre del INSTRUMENTO
+(`REN 1174`, `§ 10.2`), nunca el sustantivo del sujeto.** Es la forma más dura de `64-L6`:
+allí el solape dominio/metalenguaje era parcial y medible; aquí es **total**.
+
+✅ **`64-L5` REPRODUCIDA por segundo pase consecutivo y en el mismo gremio:**
+`business correspondent` está regulado hasta el día de inactividad y da **2 repos, 0
+aciertos** (el `pase 64` midió 9 y 0). **El nombre de gremio sólo sirve si el gremio escribe
+código, y éste no lo escribe.**
+
+### Lo que SÍ existe, adjudicado por FRASE DE CONCESIÓN y no por nombre
+
+| Agente / artefacto | Repo | Licencia (por frase) | ★ | Último push | Qué hace y qué le falta |
+|---|---|---|---|---|---|
+| MCP de APIs públicas brasileñas | [Mcp-Brasil/mcp-brasil](https://github.com/Mcp-Brasil/mcp-brasil) | **MIT** (concesión, `1`) | 1.906 | 2026-12-21 | Servidor MCP sobre 70 APIs públicas de Brasil. **Es el carril por el que un agente puede LEER el padrón de ANEEL; no publica padrón alguno.** |
+| Acceso a datos abiertos del sector eléctrico BR | [diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) | **MIT** (concesión, `1`) | 67 | 2026-12-22 | Librería Python para ANEEL/ONS/CCEE. **El sustrato exacto del deber de LATAM, y no sabe que el deber existe.** |
+| Plataforma de agentes para banca | [ANIBIT14/zolva](https://github.com/ANIBIT14/zolva) | **Apache-2.0** (concesión, `4`) | 5 | 2026-10-10 | Plataforma agéntica autoalojada para bancos y fintechs. **Agente en el sentido LLM, no en el sentido regulado.** |
+| Banca de agentes (sentido sectorial) | [echenim/AgentBanking](https://github.com/echenim/AgentBanking) | **MIT** (concesión, `1`) | 5 | **2019-01-10** | **El ÚNICO acierto del sentido sectorial en las siete sondas**, y lleva siete años sin un commit. |
+
+⚠️ **Las cuatro filas son reales, verificadas por doble canal y con la licencia leída byte a
+byte. Ninguna es on-function para este deber** — se declaran porque el plano las toca, no
+porque lo resuelvan. **Hay cuatro filas porque encontré cuatro, no cinco.**
+
+### 🔴 `65-P4` FALLÓ, y NO estaba declarada como perdible
+
+Predije que en Nigeria el deber sería de **reporte al regulador** y no de **publicación al
+cliente**. Es al revés: el § 10.2 de las guías del CBN se titula literalmente *PUBLICATION
+OF LIST OF AGENTS AND LOCATIONS* y ordena al principal publicar la lista **en su web**.
+**Perdió una predicción que no nombré ex ante como perdible**, que es peor que el pase de
+`education`, donde las dos que cayeron estaban entre las tres declaradas.
 
 ## Pase 64 (2026-12-22) — puerta nº 37: **el plano con MÁS agentes de las siete últimas puertas, y el más estrellado de todos no se puede embarcar**
 

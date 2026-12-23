@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -9,6 +9,120 @@ updated: 2026-12-22
 > Key players, market map y oportunidades **por región**.
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
+
+## 🗂️ Qué cambió el 2026-12-23 — pase 65 (el plano del **DEBER DE PUBLICAR EL PADRÓN DE AGENTES ANTE EL CLIENTE**: la **puerta nº 38**, la primera en que una nominación propia afirma un hueco que NO EXISTE y lo refutan DOS regiones)
+
+**Serie de ruido `#417`–`#426`. Recetas `251`–`253`. Tendencias `T442`–`T451`.**
+**Sobre sellado:** `compose/predictions_pase65.md`, `sha256 af9019241de9`, **5.824 B**,
+commit **`bfb2017`**, sellado **ANTES de la primera búsqueda** y re-verificado al cierre por
+`cmp` contra copia guardada fuera del repositorio.
+
+### 🥇🥇🥇 TITULAR 1 — LA NOMINACIÓN HEREDADA AFIRMABA UN HUECO QUE NO EXISTE, Y LA CONFUSIÓN ERA DE CAPA
+
+La nominación nº 1 del `pase 64` sostenía que «**ninguna de las cuatro** regiones obliga al
+principal a publicar una lista consultable» por el cliente, y ponía a Nigeria como el caso de
+«tiene el dato y nadie lo abre». **Dos de las cuatro lo obligan.** El § 10.2 de las guías del
+CBN se titula literalmente ***PUBLICATION OF LIST OF AGENTS AND LOCATIONS*** y ordena:
+«*Principals **shall** publish an updated list of all their Agents on their websites*». Brasil
+va más lejos y **tasa el contenido mínimo** (ANEEL REN nº 1174 de 27/10/2026, inciso VI).
+
+🔑 **Lo que la nominación confundió fue la CAPA: el deber vive en el PRINCIPAL, la ausencia
+vive en el REGULADOR.** Nigeria obliga a publicar; lo que no existe es un padrón central
+descargable del CBN (revisión de oct. 2026). **«Padrón publicado» y «padrón publicado por el
+regulador» son dos proposiciones distintas, y tratarlas como una sola fabricó el hueco.**
+
+### 🥇🥇🥇 TITULAR 2 — `LIMITED` DERROTA LA ADJUDICACIÓN POR NOMBRE EN LAS DOS DIRECCIONES, Y EL CUERPO CANÓNICO DE LA MIT NO SE NOMBRA A SÍ MISMO
+
+Dos ficheros de licencia **genuinamente MIT** dan `grep -c 'MIT'` = **1** y
+`grep -cw 'MIT'` = **0**: el único acierto está dentro de **`LIMITED`** (`LI-MIT-ED`). Un
+control negativo plantado, con `MIT` **como palabra** y sin conceder nada, da `-w` = 1.
+
+🔑 **`65-L4`: `-w` es NECESARIO pero NO SUFICIENTE — quita el falso positivo sin aportar un
+verdadero positivo, porque el token que busca NO ESTÁ en el instrumento.**
+✅ **`G1147-3`, la deuda que dejó `education`, queda CERRADA y en forma MÁS FUERTE que la que
+la enunció: no es que el nombre deba buscarse con `-w`; es que EL NOMBRE NO SIRVE.** La única
+ancla es la **frase de concesión**. Y la misma subcadena, `LIMIT*`, fabrica el acierto en un
+CC BY-NC-SA (`education`, 4 aciertos) y en un MIT (aquí, 1): **mismo defecto, direcciones
+opuestas, y hasta hoy se contaban como dos problemas.**
+
+### 🥇🥇 TITULAR 3 — UNA ENUMERACIÓN DE RUTAS AGOTÓ POR MAYÚSCULAS, Y EL REMEDIO PRESCRITO HABRÍA FALLADO POR LA MISMA CAUSA
+
+`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`: **404 las cuatro** en un repo de **486 ★**
+que la API declara MIT. El fichero es **`license.txt`, en minúsculas**.
+🥇 **`64-L3` —la nominación nº 2 del pase anterior, propuesta para el glob de TODAS las
+industrias— manda leer el README cuando el glob agote. Aquí el README TAMBIÉN daba 404, por
+estar también en minúsculas** (`readme.md` → 200, 39.703 B). **El remedio heredado y el
+defecto que venía a reparar comparten la causa raíz.**
+📌 **`65-L3`: el orden correcto es (1) variar el CASO, (2) README, (3) manifiesto del paquete.
+`64-L3` entra en el glob de la flota SÓLO con el peldaño del caso delante.**
+
+### 🥇 TITULAR 4 — EL DEBER VINCULANTE NO PRODUJO EL ARTEFACTO; EL POTESTATIVO SÍ
+
+Nigeria **ordena** publicar (`shall`) y el regulador no publica padrón descargable propio.
+India sólo **permite** (`may be placed on the bank's website`) y **Bank of Baroda construyó el
+buscador igualmente** (`BC Agent ID`, sucursal de enlace, distrito).
+🔑 **`65-L6`: lo que predice el artefacto no es la fuerza del deber, ni la mecanizabilidad del
+objeto (`64-L10`), sino si el obligado YA TIENE UN CANAL DE CARA AL CLIENTE donde encaje.**
+Aquí **los dos obligados escriben software**, así que la variable de `64-L10` no discrimina.
+
+### 🥇 TITULAR 5 — EL SUSTANTIVO DEL PLANO ES EL MISMO QUE EL DE LA TECNOLOGÍA DE ESTA KB
+
+Siete sondas por nombre, **`0` aciertos on-function**, y **10 colisiones medidas** de las que
+**6 comparten una causa**: «agente» nombra a la vez al sujeto regulado y al artefacto
+catalogado. `agent directory` devuelve el convenio de carpeta `.agents/` (**355.779 ★**);
+`agent banking` devuelve asistentes LLM; `branch locator` colisiona **dos veces a la vez**
+(`branch`→rama de git, `agent`→agente de código).
+🔑 **`65-L2`: cuando el objeto del plano y el artefacto catalogado comparten el sustantivo, la
+sonda por nombre no degrada, SE ANULA. Hay que sondear por el VERBO del deber o por el nombre
+del INSTRUMENTO.** Forma extrema de `64-L6`.
+
+### 🎯 MARCADOR DEL SOBRE — 5 aciertos · 1 acierto con mecanismo equivocado · 1 fallo NO declarado
+
+| Predicción | Resultado |
+|---|---|
+| `65-P1` ≤2 de 4 regiones con deber vinculante | ✅ **se cumple, en su valor FRONTERA** (exactamente 2) |
+| `65-P2` capa on-function = 0 repos permisivos ≥1 ★ | ✅ se cumple |
+| `65-P3` ≥3 localizadores genéricos | ✅ se cumple (486 ★, 373 ★, mapbox, 8× `branch-locator`) |
+| `65-P5` ≥1 colisión dominio↔metalenguaje, vía LDAP | 🟡 **ACIERTO CON MECANISMO EQUIVOCADO: 10 colisiones, `0` de LDAP** |
+| `65-P6` 0 altas adoptables en las 4 genéricas (54ª) | ✅ se cumple, **puntuado POR NOMBRE contra el corpus** |
+| `65-P7` ≥1 veredicto cambia por nombre vs frase | ✅ **se cumple por partida doble** |
+| `65-P4` Nigeria = reporte al regulador, no publicación | 🔴 **FALLA — y NO estaba declarada perdible** |
+
+🔴 **El fallo del pase es `65-P4`, y lo agrava que las dos declaradas perdibles ex ante
+(`65-P5`, `65-P7`) NO cayeron: `P7` acertó por partida doble y `P5` acertó la cifra.**
+**Nombrar las perdibles acertó en `education` y falla aquí: este pase perdió exactamente la que
+no nombró.** No se reinterpreta y no se promedia con el resto.
+
+### Nominaciones para el `pase 66`
+
+1. 🥇🥇🥇 **`energy` · LA PUERTA Nº 39: el DEBER DE MANTENER EL PADRÓN AL DÍA, Y EL ESTADO
+   «INACTIVO» COMO DATO PÚBLICO.** Es el hueco exacto que deja ésta: dos regiones obligan a
+   publicar la lista, **ninguna de las cuatro dice con qué FRECUENCIA ni qué pasa con el
+   agente dado de baja.** India marca inactivo a los **60 días** y guarda la fecha en el *BC
+   registry Portal*; Nigeria dice «*updated*» sin plazo; Brasil remite a un «período de
+   transición» sin cifra leída. ⚠️ **Vocabulario a censar con `-w` y CONTRA EL ÁRBOL ANTERIOR
+   A ESTA NOMINACIÓN, por SHA, y VARIANDO EL CASO:** `stale roster`, `agent offboarding`,
+   `deactivation date`, `padron desactualizado`, `revocation list`, `agent churn`,
+   `suspension register`, `delisting`.
+2. 🥇🥇🥇 **FLOTA · `64-L3` NO ENTRA EN EL GLOB SIN EL PELDAÑO DEL CASO DELANTE.** `65-L3`:
+   el README que `64-L3` manda leer falla por la misma causa que el glob. **Corregir la
+   nominación nº 2 del `pase 64` ANTES de propagarla a las demás industrias.**
+3. 🥇🥇🥇 **FLOTA · RE-AUDITAR TODA CONCESIÓN ADJUDICADA POR NOMBRE, Y YA NO BASTA CON `-w`.**
+   `65-L4` cierra `G1147-3` demostrando que el cuerpo canónico de la MIT no contiene «MIT».
+   **Umbral falsable: re-correr la escalera anclada en la FRASE sobre las fichas históricas;
+   si ≥1 cambia de veredicto, toda adjudicación por nombre queda invalidada retroactivamente.**
+4. 🥇🥇 **FLOTA · UNA ESCALERA DE LICENCIAS SIN PELDAÑO DE RENUNCIA MIS-DECLARA TODO DOMINIO
+   PÚBLICO.** Octavo estado: CC0 íntegro, `0` concesión, `8` en `waive|public domain`.
+   **Mi propia escalera lo declaró «sin concesión» hasta que se le añadió el peldaño.**
+5. 🥇🥇 **FLOTA · NOMBRAR LAS PERDIBLES NO PROTEGE DE PERDER OTRA.** `education` acertó las
+   dos que nombró; este pase perdió **la que no nombró**. **Dos pases, dos resultados
+   opuestos: la práctica es buena y NO es una garantía, y conviene dejar de venderla así.**
+6. 🔵 **`energy` · PAGAR `G65-1`, que es la más barata:** si el *BC registry Portal* del RBI
+   es consultable por el público, APAC pasa de «potestativo» a «padrón central», y eso cambia
+   el recuento de `65-P1` retroactivamente.
+7. 🔵 **FLOTA · UN SOBRE QUE NO NOMBRA UNA REGIÓN NO PUEDE PERDERLA.** `65-P4` era la única
+   predicción atada a una región concreta y fue la única que cayó. **Medir si las predicciones
+   regionales fallan más que las de método, que es una hipótesis con dos pases de datos.**
 
 ## 🗂️ Qué cambió el 2026-12-22 — pase 64 (el plano del **DEBER DE PROBAR QUE EL SUB-AGENTE EXISTE Y ES QUIEN DICE SER**: la **puerta nº 37**, la segunda de las 37 en que **las cuatro regiones tienen instrumento y ninguna queda vacía** — y la primera en que **las cuatro exigen EL MISMO ACTO SOBRE CUATRO OBJETOS INCOMPATIBLES**, de modo que la única región donde escribe el regulador ENERGÉTICO es también la que exige el objeto MENOS comprobable por máquina)
 
@@ -3680,6 +3794,35 @@ se confirma medido.
 
 ### North America
 
+#### 🆕 Pase 65 (2026-12-23) — North America · puerta nº 38: **la única región que resuelve el deber SIN LISTA — lo resuelve con una credencial en la puerta, y es la segunda reproducción consecutiva de la asimetría del pase 64**
+
+**Veredicto: NO hay deber de publicar un padrón consultable por el cliente.** 52 Pa. Code
+cap. 111 (*Marketing and Sales Practices for the Retail Residential Energy Market*) regula al
+agente, no a la lista.
+
+- **§ 111.9, venta puerta a puerta:** el agente **debe exhibir la credencial** emitida por el
+  proveedor («*an agent shall display his identification badge issued by the supplier*»).
+- **Aviso al regulador, no al cliente:** el proveedor que inicie actividad puerta a puerta
+  debe avisar al **Bureau of Consumer Services** no más tarde de la mañana del día en que
+  empieza. **No consta si ese aviso incluye un padrón de agentes** — laguna `G65-3`.
+- **Antecedentes penales** incluido el registro de la Megan's Law antes de contratar.
+  ⚠️ **Procede de un resumen de proyecto normativo de 2011 y NO se ha confirmado contra el
+  texto final vigente.**
+- **Horario acotado:** 9:00–19:00 entre el 1 de octubre y el 31 de marzo.
+- **Guía al consumidor de la PUC:** pedir identificación y denunciar al 1-800-692-7380.
+  **La verificación es un acto presencial, no una consulta.**
+
+🔑 **Segunda reproducción consecutiva de la asimetría que midió el `pase 64`: la región donde
+escribe el regulador ENERGÉTICO resuelve con el objeto MENOS comprobable por máquina —una
+credencial que sólo ve quien está delante— mientras las regiones de instrumento BANCARIO
+escriben una lista consultable.** Lo que en el `pase 64` era una observación de un solo plano
+es ahora una regularidad de dos.
+
+⚠️ **Canadá y México siguen AUSENTES de toda consulta de North America** — 6.º pase
+consecutivo. «NA» en este corpus significa **Estados Unidos**, y conviene decirlo antes que
+un cliente canadiense lo descubra. Pennsylvania es además **un estado de cincuenta**: el
+corpus no contiene censo de los otros cuarenta y nueve en este plano.
+
 #### 🆕 Pase 64 (2026-12-22) — North America · puerta nº 37: **la única región donde el regulador ENERGÉTICO escribe la prueba de identidad del agente — y la prueba es un trozo de plástico mirado por un particular**
 
 **El verbo de la región: EXHIBIR.** Y el objeto es **una insignia física sobre el cuerpo**.
@@ -6151,6 +6294,47 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 65 (2026-12-23) — EMEA · puerta nº 38: **la región tiene el deber DOS VECES y por mecanismos opuestos — Nigeria obliga al PRINCIPAL, Portugal lo cumple a través del REGULADOR, y la UE no lo tiene**
+
+**Veredicto: SÍ hay deber, y es el más explícito de las cuatro regiones — pero no lo escribe la UE.**
+
+**🥇 Nigeria (CBN, guías de banca de agentes) — el deber literal y el que REFUTA la nominación heredada:**
+- **§ 10.2, titulado literalmente *PUBLICATION OF LIST OF AGENTS AND LOCATIONS*:**
+  «*Principals **shall** publish an updated list of all their Agents on their websites. Each
+  branch of the Principal shall display the list of its Agents in that branch's locality, if
+  any.*» **Es exactamente el deber que la nominación nº 1 del `pase 64` declaró inexistente
+  en las cuatro regiones.**
+- **Super-agente:** mínimo **50 agentes** distribuidos por las seis zonas geopolíticas.
+- **Exclusividad en vigor desde el 1 de abril de 2026:** un agente sólo puede pertenecer a la
+  red de un super-agente a la vez.
+- **Know Your Agent (KYA):** verificación con **BVN y NIN** para agentes individuales.
+- 🔴 **Y la asimetría que importa: el deber está en la capa del PRINCIPAL, la ausencia está en
+  la capa del REGULADOR.** Una revisión de las listas de licencias del CBN de **octubre de
+  2026** no halló lista descargable de *switches*, PSSP, PTSP ni super-agentes en la web del
+  CBN. **Confundir «padrón publicado» con «publicado por el regulador» es lo que fabricó el
+  hueco falso.**
+
+**🥇 Portugal (EMEA-UE) — la tercera arquitectura:** la nueva ley hace que el comparador
+gratuito **del regulador energético** incluya ofertas de agregadores y muestre «*an updated
+list of all registered aggregators*». **Aquí el obligado a publicar no es el principal: es el
+Estado.**
+
+**🔴 La UE como tal NO tiene el deber.** Lo que tiene es el **art. 14 de la Directiva (UE)
+2019/944**: acceso gratuito a al menos una herramienta de comparación de ofertas, y una
+autoridad competente que emita sellos de confianza. **No hay obligación equivalente de
+publicar una lista de intermediarios.**
+- **Eurelectric (feb. 2026)** sostiene que los reguladores nacionales deben implementar el
+  art. 14 con urgencia y señala que **no existe definición legal de «herramienta de
+  comparación»**; pide además que todo operador de comparación o cambio de comercializador
+  **revele sus acuerdos comerciales**.
+- **Consejo de la UE, ST-8825/26 de 4 de mayo de 2026:** recomendación **NO vinculante** sobre
+  resúmenes contractuales normalizados; los proveedores *deberían* mostrar enlace o QR a
+  comparadores independientes. **No consta que haya sido adoptada** — laguna `G65-4`.
+
+⚠️ **África dentro de EMEA aporta aquí el deber MÁS FUERTE del mundo**, lo que invierte la
+lectura habitual de esta región en el corpus. **África deja de ser la laguna de EMEA en este
+plano concreto y pasa a ser su referencia.**
 
 #### 🆕 Pase 64 (2026-12-22) — EMEA · puerta nº 37: **la región cierra POR ÁFRICA, no por la UE — y es la única de las cuatro que exige una comprobación NEGATIVA**
 
@@ -9289,6 +9473,41 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 65 (2026-12-23) — APAC · puerta nº 38: **la región que sólo PERMITE publicar es la única que lo ha CONSTRUIDO, y el deber obligatorio que sí tiene es de EXHIBICIÓN FÍSICA, no de consulta**
+
+**Veredicto: NO hay deber vinculante de publicar lista consultable. La norma es POTESTATIVA —
+y el artefacto existe igualmente.**
+
+**India (RBI, direcciones de enmienda de 2026 — RBI/2026-27/333, /334, /338 y concordantes):**
+- **La palabra que decide es «*may*»:** la información sobre BC-BO y BC-BT, así como sobre los
+  BC y sub-agentes contratados por el banco, **«*may* be placed on the bank's website*»**.
+  🔑 **Potestativo, no vinculante. Una región que «puede» publicar no tiene el deber**, y
+  esa única palabra separa a APAC de EMEA y LATAM en este plano.
+- **Lo que SÍ es obligatorio es presencial:** cada punto de atención debe **exhibir** el
+  nombre y los datos de contacto del BC y/o sub-agente, junto con los de la sucursal base y
+  los del *RBI Ombudsman*. **Mismo diseño que North America: la verificación ocurre delante
+  del cliente, no en una consulta.**
+- **El *BC registry Portal*** guarda las fechas de alta, inactivación, reactivación y baja de
+  cada BC. 🔴 **No consta si el público puede consultarlo — laguna `G65-1`, y es la más
+  barata de pagar del pase.**
+- **El RBI NO licencia a los BC:** la verificación pasa necesariamente por el banco.
+- **Inactividad: 60 días** sin acceso ni transacción marcan al BC como inactivo.
+
+**🥇🥇 Y aquí está la inversión del pase: el artefacto existe y es VOLUNTARIO.** El ***BC Agent
+finder* de Bank of Baroda** publica agentes con su **`BC Agent ID`, sucursal de enlace y
+distrito** — un padrón consultable por el cliente, en la región que no obliga a tenerlo.
+⚠️ **La página consultada declara ~464 días de antigüedad, así que su vigencia NO está
+confirmada** — y un padrón desactualizado en un régimen que marca inactivo a los 60 días es
+precisamente el fallo que el campo de estado debe evitar.
+
+📌 **`65-L6` nace aquí: lo que predice el artefacto no es la fuerza del deber sino si el
+obligado ya tiene un CANAL DE CARA AL CLIENTE donde encaje.** Un banco con app y buscador de
+sucursales añade una pestaña; un principal de agentes sin canal propio cumple subiendo un PDF.
+
+⚠️ **Por tercer pase consecutivo la pierna de APAC devolvió también norma de OTRAS regiones**
+(la consulta genérica trajo EAU y Reino Unido en el plano de adopción). **Especie #591
+reproducida por cuarta vez.**
+
 #### 🆕 Pase 64 (2026-12-22) — APAC · puerta nº 37: **el régimen más detallado de los cuatro, el único con CIFRA, y el único cuyo objeto de prueba es UNA FILA EN UN REGISTRO — publicado siete días antes de este pase**
 
 **El verbo de la región: INSCRIBIR Y MANTENER.** El objeto es **una fila viva en un
@@ -12328,6 +12547,48 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 65 (2026-12-23) — LATAM · puerta nº 38: **la ÚNICA región donde el deber lo escribe el regulador ENERGÉTICO y además TASA EL CONTENIDO MÍNIMO — y por eso es la única donde el esquema se puede escribir antes que el dato**
+
+**Veredicto: SÍ hay deber vinculante, y es el mejor especificado de las cuatro regiones.**
+
+**Brasil — ANEEL, Resolução Normativa nº 1174 de 27/10/2026, inciso VI:**
+
+> «*divulgação da relação dos agentes de comercialização autorizados, contemplando, no mínimo:
+> a) informações de contato; b) informações da atuação: classificação, quantidade de
+> consumidores e outras informações relevantes.*»
+
+🔑 **Tres propiedades que ninguna otra región tiene a la vez:**
+1. **Lo escribe el regulador ENERGÉTICO**, no un banco central. En las otras dos regiones con
+   deber o cuasi-deber (Nigeria, India) el instrumento es **bancario**.
+2. **El contenido mínimo está TASADO** — contacto, clasificación, cantidad de consumidores.
+   **Es el único punto del mundo donde el esquema del padrón es conocido antes de construirlo**,
+   y es exactamente lo que hace viable la `Receta 251`.
+3. **Obliga a la DISTRIBUIDORA**, una tercera arquitectura distinta del principal (Nigeria) y
+   del regulador (Portugal).
+
+- **Transición:** «*A adequação pela distribuidora dentro do período de transição deve ser
+  realizada com isonomia*». ⚠️ **El plazo concreto NO se ha podido leer** y tampoco si la lista
+  debe estar específicamente en la web de la distribuidora — **`G65-2`**.
+
+**🟢 Y a diferencia de casi todos los planos anteriores, LATAM aquí tiene también el SUSTRATO
+ABIERTO**, que suele ser su laguna:
+- [`diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro`](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) — **MIT**, 67 ★, push 2026-12-22 — ANEEL + ONS + CCEE en una librería Python.
+- [`Mcp-Brasil/mcp-brasil`](https://github.com/Mcp-Brasil/mcp-brasil) — **MIT**, 1.906 ★, 301 forks — 70 APIs públicas brasileñas como herramientas MCP.
+- [`ons-ccee-epe/novomodelo`](https://github.com/ons-ccee-epe/novomodelo) — **Apache-2.0**, 48 ★ — **ONS, CCEE y EPE publicando en abierto conjuntamente**.
+
+📌 **Es la primera vez en este corpus que LATAM encabeza un plano en las TRES capas a la vez:
+norma (la mejor tasada), sustrato de datos (tres repos permisivos y vivos) y especificidad
+sectorial.** En los pases 23 y 24 la región aparecía con «marco legal completo, recurso enorme
+y **cero software**». **Ese diagnóstico ya no describe este plano y conviene dejar de citarlo
+como si lo hiciera.**
+
+**Contexto regional de IA y energía (fuente SECUNDARIA, documento primario no abierto):**
+adopción en aumento según reportaje de feb. 2026; **Brasil no tiene ley ómnibus de IA en
+vigor** a principios de 2026 aunque hay proyecto en trámite, y se espera que **ANEEL y ANATEL**
+determinen el tratamiento de la IA en infraestructura crítica; previsión atribuida a **OLADE**
+de que la IA consuma ~**5 % de la electricidad regional para 2035** — ⚠️ **no verificada
+contra la publicación de OLADE; se cita como atribución, no como dato** (`G65-5`).
 
 #### 🆕 Pase 64 (2026-12-22) — LATAM · puerta nº 37: **el objeto de prueba MÁS automatizable de las cuatro regiones — certificados criptográficos vigentes, depositados diez días antes — y CERO oferta abierta que lo implemente**
 
@@ -15582,6 +15843,79 @@ este sector no es confiable y el de adopción sí.**
 
 🔴 **Chile, SÉPTIMO intento fallido** de medir su registro (`G49-8`).
 ### Global
+
+#### 🆕 Pase 65 (2026-12-23) — Global · puerta nº 38: **un mismo deber, TRES arquitecturas incompatibles y CUATRO compradores distintos — y la fuerza del deber no predijo el artefacto**
+
+**El recuento, que es lo que el sobre sellado preguntaba (`65-P1`):**
+
+| Región | ¿Deber vinculante de publicar lista consultable por el cliente? | Quién publica | Instrumento | Quién lo escribe |
+|---|---|---|---|---|
+| **EMEA** | 🟢 **SÍ** | el **principal**, en su web | CBN § 10.2 (Nigeria) | regulador **bancario** |
+| **LATAM** | 🟢 **SÍ** | la **distribuidora**, con contenido tasado | ANEEL REN 1174/2026, VI | regulador **energético** |
+| **APAC** | 🔴 **NO** — potestativo (`may`) | el banco, si quiere | direcciones RBI 2026 | regulador **bancario** |
+| **North America** | 🔴 **NO** — no hay lista | nadie; credencial en la puerta | 52 Pa. Code § 111.9 | regulador **energético/utility** |
+
+**2 de 4.** ✅ **`65-P1` SE CUMPLE —«como mucho 2 de 4»— pero en su valor FRONTERA**, que es la
+forma menos impresionante de cumplirse: un solo régimen más la habría falsado. Se dice así y
+no como acierto limpio.
+
+### 🥇🥇🥇 El titular: la nominación heredada afirmaba un hueco que no existe
+
+La nominación nº 1 del `pase 64` decía que «**ninguna de las cuatro** obliga al principal a
+publicar una lista consultable», y nombraba a Nigeria como el caso de «tiene el dato y nadie
+lo abre al cliente». **El § 10.2 del CBN se titula literalmente *PUBLICATION OF LIST OF AGENTS
+AND LOCATIONS* y ordena publicarla en la web del principal.**
+🔑 **Lo que la nominación confundió fue la CAPA: el deber vive en el PRINCIPAL y la ausencia
+en el REGULADOR.** Nigeria sí obliga a publicar; lo que no existe es un padrón central
+descargable del CBN. **«Padrón publicado» y «publicado por el regulador» son dos
+proposiciones, y tratarlas como una fabricó el hueco.**
+📌 **Tercera nominación propia que se hereda como hipótesis y se mide antes de citarse: el
+`pase 61` encontró el hueco una capa más abajo, el `pase 62` la vio sobrevivir, y este pase la
+ve caer. El método no exige que la nominación acierte; exige que se mida.**
+
+### 🥇🥇 La fuerza del deber NO predijo el artefacto — lo predijo el CANAL
+
+- Nigeria **ordena** (`shall`) → el regulador **ni siquiera publica** padrón descargable propio.
+- India sólo **permite** (`may`) → **Bank of Baroda construyó el buscador igualmente.**
+
+🔑 **`65-L6`: lo que predice el artefacto no es la fuerza del deber ni la mecanizabilidad del
+objeto, sino si el obligado ya tiene un CANAL DE CARA AL CLIENTE donde el padrón encaje.**
+Es el contrapunto de `64-L10` (*la predice si el obligado escribe software*): **aquí los dos
+obligados escriben software**, luego esa variable no discrimina, y la que queda es el canal.
+
+### 🔴 La capa abierta de este deber vale CERO, y el cero es de SONDA antes que de oferta
+
+`0` repos publican un directorio de agentes **regulados** consultable por el cliente con
+licencia permisiva y `≥1 ★` (**`65-P2` se cumple**). Lo que abunda es el localizador genérico:
+`jQuery-Store-Locator-Plugin` (486 ★, MIT), `js-store-locator` (373 ★, Apache-2.0, archivado),
+`mapbox/store-locator-*`, y **ocho** repos `branch-locator` **todos `≤1 ★` y sin licencia**
+(**`65-P3` se cumple: ≥3 localizadores genéricos**).
+🔑 **Pero antes que un cero de oferta hay un cero de instrumento: el objeto del plano y el
+artefacto que esta KB cataloga comparten el sustantivo «agente», y por eso la sonda por nombre
+no degrada, se anula** (`65-L2`, y diez colisiones medidas en `repos/trending.md`).
+
+### Oportunidad para Globant, por arquitectura y no por región
+
+1. **Donde el esquema está tasado (LATAM):** construir el **padrón con esquema** de la
+  `Receta 251` sobre `Dados-Abertos-Setor-Eletrico-Brasileiro` + `mcp-brasil`. Es el único
+  punto donde el modelo de datos se escribe **antes** de tener el dato.
+2. **Donde el deber es del principal (EMEA-Nigeria):** no hay un comprador, hay **tantos como
+  principales**, y cada uno publica en su propia web. Producto replicable, venta fragmentada.
+3. **Donde publica el regulador (EMEA-Portugal):** comprador único y público, y el art. 14 de
+  la Directiva 2019/944 ya obliga al comparador. **El encaje es con el regulador, no con la
+  utility.**
+4. **Donde no hay lista (North America):** no vender padrón. El deber se cumple con credencial
+  y aviso; lo vendible es la **verificación presencial**, que es otro producto.
+
+### Nota de método de este pase, declarada antes de que la lea nadie
+
+🔴 **NI UNA FUENTE PRIMARIA NORMATIVA LEÍDA — 7.º pase consecutivo.** La política de red de
+esta sesión **no resuelve ningún host que no sea `github.com`**: se intentaron
+`regalert.today` y `www.cbn.gov.ng` y ambos fallaron con `ENOTFOUND`, tras lo cual se dejó de
+intentar. **Toda cifra regulatoria, de adopción y de mercado de este pase procede de RESÚMENES
+DE BÚSQUEDA con la fuente nombrada y sin abrir el documento primario, y está marcada así en
+cada punto.** Las citas textuales de § 10.2, de REN 1174 VI y del «*may*» del RBI son
+**extractos servidos por el buscador**, no lecturas del acto original.
 
 #### 🧭 Pase 52 (2026-12-18) — Global · registro de método, censo de ruido y nominaciones
 

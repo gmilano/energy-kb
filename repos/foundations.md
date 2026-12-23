@@ -1,13 +1,71 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🏗️ Repos fundacionales — energy
 
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
+
+## Pase 65 (2026-12-23) — puerta nº 38: **la enumeración de rutas no agotó por nombre, agotó por MAYÚSCULAS — y el remedio que `64-L3` prescribe falla por la misma causa**
+
+**La base de este plano son dos capas que no se conocen:** el **sustrato de datos** del
+sector (que ya publica padrones) y el **localizador genérico** (que sabe dibujar puntos en
+un mapa y no sabe qué es un agente regulado).
+
+### 🥇🥇🥇 `65-L3` — antes de declarar agotada una enumeración de rutas, VARÍA EL CASO
+
+Adjudicando `bjorn2404/jQuery-Store-Locator-Plugin` (**486 ★**), la API decía `MIT` y mi
+enumeración de rutas —`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`— dio **404 en las
+cuatro**. Veredicto provisional: *«sin fichero de licencia alcanzable»*, es decir una
+discrepancia API↔fichero más.
+
+🔑 **Era falso, y el defecto estaba en MI PUERTA: el fichero se llama `license.txt`, en
+MINÚSCULAS.** `raw.githubusercontent.com` distingue mayúsculas de minúsculas, así que
+`LICENSE.txt` y `license.txt` son rutas distintas y la mía no existía.
+
+🥇 **Y lo que convierte esto en ley y no en anécdota: `64-L3` manda que, cuando el glob se
+agote, se lea el README, «que NOMBRA la ruta». Aquí el README TAMBIÉN daba 404** — porque
+también está en minúsculas (`readme.md`). **El remedio heredado habría fallado por
+exactamente la misma causa que el defecto que venía a reparar.** Medido: `README.md` → 404,
+`readme.md` → **200, 39.703 B**.
+
+📌 **El orden correcto es: (1) variar el CASO, (2) sólo entonces el README, (3) sólo entonces
+el manifiesto del paquete** (`package.json` lo declaraba también: `"license": "MIT"`, línea 27).
+
+✅ **Control aplicado al otro candidato sin licencia:** `lucascastro1412/monitor-tarifas-aneel`
+se re-sondeó con **las nueve variantes de caso**. Ninguna existe salvo `README.md`.
+**Su «sin licencia» SÍ es un hecho medido, no un artefacto de mi enumeración** — y se puede
+afirmar precisamente porque la sonda se arregló antes de usarla.
+
+### Fundacionales de este plano
+
+| Repo | Licencia (por frase de concesión) | ★ | Push | Capa | Por qué es base |
+|---|---|---|---|---|---|
+| [Mcp-Brasil/mcp-brasil](https://github.com/Mcp-Brasil/mcp-brasil) | **MIT** (concesión `1`) | 1.906 | 2026-12-21 | sustrato de acceso | 70 APIs públicas brasileñas tras un servidor MCP. El carril de lectura del padrón de ANEEL. |
+| [diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) | **MIT** (concesión `1`) | 67 | 2026-12-22 | sustrato sectorial | ANEEL + ONS + CCEE en una librería Python. **La base del deber de LATAM.** |
+| [ons-ccee-epe/novomodelo](https://github.com/ons-ccee-epe/novomodelo) | **Apache-2.0** (concesión `4`) | 48 | 2026-12-22 | modelo oficial | Repo conjunto de **ONS, CCEE y EPE** — los tres organismos del sector, publicando en abierto. |
+| [open-energy-transition/Awesome-Electrical-Grid-Mapping](https://github.com/open-energy-transition/Awesome-Electrical-Grid-Mapping) | **CC0-1.0** (**RENUNCIA**, `8`; concesión `0`) | 174 | 2026-12-21 | corpus de datos | Mapas y datasets de red eléctrica mundial. Ver la nota de licencia abajo. |
+| [bjorn2404/jQuery-Store-Locator-Plugin](https://github.com/bjorn2404/jQuery-Store-Locator-Plugin) | **MIT** (concesión `1`, en `license.txt` minúsculo) | 486 | 2024-12-22 | localizador genérico | El localizador permisivo más estrellado y vivo. **No sabe qué es un agente regulado.** |
+| [googlearchive/js-store-locator](https://github.com/googlearchive/js-store-locator) | **Apache-2.0** (concesión `4`) | 373 | 2016-09-07 | localizador genérico | ⚠️ **ARCHIVADO** (`archived: true`). Se incluye como antecedente, no como base viva. |
+
+**Seis filas, las seis verificadas por doble canal.** `lucascastro1412/monitor-tarifas-aneel`
+se deja FUERA de la tabla pese a estar vivo y ser del plano: `0 ★`, sin licencia confirmada
+por las nueve variantes de caso. **Sin concesión no es base de nada.**
+
+### 🔴 Octavo estado de licencia de la flota: un instrumento VÁLIDO y COMPLETO que no contiene concesión alguna porque RENUNCIA
+
+`open-energy-transition/Awesome-Electrical-Grid-Mapping` (7.048 B, `sha256 a2010f343487`)
+da **`0` en `Permission is hereby granted`, `0` en `Apache License`, `0` en MIT con
+frontera** — y mi escalera lo declaró **SIN CONCESIÓN**, que es un veredicto equivocado.
+Es el **CC0 1.0 Universal** íntegro: `8` aciertos en `waive|public domain`.
+📌 **CC0 no concede: RENUNCIA. Una escalera de adjudicación sin peldaño de RENUNCIA
+mis-declara todo dominio público**, y la mía no lo tenía al abrir el pase. Se añadió y se
+re-corrió con control positivo y negativo plantados. **Distinto del séptimo estado de
+`education` (un `LICENSE` completo que es un VERSO y no concede nada): aquí el fichero
+concede nada porque YA HA RENUNCIADO, y eso es permisivo, no restrictivo.**
 
 ## Pase 64 (2026-12-22) — puerta nº 37: **una enumeración de 45 rutas declaró SIN LICENCIA a un proyecto de la Apache Software Foundation, y lo resolvió el README**
 

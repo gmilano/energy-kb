@@ -1,13 +1,100 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🧩 Patrones de composición — Energy
 
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
+
+## Recetas del pase 65 (2026-12-23) — la puerta nº 38: **el esquema del padrón ya está tasado en una región, así que el modelo de datos se puede escribir ANTES de tener el dato**
+
+Las tres recetas de este pase salen de una sola observación: **el deber de publicar el padrón
+de agentes tiene tres arquitecturas incompatibles (principal / distribuidora / regulador), y
+sólo Brasil ha TASADO el contenido mínimo.** Eso convierte a LATAM en la única región donde
+el esquema es conocido de antemano, y a las otras tres en adaptaciones de ese esquema.
+
+## Receta 251 — El **padrón de agentes con esquema tasado** (`agent-roster-schema-first`)
+
+**Problema.** Dos regiones obligan a publicar la lista de agentes y ninguna publica un
+esquema; sólo ANEEL tasa el contenido mínimo. Quien escriba el modelo de datos a partir del
+deber nigeriano escribirá un PDF; quien lo escriba a partir del brasileño escribirá una tabla.
+
+**Piezas, todas verificadas en este pase:**
+- [`diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro`](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) — **MIT** (concesión `1`), 67 ★ — acceso a ANEEL/ONS/CCEE en Python. **Es el lector.**
+- [`Mcp-Brasil/mcp-brasil`](https://github.com/Mcp-Brasil/mcp-brasil) — **MIT** (concesión `1`), 1.906 ★ — expone 70 APIs públicas brasileñas como herramientas MCP. **Es el carril del agente.**
+- El contenido mínimo de **REN nº 1174 de 27/10/2026, inciso VI**: `a)` informações de contato; `b)` informações da atuação — classificação, quantidade de consumidores.
+
+**Cableado.**
+1. Define el esquema **a partir del inciso VI**, no a partir de la prosa: tres campos
+   obligatorios (`contato`, `classificacao`, `quantidade_consumidores`) y un `agent_id`
+   sintético, porque **la norma no obliga a un identificador estable** — esa es la primera
+   laguna que encontrarás y conviene encontrarla en el esquema y no en producción.
+2. `Dados-Abertos-Setor-Eletrico-Brasileiro` lee las fuentes de ANEEL; normaliza al esquema.
+3. Publica el esquema como herramienta MCP con `mcp-brasil` como modelo de servidor, de modo
+   que un agente pueda preguntar *«¿es X agente autorizado?»* y recibir una fila, no una web.
+4. **Las otras tres regiones entran como ADAPTADORES sobre el mismo esquema**, exactamente
+   como la `Receta 249` del `pase 64` hizo con la prueba de identidad: Nigeria aporta
+   `principal_url` (cada principal publica en su web), India aporta `bc_agent_id` + sucursal
+   de enlace, North America **no aporta fila ninguna** y se modela como ausencia explícita.
+
+**Supuesto declarado.** El texto de REN 1174 se leyó en un **extracto de agregador legal**
+(LegisWeb), no en el acto original de ANEEL: la política de red de esta sesión no resuelve
+ningún host que no sea `github.com`. **El plazo de transición y la obligatoriedad de que la
+lista esté en la web de la distribuidora NO están confirmados.** Es `G65-2`.
+
+## Receta 252 — El **adaptador de localizador a padrón regulado** (`locator-to-roster-adapter`)
+
+**Problema.** Hay localizadores genéricos buenos y permisivos, y ninguno sabe qué es un
+agente regulado. Escribir el mapa desde cero es tirar 486 ★ de código probado.
+
+**Piezas.**
+- [`bjorn2404/jQuery-Store-Locator-Plugin`](https://github.com/bjorn2404/jQuery-Store-Locator-Plugin) — **MIT** (concesión `1`, en `license.txt` **minúsculo**), 486 ★, 222 forks — localizador sobre Google Maps, vivo (push 2024-12-22).
+- Alternativa archivada y sólo como antecedente: [`googlearchive/js-store-locator`](https://github.com/googlearchive/js-store-locator) — Apache-2.0, 373 ★, **`archived: true`**.
+
+**Cableado.** El plugin espera puntos con nombre y coordenadas. El padrón regulado aporta
+**tres campos que el plugin no tiene y que son justamente los que dan valor jurídico**:
+`estado_de_autorizacion` (vigente / inactivo / dado de baja), `fecha_de_inactivacion` y
+`principal_al_que_pertenece`. Añádelos como campos propios y **renderiza el estado antes que
+la distancia**: al cliente no le sirve el agente más cercano, le sirve el agente VIGENTE.
+🔴 **India marca inactivo al BC con 60 días sin acceso ni transacción, así que un padrón sin
+campo de estado es un padrón que miente a los dos meses.**
+
+## Receta 253 — El **adjudicador de licencia anclado en la concesión** (`grant-anchored-licence-resolver`)
+
+**Problema.** Esta casa ha adjudicado licencias por NOMBRE durante más de cien pases, y este
+pase demuestra que el nombre falla en las **dos** direcciones.
+
+**Cableado — escalera de cinco peldaños, en este orden:**
+1. **Variar el CASO de la ruta** antes de declarar agotada la enumeración (`65-L3`):
+   `LICENSE`, `license`, `LICENSE.txt`, `license.txt`, `LICENSE.md`, `license.md`, `COPYING`.
+2. Si agota, **README** — y también en minúsculas (`readme.md`), que es donde falló `64-L3`.
+3. Si agota, **manifiesto del paquete** (`package.json`, `bower.json`: `"license": "MIT"`).
+4. **Adjudicar por FRASE**: `Permission is hereby granted` → MIT; `Apache License` → Apache;
+   `waive|public domain` → **CC0/dominio público (RENUNCIA, no concesión)** — el peldaño que
+   a mi propia escalera le faltaba al abrir el pase.
+5. **Nunca** por `grep MIT`, ni siquiera con `-w`: el cuerpo canónico de la MIT **no se nombra
+   a sí mismo**, y `LIMITED` fabrica el acierto.
+
+**Controles obligatorios**, los dos plantados y corridos: un fichero que **debe** disparar
+(sólo la frase de concesión) y un fichero que **no debe** disparar (contiene `MIT` como
+palabra y no concede nada). **Sin el negativo, el peldaño 5 parece innecesario.**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 65)
+
+- ❌ **Un «directorio de agentes» buscado por ese nombre.** `agent directory` devuelve el
+  convenio de carpeta `.agents/` (355.779 ★) y catálogos de productos de IA. Siete sondas,
+  `0` aciertos on-function. **Busca por el VERBO del deber o por el INSTRUMENTO.**
+- ❌ **Partir de `business correspondent` como término de búsqueda.** 2 repos, 0 aciertos;
+  9 y 0 en el `pase 64`. **Dos pases, misma conclusión.**
+- ❌ **Un padrón central para Nigeria.** No existe el objeto: el deber es de cada principal en
+  su propia web, y el regulador no publicaba lista descargable de super-agentes en oct. 2026.
+- ❌ **Vender a North America una lista.** Allí el deber se cumple con una CREDENCIAL en la
+  puerta y un aviso al Bureau of Consumer Services, no con un padrón.
+- ❌ **Tratar el *BC Agent finder* de Bank of Baroda como referencia normativa.** Es
+  **voluntario**: la norma india dice «*may*», no «*shall*».
 
 ## Recetas del pase 64 (2026-12-22) — la puerta nº 37: **la prueba del sub-agente es un ADAPTADOR POR REGIÓN sobre un núcleo único, porque el objeto de la prueba cambia y el acto no**
 

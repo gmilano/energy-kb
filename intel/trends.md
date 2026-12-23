@@ -1,12 +1,131 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📡 Tendencias — energy
 
 > Estado del sector al **2026-11-20**.
+
+## T451 — **LA NOMINACIÓN HEREDADA AFIRMABA UN HUECO QUE NO EXISTE, Y SE MIDIÓ ANTES DE USARLA**
+
+La nominación nº 1 del `pase 64` sostenía que «**ninguna de las cuatro** obliga al principal
+a publicar una lista consultable» por el cliente. **Son dos de cuatro, y una de ellas la
+escribe el regulador ENERGÉTICO.** Nigeria: *«Principals **shall** publish an updated list of
+all their Agents on their websites»* (§ 10.2, titulado literalmente *PUBLICATION OF LIST OF
+AGENTS AND LOCATIONS*). Brasil: *«divulgação da relação dos agentes de comercialização
+autorizados»* con contenido mínimo tasado (REN nº 1174 de 27/10/2026).
+
+📌 **Tercera vez en la historia de esta KB que una nominación propia se hereda como
+hipótesis y cae: `pase 61` (hueco inexistente una capa más abajo), `pase 62` (nominación
+medida y sobrevive), y ahora `pase 65` (hueco inexistente, al revés).** Lo que sostiene el
+método no es que la nominación acierte, es que **se mide antes de citarse como hecho**.
+
+## T450 — **EL MISMO DEBER TIENE TRES ARQUITECTURAS, Y LA ELECCIÓN DECIDE QUIÉN ES EL CLIENTE DE LA INTERVENCIÓN**
+
+No hay una forma del deber, hay tres, y son incompatibles:
+
+1. **Publica el PRINCIPAL, en su propia web** — Nigeria, CBN § 10.2, más exhibición en cada
+   sucursal de los agentes de su localidad.
+2. **Publica la DISTRIBUIDORA, con contenido mínimo tasado** — Brasil, ANEEL REN 1174/2026:
+   contacto; clasificación; nº de consumidores.
+3. **Publica el REGULADOR, dentro de su propia herramienta de comparación** — Portugal, cuyo
+   comparador gratuito muestra «*an updated list of all registered aggregators*».
+
+🔑 **Para Globant no es un matiz: en (1) el comprador es cada principal, en (2) la
+distribuidora, y en (3) el regulador. El mismo producto tiene tres compradores distintos
+según la región, y ninguno de los tres es el mismo actor.**
+
+## T449 — **EL DEBER VINCULANTE NO PRODUJO EL ARTEFACTO; EL POTESTATIVO SÍ**
+
+Nigeria **ordena** publicar (`shall`) y el regulador ni siquiera publica un padrón
+descargable propio (revisión de oct. 2026: sin lista descargable de super-agentes en la web
+del CBN). India sólo **permite** publicar (`may be placed on the bank's website`) y **Bank of
+Baroda construyó el buscador igualmente**, con `BC Agent ID`, sucursal de enlace y distrito.
+📌 **`65-L6`: lo que predice el artefacto no es la fuerza del deber, sino si el obligado ya
+tiene un CANAL DE CARA AL CLIENTE donde encaje.** Contrapunto de `64-L10`: allí decidía si el
+obligado escribe software; aquí **los dos lo escriben**, y decidió el canal.
+
+## T448 — **CUANDO EL OBJETO DEL PLANO SE LLAMA COMO LA TECNOLOGÍA DEL CATÁLOGO, LA SONDA POR NOMBRE NO DEGRADA: SE ANULA**
+
+Siete sondas, `0` aciertos on-function, y **seis de las diez colisiones del censo comparten
+una sola causa**: «agente» nombra a la vez al sujeto regulado y al artefacto que esta KB
+cataloga. `agent directory` devuelve en cabeza el convenio de carpeta `.agents/`
+(**355.779 ★**); `agent banking` devuelve asistentes LLM.
+🔑 **`65-L2`: la única sonda que discrimina es el VERBO del deber (`publicar`, `divulgar`,
+`shall publish`) o el nombre del INSTRUMENTO (`REN 1174`, `§ 10.2`), nunca el sustantivo del
+sujeto.** Es `64-L6` llevada al límite: allí el solape era parcial y medible, aquí es total.
+
+## T447 — **UNA COLISIÓN DE DOS TOKENS DEL MISMO PLANO NO SUMA: MULTIPLICA**
+
+`branch locator` falla dos veces en el mismo resultado: `branch` (sucursal → rama de `git`) y
+`agent` (agente regulado → agente de código). `SuperMarioYL/bisectrun` se describe como
+«*git-bisect for coding agents — locate the first divergent span*». 📌 **No hay reformulación
+del par que lo esquive, porque las dos palabras están tomadas por el mismo vecindario.**
+
+## T446 — **`LIMITED` DERROTA LA ADJUDICACIÓN POR NOMBRE EN LAS DOS DIRECCIONES, Y EL CUERPO CANÓNICO DE LA MIT NO SE NOMBRA A SÍ MISMO**
+
+Medido sobre ficheros leídos byte a byte:
+
+| Fichero | `grep -c MIT` | `grep -cw MIT` | concesión | Verdad |
+|---|---|---|---|---|
+| `bjorn2404/jQuery-Store-Locator-Plugin` | 1 | **0** | **1** | **ES MIT** |
+| `diegonerii/Dados-Abertos-...` | 1 | **0** | **1** | **ES MIT** |
+| control negativo plantado | 1 | **1** | **0** | **NO es MIT** |
+| `OlimpiadaAI` (`education`, `pase 109`) | 4 | 0 | 0 | CC BY-NC-SA |
+
+En las dos primeras, **el único acierto de `MIT` está dentro de `LIMITED`** (`LI-MIT-ED`), y
+el cuerpo canónico de la licencia MIT **no contiene «MIT» como palabra en ninguna parte**.
+🔑 **`65-L4`: `-w` es NECESARIO pero NO SUFICIENTE — elimina el falso positivo sin aportar un
+verdadero positivo, porque el token que busca no está en el instrumento.** El control
+negativo lo remata: tiene `MIT` **como palabra** y no concede nada.
+✅ **`G1147-3` (deuda de `education`) queda CERRADA en forma más fuerte que la que la dejó:
+no es que el nombre deba buscarse con `-w`; es que EL NOMBRE NO SIRVE, y la frase de
+concesión es el único ancla.**
+
+## T445 — **OCTAVO ESTADO DE LICENCIA: UN INSTRUMENTO COMPLETO Y VÁLIDO QUE NO CONCEDE NADA PORQUE RENUNCIA**
+
+`open-energy-transition/Awesome-Electrical-Grid-Mapping` (174 ★, 7.048 B, `sha256
+a2010f343487`): concesión `0`, Apache `0`, MIT con frontera `0`, **`waive|public domain` `8`**.
+Es el CC0 1.0 Universal íntegro. **Mi escalera lo declaró «SIN CONCESIÓN», veredicto
+equivocado, hasta que se le añadió el peldaño de RENUNCIA.**
+📌 **CC0 no concede: renuncia — y eso es permisivo, no restrictivo.** Distinto del séptimo
+estado de `education` (un `LICENSE` íntegro que es un VERSO y no concede nada): allí el
+fichero no concedía porque no decía nada jurídico; **aquí no concede porque YA HA RENUNCIADO.**
+
+## T444 — **UNA ENUMERACIÓN DE RUTAS PUEDE AGOTAR POR MAYÚSCULAS, Y EL REMEDIO PRESCRITO FALLA POR LA MISMA CAUSA**
+
+`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`: **404 las cuatro** en un repo de 486 ★ que
+la API declara MIT. El fichero es **`license.txt`, en minúsculas**, y
+`raw.githubusercontent.com` distingue el caso. 🥇 **`64-L3` manda leer el README cuando el
+glob agote, «porque NOMBRA la ruta» — pero aquí el README TAMBIÉN daba 404, por estar también
+en minúsculas (`readme.md`, 200, 39.703 B).**
+🔑 **`65-L3`: el remedio heredado habría fallado por exactamente la misma causa que el defecto
+que venía a reparar. El orden correcto es (1) variar el CASO, (2) README, (3) manifiesto.**
+
+## T443 — **EL PADRÓN EXISTE COMO DEBER EN DOS REGIONES Y COMO SOFTWARE ABIERTO EN NINGUNA**
+
+`0` repos publican un directorio de agentes REGULADOS consultable por el cliente con licencia
+permisiva y `≥1 ★`. Lo que sí abunda es el **localizador genérico**:
+`bjorn2404/jQuery-Store-Locator-Plugin` (486 ★, MIT), `googlearchive/js-store-locator`
+(373 ★, Apache-2.0, **archivado**), `mapbox/store-locator-*`, y ocho repos `branch-locator`
+**todos con `≤1 ★` y sin licencia**. 📌 **La pieza que falta no es el mapa: es el ESQUEMA del
+padrón. Y Brasil ya lo ha tasado —contacto, clasificación, nº de consumidores—, así que es la
+única región donde se puede escribir el modelo de datos antes de tener el dato.**
+
+## T442 — **NORTH AMERICA RESUELVE ESTE DEBER SIN LISTA: LO RESUELVE CON UNA CREDENCIAL EN LA PUERTA**
+
+52 Pa. Code cap. 111 no obliga a publicar lista alguna. § 111.9 obliga al agente a **exhibir
+la credencial** emitida por el proveedor en la venta puerta a puerta, al proveedor a **avisar
+al Bureau of Consumer Services** no más tarde de la mañana del día en que empieza la
+actividad, y a hacer verificación de antecedentes penales (incluido el registro de la Megan's
+Law) antes de contratar — esto último procede de un proyecto normativo de 2011 y **no se ha
+confirmado contra el texto final**. Horario acotado (9:00–19:00 del 1 oct al 31 mar).
+🔑 **Es la misma inversión que `pase 64` midió en el plano de la PRUEBA: la región donde
+escribe el regulador energético resuelve con el objeto MENOS comprobable por máquina —una
+credencial física que sólo ve quien está delante— mientras las de instrumento bancario
+escriben una lista consultable.** Segunda reproducción consecutiva de esa asimetría.
 
 ## T441 — **UN PASE PUEDE VOLVER AMBIGUA, RETROACTIVAMENTE, LA PROSA CORRECTA DE LOS PASES ANTERIORES**
 
