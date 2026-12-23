@@ -9,6 +9,46 @@ updated: 2026-12-23
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-23 — pase 66 (puerta nº 39): **segundo cero consecutivo, pero por una causa DISTINTA a la del `pase 65` — y la predicción que lo negaba se hizo a propósito y cayó**
+
+**0 agentes on-function**, igual que el `pase 65`. **El cero se parece en la cifra y en nada
+más**, y la diferencia es lo que este pase añade a la serie.
+
+- **`Pase 65`:** el cero era **de SONDA** — el objeto del plano («agente») y el artefacto
+  catalogado («agente») son la misma palabra, así que la señal se anulaba.
+- **`Pase 66`:** la sonda por nombre sigue anulada, **pero esta vez se buscó también por el
+  VERBO (`desactivar`, `dar de baja`, `offboarding`) y por el INSTRUMENTO nacional**, que es
+  el relevo que `65-L2` prescribía. **El relevo funcionó como método y devolvió 0 igual**:
+  el acto existe en abierto (dos repos lo implementan) y el SUJETO regulado no aparece en
+  ninguno.
+
+📌 **Por eso este cero es más fuerte que el anterior: el del `pase 65` era compatible con
+«hay oferta y no la encuentro»; el de éste ya no, porque el relevo se corrió y encontró el
+verbo.**
+
+### Lo que entra nuevo en la serie esta semana
+
+| Artefacto | ★ | Licencia | Por qué aparece |
+|---|---|---|---|
+| [koushikark22/GhostAgent](https://github.com/koushikark22/GhostAgent) | 0 | Apache-2.0 | **`agent offboarding` literal** en la descripción, sobre LangGraph — el acto del plano, el sujeto equivocado |
+| [tvcuong1802/agentic-star-slack-user-deactivate-agent](https://github.com/tvcuong1802/agentic-star-slack-user-deactivate-agent) | 0 | MIT | Desactivación de usuarios por lenguaje natural — **el verbo exacto** |
+| [open-kya/kya-standard](https://github.com/open-kya/kya-standard) | 7 | `NOASSERTION` | **«Know Your Agent» re-acuñado** por la industria de agentes de IA |
+| [spytensor/muster](https://github.com/spytensor/muster) | 558 | Apache-2.0 | El «registro de agentes» más estrellado de GitHub — y es de agentes de IA |
+
+### 🔴 El aviso que esta serie debe llevar a partir de hoy
+
+**`66-L3`: el token `agent` ya no es sondable ni DENTRO de un repositorio del sector.** La
+convención `AGENTS.md` (instrucciones para agentes de código) está en **1.468.416** ficheros
+de GitHub, y **2 de las 4 plataformas sectoriales medidas la han adoptado** —
+`apache/fineract` y `EnAccess/micropowermanager` tienen `AGENTS.md` (`http 200`);
+`openMF/web-app` y `openMF/mifos-mobile` no (`404`). En `apache/fineract`, de **21**
+coincidencias de `agent`, la cabeza son `AGENTS.md`, `.claude/skills/fineract-testing`,
+`.claude/skills/fineract-database` y `CONTRIBUTING.md`.
+
+⚠️ **Caveat declarado, heredado de `63`/`64`: `search/code` cuenta COINCIDENCIAS, no
+ficheros.** La cifra de 1,4 M se publica como orden de magnitud, no como censo de
+repositorios.
+
 ## 2026-12-23 — pase 65 (puerta nº 38): **la sequía de agentes vuelve, y esta vez el cero no es de oferta sino de SONDA: el sector y esta KB llaman «agente» a dos cosas distintas**
 
 **0 agentes on-function**, frente a los **13** del `pase 64` y tras siete puertas de ceros.

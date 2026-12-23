@@ -9,6 +9,87 @@ updated: 2026-12-23
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 66 (2026-12-23) — la puerta nº 39: **la máquina de estados ya está escrita bajo Apache-2.0 y el primitivo de revocación lleva treinta años en PKI; lo que falta es el cable entre los dos**
+
+Las tres recetas salen de una sola observación medida: **el deber de mantener el padrón al día
+se descompone en tres piezas —estado, fecha y publicación— y el mundo abierto tiene las dos
+primeras en repositorios que no se conocen entre sí.**
+
+## Receta 254 — El **padrón con estado proyectado** (`roster-state-projection`)
+
+**Problema.** `apache/fineract` tiene la máquina de estados completa (`staff` 378, `isActive`
+307, `suspend` 23) y **ninguna superficie pública**; dos regiones obligan a publicar la lista
+y ninguna de esas dos tiene software. Quien parta del deber escribirá un CRUD nuevo; quien
+parta del código sólo tiene que **proyectar** lo que ya existe.
+
+**Piezas, todas verificadas en este pase:**
+- [`apache/fineract`](https://github.com/apache/fineract) — **Apache-2.0** (`APACHE_LICENSETEXT.md`, 749 B, `1420334db7dc`), 2.751 ★ — **la máquina de estados**.
+- [`openMF/web-app`](https://github.com/openMF/web-app) — **MPL-2.0** (16.725 B, `1f256ecad192`), 411 ★ — **la UI administrativa** desde donde se da de alta y de baja.
+- [`diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro`](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) — **MIT**, 86 ★ — **el lector** del dato abierto sectorial brasileño.
+
+**Cableado.**
+1. **Añade el campo que falta, que es UNO:** `deactivated_at` sobre `m_staff`. `isActive` ya
+   existe; lo que no existe en ninguna de las 13 filas es la **fecha**, y la fecha es lo que
+   el *BC registry Portal* indio exige (alta, inactivación, reactivación, baja).
+2. **Proyecta, no dupliques:** una vista de sólo-lectura sobre `m_staff` filtrada a
+   `is_active = 1`, servida como JSON público. El padrón **no es una tabla nueva**: es una
+   proyección de la existente, y por eso no se desincroniza.
+3. **Tasa el contenido con el inciso VI de ANEEL** (contato; classificação; quantidade de
+   consumidores): es el **único** contenido mínimo escrito por un regulador en las cuatro
+   regiones, así que es el esquema por defecto.
+4. ⚠️ **MPL-2.0 en la UI es copyleft débil por FICHERO.** Modificar `web-app` obliga a
+   publicar esos ficheros. Decirlo en la propuesta, no en la auditoría.
+
+## Receta 255 — La **credencial de agente con lista de revocación** (`agent-credential-revocation`)
+
+**Problema.** North America no resuelve el deber con una lista sino con **una credencial en la
+puerta** (52 Pa. Code § 111.9: *«an agent shall display his identification badge»*), y una
+credencial de plástico **no se puede dar de baja**: el cliente que la mira no sabe si sigue
+vigente. Es el caso en que la Receta 254 no aplica, porque no hay padrón que proyectar.
+
+**Piezas, todas verificadas en este pase:**
+- [`digitalbazaar/vc-revocation-list`](https://github.com/digitalbazaar/vc-revocation-list) — **BSD-3-Clause** (`LICENSE`, 1.503 B, `667132317265`), 10 ★ — **el estado de revocación** de una credencial verificable.
+- [`stripe/krl`](https://github.com/stripe/krl) — **MIT** (`LICENSE`, 1.075 B, `392ea27ac3e9`), 30 ★ — lista de revocación de claves en Go; **el modelo de lista compacta**.
+- [`crtsh/crl_monitor`](https://github.com/crtsh/crl_monitor) — GPL-3.0, 58 ★ — **el vigilante** que detecta una lista caducada. ⚠️ **GPL-3.0: úsese como servicio separado, nunca enlazado.**
+- [`apache/fineract`](https://github.com/apache/fineract) — **Apache-2.0** — el emisor: quien marca `is_active = 0` dispara la revocación.
+
+**Cableado.**
+1. La credencial física lleva un **QR que apunta a la credencial verificable**, no a una web.
+2. `is_active = 0` en `fineract` **publica la entrada en la lista de revocación**: un bit en un
+   mapa comprimido, que es justamente lo que `vc-revocation-list` implementa — se consulta sin
+   revelar a quién se está consultando.
+3. `crl_monitor` vigila que la lista se **refresque**: una lista de revocación que no se
+   actualiza es exactamente el padrón desactualizado que esta puerta persigue.
+4. 🔑 **Por qué esta receta existe: el sentido INTRUSO de la sonda `revocation list` resultó
+   ser el componente del plano (`66-L6`).** PKI lleva treinta años resolviendo «dar de baja una
+   credencial emitida a un tercero», que es este deber entero, abstraído.
+
+## Receta 256 — La **puerta de licencias por familia** (`licence-ladder-family-aware`)
+
+**Problema.** La escalera de licencias de esta KB adjudicó mal **3 de 13** ficheros en este
+mismo pase, y los tres fallos fueron **silenciosos**: `grant=0` es indistinguible de «no hay
+licencia». No es una receta de cliente: es la herramienta sin la cual las otras dos publican
+licencias falsas.
+
+**Piezas:** `curl` contra `raw.githubusercontent.com`, `grep -c` / `grep -cw`, `sha256sum`, y
+la escalera de este pase (`compose/code/p66-roster-currency/`).
+
+**Cableado, y cada paso viene de un defecto medido:**
+1. **Peldaño de ORTOGRAFÍA antes del glob** — `LICENCE` británico (`mifos-x-field-officer-app`)
+   y `license.txt` minúsculo (`bjorn2404`); **y el portador de la ASF `APACHE_LICENSETEXT.md`**,
+   que es donde vive la concesión de `fineract` (`64-L3` + `65-L3` + `66`).
+2. **Ancla en la FRASE DE CONCESIÓN, nunca en el nombre** — 8 de 13 ficheros tienen
+   `grep -cw 'MIT'` = 0 y concesión válida.
+3. **Las dos VOCES del verbo** — la ASF escribe *«licenses this file to you under»* (activa);
+   una escalera que sólo busca *«licensed under»* (pasiva) declara a la ASF sin licencia.
+4. **Primer-match-gana, lo más específico primero** — la MPL cita a la GPL; el orden es
+   corrección, no estilo.
+5. **Devuelve `UNKNOWN-FAMILY`, jamás un `0` desnudo** — un 0 significa dos cosas y una de
+   ellas es «mi escalera no conoce esta familia».
+6. **Y el contador `any=` se publica junto al `-w`**, porque `LIMITED` mete 2 falsos «MIT» en
+   un fichero **BSD** (`vc-revocation-list`): **tercera familia con el portador `LIMITED`**,
+   tras AGPL y GPL en `automotive`.
+
 ## Recetas del pase 65 (2026-12-23) — la puerta nº 38: **el esquema del padrón ya está tasado en una región, así que el modelo de datos se puede escribir ANTES de tener el dato**
 
 Las tres recetas de este pase salen de una sola observación: **el deber de publicar el padrón

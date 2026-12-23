@@ -9,6 +9,56 @@ updated: 2026-12-23
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Pase 66 (2026-12-23) — puerta nº 39: ruido del canal, serie `#427`–`#440`
+
+**Serie de ruido `#427`–`#440`** = `max(campo compartido 426, local 426 + 1)` = **427**.
+🟢 **El campo `noise_series_by_industry.energy` de `rotation.json` decía `426` al abrir y ERA
+CIERTO** — concuerda con el máximo local medido en este fichero. **Tercer pase consecutivo en
+que ese campo cuadra.** Queda en **440**. El global `noise_series_next` pertenece a otras
+industrias y se deja **INTACTO**. **No promediado.**
+
+**Catorce colisiones, todas con la fila de cabeza leída.** Bate el récord propio del `pase 65`
+(diez). Y trae **un mecanismo nuevo, el sexto**, que no estaba en el catálogo de cinco.
+
+| # | Token sondeado | `total_count` | Sentido intruso que gana | Cabeza medida | Mecanismo |
+|---|---|---|---|---|---|
+| `#427` | `revocation list` | 106 | **Revocación de certificados X.509** | [crtsh/crl_monitor](https://github.com/crtsh/crl_monitor), 58 ★, GPL-3.0 | captura de ecosistema (PKI) |
+| `#428` | `delisting` | 236 | **Retirada de un token de un exchange / NFT** | [kstka/binance_delisting](https://github.com/kstka/binance_delisting), 6 ★, sin licencia | polisemia financiera |
+| `#429` | `agent churn` | 44 | **Fuga de CLIENTES** (predicción de abandono) | [gsthong/RetainOps](https://github.com/gsthong/RetainOps), 3 ★, MIT | polisemia + homonimia |
+| `#430` | `agent offboarding` | 2 | **Baja de un EMPLEADO** y sus accesos | [koushikark22/GhostAgent](https://github.com/koushikark22/GhostAgent), 0 ★, Apache-2.0 | captura de dominio adyacente (RR. HH./IT) |
+| `#431` | `stale roster` | 1 | **Plantilla deportiva** y *free agents* generados | [MadManPetr1/tfm2-real-world-free-agent-cleanup](https://github.com/MadManPetr1/tfm2-real-world-free-agent-cleanup), 1 ★, MPL-2.0 | polisemia deportiva (**3.ª vez que «free agent» colisiona**) |
+| `#432` | `agent registry` | 804 | **Registro de agentes de IA** | [spytensor/muster](https://github.com/spytensor/muster), 558 ★, Apache-2.0 | homonimia sujeto↔tecnología |
+| `#433` | `agent lifecycle` | 332 | **Ciclo de vida de agentes de código** | [knostic/openclaw-telemetry](https://github.com/knostic/openclaw-telemetry), 93 ★, Apache-2.0 | homonimia sujeto↔tecnología |
+| `#434` | `know your agent` | 102 | **KYA de agentes autónomos de IA** | [open-kya/kya-standard](https://github.com/open-kya/kya-standard), 7 ★, `NOASSERTION` | 🆕 **re-acuñación de un término regulatorio** |
+| `#435` | `cadastro de agentes` | 11 | **Agentes del videojuego Valorant** y CRUDs de clase | [RaissaLanaM/Projeto_ValorantCrud](https://github.com/RaissaLanaM/Projeto_ValorantCrud), 1 ★ | homonimia **reproducida en PORTUGUÉS** |
+| `#436` | `agency banking` | 90 | **Agencias de gestión de OnlyFans** | [ofmtools/awesome-ofm-tools](https://github.com/ofmtools/awesome-ofm-tools), 8 ★, MIT | polisemia de «agency» |
+| `#437` | `field agent management` | 6 | AgriTech y reparto de refrescos; **todas `0 ★` y sin licencia** | [kojanePhemelo/FieldAgentManagementSystem](https://github.com/kojanePhemelo/FieldAgentManagementSystem), 0 ★ | sentido correcto, oferta nula |
+| `#438` | `agent network management` | 4 | **Operación autónoma de red/infra** | [theflorr/rackhand](https://github.com/theflorr/rackhand), 4 ★, MIT | homonimia sujeto↔tecnología |
+| `#439` | `agent deactivation` | 1 | **Desactivar un agente de IA en Jira** | [Krishna040705/Jira-AI-Agent--Deactivation-System](https://github.com/Krishna040705/Jira-AI-Agent--Deactivation-System), 0 ★, MIT | homonimia sujeto↔tecnología |
+| `#440` | `agent` **dentro de repos del sector** | 21 en `fineract` | **`AGENTS.md` y `.claude/skills/`** | `apache/fineract` — cabeza: `AGENTS.md`, 2 skills, `CONTRIBUTING.md` | 🆕 **portador por CONVENCIÓN DE FICHERO** |
+
+### 🥇🥇🥇 El sexto mecanismo: **PORTADOR POR CONVENCIÓN DE FICHERO**, y el test que lo separa de los otros cinco
+
+El catálogo tenía cinco: subcadena, colisión de siglas, ambigüedad de adjunción,
+re-segmentación de morfemas y **captura de ecosistema** (`pase 54`). `#440` no es ninguno.
+
+🔑 **El test separador, en una frase: en captura de ecosistema los rivales son DESCENDIENTES
+DE UN PROYECTO; aquí los rivales son repos SIN RELACIÓN ENTRE SÍ que comparten sólo un NOMBRE
+DE FICHERO — y el portador vive DENTRO del repositorio objetivo, no en un rival.**
+
+Tres propiedades que lo hacen peor que los cinco anteriores:
+
+1. **Crece monótonamente.** Cada repo que adopta tooling agéntico adquiere su `AGENTS.md`.
+   **1.468.416** ficheros hoy.
+2. **Contamina el INTERIOR de artefactos on-function.** `apache/fineract` es el sustrato de
+   este plano **y** devuelve ruido para el token del plano.
+3. **Es invisible a la sonda de repositorio.** No está en el nombre ni en la descripción:
+   está en el árbol. Sólo `search/code` lo ve, y `search/code` es el canal con el caveat de
+   coincidencias-vs-ficheros.
+
+📌 **Consecuencia operativa, no retórica: a partir de este pase, `agent` queda RETIRADO como
+token de búsqueda en código del sector, y el relevo es el nombre del INSTRUMENTO nacional.**
+
 ## 🆕 Pase 65 (2026-12-23) — puerta nº 38: ruido del canal, serie `#417`–`#426`
 
 **Serie de ruido `#417`–`#426`** = `max(campo compartido 416, local 416 + 1)` = **417**.

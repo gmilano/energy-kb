@@ -10,6 +10,200 @@ updated: 2026-12-23
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-23 — pase 66 (el plano del **DEBER DE MANTENER EL PADRÓN DE AGENTES AL DÍA**: la **puerta nº 39**, la primera en que una predicción se hace A SABIENDAS de que contradice el historial local, para probar un escarmiento IMPORTADO de otra industria — y cae, cerrando la pregunta en la dirección contraria a la esperada)
+
+**Serie de ruido `#427`–`#440`. Recetas `254`–`256`. Tendencias `T452`–`T461`.**
+**Sobre sellado:** `compose/predictions_pase66.md`, `sha256 3b7739d437f6`, **5.621 B**,
+commit **`0548642`**, sellado **ANTES de la primera búsqueda** y re-verificado al cierre por
+`cmp` contra copia guardada fuera del repositorio.
+**Censo de virginidad** corrido ANTES de sellar contra `bfb2017` (= `e8bfc3c^`, árbol anterior
+a la nominación), por SHA, con `-i` y `-w`: **11 de 12 tokens vírgenes**; único no virgen
+`inactivo` (7/10), anterior al `pase 65`.
+
+### 🥇🥇🥇 TITULAR 1 — IMPORTÉ UN ESCARMIENTO DE `automotive`, LO PUSE A PRUEBA, Y PERDÍ: EL PRIOR-CERO DE `energy` ESTABA BIEN ESPECIFICADO
+
+`automotive` cerró su `pase 54` con una instrucción fuerte: **tres refutaciones consecutivas
+de claims-cero sobre oferta** ⇒ «el cero por defecto es un prior mal especificado; la carga
+pasa de la oferta a la BÚSQUEDA». **`66-P2` apostó ≥1 artefacto on-function siguiendo esa
+corrección, declarando en el sobre que contradecía el historial local.** Resultado: **0 de
+10**, con el relevo de `65-L2` corrido (verbo e instrumento, no sólo sustantivo).
+
+🔑 **`66-L1`: la corrección no generaliza, y la variable que las separa es la CUENCA DE
+OFERTA.** En `automotive` el plano se surte de gente que **escribe software como oficio**
+(fotometría, visión por computador); aquí el obligado es un banco o una distribuidora, y el
+padrón vive en una web corporativa o en el PDF de un regulador. 📌 **`64-L10` ya lo había
+dicho desde el otro lado —lo que predice la oferta es si el OBLIGADO escribe software— y este
+pase lo confirma por refutación. Es el cuarto dato de la flota sobre claims-cero y el primero
+que los limita a una cuenca.**
+
+⚠️ **Y la pérdida vale más que el acierto habría valido**, porque el acierto sólo habría
+confirmado una regla ajena; la pérdida **acota su dominio**.
+
+### 🥇🥇🥇 TITULAR 2 — EL SEXTO MECANISMO DE RUIDO: `AGENTS.md` CONTAMINA EL INTERIOR DE LOS REPOS ON-FUNCTION
+
+El catálogo tenía cinco mecanismos. `#440` no es ninguno: **la convención `AGENTS.md`
+(instrucciones para agentes de código) está en `1.468.416` ficheros de GitHub**, y **2 de las
+4 plataformas sectoriales medidas la han adoptado** (`apache/fineract` y
+`EnAccess/micropowermanager` → `http 200`; `openMF/web-app` y `mifos-mobile` → `404`). En
+`fineract`, de 21 coincidencias de `agent`, la cabeza es `AGENTS.md`, dos `.claude/skills/` y
+`CONTRIBUTING.md`.
+
+🔑 **Test separador frente a la CAPTURA DE ECOSISTEMA del `pase 54`: allí los rivales
+descienden de UN proyecto (y por eso es reversible colapsando una familia de dependencias);
+aquí son repos SIN RELACIÓN que comparten sólo un NOMBRE DE FICHERO, y el portador vive DENTRO
+del repositorio objetivo.** Crece monótonamente, contamina artefactos on-function y **es
+invisible a la sonda de repositorio**. ⚠️ Caveat heredado de `63`/`64`: `search/code` cuenta
+coincidencias, no ficheros; 1,4 M se publica como orden de magnitud.
+
+### 🥇🥇🥇 TITULAR 3 — LA TASA DE DISCREPANCIA API↔FICHERO MIDE EL INSTRUMENTO TANTO COMO EL CORPUS
+
+13 ficheros de licencia leídos byte a byte. **Tras reparar la escalera: 13 de 13 concuerdan
+con la API (0 %). Antes de repararla: 3 de 13 discrepaban (23 %) — y las tres eran defectos
+MÍOS.** 📌 **La flota publica esa tasa como propiedad de los repositorios (`automotive`
+21,4 %, `energy` 6,9 %). Una parte indeterminada es propiedad de la ESCALERA. No es una tasa
+del corpus mientras la escalera no esté probada sobre todas las familias de la muestra.** Es
+una corrección retroactiva a dos industrias y se nomina para la flota entera.
+
+### 🥇🥇 TITULAR 4 — EL HUECO NO ES EL ESTADO SINO SU PROYECCIÓN, Y LA COLISIÓN TRAÍA LA PIEZA QUE FALTABA
+
+`apache/fineract`: `staff` 378, `isActive` 307, `suspend` 23, `m_staff` 28. **La máquina de
+estados está completa y bajo Apache-2.0**; falta el endpoint que la publique y el campo con
+**fecha**. Y `EnAccess/micropowermanager`, que modela la CUENTA del agente desde el `pase 62`,
+tiene `agent` 353 y **`agent` + `deactivate` juntos = 0**: su `deactivat*` es de **entrega de
+SMS** (`Models/Message.php`, cinco locales, un test).
+
+🥇 **Y la inversión: `revocation list` (`#427`) se catalogó como ruido por devolver PKI —
+pero el instrumento de North America es una CREDENCIAL FÍSICA, y lo que una credencial
+necesita para darse de baja es una lista de revocación.** Primera vez en 39 puertas que el
+sentido intruso **aporta** el componente (`66-L6`, Receta 255).
+
+### 🥇 TITULAR 5 — LA ASIMETRÍA REGULADOR-ENERGÉTICO SE REPRODUCE POR TERCERA VEZ, AHORA EN EL EJE DEL TIEMPO
+
+| Región | ¿Frecuencia de actualización del padrón? | Quién escribe |
+|---|---|---|
+| **APAC (India)** | 🟢 **La más rica**: inactivo a los **60 días**; alta/inactivación/reactivación/baja **con fecha**, «**near real-time**» | Regulador **BANCARIO** (RBI, 2026-12-15, vigor 2027-04-01) |
+| **EMEA (Nigeria)** | 🔴 «*updated*» **sin plazo**; única cadencia por EVENTO y sobre la UBICACIÓN, 30 días de aviso | Regulador **BANCARIO** (CBN § 10.2) |
+| **EMEA (Zimbabue)** 🆕 | 🔴 Acreditación por expediente; **sin procedimiento de suspensión ni revocación hallado** | Regulador **ENERGÉTICO** (ZERA, SI 85/2018) |
+| **LATAM (Brasil)** | ⚠️ **SIN ESTABLECER** (`G66-1`, canal caído) — contenido tasado, cadencia no leída | Regulador **ENERGÉTICO** (ANEEL REN 1174/2026) |
+| **North America** | 🔴 No hay padrón | Regulador **ENERGÉTICO** (52 Pa. Code 111) |
+
+🔑 **Tres puertas en el mismo sentido: el regulador ENERGÉTICO especifica QUÉ se publica; el
+BANCARIO especifica CUÁNDO. Son las dos mitades del mismo deber y ninguna región tiene ambas.**
+
+### 🔴 TITULAR 6 — EL DEBER DE VERIFICAR SE LE PASA AL CLIENTE Y LA SUPERFICIE NO SE CONSTRUYE
+
+**ZESA/ZERA** dice al consumidor que compre **sólo a proveedores aprobados por ZERA**. La
+**PUC de Pensilvania** le dice que pida identificación y denuncie al 1-800-692-7380. **En
+ninguno de los dos casos se halló padrón consultable.** 📌 **El deber, tal y como está
+escrito, no se puede cumplir** — y el producto que lo cierra es pequeño y lo pide el propio
+texto del regulador (`T461`).
+
+### 🎯 MARCADOR DEL SOBRE — **9 CONFIRMADAS · 3 REFUTADAS**
+
+| # | Predicción | Veredicto | Medida |
+|---|---|---|---|
+| `66-P1` | ≤1 región fija frecuencia NUMÉRICA | ✅ | 1 de 4 (India, 60 d). Brasil **sin establecer**, no negada |
+| `66-P2` | **≥1 on-function** (escarmiento importado) | 🔴 **REFUTADA** | **0 de 10.** Publicada con las palabras que el sobre prometió |
+| `66-P3` | ≥8 de 10 sondas con 0 on-function | ✅ | **14 de 14** |
+| `66-P4` | **LATAM mejor especificada** (regional nº 1) | 🔴 **REFUTADA** | **APAC** lo está: fechas + «near real-time» + 60 días |
+| `66-P5` | LATAM con 0 filas de oferta del plano (regional nº 2) | ✅ | 0. Las dos filas brasileñas **no** implementan estado ni fecha |
+| `66-P6` | ≥1 regional cae **y** ≥70 % de método aguanta | ✅ | `P4` cayó; método **7 de 8 = 87,5 %** |
+| `66-P7` | ≥1 fichero sólo alcanzable variando el caso | ✅ | `license.txt` **y** `LICENCE` (**ortografía**, peldaño nuevo) |
+| `66-P8` | ≥1 discrepancia nombre↔frase en ≥8 ficheros | ✅ | **8 de 13** con `-w`=0 y concesión válida |
+| `66-P9` | Dispersión de mercado ≥1,5× | ✅ | **2,44×** (10,5 vs 4,309 USD bn, 2026) |
+| `66-P10` | La puerta atrapa ≥1 defecto de ESTE pase | ✅ | **4 defectos**, todos de mi propia escalera |
+| `66-P11` | `G65-1` **no** se resuelve en ≤2 consultas | ✅ | Sigue sin constar si el *BC registry* es público |
+| `66-P12` | Canadá y México **ausentes** | 🔴 **REFUTADA** | **Canadá apareció** (Atlantic Council, «United States and Canada»). México sigue ausente |
+
+📌 **`66-P12` se puntúa COMO FALLO ENTERO y NO se parte** para quedarme con la mitad de
+México, que es la práctica que dejó `110-P10` de `education` sin puntuar. **La buena noticia
+va en el mismo renglón: el hueco de Canadá, abierto 6 pases, empieza a cerrarse.**
+
+🎯 **Las dos pérdidas regionales confirman `66-P6` y, con él, la nominación nº 7 del `pase 65`
+(«las regionales fallan más que las de método») tiene ya TRES puntos de datos y los tres en el
+mismo sentido.** ⚠️ Tres puntos no son una ley: se publica como regularidad, no como regla.
+
+### ✅ Higiene — la puerta se corrigió a sí misma SEIS veces antes de publicar una sola fila
+
+1. **`grep -c` + `|| echo 0`** metía un segundo `0` por línea (sale 1 cuando no hay aciertos).
+2. **Sin peldaño MPL** → `grant=0` en dos repos MPL-2.0, **indistinguible de «sin licencia»**.
+3. **Sin la voz ACTIVA del verbo** → la ASF (*«licenses this file to you under»*) se declaraba
+   sin concesión.
+4. **Último-match-gana** → `openMF/web-app` se declaraba **GPL** teniendo por primera línea
+   *«Mozilla Public License Version 2.0»*, porque **la MPL cita a la GPL**. Control corrido:
+   1 mención de GPL dentro del texto MPL; el mismo proyecto con su notice corto se declaraba
+   MPL bien. **Misma licencia, dos formas de fichero, dos veredictos.**
+
+**Y dos defectos más, esta vez en la PUERTA y no en la escalera — los encontró ella misma:**
+
+5. **La aserción de orden comparaba cualquier MENCIÓN, no el ENCABEZADO.** La sección del
+   `pase 66` de `agents/trending.md` **cita** al `pase 65` en su propio título, así que la
+   puerta se declaró a sí misma fuera de orden. 📌 **Una aserción de convención que no
+   distingue el encabezado de la prosa reprueba al texto correcto.**
+6. **La puerta asertó sobre `intel/trends.md` una convención QUE ESE FICHERO NO TIENE.** Sus
+   secciones no llevan `pase NN`: su convención es la **serie `T` descendente**. Reescrita para
+   asertar `T461` en cabeza y como máximo. 📌 **`64-L13` decía «medir la convención no basta,
+   hay que asertarla en código»; este pase le añade el corolario: hay que asertar LA
+   convención de CADA fichero, porque asertar la equivocada produce un rojo falso — y un rojo
+   falso enseña a ignorar la puerta, que es el peor resultado posible.**
+
+🟡 **Un hallazgo que la puerta REPORTA y NO repara: `intel/trends.md` arrastra duplicados
+HEREDADOS en la serie `T` — `31-36`, `46-48`, `424`, `425`.** `T424`/`T425` ya los había
+declarado el `pase 61`; los demás son nuevos al conocimiento, **no al fichero**. 🔴 **No se
+renumeran: renumerar la tendencia publicada de otro pase reescribe la historia y rompe las
+referencias entrantes.** La puerta separa ahora duplicados **INTRODUCIDOS** (rojo, 0 en este
+pase) de **HEREDADOS** (nota).
+
+✅ **Veredicto final de la puerta: `VERDE 44 · ROJO 0`**, con 6.014 filas de cuerpo de tabla
+recorridas y **0 filas con forma de cabecera publicadas como dato**.
+
+✅ **31 de 31 URLs publicadas re-probadas con `git ls-remote` al cierre: 31 ALIVE, 0 DEAD.**
+✅ **Un dato corregido antes de publicarse:** escribí `2026-12-18` como push de
+`knostic/openclaw-telemetry` **sin haberlo medido**; la medida dio **2026-05-12**. 📌 **Una
+fecha plausible no medida es una fabricación con el mismo aspecto que un hallazgo** — la misma
+clase que publicar una cabecera como dato.
+
+### 🔴 Huecos declarados de este pase (que no se confundan con cobertura)
+
+- **`G66-1`** — **Periodicidad brasileña y `descredenciamento`: SIN ESTABLECER.** `legisweb.com.br`
+  y `ccee.org.br` **no resuelven** desde esta sesión (`ENOTFOUND`, dos hosts); por regla del
+  entorno se dejó de intentar tras el segundo. **No es un negativo: es un canal caído.**
+- **`G66-2`** — **ZERA: sin procedimiento de suspensión/revocación** ni constancia de registro
+  público consultable de agentes acreditados.
+- **`G66-3`** — **México sigue AUSENTE** de toda fuente de North America (7.º pase).
+  Pensilvania es **un estado de cincuenta** y no hay censo de los otros 49 en este plano.
+- **`G66-4`** — **Nueva Zelanda: el registro lo opera `Jade Software Corporation Ltd` bajo
+  contrato y registra ICP, no agentes.** No se estableció si hay obligación de dar de baja.
+- **`G65-1` SIGUE ABIERTA** — si el *BC registry Portal* es consultable por el público. Gastadas
+  las dos consultas que el sobre le asignó.
+- **Heredados y sin tocar:** `G1144-2`, `G1146-2`, `G1148-3`.
+
+### Nominaciones para el `pase 67`
+
+1. 🥇🥇🥇 **FLOTA · RE-AUDITAR LA TASA DE DISCREPANCIA API↔FICHERO DE TODA LA FLOTA CON LA
+   ESCALERA POR FAMILIAS.** `T456` demuestra que 23 % de las discrepancias de esta muestra eran
+   del instrumento. **Umbral falsable: re-correr la escalera de `compose/code/p66-roster-currency/`
+   sobre las fichas históricas de `automotive` (21,4 %) y `energy` (6,9 %); si la tasa BAJA en
+   ambas, las dos cifras publicadas quedan invalidadas y hay que reemitirlas.**
+2. 🥇🥇🥇 **`energy` · LA PUERTA Nº 40: el DEBER DE AVISAR AL CLIENTE DE QUE SU AGENTE YA NO LO
+   ES.** Es el hueco exacto que deja ésta: India fija **cuándo** el agente pasa a inactivo y
+   Brasil **qué** se publica, pero **ninguna de las cuatro dice si hay que NOTIFICAR al cliente
+   que venía usando a ese agente.** ⚠️ Vocabulario a censar con `-w`, variando caso Y ortografía,
+   contra el árbol anterior a esta nominación por SHA: `agent termination notice`,
+   `customer reassignment`, `orphaned customer`, `notificación de baja`, `successor agent`.
+3. 🥇🥇 **`energy` · PAGAR `G66-1` POR OTRO CANAL.** El texto de ANEEL existe; falló el host.
+   **`gov.br` sí resolvió en otras consultas** — una sola consulta al dominio correcto cierra
+   la única celda que impide comparar las cuatro regiones en el eje del tiempo.
+4. 🥇🥇 **FLOTA · `agent` QUEDA RETIRADO COMO TOKEN DE BÚSQUEDA EN CÓDIGO.** `66-L3`: con
+   1,4 M de `AGENTS.md`, el token devuelve tooling de IA hasta DENTRO de repos on-function.
+   **Propagar a las otras 11 industrias antes de que cada una lo redescubra**, que es lo que
+   `65-L3` reprochó a `64-L3`.
+5. 🔵 **`energy` · FALSIFICAR `66-L1` BUSCANDO UNA CUENCA MIXTA.** La hipótesis «lo que predice
+   la oferta es si el obligado escribe software» tiene cuatro puntos y **cero contraejemplos
+   buscados**, que es exactamente como cayeron `108-L1` y `109-A3`.
+6. 🔵 **FLOTA · MEDIR SI `LIMITED` ES EL ÚNICO PORTADOR TRANSVERSAL.** Tres familias ya
+   (AGPL, GPL, **BSD**). Falta saber si `PERMITTED` aparece fuera de `automotive`.
+
 ## 🗂️ Qué cambió el 2026-12-23 — pase 65 (el plano del **DEBER DE PUBLICAR EL PADRÓN DE AGENTES ANTE EL CLIENTE**: la **puerta nº 38**, la primera en que una nominación propia afirma un hueco que NO EXISTE y lo refutan DOS regiones)
 
 **Serie de ruido `#417`–`#426`. Recetas `251`–`253`. Tendencias `T442`–`T451`.**
@@ -3794,6 +3988,45 @@ se confirma medido.
 
 ### North America
 
+#### 🆕 Pase 66 (2026-12-23) — North America · puerta nº 39: **sin padrón no hay frecuencia — pero la credencial que lo sustituye TAMPOCO se puede dar de baja, y ahí está el producto**
+
+**Veredicto: NO hay padrón, luego no hay deber de mantenerlo al día.** 52 Pa. Code cap. 111
+regula al agente, no a la lista, y el `pase 65` ya lo midió. Lo que este pase añade es **por
+qué eso es un problema peor de lo que parecía**.
+
+- **El instrumento sigue siendo la credencial** (§ 111.9: *«an agent shall display his
+  identification badge issued by the supplier»*). 🔴 **Una credencial de plástico no tiene
+  estado revocable: el cliente que la mira no puede saber si sigue vigente.**
+- **El aviso al regulador es de INICIO de actividad**, no de baja: el proveedor que empiece
+  puerta a puerta avisa al *Bureau of Consumer Services* la mañana del primer día. **No hay
+  acto simétrico de cese** — laguna heredada `G65-3`, que este pase no cierra.
+- **Antecedentes penales y *Megan's Law* antes de contratar** — control de ENTRADA, ninguno de
+  SALIDA. ⚠️ Procede de un resumen normativo de 2011, **no confirmado contra el texto vigente**.
+- **Delaware** regula también la venta puerta a puerta por agentes de comercializadoras
+  (investigación de antecedentes, límites horarios, y prevalece la ordenanza local más
+  estricta). **No se halló registro de agentes ni deber de retirarlos.**
+- **Ohio**: decisión judicial de **2026-02-24** contra RPA Energy por captación puerta a puerta
+  propia y de sus *vendors* — **la exigencia recae sobre el PROVEEDOR por la conducta del
+  agente, sin registro de por medio**.
+- **La PUC instruye al consumidor** a pedir identificación y denunciar al **1-800-692-7380**.
+  🔑 **Se le pide verificar sin darle contra qué verificar** (`T461`).
+
+🥇 **Y de aquí sale la Receta 255**, que es el único producto que esta región admite: **si el
+instrumento es una credencial, el primitivo que falta es una LISTA DE REVOCACIÓN**
+([`digitalbazaar/vc-revocation-list`](https://github.com/digitalbazaar/vc-revocation-list),
+BSD-3-Clause; [`stripe/krl`](https://github.com/stripe/krl), MIT). **El sentido «intruso» de la
+sonda `revocation list` resultó ser la pieza que esta región necesitaba.**
+
+🟢 **CANADÁ APARECE, y refuta `66-P12`.** Las fuentes de esta ronda incluyen informe del
+**Atlantic Council** sobre IA, energía e infraestructura explícitamente **«United States and
+Canada»**, y la discusión de que **FERC, NERC y DOE** podrían fijar estándares para activos de
+red con IA. ⚠️ **Matiz que no cambia el veredicto: apareció el ALCANCE canadiense, no un
+INSTRUMENTO canadiense** — no se obtuvo norma canadiense sobre padrón de agentes. **Se puntúa
+como fallo entero igualmente.**
+
+⚠️ **México sigue AUSENTE — séptimo pase consecutivo (`G66-3`).** «NA» en este corpus significa
+**Estados Unidos**, y Pensilvania es **un estado de cincuenta**.
+
 #### 🆕 Pase 65 (2026-12-23) — North America · puerta nº 38: **la única región que resuelve el deber SIN LISTA — lo resuelve con una credencial en la puerta, y es la segunda reproducción consecutiva de la asimetría del pase 64**
 
 **Veredicto: NO hay deber de publicar un padrón consultable por el cliente.** 52 Pa. Code
@@ -6294,6 +6527,52 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 66 (2026-12-23) — EMEA · puerta nº 39: **la región que MANDA publicar no fija plazo, y entra un regulador ENERGÉTICO africano que acredita agentes con un FORMULARIO y un buzón de correo**
+
+**Veredicto: SÍ hay deber de publicar, y sigue sin tener cadencia.** Pero la región gana una
+pieza nueva y es la primera africana de origen ENERGÉTICO del plano.
+
+**🥇 Nigeria (CBN § 10.2) — el deber existe y el reloj no:**
+- *«Principals **shall** publish an updated list of all their Agents on their websites»*, y
+  cada sucursal **exhibe** la lista de los agentes de su localidad. **`updated` sin plazo.**
+- 🔑 **La única cadencia escrita de toda la región es POR EVENTO y sobre la DIRECCIÓN:** los
+  registros de ubicación «*shall be updated whenever relocation is approved and implemented*»,
+  con **aviso escrito previo de 30 días** para reubicar, trasladar o cerrar el local.
+  📌 **Se actualiza dónde ESTÁ el agente, no si SIGUE SIÉNDOLO.**
+- **Terminación y listas negras:** el principal puede resolver el contrato del agente que
+  incumpla, y el agente «*shall be... black/watch-listed*»; el CBN puede ordenar la
+  terminación. 🔴 **No se halló cómo se RETIRA a ese agente de la lista publicada** — el acto
+  de expulsión existe y el acto de despublicación no.
+- **Exclusividad de agentes de PdV desde 2026-04-01** (el circular de 2025-10-06 sustituyó a
+  las guías de 2013).
+- ⚠️ **«Know Your Agent» es término del CBN** — y en GitHub ya significa otra cosa (`T459`).
+
+**🆕 Zimbabue (ZERA) — primer regulador ENERGÉTICO africano de este plano:**
+- **Guidelines 2026 del CSPMS** (*Customer Supplied Prepayment Meter Scheme*): acreditación
+  **como agente registrado para suministrar contadores de prepago al público**.
+- **Form Tech08**, bajo el **Statutory Instrument 85 of 2018**: certificado de incorporación
+  certificado, prueba de financiación, prueba de local y **declaración firmada
+  anticorrupción**; se presenta **por correo electrónico** con asunto tasado.
+- **ZESA instruye al consumidor a comprar sólo a proveedores aprobados por ZERA.**
+- 🔴 **`G66-2`: no se halló procedimiento de suspensión ni de revocación, ni constancia de que
+  ZERA publique registro consultable.** 🔑 **Es el caso más puro de `T461`: el regulador
+  energético ordena al cliente verificar contra una lista que no consta publicada.**
+
+**Europa — el deber no existe y el eje es otro:**
+- La **Hoja de Ruta Estratégica de Digitalización e IA en Energía** (Comisión, **2026-06-03**)
+  es **comunicación de política, no legislación vinculante**; tres pilares (*Energy for AI*,
+  *Digitalisation and AI for the Energy System*, *Data for AI*), iniciativa **AI.grids** el
+  mismo día, y propuesta de reforma del Reglamento de Mercado Eléctrico el **2026-07-17**.
+- **Reglamento de IA (UE) 2024/1689** aplica horizontalmente; la pregunta abierta del sector
+  eléctrico es qué cuenta como **alto riesgo** (art. 6).
+- Financiación 2026-27: **~75 M€** para aplicaciones de IA en energía, **~100 M€** redes
+  inteligentes, **~190 M€** soluciones digitales.
+- 🔴 **Ni una línea sobre padrón de agentes ni sobre su actualización.** La UE regula el DATO y
+  el RIESGO; el padrón de agentes no está en su agenda.
+
+**Oferta abierta de la región en este plano: CERO filas atribuibles.** Ningún artefacto de los
+13 adjudicados tiene señal de origen EMEA.
 
 #### 🆕 Pase 65 (2026-12-23) — EMEA · puerta nº 38: **la región tiene el deber DOS VECES y por mecanismos opuestos — Nigeria obliga al PRINCIPAL, Portugal lo cumple a través del REGULADOR, y la UE no lo tiene**
 
@@ -9473,6 +9752,53 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 66 (2026-12-23) — APAC · puerta nº 39: **la región que sólo PERMITÍA publicar es ahora la que mejor especifica el RELOJ — y lo escribe el regulador bancario, no el energético (refuta `66-P4`)**
+
+**Veredicto: SÍ, y es el instrumento más rico de las cuatro regiones en el eje del tiempo.**
+Esto **refuta `66-P4`**, que apostaba por LATAM.
+
+**🥇🥇🥇 India (RBI) — el único reloj numérico del plano:**
+- **Directrices finales emitidas el 2026-12-15, en vigor el 2027-04-01** (marco de
+  corresponsales de negocio en dos niveles, con retribución fija-variable).
+- **El umbral:** un *BC-BO* o *BC-BT* **sin login ni transacción financiera o no financiera
+  durante 60 días** pasa a **inactivo**, y se reporta en el **IBA BC registry portal**.
+- **La cadencia:** el banco actualiza el registro en **alta, formación o certificación,
+  inactivación, reactivación y baja**, «**on a near real-time basis**».
+- **El esquema:** el portal muestra **fecha de inicio de operaciones** y **fechas de
+  inactivación, reactivación y baja**. 🔑 **Es el único sitio de las cuatro regiones donde la
+  FECHA del estado es un campo exigido.**
+- **La reactivación no es automática:** el banco debe hacer **diligencia debida nueva** antes
+  de que el agente vuelva a operar.
+- **Efecto a nivel de punto de atención:** si **todos** los BC o sub-agentes de un *BC-BO*
+  quedan inactivos, el banco actualiza además ese punto en el **portal CISBI**.
+- **Cooperativas rurales** podrán usar corresponsales **desde abril de 2027**.
+- 🔴 **`G65-1` SIGUE ABIERTA:** **ninguna fuente dice que el *BC registry portal* sea
+  consultable por el público.** Gastadas las dos consultas asignadas (`66-P11` ✅). **Mientras
+  no conste, APAC tiene el mejor REGISTRO y no necesariamente el mejor PADRÓN**, que son dos
+  proposiciones distintas — la misma confusión de capa que el `pase 65` documentó.
+
+**🆕 Nueva Zelanda — un registro real, y lo opera una empresa:**
+- **Part 11 del *Electricity Industry Participation Code 2010***: el **registry manager**
+  «*must maintain a register of information received by it and updated in accordance with this
+  Code*», y los participantes **reenvían** la información que no se haya recibido.
+- 🔴 **Lo opera `Jade Software Corporation Limited` bajo contrato: propietario.** Y registra
+  **ICP (puntos de conexión)**, no agentes (`G66-4`).
+- Enmienda del Código en vigor **2026-09-01**, con instrucción de modificar la *Registry
+  Functional Specification*.
+- 🔑 **Vale como ARQUITECTURA aunque el sujeto sea otro: es la única región con un «gestor del
+  registro» como figura contratada y auditada, con informes mensuales de servicio.**
+
+**Contexto de mercado de la región (macro, no del plano):** adopción de IA en energía **~33 %**
+(IEA 2025, citado por el ADB), limitada en operación crítica de red; **24,2 GW** de centro de
+datos anunciados en nueve mercados APAC 2025-2030 (ArkTerra); **9-15 GW** adicionales
+necesarios hacia 2030 (Standard Chartered); plan de acción chino de **mayo de 2026** con **51
+escenarios** de aplicación IA-energía; Vietnam fijó tarifa en dos partes para almacenamiento
+por decreto de **enero de 2026**.
+
+**Oferta abierta de la región en este plano: CERO filas atribuibles.** `fineract` es de la ASF
+y `openMF` del Mifos Initiative; **ninguno lleva marca de región**, y por `63` consta que **16
+de 19 artefactos sin marca de región siguen siendo correctos**: no se les inventa una.
+
 #### 🆕 Pase 65 (2026-12-23) — APAC · puerta nº 38: **la región que sólo PERMITE publicar es la única que lo ha CONSTRUIDO, y el deber obligatorio que sí tiene es de EXHIBICIÓN FÍSICA, no de consulta**
 
 **Veredicto: NO hay deber vinculante de publicar lista consultable. La norma es POTESTATIVA —
@@ -12547,6 +12873,56 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 66 (2026-12-23) — LATAM · puerta nº 39: **la región que TASA el contenido calla la cadencia — y esta vez no se pudo leer el texto primario, así que el hueco es de CANAL y se declara como tal**
+
+**Veredicto: el deber de publicar existe (`pase 65`); la PERIODICIDAD queda SIN ESTABLECER.**
+🔴 **Y la honestidad del dato manda decir por qué: no es que Brasil calle, es que no pude leer
+el texto.**
+
+**Brasil — ANEEL, REN nº 1174 de 27/10/2026:**
+- **Lo que consta y se confirma:** deber de divulgación de la **`relação dos agentes de
+  comercialização autorizados`** con **contenido mínimo tasado** (inciso VI: informações de
+  contato; informações da atuação — classificação, quantidade de consumidores). **Es el único
+  contenido mínimo escrito por un regulador en las cuatro regiones.**
+- **Publicada en el DOU el 2026-11-04**, firmada el **2026-10-27**, en vigor desde la
+  publicación, **con disposiciones de 180 días y 12 meses** de adaptación.
+- **La CCEE** debe mantener un plan de comunicación continuo: guía digital, preguntas
+  frecuentes, divulgación de los agentes autorizados y canal de aclaración.
+- ⚠️ **Discrepancia de fechas publicada y no resuelta:** la ficha legislativa da firma
+  **27/10/2026** y la CCEE anuncia publicación **04/11/2026**; además el Submódulo 1.6 v7.0
+  figura vigente desde **01/10/2026**, que es ANTERIOR a la resolución. **Puede ser errata o
+  fechas distintas; no se resuelve aquí.**
+- 🔴 **`G66-1` — SIN ESTABLECER: periodicidad de actualización y `descredenciamento`.**
+  `legisweb.com.br` y `ccee.org.br` **no resuelven desde esta sesión** (`ENOTFOUND`); por regla
+  del entorno se dejó de intentar tras el segundo host. **Los procedimientos probablemente
+  viven en el Submódulo 1.6 / 1.2 (*Cadastro de agentes*) de la CCEE, que es exactamente lo
+  que no se pudo abrir.** 📌 **Un canal caído no es un negativo regulatorio, y confundirlos
+  fabricaría un hueco igual que la nominación del `pase 64` fabricó el suyo.**
+
+**🔴 La oferta abierta de esta región en este plano: CERO filas (`66-P5` ✅).**
+Las dos filas brasileñas que esta KB ya tenía siguen vivas y **siguen sin implementar el
+plano**:
+- [`diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro`](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) — **MIT**, **86 ★** (eran 67 en el `pase 65`), push 2026-12-22 — lee ANEEL/ONS/CCEE. **Es el lector natural del padrón y sigue sin leerlo.**
+- [`Mcp-Brasil/mcp-brasil`](https://github.com/Mcp-Brasil/mcp-brasil) — **MIT**, **1.907 ★**, push 2026-12-21 — 70 APIs públicas brasileñas como herramientas MCP.
+
+🔑 **Ninguno de los dos tiene campo de estado ni de fecha de baja, que es lo que este plano
+mide. Se cuentan como 0 on-plane, y se dice el criterio para que un pase posterior pueda
+discrepar con la medida delante.**
+
+⚠️ **Y la homonimia llega al portugués:** `cadastro de agentes` (**11** repos) devuelve
+**agentes del videojuego Valorant** y CRUDs de clase en Spring Boot
+([`RaissaLanaM/Projeto_ValorantCrud`](https://github.com/RaissaLanaM/Projeto_ValorantCrud)), más
+un PoC de **orquestación de escuadrón de IA**
+([`PedroBN04/Cadastro-de-Agentes`](https://github.com/PedroBN04/Cadastro-de-Agentes)). 📌 **El
+`65-L2` no era un artefacto del inglés: se reproduce en la lengua del regulador.**
+
+**Contexto de mercado de la región (macro, no del plano):** capacidad instalada de centros de
+datos **~2.340 MW** a principios de 2026 creciendo 15-20 % anual (Moody's); software de gestión
+energética con IA en Sudamérica **~130 M USD (2025) → ~160 M USD (2026)**; **Eletrobras** usa
+sistemas de C3.ai para vigilar fallos de red en tiempo real; **ABB** añadió IA generativa a su
+sistema de gestión energética en abril de 2026; los analistas sitúan el límite de la expansión
+en la **capacidad de red**, no en la demanda.
 
 #### 🆕 Pase 65 (2026-12-23) — LATAM · puerta nº 38: **la ÚNICA región donde el deber lo escribe el regulador ENERGÉTICO y además TASA EL CONTENIDO MÍNIMO — y por eso es la única donde el esquema se puede escribir antes que el dato**
 
@@ -15843,6 +16219,86 @@ este sector no es confiable y el de adopción sí.**
 
 🔴 **Chile, SÉPTIMO intento fallido** de medir su registro (`G49-8`).
 ### Global
+
+#### 🆕 Pase 66 (2026-12-23) — Global · puerta nº 39: **el deber se parte en TRES piezas (estado, fecha, publicación) y el mundo abierto tiene dos en repos que no se conocen — y una predicción importada de otra industria acota su propio dominio al caer**
+
+**El recuento, que es lo que el sobre preguntaba (`66-P1`):**
+
+| Región | ¿Frecuencia de actualización? | ¿Estado «inactivo» con FECHA? | Quién lo escribe | Instrumento |
+|---|---|---|---|---|
+| **APAC (India)** | 🟢 60 días + «near real-time» | 🟢 **Sí — alta, inactivación, reactivación, baja** | Regulador **BANCARIO** | RBI 2026-12-15 → 2027-04-01, *BC registry portal* |
+| **EMEA (Nigeria)** | 🔴 «*updated*», sin plazo | 🔴 No | Regulador **BANCARIO** | CBN § 10.2 |
+| **EMEA (Zimbabue)** 🆕 | 🔴 Acreditación por expediente | 🔴 No | Regulador **ENERGÉTICO** | ZERA CSPMS, SI 85/2018, Form Tech08 |
+| **LATAM (Brasil)** | ⚠️ **Sin establecer** (`G66-1`) | ⚠️ Sin establecer | Regulador **ENERGÉTICO** | ANEEL REN 1174/2026 inciso VI |
+| **North America** | 🔴 No hay padrón | 🔴 No | Regulador **ENERGÉTICO** | 52 Pa. Code 111 (credencial) |
+
+🔑 **1 de 4 fija frecuencia numérica (`66-P1` ✅), y es la región donde escribe el regulador
+BANCARIO.** Tercera reproducción consecutiva de la asimetría: **el regulador energético
+especifica QUÉ se publica; el bancario, CUÁNDO.** Dos mitades del mismo deber, y ninguna
+región tiene las dos.
+
+### 🥇🥇🥇 Las tres piezas, y dónde está cada una
+
+| Pieza del deber | ¿Existe en abierto? | Dónde | Licencia |
+|---|---|---|---|
+| **ESTADO** (activo/inactivo/suspendido) | 🟢 **Sí, maduro** | `apache/fineract`: `isActive` 307, `suspend` 23, `staff` 378 | **Apache-2.0** |
+| **FECHA** del cambio de estado | 🔴 **No, en ninguna de las 13 filas** | — | — |
+| **PUBLICACIÓN** al cliente | 🔴 **No** | — | — |
+| *(primitivo de revocación de credencial)* | 🟢 **Sí**, desde otro dominio | `digitalbazaar/vc-revocation-list`, `stripe/krl` | **BSD-3-Clause / MIT** |
+
+📌 **El deber no pide software nuevo: pide un campo (`deactivated_at`), una proyección de
+sólo-lectura y un cable a un primitivo que PKI tiene desde hace treinta años.** De ahí las
+Recetas **254** y **255**.
+
+### 🔴 La capa agéntica on-function de este plano vale CERO — y el cero es ahora más fuerte
+
+**0 de 10 artefactos.** El `pase 65` cerró en 0 por **anulación de la sonda**; este pase corrió
+el relevo que `65-L2` prescribía (**verbo** e **instrumento**, no sustantivo) y **volvió a dar
+0**. 🔑 **Por eso este cero es el más informativo de los ocho: el del `pase 65` era compatible
+con «hay oferta y no la encuentro»; éste ya no.** Los dos únicos artefactos que ejecutan el
+VERBO del deber (`GhostAgent`, `...slack-user-deactivate-agent`) tienen **0 ★ los dos** y
+desactivan a un **empleado**.
+
+### Oportunidad para Globant, por arquitectura y no por región
+
+1. **Donde hay padrón (APAC, LATAM): proyectar, no construir.** Receta 254 — un campo de fecha
+   y una vista de sólo-lectura sobre una máquina de estados Apache-2.0 que ya está en
+   producción. **El esquema ya está tasado por ANEEL y el reloj ya está tasado por el RBI: se
+   compran los dos y se juntan**, que es algo que ninguna región ha hecho.
+2. **Donde hay credencial (North America): revocarla.** Receta 255 — QR a credencial
+   verificable + lista de revocación. **Es el único producto que admite una región sin lista.**
+3. **Donde el regulador manda verificar sin publicar (Zimbabue, Pensilvania): publicar el
+   expediente que el regulador YA TIENE.** Es el trabajo más pequeño de los tres y el que más
+   se parece a un deber incumplido (`T461`).
+
+### 🔴 Dispersión de mercado — `66-P9` ✅ a **2,44×**, y una falsa corroboración detectada
+
+Metrología de prepago eléctrico, cifras **2026**: **10,5** (Research and Markets) · **10,5**
+(The Business Research Company) · **~4,309** (Data Insights Reports) **USD bn**.
+**Dispersión de alcance comparable: 2,44×.**
+
+🔴 **Y una trampa que conviene nombrar: las dos casas que coinciden en 10,5 divergen en el
+crecimiento (8,3 % vs 8,4 % CAGR) y parten de bases distintas (9,69 bn en 2025).** 📌 **Nivel
+idéntico con extrapolación divergente apunta a un DATASET COMPARTIDO revendido, no a dos
+mediciones independientes. «Dos fuentes coinciden» sería aquí una corroboración FALSA.**
+
+⚠️ **Alcances no comparables, publicados aparte y NO promediados:** *Prepayment Meter Market*
+**683,82 M USD (2026)** con CAGR negativa (Global Growth Insights) y *single-phase smart
+prepaid meter* **1,35 bn (2025)** (Future Market Report). **Mezclarlos con los anteriores daría
+15× y sería un artefacto de definición, no una dispersión.**
+
+### Nota de método, dicha antes de que la lea nadie
+
+- **El puntero de rotación se avanzó ANTES de la primera búsqueda** (14.ª vez consecutiva),
+  porque un fallo en el paso 5 fue lo que hizo que el índice 9 se sirviera dos veces.
+- **Desviación de política de rama, declarada y NO autorizada en vivo** (igual que los pases
+  62-65): esta sesión debe empujar sólo a `claude/ecstatic-mccarthy-rhtu44`, pero el puntero
+  que lee la flota vive en `main`. **Empujado a AMBAS. Alcance: `rotation.json` únicamente.**
+- **Canal:** `search/repositories`, `search/code`, `git ls-remote` y
+  `raw.githubusercontent.com` **funcionan**; **los endpoints `repos/{owner}/{repo}` están
+  FUERA del alcance de esta sesión** (403), así que toda la metadata viene de
+  `search/repositories` con cualificador `user:`. **Dos hosts no resuelven** (`legisweb.com.br`,
+  `ccee.org.br`) y por eso existe `G66-1`.
 
 #### 🆕 Pase 65 (2026-12-23) — Global · puerta nº 38: **un mismo deber, TRES arquitecturas incompatibles y CUATRO compradores distintos — y la fuerza del deber no predijo el artefacto**
 

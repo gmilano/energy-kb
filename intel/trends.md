@@ -8,6 +8,93 @@ updated: 2026-12-23
 
 > Estado del sector al **2026-11-20**.
 
+## T461 — **EL DEBER DE VERIFICAR SE TRASLADA AL CLIENTE Y LA SUPERFICIE PARA VERIFICAR NO SE CONSTRUYE**
+
+Dos reguladores de energía, en dos continentes, le dicen al consumidor que compruebe al
+agente contra una lista: **ZESA/ZERA** (compre sólo a proveedores CSPMS aprobados) y la
+**PUC de Pensilvania** (pida identificación, denuncie al 1-800-692-7380). **En ninguno de los
+dos casos se halló padrón consultable.** El deber, tal y como está escrito, **no se puede
+cumplir**. Es el hueco de producto mejor definido de las 39 puertas.
+
+## T460 — **EL SEXTO MECANISMO DE RUIDO: PORTADOR POR CONVENCIÓN DE FICHERO (`AGENTS.md`)**
+
+`1.468.416` ficheros `AGENTS.md` en GitHub, y **2 de las 4 plataformas sectoriales medidas lo
+han adoptado**. En `apache/fineract`, `agent` da 21 coincidencias y la cabeza es `AGENTS.md`
+y `.claude/skills/`. **Test separador frente a la captura de ecosistema (`pase 54`): allí los
+rivales descienden de UN proyecto; aquí son repos sin relación que comparten un NOMBRE DE
+FICHERO, y el portador está DENTRO del repositorio objetivo.** Crece monótonamente y es
+invisible a la sonda de repositorio.
+
+## T459 — **«KNOW YOUR AGENT» FUE RE-ACUÑADO POR LA INDUSTRIA DE LA IA, Y EL SENTIDO NUEVO CRECE**
+
+KYA es el término del supervisor nigeriano. En GitHub, `"know your agent"` = **102** repos y
+la cabeza entera es **identidad y atestación de agentes autónomos de IA**. **No es polisemia
+ni colisión de siglas: es re-acuñación de un término regulatorio con las mismas tres palabras
+y el mismo sentido literal** (`66-L2`).
+
+## T458 — **LA COLISIÓN CONTENÍA LA PIEZA: PKI LLEVA TREINTA AÑOS RESOLVIENDO ESTE DEBER**
+
+`revocation list` se clasificó como ruido (devuelve X.509). **Pero el instrumento de North
+America es una credencial física, y lo que una credencial necesita para darse de baja es
+precisamente una lista de revocación.** Primera vez en 39 puertas que el sentido INTRUSO
+aporta el componente en vez de estorbarlo (`66-L6`). Regla: **antes de descartar una colisión,
+preguntar si el dominio intruso resolvió el MISMO problema abstracto.**
+
+## T457 — **EL HUECO NO ES EL ESTADO, ES LA PROYECCIÓN DEL ESTADO**
+
+`apache/fineract`: `staff` 378, `isActive` 307, `suspend` 23, `m_staff` 28. **La máquina de
+estados de alta/baja/suspensión está completa, madura y bajo Apache-2.0.** Lo que falta es un
+endpoint que la PUBLIQUE y un campo con FECHA de inactivación. **El deber no pide una máquina
+nueva: pide exponer la escrita** (`66-L4`). Y el sujeto está desplazado: modela `staff`
+(empleado), no el agente tercero regulado.
+
+## T456 — **LA TASA DE DISCREPANCIA API↔FICHERO MIDE EL INSTRUMENTO TANTO COMO EL CORPUS**
+
+13 ficheros de licencia leídos byte a byte. **Tras reparar la escalera: 13 de 13 concuerdan
+con la API (0 %).** **Antes de repararla: 3 de 13 discrepaban (23 %)** — y las tres
+discrepancias eran defectos MÍOS, no de los repositorios. 📌 **La flota viene publicando esa
+tasa como propiedad de los repositorios (`automotive` 21,4 %, `energy` 6,9 %); una parte
+indeterminada es propiedad de la ESCALERA. No es una tasa del corpus mientras la escalera no
+esté probada sobre todas las familias presentes en la muestra.**
+
+## T455 — **UNA ESCALERA DE LICENCIAS MIS-DECLARA TODA FAMILIA A LA QUE LE FALTE EL PELDAÑO, Y FALLA EN SILENCIO**
+
+La nominación nº 4 del `pase 65` lo dijo del dominio público (sin peldaño de renuncia, CC0 se
+declara «sin concesión»). **Este pase lo reproduce con MPL-2.0**: sin peldaño de Mozilla,
+`openMF/web-app` y `mifos-x-field-officer-app` dieron `grant=0`, **indistinguible de «no hay
+licencia»**. 📌 **Generalización: el fallo es SILENCIOSO porque 0 significa dos cosas. La
+escalera debe enumerar familias y devolver `UNKNOWN-FAMILY`, nunca un 0 desnudo.**
+
+## T454 — **EL ORDEN DE LOS PELDAÑOS ES UNA PROPIEDAD DE CORRECCIÓN, PORQUE LAS LICENCIAS SE NOMBRAN UNAS A OTRAS**
+
+`openMF/web-app` se declaró **GPL** teniendo por primera línea *«Mozilla Public License
+Version 2.0»*: el texto íntegro de la MPL **cita a la GPL** en su cláusula de licencia
+secundaria, y una escalera de último-match-gana la sobrescribe. **El mismo repositorio, con
+su notice corto (4.886 B), se declaraba MPL correctamente.** 📌 **Misma licencia, dos formas
+de fichero, dos veredictos. Primer-match-gana y lo más específico primero.**
+
+## T453 — **VARIAR EL CASO NO BASTA: HAY QUE VARIAR LA ORTOGRAFÍA**
+
+`65-L3` mandó variar MAYÚSCULAS/minúsculas. **`openMF/mifos-x-field-officer-app` tiene el
+fichero en `LICENCE` — grafía británica.** `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `license`,
+`license.txt` y `COPYING`: **404 las seis.** 📌 **El peldaño del caso se amplía a peldaño de
+ORTOGRAFÍA (`LICENCE`/`LICENSE`), y el de la ASF (`APACHE_LICENSETEXT.md`) ya está dentro.**
+
+## T452 — **LA FRECUENCIA DEL PADRÓN: UNA REGIÓN DE CUATRO LA FIJA, Y NO ES LA QUE ESCRIBE EL REGULADOR ENERGÉTICO**
+
+| Región | ¿Frecuencia de actualización? | Instrumento |
+|---|---|---|
+| **APAC (India)** | 🟢 **SÍ, y es la más rica**: inactivo a los **60 días** sin login ni transacción; alta, inactivación, reactivación y baja **con fecha** y en **«near real-time»** | Directrices RBI de **2026-12-15**, vigor **2027-04-01**; *BC registry Portal* |
+| **EMEA (Nigeria)** | 🔴 No: «*an updated list*», **sin plazo**. La única cadencia es por EVENTO y sobre la UBICACIÓN («*whenever relocation is approved*»), con 30 días de aviso | CBN, guías de banca de agentes § 10.2 |
+| **LATAM (Brasil)** | ⚠️ **SIN ESTABLECER** — contenido mínimo tasado, periodicidad no leída (`G66-1`, canal caído) | ANEEL REN 1174/2026, inciso VI |
+| **North America** | 🔴 No hay padrón, luego no hay frecuencia | 52 Pa. Code cap. 111 |
+
+🔑 **La asimetría del `pase 64` y `65` se reproduce por TERCERA vez y ahora en el eje del
+TIEMPO: la única región donde escribe el regulador ENERGÉTICO (LATAM) tasa el CONTENIDO y
+calla la CADENCIA; la de instrumento puramente bancario (APAC) tasa la CADENCIA al segundo.**
+📌 **Tres puertas, mismo sentido: el regulador energético especifica QUÉ se publica; el
+bancario especifica CUÁNDO. Son dos mitades del mismo deber y ninguna región tiene las dos.**
+
 ## T451 — **LA NOMINACIÓN HEREDADA AFIRMABA UN HUECO QUE NO EXISTE, Y SE MIDIÓ ANTES DE USARLA**
 
 La nominación nº 1 del `pase 64` sostenía que «**ninguna de las cuatro** obliga al principal

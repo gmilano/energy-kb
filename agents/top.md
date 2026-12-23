@@ -11,6 +11,65 @@ updated: 2026-12-23
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 66 (2026-12-23) — puerta nº 39: **el `66-P2` SE REFUTA Y LA PÉRDIDA ES EL HALLAZGO: importé de `automotive` el escarmiento de que «el cero por defecto es un prior mal especificado», predije ≥1 on-function, y el plano devolvió CERO otra vez**
+
+**Plano:** el **DEBER DE MANTENER EL PADRÓN DE AGENTES AL DÍA** — con qué frecuencia se
+actualiza la lista, y si el estado **«inactivo»** y su **fecha** son dato público.
+
+🔴 **La capa agéntica on-function de este plano vale `0`.** Diez artefactos reales,
+verificados y con licencia leída byte a byte; **ninguno** publica ni mantiene un padrón de
+agentes REGULADOS con estado o fecha de baja.
+
+### 🥇🥇🥇 El hallazgo del pase: una predicción importada de otra industria, y cae
+
+El sobre sellado (`66-P2`) predijo **≥1 on-function**, **a sabiendas de que contradecía el
+historial local**. La razón estaba escrita antes de buscar: `automotive` registró **tres
+refutaciones consecutivas** de claims-cero sobre oferta y concluyó que el cero por defecto
+era un **prior mal especificado**. Importé esa corrección y la puse a prueba aquí.
+
+📌 **`66-L1`: la corrección de `automotive` NO generaliza a `energy`, y el prior-cero de
+`energy` estaba BIEN ESPECIFICADO.** Se publica con las palabras que el sobre prometió. La
+diferencia entre las dos industrias no es el método sino la **cuenca de oferta**: en
+`automotive` el plano se surte de una comunidad que ESCRIBE SOFTWARE COMO OFICIO
+(fotometría, visión por computador); aquí el obligado es un banco o una distribuidora y la
+lista vive en una web corporativa o en un PDF del regulador. **`64-L10` ya lo había dicho en
+otras palabras y este pase lo confirma desde el lado contrario: lo que predice la oferta es
+si el OBLIGADO escribe software, no la fuerza ni la mecanizabilidad del deber.**
+
+### Los diez artefactos, y por qué ninguno sirve
+
+| Agente | ★ | Licencia (fichero leído) | Push | Qué hace DE VERDAD | ¿On-function? |
+|---|---|---|---|---|---|
+| [spytensor/muster](https://github.com/spytensor/muster) | 558 | **Apache-2.0** (`LICENSE`, 11.358 B, `cfc7749b96f6`) | 2026-11-29 | Registro empresarial de agentes **de IA**; alternativa abierta a Microsoft Agent 365 | 🔴 No — «registro de agentes» de la OTRA acepción |
+| [ARUNAGIRINATHAN-K/ai-agent-registry](https://github.com/ARUNAGIRINATHAN-K/ai-agent-registry) | 364 | `NOASSERTION` (no resuelta) | 2026-12-04 | Descubrimiento y registro de agentes de IA | 🔴 No — y sin concesión legible |
+| [knostic/openclaw-telemetry](https://github.com/knostic/openclaw-telemetry) | 93 | **Apache-2.0** (`LICENSE`, 11.357 B, `c71d239df917`) | 2026-05-12 | Telemetría del **ciclo de vida de agentes** de código | 🔴 No — homonimia exacta |
+| [open-kya/kya-standard](https://github.com/open-kya/kya-standard) | 7 | `NOASSERTION` | 2026-01-25 | Estándar **«Know Your Agent»** para agentes autónomos de IA | 🔴 No — **captura del acrónimo regulatorio** |
+| [rudycelekli/kya-evidence](https://github.com/rudycelekli/kya-evidence) | 3 | **Apache-2.0** (`LICENSE`, 11.357 B, `c71d239df917`) | 2026-12-06 | Dossiers de evidencia firmada y replayable para KYA de IA | 🔴 No |
+| [gsthong/RetainOps](https://github.com/gsthong/RetainOps) | 3 | **MIT** (`LICENSE`, 1.100 B, `84f7e92a4cf0`) | 2026-12-06 | Predicción multi-agente de **churn de CLIENTES** | 🔴 No — «churn» es fuga de cliente, no baja de agente |
+| [SpannDaMan/agent-churn-control](https://github.com/SpannDaMan/agent-churn-control) | 3 | **MIT** (`LICENSE`, 1.067 B, `cff0d70eadca`) | 2026-08-25 | Evita trabajo duplicado entre agentes de código | 🔴 No |
+| [KnowYourAgent/KnowYourAgentOS](https://github.com/KnowYourAgent/KnowYourAgentOS) | 2 | **MIT** (`LICENSE`, 1.074 B, `20b95544164a`) | 2025-01-21 | Sin descripción; KYA de agentes de IA | 🔴 No |
+| [koushikark22/GhostAgent](https://github.com/koushikark22/GhostAgent) | 0 | **Apache-2.0** (`LICENSE`, 11.357 B, `c71d239df917`) | 2026-05-27 | LangGraph: **offboarding de agentes** y gobierno de accesos residuales | 🟡 **El más cercano del plano — y aun así NO**: su «agente» es un empleado o un sistema |
+| [tvcuong1802/agentic-star-slack-user-deactivate-agent](https://github.com/tvcuong1802/agentic-star-slack-user-deactivate-agent) | 0 | **MIT** (API) | 2026-09-22 | Desactiva miembros de Slack desde una orden en lenguaje natural | 🟡 **El VERBO exacto del plano sobre el objeto equivocado** |
+
+**On-function: 0 de 10.** 🔑 **Los dos únicos que tocan el verbo del deber (`GhostAgent`,
+`...slack-user-deactivate-agent`) tienen `0 ★` los dos**, y ambos desactivan a un EMPLEADO.
+**El acto existe en abierto; el SUJETO regulado no.**
+
+### 🥇🥇 Y la captura del acrónimo, que es nueva y es cara
+
+**«Know Your Agent» (KYA) es el término del supervisor nigeriano** en las guías de banca de
+agentes. En GitHub, `"know your agent"` devuelve **102** repositorios y la cabeza entera
+—`kya-standard`, `kya-evidence`, `KnowYourAgentOS`, `A1`, `Viveka_Web`— es **identidad y
+atestación de agentes autónomos de IA**, con marco descentralizado, autorización verificable
+y CRA europeo.
+
+📌 **`66-L2`: un acrónimo regulatorio con expansión en lenguaje natural es el peor token
+posible, porque la industria de la IA lo reinventa con las mismas tres palabras y el mismo
+sentido literal.** No es polisemia (dos sentidos viejos) ni colisión de siglas (`ADB`): es
+**re-acuñación**, y el sentido nuevo CRECE mientras el viejo no. **Relevo medido: no hay
+ninguno por nombre; sólo sirve el nombre del INSTRUMENTO nacional (`BC registry`,
+`relação dos agentes de comercialização`, `Form Tech08`).**
+
 ## Pase 65 (2026-12-23) — puerta nº 38: **la capa agéntica on-function de este plano vale CERO, y el nombre del plano es inservible como sonda porque el sector y esta KB usan LA MISMA PALABRA**
 
 **Plano:** el **deber de PUBLICAR EL PADRÓN DE AGENTES ANTE EL CLIENTE** — que el cliente

@@ -10,6 +10,48 @@ updated: 2026-12-23
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 66 (2026-12-23) — puerta nº 39: **la plataforma de este deber es un FORMULARIO, y la región que mejor lo especifica entrega el padrón a un CONTRATISTA PRIVADO**
+
+La pregunta del encargo —¿hay una plataforma vertical, tipo Odoo, customizable con IA
+encima?— aquí tiene una respuesta que el `pase 65` no podía dar: **sí hay objeto, y no es un
+producto ni un registro abierto: es un EXPEDIENTE DE ACREDITACIÓN y, donde está mejor
+construido, lo opera una empresa bajo contrato.**
+
+| Candidato a «plataforma» | Qué es realmente | Licencia | ¿Customizable con IA encima? |
+|---|---|---|---|
+| *BC registry Portal* (India, IBA/RBI) | **El mejor objeto del plano**: registro central con fecha de alta, **inactivación a los 60 días sin login ni transacción**, reactivación previa diligencia debida, y baja; actualización **«near real-time»**. Directrices de **2026-12-15**, vigor **2027-04-01** | n/a (acto administrativo) | 🟡 **El esquema es conocido y es el más rico de las cuatro regiones — pero sigue sin constar si el público puede consultarlo (`G65-1`, SIGUE ABIERTA)** |
+| **Form Tech08 de ZERA** (Zimbabue) | 🆕 **Registro de agentes de contadores de prepago**, bajo el *Statutory Instrument 85 of 2018*. Expediente con certificado de incorporación, prueba de financiación, prueba de local y declaración anticorrupción; se presenta **por correo electrónico** | n/a (acto administrativo) | 🔴 **No hay objeto digital: la «plataforma» es un PDF y un buzón de correo** |
+| `relação dos agentes de comercialização` de ANEEL (Brasil) | Deber de divulgación con contenido mínimo tasado (REN nº 1174 de 27/10/2026, inciso VI) | n/a (acto administrativo) | 🟢 Sí — pero **la periodicidad de actualización NO consta** (`G66-1`) |
+| Registro de la *Electricity Authority* (Nueva Zelanda) | Part 11 del *Electricity Industry Participation Code 2010*: el **registry manager** mantiene el registro «*updated in accordance with this Code*» | n/a | 🔴 **Lo opera Jade Software Corporation Ltd bajo contrato: propietario.** Y registra **ICP** (puntos de conexión), no agentes |
+| Padrón del CBN (Nigeria) | «*Principals **shall** publish an updated list*» — **sin plazo**. Lo único con cadencia es el registro de UBICACIONES, actualizado «*whenever relocation is approved*», con aviso previo de **30 días** | n/a | 🔴 **No: la única cadencia escrita es por EVENTO y sobre la dirección, no sobre el estado del agente** |
+| [apache/fineract](https://github.com/apache/fineract) | Plataforma bancaria de la ASF — `staff` 378, `isActive` 307, `suspend` 23 | **Apache-2.0** | 🟢 **Sí, y es el único candidato de SOFTWARE del plano** — falta exponer la plantilla y añadir fecha de baja |
+| [openMF/web-app](https://github.com/openMF/web-app) + [mifos-x-field-officer-app](https://github.com/openMF/mifos-x-field-officer-app) | UI de Mifos X y app del oficial de campo | **MPL-2.0** | 🟢 Sí — **copyleft débil: conviene decirlo antes de que lo descubra el cliente** |
+
+### 🥇🥇🥇 La inversión que define el pase: **el deber de VERIFICAR se le pasa al cliente, y la superficie para verificar no se construye**
+
+- **ZESA (Zimbabue) instruye al consumidor**: compre contadores **sólo a proveedores
+  aprobados por ZERA** del esquema CSPMS.
+- **La PUC de Pensilvania instruye al consumidor**: pida identificación y denuncie al
+  1-800-692-7380.
+- **En ninguno de los dos casos se halló un padrón consultable** con el que el consumidor
+  pueda cumplir la instrucción que se le da.
+
+🔑 **`66-L7`: dos reguladores de energía, en dos continentes, trasladan al cliente el deber de
+comprobar contra una lista que no publican.** No es un hueco de datos abiertos: es un deber
+**imposible de cumplir tal y como está escrito**. **Y es el argumento comercial más limpio
+que este plano produce**, porque el producto que lo cierra —publicar el padrón que el
+regulador ya tiene en su expediente— es pequeño, barato y lo pide el propio texto del
+regulador.
+
+### 🔴 Lo que NO se pudo establecer, y hay que decirlo antes que un cliente lo descubra
+
+- **El texto primario de ANEEL no se pudo leer.** `legisweb.com.br` y `ccee.org.br` no
+  resuelven desde esta sesión (`ENOTFOUND`, dos hosts). **La periodicidad brasileña y el
+  `descredenciamento` quedan SIN ESTABLECER, no negados** (`G66-1`).
+- **ZERA: no consta procedimiento de suspensión ni de revocación**, ni si publica registro
+  consultable de agentes acreditados (`G66-2`).
+- **`G65-1` sigue abierta** tras el gasto de las dos consultas que el sobre le asignó.
+
 ## Pase 65 (2026-12-23) — puerta nº 38: **la plataforma de este deber NO es software: es el PADRÓN DEL REGULADOR, y la única región que lo tiene abierto lo abrió para otra cosa**
 
 La pregunta del encargo —¿hay una plataforma vertical, tipo Odoo, que se pueda customizar

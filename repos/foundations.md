@@ -9,6 +9,86 @@ updated: 2026-12-23
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 66 (2026-12-23) — puerta nº 39: **la MÁQUINA DE ESTADOS del deber ya existe, madura y bajo Apache-2.0 — lo que no existe es su PROYECCIÓN PÚBLICA, y por eso el hueco no está donde la nominación lo puso**
+
+**La base de este plano son dos piezas que no se tocan:** una **máquina de estados de
+alta/baja** (que el sector tiene, probada y en producción) y una **superficie pública
+consultable** (que no tiene nadie).
+
+### 🥇🥇🥇 `66-L4` — el hueco no es el ESTADO, es la PROYECCIÓN del estado
+
+Medido en `apache/fineract` (2.751 ★, 3.154 forks, Apache-2.0, push **2026-12-23**):
+
+| Sonda (`search/code`) | Coincidencias |
+|---|---|
+| `staff` | **378** |
+| `isActive` | **307** |
+| `loanOfficer` | **115** |
+| `suspend` | **23** |
+| `m_staff` | **28** |
+| `agent` | **21** ⚠️ y la cabeza es `AGENTS.md` + `.claude/skills/` |
+
+🔑 **El primitivo de estado está completo: hay plantilla, hay bandera de actividad, hay
+suspensión y hay oficial de campo.** Lo que no hay es un endpoint que PUBLIQUE esa plantilla
+al cliente, ni un campo con **fecha** de inactivación. **El deber de este plano no pide una
+máquina de estados nueva: pide exponer la que ya está escrita.**
+
+🔴 **Y el sujeto está desplazado:** `fineract` modela **`staff`** (empleado de la institución),
+no el **agente tercero regulado**. El token `agent` vale 21 y casi todo es tooling de IA.
+**El estado correcto sobre el sujeto equivocado, sin superficie pública: tres piezas, y
+sólo una está puesta.**
+
+### 🔴 Y el mejor artefacto del sector energético NO modela la baja — medido, no supuesto
+
+`EnAccess/micropowermanager` (32 ★, **MIT**, push 2026-12-23) es, desde el `pase 62`, la
+plataforma que esta KB acredita como modelo del agente energético (`agent` = **353**,
+`agent commission` = 99, `AgentBalance` = 47).
+
+| Sonda | Coincidencias | Dónde vive de verdad |
+|---|---|---|
+| `agent` | **353** | el modelo del agente, real |
+| `deactivat` | **10** | ⚠️ `Models/Message.php`, `docs/usage-guide/sms.md`, locales `en/fr/pt/ar/bu.json`, `MessageDeliveryStatusTest.php` |
+| `is_active` | 14 | — |
+| `suspend` | **0** | — |
+| **`agent` + `deactivate` juntos** | **0** | **no coexisten en ningún fichero** |
+
+📌 **`66-L5`: su `deactivat*` es de ENTREGA DE SMS y de registro de empresa, no de agentes.**
+Los aciertos en los cinco ficheros de locales son dos palabras sueltas dentro de un JSON de
+traducción — **el defecto exacto que `63` y `64` midieron (coincidencias ≠ ficheros, y un solo
+fichero grande infla el recuento)**. La plataforma que mejor modela la CUENTA del agente **no
+tiene primitivo de BAJA**.
+
+### 🥇🥇 La inversión del pase: **la colisión contenía la pieza que el plano necesitaba**
+
+`#427` (`revocation list`, 106) se clasificó como ruido: devuelve PKI, no agentes. **Pero el
+sentido intruso es exactamente el primitivo que falta**, porque el instrumento de North
+America es una **credencial física** y lo que una credencial necesita para poder darse de baja
+es una **lista de revocación**.
+
+📌 **`66-L6`: es la primera vez en 39 puertas que el sentido INTRUSO de una sonda aporta el
+componente del plano en vez de estorbarlo.** La regla que sale: **antes de descartar una
+colisión, preguntar si el dominio intruso resolvió el MISMO problema abstracto** — PKI lleva
+treinta años revocando credenciales emitidas a terceros, que es, abstraído, este deber entero.
+
+### Las once filas, con la licencia leída byte a byte
+
+| Repo | ★ | Forks | Licencia (fichero, bytes, `sha256`) | Push | Para qué sirve en este plano |
+|---|---|---|---|---|---|
+| [apache/fineract](https://github.com/apache/fineract) | 2.751 | 3.154 | **Apache-2.0** — `APACHE_LICENSETEXT.md`, `master`, 749 B, `1420334db7dc` | 2026-12-23 | **El sustrato.** Máquina de estados de alta/baja/suspensión |
+| [Mcp-Brasil/mcp-brasil](https://github.com/Mcp-Brasil/mcp-brasil) | 1.907 | 302 | **MIT** (API) | 2026-12-21 | 70 APIs públicas brasileñas como herramientas MCP — el carril del agente |
+| [bjorn2404/jQuery-Store-Locator-Plugin](https://github.com/bjorn2404/jQuery-Store-Locator-Plugin) | 486 | 222 | **MIT** — `license.txt` **(minúsculas)**, 1.055 B, `f7ae36a05ed6` | 2024-12-22 | El localizador genérico; no sabe qué es un agente regulado |
+| [openMF/web-app](https://github.com/openMF/web-app) | 411 | 1.113 | **MPL-2.0** — `LICENSE`, 16.725 B, `1f256ecad192` | 2026-12-23 | UI de Mifos X: pantallas de plantilla y oficinas |
+| [openMF/mifos-mobile](https://github.com/openMF/mifos-mobile) | 368 | 879 | **MPL-2.0** (API) | 2026-12-23 | App de cliente — el lado que CONSULTARÍA el padrón |
+| [openMF/mifos-x-field-officer-app](https://github.com/openMF/mifos-x-field-officer-app) | 248 | 715 | **MPL-2.0** — **`LICENCE`** ⚠️ *grafía británica*, 4.886 B, `b9aa300122f3` | 2026-12-23 | App del oficial de campo: el agente en el terreno |
+| [diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) | 86 | 5 | **MIT** (API) | 2026-12-22 | ANEEL/ONS/CCEE en Python — **el lector natural del padrón de REN 1174** |
+| [crtsh/crl_monitor](https://github.com/crtsh/crl_monitor) | 58 | 9 | GPL-3.0 (API) | 2026-05-13 | Vigila listas de revocación — el patrón de «padrón que caduca» |
+| [EnAccess/micropowermanager](https://github.com/EnAccess/micropowermanager) | 32 | 29 | **MIT** — `LICENSE`, 1.076 B, `220c78efbfee` | 2026-12-23 | Cuenta y comisión del agente energético — **sin baja** |
+| [stripe/krl](https://github.com/stripe/krl) | 30 | 10 | **MIT** — `LICENSE`, 1.075 B, `392ea27ac3e9` | 2025-04-03 | Lista de revocación de claves OpenSSH en Go |
+| [digitalbazaar/vc-revocation-list](https://github.com/digitalbazaar/vc-revocation-list) | 10 | 8 | **BSD-3-Clause** — `LICENSE`, 1.503 B, `667132317265` | 2024-08-03 | **Revocación de credenciales verificables: el primitivo que el plano pedía** |
+
+⚠️ **`w3c-ccg/vc-status-rl-2020` (8 ★) se deja FUERA de la tabla**: `NOASSERTION` sin resolver
+y último push **2021-04-20** (68 meses). Vive citado aquí y no adjudicado.
+
 ## Pase 65 (2026-12-23) — puerta nº 38: **la enumeración de rutas no agotó por nombre, agotó por MAYÚSCULAS — y el remedio que `64-L3` prescribe falla por la misma causa**
 
 **La base de este plano son dos capas que no se conocen:** el **sustrato de datos** del
