@@ -10,6 +10,57 @@ updated: 2026-12-24
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 68 (2026-12-24) — puerta nº 41: **la plataforma de este deber es la CÁMARA DE MERCADO, y es el único de los cuarenta y un planos en que el notificador no es ni regulador, ni red, ni empresa**
+
+### 🥇🥇🥇 El hallazgo vertical: la cámara, que no es el regulador
+
+En el `pase 67`, cuando caía el **comercializador**, el notificador medido fue la
+**distribuidora** (`67-L7`: el único actor que conoce la cartera y sobrevive). En este plano,
+cuando cae el **corredor/representante**, la distribuidora **no sirve**: conoce el punto de
+suministro y el comercializador, **no quién lo vendió**.
+
+**Y aparece un cuarto actor que esta KB no había puesto nunca en el triángulo: la CÁMARA DE
+COMERCIALIZACIÓN.** En Brasil, la **CCEE** notifica a los representados del agente que se
+desliga (REN ANEEL 1.011/2022, con la redacción de la REN 1.081/2023). No es el regulador
+(ANEEL), no es la red, no es una empresa: **es la cámara de liquidación del mercado.**
+
+| Capa | Quién es | Por qué es la plataforma del deber |
+|---|---|---|
+| **Cámara de mercado** | **CCEE** (Brasil) | 🥇 Tiene el **padrón de representación** — la única tabla del mundo que dice qué consumidor cuelga de qué agente |
+| Regulador | ANEEL | Revoca la outorga y **notifica a la cámara**, no al cliente |
+| Red | Distribuidora | **Fallback de suministro**, no notificadora |
+| Agente | Comercializador varejista | **El que se cae** |
+
+### ⚠️ Y el defecto de la única plataforma que existe
+
+El manual de varejista de la CCEE dice que la cámara notifica a las unidades consumidoras
+**«pelos e-mails informados pelo agente varejista»**. 🔴 **El canal del aviso se alimenta de
+datos que aporta el propio agente que está siendo desligado.** 📌 **`68-L4`: el deber está bien
+escrito y su ejecución cuelga del actor con menos incentivo a mantener la lista correcta. Quien
+produzca esto necesita verificación independiente del contacto ANTES de que haga falta usarlo,
+no después.**
+
+### Las plataformas customizables, verificadas en este pase
+
+| Plataforma | Licencia (leída cruda) | Bytes · `sha256₁₂` | Papel |
+|---|---|---|---|
+| [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | — | ERP con jerarquía de partes y contratos: **modela representante ≠ suministrador** |
+| [`SuiteCRM/SuiteCRM`](https://github.com/SuiteCRM/SuiteCRM) | 🔴 **AGPL-3.0** | **34.539** · `479c172a4f4e` (`master/LICENSE.txt`) | **Se comercializa PARA utilities** y es copyleft fuerte. ⚠️ **Segunda pieza que `67-L5` rescata: sólo existe como `.txt`.** Decirlo en la propuesta, no en la auditoría. |
+| [`eclipse-volttron/volttron-core`](https://github.com/eclipse-volttron/volttron-core) | **Apache-2.0** | — | Carril del DOE donde corre el agente |
+| [`diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro`](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) | **MIT** | 1.053 · `9a859e28bd7f` | **El acceso al padrón** de la única región con el deber |
+
+🔑 **Ninguna de las cuatro tiene el campo `notice_sent_at`**, igual que en el `pase 67`. **Dos
+planos consecutivos y siete plataformas: el campo que convierte el deber en auditable no existe
+en ninguna.**
+
+### 🔴 Lo que NO es la plataforma de este deber
+
+- **El CRM del corredor.** El corredor es quien se cae; su CRM se cae con él.
+- **La distribuidora.** No sabe quién vendió el contrato. Es la diferencia exacta con el
+  `pase 67`, y es la razón de que `67-L7` **no se transfiera** a este plano.
+- **Un marketplace de corredores.** En las cuatro regiones el cliente **no se reasigna a otro
+  corredor**: se queda con su comercializador o cae al suministro regulado.
+
 ## Pase 67 (2026-12-24) — puerta nº 40: **la plataforma de este deber es la DISTRIBUIDORA, y es el único actor del triángulo que sobrevive a la muerte del agente**
 
 ### 🥇🥇🥇 El hallazgo vertical: el notificador no es ni el regulador ni el principal

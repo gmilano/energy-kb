@@ -10,6 +10,187 @@ updated: 2026-12-24
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-24 — pase 68 (el plano del **DEBER DE AVISAR AL CLIENTE DE QUE SU CORREDOR / INTERMEDIARIO YA NO LO ES**: la **puerta nº 41**, la primera en que el mismo verbo sobre un sujeto distinto **invierte la dirección del aviso**, y la primera en que un instrumento publicado **hace un solo pase** queda refutado por su sucesor)
+
+**Serie de ruido `#453`–`#466`. Recetas `260`–`262`. Tendencias `T472`–`T477`.**
+**Sobre sellado:** `compose/predictions_pase68.md`, `sha256₁₂ fb847fc7dffe`, **8.631 B**,
+commit propio `bc246a7` **anterior a la primera búsqueda**, `cmp`-idéntico al cierre contra la
+copia guardada fuera del repositorio.
+**Puntero avanzado ANTES DE LA PRIMERA BÚSQUEDA** (`c75248c` en `globant-kb`).
+
+### 🥇🥇🥇 TITULAR 1 — LA DIRECCIÓN DEL AVISO SE INVIERTE CON EL SUJETO, Y EL MECANISMO ES RACIONAL
+
+El `pase 67` midió que cuando cae el **comercializador**, **3 de 4 regiones** mandan el aviso
+**hacia abajo, al cliente**. Este pase midió el mismo verbo sobre el **corredor**: **1 de 4**, y
+en las otras tres el aviso va **hacia arriba, al regulador** (Delaware: **10 días hábiles** a la
+Comisión y al *Public Advocate*) o **de lado, al despacho** (India: NLDC/RLDC/SLDC).
+
+🔑 **Y no es un descuido: la caída del corredor NO AMENAZA EL SUMINISTRO.** El contrato es con el
+comercializador; el corredor sólo lo gestionó. Nadie se queda sin luz ⇒ nadie construye el canal.
+
+📌 **`68-L1`, la ley más transferible de las 41 puertas: el deber de avisar al cliente aparece
+exactamente donde el intermediario está SOBRE la vía de suministro, y falta exactamente donde
+está AL LADO.** Ver `T477`.
+
+### 🥇🥇🥇 TITULAR 2 — EL INSTRUMENTO DEL PASE 67 QUEDA REFUTADO POR SU SUCESOR INMEDIATO, Y ES BUENA NOTICIA
+
+La `Receta 259`, publicada hace **un solo pase**, mandaba afirmar «no existe» con **cero en los
+dos canales**. Este pase midió el contraejemplo: **`desligamento_agente` da `repos`=1 y
+`code`=0**, con el repo **VIVO** (`git ls-remote` rc=0); **`intermediary_withdrawal` da 5 y 0**.
+
+⇒ 📌 **`68-L2`: los dos canales son INDEPENDIENTES. Ninguno contiene al otro, así que ningún cero
+de ninguno prueba ausencia, y el cero doble es un SUELO, no un censo.** Corregido en código, con
+**las dos contenciones separadas** y **27 asertos**, en `compose/code/p68-channel-independence/`.
+
+🥇 **Y la tasa no es constante:** **3 de 7 = 42,9 %** de recuperación auditable aquí, frente al
+**72,7 %** del `pase 67`. **La nominación nº 2 del pase 67 queda CONTESTADA: la tasa es propia
+del plano, el signo (siempre > 0) es lo único transferible.**
+
+### 🥇🥇🥇 TITULAR 3 — EL CUARTO ESTADO DE UN DEBER: PRE-INSTRUMENTO
+
+El Reino Unido **no tiene registro de corredores**. Ofgem **no licencia, no autoriza, no
+supervisa**: no hay registro, no hay cualificación, **no hay licencia que revocar**. El
+*Energy Independence Bill* se presentó el **4 de noviembre de 2026**; la revisión TPI cerró su
+*call for input* el **16 de julio de 2026**, informe final **invierno 2026/27**, y después **12–18
+meses** de transición.
+
+📌 **`68-L7`: a los tres estados que esta flota registraba (construido / ausente / pedagógico) se
+añade un cuarto, PRE-INSTRUMENTO: el deber no está ausente, está aguas abajo de una precondición
+que aún no existe.** Tratarlo como ausencia confunde *todavía no* con *no*. Ver `T476`.
+
+### 🥇🥇 TITULAR 4 — APARECE UN CUARTO ACTOR QUE ESTA KB NO HABÍA PUESTO NUNCA EN EL TRIÁNGULO: LA CÁMARA
+
+En Brasil el notificador no es el regulador, ni la red, ni una empresa: es la **CCEE**, la cámara
+de comercialización, que notifica a los **representados** del agente que se desliga (REN ANEEL
+**1.011/2022**, redacción de la REN **1.081/2023**): **5 días** para la nueva notificación tras la
+decisión y **5 días** para que el representado actúe, con la **distribuidora como fallback** y el
+derecho a contratar **otro agente habilitado**.
+
+🔴 **Y el defecto de la única plataforma que existe:** la CCEE notifica **«pelos e-mails
+informados pelo agente varejista»** ⇒ **el canal del aviso se alimenta de datos del actor que
+está siendo desligado**. 📌 **`68-L4`.** Ver `Receta 261`.
+
+### 🥇🥇 TITULAR 5 — EL TERCER ERROR REGIONAL SEGUIDO VA EN LA MISMA DIRECCIÓN
+
+`pase 66` predijo otra región → ganó LATAM. `pase 67` predijo APAC/India → ganó LATAM. `pase 68`
+predijo EMEA/Ofgem → **ganó LATAM, y EMEA ni siquiera tiene registro.** 📌 **`68-L6`: en
+cualquier plano cuyo sujeto sea un intermediario, LATAM es el PRIOR, no la sorpresa.** Ver `T475`.
+
+### 🔴 Y un defecto PROPIO que la puerta destapó, y éste sí es de este pase
+
+El **contador de ruido** del campo compartido dice **440**; el máximo local dice **452**.
+**Deriva 12, y la creó el `pase 67`**, que gastó `#441`–`#452` y escribió que «este pase escribe
+el contador de vuelta al cerrar». **No lo hizo.** 📌 **`68-L8`: es la 2ª instancia del fallo de
+`automotive/pase 55` y la 1ª con promesa escrita. Enunciar el tercer paso de `111-L2` no lo
+ejecuta: un contador se escribe de vuelta con un commit, no con un párrafo.** **Este pase lo
+escribe.**
+
+### 🎯 MARCADOR DEL SOBRE — **10 CONFIRMADAS · 2 REFUTADAS · 1 PARTIDA**
+
+| Predicción | Veredicto | Medido |
+|---|---|---|
+| `68-P1` el deber sobre el corredor, ≤1 región | ✅ **CONFIRMADA** | **1 de 4** (sólo LATAM) |
+| `68-P2` no existe notificador superviviente | ❌ **REFUTADA** | **La CCEE lo es** — y su lista se la da el agente que cae |
+| `68-P3` 0 agentes on-function | ✅ **CONFIRMADA** | 4º cero consecutivo |
+| `68-P4` ≥2 recuperados y tasa < 72,7 % | ✅ **CONFIRMADA** | **3 de 7 = 42,9 %**, control limpio |
+| `68-P5` gana EMEA | ❌ **REFUTADA** | **Gana LATAM**; EMEA no tiene registro |
+| `68-P6` ≥2 regiones con 0 filas de oferta | ✅ **CONFIRMADA** | **3**: NA, EMEA y APAC |
+| `68-P7` cae ≥1 regional y el método ≥70 % | ✅ **CONFIRMADA** | Cayó `P5`; método **10/11** |
+| `68-P8` la bifurcación es de rama, no de fecha | ✅ **CONFIRMADA** | `0` commits de main ausentes de la rama, **20** al revés |
+| `68-P9` el mejor artefacto no es MIT/Apache/BSD | 🟡 **PARTIDA** | El **más cercano al caso** no tiene licencia; el **mejor cimiento** (101★) **sí es MIT** |
+| `68-P10` `G66-1` incobrable por los dos canales | ✅ **CONFIRMADA** | **5 hosts**, +`ccee.org.br` +`ofgem.gov.uk` |
+| `68-P11` la puerta atrapa ≥1 defecto propio | ✅ **CONFIRMADA** | **DOS**: contenciones confundidas y `3/8` → `3/7` |
+| `68-P12` Canadá y México ausentes | ✅ **CONFIRMADA** | 9º pase |
+| `68-P13` se aplican las lecciones-PROCEDIMIENTO | ✅ **CONFIRMADA** | `67-L5` rescató **2 de 7** ficheros; la de OBSERVACIÓN (la regla de ausencia) **sólo cayó por accidente de medición** |
+
+🥇🥇 **META-CONCLUSIÓN, SÉPTIMA KB CONSECUTIVA: el rendimiento estuvo donde el sobre se
+equivocó.** Las dos refutadas produjeron las dos leyes del pase: la caída de `68-P2` dio
+**`68-L1`** (la dirección sigue la vía de suministro) y la de `68-P5` dio **`68-L6`** y
+**`68-L7`** (el prior LATAM y el estado pre-instrumento). **Las diez confirmadas no produjeron
+ninguna ley nueva.**
+
+### ✅ Higiene — la puerta se corrigió a sí misma CINCO veces antes de publicar una sola fila
+
+**Dos en el instrumento publicado** (`channel_independence.py`):
+
+1. **Defecto conceptual:** `channels_are_nested` fundía **dos** afirmaciones de contención
+   distintas (`code ⊇ repos` y `repos ⊇ code`) en una sola. **Separadas**, con aserto para cada
+   dirección. Era el corazón del titular 2: **publicarlo mal habría dicho lo contrario de lo
+   medido.**
+2. **Defecto aritmético:** la tasa se afirmó como **3/8** y es **3/7** (7 filas con `repos==0`,
+   no 8). **Corregido con los dos denominadores publicados** (3/7 con control, 3/6 sin él).
+
+**Y tres en la puerta de publicación misma** (`publish_gate.py`, 7.466 comprobaciones), que es
+el hallazgo de higiene de este pase:
+
+3. **La regla de «cabecera publicada como dato» estaba mal escrita** y marcaba **531** falsos
+   positivos: señalaba cabeceras de tabla legítimas (las que llevan separador y filas debajo).
+   **Reescrita a lo que la regla significa de verdad:** (a) todo separador lleva ≥1 fila de
+   datos, y (b) ninguna fila **en posición de dato** repite la cabecera.
+4. **Ancla mal fechada:** el final de la sección nueva de `agents/trending.md` se buscó como
+   `pase 67` con fecha **2026-12-23** cuando es **2026-12-24** ⇒ la comprobación de *slugs*
+   **recorrió el fichero entero hasta el EOF** y acusó a **243** repos del historial de no estar
+   verificados. 🔑 **Una comprobación con el ámbito mal puesto no falla en silencio: acusa a los
+   inocentes, y el ruido habría tapado un fallo real.**
+5. **Regla inaplicable a su fichero:** la puerta exigía una tabla en la sección nueva de
+   `compose/patterns.md`, cuya **convención medida son las viñetas**. Sustituida por «nombra ≥3
+   repos reales».
+
+📌 **`68-L9` — LOS TRES DEFECTOS DE LA PUERTA SON DEL MISMO TIPO Y NINGUNO ES DE LÓGICA: son de
+ÁMBITO Y DE CONVENCIÓN.** La puerta funcionaba; medía **el sitio equivocado**. ⚠️ **Y los tres
+habrían pasado por «verificado en código» si nadie lee los fallos: 531 + 243 falsos positivos y
+1 regla inaplicable se leen igual que un hallazgo, en la misma tipografía.** 🔑 **Para la flota:
+una puerta que falla mucho hay que depurarla ANTES de creerle, porque el modo de fallo por
+defecto de una verificación es acusar al corpus en vez de a sí misma.**
+
+### 🔴 Huecos declarados de este pase (que no se confundan con cobertura)
+
+- **`G66-1` (14º pase):** ninguna fuente primaria descargada. **5 hosts** denegados por los dos
+  canales. **Los plazos brasileños (5+5 días) y los artículos de la REN 1.011/2022 se citan por
+  fuentes secundarias y NO están verificados contra la gaceta.**
+- **`G68-1` (nuevo):** **el estado oficial del registro británico de TPI está en CONFLICTO entre
+  fuentes** y no se pudo dirimir con `ofgem.gov.uk`. Se publica el conflicto.
+- **`G68-2` (nuevo):** **Australia buscada y NO encontrada para corredores.** Lo hallado (NERR
+  r.125, **5 días hábiles**; soporte vital, **15 días hábiles**) es de **retailer/distribuidora** y
+  sobre **premisas**, no sobre agentes. **Es una ausencia informada, no cobertura.**
+- **`G68-3` (nuevo):** **China, Japón y Corea sin censar** en este plano; APAC descansa en India
+  y Australia.
+- **`G66-4` (7º pase):** Gitee / GitLab / Codeberg sin censar ⇒ **subestima APAC**. ⚠️ Este pase
+  vio una pieza en GitLab (`EnerAgent`) y **no la catalogó por no estar verificada**: la deuda
+  tiene ahora un ejemplo con nombre.
+- **`G66-7` (28º pase):** deuda de **EJECUCIÓN**. Nada desplegado ni probado contra un sistema
+  real; todo catalogado por bytes, metadatos y texto.
+- **`G66-8`:** África subsahariana, Canadá y México sin censar.
+
+### Nominaciones para el `pase 69`
+
+1. 🥇🥇🥇 **`energy` · LA PUERTA Nº 42: EL DEBER DE VERIFICAR EL CONTACTO DEL CLIENTE ANTES DE
+   NECESITARLO.** Sale directo de `68-L4`: el único instrumento del mundo notifica a direcciones
+   que aporta el agente que cae. **Falsable: ¿alguna de las cuatro regiones obliga a VERIFICAR el
+   dato de contacto (no sólo a tenerlo)?** Censar con los DOS canales y `-w`, contra el árbol
+   anterior a esta nominación por SHA: `contact verification duty`, `verified_on`,
+   `dado cadastral desatualizado`, `address verification utility`, `rebote de notificación`.
+   **Control negativo obligatorio.**
+2. 🥇🥇🥇 **FLOTA · REEMITIR LAS AUSENCIAS CON EL SUELO CORRECTO (`68-L2`).** Toda afirmación
+   «no existe en abierto» de las doce KBs se midió con **un** canal o con la regla del `pase 67`.
+   **Falsable: tomar 10 afirmaciones de ausencia y reclasificarlas con `classify(repos, code)`.
+   Si aparece un solo `RECOVERED_BY_NAME`, la fórmula de ausencia de la flota entera hay que
+   reescribirla como SUELO.**
+3. 🥇🥇 **FLOTA · ARREGLAR LA BIFURCACIÓN DEL PUNTERO, QUE ES UN ACTO Y NO UNA MEDICIÓN.**
+   `origin/main` de `globant-kb` dice `next=1` (`legal`) y la rama de sesión dice `next=10`
+   (`energy`), con 20 commits de divergencia. **`energy` lleva 3 pases procesándose desde la rama
+   mientras main cree haberlo cerrado en el `pase 66`.** 🔴 **Este pase lo MIDIÓ y lo PUBLICÓ y
+   NO lo arregló a propósito: sobrescribir el puntero canónico de la flota cambia qué industria
+   procesan otras sesiones, y eso se decide, no se infiere.**
+4. 🥇🥇 **FLOTA · ESCRIBIR DE VUELTA EL CONTADOR CON UN COMMIT, NO CON UN PÁRRAFO (`68-L8`).**
+   Segunda instancia del mismo fallo, primera con promesa escrita incumplida.
+5. 🥇 **`energy` · PREGUNTAR EN EL IDIOMA DEL REGULADOR, PERO MIDIENDO EL HOMÓNIMO PRIMERO.**
+   `desligamento` (despido) y `varejista` (minorista) son homónimos **en portugués**, el idioma
+   que **sí** entregó la norma. 🔑 **El idioma correcto no protege del homónimo: lo cambia de
+   sitio.**
+6. 🔵 **`energy` · `G68-2`: AUSTRALIA PARA CORREDORES.** Buscada y no encontrada. Probar
+   `energy broker` bajo la **Australian Consumer Law** y los esquemas estatales, no bajo la NERR.
+
 ## 🗂️ Qué cambió el 2026-12-24 — pase 67 (el plano del **DEBER DE AVISAR AL CLIENTE DE QUE SU AGENTE YA NO LO ES**: la **puerta nº 40**, la primera en que las dos predicciones sobre la LEY caen juntas por una confusión de capa **que esta misma KB había diagnosticado dos pases antes**, y la primera en que un canal de búsqueda nuevo refuta el 72,7 % de los ceros históricos del propio archivo)
 
 **Serie de ruido `#441`–`#452`. Recetas `257`–`259`. Tendencias `T462`–`T471`.**
@@ -4128,6 +4309,35 @@ se confirma medido.
 
 ### North America
 
+#### 🆕 Pase 68 (2026-12-24) — North America · puerta nº 41: **la región escribe el aviso de la baja del corredor, pero lo manda HACIA ARRIBA — y pierde el titular que ganó hace un pase**
+
+**Veredicto: `68-P1` aguanta aquí.** La región regula la **revocación** del corredor con detalle y
+**no construye ningún canal hacia el cliente**. Es estatal, no federal.
+
+| Jurisdicción | Qué dice la norma sobre la baja del corredor | A quién se avisa | Plazo medido |
+|---|---|---|---|
+| **Delaware** (Admin. Code tít. 26 § 3001) | 🥇 El suministrador debe notificar **la revocación de la autorización para vender *o CORRETEAR* electricidad en cualquier jurisdicción** | **la Comisión y la *Division of the Public Advocate*** | **10 días hábiles** |
+| **Ohio** (PUCO) | Retirada de la certificación de corredor de **FirstEnergy Advisors**; la PUCO **DENEGÓ** su petición de seguir asesorando a los clientes existentes hasta el vencimiento de contratos. Igual en el asunto **Suvon** | — **nadie** | — |
+| **Nueva Jersey** (N.J.S.A. 48:3-85) | La *Board* puede revocar la licencia de suministrador, **corredor, agente energético, comercializador o agregador privado** | — | — |
+| **Maryland** (§ 7-507) | Revocación/suspensión por justa causa **+ moratoria** para captar clientes, previa notificación y audiencia | **el licenciatario** | — |
+| **Nueva York** (A10804, 2017) | Exigiría notificación y audiencia **antes** de revocar la licencia de agregador o corredor. ⚠️ **Propuesta de 2017; no se confirmó su aprobación** | **el corredor** | — |
+
+🔑 **El hallazgo regional, y es el contraste exacto con el `pase 67`:** la misma región que hace
+un pase ganó el titular porque **la distribuidora avisa al cliente** del ESCO revocado, aquí
+**no avisa a nadie**. 📌 **La diferencia no es la región: es el sujeto.** La distribuidora conoce
+el punto de suministro y quién suministra; **no sabe quién vendió el contrato** ⇒ `67-L7` **no se
+transfiere**.
+
+🥇 **El caso de Ohio es el control limpio del plano:** el regulador **corta la relación de
+asesoramiento por orden** y declara expresamente que el corredor **no puede** seguir atendiendo a
+sus clientes actuales. **El vínculo se extingue por acto administrativo y el cliente no recibe
+ninguna comunicación obligatoria.** Es la forma más nítida de `68-L1`: nadie pierde suministro,
+así que nadie construye el aviso.
+
+🔴 **Oferta abierta de esta región en este plano: CERO filas atribuidas.**
+🔴 **`68-P12` CONFIRMADA (9º pase): Canadá y México AUSENTES de todas las fuentes. En este corpus
+«North America» sigue significando «Estados Unidos», y se dice para que no se lea como cobertura.**
+
 #### 🆕 Pase 67 (2026-12-24) — North America · puerta nº 40: **la región SÍ escribe el aviso, y el obligado a darlo es la DISTRIBUIDORA — el único del triángulo que sobrevive a la muerte del agente**
 
 **Veredicto: la región tiene el instrumento, y `67-P1` cae aquí.** Es estatal, no federal, y
@@ -6700,6 +6910,39 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 68 (2026-12-24) — EMEA · puerta nº 41: **no hay deber porque no hay REGISTRO — la región entra en un cuarto estado, PRE-INSTRUMENTO, y `68-P5` cae aquí**
+
+**Veredicto: `68-P5` CAE, y cae del modo más informativo posible.** El sobre predijo que el
+Reino Unido tendría el instrumento mejor especificado del plano. **No tiene ninguno, y no por
+atraso de evidencia: porque la precondición no existe.**
+
+| Hecho medido | Estado a 2026 |
+|---|---|
+| ¿Ofgem licencia, autoriza o supervisa corredores de energía? | 🔴 **NO**, a noviembre de 2026 |
+| ¿Hay registro de TPI? | 🔴 **No hay registro, ni cualificación, ni licencia que revocar** |
+| *Energy Independence Bill* | Presentado en el Parlamento el **4 de noviembre de 2026**; haría a Ofgem regulador de corredores, **sujeto al Parlamento** |
+| Revisión de mercado de TPI | *Call for input* cerrada el **16 de julio de 2026**; **informe final invierno 2026/27** |
+| Transición prevista una vez vivo el registro | **12 a 18 meses**, tras los cuales un intermediario sin autorización **debe dejar de gestionar contratos** |
+
+📌 **`68-L7` — EL CUARTO ESTADO.** La flota registraba tres (construido / ausente / pedagógico).
+**Éste es PRE-INSTRUMENTO: el deber está aguas abajo de una precondición inexistente.** ⚠️
+Contarlo como «ausencia» confunde **todavía no** con **no**, y produce un encargo mal fechado:
+aquí no hay hueco de producto, hay **calendario**.
+
+⚠️ **`G68-1` — CONFLICTO DE FUENTES, PUBLICADO SIN RESOLVER.** Varios blogs de corredores afirman
+que el registro **ya es obligatorio** y que operar sin autorización de Ofgem **ya es ilegal**.
+Eso **contradice** el estado oficial de las demás fuentes. **No se pudo dirimir:**
+`ofgem.gov.uk` devolvió `connect_rejected, HTTP 403` por `curl` y `ENOTFOUND` por `WebFetch`
+(`T472`). 🔑 **Las fuentes que más afirman son las que tienen interés comercial en la respuesta.**
+
+**Resto de EMEA:** la UE regula la **digitalización y la IA** del sector (Hoja de Ruta
+Estratégica de la Comisión, **3 de junio de 2026**; propuesta de reforma del Reglamento del
+Mercado Eléctrico, **17 de julio de 2026**; ~**75 M€** a IA en energía y ~**190 M€** a soluciones
+digitales), **pero nada de eso toca la baja del intermediario.** Se anota para no confundir
+actividad regulatoria con cobertura del plano.
+
+🔴 **Oferta abierta de esta región en este plano: CERO filas atribuidas.**
 
 #### 🆕 Pase 67 (2026-12-24) — EMEA · puerta nº 40: **la única región con instrumento Y código a la vez — y el código declara en su cabecera que no envía nada**
 
@@ -9973,6 +10216,36 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 68 (2026-12-24) — APAC · puerta nº 41: **la consecuencia de la baja se enruta al DESPACHO y no al cliente, y es la asimetría del plano en su forma más limpia**
+
+**Veredicto: la región tiene instrumento, y el instrumento mira al SISTEMA, no al cliente.**
+
+| Jurisdicción | Qué pasa cuando cae el intermediario | A quién se avisa | Plazo medido |
+|---|---|---|---|
+| **India** (CERC, *Trading Licence Regulations* / *Power Market Regulations 2021*) | La Comisión puede **inhabilitar** de la bolsa, **suspender** por un plazo o **revocar** la licencia | 🥇 **NLDC / RLDC / SLDC**, que ajustan **programación y despacho** de las transacciones del licenciatario | — |
+| **India** (impago de tasas) | **Suspensión automática** de la licencia | — | **15 días** desde el vencimiento |
+| **India** (bolsa) | Tras oír al miembro, la Comisión puede ordenar a la *Power Exchange* **inhabilitar o revocar la membresía**; puede además suspender o retirar contratos | **la bolsa y el miembro** | — |
+| **India** (borrador) | Extendería la cancelación de membresía **también a plataformas OTC**. ⚠️ **No se confirmó su adopción** | — | — |
+| **Australia** (NERR r.125) | 🔴 **NO ES DEL PLANO:** deregistración de la **PREMISA** de un cliente por *retailer* o distribuidora | **la contraparte** (la otra de las dos), no el cliente | **5 días hábiles** |
+| **Australia** (soporte vital) | 🔴 **NO ES DEL PLANO:** deregistración de soporte vital; incumplimientos de notificación son **penalidad civil de Nivel 1** | el cliente | **≥15 días hábiles** de preaviso |
+
+🔑 **El hallazgo regional: India construye un aviso inmediato, obligatorio y operativo — y su
+destinatario es el centro de despacho de carga.** 📌 **Se protege la integridad del mercado, no
+la posición del cliente.** Es `68-L1` visto desde el otro extremo: el intermediario de
+*trading* está **sobre la vía del MERCADO** (por eso hay aviso) y **al lado de la vía del
+CLIENTE** (por eso el cliente no lo recibe).
+
+⚠️ **Conflicto interno publicado sin resolver:** una orden de la CERC de 2017 (Pet. 200/MP/2017)
+recoge la posición de que la Comisión **no tiene** poder para suspender licencias, mientras la
+**Reg. 14C** sí lo prevé.
+
+🔴 **`G68-2` — AUSTRALIA BUSCADA Y NO ENCONTRADA PARA CORREDORES.** Lo hallado es de
+*retailer*/distribuidora y sobre **premisas** o **soporte vital**. **Es una ausencia informada:
+el AER no apareció como regulador de intermediarios en ninguna fuente de este pase.**
+🔴 **`G68-3` — China, Japón y Corea SIN CENSAR en este plano.**
+🔴 **Oferta abierta de esta región en este plano: CERO filas atribuidas.** ⚠️ Y el censo está
+sesgado: `G66-4` (Gitee/GitLab/Codeberg sin censar) **subestima justo a esta región**.
+
 #### 🆕 Pase 67 (2026-12-24) — APAC · puerta nº 40: **la región que pone NÚMERO al aviso, y el número no lo pone India sino Australia — `67-P5` parte por el país, no por la región**
 
 **Veredicto: APAC tiene el instrumento MEJOR ESPECIFICADO de las cuatro regiones, y es el único
@@ -13138,6 +13411,43 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 68 (2026-12-24) — LATAM · puerta nº 41: **la única región del mundo que escribe este deber, con plazos, canal y sucesor — y gana el plano por TERCERA vez consecutiva**
+
+**Veredicto: `68-P1` se cumple porque LATAM es esa UNA región, y `68-P2` CAE aquí.** Brasil no
+sólo escribe el deber: nombra al notificador, lo dota del padrón y le pone reloj.
+
+| Elemento del deber | Lo que dice la norma | Fuente citada |
+|---|---|---|
+| **Quién notifica** | 🥇 **la CCEE** — la cámara de comercialización. **Ni el regulador ni la red ni una empresa** | REN ANEEL **1.011/2022** |
+| **Cuándo se abre** | Al instaurar el procedimiento de **desligamento** del agente representante, por **inadimplemento** o **inabilitação para a comercialização varejista** | REN ANEEL 1.011/2022 |
+| **A quién** | 🥇 **a TODOS los representados** — las unidades consumidoras, es decir **los clientes** | REN ANEEL 1.011/2022 |
+| **Plazo tras la decisión** | **hasta 5 días** para una **nueva** notificación a los representados | redacción de la REN ANEEL **1.081/2023** |
+| **Plazo del cliente** | **5 días** para tomar providencias | REN ANEEL 1.081/2023 |
+| **Vía ANEEL** | Si el origen es **revocación de outorga**, ANEEL **notifica a la CCEE**, y la CCEE notifica a los representados | REN 1.011/2022, art. 19 (versión PDF) |
+| **Qué se le ofrece al cliente** | Contratar **otro agente habilitado** que lo represente en la CCEE | REN 1.011/2022 |
+| **Fallback de suministro** | **la distribuidora local** | Manual de varejista de la CCEE |
+| **Canal** | 🔴 **los e-mails informados POR EL AGENTE VAREJISTA** | Manual de varejista de la CCEE |
+
+🔑 **Por qué aquí sí y en las otras tres no (`68-L1`):** el *agente representante* brasileño **no
+gestiona contratos desde fuera: REPRESENTA a la unidad consumidora DENTRO de la cámara.** Su
+desligamiento **corta el acceso al mercado**, no sólo el asesoramiento ⇒ **está SOBRE la vía de
+suministro**, y por eso el deber existe.
+
+🔴 **Y el defecto, que es el hallazgo de producto:** el canal del aviso **se alimenta de datos
+aportados por el agente que está siendo desligado**, justo cuando se van a usar contra él.
+📌 **`68-L4`: el deber está bien escrito y su ejecución cuelga del actor con menos incentivo a
+mantener la lista correcta.** ⇒ `Receta 261`.
+
+🥇 **La oferta abierta de este plano es LATAM y sólo LATAM**, y es la primera vez en cuatro pases
+que una región cierra con filas: **5 repos MIT vivos y verificados** (ver `repos/foundations.md`),
+encabezados por `diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro` (**101 ★, MIT,
+`main/LICENSE.txt`, 1.053 B**). 🔑 **Donde hay norma hay padrón, y donde hay padrón hay quien lo
+lee: la correlación norma→oferta aparece por primera vez en este archivo.**
+
+⚠️ **`G66-1`, 14º pase: los plazos (5+5 días) y los artículos se citan por fuentes SECUNDARIAS.**
+`www2.aneel.gov.br`, `gov.br` y `ccee.org.br` denegados por los dos canales. **La cifra más
+importante del plano no está verificada contra su gaceta, y se dice.**
 
 #### 🆕 Pase 67 (2026-12-24) — LATAM · puerta nº 40: **la región NOMBRA el mecanismo y lo deja sin reglamentar — y es la primera vez que el hueco está escrito en el propio instrumento**
 
@@ -16530,6 +16840,32 @@ este sector no es confiable y el de adopción sí.**
 
 🔴 **Chile, SÉPTIMO intento fallido** de medir su registro (`G49-8`).
 ### Global
+
+#### 🆕 Pase 68 (2026-12-24) — Global · puerta nº 41: **el mapa del plano cabe en una tabla, y lo que ordena la tabla no es la geografía**
+
+| Región | ¿Deber hacia el cliente? | Dirección del aviso | Destinatario real | Oferta abierta |
+|---|---|---|---|---|
+| **LATAM** (Brasil) | ✅ **SÍ**, con plazos | ⬇️ **abajo** | **el cliente**, vía CCEE | **5 repos MIT** |
+| **North America** (EE.UU.) | ❌ no | ⬆️ **arriba** | Comisión + Public Advocate (DE, **10 días hábiles**) | 0 |
+| **APAC** (India) | ❌ no | ↔️ **de lado** | **NLDC / RLDC / SLDC** (despacho) | 0 |
+| **EMEA** (RU) | ⬜ **no aplica todavía** | — | **no hay registro que revocar** | 0 |
+
+🔑 **Lo que ordena la tabla es `68-L1`: si el intermediario está SOBRE la vía de suministro, el
+aviso baja al cliente; si está AL LADO, sube al regulador.** La geografía es consecuencia: Brasil
+aparece arriba porque su figura de representación **está dentro de la cámara**, no porque regule
+mejor.
+
+📌 **Consecuencia para un encargo global:** un producto único de «notificación de baja de
+intermediario» **sólo tiene destinatario legal en una de las cuatro regiones**. Las otras tres
+compran otra cosa: **NA y APAC compran el expediente hacia el regulador** (plazo, prueba,
+trazabilidad) y **EMEA compra preparación para un registro que aún no existe** (`T476`), con una
+ventana de **12–18 meses** de transición una vez aprobado el *Energy Independence Bill*.
+
+🔴 **Dos cosas que este corpus NO cubre y que no deben leerse como cero:** Canadá y México
+(9º pase, `68-P12`), y China/Japón/Corea (`G68-3`). **Y el censo de código está sesgado contra
+APAC mientras `G66-4` siga abierta** (Gitee/GitLab/Codeberg sin censar): este pase vio
+`EnerAgent` en GitLab y **no lo catalogó por no haberlo verificado**, que es la deuda con nombre
+propio.
 
 #### 🆕 Pase 67 (2026-12-24) — Global · puerta nº 40: **el deber se parte en DECIDIR, REDACTAR y ENVIAR, y el mundo abierto tiene los dos primeros en un repositorio sin licencia**
 

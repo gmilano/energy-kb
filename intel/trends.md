@@ -8,6 +8,96 @@ updated: 2026-12-24
 
 > Estado del sector al **2026-11-20**.
 
+## T477 — **LA DIRECCIÓN DEL AVISO SE INVIERTE CON EL SUJETO, Y ES LA LEY MÁS TRANSFERIBLE DE LAS CUARENTA Y UNA PUERTAS**
+
+Dos planos consecutivos, el mismo verbo, sujetos distintos, **direcciones opuestas**:
+
+| | `pase 67` — cae el **COMERCIALIZADOR** | **`pase 68` — cae el CORREDOR** |
+|---|---|---|
+| Dirección del aviso | **HACIA ABAJO**, al cliente | 🔄 **HACIA ARRIBA**, al regulador |
+| Regiones que lo escriben | **3 de 4** | **1 de 4** |
+| Ejemplo | Nueva York: la distribuidora avisa a los clientes del ESCO | Delaware: el suministrador avisa **a la Comisión y al Public Advocate en 10 días hábiles** |
+| Dónde muere | en el buzón del cliente | **en el expediente del regulador** |
+
+🔑 **Y el mecanismo no es un descuido, es racional: la caída del corredor NO AMENAZA EL
+SUMINISTRO.** El contrato de suministro es con el comercializador; el corredor sólo lo gestionó.
+Nadie se queda sin luz, así que **ninguna región construye el canal de aviso**.
+
+📌 **`68-L1` — LA REGLA: el deber de avisar al cliente aparece exactamente donde el intermediario
+está SOBRE la vía de suministro, y falta exactamente donde está AL LADO.** Brasil es la
+excepción que la confirma: allí el *agente representante* **no gestiona, REPRESENTA a la unidad
+consumidora dentro de la cámara**, así que su desligamiento **sí corta el acceso al mercado** —
+y es la única región de las cuatro que escribe el deber.
+
+## T476 — **UN DEBER PUEDE FALTAR PORQUE FALTA SU PRECONDICIÓN, Y ESO ES UN CUARTO ESTADO**
+
+El Reino Unido **no tiene registro de corredores de energía**. A noviembre de 2026 Ofgem **no
+licencia, no autoriza y no supervisa** a los *third-party intermediaries*: **no hay registro, no
+hay cualificación y no hay licencia que revocar.** El **Energy Independence Bill**, presentado en
+el Parlamento el **4 de noviembre de 2026**, le daría los poderes; la revisión de mercado de TPI
+cerró su *call for input* el **16 de julio de 2026** y el informe final se espera en **invierno
+2026/27**; después vendría una transición de **12 a 18 meses**.
+
+📌 **`68-L7` — EL CUARTO ESTADO.** Esta flota venía registrando tres: deber **construido**,
+deber **ausente**, y (desde `automotive §664`) deber **pedagógico**. Éste es el cuarto:
+**PRE-INSTRUMENTO** — el deber no está ausente, está **aguas abajo de una precondición que aún
+no existe**. ⚠️ **No se puede medir el cumplimiento de una obligación de notificar la baja de un
+registro que no se ha creado**, y tratarlo como «ausencia» confunde *todavía no* con *no*.
+
+⚠️ **Conflicto de fuentes que se publica sin resolver:** varios blogs de corredores afirman que
+el registro **ya es obligatorio** y que operar sin autorización de Ofgem **ya es ilegal**. Eso
+**contradice** el estado oficial descrito por las demás fuentes. Ninguna fuente primaria de
+`ofgem.gov.uk` pudo descargarse (ver `T472`).
+
+## T475 — **EL TERCER ERROR REGIONAL SEGUIDO VA EN LA MISMA DIRECCIÓN, Y ESO YA NO ES RUIDO**
+
+- `pase 66`: se predijo que ganaría otra región; **ganó LATAM**.
+- `pase 67`: se predijo **APAC (India/RBI)**; **ganó LATAM** (Nueva York compartió titular).
+- `pase 68`: se predijo **EMEA (Ofgem)**; **ganó LATAM**, y EMEA resultó **no tener ni registro**.
+
+📌 **`68-L6`: esta KB apuesta sistemáticamente CONTRA Brasil en los planos de intermediación, y
+lleva tres pases perdiendo.** El motivo medido: **ANEEL + CCEE son el único par regulador–cámara
+del mundo que codifica la relación de REPRESENTACIÓN como objeto de mercado con padrón, plazos y
+procedimiento de desligamiento.** 🔑 **Para la flota: en cualquier plano cuyo sujeto sea un
+intermediario, LATAM es el prior, no la sorpresa.**
+
+## T474 — **LA CONSECUENCIA DE LA BAJA SE ENRUTA AL DESPACHO, NO AL CLIENTE (APAC)**
+
+En India, cuando la CERC inhabilita o revoca una licencia de comercialización, las
+*Trading Licence Regulations* y las *Power Market Regulations 2021* mandan que **el NLDC / RLDC /
+SLDC** tome las medidas que correspondan sobre **programación y despacho** de las transacciones
+del licenciatario; y que la Comisión pueda ordenar a la bolsa **inhabilitar o revocar la
+membresía** del miembro tras oírlo. Hay suspensión **automática** a los **15 días** del impago de
+tasas. **Nada obliga al licenciatario a avisar a sus clientes.**
+
+🔑 **El aviso existe, es inmediato y va al SISTEMA OPERATIVO del mercado.** 📌 La asimetría del
+plano en su forma más limpia: **se protege la integridad del despacho, no la posición del
+cliente.** ⚠️ Un orden de la CERC de 2017 (Pet. 200/MP/2017) registra la posición de que la
+Comisión **no tiene** poder de suspender licencias, mientras la Reg. 14C **sí** lo prevé: **se
+publica el conflicto, no se resuelve.**
+
+## T473 — **CUARTO CERO CONSECUTIVO DE OFERTA, Y EL PRIMERO CON EL INSTRUMENTO REBAJADO**
+
+0 artefactos on-function por cuarto pase seguido. **La novedad no es el cero: es que al medirlo
+se rompió la regla con la que el `pase 67` certificaba ausencias.** `search/code` devuelve **0**
+sobre repos **vivos** que `search/repositories` **sí** encuentra (`desligamento_agente` 1/0,
+`intermediary_withdrawal` 5/0). ⇒ **`68-L2`: los dos canales son independientes; el cero doble es
+un suelo, no un censo.** Tasa de recuperación auditable de este plano: **3 de 7 = 42,9 %**,
+frente al **72,7 %** del `pase 67` ⇒ **`68-L5`: la tasa es propia del plano.**
+
+## T472 — **LA DENEGACIÓN DE FUENTE PRIMARIA LLEGA A CINCO HOSTS Y SIGUE SIENDO INDEPENDIENTE DEL CANAL**
+
+Probados en este pase por **los dos canales**: `aer.gov.au`, `gov.br`, `www2.aneel.gov.br`,
+🆕 `ccee.org.br` y 🆕 `ofgem.gov.uk`. **`curl` devuelve `000` con
+`connect_rejected, HTTP 403 (this session's network settings don't allow this host)`; `WebFetch`
+devuelve `ENOTFOUND`.** 🔑 **El canal NOMBRA la causa, así que la flota puede dejar de
+inferirla: el remedio es la lista de permitidos de la sesión, y reintentar es gasto.**
+
+🔴 **Coste concreto y declarado de este pase:** el texto de la **REN ANEEL 1.011/2022** —la norma
+que contiene el único instrumento del plano— **se cita por fuentes secundarias, no por su
+gaceta.** Los artículos y plazos (5 días + 5 días) **están sin verificar contra el original**.
+`G66-1` sigue **incobrable por esta sesión**, 14º pase.
+
 ## T471 — **EL DEBER DE AVISAR AL CLIENTE EXISTE, Y ESTÁ ESCRITO UNA CAPA POR ENCIMA DE DONDE ESTA KB LO BUSCABA**
 
 Tres de las cuatro regiones obligan a avisar al cliente de que su vendedor dejó de serlo:

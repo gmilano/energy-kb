@@ -9,6 +9,103 @@ updated: 2026-12-24
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 68 (2026-12-24) — la puerta nº 41: **el deber sólo existe donde el intermediario está SOBRE la vía de suministro, así que el producto no es un notificador: es un detector de qué clase de intermediario tienes delante**
+
+Las tres recetas salen de una observación medida: **cuando cae el comercializador el aviso baja
+al cliente; cuando cae el corredor, sube al regulador y se queda ahí.** La diferencia no es
+cultural ni de madurez regulatoria: es **si la caída del intermediario corta o no el suministro.**
+
+## Receta 260 — El **clasificador de intermediario** (`on-path-vs-beside-path`)
+
+**Problema.** Un encargo que diga «cumplimiento de bajas de intermediarios» es inejecutable hasta
+saber **qué clase** de intermediario. Un *broker* de Delaware y un *agente representante* de la
+CCEE **tienen el mismo nombre comercial y deberes opuestos**. Construir el notificador antes de
+clasificar produce un producto que en tres de cuatro regiones **no tiene destinatario legal**.
+
+**Piezas, todas verificadas en este pase:**
+- [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) — **Apache-2.0**, 1.190 ★, push 2026-12-24 — **la jerarquía de partes**: es la única pieza catalogada que distingue *rol* de *parte*, que es exactamente la distinción del plano.
+- [`diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro`](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) — **MIT** (`main/LICENSE.txt`, 1.053 B, `9a859e28bd7f`), 101 ★, push 2026-12-22 — **el padrón** de la única región con el deber.
+- `compose/code/p68-channel-independence/` — la puerta de ausencias, **para no afirmar «no existe» sobre un cero de un solo canal**.
+
+**Cableado.**
+1. **Clasifica por la vía de suministro, no por el nombre.** Una sola pregunta decide el
+   producto entero: *si este intermediario desaparece mañana, ¿el cliente pierde acceso al
+   mercado?* **Sí ⇒ hay deber de avisar al cliente** (Brasil). **No ⇒ el deber es hacia el
+   regulador** (Delaware, 10 días hábiles).
+2. **Modela `representation` como objeto de primera clase, separado de `supply`.** Dos
+   relaciones distintas sobre el mismo punto: quién **suministra** y quién **representa**. 🔑
+   **Fundirlas es el error que hace que `67-L7` se aplique mal**: la distribuidora conoce la
+   primera y **no** la segunda.
+3. **Enruta el aviso según la clase.** `on_path` → cliente + cámara. `beside_path` → regulador,
+   con el plazo de su jurisdicción.
+4. ⚠️ **No reutilices `desligamento` ni `varejista`** para nombrar nada: `#459`/`#460` miden que
+   son **despido de empleado** y **minorista de comercio** en el idioma del propio regulador.
+
+## Receta 261 — La **verificación independiente del canal de aviso** (`contact-provenance`)
+
+**Problema.** El único instrumento del mundo que implementa este deber —la CCEE— notifica a las
+unidades consumidoras **«pelos e-mails informados pelo agente varejista»**. 🔴 **El canal se
+alimenta de datos aportados por el actor que está siendo desligado**, es decir, por el que menos
+incentivo tiene a mantenerlos correctos, justo cuando se van a usar contra él.
+
+**Piezas, todas verificadas en este pase:**
+- [`luscaarmstrong1/mercado-livre-energia-simulador`](https://github.com/luscaarmstrong1/mercado-livre-energia-simulador) — **MIT** (`master/LICENSE`, 1.062 B, `2907d5e82cf6`), push 2026-10-18 — **la vía de vuelta ACR ⇄ ACL**: a dónde va el cliente si el aviso no llega a tiempo.
+- [`Quantilica/aneel-fetcher`](https://github.com/Quantilica/aneel-fetcher) — **MIT** (`main/LICENSE`, 1.067 B, `81dfe0b57f47`), push 2026-12-23 — **contraste independiente** contra los datos abiertos de ANEEL.
+- [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) — **Apache-2.0** — `ContactMech` con procedencia y fecha de verificación.
+
+**Cableado.**
+1. **Fecha cada dato de contacto con quién lo aportó y cuándo se verificó por última vez**
+   (`provided_by`, `verified_on`, `verified_via`), al modo de los `source_reference` /
+   `reviewed_by ≠ registered_by` que el `pase 67` midió en `gridex`.
+2. **Verifica el contacto en frío, periódicamente, y no en el momento del aviso.** Un rebote
+   descubierto el día del desligamiento **ya no tiene remedio**: el plazo brasileño es de **5
+   días para notificar y 5 para que el cliente actúe**.
+3. **Cruza contra una fuente que el agente no controle** (padrón abierto de ANEEL vía
+   `aneel-fetcher`), y **marca divergencias como riesgo, no como error de dato**.
+4. ⚠️ **No prometas cobertura: el deber alcanza a las unidades que el agente declaró.** Las que
+   no declaró **no están en ninguna lista** y ningún producto las puede avisar.
+
+## Receta 262 — La **puerta de ausencias de dos canales independientes** (`absence-floor-gate`)
+
+**Problema.** Esta KB afirma «no existe en abierto» en 68 pases. El `pase 67` creyó haber
+resuelto cómo (cero en los dos canales); **este pase midió que `search/code` devuelve 0 sobre
+repositorios vivos que `search/repositories` sí encuentra.** La receta no es para el cliente: es
+el **control de calidad que corre antes de que un entregable afirme una ausencia**, y ahora con
+la rebaja correcta.
+
+**Piezas:** `gh api -X GET search/repositories` y `gh api -X GET search/code` (el endpoint
+ABIERTO: `repos/<slug>` sigue dando **403** en esta sesión), `git ls-remote` para la vida, y
+`compose/code/p68-channel-independence/` con sus **27 asertos**.
+
+**Cableado.**
+1. **Consulta los dos canales y clasifica** con `classify(repos, code)`. **Seis estados**, no
+   cuatro: el nuevo es `RECOVERED_BY_NAME` (`repos>0`, `code==0`).
+2. **Trata `None` y `503` como NO MEDIDO.** `agente representante CCEE` devolvió
+   `too many shards failed`; apuntarlo como cero **fabrica una ausencia** (`68-L3`).
+3. **Control negativo inventado en cada barrido.** Si da señal, **se descarta el barrido
+   entero**. El de este pase: `zqxjklmwvbnptfgh_notarealtoken_68` → `0`/`0`.
+4. **`code > 1000` es inservible aunque haya señal** (`67-L6`), probado en `1000`/`1001`.
+5. 🔑 **Escribe la ausencia como SUELO, no como censo:** «no lo encontramos en ninguno de los dos
+   canales, y ninguno de los dos promete cobertura» — **no** «no existe».
+6. ⚠️ **Enumera las SEIS grafías del fichero de licencia** (`LICENSE`, `LICENSE.md`,
+   `LICENSE.txt`, `COPYING`, `license`, `LICENCE`) × 2 ramas (`67-L5`). **En este pase 2 de 7
+   ficheros sólo existían como `.txt`, y uno era el repo de 101 ★.**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 68)
+
+- **Un notificador de bajas de corredor para North America, EMEA o APAC.** En las tres, el aviso
+  es **hacia el regulador** o **hacia el despacho**: el producto no tendría destinatario legal.
+- **Nada que dependa de un registro británico de TPI.** **No existe**: Ofgem no licencia
+  corredores a noviembre de 2026, y el *Energy Independence Bill* es de **4 de noviembre de
+  2026** con transición posterior de **12–18 meses** (`T476`).
+- **Partir de `alexmotaflows/notebook-pdc-ccee`.** Es lo más cercano al caso y **no tiene fichero
+  de licencia en 6 grafías × 2 ramas**.
+- **SuiteCRM presentándolo como permisivo.** Es **AGPL-3.0** (34.539 B, leído crudo), y se
+  comercializa *para utilities*.
+- **Reusar `67-L7` (la distribuidora avisa).** **No se transfiere**: la red no sabe quién vendió
+  el contrato. Es el error de capa que esta misma KB cometió en el `pase 67` por la causa
+  inversa.
+
 ## Recetas del pase 67 (2026-12-24) — la puerta nº 40: **la tubería ya está construida hasta el penúltimo tramo, y el tramo que falta lo nombró su propio autor**
 
 Las tres recetas salen de una observación medida: **el deber de avisar al cliente se descompone

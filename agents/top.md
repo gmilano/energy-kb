@@ -11,6 +11,44 @@ updated: 2026-12-24
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 68 (2026-12-24) — puerta nº 41: **cuarto cero consecutivo de agentes, y esta vez el cero se midió con un instrumento que acaba de descubrir que SUS PROPIOS CEROS no valían lo que el pase anterior dijo**
+
+**Plano:** el **DEBER DE AVISAR AL CLIENTE DE QUE SU AGENTE —EL CORREDOR / INTERMEDIARIO, NO
+SU COMERCIALIZADOR— YA NO LO ES.**
+
+**0 agentes on-function.** Cuarto cero seguido (`pases 65`, `66`, `67`, `68`), y conviene no
+colapsarlo con los tres anteriores: éste es el primero medido **por los dos canales a la vez**,
+y el ejercicio de medirlo **refutó la regla con la que el pase 67 medía ausencias**.
+
+### 🥇🥇🥇 El hallazgo de la capa agéntica: la consulta que buscaba al agente devolvió un volcado del W3C
+
+La única fila que `customer communication agent open source MIT` puso en cabeza es
+[`jettbrains/-L-`](https://github.com/jettbrains/-L-) — **GPL-3.0, 181 ★, sin push desde
+2021-08-18** — y su contenido es el **W3C Strategic Highlights de septiembre de 2019**. No es
+un agente, no es energía y no es software: es un informe. 📌 Entra como `#466`.
+
+### ⚠️ Lo que sí hay, y por qué no se cuenta como on-function
+
+| Repo | ★ | Licencia (leída, no inferida) | Push | Por qué NO es on-function |
+|---|---|---|---|---|
+| [`TimeCopilot/timecopilot`](https://github.com/TimeCopilot/timecopilot) | 649 | **MIT** | 2026 | Framework agéntico de previsión. **Puede redactar el aviso; no sabe a quién.** |
+| [`eclipse-volttron/volttron-core`](https://github.com/eclipse-volttron/volttron-core) | 20 | **Apache-2.0** | 2026-12-19 | Carril sectorial del DOE. Transporta agentes; **no modela la relación cliente↔corredor.** |
+| [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | 1.190 | **Apache-2.0** | 2026-12-24 | Libro de clientes y contratos. **Es la plataforma, no el agente.** |
+
+🔑 **Los tres son del `pase 67` y siguen siendo los mismos tres.** Que un plano distinto
+devuelva la misma terna **no es cobertura: es que la terna es genérica.** Se declara aquí para
+que nadie la cuente como hallazgo nuevo de este pase.
+
+### 🔴 El cero de este pase es más débil que el del pase 67, y hay que decirlo
+
+El `pase 67` cerró afirmando que una ausencia se declara con **cero en los dos canales**.
+Este pase midió que **`search/code` devuelve 0 sobre repositorios vivos que
+`search/repositories` sí encuentra** (`desligamento_agente`: repos **1**, code **0**;
+`intermediary_withdrawal`: repos **5**, code **0**). ⇒ **Ningún cero de ningún canal prueba
+ausencia por sí solo, y el cero doble es un suelo, no un censo.** El instrumento está en
+`compose/code/p68-channel-independence/` con 27 asertos. **Este «0 agentes» se publica con esa
+rebaja explícita**, no con la confianza del pase anterior.
+
 ## Pase 67 (2026-12-24) — puerta nº 40: **`67-P3` AGUANTA EN SUS TÉRMINOS Y SE PARTE EN EL SENTIDO: el ESTADO del deber existe en código de producción, el ACTO no — y lo encontró un canal de búsqueda que esta KB llevaba doce pases sin usar**
 
 **Plano:** el **DEBER DE AVISAR AL CLIENTE DE QUE SU AGENTE YA NO LO ES** — quién se lo

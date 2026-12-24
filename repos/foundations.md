@@ -9,6 +9,50 @@ updated: 2026-12-24
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 68 (2026-12-24) — puerta nº 41: **los cimientos de este plano existen, son MIT y están en LATAM — y el artefacto más cercano al caso no tiene licencia, por segundo pase consecutivo**
+
+**Los cimientos del plano del corredor son brasileños, y no por casualidad: Brasil es la única
+de las cuatro regiones que escribe el deber** (ver `intel/market.md`). Donde hay norma hay
+padrón, y donde hay padrón hay quien lo lee.
+
+### 🥇🥇🥇 `diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro` — la base del plano
+
+- **★ 101 · MIT · push 2026-12-22 · VIVO (`git ls-remote` rc=0)**
+- Licencia leída cruda: **`main/LICENSE.txt`, 1.053 B, `sha256₁₂ 9a859e28bd7f`** — cuerpo
+  canónico MIT.
+- ⚠️ **Y aquí `67-L5` se cobró su primera pieza: el fichero NO existe como `LICENSE`.** Sólo
+  como **`LICENSE.txt`**. Una enumeración que probara sólo `LICENSE` habría declarado este
+  repo **sin licencia** y lo habría descartado: es el repo con más estrellas del plano.
+- **Qué es:** biblioteca Python para acceder, recolectar y tratar los datos abiertos del sector
+  eléctrico brasileño. **Es la puerta de entrada al padrón de agentes de ANEEL/CCEE**, que es
+  justo el objeto que el deber de este plano mueve.
+
+### Las demás filas, todas verificadas en este pase
+
+| Repo | ★ | Licencia (leída cruda) | Bytes · `sha256₁₂` | Push | Papel en el plano |
+|---|---|---|---|---|---|
+| [`diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro`](https://github.com/diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro) | 101 | **MIT** (`main/LICENSE.txt`) | 1.053 · `9a859e28bd7f` | 2026-12-22 | **El padrón**: acceso a los datos abiertos del sector |
+| [`Quantilica/aneel-fetcher`](https://github.com/Quantilica/aneel-fetcher) | 0 | **MIT** (`main/LICENSE`) | 1.067 · `81dfe0b57f47` | 2026-12-23 | Colector y conversor Lake/Hive de datos abiertos de ANEEL |
+| [`luscaarmstrong1/mercado-livre-energia-simulador`](https://github.com/luscaarmstrong1/mercado-livre-energia-simulador) | 0 | **MIT** (`master/LICENSE`) | 1.062 · `2907d5e82cf6` | 2026-10-18 | **La vía de vuelta**: simulador regulatorio de migración **ACR ⇄ ACL**, que es exactamente a dónde cae el cliente cuando su agente se desliga |
+| [`paulomeneghelli/spirit-energy-platform`](https://github.com/paulomeneghelli/spirit-energy-platform) | 0 | **MIT** (`main/LICENSE`) | 1.072 · `b7193f6d2717` | 2026-07-27 | Automatiza la integración de una comercializadora: el lado del agente |
+| [`CaioNepomuceno2/gd-hosting-capacity`](https://github.com/CaioNepomuceno2/gd-hosting-capacity) | 0 | **MIT** (`main/LICENSE`) | 1.088 · `dbe9a6513e37` | 2026-11-06 | Lado distribuidora: saturación de transformadores con GD solar |
+| [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | 1.190 | **Apache-2.0** | — | 2026-12-24 | **El libro de clientes y contratos**: a quién hay que avisar |
+| [`e2nIEE/pandapower`](https://github.com/e2nIEE/pandapower) | 1.355 | **BSD** (la API decía `NOASSERTION`) | 1.702 · `115ae3808a95` | 2026 | El área de red, que decide el responsable de suministro |
+
+**Siete filas, siete repos VIVOS por `git ls-remote`, cero filas de cabecera o de ejemplo.**
+El control negativo (`gmilano/no-existe-control-negativo-68`) devolvió **rc=128**, como debe.
+
+### 🔴 `alexmotaflows/notebook-pdc-ccee` — el más cercano al caso, y es inembarcable
+
+- **★ 0 · push 2026-10-27 · VIVO** · **SIN FICHERO DE LICENCIA en 6 grafías × 2 ramas**
+  (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `license`, `LICENCE` × `main`, `master`).
+- **Qué es:** un *notebook* de **PDC de la CCEE** — los Procedimentos de Comercialização, que es
+  donde vive literalmente el deber de notificar a los representados.
+- 🔑 **Segundo pase consecutivo en que el artefacto MÁS CERCANO AL DEBER no tiene concesión**
+  (el `pase 67` midió lo mismo en `heke99/gridex-ops-platform`). 📌 **No es mala suerte: quien
+  implementa el detalle normativo de un mercado concreto está escribiendo para sí mismo, y no
+  publica una licencia porque no espera que nadie más lo use.**
+
 ## Pase 67 (2026-12-24) — puerta nº 40: **el único artefacto del mundo que implementa el caso DECLARA EN SU CABECERA que no envía nada — y no tiene licencia**
 
 **Los cimientos de este plano son uno solo, y hay que decir lo que le pasa antes de nombrarlo.**

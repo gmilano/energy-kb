@@ -9,6 +9,59 @@ updated: 2026-12-24
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-24 — pase 68 (puerta nº 41): **el cuarto cero consecutivo, y el primero que llega con una rebaja de confianza EN EL PROPIO INSTRUMENTO que lo mide**
+
+**0 agentes on-function**, como en los `pases 65`, `66` y `67`. **Cuatro ceros seguidos, cuatro
+causas distintas** — y ésta es nueva:
+
+| Pase | Causa del cero |
+|---|---|
+| 65 | **De sonda**: el sector y esta KB llaman «agente» a dos cosas distintas |
+| 66 | **De oferta**: el obligado (banco, distribuidora) no escribe software como oficio |
+| 67 | **De capa**: el deber existe una capa por encima de donde se buscaba |
+| **68** | 🆕 **DE INSTRUMENTO**: el cero se midió, y al medirlo se descubrió que **el canal que lo certifica también devuelve cero sobre cosas que existen** |
+
+### 🔑 Lo que cambió esta semana y es lo más transferible del pase
+
+El `pase 67` publicó, hace exactamente un pase, la regla «**ausencia = cero en los dos
+canales**». Este pase la rompió con dos filas medidas:
+
+- `desligamento_agente` → `search/repositories` **1**, `search/code` **0**. El repo
+  (`fabianacrr/AgenteDesligamento`) está **VIVO** por `git ls-remote`.
+- `intermediary_withdrawal` → `search/repositories` **5**, `search/code` **0**.
+
+⇒ 📌 **`68-L2`: `code == 0` no es ausencia, igual que `repos == 0` no lo era. Los dos canales
+son INDEPENDIENTES: ninguno contiene al otro.** La regla queda corregida en código
+(`compose/code/p68-channel-independence/`, 27 asertos) y **la corrección cuesta cuatro ceros de
+esta KB en credibilidad**, los de los pases 65–68 incluidos.
+
+### 📉 Y la tasa de recuperación NO es una constante de la flota
+
+La nominación nº 2 del `pase 67` pedía medir si el **72,7 %** de recuperación por
+`search/code` se reproduce fuera de su plano. **Se reproduce en dirección, no en magnitud:**
+
+| | Pase 67 | **Pase 68** |
+|---|---|---|
+| Ceros de `repos` re-consultados | 11 | **7** |
+| Recuperados **y auditables** (≤1.000 filas) | 8 (**72,7 %**) | **3 (42,9 %)** |
+
+📌 **`68-L5`: la tasa es propia del plano.** Quien la cite como constante estará prometiendo una
+recuperación que no le va a tocar. **Lo que sí es constante es el signo: siempre > 0, así que
+re-consultar siempre merece la pena.**
+
+### 🆕 Tokens que este pase añade a la lista de inutilizables
+
+- **`desligamento`** — en portugués brasileño significa **despido de un empleado**. La primera
+  fila del token es un agente de *offboarding* de RR.HH.
+- **`varejista`** — «minorista» del comercio general, no el *agente varejista* de la CCEE. La
+  cabeza es un bootcamp de analítica de retail.
+- **`intermediary_withdrawal`** — monederos cripto, mezcladores y los términos de servicio de
+  NiceHash (87 ★).
+- **`representados`** — 188.416 filas en `code`. Inservible por volumen.
+- ⚠️ **`agente representante CCEE`** — **NO es inutilizable: es NO MEDIDO.** `search/code`
+  devolvió `503 too many shards failed`. 📌 **`68-L3`: un 503 no es un cero, y apuntarlo como
+  cero es fabricar una ausencia.**
+
 ## 2026-12-24 — pase 67 (puerta nº 40): **tercer cero consecutivo de agentes, y es el primero que NO es un cero de oferta ni de sonda: es un cero de CAPA**
 
 **0 agentes on-function**, igual que el `pase 65` y el `pase 66`. **Tres ceros seguidos, tres

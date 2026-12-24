@@ -9,6 +9,56 @@ updated: 2026-12-24
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Pase 68 (2026-12-24) — puerta nº 41: ruido del canal, serie `#453`–`#466`
+
+**Serie de ruido `#453`–`#466`** = `max(campo compartido 440, local 452 + 1)` = **453**.
+🔴 **Y aquí se rompe la racha: por primera vez en cinco pases `rotation.json` y el máximo local
+NO reconcilian.** El campo compartido dice **440**; el máximo local dice **452**. **Deriva 12, y
+la creó el `pase 67`**, que gastó `#441`–`#452` y escribió, con estas palabras, que «**este pase
+escribe el contador de vuelta al cerrar**». **No lo hizo.**
+
+📌 **`68-L8` — ES LA SEGUNDA INSTANCIA DEL MISMO FALLO Y LA PRIMERA CON PROMESA ESCRITA.** El
+`pase 55` de `automotive` certificó la reconciliación y luego gastó 7 sin devolver. El `pase 67`
+de `energy` **anunció el remedio y repitió el fallo igual**. 🔑 **Enunciar el tercer paso de
+`111-L2` no lo ejecuta. Un contador se escribe de vuelta con un commit, no con un párrafo.**
+**Este pase gasta `#453`–`#466` y lo deja escrito en `rotation.json` al cerrar.**
+
+⚠️ **La serie de este pase se midió en los DOS canales, y la lección es que los dos mienten
+distinto.**
+
+| # | Token | Canal | Total | Qué devolvió de verdad |
+|---|---|---|---|---|
+| **#453** | `agente representante CCEE` | code | **`503`** | ⚠️ **NO ES UN CERO.** `too many shards failed`. 📌 **`68-L3`: un fallo del canal apuntado como cero fabrica una ausencia.** `repos` dio 0 de verdad. |
+| **#454** | `descredenciamento energia` | code | **687** | Auditable. Nada del desligamiento de un agente energético: el término vive en actas y normas, no en código. |
+| **#455** | `broker deregistration` | code | **7.008** | **Inservible por volumen** (`67-L6`). `repos` daba 0. |
+| **#456** | `third party intermediary energy broker` | code | **19.840** | **La más inservible de la serie.** Cinco palabras comunes ⇒ el ruido crece con cada una. |
+| **#457** | `representado CCEE` | code | **4.104** | Inservible. `representado` es participio común en es/pt. |
+| **#458** | `comercializacao varejista` | repos **2** / code **511** | — | Los 2 repos no son del plano. **Único `PRESENT_BOTH` de la serie.** |
+| **#459** | `agente_varejista` | repos | **1** | 🥇 `anapbatista/BootCamp-EloGroup` (0★, MIT): **diagnóstico de un minorista con EDA y árbol de hipótesis.** `varejista` = minorista del comercio general. **Homónimo en el idioma del regulador.** |
+| **#460** | `desligamento_agente` | repos **1** / code **0** | — | 🥇🥇🥇 **LA FILA DEL PASE.** `fabianacrr/AgenteDesligamento` (0★, sin licencia, push 2026-12-16): un agente de **offboarding de RR.HH.** En portugués brasileño **`desligamento` = despido**. **Doble hallazgo: homónimo de dominio Y el contraejemplo que refuta la regla de ausencia del pase 67.** |
+| **#461** | `agente_representante` | repos | **1** | `FilipeSgsoft/toffer` (0★, sin licencia, push **2020**): objeto de estudio sobre sobrecarga de un equipo técnico. |
+| **#462** | `broker_deregistration` | code | **115** | Auditable y **cero del sector**: el identificador en `snake_case` no existe en energía. |
+| **#463** | `intermediary_withdrawal` | repos **5** / code **0** | — | **Segundo contraejemplo.** Cinco repos: monederos cripto, un *crowdfunding* en Solidity, pagos automáticos descentralizados y **los términos de servicio de NiceHash (87★)**. **`withdrawal` es cripto, no regulatorio.** |
+| **#464** | `representados` | code | **188.416** | El volumen más alto jamás medido en esta KB. |
+| **#465** | `inabilitacao` | code | **459** | Auditable, y **nada energético**: el término administrativo brasileño no se escribe en código. |
+| **#466** | `customer communication agent open source MIT` | repos | — | Fila de cabeza: [`jettbrains/-L-`](https://github.com/jettbrains/-L-), **GPL-3.0, 181★, push 2021**, cuyo contenido es el **W3C Strategic Highlights de 2019**. **Ni agente, ni energía, ni software.** |
+
+### 🔑 La regla que sale de esta serie, y corrige la del pase 67
+
+El `pase 67` publicó que `search/code` **RECUPERA** lo que el nombre niega y **DESTRUYE** la
+señal en palabras comunes. Las dos mitades aguantan. **Lo que no aguanta es el corolario**:
+
+| Clase de fila | Pase 67 decía | **Pase 68 mide** |
+|---|---|---|
+| `repos` 0, `code` > 0 | recuperada | ✅ igual (`#454`, `#462`, `#465`) |
+| `repos` 0, `code` > 1.000 | inservible | ✅ igual (`#455`, `#456`, `#457`, `#464`) |
+| **`repos` > 0, `code` 0** | **no existía este caso** | 🆕 **`#460`, `#463` — y rompe la regla de ausencia** |
+
+📌 **`68-L2`: los dos canales son INDEPENDIENTES. Ninguno contiene al otro, así que ningún cero
+de ninguno prueba ausencia, y el cero doble es un SUELO, no un censo.** Escrito en código con sus
+dos contenciones separadas en `compose/code/p68-channel-independence/` (27 asertos). **Control
+negativo `zqxjklmwvbnptfgh_notarealtoken_68` → `0`/`0`, único `ABSENT_BOTH` de la serie.**
+
 ## 🆕 Pase 67 (2026-12-24) — puerta nº 40: ruido del canal, serie `#441`–`#452`
 
 **Serie de ruido `#441`–`#452`** = `max(campo compartido 440, local 440 + 1)` = **441**.
