@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🎯 Agentes AI — energy
@@ -10,6 +10,84 @@ updated: 2026-12-23
 > Toda fila verificada contra la GitHub REST API (`search/repositories`, campos `license.spdx_id`,
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
+
+## Pase 67 (2026-12-24) — puerta nº 40: **`67-P3` AGUANTA EN SUS TÉRMINOS Y SE PARTE EN EL SENTIDO: el ESTADO del deber existe en código de producción, el ACTO no — y lo encontró un canal de búsqueda que esta KB llevaba doce pases sin usar**
+
+**Plano:** el **DEBER DE AVISAR AL CLIENTE DE QUE SU AGENTE YA NO LO ES** — quién se lo
+notifica, en qué plazo, y si se le asigna un sucesor.
+
+🔴 **La capa agéntica on-function de este plano vale `0`,** por tercer pase consecutivo.
+Ningún agente de IA notifica a clientes la baja de su comercializador ni los reasigna.
+🟡 **Pero el cero cambia de naturaleza:** por primera vez en esta serie, **el ESTADO que el
+deber regula está escrito, con nombre propio, en el software de producción de una
+comercializadora real** — y no lo escribió un agente.
+
+### 🥇🥇🥇 El hallazgo del pase: `SUPPLIER_OF_LAST_RESORT` es un valor de enum de **CANAL DE VENTA**
+
+Leído byte a byte en dos clientes abiertos de la API **Kraken** (Octopus Energy):
+
+```
+GIFT_OF_KIT · HIGH_REFERRER · SUPPLIER_OF_LAST_RESORT · ACQUISITION · WORKS_WITH_OCTOPUS
+```
+> `awensaunders/kraken-client`, `graphql_client/enums.py`, 67.644 B, `sha256₁₂ 1cd6ffdb4292`
+
+```dart
+case 'SUPPLIER_OF_LAST_RESORT': return SalesChannel.supplierOfLastResort;
+```
+> `tnc1997/dart-octopus-energy-api-client`, `lib/src/v1/accounts/enums/sales_channel.dart`,
+> 4.281 B, `sha256₁₂ 7f3056f7365e` — el vecino inmediato en el enum es `PRICE_COMPARISON`.
+
+📌 **`67-L1`: INVERSIÓN DE PERSPECTIVA — una clase nueva, que no es ausencia ni homonimia.**
+El hecho regulado **está** en el esquema, pero bajo el encuadre del **actor contrario**. Para
+el regulador, «supplier of last resort» es una **protección debida al cliente**; en el modelo
+de datos es **cómo se captó al cliente**, archivado junto a «comparador de precios» y
+«televenta». 🔑 **No hay campo de «fue avisado», ni fecha de aviso, ni referencia al
+comercializador anterior, ni consentimiento: el acontecimiento se registra como atribución de
+marketing.** Un cliente cuyo proveedor quebró es, en la base de datos, un cliente que **llegó
+por el canal «último recurso»**.
+
+⚠️ **Ninguno de los dos es on-function:** son clientes de API que **transportan** el estado.
+El estado es on-function; el acto no existe. Es el mismo «tercer estado» que `automotive`
+registró en su `§664`, en otra dirección.
+
+### Los agentes del plano, y por qué ninguno sirve
+
+Nueve artefactos verificados contra `search/repositories` (`stargazers_count`,
+`license.spdx_id`, `pushed_at`), licencia **leída byte a byte** en
+`raw.githubusercontent.com`, y vida comprobada con `git ls-remote` (no con `curl -sI`, que
+`§668` demostró que no verifica nada).
+
+| Agente | ★ | Licencia (fichero leído) | Push | Qué hace DE VERDAD | ¿On-function? |
+|---|---|---|---|---|---|
+| [TimeCopilot/timecopilot](https://github.com/TimeCopilot/timecopilot) | 649 | **MIT** (`LICENSE`, 1.067 B, `03fdb616302e`) | 2026-12-06 | Framework agéntico de previsión sobre LLM + modelos de series temporales | 🔴 No — previsión, no notificación |
+| [Power-Agent/PowerWF](https://github.com/Power-Agent/PowerWF) | 46 | **MIT** (`LICENSE`, 1.068 B, `ff9add31be2d`) | 2026-11-12 | Colección de **flujos agénticos para sistemas de potencia** | 🟡 **El más sectorial del plano** — y es red, no cliente |
+| [Hazrat-Ali9/…Microgrid-Operations](https://github.com/Hazrat-Ali9/Distributionally-Robust-Multi-Agent-Reinforcement-Learning-for-Equity-Aware-Microgrid-Operations) | 92 | **MIT** (`LICENSE`, 1.063 B, `3c493224f460`) | 2025-11-03 | RL multi-agente robusto para microrredes con equidad | 🔴 No — despacho físico |
+| [brave-experiments/AgentStop](https://github.com/brave-experiments/AgentStop) | 17 | **MIT** (`LICENSE`, 1.071 B, `104c4be5d96b`) | 2026-12-18 | Termina agentes de IA locales pronto para **ahorrar batería** | 🔴 No — «energy» es el consumo del AGENTE, no el sector |
+| [Fistacho/ha-nexus-agent](https://github.com/Fistacho/ha-nexus-agent) | 15 | **MIT** (`LICENSE`, 1.075 B, `93dde240f58a`) | 2026-12-10 | Servidor MCP para Home Assistant, 354 herramientas en 32 dominios | 🔴 No — domótica |
+| [ULudo/DRL-Building-Energy-Ctr](https://github.com/ULudo/DRL-Building-Energy-Ctr) | 30 | GPL-3.0 (API) | 2024-04-08 | RL profundo para control energético de edificios | 🔴 No · ⚠️ **GPL-3.0** |
+| [lhg96/smartEMS-MultiAgent-Demo](https://github.com/lhg96/smartEMS-MultiAgent-Demo) | 6 | `NOASSERTION` (sin resolver) | 2026-08-12 | EMS multi-agente con HILS, ML + LLM híbrido | 🔴 No — y sin concesión legible |
+| [tnc1997/dart-octopus-energy-api-client](https://github.com/tnc1997/dart-octopus-energy-api-client) | 0 | **MIT** (`LICENSE`, 1.069 B, `a856672a0d8f`) | 2026-06-18 | Cliente Dart de la API de Octopus Energy | 🟡 **Transporta el ESTADO del deber y nada más** |
+| [mandinger/fork-ha-octopus-spain](https://github.com/mandinger/fork-ha-octopus-spain) | 12 | **MIT** (`LICENSE.txt`, 1.066 B, `5e170d95d7cb`) | 2026-08-03 | Integración de Octopus Energy España para Home Assistant | 🟡 Ídem, y es **la única fila con huella en España** |
+
+**On-function: 0 de 9.** 🔑 **Los tres 🟡 no fallan por calidad sino por CAPA: dos transportan
+el estado sin actuar sobre él, y el más sectorial (`PowerWF`) opera sobre la RED, mientras el
+deber de este plano opera sobre el CLIENTE.**
+
+### 🥇🥇 Y el token `agent` queda RETIRADO, con la cifra que lo retira
+
+`66-L3` lo pidió; este pase lo mide una vez y lo cierra. `agent energy supplier`:
+
+| Canal | Total | Filas de cabeza |
+|---|---|---|
+| `search/repositories` | **10** | utilizables |
+| `search/code` | **378.880** | **10 de 10 ruido** |
+
+La cabeza entera son ficheros `AGENT.md`/`AGENTS.md` (4 de 10), diccionarios de frecuencia
+(`big.txt`, `dir.txt`, `xml.txt`), una traducción `.po` de GNOME y un recetario de PostGIS.
+⚠️ **Lo caro:** `AXTECH-Shop/Savewatt` y `mouse256/alfen-mqtt` **sí son del sector**, y aun así
+entran **por llevar un `AGENTS.md`**, que es el fichero de convenciones de programación con IA.
+📌 **`67-L2`: hasta los repos correctos aciertan por el motivo equivocado.** Ratio
+`code/repos` = **37.888×**. **`agent` queda retirado como token de búsqueda en los dos canales.**
 
 ## Pase 66 (2026-12-23) — puerta nº 39: **el `66-P2` SE REFUTA Y LA PÉRDIDA ES EL HALLAZGO: importé de `automotive` el escarmiento de que «el cero por defecto es un prior mal especificado», predije ≥1 on-function, y el plano devolvió CERO otra vez**
 

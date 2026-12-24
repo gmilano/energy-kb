@@ -1,13 +1,95 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏗️ Repos fundacionales — energy
 
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
+
+## Pase 67 (2026-12-24) — puerta nº 40: **el único artefacto del mundo que implementa el caso DECLARA EN SU CABECERA que no envía nada — y no tiene licencia**
+
+**Los cimientos de este plano son uno solo, y hay que decir lo que le pasa antes de nombrarlo.**
+
+### 🥇🥇🥇 `heke99/gridex-ops-platform` — la implementación existe, es seria, y es inembarcable
+
+Plataforma de operaciones de mercado eléctrico **sueca**, que implementa **`sistahandsleverans`**
+(suministro de último recurso) bajo la **Elmarknadslagen (2026:1281), 11 kap. 26–32 §§ y
+12 kap. 4–6 §§, en vigor 2027-07-01**.
+
+| Campo | Valor medido |
+|---|---|
+| Repo | [`heke99/gridex-ops-platform`](https://github.com/heke99/gridex-ops-platform) |
+| ★ / forks | **0 / 0** |
+| Licencia | 🔴 **NINGUNA** — `LICENSE`, `LICENSE.md` y `license` dan **HTTP 404** |
+| Push / creación | **2026-12-24** (hoy) / 2026-03-24 |
+| Lenguaje | PLpgSQL |
+| Vida | `git ls-remote` **rc=0 VIVO** |
+| Migración leída | `supabase/migrations/20261223100000_last_resort_supply_cases.sql`, **51.521 B** |
+
+Lo que la migración construye, leído byte a byte: tabla `last_resort_area_sources` con
+procedencia (`source_reference`, `publisher`, `published_on`, `retrieved_on`), **restricción de
+cuatro ojos** (`reviewed_by` ≠ `registered_by`), expedientes en `customer_cases` con
+`source_business_process = 'last_resort_supply'`, historial en `customer_case_events` y tareas
+en `customer_operation_tasks` con tipos `last_resort_urgent_review`, `last_resort_request`,
+`last_resort_takeover`, **`last_resort_information`** y `last_resort_contract_followup`.
+
+🔑 **Y entonces la cabecera dice esto:**
+
+> `-- Beslutet fattas av lib/ediel/rulebook/lastResort.ts. Databasen sparar underlag,`
+> `-- utfall och regelutgåva […]. Ingenting skickas härifrån.`
+> — «**Nada se envía desde aquí.**»
+
+El `rulebook` (`lib/ediel/rulebook/lastResort.ts`, 9.162 B) **sí calcula el deber de informar**:
+
+```ts
+// B.INM: preserve the notification and information duties even while
+// investigating the message type.
+inform: c.direction === 'injection' ? 'producer' : 'user', urgency: 'as_soon_as_possible',
+```
+
+📌 **`67-L4`: el aviso está DECIDIDO y no está ENVIADO, y la frontera está escrita por el
+propio autor.** El sistema calcula **a quién** hay que informar (`'producer' | 'user'`), **con
+qué urgencia**, con qué **borrador** (`draft`, hasta 4.000 caracteres) y para **qué día**
+(`dueOn`/`dueAt`, con el fin de día de Estocolmo calculado en un solo sitio). **Lo único que no
+hace es mandarlo.** 🥇 **Es el hueco de producto mejor delimitado de las 40 puertas: no hay que
+descubrirlo ni diseñarlo, hay que escribir el último tramo de una tubería que ya existe.**
+⚠️ **Y no se puede partir de él: sin fichero de licencia no hay concesión, y 0★ no es comunidad.**
+
+### Los cimientos embarcables, y por qué estos
+
+Verificados contra `search/repositories` y con la licencia **leída byte a byte**;
+`NOASSERTION` resuelta en el fichero, adjudicando **AGPL antes que GPL** y excluyendo
+`affero` del acierto de GPL (lección heredada de `automotive`).
+
+| Repo | ★ | Licencia (fuente de la adjudicación) | Push | Papel en este plano |
+|---|---|---|---|---|
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 1.190 | **Apache-2.0** (API) | 2026-12-24 | **El sustrato CRM/ERP**: cartera de clientes, contratos y el actor al que reasignar |
+| [eclipse-volttron/volttron-core](https://github.com/eclipse-volttron/volttron-core) | 20 | **Apache-2.0** (API) | 2026-12-19 | Bus de agentes del DOE; **el carril sectorial** donde colgar el aviso |
+| [powsybl/powsybl-core](https://github.com/powsybl/powsybl-core) | 199 | **MPL-2.0** (API) | 2026-12-23 | Framework de software de sistemas de potencia; copyleft **débil por fichero** |
+| [OpenSTEF/openstef](https://github.com/OpenSTEF/openstef) | 192 | **MPL-2.0** (API) | 2026-12-22 | Previsión a corto plazo; la pieza que el sucesor necesita el día 1 |
+| [e2nIEE/pandapower](https://github.com/e2nIEE/pandapower) | 1.355 | **BSD** (`LICENSE`, 1.702 B, `115ae3808a95`) — la API decía `NOASSERTION` | 2026-12-18 | Modelado y análisis de red |
+| [singularity-energy/open-grid-emissions](https://github.com/singularity-energy/open-grid-emissions) | 96 | **MIT** (API) | 2026-12-23 | Datos horarios de generación y emisiones de las redes de EE. UU. |
+| [ml-energy/zeus](https://github.com/ml-energy/zeus) | 394 | **Apache-2.0** (API) | 2026-11-17 | Medición del consumo de cargas de IA |
+
+**7 filas reales, todas vivas por `ls-remote`.** Control negativo
+(`gmilano/no-existe-este-repo-67`) → **rc=128, muerto como debe**.
+
+### 🥇🥇 Dos defectos de método que esta puerta se cazó a sí misma (`67-P10`)
+
+1. **El nombre del fichero de licencia no es el CASO: es la EXTENSIÓN.** `65-L3` prescribió
+   variar mayúsculas y ortografía. **No basta.** `openremote/openremote` y
+   `mandinger/fork-ha-octopus-spain` sólo entregan su licencia en **`LICENSE.txt`**; con la
+   escalera de nombres del `pase 65` los dos habrían salido «sin licencia». **2 de 7 ficheros
+   leídos este pase necesitaron la extensión.** 📌 **`67-L5`: la enumeración de rutas debe
+   recorrer `{LICENSE, LICENSE.md, LICENSE.txt, COPYING, license}` o subestima la concesión.**
+2. **`search/repositories` devuelve `422` para repos VIVOS.** `openremote/openremote` y
+   `NREL/SAM` dan *«the resources do not exist or you do not have permission»* en las tres
+   grafías probadas, y **`ls-remote` dice `rc=0` para los dos**. ✅ **Réplica del `§667` de
+   `automotive` en una segunda industria: el `422` confunde ausencia con prohibición y NO es
+   prueba de muerte.** La vida sigue siendo `git ls-remote`.
 
 ## Pase 66 (2026-12-23) — puerta nº 39: **la MÁQUINA DE ESTADOS del deber ya existe, madura y bajo Apache-2.0 — lo que no existe es su PROYECCIÓN PÚBLICA, y por eso el hueco no está donde la nominación lo puso**
 

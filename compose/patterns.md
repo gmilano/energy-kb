@@ -1,13 +1,109 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🧩 Patrones de composición — Energy
 
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
+
+## Recetas del pase 67 (2026-12-24) — la puerta nº 40: **la tubería ya está construida hasta el penúltimo tramo, y el tramo que falta lo nombró su propio autor**
+
+Las tres recetas salen de una observación medida: **el deber de avisar al cliente se descompone
+en decidir, redactar y enviar; el mundo abierto tiene las dos primeras resueltas en un
+repositorio sin licencia, y la tercera no la tiene nadie.**
+
+## Receta 257 — El **último tramo del aviso** (`last-resort-notice-dispatch`)
+
+**Problema.** `gridex-ops-platform` calcula el deber de informar entero —a quién
+(`inform: 'producer' | 'user'`), con qué urgencia (`as_soon_as_possible`), con qué borrador
+(`draft`, 4.000 car.) y para qué día (`dueOn`/`dueAt`)— y su cabecera declara
+«**Ingenting skickas härifrån**». 🔴 **No se puede partir de ese repo: `LICENSE`, `LICENSE.md`
+y `license` dan 404 y tiene 0★.** Se parte de su **forma**, que es pública y legible, no de su
+código.
+
+**Piezas, todas verificadas en este pase:**
+- [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) — **Apache-2.0**, 1.190 ★, push 2026-12-24 — **el libro de clientes y contratos**: a quién hay que avisar.
+- [`eclipse-volttron/volttron-core`](https://github.com/eclipse-volttron/volttron-core) — **Apache-2.0**, 20 ★, push 2026-12-19 — **el carril sectorial** del DOE donde corre el agente de despacho.
+- [`TimeCopilot/timecopilot`](https://github.com/TimeCopilot/timecopilot) — **MIT** (`LICENSE`, 1.067 B, `03fdb616302e`), 649 ★ — **el redactor**: ya es un framework agéntico, y aquí redacta el borrador por cliente en vez de prever.
+
+**Cableado.**
+1. **Modela el estado antes que el envío.** Tres campos sobre la relación cliente↔vendedor:
+   `agent_status`, `agent_deactivated_on`, `notice_sent_at`. 🔑 **El tercero es el que no existe
+   en ninguna de las siete plataformas catalogadas** y es el único que convierte el deber en
+   auditable: sin fecha de envío no hay prueba de cumplimiento.
+2. **Calcula la fecha límite por jurisdicción, no por defecto.** Australia **25 días hábiles**
+   (*RoLR plan*) y **15** para el contacto del nuevo comercializador; Nueva York **60 días**
+   para devolver al cliente al *default service* (caso Mpower); Pensilvania **90 días** de
+   preaviso antes del abandono. **Suecia no da número: da `as_soon_as_possible`.**
+3. **Separa DECIDIR de ENVIAR con una cola, como hace `gridex`.** El cálculo produce una tarea
+   con borrador y vencimiento; el envío la consume. ⚠️ **Es la frontera que hay que respetar,
+   no borrar**: el regulador audita la decisión, el cliente recibe el envío, y mezclarlos hace
+   que un fallo de SMTP parezca un incumplimiento normativo.
+4. ⚠️ **No reutilices `churn` ni `offboarding`** para nombrar nada de esto: `#443`/`#444` miden
+   que los dos devuelven CRM y limpieza de registros ERP.
+
+## Receta 258 — La **vía de caída al suministro regulado** (`fallback-not-handover`)
+
+**Problema.** Las cuatro figuras medidas no traspasan la cartera a otro agente: la devuelven al
+suministro regulado. Quien modele esto como «traspaso entre pares» construirá un mercado
+secundario que **no existe en ninguna de las cuatro regiones**.
+
+**Piezas, todas verificadas en este pase:**
+- [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) — **Apache-2.0** — la jerarquía de partes: el cliente cuelga del punto, no del vendedor.
+- [`e2nIEE/pandapower`](https://github.com/e2nIEE/pandapower) — **BSD** (`LICENSE`, 1.702 B, `115ae3808a95`; la API decía `NOASSERTION`), 1.355 ★ — **el área de red**, que es lo que determina quién es el responsable de suministro.
+- [`OpenSTEF/openstef`](https://github.com/OpenSTEF/openstef) — **MPL-2.0**, 192 ★ — **la previsión que el sucesor necesita el día 1**, porque hereda una cartera que no contrató. ⚠️ Copyleft débil **por fichero**.
+
+**Cableado.**
+1. **El punto de suministro es la clave primaria, no el contrato.** Es lo que `gridex` codifica
+   con `metering_point_id` + `grid_area_code` y lo que hace que el cliente sobreviva al vendedor.
+2. **Separa «área de red» de «área del marco de ingresos».** `gridex` crea
+   `last_resort_area_sources` precisamente porque el área de red (`F260`) **no dice quién es
+   `leveransskyldig`**. 🔑 **Dos áreas con el mismo nombre y distinto propósito: asumirlas
+   iguales asigna el cliente al responsable equivocado.**
+3. **Exige procedencia y cuatro ojos sobre la fuente**, como `gridex`: `source_reference`,
+   `publisher`, `published_on`, `retrieved_on` y `reviewed_by ≠ registered_by`. **Quien
+   determina el sucesor está decidiendo a quién factura un cliente que no eligió.**
+4. **No prometas opt-out si la región no lo da.** En las cuatro figuras el traslado es
+   automático; la elección llega **después**.
+
+## Receta 259 — La **puerta de presencia frente a nombre** (`presence-vs-name-gate`)
+
+**Problema.** Esta KB ha publicado 66 pases de afirmaciones «no existe en abierto» medidas con
+`search/repositories`, que indexa la autodescripción y **no** el contenido. **72,7 % de esos
+ceros eran recuperables.** La receta no es un producto para el cliente: es el control de
+calidad que debe correr **antes** de que un entregable afirme una ausencia.
+
+**Piezas:** `gh api -X GET search/repositories` y `gh api -X GET search/code` (el endpoint
+ABIERTO: `repos/<slug>` sigue dando **403** en esta sesión), `git ls-remote` para la vida, y
+`compose/code/p67-presence-vs-name/` para la clasificación, con su regresión de 20 asertos.
+
+**Cableado.**
+1. **Consulta los dos canales para cada token** y clasifica con `classify(token, repos, code)`.
+2. **Mete siempre un control negativo inventado.** Si da señal, **se descarta el barrido
+   entero**, no se reinterpreta. (El de este pase: `zqxjklmwvbnptfgh_notarealtoken_67` → `0`/`0`.)
+3. **Afirma «no existe» sólo con `ABSENT`**, es decir, con cero en los **dos** canales. En este
+   plano sólo lo cumplieron `retailer_of_last_resort` y `successorRetailer`.
+4. **Trata `code > 1000` como inservible aunque `repos` dé señal.** Lo que se pierde por encima
+   de mil filas no es precisión: es la posibilidad de leerlas.
+5. ⚠️ **Recuperar presencia no es recuperar sentido.** `orphaned_customer` recuperó 292 filas y
+   las 292 son limpieza de registros en ERP. **La puerta dice si el token sirve como sonda, no
+   si el hallazgo sirve.**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 67)
+
+- **Un mercado secundario de carteras de clientes.** Las cuatro regiones devuelven al cliente al
+  suministro regulado; el traspaso entre agentes **no está regulado en ninguna**.
+- **Partir de `gridex-ops-platform`.** Es la mejor implementación del caso y **no tiene fichero
+  de licencia**: sin concesión no hay derecho de uso, por muy legible que sea el código.
+- **Un CRM del comercializador como plataforma del deber.** El notificador medido es la
+  **distribuidora** (`67-L7`); el comercializador revocado puede estar en concurso.
+- **Prometer un plazo numérico europeo.** Suecia codifica urgencia, no días, y las
+  *föreskrifter* de Ei que podrían fijarlo **están previstas para la primavera de 2027**.
+- **Usar Odoo diciendo que es permisiva.** Es **AGPL-3.0** (43.529 B, leído); la API dice
+  `NOASSERTION`. Decirlo en la propuesta, no en la auditoría.
 
 ## Recetas del pase 66 (2026-12-23) — la puerta nº 39: **la máquina de estados ya está escrita bajo Apache-2.0 y el primitivo de revocación lleva treinta años en PKI; lo que falta es el cable entre los dos**
 

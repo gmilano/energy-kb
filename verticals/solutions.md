@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏭 Verticales de partida — Energy
@@ -9,6 +9,64 @@ updated: 2026-12-23
 > Plataformas verticales reales y funcionales, customizables con una capa agéntica arriba.
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
+
+## Pase 67 (2026-12-24) — puerta nº 40: **la plataforma de este deber es la DISTRIBUIDORA, y es el único actor del triángulo que sobrevive a la muerte del agente**
+
+### 🥇🥇🥇 El hallazgo vertical: el notificador no es ni el regulador ni el principal
+
+En Nueva York, el deber de avisar al cliente de que su comercializador ha dejado de serlo
+**no recae en el comercializador ni en la Comisión**: recae en la **distribuidora**. Las
+*Uniform Business Practices* obligan a que **la distribuidora notifique a los clientes del ESCO
+cualquier revocación de elegibilidad** decretada por el Departamento.
+
+📌 **`67-L7`: el notificador es el único actor que (a) sabe qué clientes estaban en la cartera
+del agente y (b) sigue existiendo cuando el agente desaparece.** El principal puede estar en
+concurso; el regulador no tiene la lista de clientes; la red tiene las dos cosas, porque el
+punto de suministro es suyo. 🔑 **Por eso la plataforma de este deber no es un CRM del
+comercializador: es el sistema de la distribuidora, y eso cambia quién es el cliente de la
+intervención.**
+
+### Y el «sucesor» no es un agente: es el monopolio
+
+Las cuatro figuras medidas —*default service* (EE. UU.), *Supplier of Last Resort* (Reino
+Unido), *Retailer of Last Resort* (Australia), *leveransskyldig sistahandsleverantör*
+(Suecia)— **no traspasan la cartera a otro agente: la devuelven al suministro regulado.**
+⚠️ **La cartera no se mueve de lado, cae hacia abajo.** Quien diseñe producto para este plano
+no está construyendo un mercado secundario de carteras: está construyendo **una vía de caída**.
+
+### Las plataformas reales, y sus licencias leídas
+
+| Plataforma | Licencia (fuente) | ★ | Qué aporta a este plano | Advertencia |
+|---|---|---|---|---|
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** (API) | 1.190 | ERP+CRM completo: cartera, contratos, partes y el libro al que reasignar | — |
+| [odoo/odoo](https://github.com/odoo/odoo) | 🔴 **AGPL-3.0** (`LICENSE`, **43.529 B**, `abc09dad5f84`) | 56.658 | El CRM de referencia del enunciado de esta KB | ⚠️ **Ver abajo: la API decía `NOASSERTION`** |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** (API) | 42.438 | ERP alternativo, gran comunidad | ⚠️ Copyleft fuerte |
+| [openremote/openremote](https://github.com/openremote/openremote) | **AGPL-3.0** (`LICENSE.txt`, **172.958 B**, `c6b373c3f20f`) | — (`422`) | Plataforma IoT de activos y usuarios | ⚠️ AGPL **y** repo que la API niega |
+| [OpenEMS/openems](https://github.com/OpenEMS/openems) | **AGPL-3.0** (API) | 1.684 | Sistema de gestión energética de referencia en EMEA | ⚠️ AGPL-3.0 |
+| [opentaps/opentaps_seas](https://github.com/opentaps/opentaps_seas) | **LGPL-3.0** (API) | 87 | El puente histórico ERP → energía (*Smart Energy Applications Suite*) | ⚠️ **Sin push desde 2024-02-07** |
+| [eclipse-volttron/volttron-core](https://github.com/eclipse-volttron/volttron-core) | **Apache-2.0** (API) | 20 | Bus de agentes del DOE, MODBUS/BACnet | Comunidad pequeña |
+
+### 🥇🥇 **ODOO ES AGPL-3.0, Y ESO IMPUGNA EL ENUNCIADO DE ESTA KB**
+
+El encargo de esta KB pide «plataformas como **Odoo** (ERP)» **y** «foco en MIT / Apache 2.0 /
+BSD». **Las dos cosas no se pueden cumplir a la vez.** Leído byte a byte: `odoo/odoo` es
+**AGPL-3.0**, 43.529 B. Y la API de GitHub lo devuelve como **`NOASSERTION`**, de modo que
+quien se fíe del campo no ve ni la licencia ni el problema.
+
+🔑 **Es el mismo defecto que `automotive` midió en su `§665` con `VSS` (MPL-2.0, excluido por
+el filtro MIT/Apache/BSD pese a ser el artefacto más útil del plano), y esta vez cae sobre el
+ejemplo CANÓNICO del propio enunciado.** 📌 **`67-L8`: el filtro de licencias de esta KB no
+selecciona las plataformas que Globant puede usar; selecciona las que puede usar SIN ABOGADO.
+Son dos conjuntos distintos y confundirlos ha costado ya dos industrias.** La recomendación
+honesta es publicar la obligación al lado de la fila, no esconder la fila.
+
+### 🔴 Y una ausencia que importa más que cualquier fila
+
+**Ninguna de las siete plataformas tiene una noción de «mi comercializador ya no lo es».**
+Tienen partes, contratos, estados de contrato y bajas — pero la baja es siempre **del cliente o
+del contrato**, nunca **del intermediario que seguía existiendo en la factura**. Es la misma
+asimetría que el `pase 61` midió para la devolución de dinero: **saben cerrar la relación con
+el cliente y no tienen vocabulario para que la relación se cierre POR DETRÁS del cliente.**
 
 ## Pase 66 (2026-12-23) — puerta nº 39: **la plataforma de este deber es un FORMULARIO, y la región que mejor lo especifica entrega el padrón a un CONTRATISTA PRIVADO**
 

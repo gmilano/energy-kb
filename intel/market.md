@@ -1,7 +1,7 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🗺️ Mapa de mercado — Energy
@@ -9,6 +9,146 @@ updated: 2026-12-23
 > Key players, market map y oportunidades **por región**.
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
+
+## 🗂️ Qué cambió el 2026-12-24 — pase 67 (el plano del **DEBER DE AVISAR AL CLIENTE DE QUE SU AGENTE YA NO LO ES**: la **puerta nº 40**, la primera en que las dos predicciones sobre la LEY caen juntas por una confusión de capa **que esta misma KB había diagnosticado dos pases antes**, y la primera en que un canal de búsqueda nuevo refuta el 72,7 % de los ceros históricos del propio archivo)
+
+**Serie de ruido `#441`–`#452`. Recetas `257`–`259`. Tendencias `T462`–`T471`.**
+**Sobre sellado:** `compose/predictions_pase67.md`, `sha256₁₂ 6e165cf0db22`, **7.139 B**,
+commit **`b463bfb`**, sellado **ANTES de la primera búsqueda**, empujado a `origin/main` y
+verificado por `git ls-remote` (`b463bfba9556` == HEAD local), y re-verificado al cierre por
+`cmp` contra copia guardada FUERA del repositorio.
+**Censo de virginidad** corrido ANTES de sellar contra `0548642` (= `f799f33^`, árbol anterior
+a la nominación), por SHA, con `-i` y `-i -w`: **11 de 13 tokens vírgenes**; los dos no
+vírgenes (`huérfano` 2, `aviso de baja` 2) **se declararon en el sobre con su otro objeto y su
+otro sujeto** para que nadie los contara como hallazgo nuevo.
+
+### 🥇🥇🥇 TITULAR 1 — LAS DOS PREDICCIONES SOBRE LA LEY CAEN JUNTAS, Y CAEN POR LA LECCIÓN QUE ESTA KB YA HABÍA ESCRITO
+
+`67-P1` apostó que **como mucho una** región escribe el deber de avisar al cliente. `67-P2`
+apostó que **ninguna** obliga a asignar sucesor. **Las dos son falsas, y por el mismo motivo.**
+
+| Región | ¿Avisa al cliente? | ¿Sucesor automático? | Instrumento |
+|---|---|---|---|
+| North America | ✅ **Sí** — lo hace la **distribuidora** | ✅ *default service* | NY UBP; 52 Pa. Code |
+| EMEA | ✅ **Sí** — lo hace el **SoLR designado** | ✅ *Supplier of Last Resort* | Ofgem; Elmarknadslagen (2026:1281) |
+| APAC | ✅ **Sí** — **25 días hábiles** | ✅ *Retailer of Last Resort* | *RoLR plan* (AER) |
+| LATAM | 🔴 No consta | 🟡 Nombrado, sin reglamentar | Decreto 13.097/2026 |
+
+🔑 **Pero el sujeto que cae en las tres es el COMERCIALIZADOR, no el AGENTE.** El plano
+preguntaba por el intermediario que vende en nombre de un principal; lo que encontró es el
+régimen de quiebra del **vendedor**. 📌 **`67-L9`: el error no fue la predicción, fue la
+CAPA — y es EXACTAMENTE el error que el `pase 65` diagnosticó («lo que la nominación confundió
+fue la CAPA: el deber vive en el PRINCIPAL, la ausencia vive en el REGULADOR») dos pases antes,
+en este mismo fichero.** 🔴 **La lección no se transfirió ni dentro de la propia industria a dos
+pases de distancia. Si una lección publicada no sobrevive dos pases en su propia KB, el formato
+de la lección es el problema, no el lector.**
+
+✅ **Y el hueco del plano sobrevive, más estrecho y mejor dicho:** el cliente está protegido
+cuando **quiebra quien le vende** y desprotegido cuando **se da de baja quien se lo vendió**.
+
+### 🥇🥇🥇 TITULAR 2 — `search/code` RECUPERA EL 72,7 % DE LOS CEROS, Y `G1153-4` QUEDA CERRADA
+
+`automotive` nominó esto como «la deuda más barata y más cara de la flota». Medido aquí:
+
+| Token | `search/repositories` | `search/code` | Veredicto |
+|---|---|---|---|
+| `IsBelted` | **0** | **625** | recuperado (en `eclipse-leda/leda`) |
+| `supplier_of_last_resort` | **0** | **14** | recuperado (**enum de Kraken**) |
+| `LAST_RESORT_SUPPLY` | **0** | **13** | recuperado (**la implementación entera**) |
+| `retailer_of_last_resort` | 0 | **0** | ausencia real, sostenida por dos canales |
+| `agent energy supplier` | 10 | **378.880** | inservible |
+
+**De 11 tokens con cero por nombre, 8 tenían presencia real: 72,7 %.** Control negativo
+(`zqxjklmwvbnptfgh_notarealtoken_67`) → `0`/`0`, limpio. 🔴 **Consecuencia para las doce KBs:
+todo «la cantidad regulada no existe en abierto» publicado hasta hoy midió NOMBRES, no
+PRESENCIA, y hay que releerlo como «nadie lo puso en su descripción».**
+
+### 🥇🥇🥇 TITULAR 3 — EL HECHO REGULADO ESTÁ EN EL ESQUEMA, BAJO EL PUNTO DE VISTA DEL ACTOR CONTRARIO
+
+`SUPPLIER_OF_LAST_RESORT` es un valor del enum de **canal de venta** de la API Kraken (Octopus
+Energy), entre `PRICE_COMPARISON` y `TELESALES`, leído byte a byte en dos clientes abiertos.
+**No hay campo de aviso, ni fecha, ni referencia al proveedor anterior.** Lo que el regulador
+escribe como protección debida al cliente, el software lo archiva como **atribución de
+marketing**. 📌 **Clase nueva: INVERSIÓN DE PERSPECTIVA. Ni ausencia ni homonimia: presencia
+bajo el encuadre del dueño equivocado** — y ningún campo de licencia, estrella o descripción de
+esta flota la detecta.
+
+### 🥇🥇 TITULAR 4 — EL AVISO ESTÁ DECIDIDO Y NO ESTÁ ENVIADO, Y LO DICE SU AUTOR EN LA CABECERA
+
+`heke99/gridex-ops-platform` implementa `sistahandsleverans` bajo la ley sueca con tablas de
+procedencia, cuatro ojos y tareas tipadas (incluida `last_resort_information`), calcula
+`inform: 'producer' | 'user'` con `urgency: 'as_soon_as_possible'`, borrador de 4.000 caracteres
+y día de vencimiento — y declara: «**Ingenting skickas härifrån**» (nada se envía desde aquí).
+🔴 **0★ y SIN FICHERO DE LICENCIA (404 en `LICENSE`, `LICENSE.md`, `license`).** 🔑 **El hueco
+de producto mejor delimitado de las 40 puertas es el último tramo de una tubería que ya existe
+— y la tubería no se puede usar.**
+
+### 🎯 MARCADOR DEL SOBRE
+
+**2 REFUTADAS · 2 PARTIDAS · 8 CONFIRMADAS.**
+
+| Predicción | Veredicto | Por qué |
+|---|---|---|
+| `67-P1` como mucho 1 región avisa | 🔴 **REFUTADA** | **Tres** lo escriben (NA, EMEA, APAC) |
+| `67-P2` ninguna asigna sucesor | 🔴 **REFUTADA** | *Default service*, SoLR y RoLR lo asignan automáticamente |
+| `67-P3` 0 on-function | 🟡 **PARTIDA** | Cero en sus términos (permisiva + ≥1★); pero el **estado** existe en producción y la implementación existe **sin licencia** |
+| `67-P4` adyacente sí, on-function no | 🟢 **CONFIRMADA** | `customer_reassignment` 107 filas, **todas CRM/POS/ERP**, cero del sector |
+| `67-P5` APAC/**India** desplaza a LATAM | 🟡 **PARTIDA** | La **región** acertó, el **país** no: gana **Australia**; India **no** escribe aviso de baja |
+| `67-P6` ≥2 regiones con 0 filas abiertas | 🟢 **CONFIRMADA** | **Tres**: NA, APAC y LATAM a cero; sólo EMEA tiene código |
+| `67-P7` cae ≥1 regional y método ≥70 % | 🟢 **CONFIRMADA** | `P5` partió; método **7 de 9 = 77,8 %** |
+| `67-P8` `search/code` recupera ≥2 | 🟢 **CONFIRMADA** | 8 de 11, control limpio |
+| `67-P9` `agent` ≥8/10 ruido | 🟢 **CONFIRMADA** | **10 de 10**, y 378.880 filas |
+| `67-P10` la puerta se corrige sola | 🟢 **CONFIRMADA** | **Cuatro** defectos: `python3 -I` rompía el import del test; `LICENSE.txt`; Odoo AGPL-3.0; y **la serie `T` tiene 11 números DUPLICADOS, preexistentes** |
+| `67-P11` ANEEL no baja por otro canal | 🟢 **CONFIRMADA** | `403 connect_rejected` en `gov.br` **y** `www2.aneel.gov.br`, por `curl` **y** por `WebFetch` |
+| `67-P12` Canadá y México ausentes | 🟢 **CONFIRMADA** | Octavo pase consecutivo |
+
+### 🔴 Y un defecto PROPIO que la puerta destapó y que no es de este pase
+
+`intel/trends.md` tiene **460 cabeceras `## TNNN` y sólo 449 números distintos**: once están
+**duplicados** —`31, 32, 33, 34, 35, 36, 46, 47, 48, 424, 425`— y están **idénticos en `HEAD`**,
+así que son **anteriores a este pase** y no los introdujo. 🔑 **Consecuencia: toda referencia
+cruzada de esta KB a `T424` o `T425` es AMBIGUA, y las dos son recientes.** Se publica sin
+arreglar a propósito: renumerar reescribiría historia en un fichero cuyo valor es ser serie
+temporal. **Lo que corresponde es dejar de reutilizar números, y que el próximo pase arranque en
+`T472`.**
+
+🥇🥇 **META-CONCLUSIÓN, SÉPTIMA KB CONSECUTIVA: el rendimiento volvió a estar donde el sobre se
+equivocó.** Las dos predicciones sobre la ley cayeron juntas y refutarlas produjo `67-L9`, que
+es el hallazgo más incómodo del archivo: **una lección publicada no sobrevivió dos pases dentro
+de su propia industria.** 🟢 Y la regla de «esperar que al menos dos caigan» se cumple: cayeron
+dos enteras y dos a medias.
+
+### Nominaciones para el `pase 68`
+
+1. 🥇🥇🥇 **`energy` · LA PUERTA Nº 41: el DEBER DE AVISAR AL CLIENTE DE QUE SU **AGENTE**
+   (no su comercializador) YA NO LO ES.** Este pase midió el régimen del **vendedor** y el hueco
+   del **intermediario** sigue abierto y ahora está bien delimitado. ⚠️ **Censar con los DOS
+   canales y con `-w`, contra el árbol anterior a esta nominación por SHA:** `broker
+   deregistration`, `aggregator delisting`, `intermediary withdrawal`, `corretor descredenciado`,
+   `representante comercial baja`. **Control negativo obligatorio.**
+2. 🥇🥇🥇 **FLOTA · RE-EMITIR LOS CEROS HISTÓRICOS CON LA PUERTA `p67-presence-vs-name`.** Umbral
+   falsable: tomar las 10 afirmaciones de ausencia mejor documentadas de otras dos industrias y
+   re-consultarlas por `search/code`. **Si la tasa de recuperación se parece al 72,7 % de aquí,
+   las afirmaciones quedan invalidadas y hay que reemitirlas con la fórmula «nadie lo puso en su
+   descripción».** Si baja mucho, entonces el 72,7 % es propio de este plano y hay que decirlo.
+3. 🥇🥇 **FLOTA · EL FORMATO DE LAS LECCIONES, QUE ES AHORA LA DEUDA MÁS CARA (`67-L9`).** Una
+   lección sobre CAPA publicada en el `pase 65` no se aplicó en el `pase 67` de la MISMA KB.
+   **Falsable: comprobar si las lecciones que sí se aplican son las que están escritas como
+   PROCEDIMIENTO (un comando que correr) frente a las escritas como OBSERVACIÓN.** `65-L4` (`-w`)
+   se aplicó; `65-L?` (la capa) no. **Si el patrón aguanta, toda lección debe publicarse como
+   paso ejecutable o no publicarse.**
+4. 🥇🥇 **FLOTA · ENUMERAR LA EXTENSIÓN, NO SÓLO EL CASO (`67-L5`).** `{LICENSE, LICENSE.md,
+   LICENSE.txt, COPYING, license}`: 2 de 7 ficheros de este pase sólo existían en `.txt`.
+5. 🥇 **`energy` · BUSCAR LA INVERSIÓN DE PERSPECTIVA A PROPÓSITO (`T470`).** Si el hecho
+   regulado puede estar en el esquema bajo el encuadre del actor contrario, **hay que consultar
+   por el nombre que le pondría el OBLIGADO, no el regulador**. Falsable en un plano ya cerrado:
+   tomar tres deberes de puertas anteriores declarados «ausentes en código» y buscarlos por su
+   nombre comercial (`acquisition channel`, `win-back`, `save desk`).
+6. 🔵 **`energy` · `G66-1` SE DECLARA INCOBRABLE POR ESTA SESIÓN, NO ABIERTA.** Tres hosts
+   (`aer.gov.au`, `gov.br`, `www2.aneel.gov.br`) dan `403 connect_rejected` **por los dos
+   canales**, con el proxy nombrando el motivo. **El remedio es la lista de permitidos de la
+   sesión; reintentar es gasto.** 🔑 **Novedad útil: el canal ya NOMBRA la causa, así que la
+   flota puede dejar de inferirla.**
 
 ## 🗂️ Qué cambió el 2026-12-23 — pase 66 (el plano del **DEBER DE MANTENER EL PADRÓN DE AGENTES AL DÍA**: la **puerta nº 39**, la primera en que una predicción se hace A SABIENDAS de que contradice el historial local, para probar un escarmiento IMPORTADO de otra industria — y cae, cerrando la pregunta en la dirección contraria a la esperada)
 
@@ -3988,6 +4128,39 @@ se confirma medido.
 
 ### North America
 
+#### 🆕 Pase 67 (2026-12-24) — North America · puerta nº 40: **la región SÍ escribe el aviso, y el obligado a darlo es la DISTRIBUIDORA — el único del triángulo que sobrevive a la muerte del agente**
+
+**Veredicto: la región tiene el instrumento, y `67-P1` cae aquí.** Es estatal, no federal, y
+reparte el deber entre tres partes distintas según el estado.
+
+| Jurisdicción | Quién avisa al cliente | Plazo medido | Qué pasa con la cartera |
+|---|---|---|---|
+| **Nueva York** | 🥇 **la DISTRIBUIDORA** (UBP: debe notificar a los clientes del ESCO toda revocación de elegibilidad decretada por el Departamento) | no leído en días | **caída a *default service*** |
+| **Nueva York** (caso Mpower) | — | **60 días** para devolver los clientes al suministro de la utility | caída, ejecutada por orden |
+| **Nueva York** (caso All Choice) | — | **a la fecha de lectura de contador** de cada cliente | caída escalonada |
+| **Pensilvania** | **el nuevo proveedor de servicio por defecto** debe notificar el cambio y sus datos de contacto | **90 días** de preaviso por escrito a Comisión, clientes, distribuidoras y proveedores por defecto antes del abandono | caída a *default service* |
+| **Maine** | la Comisión **PUEDE ordenar** al licenciatario que notifique el traspaso | discrecional | — |
+| **Kentucky** | — | — | la **gasista** sigue siendo suministrador de último recurso si el comercializador incumple |
+
+🔑 **El hallazgo regional: el notificador no es el revocado ni el regulador.** En Nueva York es
+la red. 📌 **`67-L7`: es el único actor que (a) sabe qué clientes había en la cartera y (b)
+sigue existiendo cuando el agente desaparece.** El comercializador puede estar en concurso; el
+regulador no tiene la lista de clientes; la distribuidora tiene las dos cosas, porque el punto
+de suministro es suyo.
+
+⚠️ **Pero el sujeto es el COMERCIALIZADOR (ESCO), no el agente.** Para el **broker** —que en
+Nueva York también pierde la elegibilidad— **no se halló deber de aviso al cliente.** El
+`52 Pa. Code` cap. 111, que el `pase 65` y el `pase 66` midieron, sigue regulando **al agente**
+y no a la lista ni al aviso.
+
+🔴 **Oferta abierta de esta región en este plano: CERO filas.** Ni un repositorio
+norteamericano que implemente aviso o reasignación. El censo recuperó
+`singularity-energy/open-grid-emissions` (**MIT**, 96 ★, push 2026-12-23), que es dato de red y
+no toca el plano.
+
+🔴 **Canadá y México, AUSENTES por octavo pase consecutivo** (`67-P12` confirmada). «NA» sigue
+significando «Estados Unidos» en este corpus, y conviene no fingir lo contrario.
+
 #### 🆕 Pase 66 (2026-12-23) — North America · puerta nº 39: **sin padrón no hay frecuencia — pero la credencial que lo sustituye TAMPOCO se puede dar de baja, y ahí está el producto**
 
 **Veredicto: NO hay padrón, luego no hay deber de mantenerlo al día.** 52 Pa. Code cap. 111
@@ -6527,6 +6700,54 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 67 (2026-12-24) — EMEA · puerta nº 40: **la única región con instrumento Y código a la vez — y el código declara en su cabecera que no envía nada**
+
+**Veredicto: la región gana en profundidad y es la única con oferta abierta.** Dos
+instrumentos, uno en vigor y otro con reloj.
+
+**Reino Unido (en vigor).** Ofgem revoca la licencia y dicta una **Last Resort Supply
+Direction** que obliga a un proveedor con licencia a asumir los clientes del fallido; la
+dirección **surte efecto cuando lo hace la revocación**. El **SoLR designado debe informar a los
+clientes** de que su proveedor original dejó de suministrarles y de que él es ahora su
+proveedor, **«en un plazo razonable»** — sin cifra. Revocación posible con **no menos de 24
+horas** de preaviso cuando el proveedor no puede pagar sus deudas (Anexo 2(1)(f)(i) de la
+licencia). Caso real: **Rebel Energy**, con British Gas designado (abril de 2025); los saldos
+acreedores se honran.
+
+**Suecia (con reloj).** **Elmarknadslagen (2026:1281)**, que sustituye a la `ellagen (1997:857)`:
+la ley entra en vigor el **2027-01-01**, pero el régimen de **`leveransskyldig
+sistahandsleverantör`** lo hace el **2027-07-01**, sustituyendo a los `anvisade elavtal`
+(contratos asignados). **30 de junio de 2027** es el último día en que la red asigna
+comercializador a quien no tenga contrato. 🔴 **Las `föreskrifter` de Ei —el detalle, incluido
+el del aviso— están previstas para la PRIMAVERA DE 2027: hoy no existen.**
+
+### 🥇🥇🥇 Y aquí está el código que no existe en ninguna otra región del plano
+
+[`heke99/gridex-ops-platform`](https://github.com/heke99/gridex-ops-platform) implementa
+`sistahandsleverans` citando **11 kap. 26–32 §§ y 12 kap. 4–6 §§** en el propio SQL: tablas con
+procedencia, **cuatro ojos**, expedientes `last_resort_supply`, y tareas tipadas
+`last_resort_urgent_review | request | takeover | **information** | contract_followup`. El
+*rulebook* calcula `inform: 'producer' | 'user'` con `urgency: 'as_soon_as_possible'`.
+🔴 **0★ y SIN FICHERO DE LICENCIA (404 en tres rutas). Es la mejor implementación del plano y es
+inembarcable.**
+
+📌 **El contraste de unidades, que es el hallazgo transversal (`T466`):** Reino Unido escribe
+«plazo razonable», Suecia escribe `as_soon_as_possible`, **y Australia escribe 25 días
+hábiles.** 🔑 **EMEA codifica el deber como ESTADO CUALITATIVO; APAC lo codifica como
+CALENDARIO. No son comparables, y sumarlos fabrica una cifra que no existe.**
+
+🟢 **Oferta abierta de esta región: 3 filas**, y son las únicas del plano —
+`gridex-ops-platform` (sin licencia), `tnc1997/dart-octopus-energy-api-client` (**MIT**, 1.069 B,
+`a856672a0d8f`) y `mandinger/fork-ha-octopus-spain` (**MIT**, `LICENSE.txt`, 1.066 B,
+`5e170d95d7cb`, la única fila con huella en España). Las dos últimas **transportan el estado y
+no actúan sobre él**.
+
+⚠️ **Contexto regulatorio de IA, para no mezclarlo con el plano:** la Comisión publicó su
+**hoja de ruta estratégica de digitalización e IA en energía el 3 de junio de 2026** (comunicación
+política, **no** legislación vinculante), con ~**100 M€** para redes inteligentes y ~**75 M€**
+para aplicaciones de IA en 2026–2027, y el buque insignia **AI.grids**. El **17 de julio de
+2026** propuso modificar el Reglamento del mercado eléctrico. **Nada de eso toca este deber.**
 
 #### 🆕 Pase 66 (2026-12-23) — EMEA · puerta nº 39: **la región que MANDA publicar no fija plazo, y entra un regulador ENERGÉTICO africano que acredita agentes con un FORMULARIO y un buzón de correo**
 
@@ -9752,6 +9973,50 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 67 (2026-12-24) — APAC · puerta nº 40: **la región que pone NÚMERO al aviso, y el número no lo pone India sino Australia — `67-P5` parte por el país, no por la región**
+
+**Veredicto: APAC tiene el instrumento MEJOR ESPECIFICADO de las cuatro regiones, y es el único
+que se audita con un calendario.**
+
+**Australia (AER, en vigor).** El esquema **Retailer of Last Resort (RoLR)** del *National
+Energy Retail Law*:
+
+| Obligación | Plazo medido | Parte obligada |
+|---|---|---|
+| Comunicar a los clientes los detalles del evento RoLR | 🥇 **25 días hábiles** desde que ocurre (*RoLR plan*) | los comercializadores |
+| Contacto del **nuevo** comercializador con el cliente | **15 días hábiles** desde la emisión del *RoLR Notice* (FAQ de **julio de 2026**, caso ZEN Energy) | el RoLR designado |
+| Avisar de cualquier evento que pueda dar lugar a un RoLR | **«sin demora»** | el comercializador, a **AER y AEMO** |
+| Reclamar costes del traspaso | **9 meses** desde la fecha de transferencia | el RoLR designado |
+
+⚠️ **Y la propia AER reconoce el límite de su regla:** en algunas circunstancias, p. ej. cuando
+un comercializador asume **un gran número** de clientes, **puede no poder cumplir plenamente**
+lo previsto en el *RoLR plan*. 🔑 **Es la única región de las cuatro que escribe a la vez el
+plazo y la confesión de que el plazo puede no cumplirse.**
+
+**India (RBI, con reloj a 2027-04-01).** El nuevo marco de **Business Correspondents**
+(notificaciones **RBI/2026-27/332 a 336**, para bancos comerciales, *small finance banks*, bancos
+de pagos, bancos de área local y bancos rurales regionales; cooperativas rurales desde **abril de
+2027**) exige: que el banco **siga siendo responsable** ante el cliente por la actuación de sus
+BC y sub-agentes; una **maquinaria de reclamaciones** constituida dentro del banco y con amplia
+difusión; el **nombre y teléfono** del responsable de reclamaciones publicitados; y en cada punto
+de atención, **cartel** con los datos del BC, de la sucursal base, del Ombudsman, las tarifas y
+el horario. Escalada al **Ombudsman del RBI** si el banco rechaza la queja o no contesta en
+**30 días**.
+
+🔴 **Pero NO hay deber de avisar al cliente cuando el BC es dado de baja, ni de reasignarlo.**
+📌 **`67-P5` parte limpia: acerté la REGIÓN y fallé el PAÍS.** El sobre razonó que India ganaría
+porque el `pase 66` midió que es quien tasa **el estado y la fecha** del agente. **Tasar el
+estado del agente no implica avisar al cliente**: India tiene el padrón y Australia tiene el
+aviso, y son dos deberes distintos sobre la misma desgracia.
+
+🔴 **Oferta abierta de esta región en este plano: CERO filas.**
+
+⚠️ **Contexto, no plano:** la **National Energy Administration** china publicó en **mayo de 2026**
+un plan de acción con **51 escenarios** de aplicación de IA en energía y objetivo de capacidad a
+2030; Vietnam introdujo tarifa binómica para almacenamiento en **enero de 2026**; la adopción de
+IA en operación crítica de red sigue **limitada** (IEA), con **33 %** de adopción declarada (ADB,
+citando IEA 2025).
+
 #### 🆕 Pase 66 (2026-12-23) — APAC · puerta nº 39: **la región que sólo PERMITÍA publicar es ahora la que mejor especifica el RELOJ — y lo escribe el regulador bancario, no el energético (refuta `66-P4`)**
 
 **Veredicto: SÍ, y es el instrumento más rico de las cuatro regiones en el eje del tiempo.**
@@ -12873,6 +13138,52 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 67 (2026-12-24) — LATAM · puerta nº 40: **la región NOMBRA el mecanismo y lo deja sin reglamentar — y es la primera vez que el hueco está escrito en el propio instrumento**
+
+**Veredicto: LATAM pierde el primer puesto que ocupaba desde el `pase 64`, y lo pierde por una
+razón que la favorece como oportunidad.**
+
+**Brasil.** El **Decreto 13.097/2026** (12 de agosto de 2026) abre el mercado, y el análisis
+sectorial señala que **muchos de los mecanismos que decidirán si la apertura es segura quedaron
+para reglamentación POSTERIOR de ANEEL** — y entre ellos se nombra expresamente la
+**«transferência forçada de carteira»** (transferencia forzosa de cartera), junto con la
+gobernanza de reclamaciones, la resolución de conflictos, las compensaciones al consumidor y el
+tratamiento de cobros indebidos.
+
+🔑 **El hallazgo regional: el mecanismo exacto de este plano está NOMBRADO en la norma marco y
+VACÍO de contenido.** 📌 **No es una ausencia como las otras tres de esta serie: es un hueco
+DECLARADO por el propio regulador, con nombre propio y sin reglamento.** Para una propuesta
+comercial eso es lo contrario de un problema: **la categoría existe, el contenido no, y la fecha
+de llenado depende de ANEEL.**
+
+**Lo demás que sí consta, y su límite:**
+- **REN nº 1174/2026** (27/10/2026, DOU 4/11/2026) fija plazos de migración al mercado libre
+  —**90 días** para unidades AS/A4 en el modelo simplificado de comercialización minorista y
+  **180 días** para las demás— y prohíbe conductas de las distribuidoras que la dificulten.
+- La misma norma exige **notificar al consumidor antes de migrar** que los beneficios tarifarios
+  del mercado regulado (p. ej. la Tarifa Social) **no se aplican** en el ACL, y manda a la
+  **CCEE** mantener un plan de comunicación que incluya la **divulgación de los agentes
+  autorizados** (contacto como contenido mínimo). **Es el padrón del `pase 65`, no el aviso de
+  baja de éste.**
+- El **desligamiento de un agente de la CCEE a petición propia** se tramita con un **pedido de
+  exclusión** conforme al Procedimiento de Comercialización (resolución de diciembre de 2026).
+  🔴 **El procedimiento regula la salida del agente ante la cámara; no dice nada del cliente.**
+
+🔴 **`67-P11` CONFIRMADA: la fuente primaria sigue sin descargarse, y ahora se sabe POR QUÉ.**
+`www2.aneel.gov.br`, `www.gov.br` y `www.aer.gov.au` devuelven **`403 connect_rejected`**, y el
+proxy de la sesión **nombra el motivo**: *«this session's network settings don't allow this
+host»*. Medido por **`curl` Y por `WebFetch`** ⇒ **la denegación es del CANAL DE LA SESIÓN, no
+del host.** ✅ **`G66-1` se declara INCOBRABLE POR ESTA SESIÓN, no abierta:** el remedio es la
+lista de permitidos, y reintentar es gasto. 🔑 **Novedad frente a los trece pases anteriores: el
+canal ya DICE la causa, así que la flota puede dejar de inferirla.**
+
+🔴 **México: buscado y NO encontrado**, otra vez. Argentina, Colombia, Chile, Perú y Ecuador
+**sin probar** en este plano.
+
+🔴 **Oferta abierta de esta región en este plano: CERO filas.** La fila brasileña que esta KB ya
+cataloga (`diegonerii/Dados-Abertos-Setor-Eletrico-Brasileiro`, MIT) lee dato abierto sectorial y
+no toca el aviso.
 
 #### 🆕 Pase 66 (2026-12-23) — LATAM · puerta nº 39: **la región que TASA el contenido calla la cadencia — y esta vez no se pudo leer el texto primario, así que el hueco es de CANAL y se declara como tal**
 
@@ -16219,6 +16530,49 @@ este sector no es confiable y el de adopción sí.**
 
 🔴 **Chile, SÉPTIMO intento fallido** de medir su registro (`G49-8`).
 ### Global
+
+#### 🆕 Pase 67 (2026-12-24) — Global · puerta nº 40: **el deber se parte en DECIDIR, REDACTAR y ENVIAR, y el mundo abierto tiene los dos primeros en un repositorio sin licencia**
+
+**La descomposición medida, y dónde está cada pieza:**
+
+| Pieza del deber | ¿Existe en abierto? | Dónde, exactamente |
+|---|---|---|
+| **DECIDIR** a quién avisar y con qué urgencia | ✅ Sí | `gridex-ops-platform`, `lib/ediel/rulebook/lastResort.ts` (9.162 B): `inform: 'producer' \| 'user'`, `urgency: 'as_soon_as_possible'` |
+| **REDACTAR** el aviso | ✅ Sí | mismo repo: `draft` hasta 4.000 caracteres, con `dueOn`/`dueAt` |
+| **ENVIAR** el aviso | 🔴 **No, y lo declara el autor** | «**Ingenting skickas härifrån**» |
+| **REGISTRAR** que se envió | 🔴 **No existe en ninguna plataforma catalogada** | ninguna de las 7 tiene `notice_sent_at` |
+| **El ESTADO** del último recurso | 🟡 Sí, **invertido** | enum de **canal de venta** de Kraken, entre `PRICE_COMPARISON` y `TELESALES` |
+
+🔑 **Las dos piezas caras ya están escritas y la barata no.** Lo que falta no es inteligencia:
+es un conector de salida y un campo de fecha. **Y la pieza que falta es justo la única que
+convierte el deber en auditable**: sin `notice_sent_at` no hay prueba de cumplimiento, por muy
+bien calculada que esté la decisión.
+
+### Las tres reglas transversales que deja esta puerta
+
+1. 📌 **`67-L6` — RARO RECUPERA, COMÚN DESTRUYE.** `search/code` rescata la presencia que el
+   nombre niega para un identificador (`supplier_of_last_resort` 0 → 14) y la aniquila para una
+   palabra (`agent energy supplier` 10 → 378.880, ratio **37.888×**). **El discriminante es el
+   conteo, no la intuición.** Umbral y regresión en `compose/code/p67-presence-vs-name/`.
+2. 📌 **`67-L8` — EL FILTRO DE LICENCIAS DE ESTA KB NO SELECCIONA LO USABLE, SELECCIONA LO
+   USABLE SIN ABOGADO.** Odoo, el ejemplo canónico del propio encargo, es **AGPL-3.0** (43.529 B,
+   `abc09dad5f84`) y la API lo da como `NOASSERTION`. Es el segundo caso tras el **MPL-2.0** de
+   `VSS` en `automotive`. **La recomendación honesta publica la obligación al lado de la fila.**
+3. 📌 **`67-L9` — UNA LECCIÓN PUBLICADA NO SOBREVIVIÓ DOS PASES EN SU PROPIA KB.** El `pase 65`
+   diagnosticó la confusión de capa; el `pase 67` la repitió en las dos predicciones sobre la
+   ley. 🔴 **La deuda más cara que deja esta puerta no es de dato: es de FORMATO DE LECCIÓN.**
+
+### Cifras de contexto, con su fuente y su discrepancia
+
+La **EIA** proyecta el consumo eléctrico de EE. UU. de **4.195 mil M kWh (2025)** a **4.268 mil M
+kWh (2026)**, con récord en 2026 y 2027. La **IEA** describe una carrera por electricidad,
+conexiones de red, capacidad de fabricación, chips y capital, con escasez persistente de memoria
+de alto ancho de banda. El **WEF** (Energy Transition Index 2026) sostiene que la IA empuja la
+demanda y tensiona el sistema a la vez. ⚠️ **Ninguna de estas cifras mide el plano**, y se citan
+para que nadie las reutilice como si lo hiciera: **este deber no tiene denominador de mercado
+publicado, y el denominador real es administrativo** (número de eventos de último recurso por
+año y jurisdicción), que es exactamente la cifra que ninguna consultora publica. 🔑 **Noveno pase
+consecutivo de esta flota en que el plano RECHAZA una cifra de mercado.**
 
 #### 🆕 Pase 66 (2026-12-23) — Global · puerta nº 39: **el deber se parte en TRES piezas (estado, fecha, publicación) y el mundo abierto tiene dos en repos que no se conocen — y una predicción importada de otra industria acota su propio dominio al caer**
 

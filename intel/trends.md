@@ -1,12 +1,86 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📡 Tendencias — energy
 
 > Estado del sector al **2026-11-20**.
+
+## T471 — **EL DEBER DE AVISAR AL CLIENTE EXISTE, Y ESTÁ ESCRITO UNA CAPA POR ENCIMA DE DONDE ESTA KB LO BUSCABA**
+
+Tres de las cuatro regiones obligan a avisar al cliente de que su vendedor dejó de serlo:
+Nueva York (la **distribuidora** notifica la revocación del ESCO), Reino Unido (el **SoLR**
+designado informa a los clientes del proveedor quebrado) y Australia (**25 días hábiles** por
+el *RoLR plan*). 🔑 **Pero en las tres el sujeto que cae es el COMERCIALIZADOR, no el AGENTE.**
+Para el agente —el intermediario que vende en nombre de un principal— **ninguna de las cuatro
+regiones escribe el aviso.** El cliente está protegido cuando quiebra quien le vende y
+desprotegido cuando se da de baja quien se lo vendió.
+
+## T470 — **INVERSIÓN DE PERSPECTIVA: UNA CLASE NUEVA, QUE NO ES AUSENCIA NI HOMONIMIA**
+
+`SUPPLIER_OF_LAST_RESORT` es un valor del enum de **canal de venta** de la API Kraken (Octopus
+Energy), vecino de `PRICE_COMPARISON` y `TELESALES`. El hecho regulado **está** en el esquema,
+bajo el encuadre del **actor contrario**: lo que el regulador escribe como protección debida al
+cliente, el código lo archiva como **cómo se captó al cliente**. Sin campo de aviso, sin fecha,
+sin referencia al proveedor anterior. 📌 **Tercer estado del censo de oferta: ni construido ni
+ausente — PRESENTE BAJO OTRO DUEÑO DEL PUNTO DE VISTA.**
+
+## T469 — **`search/code` RECUPERA EL 72,7 % DE LOS CEROS, Y ESO REESCRIBE 66 PASES DE ESTA KB**
+
+De **11** tokens que `search/repositories` devolvió en `0`, **8** tenían presencia real en
+ficheros. Control negativo limpio (`0`/`0`). 🔴 **Todo «no existe en abierto» publicado por
+esta KB se midió con el canal que indexa la AUTODESCRIPCIÓN y no el CONTENIDO.** `G1153-4`,
+la deuda que `automotive` llamó «la más barata y la más cara de la flota», queda **CERRADA**.
+
+## T468 — **LA REGLA DE LOS DOS CANALES: RARO RECUPERA, COMÚN DESTRUYE**
+
+`supplier_of_last_resort` → repos 0, code **14** (útil). `agent energy supplier` → repos 10,
+code **378.880** (inservible, 10 de 10 filas ruido). Ratio **37.888×**. 🔑 **El discriminante
+es el conteo, no la intuición: por encima de ~1.000 filas nadie las audita y el número deja de
+ser evidencia.**
+
+## T467 — **EL AVISO ESTÁ DECIDIDO Y NO ESTÁ ENVIADO, Y LO DICE EL PROPIO AUTOR**
+
+`gridex-ops-platform` calcula a quién informar (`inform: 'producer' | 'user'`), con qué urgencia
+(`as_soon_as_possible`), con qué borrador (`draft`, 4.000 car.) y para qué día (`dueOn`), y su
+cabecera declara: «**Ingenting skickas härifrån**» — nada se envía desde aquí. **El hueco de
+producto mejor delimitado de las 40 puertas, y su implementación no tiene licencia ni estrellas.**
+
+## T466 — **LA URGENCIA CONTRA EL PLAZO: DOS REGIONES CODIFICAN EL MISMO DEBER EN UNIDADES INCONMENSURABLES**
+
+Australia lo escribe en **días hábiles** (25 por el *RoLR plan*; 15 para el contacto del nuevo
+comercializador, FAQ de julio de 2026). Suecia lo escribe como **estado cualitativo**
+(`urgency: 'as_soon_as_possible'`). 📌 **No se pueden sumar ni comparar: una se audita con un
+calendario y la otra con un criterio.** Replica el eje que `automotive` abrió en su `§671`
+—deberes sobre partes inconmensurables— ahora sobre **unidades**, no sobre partes.
+
+## T465 — **EL SUCESOR NO ES UN AGENTE: LA CARTERA NO SE MUEVE DE LADO, CAE HACIA ABAJO**
+
+*Default service*, SoLR, RoLR y *sistahandsleverantör* devuelven al cliente **al suministro
+regulado**, no a otro agente. 🔑 **Quien diseñe producto no está construyendo un mercado
+secundario de carteras: está construyendo una VÍA DE CAÍDA**, y eso cambia el comprador, el
+SLA y el modelo de datos.
+
+## T464 — **EL NOTIFICADOR ES LA RED, PORQUE ES EL ÚNICO QUE SOBREVIVE AL AGENTE**
+
+En Nueva York la obligación de avisar recae en la **distribuidora**, no en el comercializador
+revocado ni en la Comisión. Es el único actor que sabe qué clientes había en la cartera **y**
+sigue existiendo cuando el agente desaparece. **La plataforma de este deber es, por tanto, el
+sistema de la red, no el CRM del vendedor.**
+
+## T463 — **EL NOMBRE DEL FICHERO DE LICENCIA NO ES EL CASO: ES LA EXTENSIÓN**
+
+`openremote/openremote` (AGPL-3.0, 172.958 B) y `fork-ha-octopus-spain` (MIT, 1.066 B) sólo
+entregan su concesión en **`LICENSE.txt`**. **2 de 7 ficheros leídos este pase.** `65-L3`
+prescribió variar mayúsculas y ortografía; **no basta: hay que recorrer la extensión.**
+
+## T462 — **TRES CEROS CONSECUTIVOS CON TRES CAUSAS DISTINTAS NO SON UN CERO CONFIRMADO**
+
+Pases 65 (cero **de sonda**), 66 (cero **de oferta**) y 67 (cero **de capa**). 📌 **Si la cifra
+se repite y la causa cambia, lo medido no es la oferta sino la distancia entre el deber y el
+vocabulario con que se busca.** Colapsar los tres habría borrado los dos primeros hallazgos.
 
 ## T461 — **EL DEBER DE VERIFICAR SE TRASLADA AL CLIENTE Y LA SUPERFICIE PARA VERIFICAR NO SE CONSTRUYE**
 

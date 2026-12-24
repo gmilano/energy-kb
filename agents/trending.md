@@ -1,13 +1,53 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Agentes trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 2026-12-24 — pase 67 (puerta nº 40): **tercer cero consecutivo de agentes, y es el primero que NO es un cero de oferta ni de sonda: es un cero de CAPA**
+
+**0 agentes on-function**, igual que el `pase 65` y el `pase 66`. **Tres ceros seguidos, tres
+causas distintas**, y conviene no colapsarlas:
+
+| Pase | Cifra | Causa medida |
+|---|---|---|
+| 65 | 0 | **de SONDA** — el sector y esta KB llaman «agente» a dos cosas |
+| 66 | 0 | **de OFERTA** — el obligado (banco, distribuidora) no escribe software |
+| **67** | **0** | **de CAPA** — los artefactos existen y operan sobre el objeto equivocado |
+
+📌 **`67-L3`: un cero repetido no es un cero confirmado.** Si tres pases publican «0» y la causa
+cambia cada vez, lo que se está midiendo no es la oferta: es la distancia entre el deber y el
+vocabulario con que se busca. **Tres ceros con tres causas son tres hallazgos, no uno
+triplicado** — y colapsarlos habría borrado los dos primeros.
+
+### 🥇🥇🥇 El movimiento de la semana: aparece el ESTADO en producción, y es un enum de ventas
+
+Lo nuevo de esta semana **no es un repositorio**: es que `SUPPLIER_OF_LAST_RESORT` resultó ser
+un valor vivo del enum de canal de venta de la API **Kraken** (Octopus Energy), leído en dos
+clientes abiertos (`kraken-client`, `dart-octopus-energy-api-client`). El deber que tres
+reguladores escriben como **protección al cliente** está en el código como **atribución de
+marketing**, archivado entre `PRICE_COMPARISON` y `TELESALES`.
+
+### 🥇🥇 Y el movimiento de método, que vale para las doce industrias
+
+`search/code` entró en servicio en esta KB por primera vez. **De los 11 tokens que
+`search/repositories` devolvió en `0`, ocho tenían presencia real en ficheros: 72,7 %.**
+Control negativo limpio. **Todo «no existe en abierto» publicado por esta KB en 66 pases se
+midió con el canal que no mira dentro de los ficheros.**
+
+### Lo que NO apareció, dicho para que el cero sea legible
+
+- `retailer_of_last_resort` → **0 en los dos canales**. Es la única ausencia que esta KB puede
+  afirmar de este plano: sostenida por nombre **y** por contenido.
+- `successorRetailer` → **0 en los dos canales**. No hay vocabulario de «comercializador
+  sucesor» en abierto, en ninguna grafía probada.
+- `agent_termination_notice` → 5 filas, y las cinco son un enum de **tipos de documento** de un
+  servidor de gestión documental ajeno al sector.
 
 ## 2026-12-23 — pase 66 (puerta nº 39): **segundo cero consecutivo, pero por una causa DISTINTA a la del `pase 65` — y la predicción que lo negaba se hizo a propósito y cayó**
 

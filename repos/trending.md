@@ -1,13 +1,54 @@
 ---
 industry: energy
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Repos trending — energy
 
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
+
+## 🆕 Pase 67 (2026-12-24) — puerta nº 40: ruido del canal, serie `#441`–`#452`
+
+**Serie de ruido `#441`–`#452`** = `max(campo compartido 440, local 440 + 1)` = **441**.
+**Cuarto pase consecutivo en que `rotation.json` y el máximo local reconcilian EXACTAMENTE**
+(`440` = `440`) — y este pase **escribe el contador de vuelta al cerrar**, que es el tercer
+paso que `111-L2` exige y que el `pase 55` de `automotive` se saltó después de certificar la
+reconciliación.
+
+⚠️ **Esta serie es la primera medida en DOS canales.** Antes el ruido era lo que
+`search/repositories` devolvía de más; ahora `search/code` añade un ruido **de otra naturaleza**,
+y la diferencia es la lección del pase.
+
+| # | Token | Canal | Total | Qué devolvió de verdad |
+|---|---|---|---|---|
+| **#441** | `RoLR` | code | **3.809.280** | 🥇 **Subcadena pura**: `chenmc1996/Robust-LR`, `thorio/rolr` (utilidad en Rust), `Edilbert/BS9/6309.txt`. **Cuatro letras no son un identificador.** |
+| **#442** | `agent energy supplier` | code | **378.880** | 10 de 10 ruido: `AGENT.md`/`AGENTS.md` ×4, diccionarios `big.txt`/`dir.txt`/`xml.txt`, `.po` de GNOME, recetario PostGIS. **`66-L3` confirmado y agravado.** |
+| **#443** | `orphaned_customer` | code | **292** | **Homónimo declarado en el sobre y cumplido**: limpieza de *registros* huérfanos en ERP (`cleanup_orphaned_customer_advance_adjustments.py`), borrado por privacidad (`customer_erasure.py`), facturación. **Ni un cliente huérfano por baja de su agente.** |
+| **#444** | `customer_reassignment` | code | **107** | **Todo CRM/POS/ERP**: `SMART-ERP-POS`, `farm-sky-webapp`, `ParaLogicTech/textile`. **Cero del sector energético.** Es el adyacente que `67-P4` predijo. |
+| **#445** | `deemed_contract` | code | **34** | Cabeza = *skills* de privacidad PDPA de Singapur ×3 y un paper de filosofía (`burgess-principle`). **El término legal inglés de energía no vive en código.** |
+| **#446** | `lossOfSupply` | code | **16** | 🥇 **La fila más absurda de la serie**: un simulador de bombas y **tres pruebas en Lean de la *Ética* de Spinoza** (`HumanLimits.lean`, `LastingEffort.lean`, `ReturningCauses.lean`). |
+| **#447** | `agent_termination_notice` | code | **5** | Enum de **tipos de documento** (`DocumentType.type.ts`) de un servidor de gestión documental. El nombre es exacto y el dominio no. |
+| **#448** | `energy agent LLM` | repos | — | `llm.energy` (extractor de `llms.txt`), `AgentStop`, un panel de *homelab*. **«Energy» = el consumo del MODELO, no el sector.** |
+| **#449** | `utility customer service agent AI` | repos | — | Fila de cabeza: un chatbot de 2020 con 28★ cuya descripción define «interactive agent». |
+| **#450** | `retailer of last resort` | repos | **0** | ⚠️ **Y en `code` también 0.** Se anota como ruido-cero para dejar constancia: **es la única ausencia de este plano sostenida por los dos canales.** |
+| **#451** | `openremote/openremote` | repos | **422** | «*the resources do not exist or you do not have permission*» — y `ls-remote` dice **VIVO**. Mismo resultado para `NREL/SAM` en tres grafías. |
+| **#452** | `LAST_RESORT_SUPPLY` | repos | **0** | El cero que `search/code` refutó con **13** filas, una de ellas la implementación entera del plano. **El ruido aquí fue el CERO, no las filas.** |
+
+### 🔑 La regla que sale de esta serie, y es la más transferible del pase
+
+| Clase de token | Qué le hace `search/code` | Medido |
+|---|---|---|
+| **RARO** (identificador) | **RECUPERA** la presencia que el nombre niega | `supplier_of_last_resort` 0 → **14** |
+| **COMÚN** (palabra) | **DESTRUYE** la señal: el ruido crece más rápido | `agent energy supplier` 10 → **378.880** |
+
+📌 **`67-L6`: el discriminante no es la intuición sobre la palabra, es el CONTEO.** Por encima
+de ~1.000 filas nadie las audita, y un número sin filas auditadas no es evidencia. El umbral
+está escrito en código en `compose/code/p67-presence-vs-name/` y probado en sus dos fronteras
+(`1000` usable, `1001` inservible). **Lista de tokens inutilizables que este pase añade:
+`RoLR` (subcadena), `agent` en los DOS canales (`AGENTS.md`), `orphaned_customer` (registros
+ERP), `customer_reassignment` (CRM), `deemed_contract` (PDPA de Singapur).**
 
 ## 🆕 Pase 66 (2026-12-23) — puerta nº 39: ruido del canal, serie `#427`–`#440`
 
