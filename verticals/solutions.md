@@ -10,6 +10,56 @@ updated: 2026-12-24
 > Equivalentes energéticos de lo que Odoo es a ERP u OpenMRS a salud.
 > Verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 69 (2026-12-24) — puerta nº 42: **la plataforma de este deber es el CRM DE LA COMERCIALIZADORA, y es el primero de los cuarenta y dos planos cuya plataforma YA ESTÁ DESPLEGADA en todos los obligados — lo que falta no es instalarla, es un campo y un reloj**
+
+### 🥇🥇🥇 El hallazgo vertical: por primera vez la plataforma no hay que elegirla
+
+En las cuarenta y una puertas anteriores la pregunta fue *«¿sobre qué sistema se construye
+esto?»*. Aquí no hay que preguntarlo: **toda comercializadora y toda distribuidora del mundo ya
+tiene un sistema que guarda el teléfono y el correo del cliente.** El deber de verificar no pide
+una plataforma nueva; pide **dos cosas que esos sistemas no tienen**:
+
+1. un campo **`verified_at` con su prueba** (qué canal, qué resultado, qué fecha), y
+2. un **reloj** que lo caduque y dispare la re-verificación **antes** de que haga falta.
+
+📌 **`69-L7`: cuando la plataforma ya está desplegada, el proyecto deja de ser una implantación y
+pasa a ser una MIGRACIÓN DE ESQUEMA.** Es el encargo más barato y el más difícil de vender de los
+cuarenta y dos, porque no produce una pantalla nueva.
+
+### Las plataformas reales, verificadas hoy
+
+| Plataforma | Licencia (índice) | ★ | Push | Papel en este deber | ¿Tiene `verified_at`? |
+|---|---|---|---|---|---|
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** | 42.448 | 2026-12-24 | El «Odoo abierto de verdad»: cliente, contacto, contrato. Base de `utility-billing` | 🔴 no |
+| [odoo/odoo](https://github.com/odoo/odoo) | NOASSERTION ⚠️ | 56.660 | 2026-12-24 | CRM/ERP de referencia del prompt; `res.partner` es el padrón de contactos | 🔴 no |
+| [navariltd/utility-billing](https://github.com/navariltd/utility-billing) | **AGPL-3.0** | 75 | 2026-12-16 | **El único vertical de facturación de utilities abierto** de esta KB; sobre ERPNext | 🔴 no |
+| [chatwoot/chatwoot](https://github.com/chatwoot/chatwoot) | NOASSERTION ⚠️ | 41.892 | 2026-12-24 | Canal omnicanal: **es quien se entera del rebote** y hoy no se lo cuenta a nadie | 🟡 señal de entrega, sin deber |
+| [openremote/core](https://github.com/openremote/core) | NOASSERTION ⚠️ | 2.243 | 2026-12-24 | Reglas de notificación por activo: el **despachador** del aviso | 🔴 no |
+| [securitybunker/databunker](https://github.com/securitybunker/databunker) | **MIT** | 1.503 | 2026-12-17 | Bóveda con caducidad y traza: **el único que ya sabe caducar un dato** | 🟢 **sí, y auditable** |
+| [OpenEMS/openems](https://github.com/OpenEMS/openems) | **AGPL-3.0** | 1.684 | 2026-12-23 | Lado del activo; no toca el padrón de clientes | 🔴 no |
+
+**Siete filas reales. Ninguna fila de cabecera, ninguna de ejemplo.**
+
+⚠️ **Tres `NOASSERTION` y no se resuelven a ojo:** `odoo/odoo` separa comunidad y *enterprise*;
+`chatwoot/chatwoot` lleva un `LICENSE` **MIT con exclusión** y un `enterprise/LICENSE`
+**propietario** (fixtures ya en `compose/code/p52-complaint-clock/`); `openremote/core` concatena
+**172.958 B** de licencias de terceros (`69-L3`). 🔑 **Los tres son el mismo patrón: el proyecto
+no tiene UNA licencia, tiene un REPARTO — y el campo `spdx_id` sólo admite un valor.**
+
+### 🥇🥇 La combinación que no existe y que es el entregable
+
+Las dos piezas están a un cable de distancia y **nadie las ha unido**:
+
+> `databunker` (MIT) **ya sabe caducar un dato personal y dejar traza auditable**.
+> `check-if-email-exists` (MIT, 10.679 ★) **ya sabe decir si una dirección sigue viva sin enviar
+> nada**. `chatwoot` **ya se entera del rebote**.
+> **Ninguno de los tres sabe qué es un cliente regulado, y ninguno habla con los otros dos.**
+
+🔴 **Y el defecto que hereda de `68-L4` sin resolver:** la CCEE brasileña notifica *«pelos e-mails
+informados pelo agente varejista»*. **Un verificador puesto sobre ese padrón comprobaría que la
+dirección existe, no que pertenece al cliente.** Verificar **entregabilidad** no es verificar
+**titularidad**, y el deber que importa es el segundo. Ninguna de las siete filas lo cubre.
+
 ## Pase 68 (2026-12-24) — puerta nº 41: **la plataforma de este deber es la CÁMARA DE MERCADO, y es el único de los cuarenta y un planos en que el notificador no es ni regulador, ni red, ni empresa**
 
 ### 🥇🥇🥇 El hallazgo vertical: la cámara, que no es el regulador

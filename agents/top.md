@@ -11,6 +11,74 @@ updated: 2026-12-24
 > `stargazers_count`, `forks_count`, `pushed_at`) el **2026-11-20**. Licencias `NOASSERTION`
 > resueltas leyendo el `LICENSE` crudo en `raw.githubusercontent.com`.
 
+## Pase 69 (2026-12-24) — puerta nº 42: **el QUINTO cero consecutivo de agentes, y es el primero de los cinco en que la FUNCIÓN del plano tiene implementación abierta ABUNDANTE, madura y permisiva — y ni una línea sabe qué es un punto de suministro**
+
+**Plano:** el **DEBER DE VERIFICAR EL CONTACTO DEL CLIENTE ANTES DE NECESITARLO** — no el de
+*tener* un dato, sino el de **comprobar que sigue siendo válido mientras no hace falta**, para que
+cuando llegue uno de los cuarenta y un avisos obligatorios ya catalogados en esta KB, el canal
+**funcione**. Esta puerta audita el **suelo** de las cuarenta y una anteriores.
+
+### 🥇🥇🥇 El resultado: 0 agentes on-function, y por una causa NUEVA — la quinta distinta
+
+| Pase | Puerta | Causa del cero |
+|---|---|---|
+| 65 | 38 | cero de **oferta** |
+| 66 | 39 | cero de **prior mal especificado** |
+| 67 | 40 | cero de **capa** |
+| 68 | 41 | cero con **rebaja de confianza en el instrumento** |
+| **69** | **42** | 🆕 **cero de FORMA: la función está resuelta, pero como BIBLIOTECA y no como agente** |
+
+📌 **`69-L2`: los cinco ceros no son el mismo cero.** Agregarlos como «no hay agentes de energía»
+pierde la única información que distingue a éste: **aquí no falta software, falta
+APUNTAMIENTO.** Es la segunda puerta consecutiva en que sobra oferta y está mal dirigida
+(`pase 68`, `databunker`), y la primera en que la oferta es **directamente la función del plano**.
+
+### La oferta real de la función, verificada hoy por DOS canales
+
+Ninguna de estas filas es un agente y **ninguna sabe de energía**. Se publican como lo que son:
+**el sustrato de la capa que falta**, no la capa.
+
+| Repo | Licencia (cruda, verificada) | ★ | Push | Qué hace exactamente | Región |
+|---|---|---|---|---|---|
+| [reacherhq/check-if-email-exists](https://github.com/reacherhq/check-if-email-exists) | **MIT** (`LICENSE.md` crudo, 1.073 B, *Copyright (c) 2026 Reacher*) | 10.679 | 2026-12-16 | Sintaxis + MX + SMTP + catch-all + cuentas de rol, **sin enviar correo** | EMEA (FR) |
+| [AfterShip/email-verifier](https://github.com/AfterShip/email-verifier) | **MIT** (`LICENSE` crudo, 1.066 B) | 1.676 | 2026-12-24 | Biblioteca Go de verificación; desechables, MX, SMTP | APAC (HK) |
+| [securitybunker/databunker](https://github.com/securitybunker/databunker) | **MIT** | 1.503 | 2026-12-17 | Caducidad, consentimiento, trazas, borrado auditable del dato personal | EMEA |
+| [RohanNagar/jmail](https://github.com/RohanNagar/jmail) | **MIT** | 195 | 2026-12-24 | Validación/parseo de direcciones en Java, más estricta que `javax.mail` | North America |
+| [openremote/core](https://github.com/openremote/core) | **NOASSERTION** (⚠️ ver abajo) | 2.243 | 2026-12-24 | Plataforma IoT: activos, atributos y **reglas de notificación** por canal | EMEA (NL) |
+
+**Cinco filas reales, cinco repos vivos, cinco licencias leídas en crudo o en el índice. Ninguna
+fila de cabecera y ninguna fila de ejemplo.**
+
+### 🔴 El defecto de licencia de este pase, y es un TERCER modo de fallo
+
+`openremote/core` trae un `LICENSE.txt` de **172.958 B** que concatena la licencia del proyecto
+**y las de sus dependencias**: `affero` **17** apariciones, `GNU General Public License` desnuda
+**26**, `Apache License` **36**. 🔑 **Ningún recuento de frases puede adjudicar este fichero, y el
+orden AGPL-antes-que-GPL que `automotive` publicó como remedio tampoco:** aquí el máximo por
+recuento sería **Apache**, y es la lectura más permisiva posible de un fichero que contiene AGPL.
+
+📌 **`69-L3` — tercer modo de fallo de la adjudicación de licencia, y es de CARDINALIDAD:**
+
+1. **`§666` (automotive):** el objeto equivocado — el documento es MIT y la dependencia AGPL.
+2. **orden (automotive):** el conjunto de frases de AGPL-3.0 es superconjunto del de GPL-3.0.
+3. 🆕 **`69-L3`: UN fichero, MUCHAS licencias.** Un `LICENSE` concatenado no tiene *una*
+   licencia que extraer; tiene un **inventario**. Tratarlo como documento único produce una
+   respuesta con la forma correcta y el contenido inventado.
+
+🟢 **Y los tres canales coinciden en «no sé», cada uno por su razón:** GitHub dice
+`NOASSERTION`, el recuento de frases se contradice a sí mismo, y el fichero crudo es un
+inventario. **Un `NOASSERTION` de GitHub sobre un `LICENSE` de 173 KB no es un dato que falte: es
+un dato que no cabe en el campo.**
+
+### ⚠️ Corrección de una fuente secundaria, en la dirección contraria a la habitual
+
+Una guía de proveedor consultada en este pase presenta `check-if-email-exists` como **AGPL-3.0**.
+El `LICENSE.md` **crudo** dice **MIT**, con *copyright 2026*, y la API coincide.
+📌 **`69-L4`: aquí la fuente secundaria fue la equivocada y la API tuvo razón** — el inverso del
+patrón de `§666`. **Una licencia leída en un artículo comparativo no es una licencia.** El repo
+más estrellado de esta tabla (10.679 ★) habría quedado EXCLUIDO del filtro MIT/Apache/BSD de esta
+KB por creer a un blog.
+
 ## Pase 68 (2026-12-24) — puerta nº 41: **cuarto cero consecutivo de agentes, y esta vez el cero se midió con un instrumento que acaba de descubrir que SUS PROPIOS CEROS no valían lo que el pase anterior dijo**
 
 **Plano:** el **DEBER DE AVISAR AL CLIENTE DE QUE SU AGENTE —EL CORREDOR / INTERMEDIARIO, NO

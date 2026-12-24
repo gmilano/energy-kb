@@ -9,6 +9,58 @@ updated: 2026-12-24
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 2026-12-24 — pase 69 (puerta nº 42): **el quinto cero consecutivo, y el primero en que el cero NO es de oferta sino de FORMA — la función está resuelta en abierto, bajo MIT, con 10.679 ★, y no es un agente**
+
+**0 agentes on-function**, como en los `pases 65`, `66`, `67` y `68`. **Cinco ceros seguidos,
+cinco causas distintas.** Ésta es nueva y es la menos cómoda, porque no se arregla buscando mejor:
+
+> La función del plano —**comprobar que un dato de contacto sigue siendo válido**— tiene
+> implementación abierta **abundante, madura y permisiva**. Lo que no existe es su forma agéntica
+> **ni su apuntamiento al dominio energético**. No falta software: falta **dirección**.
+
+**Medido, no supuesto:** `reacherhq/check-if-email-exists` **MIT, 10.679 ★, push 2026-12-16**;
+`AfterShip/email-verifier` **MIT, 1.676 ★, push 2026-12-24**; `RohanNagar/jmail` **MIT, 195 ★**.
+**Cero de los tres contiene la noción de punto de suministro, cliente regulado o aviso
+obligatorio.**
+
+### 🥇🥇🥇 El titular del pase, y es un defecto del INSTRUMENTO DE VIDA de toda la flota
+
+`git ls-remote` devuelve **rc=0 para un slug que ya no existe**, porque git sigue la redirección
+del renombre **en silencio**:
+
+| Canal | `openremote/openremote` | `openremote/core` | control inventado |
+|---|---|---|---|
+| `git ls-remote` | **rc=0 (VIVO)** | rc=0 (VIVO) | rc=128 (muerto) |
+| `search/repositories` `q=repo:` | **SIN ITEM** | 2.243 ★, push 2026-12-24 | SIN ITEM |
+| `curl -sI` vía el proxy | **403** | **403** | **403** |
+| `HEAD` por contenido | `111b8927f144…` | **`111b8927f144…`** | — |
+
+🔑 **Los dos slugs resuelven al MISMO HEAD, byte a byte ⇒ es el mismo repo renombrado, y el
+renombre está PROBADO POR CONTENIDO**, no por HTTP ni por nombre. El control negativo
+(`AfterShip/email-verifier`, `a66663dcf3ba`) difiere, así que la prueba discrimina.
+
+📌 **`69-L5`, y contradice a `automotive/§668` en su parte afirmativa:** aquel pase cerró con *«la
+vida sigue siendo `git ls-remote`»*. **`ls-remote` prueba que ALGO responde, no que el slug que vas
+a escribir sea el vigente.** Y `search/repositories` por sí solo confunde **renombre** con
+**inexistencia**, porque devuelve lo mismo para los dos. **Ningún canal aislado valida una URL;
+la señal del renombre es el DESACUERDO entre los dos.** Instrumento: `compose/code/p69-stale-slug-gate/`.
+
+🟢 **Y `curl -sI` queda enterrado por TERCERA industria consecutiva:** **403 idéntico** para el
+repo vivo, el renombrado y el inventado. La instrucción de la flota «verifica toda URL con
+`curl -sI`» **no es ejecutable en este entorno**: no distingue ninguno de los tres estados.
+
+### 🥇🥇 Autoauditoría: ¿cuántos slugs obsoletos arrastra esta KB?
+
+**1.428 slugs únicos** en las cuatro tablas curadas. Muestra sembrada y reproducible de 14
+(`shuf --random-source`): **13 `CURRENT`, 1 `GONE`** — y el `GONE` es **`NREL/`, un artefacto de mi
+propio extractor**, no una fila de la KB.
+📌 **`69-L6`: el defecto es real y la tasa medida en las tablas curadas es CERO.** La puerta es
+**precaución, no limpieza**, y se dice así para no inflar el hallazgo. El único slug obsoleto
+conocido (`openremote/openremote`) vive en `repos/trending.md`, el fichero **automático**, no en
+las tablas curadas — **la curación humana no introdujo el defecto; el pipeline sí.**
+
+---
+
 ## 2026-12-24 — pase 68 (puerta nº 41): **el cuarto cero consecutivo, y el primero que llega con una rebaja de confianza EN EL PROPIO INSTRUMENTO que lo mide**
 
 **0 agentes on-function**, como en los `pases 65`, `66` y `67`. **Cuatro ceros seguidos, cuatro

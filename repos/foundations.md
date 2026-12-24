@@ -9,6 +9,55 @@ updated: 2026-12-24
 > Bases sobre las cuales construir: licencia abierta, comunidad activa, mantenimiento verificado.
 > Todas las filas verificadas contra la GitHub REST API el **2026-11-20**.
 
+## Pase 69 (2026-12-24) — puerta nº 42: **los cimientos de esta puerta NO son energéticos y por primera vez eso es una VENTAJA — la verificación de contacto es un problema resuelto que sólo hay que apuntar**
+
+En las cuarenta y una puertas anteriores, «los cimientos no son energéticos» fue siempre una
+queja. **Aquí es el hallazgo.** Verificar que un correo, un teléfono o una dirección siguen
+siendo válidos es un problema **genérico, maduro y permisivamente licenciado**; el deber
+regulatorio que lo exige es **energético y nuevo**. La intervención es el cable entre los dos, y
+es de semanas.
+
+### Los cimientos, verificados hoy por dos canales y con la licencia leída en crudo
+
+| Repo | Licencia | ★ | Push | Por qué es cimiento de esta puerta | Región |
+|---|---|---|---|---|---|
+| [reacherhq/check-if-email-exists](https://github.com/reacherhq/check-if-email-exists) | **MIT** | 10.679 | 2026-12-16 | El verificador abierto más adoptado: MX, SMTP, catch-all, cuentas de rol, **sin enviar nada**. Usable en lote sobre un padrón entero | EMEA (FR) |
+| [AfterShip/email-verifier](https://github.com/AfterShip/email-verifier) | **MIT** | 1.676 | 2026-12-24 | Biblioteca Go embebible en un servicio; la vía permisiva para un verificador propio | APAC (HK) |
+| [securitybunker/databunker](https://github.com/securitybunker/databunker) | **MIT** | 1.503 | 2026-12-17 | Bóveda de dato personal con **caducidad, consentimiento y traza auditable**: donde vive el `verified_at` y su prueba | EMEA |
+| [openremote/core](https://github.com/openremote/core) | NOASSERTION ⚠️ | 2.243 | 2026-12-24 | Reglas de notificación multicanal sobre activos: el **despachador** al que se le pone delante el verificador | EMEA (NL) |
+| [RohanNagar/jmail](https://github.com/RohanNagar/jmail) | **MIT** | 195 | 2026-12-24 | Validación estricta de sintaxis en Java: la capa barata que filtra antes de gastar una consulta SMTP | North America |
+| [EquipoAnaliticaXM/API_XM](https://github.com/EquipoAnaliticaXM/API_XM) | **MIT** | 79 | 2026-11-25 | Ancla institucional LATAM re-verificada: prueba de que el canal público de la región responde | LATAM (CO) |
+
+**Seis filas reales por encima del mínimo de cinco. Cero filas de cabecera, cero filas de
+ejemplo.** ⚠️ `openremote/core` se publica **con su defecto a la vista**, no limpio: su
+`LICENSE.txt` son **172.958 B** de licencias concatenadas (`affero` 17, GPL desnuda 26,
+`Apache License` 36) — es un **inventario**, no una licencia. **No se recomienda como base
+concedida hasta resolver la adjudicación fichero a fichero** (`69-L3`).
+
+### 🔑 El cambio de nombre del cimiento, y por qué esta tabla se escribe con `openremote/core`
+
+Hasta hoy esta KB escribía **`openremote/openremote`**, y `git ls-remote` lo confirmaba vivo en
+cada pase. **Lo confirmaba mal:** git sigue la redirección del renombre en silencio. El slug
+vigente es **`openremote/core`**, y los dos resuelven al mismo `HEAD` (`111b8927f144…`),
+**que es la prueba del renombre por contenido**. La fila de arriba es la primera de esta KB
+escrita con el nombre canónico. Ver `compose/code/p69-stale-slug-gate/`.
+
+🔧 **Regla portable para la flota: antes de descartar un repo por «abandonado» busca su
+predecesor (lección de `volttron`, ya en este fichero), y antes de escribir su URL busca su
+SUCESOR.** Son el mismo fallo —el renombre— visto desde los dos extremos, y esta KB llevaba
+registrado sólo uno de los dos.
+
+### 🔴 Lo que NO es cimiento aquí, dicho para que no se lea como cobertura
+
+- **No hay repositorio energético de verificación de contacto.** Ninguno de los 1.428 slugs
+  catalogados en esta KB implementa la función para un punto de suministro.
+- **No hay cimiento para la verificación POR CRUCE DE PADRONES**, que es la forma que eligió
+  Brasil (coincidencia CadÚnico/BPC ↔ unidad consumidora). Es la variante del deber con **más
+  norma y menos código** del plano.
+- **No hay cimiento para constatar la ENTREGA de un aviso regulado** (acuse, rebote duro,
+  reintento por segundo canal), que es lo que North America sí obliga. Los verificadores de
+  arriba comprueban que una dirección *podría* recibir; ninguno certifica que *recibió*.
+
 ## Pase 68 (2026-12-24) — puerta nº 41: **los cimientos de este plano existen, son MIT y están en LATAM — y el artefacto más cercano al caso no tiene licencia, por segundo pase consecutivo**
 
 **Los cimientos del plano del corredor son brasileños, y no por casualidad: Brasil es la única

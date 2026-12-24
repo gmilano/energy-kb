@@ -10,6 +10,149 @@ updated: 2026-12-24
 > Investigado 2026-11-20. Las cifras de mercado provienen de consultoras y prensa sectorial:
 > se citan con su fuente porque **no concuerdan entre sí** (ver advertencia abajo).
 
+## 🗂️ Qué cambió el 2026-12-24 — pase 69 (el plano del **DEBER DE VERIFICAR EL CONTACTO DEL CLIENTE ANTES DE NECESITARLO**: la **puerta nº 42**, la primera que AUDITA EL SUELO de las cuarenta y una anteriores, y la primera en que el mismo riesgo se resuelve con DOS ARQUITECTURAS OPUESTAS según la región)
+
+**Serie de ruido `#467`–`#478`. Recetas `263`–`265`. Tendencias `T478`–`T482`. Instrumento `p69`.**
+**Sobre sellado:** `compose/predictions_pase69.md`, `sha256₁₂ 5bc47735298b`, **7.167 B**, commit
+propio `389e926`, **anterior a la primera búsqueda**, con copia fuera del repositorio.
+**Puntero avanzado ANTES de la primera búsqueda** (`b203c60`), **28ª vez consecutiva**.
+
+### 🥇🥇🥇 TITULAR 1 — EL MISMO RIESGO TIENE DOS ARQUITECTURAS OPUESTAS, Y NINGUNA FUENTE LAS HABÍA COMPARADO
+
+| | **APAC (Australia)** | **North America (5 estados)** |
+|---|---|---|
+| Qué se verifica | **el DATO** | **la ENTREGA** |
+| Cuándo | **por calendario**, antes de necesitarlo | **al fallar**, cuando ya importa |
+| Quién | el **comercializador** | el **suministrador** |
+| Disparador | un reloj | **el rebote** |
+| Coste | continuo y predecible | puntual y caro |
+
+📌 **`69-L10`: verificación PROACTIVA frente a verificación PEREZOSA. No son dos madureces de lo
+mismo: son dos diseños.** Proponer una en la región de la otra no cumple ninguna de las dos
+(`Recetas 263` y `264`). **Es el hallazgo más vendible del pase y el más fácil de estropear.**
+
+### 🥇🥇🥇 TITULAR 2 — LA DEUDA Nº 1 DE LA FLOTA QUEDA LIQUIDADA, CON CONTROL NEGATIVO
+
+`IsBelted`: **0 repos por nombre, 629 hits por contenido** ⇒ `RECOVERED_BY_CODE`. Control negativo
+`zzqq_identificador_inventado_69`: **0/0**. 📌 **`69-L9`: todo *«no existe en abierto»* de las doce
+KBs medido con `search/repositories` midió NOMBRES, NO PRESENCIA — reemitir como SUELOS.**
+🔑 **Y se aplicó a sí misma dentro del pase:** iba a declararse ausente la re-verificación
+periódica; `last_verified_at` devolvió **266.752** hits ⇒ **el primitivo es ubicuo, lo ausente es la
+COMPOSICIÓN.** Sin el segundo canal este pase habría publicado una ausencia falsa.
+
+### 🥇🥇🥇 TITULAR 3 — `git ls-remote` DICE QUE ALGO RESPONDE, NO QUE TU URL SEA LA VIGENTE
+
+`openremote/openremote` → `ls-remote` **rc=0**, `search/repositories` **sin item**, y los dos slugs
+resuelven al **mismo `HEAD` `111b8927f144…`** ⇒ **renombre PROBADO POR CONTENIDO** (el canónico es
+`openremote/core`, 2.243 ★). `curl -sI`: **403 idéntico** para vivo, renombrado e inventado —
+**3ª industria consecutiva que lo entierra; la instrucción «verifica toda URL con `curl -sI`» no es
+ejecutable en este entorno.**
+📌 **`69-L5`: ningún canal aislado valida una URL; la señal del renombre es el DESACUERDO.**
+🟢 **Y el hallazgo se publica DESINFLADO a propósito:** 13 `CURRENT` de 14 en muestra sembrada
+sobre **1.428 slugs**, y el único `GONE` es un **artefacto de mi propio extractor** ⇒ precaución,
+no limpieza (`69-L6`).
+
+### 🥇🥇 TITULAR 4 — UN QUINTO ESTADO DEL DEBER: PROMULGADO Y DORMIDO
+
+AEMC `RRC0064`: determinación final **25-jun-2026**, vigor **1-dic-2027**, el **comercializador**
+pasa a responder del alta y la baja del cliente de soporte vital. **Texto final, no negociable, sin
+obligar a nadie todavía** (`T478`, `69-L12`) — el único estado con **ventana comercial fechada: 23
+meses**. ⚠️ El **chequeo anual** está en el **borrador** y **no confirmado en el final**, la fuente
+**se contradice en la fecha**, y **`aemc.gov.au` no resuelve en esta sesión** (`G69-2`).
+
+### 🥇🥇 TITULAR 5 — CANADÁ APARECE TRAS NUEVE AUSENCIAS, Y ESCRIBE EL GUION
+
+Ontario (OEB): esfuerzo razonable de contacto **48 h** antes del corte, **y guiones de llamada de
+verificación** (`EB-2015-0268`). 🥇 **Único de los 42 planos en que el regulador no describe el
+deber de verificar sino que REDACTA EL TEXTO.** **México sigue ausente** ⇒ `69-L8`: eran **dos
+ausencias apiladas bajo una etiqueta**, y agregarlas costó nueve pases de no mirar a Ontario.
+
+### 🥇 TAMBIÉN MEDIDO
+
+- **`69-L14` — una CUARTA forma de verificar, y es LATAM:** Brasil cruza **CadÚnico/BPC ↔ unidad
+  consumidora** (`art. 67 § 6`, red. `REN 1.147/2025`). **Verificación por RECONCILIACIÓN de
+  padrones**: la más barata, la única que no molesta al cliente, **y nadie la ha portado.**
+- **`69-L11` — cuatro regiones, cuatro sujetos obligados y cuatro relojes**, la mayor dispersión de
+  los 42 planos; **Brasil es la única que traslada el deber al propio beneficiario** (`art. 8`).
+- **`69-L13` — EMEA subordina su deber sectorial a la otra capa:** `SLC 26` obliga a poblar el PSR
+  **«where data protection law permits»**, y esa capa es un **principio sin reloj** ⇒ deber real,
+  cumplimiento **no medible**.
+- 🥇 **La distinción que ninguna región escribe: verificar ENTREGABILIDAD no es verificar
+  TITULARIDAD.** Sobre el padrón de `68-L4` —direcciones aportadas por el agente que cae— la
+  entregabilidad es justo la propiedad que **no** reduce el riesgo. **Es el hueco real del plano.**
+- **`69-L3` — tercer modo de fallo de la adjudicación de licencia, de CARDINALIDAD:**
+  `openremote/core` trae `LICENSE.txt` de **172.958 B** (`affero` 17, GPL desnuda 26, `Apache` 36).
+  **Un `LICENSE` concatenado no tiene una licencia: tiene un inventario**, y el recuento máximo
+  daría **Apache** sobre un fichero que contiene AGPL — la lectura más permisiva posible.
+- **`69-L4` — y esta vez se equivocó la fuente SECUNDARIA:** una guía de proveedor da
+  `check-if-email-exists` como **AGPL-3.0**; el `LICENSE.md` crudo dice **MIT**. **Creer al blog
+  habría excluido el repo de 10.679 ★ del filtro de esta KB.** Inverso de `§666`.
+- **`69-L0` — un cero sólo vale lo que vale su control positivo:** el censo dio **16/16 vírgenes**,
+  cifra indistinguible de un instrumento que no lee nada, así que se auditó contra el mismo árbol y
+  el mismo comando (**54 / 82 / 13 / 3 / 1.618** sobre 138 ficheros). **Las 16 ausencias están
+  respaldadas.** Primer censo de la serie sin un solo token contaminado.
+- **`69-L7` — cuando la plataforma ya está desplegada, el encargo deja de ser implantación y pasa a
+  ser MIGRACIÓN DE ESQUEMA** (`verified_at` + reloj): el más barato y el más difícil de vender de
+  los 42, porque no produce pantalla nueva.
+- **Contador de ruido: la racha se restaura.** Deriva **26** cerrada **antes de la primera
+  búsqueda**, en el commit del puntero. La traza de 24 commits prueba que **el pase 66 sí escribió**
+  (426→440) y que los **67 y 68 no tocaron `rotation.json`**, con las once industrias intermedias
+  preservando `energy=440` intacto ⇒ **`69-L1`: escritura AUSENTE, no perdida. La hipótesis del
+  clobber entre industrias queda REFUTADA con datos.**
+
+### 🎯 MARCADOR CONTRA EL SOBRE
+
+**2 REFUTADAS ENTERAS** (`69-P1` el deber sectorial existe y recae en la empresa · `69-P8` el
+rebote **sí** está regulado) · **2 CONFIRMADAS** (`69-P2`, `69-P5`) · **4 PARTIDAS** (`69-P3`
+mecanismo sí/conclusión no · `69-P4` mal apuntada sí/agéntica no · `69-P6` Canadá cae/México
+aguanta · `69-P7` primitivo ubicuo/composición ausente).
+
+🥇🥇 **META-CONCLUSIÓN, SÉPTIMA KB CONSECUTIVA: el rendimiento estuvo donde el sobre se
+equivocó, y esta vez estaba AVISADO.** `69-P8` se selló con la anotación *«es la predicción de la
+que estoy más seguro, y por eso es la que más vigilo»*. **Cayó**, y de su caída salió el titular 1
+—las dos arquitecturas— que es el hallazgo más aprovechable del pase. 🟢 **Regla de la casa
+cumplida: cayeron dos enteras y cuatro a medias.**
+🔑 **Y una victoria metodológica distinta:** `69-P2` es la primera predicción regional acertada en
+cuatro pases, **y acertó por razonar sobre el ALCANCE de `68-L6` en vez de sobre su conclusión.**
+Una ley de esta KB se usó como ley —con su cláusula— y funcionó.
+
+### Nominaciones para el `pase 70`
+
+1. 🥇🥇🥇 **`energy` · LA PUERTA Nº 43: EL DEBER DE VERIFICAR LA TITULARIDAD, NO LA
+   ENTREGABILIDAD.** Sale del hueco real de esta puerta. **Falsable: ¿alguna región obliga a
+   comprobar que el contacto PERTENECE al cliente (y no sólo que recibe)?** Candidatos a medir:
+   verificación por segundo factor, confirmación en factura, cotejo documental, y el **guion de
+   llamada de Ontario**, que es el único artefacto conocido que podría ya cubrirlo. Censar con
+   **los dos canales**, con `-w`, contra el árbol anterior a esta nominación por SHA, **con control
+   positivo Y negativo** (`69-L0`): `ownership verification`, `titularidad del contacto`,
+   `second factor customer`, `cotejo documental`, `bill insert confirmation`.
+2. 🥇🥇🥇 **FLOTA · REEMITIR LAS AUSENCIAS COMO SUELOS, QUE YA NO ES UNA HIPÓTESIS SINO UNA
+   CONSECUENCIA (`69-L9`).** La deuda está liquidada y el trabajo empieza: tomar 10 afirmaciones de
+   ausencia de las doce KBs y reclasificarlas con los dos canales. **Ya no es «probar si»: es
+   «corregir lo que».**
+3. 🥇🥇 **FLOTA · PASAR TODA TABLA DE REPOS POR `p69-stale-slug-gate` ANTES DE PUBLICAR.** El
+   renombre es invisible para `ls-remote` y la flota lleva 69 pases verificando con él. **Coste: una
+   consulta extra por fila. Falsable: si ninguna de las doce KBs tiene un `STALE_SLUG`, la puerta
+   sobra y se dice.**
+4. 🥇 **FLOTA · RETIRAR `curl -sI` DE LAS INSTRUCCIONES DE INGESTA.** Tres industrias lo han medido
+   y da **403 para todo** a través del proxy. Mientras siga escrito como método de verificación,
+   **el prompt pide un paso que no verifica nada y da falsa confianza.**
+5. **`energy` · PORTAR LA VERIFICACIÓN POR RECONCILIACIÓN (`69-L14`)**: Brasil cruza padrón social
+   con padrón de suministro. **¿Qué otra jurisdicción tiene los dos padrones y no los cruza?**
+
+**Huecos heredados y abiertos:** **`G69-1`** texto vinculante de Ofgem no leído (las condiciones
+consolidadas se declaran a sí mismas no utilizables como referencia); **`G69-2`** `aemc.gov.au` no
+resuelve ⇒ la periodicidad australiana **sin verificar**; **`G69-3`** México buscado y no
+encontrado, Argentina/Colombia/Chile/Perú/Ecuador sin probar; **`G66-2`** fuente primaria UE no
+descargada, 14º pase; **`G66-4`** Gitee/GitLab/Codeberg sin censar, 7º pase, **subestima APAC**;
+**`G66-7`** deuda de EJECUCIÓN, 28º pase: **nada desplegado ni probado**, todo catalogado por
+bytes y metadatos; **`G66-8`** África subsahariana sin censar (**Canadá SALE de este hueco**);
+**`G1153-1`** ningún registro primario accesible, 14º pase, denegación **independiente del canal**.
+**Tokens inutilizables de `energy` (ampliada):** `broker` (homónimo MQTT), `verified_on` (**14.048
+repos por nombre**, `#474`), `energy` en consulta de agentes (**inversión de dominio**, `#467`),
+`email-verifier` como nombre (**nube de 4 homónimos**, `#471`), `curl -sI` como verificador de
+cualquier cosa, y **`git ls-remote` como prueba de que un SLUG es vigente** (`69-L5`).
+
 ## 🗂️ Qué cambió el 2026-12-24 — pase 68 (el plano del **DEBER DE AVISAR AL CLIENTE DE QUE SU CORREDOR / INTERMEDIARIO YA NO LO ES**: la **puerta nº 41**, la primera en que el mismo verbo sobre un sujeto distinto **invierte la dirección del aviso**, y la primera en que un instrumento publicado **hace un solo pase** queda refutado por su sucesor)
 
 **Serie de ruido `#453`–`#466`. Recetas `260`–`262`. Tendencias `T472`–`T477`.**
@@ -4309,6 +4452,40 @@ se confirma medido.
 
 ### North America
 
+#### 🆕 Pase 69 (2026-12-24) — North America · puerta nº 42: **la región NO verifica el dato por adelantado: verifica la ENTREGA, y sólo cuando falla — y es la arquitectura opuesta a la de APAC, no una versión atrasada de ella**
+
+**Veredicto: `69-P8` CAE AQUÍ, y era la predicción de la que el sobre estaba más seguro.**
+El rebote **sí** está regulado, y la no-entregabilidad **crea una obligación nueva**.
+
+| Jurisdicción | Qué obliga cuando el aviso vuelve no entregable | Reloj medido |
+|---|---|---|
+| **Pensilvania** (propuesta, exp. `3487`, coment. OCA 28-ago-2026) | 🥇 *«esfuerzo de buena fe para contactar usando MÁS DE UNA MODALIDAD»* antes de cortar; regulación separada obliga a intentar contacto **en persona o por teléfono** al conocerse el fallo postal | — (⚠️ **propuesta en tramitación**) |
+| **Colorado** (`4 CCR 723-4-4408`) | **≥1 intento adicional** por teléfono o en persona; si falla, **dejar aviso escrito o grabado del intento** | **≥72 h** antes del corte remoto |
+| **Oklahoma** (`OAC 165:65-11-13`) | Entregar el aviso **en el domicilio** | — |
+| **Wisconsin** (`PSC 185.37`) | Aviso **posterior** dejado en el domicilio | **24–48 h** antes del corte |
+| **Maine** (`65-407 CMR 815 § 10`) | El aviso **caduca a los 10 días hábiles**: repetir el procedimiento | 10 días hábiles |
+
+🔑 **El hallazgo regional:** la región con más deberes de aviso de esta KB **no tiene un solo deber
+de verificar el dato de contacto en reposo**, y aun así cubre el riesgo — por el otro extremo.
+📌 **`69-L10`: verificación PEREZOSA disparada por el fallo, frente a verificación PROACTIVA por
+calendario (APAC).** Dos diseños, mismo riesgo, obligados y costes distintos. **No son fases de
+una misma madurez** y mezclarlos en una propuesta no cumple ninguno (`Receta 264`).
+
+🥇🥇 **Y CANADÁ APARECE, tras NUEVE pases consecutivos de ausencia declarada.** Ontario (OEB)
+entrega **dos** instrumentos: (1) el proveedor **debe hacer un esfuerzo razonable de contactar al
+cliente una última vez al menos 48 h antes** de la desconexión; (2) los **guiones de llamada de
+verificación** del expediente `EB-2015-0268` — **el regulador redacta literalmente el texto de la
+verificación.** 🥇 **Es el único caso de los cuarenta y dos planos en que una norma no describe el
+deber de verificar sino que ESCRIBE EL GUION**: cumplimiento como artefacto ejecutable.
+
+🔴 **México sigue AUSENTE:** la CRE no devuelve obligación alguna de verificación del dato de
+contacto en las consultas corridas. 📌 **`69-P6` queda PARTIDA, no confirmada: Canadá cae, México
+aguanta.** `69-L8`: eran **dos ausencias distintas apiladas bajo una etiqueta**, y agregarlas
+costó nueve pases de no mirar a Ontario.
+
+🔴 **Oferta abierta de esta región en este plano: 1 fila** (`RohanNagar/jmail`, MIT, 195 ★) y es
+una biblioteca de sintaxis, no un verificador de entrega.
+
 #### 🆕 Pase 68 (2026-12-24) — North America · puerta nº 41: **la región escribe el aviso de la baja del corredor, pero lo manda HACIA ARRIBA — y pierde el titular que ganó hace un pase**
 
 **Veredicto: `68-P1` aguanta aquí.** La región regula la **revocación** del corredor con detalle y
@@ -6910,6 +7087,39 @@ integración de grandes cargas y con la pelea de jurisdicción federal-estatal
 abierta, **la calidad del padrón de generación es el insumo de todas esas
 decisiones**. ⚠️ **Texas queda fuera del alcance de esas órdenes federales.**
 ### EMEA
+
+#### 🆕 Pase 69 (2026-12-24) — EMEA · puerta nº 42: **el registro existe, el deber de exactitud existe, y los dos están en CAPAS DISTINTAS que nadie ha unido — la región pierde el plano por confusión de capa, exactamente como predijo el sobre**
+
+**Veredicto: `69-P3` ACIERTA EN EL MECANISMO Y CAE EN LA CONCLUSIÓN.** El sobre predijo que el
+instrumento más fuerte sería EMEA y vendría del RGPD. **El mecanismo es ése; el título no**: el
+instrumento más fuerte está en **APAC** y es **sectorial** (`T478`).
+
+| Capa | Instrumento | Qué obliga | Reloj |
+|---|---|---|---|
+| **Energética** (Ofgem, `SLC 26`) | *Priority Services Register* | **Establecer y mantener** un registro de clientes domésticos vulnerables y **añadir los *Minimum Details*** — con la coletilla **«where data protection law permits»** | 🔴 **ninguno** |
+| **Protección de datos** (RGPD art. 5.1.d / DPA) | Principio de **exactitud** | Mantener los datos personales **exactos y actualizados** | 🔴 ninguno, es un principio |
+| **Redes de calor** (autorización 2025) | Condición equivalente al PSR | Establecer y mantener el registro y compartir los *Minimum Details* | 🔴 ninguno |
+
+🥇 **El hallazgo de la región, y está en una coletilla:** la licencia energética obliga a poblar el
+registro **«en la medida en que la ley de protección de datos lo permita»**. 📌 **`69-L13`: la
+norma sectorial SUBORDINA su propio deber a la otra capa, y la otra capa es un PRINCIPIO sin
+reloj.** El resultado es un deber real cuyo cumplimiento **no es medible**: no hay periodicidad,
+no hay prueba exigida, no hay consecuencia por un dato caducado.
+
+🔑 **Por qué importa para un encargo:** es la única región donde el obligado puede estar
+**cumpliendo formalmente y teniendo el padrón podrido**. El entregable aquí no es un verificador,
+es una **definición de métrica** — y eso es consultoría regulatoria antes que software.
+
+⚠️ **`G69-1` (nueva):** las condiciones de licencia consolidadas de Ofgem advierten en su propia
+portada que **no son documentos formales del Registro Público y no deben utilizarse como
+referencia**. El texto vinculante **no se ha leído** en este pase. La lectura de arriba es
+**secundaria y se declara como tal**.
+🔴 **Alemania, Francia, España, Italia y los Países Bajos: NO medidos en este plano.** EMEA aquí
+significa **Reino Unido**, y se dice para que no se lea como cobertura (réplica de `69-L8`).
+
+🟢 **Oferta abierta de esta región: la más fuerte de las cuatro** —
+`reacherhq/check-if-email-exists` (**MIT**, 10.679 ★, FR) y `securitybunker/databunker`
+(**MIT**, 1.503 ★). **La región con el deber menos medible tiene el mejor sustrato para medirlo.**
 
 #### 🆕 Pase 68 (2026-12-24) — EMEA · puerta nº 41: **no hay deber porque no hay REGISTRO — la región entra en un cuarto estado, PRE-INSTRUMENTO, y `68-P5` cae aquí**
 
@@ -10216,6 +10426,44 @@ una declaración de intenciones firmada por **catorce asociaciones industriales*
 preparación, no como coste.
 ### APAC
 
+#### 🆕 Pase 69 (2026-12-24) — APAC · puerta nº 42: **GANA LA PUERTA, y con el único deber PROACTIVO de las cuatro regiones — pero está PROMULGADO Y DORMIDO hasta el 1 de diciembre de 2027**
+
+**Veredicto: `69-P1` CAE.** El sobre afirmó que **ninguna** región escribiría un deber de
+verificar en norma sectorial energética y que la carga recaería en el cliente. **Australia escribe
+exactamente lo contrario**, y lo pone sobre la **empresa**.
+
+**Instrumento:** AEMC, cambio de reglas **`RRC0064` — *Improving life support processes***
+(enmienda a las *National Energy Retail Rules*).
+
+| Hecho | Estado de la evidencia |
+|---|---|
+| Determinación final y **regla final más preferible** | 🟢 **25 de junio de 2026** |
+| **Entrada en vigor del *Schedule 1*** | 🟢 **1 de diciembre de 2027** (*Schedule 2*: desde la determinación) |
+| El **comercializador** pasa a ser responsable del **alta y la baja** del cliente de soporte vital | 🟢 confirmado en el texto de la determinación final |
+| **Chequeo ANUAL** de los datos de registro del cliente | 🟡 **en el BORRADOR de marzo de 2026; NO confirmado en el final** (`#476`) |
+| Fecha de la determinación | 🔴 **conflicto en la misma fuente: 25-jun-2026 vs 29-oct-2026** (`#475`) — se muestra, no se resuelve |
+
+📌 **`69-L12` — QUINTO ESTADO DE UN DEBER: PROMULGADO Y DORMIDO.** A construido / ausente /
+pedagógico / pre-instrumento se añade éste: **texto final, no negociable, y sin obligar a nadie
+todavía.** Es el único estado con **fecha de caducidad de la ventana comercial**: **23 meses** de
+preparación, y después el encargo deja de ser preparación y pasa a ser remediación.
+
+🥇 **Por qué APAC gana y EMEA no:** Australia pone el deber **en la capa energética y con sujeto
+obligado nombrado**; el Reino Unido lo deja colgando de un principio de protección de datos
+(`69-L13`). **La diferencia no es madurez regulatoria: es en qué capa se escribe.**
+
+⚠️ **`G69-2` (nueva, y es dura):** **`aemc.gov.au` NO RESUELVE en esta sesión** (política de red
+del entorno). La determinación final **no se ha leído**: todo lo de arriba procede de un despacho
+secundario, que además se contradice en la fecha. **La periodicidad anual —el dato que convertiría
+esto en una receta con reloj— es justamente el que no se ha podido verificar.** Es la 14ª vez que
+esta KB registra que **ningún registro primario es accesible**, y el remedio sigue siendo la lista
+de permitidos de la sesión, no reintentar.
+
+🔴 **India, China, Japón, Corea y el sudeste asiático: NO medidos en este plano.** APAC aquí
+significa **Australia**.
+🟡 **Oferta abierta de la región: 1 fila real** — `AfterShip/email-verifier` (**MIT**, 1.676 ★, HK),
+y **no sabe de energía**.
+
 #### 🆕 Pase 68 (2026-12-24) — APAC · puerta nº 41: **la consecuencia de la baja se enruta al DESPACHO y no al cliente, y es la asimetría del plano en su forma más limpia**
 
 **Veredicto: la región tiene instrumento, y el instrumento mira al SISTEMA, no al cliente.**
@@ -13411,6 +13659,44 @@ ventana de la propuesta se abre ahora, no en 2030.**
 🔴 **China, SEXTO pase sin medir** (`G49-8`). India y Sudáfrica, sin tocar.
 **No se intentaron en este pase y no se heredan como medidas.**
 ### LATAM
+
+#### 🆕 Pase 69 (2026-12-24) — LATAM · puerta nº 42: **la única región que resuelve el deber TRASLADÁNDOLO A QUIEN IBA A SER AVISADO — y la única que inventa la verificación POR CRUCE DE PADRONES**
+
+**Veredicto: `69-P2` CONFIRMADA y `68-L6` queda ACOTADA.** El sobre predijo —a sabiendas de que
+contradecía a `68-L6`— que **LATAM no ganaría esta puerta**. No la gana. 📌 **`68-L6` («en todo
+plano cuyo sujeto sea un intermediario, LATAM es el prior») sobrevive CON su cláusula intacta: el
+sujeto de esta puerta no es un intermediario, es el DATO DEL CLIENTE, y la ley no se extiende.**
+🔑 **Es la primera vez en cuatro pases que la predicción regional de este sobre acierta, y acertó
+por usar el ALCANCE de la ley en lugar de su conclusión.**
+
+**Brasil — `REN ANEEL 1.000/2021` (fuentes secundarias, texto consolidado no descargado):**
+
+| Artículo | Quién debe | Qué | Plazo |
+|---|---|---|---|
+| **Art. 8** | 🔴 **EL CONSUMIDOR** | Mantener **al día** sus datos cadastrales y de contacto ante la distribuidora, y pedir los cambios | — (reactivo) |
+| **Art. 67** | la distribuidora | **Alterar** el registro **a solicitud** | **5 días hábiles**, o **10** si requiere visita técnica |
+| **Art. 67 § 2** | la distribuidora | **Corregir de inmediato** datos personales incorrectos — **mediante solicitud del consumidor** | inmediato |
+| **Art. 67 § 6** (red. `REN 1.147/2025`) | 🥇 la distribuidora | **El domicilio del CadÚnico o del BPC debe COINCIDIR con el de la unidad consumidora** | — |
+| micro/minigeneración (`REN 1.042/2022`) | la distribuidora | Enviar las alteraciones del mes anterior | **día 10** de cada mes |
+
+🥇🥇 **El hallazgo de la región, y es una CUARTA forma de verificar que ninguna otra región usa:**
+el § 6 del art. 67 no verifica contactando al cliente ni esperando un rebote — **cruza dos
+padrones públicos y exige que concuerden**. Verificación **por reconciliación**, no por contacto.
+📌 **`69-L14`: es la forma más barata de verificar y la única que no molesta al cliente**, y está
+disponible sólo donde el Estado ya tiene el dato en otro registro. **Transferible a cualquier
+jurisdicción con padrón social — y nadie la ha portado.**
+
+🔴 **Y el defecto estructural de la región, dicho sin suavizar:** las tres primeras filas se
+disparan **«mediante solicitud del consumidor»**. **Brasil pone sobre el cliente la carga de
+mantener vivo el canal por el que el cliente debe ser protegido.** Si el dato caduca, no hay
+obligado, no hay reloj y no hay consecuencia (`69-L11`). **El deber existe y está invertido.**
+
+⚠️ **`G69-3` (hereda y precisa a `G1153-3`):** **México buscado y NO encontrado** (ver North
+America); **Argentina, Colombia, Chile, Perú y Ecuador NO probados** en este plano. LATAM aquí
+significa **Brasil**.
+🟢 **Ancla abierta institucional de la región, re-verificada hoy:**
+[`EquipoAnaliticaXM/API_XM`](https://github.com/EquipoAnaliticaXM/API_XM) — **MIT**, 79 ★,
+push **2026-11-25**. **En LATAM el sustrato abierto lo publica la institución**, no la comunidad.
 
 #### 🆕 Pase 68 (2026-12-24) — LATAM · puerta nº 41: **la única región del mundo que escribe este deber, con plazos, canal y sucesor — y gana el plano por TERCERA vez consecutiva**
 
@@ -16840,6 +17126,57 @@ este sector no es confiable y el de adopción sí.**
 
 🔴 **Chile, SÉPTIMO intento fallido** de medir su registro (`G49-8`).
 ### Global
+
+#### 🆕 Pase 69 (2026-12-24) — Global · puerta nº 42: **la función del deber está RESUELTA en abierto, bajo MIT, y el hueco no es de software sino de APUNTAMIENTO — más la liquidación de la deuda nº 1 de la flota**
+
+**Veredicto: `69-P4` PARTIDA y `69-P7` PARTIDA.** La oferta existe, es abundante y está **mal
+apuntada** (acertado); **no es agéntica** (fallado): quinto cero consecutivo de agentes, por una
+causa nueva — **cero de FORMA** (`69-L2`).
+
+| Pieza | Licencia | ★ | Qué resuelve | Qué NO sabe |
+|---|---|---|---|---|
+| `reacherhq/check-if-email-exists` | **MIT** | 10.679 | entregabilidad sin enviar correo | qué es un punto de suministro |
+| `AfterShip/email-verifier` | **MIT** | 1.676 | lo mismo, embebible en Go | ídem |
+| `securitybunker/databunker` | **MIT** | 1.503 | caducidad + traza auditable del dato | ídem |
+| `RohanNagar/jmail` | **MIT** | 195 | sintaxis estricta | ídem |
+
+### 🥇🥇🥇 La deuda nº 1 de la flota, liquidada con control negativo
+
+`search/repositories` indexa la **autodescripción**, no el contenido. Umbral de falsación escrito
+en la nominación: *un solo `RECOVERED_BY_CODE`*. **Apareció.**
+
+`IsBelted` → **0 repos / 629 hits de código**. `OccupancyStatus` → 2 / 18.496 (**9.248×**).
+`Marktstammdatenregister` → 52 / 2.736. `last_verified_at` → 22 / **266.752**.
+**Control negativo `zzqq_identificador_inventado_69` → 0 / 0.**
+
+📌 **`69-L9`: todo *«no existe en abierto»* de las doce KBs medido con `search/repositories` midió
+NOMBRES, NO PRESENCIA. Las afirmaciones de ausencia se REEMITEN COMO SUELOS, no se borran.**
+🔑 **Y la lección se aplicó a sí misma dentro de este mismo pase:** el sobre iba a declarar que la
+re-verificación periódica «no existe en abierto». El segundo canal devolvió **266.752** usos de
+`last_verified_at` ⇒ **el PRIMITIVO es ubicuo y lo ausente es la COMPOSICIÓN** (primitivo + reloj +
+deber energético). Sin el segundo canal, este pase habría publicado una ausencia falsa.
+
+### 🥇🥇 El instrumento de vida de la flota tiene un agujero
+
+`git ls-remote` devuelve **rc=0 para un slug renombrado** (sigue la redirección en silencio):
+`openremote/openremote` y `openremote/core` resuelven al **mismo `HEAD` `111b8927f144…`**.
+`search/repositories` no distingue **renombre** de **inexistencia**. `curl -sI` da **403 idéntico**
+para vivo, renombrado e inventado — **tercera industria consecutiva que lo entierra**.
+📌 **`69-L5`: ningún canal aislado valida una URL; la señal es el DESACUERDO entre dos.**
+Instrumento: `compose/code/p69-stale-slug-gate/` (8/8, cuatro veredictos).
+🟢 **Tasa en esta KB: 13 `CURRENT` de 14 en muestra sembrada sobre 1.428 slugs**, y el único
+`GONE` es un artefacto del extractor ⇒ **precaución, no limpieza** (`69-L6`).
+
+### 🔴 Contexto de mercado, y el único dato duro es incómodo
+
+Las consultas sectoriales obligatorias de este pase devolvieron, un pase más, **el nexo IA↔energía
+en la dirección contraria al plano**: consumo de centros de datos, tensión de red, FERC acelerando
+la conexión de grandes consumidores (18-jun-2026), la Hoja de Ruta de digitalización e IA de la
+Comisión Europea (3-jun-2026, ~**100 M€** redes inteligentes + **75 M€** aplicaciones de IA), ASEAN
+con **67.000 M USD** modelados al 2035, y **33 %** de adopción declarada en APAC.
+📌 **Ninguna de esas cifras toca esta puerta.** Se registran porque el prompt las pide y porque la
+distancia **es** el dato: **el sector discute megavatios mientras el canal por el que avisa a sus
+clientes no se comprueba nunca.**
 
 #### 🆕 Pase 68 (2026-12-24) — Global · puerta nº 41: **el mapa del plano cabe en una tabla, y lo que ordena la tabla no es la geografía**
 

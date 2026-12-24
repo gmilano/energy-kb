@@ -9,6 +9,128 @@ updated: 2026-12-24
 > Recetas concretas: repos nombrados, licencias declaradas, cableado explícito.
 > Todos los componentes verificados contra la GitHub REST API el **2026-11-20**.
 
+## Recetas del pase 69 (2026-12-24) — la puerta nº 42: **las dos arquitecturas del mismo riesgo son INCOMPATIBLES y hay que elegir por región, no por preferencia técnica**
+
+Las tres recetas salen de una medición, no de un criterio: **APAC verifica el DATO por calendario
+y North America verifica la ENTREGA al fallar.** No son dos madureces de lo mismo; son dos
+diseños con distinto coste, distinto obligado y distinto momento. Un entregable que mezcle los
+dos no cumple ninguno de los dos.
+
+## Receta 263 — El **reloj de re-verificación en reposo** (`verified-at-clock`) · *arquitectura APAC*
+
+**Para:** comercializadora en el NEM australiano con el **1 de diciembre de 2027** encima
+(`T478`), o cualquier obligado que quiera verificar **antes** de necesitarlo.
+
+**Componentes, todos verificados en este pase:**
+
+| Pieza | Repo | Licencia | Papel |
+|---|---|---|---|
+| Padrón | [frappe/erpnext](https://github.com/frappe/erpnext) + [navariltd/utility-billing](https://github.com/navariltd/utility-billing) | GPL-3.0 / AGPL-3.0 | donde vive el cliente y su punto de suministro |
+| Verificador | [reacherhq/check-if-email-exists](https://github.com/reacherhq/check-if-email-exists) | **MIT** | MX + SMTP + catch-all **sin enviar correo** |
+| Bóveda y caducidad | [securitybunker/databunker](https://github.com/securitybunker/databunker) | **MIT** | `verified_at`, consentimiento y **traza auditable** |
+
+**Cableado concreto:**
+
+1. **Migración de esquema** sobre el *doctype* de contacto de ERPNext: añadir `verified_at`,
+   `verified_channel`, `verified_result` y `verification_evidence_id`. **Éste es el entregable
+   real**; el resto es fontanería (`69-L7`).
+2. **Trabajo por calendario** (no por evento): seleccionar contactos con
+   `verified_at < now() - interval`, por lotes, priorizando el segmento con deber —en Australia,
+   los **clientes de soporte vital**—. El intervalo es **configurable y se declara al cliente como
+   supuesto**, porque la periodicidad anual está en el **borrador** del AEMC y **no confirmada en
+   el texto final** (`#476`).
+3. `check-if-email-exists` en modo **lote local**, sin enviar nada. ⚠️ **Restricción operativa
+   medida:** la vía SMTP depende del **puerto 25 saliente**, que la mayoría de los ISP y de los
+   entornos de nube **bloquean** — presupuestar un relé o degradar a MX-only, y **decirlo antes de
+   firmar**, no después.
+4. Escribir el resultado **en `databunker`, no en el CRM**: el CRM guarda el *puntero*, la bóveda
+   guarda la **prueba con su caducidad**. Así la evidencia sobrevive a una migración de CRM y el
+   borrado del dato personal sigue siendo ejecutable.
+
+🔴 **Lo que esta receta NO resuelve y hay que decirlo en la propuesta:** comprueba
+**entregabilidad**, no **titularidad** (`T479`). Sobre un padrón alimentado por el actor que está
+siendo desligado (`68-L4`), eso es precisamente la propiedad que no reduce el riesgo.
+
+## Receta 264 — El **rebote como disparador de deber** (`bounce-as-trigger`) · *arquitectura North America*
+
+**Para:** suministrador en Pensilvania, Colorado, Oklahoma, Wisconsin o Maine, donde la
+no-entregabilidad **crea una obligación nueva** en lugar de cerrar un expediente (`T480`).
+
+**Componentes:**
+
+| Pieza | Repo | Licencia | Papel |
+|---|---|---|---|
+| Canal y detección de rebote | [chatwoot/chatwoot](https://github.com/chatwoot/chatwoot) | NOASSERTION ⚠️ (MIT con exclusión + `enterprise/` propietario) | **ya se entera del rebote** y hoy no se lo cuenta a nadie |
+| Reglas y escalado | [openremote/core](https://github.com/openremote/core) | NOASSERTION ⚠️ | reglas por activo/punto de suministro, multicanal |
+| Reloj y traza | `compose/code/p52-complaint-clock/` + `p55-reconnection-duty/` | — | instrumentos ya en esta KB, reutilizados |
+
+**Cableado concreto:**
+
+1. Webhook de rebote de `chatwoot` → evento `notice_undeliverable` con el **identificador del
+   aviso regulado**, no sólo el del mensaje. **Sin ese identificador el rebote es un dato de
+   marketing; con él es un hecho jurídico.**
+2. Regla en `openremote/core`: al recibir `notice_undeliverable`, **abrir una obligación** con
+   reloj y modalidad mínima según jurisdicción:
+   - **Colorado:** ≥1 intento adicional por teléfono o en persona, **≥72 h** antes del corte, y
+     dejar constancia del intento aunque falle.
+   - **Pensilvania:** **más de una modalidad**, esfuerzo de buena fe (⚠️ **propuesta en
+     tramitación**, no norma firme: parametrizar, no cablear).
+   - **Oklahoma:** entrega **en el domicilio**.
+3. **La traza es el entregable**, no la notificación: lo que el regulador audita es que el intento
+   adicional **existió y cuándo**.
+
+🔑 **Portabilidad:** esta receta es la **inversa** de la 263 y **no se puede vender como su fase 2**.
+Verificación perezosa y verificación proactiva resuelven el mismo riesgo con obligados y costes
+distintos; **proponer las dos juntas en un mismo contrato es señal de no haber leído ninguna de
+las dos normas.**
+
+## Receta 265 — La **puerta de vigencia de URL por dos canales** (`stale-slug-gate`)
+
+**Para:** cualquier equipo de la flota que publique tablas de repositorios — es decir, **las doce
+KBs**.
+
+**Problema medido:** `git ls-remote` devuelve **rc=0 para un slug renombrado** porque sigue la
+redirección en silencio; `search/repositories` devuelve **lo mismo** para un renombre que para un
+repo inexistente; y `curl -sI` da **403 idéntico** para vivo, renombrado e inventado a través del
+proxy de esta sesión.
+
+**Cableado:** `compose/code/p69-stale-slug-gate/stale_slug_gate.py`, 8/8 en regresión, cuatro
+veredictos discriminados:
+
+```
+classify(ls_remote_ok, meta_item, head, canonical_head)
+  True,  True  -> CURRENT          (único publicable sin anotación)
+  True,  False -> STALE_SLUG       si head == canonical_head  (renombre PROBADO por contenido)
+                  STALE_SUSPECTED  si no hay HEAD canónico con que comparar
+  False, True  -> ANOMALY          (índice que adelanta a git)
+  False, False -> GONE
+```
+
+**Caso real que lo originó:** `openremote/openremote` → `openremote/core`, **mismo `HEAD`
+`111b8927f144…`**, con control negativo que difiere.
+**Tasa medida en esta KB:** muestra sembrada de 14 sobre **1.428 slugs** únicos → **13 `CURRENT`,
+1 `GONE`**, y el `GONE` es un **artefacto del extractor** (`NREL/`), no una fila.
+📌 **Se publica como precaución, no como limpieza** (`69-L6`): el defecto es real, la tasa es cero
+en las tablas curadas, y **inflarlo sería el mismo error que la puerta existe para evitar.**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 69)
+
+- 🔴 **No proponer «una plataforma de verificación».** La plataforma ya está desplegada en todos
+  los obligados; el encargo es **una migración de esquema y un reloj** (`69-L7`). Vender una
+  implantación aquí es vender algo que el cliente ya tiene.
+- 🔴 **No proponer la arquitectura de una región en otra** (`Receta 263` vs `264`).
+- 🔴 **No prometer verificación de TITULARIDAD con un verificador de entregabilidad.** Ninguna de
+  las siete plataformas catalogadas la cubre y ninguna de las cuatro normas la exige — **es el
+  hueco real, y presentarlo como resuelto es el riesgo de propuesta de este plano.**
+- 🔴 **No apoyarse en `odoo/odoo`, `chatwoot/chatwoot` ni `openremote/core` como «abiertos» sin
+  adjudicar su licencia fichero a fichero:** los tres tienen **reparto**, no licencia única, y
+  `openremote/core` concatena 172.958 B de licencias de terceros (`69-L3`).
+- 🔴 **No citar la periodicidad anual australiana como vigente:** está en el **borrador**, no
+  confirmada en el final, y la obligación **no entra en vigor hasta el 1 de diciembre de 2027**
+  (`T478`).
+- 🔴 **No verificar una URL con `curl -sI`** — tercera industria consecutiva que lo mide: **403
+  para todo**.
+
 ## Recetas del pase 68 (2026-12-24) — la puerta nº 41: **el deber sólo existe donde el intermediario está SOBRE la vía de suministro, así que el producto no es un notificador: es un detector de qué clase de intermediario tienes delante**
 
 Las tres recetas salen de una observación medida: **cuando cae el comercializador el aviso baja

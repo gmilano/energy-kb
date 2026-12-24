@@ -8,6 +8,120 @@ updated: 2026-12-24
 
 > Estado del sector al **2026-11-20**.
 
+## T482 — **CANADÁ APARECE TRAS NUEVE AUSENCIAS, Y MÉXICO NO: LA RACHA SE ROMPE POR LA MITAD**
+
+Durante nueve pases consecutivos esta KB registró *«Canadá y México ausentes de todas las
+fuentes»* y lo publicó para que no se leyera como cobertura. **En el décimo, la mitad cae.**
+
+**Ontario (OEB) aparece con DOS instrumentos**, y los dos son de verificación:
+
+1. El proveedor **debe hacer un esfuerzo razonable de contactar al cliente una última vez al menos
+   48 horas antes de la desconexión** — deber de contacto con reloj.
+2. Los **guiones de llamada de verificación** (*Verification Call Script*, expediente
+   `EB-2015-0268`) — el regulador **redacta literalmente el texto** con el que hay que verificar al
+   cliente de un contrato minorista.
+
+🥇 **El segundo es único en los cuarenta y dos planos: es el único caso en que un regulador
+energético no describe el deber de verificar sino que ESCRIBE EL GUION.** La verificación deja de
+ser un requisito y pasa a ser un **artefacto normativo ejecutable** — lo más cercano a
+«cumplimiento como código» que esta KB ha encontrado en una norma.
+
+🔴 **México sigue sin aparecer.** La CRE no devuelve ninguna obligación de verificación del dato de
+contacto en las consultas corridas. 📌 **`69-L8`: la ausencia de «North America ≠ EE.UU.» no era
+una ausencia regional, eran DOS ausencias distintas apiladas bajo una etiqueta.** Canadá estaba
+ausente del *corpus consultado*; México sigue ausente de la *medición*. **Agregarlas nueve pases
+costó nueve pases de no mirar a Ontario.**
+
+## T481 — **TODA AFIRMACIÓN DE AUSENCIA DE ESTA FLOTA ES UN SUELO, Y AHORA ESTÁ PROBADO CON CONTROL NEGATIVO**
+
+La deuda nº 1 de `automotive` y la nº 2 de `energy` eran la misma: **`search/repositories` indexa
+la AUTODESCRIPCIÓN, no el contenido.** Este pase la liquida.
+
+| Identificador | `search/repositories` | `search/code` | Veredicto |
+|---|---|---|---|
+| `IsBelted` | **0** | **629** | 🔴 `RECOVERED_BY_CODE` |
+| `OccupancyStatus` | 2 | 18.496 | presente por nombre (ratio **9.248×**) |
+| `Marktstammdatenregister` | 52 | 2.736 | presente por nombre (ratio **53×**) |
+| `last_verified_at` | 22 | 266.752 | presente por nombre |
+| `contact_verified_at` | 68 | 1.210 | presente por nombre |
+| **`zzqq_identificador_inventado_69`** | **0** | **0** | 🟢 **control negativo: discrimina** |
+
+**El umbral de falsación estaba escrito en la nominación: *«si aparece un solo
+`RECOVERED_BY_CODE`, la fórmula de ausencia de la flota entera hay que reescribirla como
+SUELO»*. Apareció.**
+
+📌 **`69-L9`, y es la lección más transferible del pase:** todo *«no existe en abierto»* publicado
+por las doce KBs que se midió con `search/repositories` midió **NOMBRES, NO PRESENCIA**. No hay que
+borrar esas afirmaciones: hay que **reemitirlas como suelos**. Un suelo es información; un hecho
+falso no.
+🔑 **Y el control negativo es lo que convierte esto en medición:** sin él, «629 hits» sería
+indistinguible de un canal que devuelve ruido para cualquier cosa.
+
+## T480 — **EL REBOTE SÍ ESTÁ REGULADO, Y ES LA PREDICCIÓN DE LA QUE ESTE SOBRE ESTABA MÁS SEGURO**
+
+`69-P8` afirmaba: *«el rebote no está regulado en ninguna región; habrá deber de notificar y
+ningún deber de constatar la entrega»*. **Falsa, y en la región que el sobre daba por más
+indiferente.**
+
+| Jurisdicción | Qué obliga cuando el aviso NO llega |
+|---|---|
+| **Pensilvania** (propuesta, exp. `3487`) | *«esfuerzo de buena fe para contactar usando MÁS DE UNA MODALIDAD»* antes de cortar, si la factura o el aviso volvió como no entregable; y regulación separada que obliga a intentar contacto **en persona o por teléfono** al saber del fallo postal |
+| **Colorado** (`4 CCR 723-4-4408`) | **Al menos un intento adicional** por teléfono o en persona **≥72 h** antes de un corte remoto; si falla, dejar aviso escrito o grabado del intento |
+| **Oklahoma** (`OAC 165:65-11-13`) | Si el correo vuelve no entregable, **entregar el aviso en el domicilio** |
+| **Wisconsin** (`PSC 185.37`) | Aviso **posterior** dejado en el domicilio 24–48 h antes del corte |
+| **Maine** (`65-407 CMR 815`) | El aviso caduca a los 10 días hábiles: **hay que repetir el procedimiento** |
+
+🥇 **La forma del deber es la inversa de la esperada: la no-entregabilidad no es un fallo
+administrativo, es un DISPARADOR que crea una obligación nueva y más cara.**
+📌 **`69-L10`: North America no verifica el dato por adelantado — verifica la ENTREGA, y sólo en el
+momento en que importa.** Es una arquitectura distinta, no una ausencia: **verificación perezosa
+disparada por el fallo**, frente a la **verificación proactiva por calendario** de APAC. Las dos
+resuelven el mismo riesgo y **ninguna fuente de esta KB las había comparado**.
+
+## T479 — **EL PORTADOR DEL DEBER CAMBIA DE SUJETO EN LAS CUATRO REGIONES, Y ES LA MAYOR DISPERSIÓN DE LOS CUARENTA Y DOS PLANOS**
+
+| Región | Quién debe actuar | Qué se verifica | Cuándo |
+|---|---|---|---|
+| **APAC** (Australia) | 🥇 **el COMERCIALIZADOR** | los datos de registro del cliente de soporte vital | **por calendario** (anual, en borrador) |
+| **LATAM** (Brasil) | 🔴 **el CLIENTE** | sus propios datos cadastrales | cuando cambian (reactivo) |
+| **EMEA** (Reino Unido) | el **SUMINISTRADOR**, pero como titular de un REGISTRO | que el registro exista y comparta los *Minimum Details* | sin reloj |
+| **North America** | el **SUMINISTRADOR** | **la ENTREGA**, no el dato | al fallar (`T480`) |
+
+📌 **`69-L11`: en los cuarenta y un planos anteriores el obligado variaba entre dos o tres
+sujetos; aquí son CUATRO sujetos y CUATRO relojes distintos, y uno de los sujetos es el
+beneficiario del propio deber.** Brasil pone sobre el **cliente** la carga de mantener el canal por
+el que el cliente debe ser protegido — **la única región que resuelve el deber trasladándolo a
+quien iba a ser avisado.**
+
+🥇🥇 **Y la distinción que ninguna de las cuatro escribe, que es la que importa:**
+**verificar ENTREGABILIDAD no es verificar TITULARIDAD.** Un verificador confirma que una
+dirección puede recibir; ninguna norma de las cuatro obliga a confirmar que **pertenece al
+cliente**. Sobre el padrón que `68-L4` describió —direcciones aportadas por el agente que está
+siendo desligado— la entregabilidad es exactamente la propiedad que **no** resuelve el riesgo.
+
+## T478 — **UN QUINTO ESTADO DEL DEBER: PROMULGADO Y DORMIDO**
+
+Esta flota registraba cuatro estados de un deber: **construido**, **ausente**, **pedagógico**
+(`automotive/§664`) y **pre-instrumento** (`68-L7`, aguas abajo de una precondición inexistente).
+**Australia añade el quinto.**
+
+El AEMC cerró la determinación final de `RRC0064` («*Improving life support processes*») el
+**25 de junio de 2026**, y la obligación **entra en vigor el 1 de diciembre de 2027**
+(*Schedule 1*; el *Schedule 2* rigió desde la propia determinación). El cambio traslada al
+**comercializador** la responsabilidad del alta y la baja del cliente de soporte vital.
+
+📌 **`69-L12`: PROMULGADO Y DORMIDO no es ni «existe» ni «no existe».** El texto es final, no es
+una propuesta, no se va a negociar — **y no obliga a nadie todavía.** Es el único de los cinco
+estados que trae **fecha de caducidad de la ventana comercial**: hay **23 meses** para que el
+obligado se prepare, y después deja de ser un proyecto de preparación para ser uno de remediación.
+
+⚠️ **Y el estado se publica con su incertidumbre intacta, no limpio:** el **chequeo anual** de los
+datos de registro está en el **borrador** de marzo de 2026 y **no se ha podido confirmar en el
+texto final** (`#476`); una misma fuente fecha la determinación el **25 de junio** y el **29 de
+octubre** de 2026 (`#475`); y la **fuente primaria (`aemc.gov.au`) no resuelve en esta sesión**,
+así que el texto operativo **no se ha leído**. **Lo que está confirmado es el traslado de
+responsabilidad y la fecha de entrada en vigor; la periodicidad NO.**
+
 ## T477 — **LA DIRECCIÓN DEL AVISO SE INVIERTE CON EL SUJETO, Y ES LA LEY MÁS TRANSFERIBLE DE LAS CUARENTA Y UNA PUERTAS**
 
 Dos planos consecutivos, el mismo verbo, sujetos distintos, **direcciones opuestas**:

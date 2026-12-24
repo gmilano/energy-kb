@@ -9,6 +9,50 @@ updated: 2026-12-24
 > **Archivo APPEND-ONLY.** Cada pase añade una sección fechada arriba y conserva el historial
 > debajo. No reescribir: el valor de este archivo es la serie temporal.
 
+## 🆕 Pase 69 (2026-12-24) — puerta nº 42: ruido del canal, serie `#467`–`#478`
+
+**Serie de ruido `#467`–`#478`** = `max(campo compartido 466, local 466) + 1` = **467**.
+🟢 **Y la racha se restaura: `rotation.json` y el máximo local RECONCILIAN EXACTAMENTE en 466**,
+porque **este pase corrigió el campo compartido ANTES de la primera búsqueda**, en el mismo commit
+que avanzó el puntero (`b203c60`), y no en un párrafo.
+
+**La deriva que se cerró, trazada commit a commit y no supuesta:** el campo decía **440**, el
+máximo local **466**, deriva **26**. La traza de los 24 commits de `rotation.json` localiza la
+rotura con precisión: `00b14ce` (pase 66 en vuelo) **426** → `3fc070d` (pase 66 cerrado) **440**
+⇒ **el pase 66 SÍ escribió de vuelta**; los pases **67** (`#441`–`#452`) y **68** (`#453`–`#466`)
+**no tocaron `rotation.json` en absoluto**.
+📌 **`69-L1`: no fue una escritura PERDIDA por concurrencia, fue una escritura AUSENTE.** Las once
+industrias que pasaron entre medias preservaron `energy=440` **intacto** en los 22 commits
+intermedios, así que la hipótesis del *clobber* entre industrias queda **refutada con datos**. Y el
+agravante se mantiene: **el `pase 68` prometió por escrito («este pase lo escribe») y no lo hizo.**
+🔑 **Tercer paso de `111-L2`, reformulado otra vez: un contador se escribe de vuelta con un
+commit, y el commit va ANTES de la primera búsqueda, porque un pase que muere a mitad también
+deja de escribirlo.**
+
+### Ruido medido este pase
+
+| # | Mecanismo | Medición |
+|---|---|---|
+| **#467** | 🥇 **INVERSIÓN DE DOMINIO** — el token `energy` en una consulta de agentes no devuelve agentes **para** energía, devuelve herramientas cuya energía se **mide** (`ml-energy/zeus`, `Helmholtz-AI-Energy/perun`). **La preposición se pierde y con ella el plano entero** | la consulta canónica del prompt (`top open source AI agents energy 2026 github MIT`) devolvió **0 filas energéticas** |
+| **#468** | Agregadores suplantando a la fuente: `github trending ...` devuelve Trendshift, OSS Insight y blogs, **no** la página de GitHub | 0 de 19 enlaces eran github.com/trending |
+| **#469** | Listados comerciales etiquetados «open source»: Skybill, Oracle Utilities, Salesforce Energy & Utilities, NetSuite | GetApp/SourceForge, 0 licencias abiertas confirmadas |
+| **#470** | **Proyecto que pivotó y conserva la descripción vieja**: `opentaps` se sigue presentando como ERP+CRM abierto; el equipo lo abandonó y hoy construye sobre datos de energía | descripción obsoleta en su propio sitio |
+| **#471** | 🥇 **NUBE DE HOMÓNIMOS POR FORK**: cuatro repos llamados `email-verifier` bajo dueños distintos (`X0EF`, `zacxdev`, `wwwxu`, `AfterShip`) — **sólo el último es el real (1.676 ★)** | 4 slugs, 1 real |
+| **#472** | Licencia no-abierta en listado de «open source email validation»: `email-validator-js` es **BUSL-1.1** | leído en su README |
+| **#473** | 🥇 **FUENTE SECUNDARIA QUE EQUIVOCA LA LICENCIA HACIA EL LADO RESTRICTIVO**: una guía de proveedor da `check-if-email-exists` como **AGPL-3.0**; el `LICENSE.md` crudo dice **MIT** (1.073 B, *© 2026 Reacher*) | habría excluido el repo de 10.679 ★ del filtro de esta KB |
+| **#474** | **Token genérico inútil como sonda**: `verified_on` devuelve **14.048 repos** por nombre | inservible para censar este plano |
+| **#475** | 🥇 **FECHAS CONTRADICTORIAS EN LA MISMA FUENTE**: un despacho fecha la determinación final del AEMC el **25 jun 2026** y, en la misma tabla, el **29 oct 2026** | conflicto mostrado, **no resuelto** |
+| **#476** | **El «chequeo anual» existe en el BORRADOR y no se confirma en el final**: el borrador de marzo 2026 lo escribe; las fuentes del final (jun 2026) no lo mencionan | estado honesto: **borrador sí, final sin confirmar** |
+| **#477** | Consulta de re-verificación periódica devuelve **sólo blogs de proveedor** (Apollo, Clay, FitGap, Bitrix24): el patrón existe como práctica, **cero repos** | 18 enlaces, 0 repositorios |
+| **#478** | 🥇 **DEFECTO DE MI PROPIO EXTRACTOR, no de la KB**: la extracción de slugs produjo **`NREL/`**, un slug truncado que la puerta clasificó `GONE` | 1 de 14 de la muestra; **se declara para que no se cuente como fila muerta de la KB** |
+
+🔴 **Ruido no energético de la cola automática (se conserva abajo intacto, sin reescribir).**
+⚠️ **Y una fila de la cola queda marcada:** `openremote/openremote`, que este fichero arrastra con
+`NOASSERTION`, es un **slug obsoleto** — el vigente es `openremote/core`. Es el **único** slug
+obsoleto conocido de esta KB y vive aquí, en el fichero **automático**, no en las tablas curadas.
+
+---
+
 ## 🆕 Pase 68 (2026-12-24) — puerta nº 41: ruido del canal, serie `#453`–`#466`
 
 **Serie de ruido `#453`–`#466`** = `max(campo compartido 440, local 452 + 1)` = **453**.
